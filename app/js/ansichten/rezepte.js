@@ -25,18 +25,40 @@ function heroZeile(r) {
   return dran.length === 1 ? `Heute dran: ${dran[0].name} vorbereiten` : `Heute dran: ${dran.length} Bausteine`;
 }
 
+const zahlen = new Map();
+const wuerfel = (id) => zahlen.get(id) ?? (zahlen.set(id, Math.random()), zahlen.get(id));
+let takt = null;
+// Blättert alle 5 Sekunden weiter; hört auf, sobald man selbst wischt oder tippt.
+function karussellStarten() {
+  clearInterval(takt);
+  const k = document.getElementById('karussell');
+  if (!k || k.children.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const halt = () => clearInterval(takt);
+  k.addEventListener('pointerdown', halt, { once: true });
+  k.addEventListener('wheel', halt, { once: true, passive: true });
+  takt = setInterval(() => {
+    if (!k.isConnected) return clearInterval(takt);
+    const weiter = k.scrollLeft + k.clientWidth >= k.scrollWidth - 4 ? 0 : k.scrollLeft + k.clientWidth + 12;
+    k.scrollTo({ left: weiter, behavior: 'smooth' });
+  }, 5000);
+}
+
 function treffer() {
   const liste = daten.rezepte.filter(passt)
     .sort((a, b) => (a.kurztitel || a.titel).localeCompare(b.kurztitel || b.titel, 'de'));
   if (!liste.length) return '<p class="leer">Nichts gefunden.</p>';
   const t = termin();
   const gross = liste.find((r) => r.id === t?.rezept);
-  const hero = gross ? `<a class="hero" href="#/rezept/${esc(gross.id)}">
-      ${foto(gross, 'hero-bild')}
-      <span class="hero-marke glas">Geplant für ${tagKurz(t.datum)}</span>
-      <span class="hero-fuss glas"><span class="gross">${esc(gross.kurztitel || gross.titel)}</span><span class="klein">${esc(heroZeile(gross))}</span></span>
-    </a>` : '';
-  return hero + liste.filter((r) => r !== gross).map((r) => `<div class="karte"><a class="rezeptzeile" href="#/rezept/${esc(r.id)}">
+  // Karussell: geplantes Rezept zuerst, dann zufällige (Reihenfolge je Sitzung fest), nicht während der Suche.
+  const zufall = suche.trim() ? [] : liste.filter((r) => r !== gross && r.bild)
+    .sort((a, b) => wuerfel(a.id) - wuerfel(b.id)).slice(0, 8);
+  const dias = [...(gross ? [gross] : []), ...zufall];
+  const hero = dias.length ? `<div class="karussell" id="karussell" aria-label="Rezepte zum Durchblättern">${dias.map((r, i) => `<a class="hero" href="#/rezept/${esc(r.id)}">
+      ${foto(r, 'hero-bild', i ? 'loading="lazy" decoding="async"' : '')}
+      ${r === gross ? `<span class="hero-marke glas">Geplant für ${tagKurz(t.datum)}</span>` : ''}
+      <span class="hero-fuss glas"><span class="gross">${esc(r.kurztitel || r.titel)}</span><span class="klein">${esc(heroZeile(r))}</span></span>
+    </a>`).join('')}</div>` : '';
+  return hero + liste.map((r) => `<div class="karte"><a class="rezeptzeile" href="#/rezept/${esc(r.id)}">
       ${foto(r, 'vorschau', 'width="84" height="84" loading="lazy" decoding="async"')}
       <span class="zeile-text"><b>${esc(r.kurztitel || r.titel)}</b><small class="kurz">${esc((r.untertitel || '').replace(/^mit /, ''))}</small><small>${esc(r.kategorie)} · ${dauer(r.zeiten?.arbeit)} Arbeit</small></span>
       ${pfeil}</a></div>`).join('');
@@ -50,13 +72,14 @@ export const uebersicht = {
       <div class="chips">${[null, ...KATEGORIEN].map((k) => `<button type="button" class="chip" data-aktion="kategorie" data-key="${k || ''}" aria-pressed="${k === kategorie}">${k || 'Alle'}</button>`).join('')}</div>
       <div id="treffer" class="stapel">${treffer()}</div>
     </div>`,
-    leiste: reiter('rezepte')
+    leiste: reiter('rezepte'),
+    danach: karussellStarten
   }),
   aktionen: {
     kategorie: (el) => { kategorie = el.dataset.key || null; return true; }
   },
   eingaben: {
-    suche: (el) => { suche = el.value; document.getElementById('treffer').innerHTML = treffer(); }
+    suche: (el) => { suche = el.value; document.getElementById('treffer').innerHTML = treffer(); karussellStarten(); }
   }
 };
 
