@@ -1,0 +1,506 @@
+{
+  "id": "kalbsbaeckchen-in-rotwein-portwein-jus",
+  "titel": "Kalbsbäckchen in Rotwein-Portwein-Jus (an einem Tag)",
+  "kurztitel": "Kalbsbäckchen",
+  "untertitel": "in einer glänzend eingekochten Jus, an einem Tag",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "einfrierbar"
+  ],
+  "portionen": 10,
+  "zeiten": {
+    "arbeit": 130,
+    "gesamt": 330,
+    "amTag": 330
+  },
+  "bild": "bilder/kalbsbaeckchen-in-rotwein-portwein-jus.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "An einem Tag: vorreduzierter Wein, Schmoren im Ofen, Lackieren in der eigenen Jus; für 3,9 kg unparierte Kalbsbäckchen.",
+    "Aus 3,9 kg unpariert bleiben gegart etwa 2 kg, das sind rund 10 großzügige oder 12 feine Portionen.",
+    "Ohne Demi-Glace die Jus etwas länger einkochen.",
+    "Reste vakuumiert mit Jus einfrieren.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Joues_de_veau_brais%C3%A9es.jpg (CC BY-SA 4.0)"
+  ],
+  "geraete": [
+    "Bräter",
+    "Honesuki",
+    "Ofenthermometer",
+    "Rouladennadel",
+    "Passiertuch",
+    "Fetttrennkanne",
+    "Kiritsuke"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "reduktion",
+      "name": "Weinreduktion",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 1.5,
+          "einheit": "l",
+          "name": "Rotwein, trocken",
+          "vorbereitung": "kräftig, z. B. Spätburgunder, Syrah"
+        },
+        {
+          "menge": 250,
+          "einheit": "ml",
+          "name": "Ruby Port"
+        },
+        {
+          "menge": 3,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorrat": true,
+          "skalierung": "fest"
+        },
+        {
+          "menge": 4,
+          "einheit": "g",
+          "name": "Pfefferkörner, schwarz"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "g",
+          "name": "Wacholderbeeren",
+          "vorbereitung": "angedrückt"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "g",
+          "name": "Pimentkörner"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Orangenschale, Bio",
+          "vorbereitung": "Streifen ohne Weißes",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Rotwein und Port mit allen Gewürzen und Orangenschale auf **Stufe 8** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In etwa **20 Minuten** auf **Stufe 6** um etwa die Hälfte einkochen.",
+          "timer": 20,
+          "waehrend": null,
+          "hinweis": "Der scharfe Alkohol verkocht."
+        }
+      ]
+    },
+    {
+      "id": "schmorfleisch",
+      "name": "Geschmorte Bäckchen",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 70,
+      "geraete": [
+        "Bräter",
+        "Honesuki",
+        "Ofenthermometer",
+        "Rouladennadel"
+      ],
+      "zutaten": [
+        {
+          "menge": 3.9,
+          "einheit": "kg",
+          "name": "Kalbsbäckchen",
+          "vorbereitung": "unpariert"
+        },
+        {
+          "menge": 450,
+          "einheit": "g",
+          "name": "Zwiebeln"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Karotten"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Knollensellerie"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Petersilienwurzel"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 80,
+          "einheit": "ml",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "hoch erhitzbar"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Knoblauch, Knolle",
+          "vorbereitung": "quer halbiert",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 6,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Zweig",
+          "name": "Rosmarin"
+        },
+        {
+          "menge": 1.75,
+          "einheit": "l",
+          "name": "Kalbsfond",
+          "vorbereitung": "am besten selbstgemacht"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Wasser",
+          "vorrat": true,
+          "vorbereitung": "bei Bedarf"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Bäckchen mit dem Honesuki parieren: außen Fett und Silberhaut entfernen.",
+          "timer": null,
+          "waehrend": 1,
+          "hinweis": "Mit 15–20 % Verlust rechnen."
+        },
+        {
+          "text": "Auch die zähe Haut an der Unterseite entfernen, davon gibt es relativ viel.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "Die Abschnitte aufheben, sie werden mit angebraten.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "Zwiebeln, Karotten, Sellerie und Petersilienwurzel in ca. **2 cm** Würfel schneiden.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "Den Ofen auf **150 °C** Ober-/Unterhitze vorheizen, mit dem Ofenthermometer prüfen.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "Die Bäckchen sehr gründlich trockentupfen und mit **30 g** Salz salzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Etwas vom Öl im Bräter oder in der Edelstahlpfanne auf **Stufe 8** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bäckchen portionsweise je ca. **5 Minuten** rundum kräftig braun anbraten.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "Die Pfanne nur locker belegen."
+        },
+        {
+          "text": "Die Abschnitte mitbraten, dann alles herausnehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Fett bis auf etwa **2 EL** abgießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Gemüse und Knoblauch ca. **10 Minuten** auf **Stufe 7** kräftig rösten.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "bis die Kanten dunkel karamellisiert"
+        },
+        {
+          "text": "Tomatenmark ca. **3 Minuten** auf **Stufe 6** unter Rühren rösten.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "bis es rostbraun ist und süßlich riecht"
+        },
+        {
+          "text": "Den reduzierten Wein mit den Gewürzen in drei Portionen auf **Stufe 8** zugießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Jede Portion fast ganz einkochen, erst dann die nächste; insgesamt ca. **15 Minuten**.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "bis das Gemüse glänzend überzogen ist"
+        },
+        {
+          "text": "Bäckchen, Abschnitte, **6 Zweige** Thymian und **1 Zweig** Rosmarin zum Gemüse geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit dem Kalbsfond auffüllen, bis das Fleisch knapp bedeckt ist, sonst Wasser ergänzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Aufkochen, Backpapier direkt auf die Oberfläche legen und den Deckel auflegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Bäckchen **1 Stunde** bei **150 °C** Ober-/Unterhitze schmoren.",
+          "timer": 60,
+          "waehrend": null
+        },
+        {
+          "text": "Bäckchen wenden und noch **1 Stunde** schmoren, ab dann prüfen.",
+          "timer": 60,
+          "waehrend": null,
+          "hinweis": "Kalb zerfällt schneller als Ochse."
+        },
+        {
+          "text": "Insgesamt **2–3 Stunden** schmoren, bis eine Rouladennadel widerstandslos hineingleitet.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bäckchen vorsichtig herausheben und nebeneinander in eine Auflaufform legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit einer Kelle Sud übergießen und mit Alufolie abdecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bei Zimmertemperatur ruhen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bis zu 1,5 Stunden sind unproblematisch."
+        }
+      ]
+    },
+    {
+      "id": "jus",
+      "name": "Rotwein-Jus",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "Passiertuch",
+        "Fetttrennkanne"
+      ],
+      "zutaten": [
+        {
+          "menge": 250,
+          "einheit": "ml",
+          "name": "Demi-Glace",
+          "vorbereitung": "optional, 5 Würfel"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Den Sud durch ein feines Sieb gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Gemüse nur leicht andrücken, nicht durchpressen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Durch das Passiertuch gießen und portionsweise in der Fetttrennkanne entfetten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sud im breitesten Topf auf **Stufe 8** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 6** einkochen und laufend abschöpfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Demi-Glace zugeben, falls du sie verwendest.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ca. **40 Minuten** einkochen, bis die Sauce einen Löffelrücken überzieht.",
+          "timer": 40,
+          "waehrend": null,
+          "hinweis": "Erst jetzt abschmecken."
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Glasur und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "Kiritsuke"
+      ],
+      "zutaten": [
+        {
+          "menge": 8,
+          "einheit": "ml",
+          "name": "Sherryessig"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorrat": true,
+          "vorbereitung": "gewürfelt"
+        },
+        {
+          "menge": 4,
+          "einheit": "g",
+          "name": "Fleur de Sel",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Thymian",
+          "vorrat": true,
+          "vorbereitung": "Blättchen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Lose Fasern mit dem Kiritsuke entfernen.",
+          "timer": null,
+          "waehrend": 31,
+          "hinweis": "Große ganz lassen, kleine zu zweit."
+        },
+        {
+          "text": "Den Saft aus der Form in die Jus geben.",
+          "timer": null,
+          "waehrend": 31
+        },
+        {
+          "text": "Den Ofen auf **160 °C** Ober-/Unterhitze stellen.",
+          "timer": null,
+          "waehrend": 31
+        },
+        {
+          "text": "Die Bäckchen in der Form mit etwa **einem Drittel** der Jus übergießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ca. **15 Minuten** bei **160 °C** Ober-/Unterhitze erwärmen.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "Ziel: Kerntemperatur 65 °C"
+        },
+        {
+          "text": "Dabei alle **5 Minuten** mit Jus übergießen, bis die Bäckchen tief glänzen.",
+          "timer": null,
+          "waehrend": 36
+        },
+        {
+          "text": "Die restliche Jus kurz aufkochen und vom Herd nehmen.",
+          "timer": null,
+          "waehrend": 36
+        },
+        {
+          "text": "**8 ml** Sherryessig zugeben.",
+          "timer": null,
+          "waehrend": 36
+        },
+        {
+          "text": "**80 g** kalte Butter Würfel für Würfel einschwenken.",
+          "timer": null,
+          "waehrend": 36,
+          "hinweis": "Danach nicht mehr kochen lassen."
+        },
+        {
+          "text": "Bäckchen auf vorgewärmte Teller legen und mit Jus überziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit etwas Fleur de Sel und ein paar Thymianblättchen vollenden.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

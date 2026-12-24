@@ -1,0 +1,280 @@
+{
+  "id": "rotweinjus-sterne-niveau",
+  "titel": "Rotweinjus (Sterne-Niveau)",
+  "kurztitel": "Rotweinjus",
+  "untertitel": "Dunkle Grundsoße mit Portwein, mit Demi-Glace oder Kalbsfond",
+  "kategorie": "Soßen",
+  "merkmale": [
+    "einfrierbar",
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 35,
+    "gesamt": 50,
+    "amTag": 10
+  },
+  "bild": "bilder/rotweinjus-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Zwei Varianten: 2 Demi-Glace-Würfel mit Wasser oder 400 ml dunkler Kalbsfond. Nur eine davon nehmen.",
+    "Tiefdunkel und spiegelnd. Ergibt ca. 100 ml vor dem Montieren, also gut 50 ml pro Portion.",
+    "Verhältnis: 200 ml Wein auf 3 EL eingekocht, 120 ml Demi-Glace oder 400 ml Fond, am Ende 20 g Butter auf 100 ml Jus.",
+    "Würfel-Variante: in 20 Min. fertig, bindet sicher. Fond-Variante braucht gelierenden, ungesalzenen Fond (Schnellkochtopf).",
+    "Gekaufter gesalzener Fond wird beim Einkochen auf ein Viertel ungenießbar salzig.",
+    "Zu dünn trotz 100 ml: 2 g Stärke in 1 EL kaltem Portwein anrühren, 1 Min. mitkochen, erst danach Butter einmontieren.",
+    "Zu dick oder klebrig: 1–2 EL Wasser oder Fond einrühren.",
+    "Bitter oder spitz (zu weit reduziert, Wein zu tanninreich): 1 Prise Zucker und 10 g Butter mildern, ganz retten lässt es sich nicht.",
+    "Gebrochen (Fettaugen, zu heiß montiert): 1 EL kaltes Wasser zugeben und mit dem Stabmixer kurz aufmixen.",
+    "Passiert hält der Jus 3 Tage im Kühlschrank oder 3 Monate eingefroren. Butter, Essig und Salz erst kurz vor dem Servieren.",
+    "Warmhalten: ohne Butter bis 1 Stunde auf Stufe 1–2 zugedeckt. Mit Butter höchstens 15 Min. bei 60–70 °C.",
+    "Bratensatz nutzen: Fleischpfanne mit 2 EL Wasser lösen, durchs Sieb zum Jus geben. Auch den Fleischsaft vom Ruhen einrühren.",
+    "Portweinjus: 150 ml Portwein, 50 ml Rotwein. Schalottenjus: 1 Schalotte fein gewürfelt, in 10 g Butter geschmort, am Ende dazu.",
+    "Pfefferjus: 1 TL grob zerstoßenen schwarzen Pfeffer 2 Min. im fertigen Jus ziehen lassen.",
+    "Passt zu Rinderfilet, Entrecôte, Kalbsrücken, Lamm, Entenbrust, Reh und Ochsenbäckchen.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Steak_with_creamy_mash,_buttered_broccolini_and_red_wine_jus_-_main_course_for_the_ACM_national_conference_gala_dinner_(38105102096).jpg (CC BY-SA 2.0)"
+  ],
+  "geraete": [
+    "Sauteuse",
+    "feines Sieb"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "jus",
+      "name": "Jus",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 3,
+        "text": "bis 3 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "passiert, ohne Butter"
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 25,
+      "geraete": [
+        "Sauteuse",
+        "feines Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Schalotten",
+          "vorbereitung": "in feinen Scheiben"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 5,
+          "einheit": null,
+          "name": "Pfefferkörner, schwarz",
+          "vorbereitung": "angedrückt",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zweig",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorbereitung": "klein",
+          "skalierung": "fest",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Rotwein, trocken",
+          "vorbereitung": "kräftig, Spätburgunder oder Merlot"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Portwein, rot"
+        },
+        {
+          "menge": 120,
+          "einheit": "ml",
+          "name": "Demi-Glace",
+          "vorbereitung": "nur Würfel-Variante: 2 Würfel à 60 ml"
+        },
+        {
+          "menge": 80,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorbereitung": "nur Würfel-Variante",
+          "vorrat": true
+        },
+        {
+          "menge": 400,
+          "einheit": "ml",
+          "name": "Kalbsfond, dunkel",
+          "vorbereitung": "nur Fond-Variante, ungesalzen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**10 g** Butter in einer Sauteuse auf **Stufe 5** aufschäumen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schalotten mit Zucker **5–6 Minuten** weich und goldbraun schwitzen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Pfeffer, Thymian und Lorbeer zugeben, **30 Sekunden** mitschwitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Rotwein und Portwein ablöschen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**6–8 Minuten** auf **Stufe 7** auf ca. **3 EL** einkochen.",
+          "timer": 6,
+          "waehrend": null,
+          "hinweis": "Sirup, träge Blasen, Schalotten glänzen"
+        },
+        {
+          "text": "Nicht weiter einkochen, sonst wird die Reduktion bitter.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Würfel-Variante: Demi-Glace und **80 ml** Wasser auf **Stufe 6** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Würfel-Variante: in **6–8 Minuten** auf ca. **100 ml** einkochen.",
+          "timer": 6,
+          "waehrend": null
+        },
+        {
+          "text": "Fond-Variante: stattdessen **400 ml** Kalbsfond zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fond-Variante: **15–20 Minuten** auf **Stufe 7** auf ca. **100 ml** einkochen.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "Dabei Schaum abheben"
+        },
+        {
+          "text": "Nappe-Probe: Jus muss den Löffelrücken dunkel glänzend überziehen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Fingerstrich bleibt stehen"
+        },
+        {
+          "text": "Ein Tropfen auf kaltem Teller darf nicht wässrig verlaufen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Durch ein feines Sieb in einen kleinen Topf passieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schalotten mit einer Kelle kräftig ausdrücken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Es sollen ca. 100 ml sein"
+        }
+      ]
+    },
+    {
+      "id": "fertigstellen",
+      "name": "Fertigstellen",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorbereitung": "eiskalt, in Würfeln",
+          "vorrat": true
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Sherryessig"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Jus auf **Stufe 4** erhitzen, bis er gerade aufwallt.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 2** zurückschalten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**20 g** eiskalte Butter würfelweise einschwenken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bis der Jus spiegelnd glänzt"
+        },
+        {
+          "text": "Danach nicht mehr kochen, unter **80 °C** halten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Sonst trennt sich die Butter"
+        },
+        {
+          "text": "Mit Sherryessig tropfenweise und mit Salz abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Erst jetzt salzen"
+        }
+      ]
+    }
+  ]
+}

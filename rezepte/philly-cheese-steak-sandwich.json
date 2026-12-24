@@ -1,0 +1,164 @@
+{
+  "id": "philly-cheese-steak-sandwich",
+  "titel": "Philly Cheese Steak Sandwich",
+  "kurztitel": "Cheese Steak",
+  "untertitel": "mit Rindersteak, Provolone, Zwiebeln, Pilzen und Paprika",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 25,
+    "gesamt": 30,
+    "amTag": 30
+  },
+  "bild": "bilder/philly-cheese-steak-sandwich.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/2220831355433935/Philly-Cheese-Steak-Sandwich.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Statt Provolone geht auch dünn geschnittener Mozzarella.",
+    "Optional etwas Ketchup auf die Fleischmischung geben, bevor der Brötchendeckel daraufkommt."
+  ],
+  "geraete": [
+    "Edelstahlpfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "sandwich",
+      "name": "Cheese Steak",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "geraete": [
+        "Edelstahlpfanne"
+      ],
+      "zutaten": [
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "zum Braten"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "mittelgroß, in sehr dünne Scheiben"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Champignons",
+          "vorbereitung": "in dünne Scheiben"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Paprika, grün",
+          "vorbereitung": "groß, in dünne Streifen",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Knoblauch",
+          "vorbereitung": "in sehr feine Scheiben"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Rindersteak",
+          "vorbereitung": "in sehr dünne Scheiben"
+        },
+        {
+          "menge": 220,
+          "einheit": "g",
+          "name": "Provolone",
+          "vorbereitung": "dünn geschnitten"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Baguettebrötchen, groß",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Eine große Edelstahlpfanne auf **Stufe 5** erhitzen und das Öl hineingeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebeln, Champignons, Paprika ca. **8 Minuten** braten und leicht bräunen lassen.",
+          "timer": 8,
+          "waehrend": null,
+          "hinweis": "gelegentlich umrühren"
+        },
+        {
+          "text": "Die Baguettebrötchen längs durchschneiden und etwas aushöhlen.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "Knoblauch, Salz und Pfeffer zum Gemüse geben und **30 Sekunden** mitbraten.",
+          "timer": 0.5,
+          "waehrend": null
+        },
+        {
+          "text": "Alles auf eine Seite der Pfanne schieben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Steakscheiben auf die freie Fläche geben, höchstens **2 Minuten** braten.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Dann alles vermischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Mischung in der Pfanne in **2 Portionen** teilen und mit dem Käse belegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ist der Käse geschmolzen, je eine Portion auf eine Brötchenunterseite geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der Oberseite bedecken.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

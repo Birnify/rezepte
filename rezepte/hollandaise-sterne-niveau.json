@@ -1,0 +1,233 @@
+{
+  "id": "hollandaise-sterne-niveau",
+  "titel": "Hollandaise (Sterne-Niveau)",
+  "kurztitel": "Hollandaise",
+  "untertitel": "Luftige Buttersauce mit geklärter Butter und Weißweinreduktion",
+  "kategorie": "Soßen",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 35,
+    "amTag": 35
+  },
+  "bild": "bilder/hollandaise-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Luftig, stabil gebunden, mit klarer Säure. Geklärte Butter gibt eine dichtere, stabilere Sauce als ganze Butter.",
+    "Verhältnis: 2 Eigelb, 2 EL Reduktion, ca. 100 g geklärte Butter. Bei 4 Portionen dauert das Aufschlagen 1–2 Min. länger.",
+    "Temperaturen: Eigelbmasse 65–70 °C, niemals über 75 °C. Butter 50–55 °C. Fertige Sauce 50–60 °C.",
+    "Warmhalten: höchstens 45 Min. bei 55–60 °C, im Wasserbad neben dem Herd oder in vorgewärmter Thermoskanne.",
+    "Unter 45 °C wird die Sauce dick und fest, über 65 °C bricht sie. Reste nicht aufbewahren und nicht aufwärmen (rohes Eigelb).",
+    "Gebrochen (ölig, grießig): 1 EL kaltes Wasser in saubere Schüssel, Sauce esslöffelweise kräftig einschlagen.",
+    "Hilft das nicht: 1 Eigelb mit 1 EL Wasser im Wasserbad auf 65 °C aufschlagen, gebrochene Sauce wie Butter langsam einarbeiten.",
+    "Zu kalt, dick oder fest: Schüssel kurz zurück aufs Wasserbad und 1 TL warmes Wasser einschlagen.",
+    "Gestocktes Eigelb (Flöckchen wie Rührei): über 75 °C erhitzt. Nicht zu retten, neu beginnen.",
+    "Dünn, bindet nicht: Eigelbmasse zu kurz oder zu kalt aufgeschlagen oder Butter zu schnell zugegeben.",
+    "Béarnaise: Estragonessig statt Weißweinessig und Stiele von 3 Zweigen Estragon mitkochen.",
+    "Béarnaise: am Ende 1 EL Estragon und 1 TL Kerbel, fein geschnitten, einrühren, Zitronensaft weglassen. Zu Steak, Entrecôte, Lamm.",
+    "Mousseline: 50 ml Sahne halbsteif schlagen und kurz vor dem Servieren unterheben. Zu Spargel und pochiertem Fisch.",
+    "Maltaise: 50 ml Blutorangensaft auf 1 EL einkochen, mit 0,5 TL Blutorangenschale statt Zitronensaft einrühren. Zu Spargel.",
+    "Passt zu Spargel, Eiern Benedict, pochiertem Fisch, Artischocken und Brokkoli.",
+    "Bild: https://commons.wikimedia.org/wiki/File:21_05_01_Daniela_Kloth_Spargel_MG_0720.jpg (GFDL 1.2)"
+  ],
+  "geraete": [
+    "Metallschüssel",
+    "Schneebesen",
+    "feines Sieb",
+    "Küchenthermometer"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "hollandaise",
+      "name": "Hollandaise",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "Metallschüssel",
+        "Schneebesen",
+        "feines Sieb",
+        "Küchenthermometer"
+      ],
+      "zutaten": [
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Schalotten",
+          "vorbereitung": "fein gewürfelt"
+        },
+        {
+          "menge": 5,
+          "einheit": null,
+          "name": "Pfefferkörner, weiß",
+          "vorbereitung": "angedrückt",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Weißwein, trocken"
+        },
+        {
+          "menge": 20,
+          "einheit": "ml",
+          "name": "Weißweinessig"
+        },
+        {
+          "menge": 30,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Eigelb",
+          "vorbereitung": "Größe M, zimmerwarm",
+          "skalierung": "ganz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zitronensaft"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Cayennepfeffer"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**125 g** Butter auf **Stufe 3** schmelzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**6–8 Minuten** leise köcheln, bis das Knistern nachlässt.",
+          "timer": 6,
+          "waehrend": null,
+          "hinweis": "Molke liegt unten, Fett ist goldklar"
+        },
+        {
+          "text": "Schaum abschöpfen und das klare Fett vom Satz abgießen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Ergibt ca. 100 g"
+        },
+        {
+          "text": "Geklärte Butter auf **50–55 °C** abkühlen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schalotte, Pfeffer, Wein, Essig und Wasser in **4–5 Minuten** auf **Stufe 6** einkochen.",
+          "timer": 4,
+          "waehrend": 1,
+          "hinweis": "Auf 2 EL (30 ml) einkochen"
+        },
+        {
+          "text": "Durch ein feines Sieb in eine Metallschüssel gießen, Schalotten gut ausdrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Reduktion **2 Minuten** abkühlen lassen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Topf **3 cm** hoch mit Wasser füllen und auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Die Schüssel muss sicher sitzen"
+        },
+        {
+          "text": "Auf **Stufe 3** zurückschalten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nur dampfen, Schüssel ohne Wasserkontakt"
+        },
+        {
+          "text": "Eigelbe mit 1 Prise Salz zur Reduktion geben und sofort verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf dem Wasserbad **3–4 Minuten** in Achterbewegungen auf **65–70 °C** aufschlagen.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Achtung: nie über 75 °C, stockt"
+        },
+        {
+          "text": "Fertig: hell, dickschaumig, dreifaches Volumen, Band bleibt **2–3 Sekunden**.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Besenspur zeigt kurz den Boden"
+        },
+        {
+          "text": "Wird der Rand zu heiß, Schüssel kurz abheben und weiterschlagen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schüssel vom Wasserbad nehmen und auf ein feuchtes Tuch stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**50–55 °C** warme Butter unter Schlagen erst tropfenweise einarbeiten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Dann im dünnen Strahl einschlagen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Erst nachgießen, wenn aufgenommen"
+        },
+        {
+          "text": "Mit Zitronensaft, Cayennepfeffer und Salz abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Dick, glatt, wie flüssige Mayonnaise"
+        },
+        {
+          "text": "Ist die Sauce zu fest, **1 TL** warmes Wasser einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sofort servieren oder warm halten.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

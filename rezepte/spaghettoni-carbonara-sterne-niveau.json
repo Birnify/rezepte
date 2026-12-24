@@ -1,0 +1,270 @@
+{
+  "id": "spaghettoni-carbonara-sterne-niveau",
+  "titel": "Spaghettoni Carbonara",
+  "kurztitel": "Spaghettoni Carbonara",
+  "untertitel": "mit Guanciale, Pecorino Romano und geröstetem Pfeffer",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 45,
+    "amTag": 45
+  },
+  "bild": "bilder/spaghettoni-carbonara-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Klassische Carbonara ohne Sahne, Knoblauch und Zwiebel.",
+    "Getrocknete, bronzegezogene Pasta hält die Sauce besser als frische Eiernudeln und bleibt bissfester.",
+    "Guanciale (Schweinebacke) gibt es beim italienischen Feinkosthändler oder online.",
+    "Ersatz: 120 g Pancetta am Stück, magerer und milder, die Carbonara wird etwas weniger reichhaltig.",
+    "Das Ei wird nur ca. 63–65 °C warm, deshalb nur sehr frische Eier verwenden.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Autentica_Carbonara.jpg (CC BY-SA 4.0)"
+  ],
+  "geraete": [
+    "Mörser",
+    "feine Reibe",
+    "Edelstahlpfanne",
+    "Metallschüssel",
+    "Thermometer",
+    "Fleischgabel"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "carbonara",
+      "name": "Carbonara",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 40,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 120,
+          "einheit": "g",
+          "name": "Guanciale",
+          "vorbereitung": "ohne Schwarte, 1 cm dicke Stäbchen"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Pecorino Romano DOP",
+          "vorbereitung": "sehr fein gerieben"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pecorino Romano DOP",
+          "vorbereitung": "etwas zum Servieren"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Parmigiano Reggiano",
+          "vorbereitung": "24 Monate, sehr fein gerieben"
+        },
+        {
+          "menge": 4,
+          "einheit": null,
+          "name": "Eigelb, Größe L",
+          "vorrat": true,
+          "vorbereitung": "sehr frisch",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei",
+          "vorrat": true,
+          "vorbereitung": "Größe L",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Pfefferkörner, schwarz",
+          "vorbereitung": "z. B. Tellicherry"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Spaghettoni",
+          "vorbereitung": "oder Spaghetti, bronzegezogen"
+        },
+        {
+          "menge": 2,
+          "einheit": "l",
+          "name": "Wasser",
+          "vorrat": true,
+          "vorbereitung": "für die Pasta"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "grobes"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Guanciale von der Schwarte befreien und in **1 cm** dicke Stäbchen schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**60 g** Pecorino und **20 g** Parmigiano fein reiben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "schmilzt dann ohne Klümpchen"
+        },
+        {
+          "text": "Die Eier trennen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwei tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Pfefferkörner trocken in der Pfanne **1:30 Minuten** auf **Stufe 5** rösten.",
+          "timer": 1.5,
+          "waehrend": null,
+          "hinweis": "bis sie duften"
+        },
+        {
+          "text": "Sofort herausnehmen und im Mörser grob zerstoßen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2 l** Wasser mit **15 g** grobem Salz auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "wenig Wasser: stärkereicher"
+        },
+        {
+          "text": "Guanciale in eine kalte Edelstahlpfanne geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ca. **12 Minuten** auf **Stufe 4** auslassen, gelegentlich wenden.",
+          "timer": 12,
+          "waehrend": null,
+          "hinweis": "goldbraun, außen knusprig"
+        },
+        {
+          "text": "Ein Drittel der knusprigsten Stücke zur Garnitur auf Küchenpapier legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Herd aus, die Hälfte des Pfeffers ins heiße Fett geben und ziehen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Eigelbe, das ganze Ei und den Großteil des Pecorino in die Metallschüssel geben.",
+          "timer": null,
+          "waehrend": 8
+        },
+        {
+          "text": "Parmigiano, restlichen Pfeffer und **1 EL** Guanciale-Fett dazugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Alles zu einer dicken, glatten Paste verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Pasta ins sprudelnde Wasser geben, **2 Minuten** kürzer als auf der Packung kochen.",
+          "timer": 9,
+          "waehrend": null,
+          "hinweis": "Richtwert ca. 9 Minuten"
+        },
+        {
+          "text": "**2–3 EL** heißes Nudelwasser nach und nach in die Eiercreme rühren.",
+          "timer": null,
+          "waehrend": 14,
+          "hinweis": "glänzend, wie dicke Sahne"
+        },
+        {
+          "text": "Pasta mit der Zange direkt in die Guanciale-Pfanne heben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Eine kleine Kelle Nudelwasser dazugeben, Topf auf **Stufe 3** stehen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1–2 Minuten** auf **Stufe 6** schwenken, bis das Wasser fast eingekocht ist.",
+          "timer": 1,
+          "waehrend": null,
+          "hinweis": "Pasta al dente, Fett glänzt"
+        },
+        {
+          "text": "Pfanne vom Herd nehmen und **30 Sekunden** abkühlen lassen.",
+          "timer": 0.5,
+          "waehrend": null
+        },
+        {
+          "text": "Alles in die Schüssel mit der Eiercreme geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Schüssel auf den Topf mit dem dampfenden Nudelwasser setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ca. **2 Minuten** ununterbrochen kräftig schwenken, bis die Sauce cremig haftet.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Mit dem Thermometer messen: **62–65 °C** ist perfekt.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: ab ca. 70 °C stockt das Ei"
+        },
+        {
+          "text": "Ist die Sauce zu dick, löffelweise Nudelwasser zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Gabel oder Zange hohe Nester auf die warmen Teller drehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Restliche Sauce darübergeben und die knusprigen Guanciale-Stücke aufsetzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit etwas Pecorino und einem Hauch Pfeffer vollenden, sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

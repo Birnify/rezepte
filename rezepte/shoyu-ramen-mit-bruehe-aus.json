@@ -1,0 +1,588 @@
+{
+  "id": "shoyu-ramen-mit-bruehe-aus",
+  "titel": "Shoyu-Ramen mit Brühe aus dem Schnellkochtopf",
+  "kurztitel": "Shoyu-Ramen",
+  "untertitel": "mit Chashu, marinierten Eiern und Aromaöl, Brühe aus dem Schnellkochtopf",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 150,
+    "gesamt": 540,
+    "amTag": 45
+  },
+  "bild": "bilder/shoyu-ramen-mit-bruehe-aus.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Brühe, Tare und Chashu reichen für 4 Schalen (ca. 1,6 l, 150 ml); für 4 Esser nur Eier, Nudeln und Toppings verdoppeln.",
+    "Brühe bleibt ungesalzen, 35 ml Tare auf 350 ml ergeben ca. 1 % Salz. Milder: erst 30 ml probieren.",
+    "Topf: ca. 3,6 l von 4 l. Schäumt die Brühe stark, gründlich abschäumen, im Zweifel 200–300 ml Wasser weniger.",
+    "Länger als 50 Minuten unter Druck zerfällt die Bauchrolle und lässt sich nicht schneiden.",
+    "Schweinefuß gibt Gelatine; beim Metzger vorbestellen. Ersatz: 400 g Hähnchenflügel mehr, Brühe wird dünner.",
+    "Klassisch 5 g Katsuobushi (Thunfischflocken) in der Tare, hier Shiitake. Kombu nie kochen: schleimig und bitter.",
+    "Eier: Größe M 6,5 Min., L 7 Min.; wachsweicher Dotter. Länger als 12 Std. im Sud werden sie salzig und fest.",
+    "Nudeln frisch aus dem Asia-Laden (130 g je Schale), getrocknet 80 g. Selbstgemachte: Kansui, ca. 38 % Wasser.",
+    "Brühe 3 Tage gekühlt, 3 Monate gefroren (350 ml). Tare 4 Wochen. Chashu im Sud 4 Tage, in Scheiben 2 Monate gefroren.",
+    "Sud einmal aufkochen für eine zweite Runde Eier. Toppings: Menma (20 g je Schale), Sesam, Chiliöl.",
+    "Fehlt Fett (unter 40 g), mit neutralem Öl auffüllen. Schale heiß, alles bereit, bevor die Nudeln ins Wasser gehen.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg (CC BY-SA 4.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Schnellkochtopf",
+    "Küchengarn",
+    "Passiertuch",
+    "feines Sieb",
+    "Fetttrennkanne",
+    "Gefrierbeutel",
+    "Edelstahlpfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "bruehe",
+      "name": "Brühe und Bauchrolle",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "abgedeckt kalt stellen"
+      },
+      "arbeit": 50,
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "geraete": [
+        "Schnellkochtopf",
+        "Küchengarn",
+        "Passiertuch",
+        "feines Sieb",
+        "Fetttrennkanne"
+      ],
+      "zutaten": [
+        {
+          "menge": 800,
+          "einheit": "g",
+          "name": "Hähnchenflügel",
+          "vorbereitung": "in den Gelenken geteilt"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Schweinefuß",
+          "vorbereitung": "Spitzbein, in Scheiben gesägt"
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Schweinebauch",
+          "vorbereitung": "ohne Schwarte und Knochen, flach"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "halbiert"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Ingwer",
+          "vorbereitung": "in Scheiben"
+        },
+        {
+          "menge": 4,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "angedrückt"
+        },
+        {
+          "menge": 4,
+          "einheit": null,
+          "name": "Frühlingszwiebeln",
+          "vorbereitung": "das Grün; Weißes fürs Aromaöl",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1.8,
+          "einheit": "l",
+          "name": "Wasser, kalt",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Flügel und Schweinefuß im großen Topf mit kaltem Wasser bedecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 9** aufkochen und **3 Minuten** kochen.",
+          "timer": 3,
+          "waehrend": null
+        },
+        {
+          "text": "Den Schweinebauch von der langen Seite her straff aufrollen.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "Mit Küchengarn im Abstand von **2 cm** fest binden.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "Abgießen und kalt abspülen, bis kein geronnenes Eiweiß mehr anhaftet.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "das hält die Brühe klar"
+        },
+        {
+          "text": "Flügel, Schweinefuß und Bauchrolle in den Schnellkochtopf legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebel, Ingwer, Knoblauch und Frühlingszwiebelgrün zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1,8 l** kaltes Wasser angießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Höchstens bis zur **Zwei-Drittel-Markierung** (4 l) füllen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "sonst etwas Wasser abnehmen"
+        },
+        {
+          "text": "Offen auf **Stufe 8** aufkochen und **5 Minuten** Schaum abschöpfen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**50 Minuten** auf **Stufe 5** auf Ring 2 halten.",
+          "timer": 50,
+          "waehrend": null,
+          "hinweis": "Achtung: Druck"
+        },
+        {
+          "text": "Herd aus und den Druck in ca. **25 Minuten** von selbst abbauen lassen.",
+          "timer": 25,
+          "waehrend": null,
+          "hinweis": "nicht abdampfen, sonst trüb"
+        },
+        {
+          "text": "Die Bauchrolle vorsichtig aus dem Topf heben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brühe durch ein Sieb mit feuchtem Passiertuch schöpfen, nicht ausdrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Portionsweise in die Fetttrennkanne füllen, **5 Minuten** absetzen lassen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Fettfrei abgießen, Fett auffangen und **40 g** abwiegen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "es bleiben ca. 1,6 l Brühe"
+        }
+      ]
+    },
+    {
+      "id": "tare",
+      "name": "Tare",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "hält gekühlt 4 Wochen"
+      },
+      "arbeit": 10,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "feines Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 40,
+          "einheit": "ml",
+          "name": "Sake"
+        },
+        {
+          "menge": 40,
+          "einheit": "ml",
+          "name": "Mirin"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Sojasauce, japanisch"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Zucker, braun"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Kombu"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Shiitake, getrocknet"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Sake und Mirin auf **Stufe 7** aufkochen und **1 Minute** kochen.",
+          "timer": 1,
+          "waehrend": 11
+        },
+        {
+          "text": "Sojasauce, braunen Zucker, Kombu und Shiitake zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**10 Minuten** auf **Stufe 2** ziehen lassen, ca. **80 °C**.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Achtung: nicht kochen"
+        },
+        {
+          "text": "Vom Herd durch ein feines Sieb gießen und die Shiitake ausdrücken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "ergibt ca. 150 ml"
+        }
+      ]
+    },
+    {
+      "id": "chashu",
+      "name": "Chashu und Eier",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "im Sud, mind. 4 Std., einmal wenden"
+      },
+      "arbeit": 35,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "Gefrierbeutel"
+      ],
+      "zutaten": [
+        {
+          "menge": 60,
+          "einheit": "ml",
+          "name": "Sojasauce, japanisch"
+        },
+        {
+          "menge": 40,
+          "einheit": "ml",
+          "name": "Mirin"
+        },
+        {
+          "menge": 40,
+          "einheit": "ml",
+          "name": "Sake"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Brühe, selbst gekocht",
+          "vorrat": true,
+          "vorbereitung": "aus dem Baustein Brühe"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Ei, Größe M",
+          "vorrat": true,
+          "vorbereitung": "kühlschrankkalt",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Sojasauce, Mirin, Sake, Zucker und **100 ml** Brühe aufkochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Topf, in den die Rolle knapp passt"
+        },
+        {
+          "text": "Die Rolle **10 Minuten** auf **Stufe 4** köcheln, alle 2 Minuten wenden.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "bis rundum dunkel glasiert"
+        },
+        {
+          "text": "Den Topf mit Rolle und Sud ins Eiswasserbad stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In **20–30 Minuten** auf unter **30 °C** abkühlen, zweimal wenden.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "Wasser in einem kleinen Topf auf **Stufe 9** sprudelnd aufkochen.",
+          "timer": null,
+          "waehrend": 24
+        },
+        {
+          "text": "Die **2** kalten Eier mit einem Löffel einlegen.",
+          "timer": null,
+          "waehrend": 24
+        },
+        {
+          "text": "Genau **6,5 Minuten** auf **Stufe 7** kochen.",
+          "timer": 6.5,
+          "waehrend": null
+        },
+        {
+          "text": "Sofort in Eiswasser legen und mindestens **5 Minuten** darin lassen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Die Eier erst direkt vor dem Einlegen unter Wasser vorsichtig schälen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Rolle mit Sud und Eier in einen Gefrierbeutel geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Luft herausdrücken und verschließen, sofort kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mindestens **4 Stunden**, besser über Nacht, ziehen lassen und einmal wenden.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "aromaoel",
+      "name": "Aromaöl",
+      "farbe": "#177E7E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 15,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "feines Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Brühefett, abgeschöpft",
+          "vorrat": true,
+          "vorbereitung": "aus dem Baustein Brühe"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Frühlingszwiebeln",
+          "vorbereitung": "Weißes der 4 aus der Brühe, 2 cm"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "in Scheiben"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Ingwer",
+          "vorbereitung": "in Scheiben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Fett, Frühlingszwiebelweiß, Knoblauch und Ingwer in einen kleinen Topf geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**8–10 Minuten** auf **Stufe 3** erhitzen, bis alles goldbraun ist.",
+          "timer": 8,
+          "waehrend": null
+        },
+        {
+          "text": "Durch ein feines Sieb gießen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Schalen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 40,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "Edelstahlpfanne"
+      ],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "zum Anrösten"
+        },
+        {
+          "menge": 260,
+          "einheit": "g",
+          "name": "Ramen-Nudeln, frisch"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Frühlingszwiebeln",
+          "vorbereitung": "in feinen Ringen",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": "Blatt",
+          "name": "Nori",
+          "vorbereitung": "halbiert"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**700 ml** Brühe auf **Stufe 7** aufkochen, zugedeckt auf **Stufe 2** heiß halten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Einen großen Topf Wasser ohne Salz auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwei Schalen mit kochendem Wasser füllen und vorwärmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Küchengarn entfernen und **6 Scheiben** von **5 mm** abschneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Scheiben mit **1 TL** Öl je Seite **30–40 Sekunden** auf **Stufe 6** anrösten.",
+          "timer": 0.5,
+          "waehrend": null,
+          "hinweis": "bis die Ränder bräunen"
+        },
+        {
+          "text": "Die Eier längs halbieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Nudeln nach Packungsangabe garen, meist **1,5–2 Minuten**.",
+          "timer": 1.5,
+          "waehrend": null
+        },
+        {
+          "text": "Die Schalen ausgießen.",
+          "timer": null,
+          "waehrend": 42
+        },
+        {
+          "text": "Je Schale **35 ml** Tare (2,5 EL) und **1 EL** Aromaöl hineingeben.",
+          "timer": null,
+          "waehrend": 42
+        },
+        {
+          "text": "Die Nudeln im Sieb kräftig abschütteln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je **350 ml** kochend heiße Brühe aufgießen und umrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nudeln in die Schalen heben, einmal anheben und zu einem Strang falten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je **3 Scheiben** Chashu und **2** Eihälften auflegen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Chashu an den Rand, Schnittfläche oben"
+        },
+        {
+          "text": "Frühlingszwiebelringe und ein halbes Blatt Nori auflegen, sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

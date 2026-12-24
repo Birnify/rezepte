@@ -1,0 +1,399 @@
+{
+  "id": "mantu-afghanische-teigtaschen",
+  "titel": "Mantu – afghanische Teigtaschen",
+  "kurztitel": "Mantu",
+  "untertitel": "gedämpft, mit Tomatensauce und Joghurtsauce",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 78,
+    "gesamt": 120,
+    "amTag": 120
+  },
+  "bild": "bilder/mantu-afghanische-teigtaschen.jpg",
+  "quelle": "",
+  "notizen": [
+    "Statt selbst gemachtem Teig können fertige Wan-Tan-Blätter verwendet werden."
+  ],
+  "geraete": [
+    "Nudelmaschine",
+    "Dämpfeinsatz"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "teig",
+      "name": "Teig",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 12,
+      "zutaten": [
+        {
+          "menge": 180,
+          "einheit": "g",
+          "name": "Mehl",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "Pflanzenöl"
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true,
+          "vorbereitung": "nach und nach, evtl. nicht alles"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Mehl, Salz und Öl mischen und das Wasser nach und nach zugeben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Evtl. wird nicht alles gebraucht."
+        },
+        {
+          "text": "**6–7 Minuten** von Hand oder mit der Küchenmaschine elastisch und fest kneten.",
+          "timer": 6,
+          "waehrend": null
+        },
+        {
+          "text": "Abgedeckt ruhen lassen, bis Sauce und Füllung fertig sind.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "tomatensauce",
+      "name": "Tomatensauce",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 8,
+      "zutaten": [
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "Pflanzenöl"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "fein gewürfelt"
+        },
+        {
+          "menge": 115,
+          "einheit": "g",
+          "name": "Tomaten, passiert"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Knoblauchpulver"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Weißweinessig"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Zwiebel fein würfeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Öl in einem kleinen Topf auf **Stufe 5** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Zwiebelwürfel **2 Minuten** anbraten.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Passierte Tomaten, Knoblauchpulver und Pfeffer einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5 Minuten** auf **Stufe 3** köcheln lassen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Essig unterrühren und weitere **2 Minuten** kochen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz abschmecken und beiseitestellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "fuellung",
+      "name": "Fleischfüllung",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 225,
+          "einheit": "g",
+          "name": "Hackfleisch",
+          "vorbereitung": "Lamm oder Rind, roh"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "sehr fein gewürfelt"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Chili, grün, scharf",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Koriander, gemahlen"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Kreuzkümmel, gemahlen"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Zwiebeln sehr fein würfeln, die Chili fein hacken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Hackfleisch mit Zwiebeln, Chili, Salz und Gewürzen in eine Schüssel geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mehrere Minuten sehr gründlich kneten, bis alles gleichmäßig verbunden ist.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "joghurtsauce",
+      "name": "Joghurtsauce",
+      "farbe": "#177E7E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 3,
+      "zutaten": [
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Naturjoghurt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Knoblauch",
+          "vorbereitung": "gehackt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Minze, getrocknet"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Joghurt mit gehacktem Knoblauch, Salz und getrockneter Minze verrühren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Falten und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 45,
+      "geraete": [
+        "Nudelmaschine",
+        "Dämpfeinsatz"
+      ],
+      "zutaten": [
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Koriander, frisch"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Den Teig in **2 Portionen** teilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Jede Portion mit der Nudelmaschine zu einer großen, sehr dünnen Platte ausrollen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Teig beinahe durchsichtig"
+        },
+        {
+          "text": "Die Platten in gleichmäßige Quadrate schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je einen Löffel Füllung mittig auf ein Quadrat setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Gegenüberliegende Ecken über der Füllung zusammenführen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Kanten fest zusammendrücken, sodass kleine, geschlossene Päckchen entstehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Einen Dämpfeinsatz leicht einfetten und die Teigtaschen hineinsetzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Wasser im Topf auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30–35 Minuten** zugedeckt auf **Stufe 5** über Dampf garen.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Die Tomatensauce kurz vor dem Servieren auf **Stufe 3** wieder erwärmen.",
+          "timer": null,
+          "waehrend": 22
+        },
+        {
+          "text": "Einen großen Teller dünn mit Joghurtsauce bestreichen, Mantu darauflegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit warmer Tomatensauce und weiterer Joghurtsauce übergießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit frischem Koriander garnieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

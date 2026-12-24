@@ -1,0 +1,210 @@
+{
+  "id": "mayonnaise-sterne-niveau",
+  "titel": "Mayonnaise (Sterne-Niveau)",
+  "kurztitel": "Mayonnaise",
+  "untertitel": "Mit dem Stabmixer oder von Hand, mit Dijon-Senf",
+  "kategorie": "Soßen",
+  "merkmale": [],
+  "portionen": 1,
+  "zeiten": {
+    "arbeit": 15,
+    "gesamt": 110,
+    "amTag": 110
+  },
+  "bild": "bilder/mayonnaise-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 250 g",
+    "Zwei Varianten: Stabmixer (1 ganzes Ei) oder von Hand (2 Eigelb, 1 TL Wasser). Zutaten nur für die gewählte Variante nehmen.",
+    "Stabmixer: in 1 Minute, etwas leichter und heller. Von Hand: gelber, dichter und reicher.",
+    "Verhältnis: 180 g Öl auf 1 Ei oder 2 Eigelb, 13 g Säure, 10 g Senf, 3 g Salz (ca. 1,2 %). Salz in der Säure lösen, nicht im Öl.",
+    "Rohes Ei: nur sehr frische Eier (Legedatum höchstens 10 Tage alt) und saubere Geräte, durchgehend bei höchstens 4 °C lagern.",
+    "Am selben Tag verbrauchen, höchstens 24 Stunden bei höchstens 4 °C. Nicht einfrieren, höchstens 1 Stunde bei Raumtemperatur.",
+    "Nicht geeignet für Schwangere, Kleinkinder, Ältere und Menschen mit geschwächtem Immunsystem.",
+    "Gerinnt (dünn, ölig, grießig): 1 Eigelb mit 1 TL Senf verrühren, geronnene Masse wie Öl erst tropfenweise, dann im Strahl einschlagen.",
+    "Zu fest: 1–2 TL kaltes Wasser einrühren. Zu dünn (Stabmixer): Becher zu breit oder Mixer zu früh angehoben.",
+    "Olivenöl nicht mit dem Stabmixer, es wird bitter. Höchstens 40 g neutrales Öl ersetzen, am Ende von Hand einrühren.",
+    "Aioli: 1 kleine Knoblauchzehe mit dem Salz im Mörser zu Paste reiben und mit dem Senf zugeben.",
+    "Remoulade: 125 g Mayonnaise, je 20 g Cornichons und Kapern gehackt, 1 hartes Ei, 1 TL Dijon-Senf.",
+    "Remoulade: dazu je 1 EL Petersilie, Schnittlauch und Estragon, fein geschnitten.",
+    "Leichter für Salate: 125 g Mayonnaise mit 60 g Joghurt oder Crème fraîche und 1 TL Zitronensaft verrühren.",
+    "Anrichten: kalt im Spritzbeutel als Tupfen oder als Nocke mit heißem Löffel.",
+    "Passt zu Pommes frites, kaltem Braten, Eiern, Krustentieren, Spargel und Burgern.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Mayonnaise_(1).jpg (CC BY 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Stabmixer",
+    "hoher schmaler Becher",
+    "Schneebesen",
+    "Schraubglas"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "mayonnaise",
+      "name": "Mayonnaise",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Stabmixer",
+        "hoher schmaler Becher",
+        "Schneebesen",
+        "Schraubglas"
+      ],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei, Größe M",
+          "vorbereitung": "nur Stabmixer; sehr frisch, zimmerwarm",
+          "skalierung": "ganz",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Eigelb",
+          "vorbereitung": "nur von Hand; Größe M, sehr frisch",
+          "skalierung": "ganz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Wasser",
+          "vorbereitung": "nur von Hand",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Dijon-Senf"
+        },
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 8,
+          "einheit": "g",
+          "name": "Zitronensaft"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Weißweinessig"
+        },
+        {
+          "menge": 180,
+          "einheit": "g",
+          "name": "Öl, neutral",
+          "vorbereitung": "z. B. Raps oder Sonnenblume, zimmerwarm",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Cayennepfeffer"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Alle Zutaten **1 Stunde** vorher aus dem Kühlschrank nehmen.",
+          "timer": 60,
+          "waehrend": null,
+          "hinweis": "Ei, Senf, Öl gleich warm, ca. 20 °C"
+        },
+        {
+          "text": "Stabmixer: **3 g** Salz in **8 g** Zitronensaft und Essig im Becher lösen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Becher kaum breiter als der Mixfuß"
+        },
+        {
+          "text": "Stabmixer: 1 ganzes Ei und Senf zugeben, Eigelb nicht verletzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Stabmixer: **180 g** Öl darübergießen und **30 Sekunden** stehen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bis das Öl sich oben abgesetzt hat"
+        },
+        {
+          "text": "Stabmixer bis zum Boden über das Eigelb setzen, höchste Stufe.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**10–15 Sekunden** am Boden halten, ohne zu bewegen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Dicke weiße Emulsion steigt auf"
+        },
+        {
+          "text": "Dann in ca. **15 Sekunden** hochziehen und kippen, bis alles Öl drin ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Von Hand: feuchtes Tuch unter eine runde Schüssel legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Von Hand: 2 Eigelb, Wasser, Senf, Salz, **4 g** Zitronensaft, Essig verrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "30 Sekunden mit dem Schneebesen"
+        },
+        {
+          "text": "Von Hand: **30 g** Öl tropfenweise einschlagen, bis die Masse andickt.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Von Hand: **150 g** Öl in bleistiftdünnem Strahl einschlagen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Dauert 5–6 Minuten"
+        },
+        {
+          "text": "Von Hand: restliche **4 g** Zitronensaft unterrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit 1 Prise Cayenne und bei Bedarf Zitronensaft und Salz abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Dick, glänzend, steht am Löffel"
+        },
+        {
+          "text": "In ein sauberes Schraubglas füllen und sofort kalt stellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: rohes Ei, max. 4 °C"
+        },
+        {
+          "text": "Vor dem Servieren **30 Minuten** durchziehen lassen.",
+          "timer": 30,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

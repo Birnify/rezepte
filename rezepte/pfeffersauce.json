@@ -1,0 +1,188 @@
+{
+  "id": "pfeffersauce",
+  "titel": "Pfeffersauce",
+  "kurztitel": "Pfeffersauce",
+  "untertitel": "Mit Rotwein und grünem Pfeffer aus dem Bratensatz der Steakpfanne",
+  "kategorie": "Soßen",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 20,
+    "gesamt": 35,
+    "amTag": 35
+  },
+  "bild": "bilder/pfeffersauce.jpg",
+  "quelle": "https://die-frau-am-grill.de/pfeffersauce-rezept/",
+  "notizen": [
+    "Die Sauce entsteht im Bratensatz der Steakpfanne, während die Steaks im Backofen auf Kerntemperatur ziehen.",
+    "Statt Butter geht Butterschmalz, statt Rinderfond Kalbsfond oder Rinderbrühe, statt der halben Zwiebel 1–2 Schalotten."
+  ],
+  "geraete": [
+    "Steakpfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "pfeffersauce",
+      "name": "Pfeffersauce",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "Steakpfanne"
+      ],
+      "zutaten": [
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zwiebel",
+          "vorbereitung": "fein gewürfelt"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "klein, fein gehackt"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Mehl",
+          "vorbereitung": "Weizenmehl",
+          "vorrat": true
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Rotwein"
+        },
+        {
+          "menge": 300,
+          "einheit": "ml",
+          "name": "Rinderfond"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zweig",
+          "name": "Rosmarin",
+          "vorbereitung": "klein",
+          "skalierung": "fest"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zweig",
+          "name": "Thymian",
+          "vorbereitung": "klein",
+          "skalierung": "fest",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "skalierung": "fest",
+          "vorrat": true
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Pfefferkörner, grün",
+          "vorbereitung": "eingelegt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Butter in der ungereinigten Steakpfanne auf **Stufe 5** zergehen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebelwürfel und Knoblauch zugeben und kurz anschwitzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bis es duftet"
+        },
+        {
+          "text": "Tomatenmark unterrühren und anrösten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mehl darüberstäuben und ebenfalls etwas anrösten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter Rühren mit dem Rotwein ablöschen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit dem Rinderfond aufgießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Rosmarin, Thymian, Lorbeerblatt und grüne Pfefferkörner zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**15–20 Minuten** auf **Stufe 3** köcheln lassen.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "Bis die Sauce sämig ist"
+        },
+        {
+          "text": "Mit Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Rosmarin, Thymian und Lorbeerblatt entfernen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zu den fertig gegarten Steaks servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

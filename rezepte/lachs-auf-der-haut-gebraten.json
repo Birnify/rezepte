@@ -1,0 +1,383 @@
+{
+  "id": "lachs-auf-der-haut-gebraten",
+  "titel": "Lachs auf der Haut gebraten mit Beurre blanc und Lauch (Sterne-Niveau)",
+  "kurztitel": "Hautlachs",
+  "untertitel": "mit Beurre blanc und glasiertem Lauch",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 50,
+    "gesamt": 50,
+    "amTag": 50
+  },
+  "bild": "bilder/lachs-auf-der-haut-gebraten.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Glasig gebratener Lachs mit krosser Haut, säuerlich-frischer Buttersauce und mildem Lauch.",
+    "Die Beurre blanc ist hier eine kleinere Menge des Grundrezepts Beurre blanc (Sterne-Niveau).",
+    "Dort stehen Temperaturfenster, Rettung bei gebrochener Sauce und Varianten ausführlich.",
+    "Krosse Haut: trocken, in den ersten 20 Sekunden andrücken, Geduld. Fertig löst sie sich von selbst.",
+    "Die beschichtete Pfanne nicht über Stufe 5–6 erhitzen; Stufe 5 reicht, der Lachs liegt meist auf der Haut.",
+    "Kerntemperatur: 46–48 °C glasig und saftig, 52 °C durchgegart, über 55 °C tritt Eiweiß aus, er wird trocken.",
+    "Sehr frische Ware kaufen, am selben Tag verarbeiten. Mittelstücke sind gleich dick, Schwanzstücke 2 Min. kürzer.",
+    "Beurre blanc höchstens 30 Min. bei 50–55 °C warm halten, z. B. in vorgewärmter Thermoskanne. Nicht aufkochen.",
+    "Voller im Geschmack: 80 ml Fischfond mit Wein und Essig einkochen (siehe Fischfond).",
+    "Statt Lauch: 250 g jungen Blattspinat mit 10 g Butter, 1 Prise Salz 1–2 Min. auf Stufe 6 zusammenfallen lassen.",
+    "Den Spinat gut abtropfen. Dazu passen Kartoffelpüree oder kleine Pellkartoffeln.",
+    "Bild: https://commons.wikimedia.org/wiki/File:2021-02-23_20_32_58_Herb-grilled_salmon,_asparagus_and_broccoli_at_the_Olive_Garden_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg (CC BY-SA 4.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Pinzette",
+    "kleine Sauteuse",
+    "feines Sieb",
+    "beschichtete Pfanne",
+    "Palette"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "lachs",
+      "name": "Gesalzener Lachs",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "geraete": [
+        "Pinzette"
+      ],
+      "zutaten": [
+        {
+          "menge": 320,
+          "einheit": "g",
+          "name": "Lachsfilet mit Haut",
+          "vorbereitung": "geschuppt, 2 Mittelstücke à 160 g"
+        },
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Filets mit der Pinzette auf Gräten prüfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit dem Messerrücken fest über die Haut streichen, um Wasser herauszudrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Rundherum trocken tupfen und mit **3 g** Salz von allen Seiten salzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**20 Minuten** mit der Haut nach oben offen in den Kühlschrank legen.",
+          "timer": 20,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "lauch",
+      "name": "Glasierter Lauch",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Lauch",
+          "vorbereitung": "2 dünne Stangen"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Vom Lauch Wurzeln und dunkelgrüne Blätter abschneiden, es bleiben ca. **200 g**.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Das Weiße und Hellgrüne in **1 cm** breite Ringe schneiden.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Ringe im Sieb gründlich waschen und abtropfen lassen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Lauch mit **15 g** Butter, **50 ml** Wasser und **2 g** Salz in einen kleinen Topf geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zugedeckt **6 Minuten** auf **Stufe 4** dünsten.",
+          "timer": 6,
+          "waehrend": null
+        },
+        {
+          "text": "Offen **3–4 Minuten** auf **Stufe 6** zu einer glänzenden Glasur einkochen.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "weich, aber noch leuchtend grün"
+        },
+        {
+          "text": "Den Lauch zugedeckt beiseitestellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "beurre-blanc",
+      "name": "Beurre blanc",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "kleine Sauteuse",
+        "feines Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorrat": true,
+          "vorbereitung": "eiskalt, Würfel von 2 cm"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Schalotte",
+          "vorbereitung": "klein, ca. 25 g, sehr fein gewürfelt",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 60,
+          "einheit": "ml",
+          "name": "Weißwein, trocken",
+          "vorbereitung": "z. B. Riesling"
+        },
+        {
+          "menge": 25,
+          "einheit": "ml",
+          "name": "Weißweinessig"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "weiß, frisch gemahlen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Zitronensaft",
+          "vorbereitung": "wenige Tropfen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Butterwürfel in den Kühlschrank stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Schalotte sehr fein würfeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schalotte, Wein und Essig in kleiner Sauteuse **5–6 Minuten** auf **Stufe 6** einkochen.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "bis ca. 1,5 EL Sirup bleiben"
+        },
+        {
+          "text": "Die Sauteuse vom Kochfeld ziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Reduktion auf **Stufe 2** warm, aber nicht kochend erwärmen (ca. **60 °C**).",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kalte Butter in 4–5 Portionen mit dem Schneebesen einmontieren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "nächste, wenn die vorige fast weg ist"
+        },
+        {
+          "text": "Die Sauce bei **50–58 °C** halten, nie über **60 °C** steigen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz, weißem Pfeffer und wenigen Tropfen Zitronensaft abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Durch ein feines Sieb passieren und neben dem Kochfeld warm stellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Braten und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "beschichtete Pfanne",
+        "Palette"
+      ],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "z. B. Rapsöl"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Schnittlauch",
+          "vorbereitung": "in feinen Röllchen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Haut der Lachsfilets noch einmal gründlich trocken tupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Öl in der beschichteten Pfanne **2 Minuten** auf **Stufe 5** erhitzen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Filets mit der Haut nach unten einlegen, **20 Sekunden** mit der Palette andrücken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "damit sich die Haut nicht wölbt"
+        },
+        {
+          "text": "**6–7 Minuten** auf **Stufe 5** nur auf der Haut braten, ohne die Filets zu bewegen.",
+          "timer": 6,
+          "waehrend": null,
+          "hinweis": "Haut goldbraun und hart"
+        },
+        {
+          "text": "Fertig, wenn das Fleisch von unten zu etwa zwei Dritteln hell und undurchsichtig ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Filets wenden, Pfanne vom Kochfeld ziehen, **30–60 Sekunden** nachziehen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Kerntemperatur 46–48 °C"
+        },
+        {
+          "text": "Die Filets sofort mit der Haut nach oben herausnehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Lauch bei Bedarf **1 Minute** auf **Stufe 4** erwärmen.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Den Schnittlauch in die Beurre blanc rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Lauch mittig auf vorgewärmte Teller setzen, Lachs mit der Haut nach oben darauf.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Sauce um den Lauch gießen, nicht über die Haut.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

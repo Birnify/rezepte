@@ -1,0 +1,277 @@
+{
+  "id": "steak-rueckwaerts-gegart-sterne-niveau",
+  "titel": "Steak rückwärts gegart",
+  "kurztitel": "Steak rückwärts",
+  "untertitel": "im Ofen vorgegart, in der Pfanne mit Thymianbutter gebräunt",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 150,
+    "amTag": 80
+  },
+  "bild": "bilder/steak-rueckwaerts-gegart-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Entrecôte ist marmorierter und saftiger, Rumpsteak magerer. Dicke 3–4 cm ist wichtiger als Gewicht.",
+    "Beim Rumpsteak den Fettrand alle 2 cm bis aufs Fleisch einschneiden, damit es sich nicht wölbt.",
+    "Salzen mindestens 1 Stunde vorher oder erst direkt vor dem Braten, sonst bräunt es schlecht.",
+    "Grill: eine kleine Flamme, 110–120 °C, Steaks indirekt 35–45 Minuten bis 44/48/53 °C Kern, Deckel zu.",
+    "Dann alle Brenner voll, Rost 10 Minuten aufheizen, je Seite 60–90 Sekunden direkt, 5–6 Minuten ruhen.",
+    "Am Grill statt Arrosieren: 30 g Butter mit Knoblauch und Thymian 3 Min. auf Stufe 4 aufschäumen, drüberlöffeln.",
+    "Sauce (Sterne-Niveau): Pfeffersauce-Basis vorab kochen, in der Ruhezeit in der Steakpfanne fertigstellen. Oder Rotweinjus.",
+    "Anrichten: aufgefächert, Sauce daneben. Dazu Röstkartoffeln, Kartoffelgratin oder Glasierte Bundmöhren.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Steak_with_shitaki_mushrooms.jpg (Public domain, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Kerntemperaturthermometer",
+    "Gitter und Blech",
+    "Edelstahlpfanne",
+    "Küchenzange"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "salzen",
+      "name": "Steaks salzen",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "offen auf dem Gitter, mind. 1 Std."
+      },
+      "arbeit": 5,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 600,
+          "einheit": "g",
+          "name": "Entrecôte oder Rumpsteak",
+          "vorbereitung": "2 Stück à 300 g, 3–4 cm dick"
+        },
+        {
+          "menge": 6,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Steaks mit Küchenpapier trocken tupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit **6 g** Salz rundherum gleichmäßig salzen, auch die Ränder.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "1 % vom Fleischgewicht"
+        },
+        {
+          "text": "Auf einem Gitter über einem Teller offen in den Kühlschrank stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mindestens **1 Stunde**, am besten **12–24 Stunden** ziehen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Oberfläche trocken und dunkler"
+        }
+      ]
+    },
+    {
+      "id": "ofen",
+      "name": "Ofen und Pfanne",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 20,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "Kerntemperaturthermometer",
+        "Gitter und Blech",
+        "Edelstahlpfanne",
+        "Küchenzange"
+      ],
+      "zutaten": [
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butterschmalz"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "ungeschält angedrückt"
+        },
+        {
+          "menge": 4,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Den Ofen auf **100 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Steaks kalt auf einem Gitter über einem Blech auf die mittlere Schiene schieben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Thermometer seitlich waagerecht bis in die Mitte des dickeren Steaks stecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**40–50 Minuten** bis zur gewünschten Kerntemperatur garen.",
+          "timer": 40,
+          "waehrend": null,
+          "hinweis": "44 °C rare, 48 medium rare, 53 medium"
+        },
+        {
+          "text": "Ab **35 Minuten** die Kerntemperatur kontrollieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Steaks herausnehmen und **10 Minuten** offen auf dem Gitter liegen lassen.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Oberfläche dampft ab, bräunt schneller"
+        },
+        {
+          "text": "Knoblauch, Thymian und Butter bereitlegen und die Teller vorwärmen.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "Eine Edelstahlpfanne **3 Minuten** leer auf **Stufe 8** vorheizen.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Wassertropfen tanzt als Perle"
+        },
+        {
+          "text": "Das Butterschmalz hineingeben und verlaufen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Steaks einlegen und **60 Sekunden** braten, ohne sie zu bewegen.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Wenden, wenn sie sich von selbst lösen, und **60 Sekunden** weiterbraten.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Beim Entrecôte den Fettrand **30 Sekunden** hochkant in die Pfanne drücken.",
+          "timer": 0.5,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 6** zurückschalten. Butter, Knoblauch und Thymian zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Pfanne kippen und die Steaks **45–60 Sekunden** mit schäumender Butter übergießen.",
+          "timer": 0.75,
+          "waehrend": null,
+          "hinweis": "Butter nussbraun, nicht schwarz"
+        },
+        {
+          "text": "Nach der Hälfte der Zeit einmal wenden.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Ruhen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 10,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Meersalzflocken"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, grob gemahlen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Steaks auf einem Gitter **5–6 Minuten** ruhen lassen.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "Kern: 50–52 / 54–56 / 59–61 °C"
+        },
+        {
+          "text": "Die Pfeffersauce in der Steakpfanne fertigstellen.",
+          "timer": null,
+          "waehrend": 19
+        },
+        {
+          "text": "Gegen die Faser in **1,5 cm** dicke Tranchen schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Schnittflächen mit Meersalzflocken und grobem Pfeffer würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf den vorgewärmten Tellern anrichten.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

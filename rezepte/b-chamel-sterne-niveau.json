@@ -1,0 +1,224 @@
+{
+  "id": "b-chamel-sterne-niveau",
+  "titel": "Béchamel (Sterne-Niveau)",
+  "kurztitel": "Béchamel",
+  "untertitel": "Weiße Grundsoße mit feiner Würze aus der gespickten Zwiebel",
+  "kategorie": "Soßen",
+  "merkmale": [
+    "einfrierbar"
+  ],
+  "portionen": 1,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 60,
+    "amTag": 60
+  },
+  "bild": "bilder/b-chamel-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 500 ml",
+    "Mild und milchig, ohne Mehlgeschmack. Mittlere Bindung (60 g Mehl je l fertige Sauce) für Lasagne, Gratins und Ableitungen.",
+    "Dünner für Suppen und Gemüse in Rahm: 20 g Butter und 20 g Mehl. Dicker für Kroketten und Soufflé-Basis: 45 g Butter und 45 g Mehl.",
+    "Mornay (250 ml Béchamel): vom Herd nehmen, 40 g Gruyère und 20 g Parmesan, beide gerieben, einrühren, bis sie geschmolzen sind.",
+    "Mornay danach nicht mehr kochen, sonst zieht der Käse Fäden und wird körnig. Zum Gratinieren zusätzlich 1 Eigelb unterrühren.",
+    "Soubise (250 ml Béchamel): 250 g Zwiebeln, feine Streifen, mit 30 g Butter und 1 Prise Salz zugedeckt 20 Min. auf Stufe 3 weich dünsten.",
+    "Soubise: ohne Farbe dünsten, mit der Béchamel 10 Min. auf Stufe 3 simmern, mixen, passieren, 50 ml Sahne dazu. Zu Lamm, Kalb, Eiern.",
+    "Klümpchen (Milch zu schnell angegossen): aufkochen, mit dem Stabmixer glatt mixen und passieren.",
+    "Angesetzt: nicht am Boden kratzen, sofort in einen sauberen Topf umgießen. Schmeckt sie danach brenzlig, neu ansetzen.",
+    "Zu dick: heiße Milch esslöffelweise einrühren. Zu dünn: weiter einkochen.",
+    "Haltbar mit direkt aufliegender Folie 3 Tage im Kühlschrank, eingefroren 3 Monate.",
+    "Nach dem Auftauen leicht grießig: auf Stufe 4 erhitzen und mit Schneebesen oder Stabmixer glatt rühren.",
+    "Warmhalten: bis 1 Stunde auf Stufe 1–2, gelegentlich rühren.",
+    "Passt zu Lasagne, Cannelloni, Blumenkohl, Croque Monsieur, Gratins und als Basis für Soufflés.",
+    "Bild: https://commons.wikimedia.org/wiki/File:2021_Sos_beszamelowy.jpg (CC BY-SA 4.0)"
+  ],
+  "geraete": [
+    "Topf mit schwerem Boden",
+    "feines Sieb",
+    "Teigschaber"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "bechamel",
+      "name": "Béchamel",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "Topf mit schwerem Boden",
+        "feines Sieb",
+        "Teigschaber"
+      ],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Zwiebel",
+          "vorbereitung": "klein, geschält",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "skalierung": "fest",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Gewürznelken",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 600,
+          "einheit": "ml",
+          "name": "Milch",
+          "vorbereitung": "Vollmilch, 3,5 % Fett"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorbereitung": "frisch gerieben",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "weiß, frisch gemahlen",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorbereitung": "in Flöckchen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Lorbeerblatt mit den 2 Nelken an der Zwiebel feststecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Milch und Zwiebel unter Rühren auf **Stufe 5** auf ca. **90 °C** erhitzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Am Rand steigen Bläschen auf"
+        },
+        {
+          "text": "Vom Herd nehmen und zugedeckt **15 Minuten** ziehen lassen.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "**30 g** Butter in einem Topf mit schwerem Boden auf **Stufe 4** schmelzen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "**30 g** Mehl einrühren und unter Rühren **3 Minuten** anschwitzen.",
+          "timer": 3,
+          "waehrend": 2,
+          "hinweis": "Weiß, sandig, riecht nach Butterkeks"
+        },
+        {
+          "text": "Mehlschwitze vom Herd ziehen und abkühlen lassen.",
+          "timer": null,
+          "waehrend": 2,
+          "hinweis": "Bis die Milch fertig gezogen hat"
+        },
+        {
+          "text": "Gespickte Zwiebel aus der Milch heben und aufbewahren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ein Drittel der heißen Milch sofort zu einer glatten, dicken Paste rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die übrige Milch in zwei Portionen einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter ständigem Rühren auf **Stufe 5** aufkochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bis die Sauce kocht"
+        },
+        {
+          "text": "Gespickte Zwiebel wieder einlegen und **3 g** Salz zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**25 Minuten** auf **Stufe 2–3** leise simmern lassen.",
+          "timer": 25,
+          "waehrend": null,
+          "hinweis": "Nimmt Löffel deckend, Strich bleibt"
+        },
+        {
+          "text": "Alle 2–3 Minuten mit dem Teigschaber Boden und Ecken rühren.",
+          "timer": null,
+          "waehrend": 11,
+          "hinweis": "Béchamel setzt schnell an"
+        },
+        {
+          "text": "Zwiebel entfernen und die Sauce durch ein feines Sieb passieren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Kein Mehlgeschmack, seidig glänzend"
+        },
+        {
+          "text": "Mit Muskat, weißem Pfeffer und bei Bedarf Salz abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**10 g** Butterflöckchen auf der heißen Oberfläche schmelzen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "So bildet sich keine Haut"
+        }
+      ]
+    }
+  ]
+}

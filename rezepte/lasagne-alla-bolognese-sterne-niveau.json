@@ -1,0 +1,395 @@
+{
+  "id": "lasagne-alla-bolognese-sterne-niveau",
+  "titel": "Lasagne alla bolognese (Sterne-Niveau)",
+  "kurztitel": "Lasagne Bolognese",
+  "untertitel": "mit dünner Eierpasta, Ragù, Béchamel und Parmesan",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "einfrierbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 80,
+    "gesamt": 140,
+    "amTag": 140
+  },
+  "bild": "bilder/lasagne-alla-bolognese-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt 1 Auflaufform (ca. 20 × 15 cm), 2–3 Portionen.",
+    "Bologneser Art: dünne Eierpasta, wenig, aber kräftiges Ragù, Béchamel, Parmesan; kein Mozzarella, keine dicke Sauce.",
+    "Ragù: aus dem Schnellkochtopf (Ragù alla Bolognese), aufgetaut; dick und saftig, nicht suppig.",
+    "Béchamel: Teilmenge von Béchamel (Sterne-Niveau). Aus Vorrat 400 ml mit 2–3 EL Milch auf Stufe 4 erwärmen.",
+    "200 g Pastateig (Eiteig) entsprechen etwa 130 g Mehl. Spinatteig ist klassisch. Platten so dünn, dass die Hand durchscheint.",
+    "Form ca. 20 × 15 cm, mind. 5 cm hoch (ca. 1,5 l). Größere Form: nur 3–4 Schichten, Mengen je Schicht anpassen.",
+    "Notfalls 120 g getrocknete Platten: vorkochen, oder Ragù mit 100 ml Wasser verdünnen und 10 Min. länger backen,",
+    "dabei die ersten 20 Minuten mit Alufolie abdecken.",
+    "Fertig geschichtet bis 24 Std. abgedeckt im Kühlschrank, dann 40–45 Min. backen.",
+    "Roh geschichtet einfrieren geht, dann über Nacht im Kühlschrank auftauen.",
+    "Reste abgedeckt 20 Min. bei 160 °C Ober-/Unterhitze erwärmen; am 2. Tag schneiden sie sich am saubersten.",
+    "Dazu ein grüner Salat mit Vinaigrette.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Lasagne_-_stonesoup.jpg (CC BY 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Nudelmaschine",
+    "Auflaufform",
+    "Palette",
+    "Kernthermometer"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "bechamel",
+      "name": "Béchamel",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "zutaten": [
+        {
+          "menge": 480,
+          "einheit": "ml",
+          "name": "Milch",
+          "vorbereitung": "Vollmilch, 3,5 % Fett"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorrat": true,
+          "skalierung": "fest"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 2.5,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorrat": true,
+          "vorbereitung": "frisch gerieben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Milch mit Lorbeerblatt unter gelegentlichem Rühren auf **Stufe 5** erhitzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "bis kurz vor den Siedepunkt"
+        },
+        {
+          "text": "Vom Kochfeld ziehen und **10 Minuten** ziehen lassen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "**25 g** Butter in einem zweiten Topf auf **Stufe 4** schmelzen.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "**25 g** Mehl einrühren und **3 Minuten** unter Rühren hell anschwitzen.",
+          "timer": 3,
+          "waehrend": 1,
+          "hinweis": "feinblasig, riecht nach Butterkeks"
+        },
+        {
+          "text": "Die Mehlschwitze vom Kochfeld ziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Lorbeerblatt entfernen, ein Drittel der heißen Milch zugießen und sofort glatt rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die übrige Milch in zwei Portionen einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter Rühren auf **Stufe 5** aufkochen und **2,5 g** Salz zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**20 Minuten** auf **Stufe 2–3** leise simmern, alle 2–3 Minuten am Boden rühren.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Muskat abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "ca. 400 ml, deckt einen Löffelrücken"
+        }
+      ]
+    },
+    {
+      "id": "ragu",
+      "name": "Ragù erwärmen",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Ragù alla Bolognese",
+          "vorbereitung": "aufgetaut"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Wasser",
+          "vorrat": true,
+          "vorbereitung": "2–3 EL bei Bedarf"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Das Ragù **5 Minuten** auf **Stufe 4** erwärmen, bis es streichfähig ist.",
+          "timer": 5,
+          "waehrend": 8
+        },
+        {
+          "text": "Ist es sehr fest, **2–3 EL** Wasser einrühren.",
+          "timer": null,
+          "waehrend": 8
+        }
+      ]
+    },
+    {
+      "id": "pasta",
+      "name": "Pastaplatten",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": {
+        "name": "Lasagneplatten, frisch",
+        "menge": 200,
+        "einheit": "g"
+      },
+      "arbeit": 25,
+      "geraete": [
+        "Nudelmaschine"
+      ],
+      "zutaten": [
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Pastateig",
+          "vorbereitung": "Eiteig, oder frische Lasagneplatten"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Mehl",
+          "vorrat": true,
+          "vorbereitung": "zum Ausrollen"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "für das Kochwasser, nur bei Eigenteig"
+        },
+        {
+          "menge": 3,
+          "einheit": "l",
+          "name": "Wasser",
+          "vorrat": true,
+          "vorbereitung": "Kochwasser"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Teig mit der Nudelmaschine bis zur vorletzten Stufe ausrollen (ca. **1 mm**).",
+          "timer": null,
+          "waehrend": 8
+        },
+        {
+          "text": "In **5 Platten** von 20 × 15 cm schneiden, passend zur Form.",
+          "timer": null,
+          "waehrend": 8
+        },
+        {
+          "text": "Reste zu einer weiteren Lage zusammensetzen.",
+          "timer": null,
+          "waehrend": 8
+        },
+        {
+          "text": "**3 l** Wasser mit **30 g** Salz auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Platten einzeln **30 Sekunden** kochen und in kaltes Wasser heben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nebeneinander auf einem sauberen Küchentuch trocken legen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Backen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "Auflaufform",
+        "Palette",
+        "Kernthermometer"
+      ],
+      "zutaten": [
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "für Form und Flöckchen"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Parmigiano Reggiano",
+          "vorbereitung": "fein gerieben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Den Ofen auf **180 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Auflaufform mit **10 g** Butter ausstreichen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "gekaufte Platten nur zuschneiden"
+        },
+        {
+          "text": "**2 EL** Béchamel (30 ml) und **2 EL** Ragù (30 g) auf dem Boden verstreichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Vier Schichten bauen, je zuerst 1 Pastaplatte und **110 g** Ragù, dünn verstrichen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Platten nicht andrücken"
+        },
+        {
+          "text": "Darauf **60 ml** Béchamel (4 EL) in Klecksen und **8 g** Parmesan (1 gehäufter EL).",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der fünften Pastaplatte abschließen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die übrige Béchamel (ca. **130 ml**) bis in die Ecken darauf verstreichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das übrige Ragù (**30 g**) in kleinen Tupfen daraufsetzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit dem übrigen Parmesan (ca. **28 g**) bestreuen, **10 g** Butter in Flöckchen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30–35 Minuten** auf der mittleren Schiene backen.",
+          "timer": 30,
+          "waehrend": null,
+          "hinweis": "blubbert am Rand, goldbraun gefleckt"
+        },
+        {
+          "text": "Fertig, wenn die Mitte mindestens **75 °C** Kerntemperatur hat.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Für mehr Kruste am Ende **2–3 Minuten** grillen und dabeibleiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Vor dem Anschneiden **15 Minuten** bei Raumtemperatur ruhen lassen.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "damit die Schichten stehen bleiben"
+        },
+        {
+          "text": "Mit scharfem Messer in Rechtecke schneiden, mit der Palette herausheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf vorgewärmte Teller setzen, etwas frisch geriebenen Parmesan darüber.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

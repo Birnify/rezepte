@@ -1,0 +1,134 @@
+{
+  "id": "tzatziki-leicht",
+  "titel": "Tzatziki (leicht)",
+  "kurztitel": "Tzatziki (leicht)",
+  "untertitel": "Mit Magerquark, fettarmem Joghurt und Gurkenraspeln",
+  "kategorie": "Soßen",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 15,
+    "gesamt": 45,
+    "amTag": 45
+  },
+  "bild": "bilder/tzatziki-leicht.jpg",
+  "quelle": "https://www.kochwiki.org/wiki/Tsatsiki_Light?utm_source=perplexity",
+  "notizen": [],
+  "geraete": [
+    "Reibe",
+    "Küchenpapier"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "tzatziki",
+      "name": "Tzatziki",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Reibe",
+        "Küchenpapier"
+      ],
+      "zutaten": [
+        {
+          "menge": 75,
+          "einheit": "g",
+          "name": "Salatgurke"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Joghurt, fettarm",
+          "vorbereitung": "0,1 % Fett"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Magerquark"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Zitronensaft"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorbereitung": "Meersalz oder grobes Salz, Mühle",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "weiß, frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Gurke unter lauwarmem Wasser gut waschen und trocken tupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Schale auf dreilagig gefaltetes Küchenpapier raspeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Küchenpapier um die Raspel schlagen und kurz ziehen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Joghurt und Quark in einer Schüssel cremig rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Knoblauch pressen oder fein hacken und dazugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zitronensaft unterrühren und mit Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die möglichst trockenen Gurkenraspel gut unterrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Noch einmal mit Zitronensaft, Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Abgedeckt mindestens **30 Minuten** im Kühlschrank ziehen lassen.",
+          "timer": 30,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

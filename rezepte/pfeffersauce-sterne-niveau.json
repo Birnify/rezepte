@@ -1,0 +1,280 @@
+{
+  "id": "pfeffersauce-sterne-niveau",
+  "titel": "Pfeffersauce (Sterne-Niveau)",
+  "kurztitel": "Sterne-Pfeffersauce",
+  "untertitel": "Sauce au poivre mit Cognac, schwarzem und grünem Pfeffer",
+  "kategorie": "Soßen",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 35,
+    "gesamt": 45,
+    "amTag": 10
+  },
+  "bild": "bilder/pfeffersauce-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 150 ml.",
+    "Ohne Mehl, gebunden durch reduzierte Demi-Glace, Sahne und kalte Butter. Schwarzer Pfeffer: Schärfe, grüner: Frische.",
+    "Basis: Demi-Glace (2 Würfel à 50 ml, Rezept Demi-Glace) oder 300 ml dunklen Kalbsfond einkochen. Demi-Glace wird dichter.",
+    "Mit Steak rückwärts gegart: Basis kochen, während die Steaks garen. Fertigstellen (4–5 Min.) passt in die Ruhezeit (5–6 Min.).",
+    "Ohne Steakpfanne: alles in der Sauteuse. Nach dem Pfeffer vom Feld ziehen, 40 ml Cognac 1 Min. auf Stufe 7 fast ganz einkochen.",
+    "Ohne Steakpfanne weiter: Demi-Glace oder Fond und Sahne 4–5 Min. auf Stufe 5 einkochen, grünen Pfeffer und Lake dazu.",
+    "Ohne Steakpfanne: auf Stufe 2 kalte Butter einschwenken. Bratensatz und Fleischsaft entfallen.",
+    "Flambieren ist auf Induktion nicht nötig. Wer will: Dunstabzug aus, Pfanne vom Feld, Cognac zugießen, mit Stabfeuerzeug zünden.",
+    "Flambieren: Flamme erlischt nach 15–20 Sek. von selbst. Nichts Brennbares über dem Herd, Deckel bereitlegen.",
+    "Den Pfefferstaub nicht wegwerfen: er würzt das Steak nach dem Braten.",
+    "Zu dünn: vor der kalten Butter 1–2 Min. weiter einkochen. Zu dick oder Fett tritt aus: 1–2 EL Wasser oder Fond einschwenken.",
+    "Zu scharf: 1–2 EL Sahne mehr und 1 Prise Zucker. Beim nächsten Mal 4 g schwarzen Pfeffer nehmen.",
+    "Varianten: 1 TL Dijon-Senf mit der Sahne einrühren, oder statt Cognac Armagnac oder trockenen Madeira.",
+    "Anrichten: 2–3 EL als Spiegel neben das Steak, nicht über die Kruste. Rest in vorgewärmter Sauciere.",
+    "Passt zu Steak rückwärts gegart (Sterne-Niveau), Rinderfilet, Schweinefilet und Entenbrust.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Steak_au_poivre_2025.jpg (CC BY-SA 4.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Mörser",
+    "feines Sieb",
+    "kleine Sauteuse",
+    "Steakpfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "basis",
+      "name": "Pfefferbasis",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 2,
+        "text": "bis 2 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "vor dem Fertigstellen erwärmen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "geraete": [
+        "Mörser",
+        "feines Sieb",
+        "kleine Sauteuse"
+      ],
+      "zutaten": [
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Pfefferkörner, schwarz"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Demi-Glace",
+          "vorbereitung": "2 Würfel à 50 ml; alternativ Fond"
+        },
+        {
+          "menge": 300,
+          "einheit": "ml",
+          "name": "Kalbsfond, dunkel",
+          "vorbereitung": "nur statt Demi-Glace"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Schalotten",
+          "vorbereitung": "sehr fein gewürfelt"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Sahne, mind. 30 %"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Schwarzen Pfeffer im Mörser grob zerstoßen, je Korn **3–4** Stücke.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Im feinen Sieb den Pfefferstaub abschütteln.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Staub macht nur scharf und bitter"
+        },
+        {
+          "text": "Pfeffer in trockener Pfanne **1 Minute** auf **Stufe 5** rösten.",
+          "timer": 1,
+          "waehrend": null,
+          "hinweis": "Bis er duftet, dann beiseite"
+        },
+        {
+          "text": "Fond-Weg: **300 ml** Fond **12–15 Minuten** auf **Stufe 7** auf 100 ml einkochen.",
+          "timer": 12,
+          "waehrend": null,
+          "hinweis": "Leicht sirupartig"
+        },
+        {
+          "text": "Demi-Glace-Weg: 2 Würfel auftauen oder gefroren verwenden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**15 g** Butter in der Sauteuse auf **Stufe 5** aufschäumen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schalotte darin **2 Minuten** glasig anschwitzen, ohne Farbe.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Gerösteten Pfeffer zugeben und **30 Sekunden** mitschwitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Demi-Glace oder eingekochten Fond zugeben und aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sahne einrühren, **4–5 Minuten** auf **Stufe 5** offen einkochen.",
+          "timer": 4,
+          "waehrend": null,
+          "hinweis": "Fingerstrich auf dem Löffel bleibt"
+        },
+        {
+          "text": "Vom Kochfeld ziehen und beiseitestellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "fertigstellen",
+      "name": "Fertigstellen",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Steakpfanne"
+      ],
+      "zutaten": [
+        {
+          "menge": 40,
+          "einheit": "ml",
+          "name": "Cognac"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Pfeffer, grün, in Lake",
+          "vorbereitung": "abgetropft"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Lake vom grünen Pfeffer"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorbereitung": "Würfel von 1 cm",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Sherryessig",
+          "vorbereitung": "wenige Tropfen, oder Zitronensaft"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Gekühlte Basis **3 Minuten** auf **Stufe 4** erwärmen.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Nur wenn sie vorbereitet wurde"
+        },
+        {
+          "text": "Sobald die Steaks ruhen: Bratfett bis auf einen Film abgießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Knoblauch und Thymian entfernen, Bratensatz in der Pfanne lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Pfanne vom Feld ziehen, **40 ml** Cognac aus einem Glas zugießen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: nie direkt aus der Flasche"
+        },
+        {
+          "text": "Auf **Stufe 7** ca. **1 Minute** fast ganz einkochen.",
+          "timer": 1,
+          "waehrend": null,
+          "hinweis": "Bratensatz hat sich gelöst"
+        },
+        {
+          "text": "Auf **Stufe 5** die Basis in die Pfanne geben und **1 Minute** aufkochen.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Grünen Pfeffer und **1 TL** Lake einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ein Drittel der grünen Körner am Pfannenrand zerdrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 2** die kalte Butter in zwei Portionen einschwenken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Glänzt. Danach nicht mehr kochen"
+        },
+        {
+          "text": "Ausgetretenen Fleischsaft der ruhenden Steaks einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz und Sherryessig abschmecken und sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

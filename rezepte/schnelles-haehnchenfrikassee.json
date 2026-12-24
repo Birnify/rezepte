@@ -1,0 +1,161 @@
+{
+  "id": "schnelles-haehnchenfrikassee",
+  "titel": "Schnelles Hähnchenfrikassee",
+  "kurztitel": "Hähnchenfrikassee",
+  "untertitel": "mit Champignons, Erbsen, Möhren und Spargel",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 20,
+    "gesamt": 30,
+    "amTag": 30
+  },
+  "bild": "bilder/schnelles-haehnchenfrikassee.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/611271161077473/Schnelles-Haehnchenfrikassee.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Ohne Erbsen: statt der Erbsen-Möhren-Mischung ca. 65 g Möhren aus Dose oder Glas (abgetropft) verwenden.",
+    "Dazu passen Kartoffeln."
+  ],
+  "geraete": [
+    "beschichteter Topf"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "frikassee",
+      "name": "Frikassee",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 20,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Sonnenblumenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Hähnchenbrustfilet"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Brühe"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Weißwein, trocken"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Dose",
+          "name": "Champignons, Dose",
+          "vorbereitung": "ca. 60 g Abtropfgewicht, abgetropft"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Dose",
+          "name": "Erbsen mit Möhren",
+          "vorbereitung": "ca. 65 g Abtropfgewicht, abgetropft"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Glas",
+          "name": "Spargel in Stücken",
+          "vorbereitung": "ca. 100 g Abtropfgewicht, abgetropft"
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Milch, 0,3 % Fett"
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Speisestärke",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Einen beschichteten Topf mit dem Öl auspinseln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Hähnchenbrust würfeln und mit Salz und Pfeffer würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Fleisch im Topf kurz auf **Stufe 5** anbraten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Brühe und Weißwein auffüllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zugedeckt ca. **8–10 Minuten** auf **Stufe 3** fertig garen.",
+          "timer": 8,
+          "waehrend": null,
+          "hinweis": "Kerntemperatur 65 °C"
+        },
+        {
+          "text": "Champignons, Erbsen mit Möhren und Spargel abtropfen lassen.",
+          "timer": null,
+          "waehrend": 4
+        },
+        {
+          "text": "Die Speisestärke in der kalten Milch glatt rühren.",
+          "timer": null,
+          "waehrend": 4
+        },
+        {
+          "text": "Champignons, Erbsen mit Möhren und Spargel nacheinander zum Fleisch geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Stärkemilch zugeben und unter Rühren auf **Stufe 5** aufkochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "bis die Konsistenz passt"
+        },
+        {
+          "text": "Mit Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

@@ -203,6 +203,11 @@
           "timer": null,
           "waehrend": null,
           "hinweis": "Bis matt und leicht klebrig"
+        },
+        {
+          "text": "So verteilt sich das Salz, und der Lachs lässt sich hauchdünn schneiden.",
+          "timer": null,
+          "waehrend": null
         }
       ]
     },
@@ -285,7 +290,7 @@
     },
     {
       "id": "anrichten",
-      "name": "Aufschneiden, Anrichten",
+      "name": "Lachs und Anrichten",
       "farbe": "#111111",
       "bild": null,
       "vorab": {

@@ -1,0 +1,142 @@
+{
+  "id": "lauchcremesuppe-mit-hackfleisch-und-pilzen",
+  "titel": "Lauchcremesuppe mit Hackfleisch und Pilzen",
+  "kurztitel": "Lauchcremesuppe",
+  "untertitel": "sämig mit Schmelzkäse, Crème fraîche und Champignons",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 20,
+    "gesamt": 30,
+    "amTag": 30
+  },
+  "bild": "bilder/lauchcremesuppe-mit-hackfleisch-und-pilzen.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/3197481475919779/Annettes-Lauchcremesuppe-mit-Hackfleisch-und-Pilzen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Die Champignons entsprechen einem Drittel einer Dose mit ca. 230 g Abtropfgewicht."
+  ],
+  "geraete": [],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "suppe",
+      "name": "Lauchcremesuppe",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 170,
+          "einheit": "g",
+          "name": "Rahmporree",
+          "vorbereitung": "TK"
+        },
+        {
+          "menge": 170,
+          "einheit": "g",
+          "name": "Hackfleisch, gemischt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": 330,
+          "einheit": "ml",
+          "name": "Gemüsebrühe"
+        },
+        {
+          "menge": 85,
+          "einheit": "g",
+          "name": "Kräuterschmelzkäse"
+        },
+        {
+          "menge": 85,
+          "einheit": "g",
+          "name": "Sahneschmelzkäse"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Crème fraîche"
+        },
+        {
+          "menge": 75,
+          "einheit": "g",
+          "name": "Champignons, Dose",
+          "vorbereitung": "geschnitten"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Muskat",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Zucker",
+          "vorrat": true,
+          "vorbereitung": "etwas, optional"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Rahmporree in einem Topf auf **Stufe 2** auftauen, falls er noch gefroren ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Hackfleisch in einem zweiten Topf auf **Stufe 7** gut anbraten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz und Pfeffer würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nacheinander Gemüsebrühe, Rahmporree und Kräuterschmelzkäse zum Hackfleisch geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Dann Sahneschmelzkäse, Crème fraîche und Champignons zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5–10 Minuten** auf **Stufe 3–4** köcheln lassen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Muskat, Salz, Pfeffer und nach Geschmack etwas Zucker abschmecken.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

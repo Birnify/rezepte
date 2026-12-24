@@ -1,0 +1,117 @@
+{
+  "id": "tzatziki-klassisch",
+  "titel": "Tzatziki (klassisch)",
+  "kurztitel": "Tzatziki (klassisch)",
+  "untertitel": "Mit Quark, Joghurt, Gurke und Knoblauch",
+  "kategorie": "Soßen",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 15,
+    "gesamt": 15,
+    "amTag": 15
+  },
+  "bild": "bilder/tzatziki-klassisch.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/426531133566724/Tzatziki-ohne-Schnickschnack.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Schmeckt am nächsten Tag durchgezogen noch besser."
+  ],
+  "geraete": [
+    "Reibe",
+    "Knoblauchpresse"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "tzatziki",
+      "name": "Tzatziki",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Reibe",
+        "Knoblauchpresse"
+      ],
+      "zutaten": [
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Quark"
+        },
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Joghurt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        },
+        {
+          "menge": 0.25,
+          "einheit": null,
+          "name": "Salatgurke"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Olivenöl",
+          "vorbereitung": "nach Belieben",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Quark und Joghurt verrühren und mit Salz und Pfeffer würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Gurke längs aufschneiden und das Innere mit einem Löffel entfernen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Das Innere wird nicht gebraucht"
+        },
+        {
+          "text": "Gurke fein reiben und zum Quark geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Knoblauch pressen, zugeben und alles gut durchrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nach Belieben wenige Tropfen bis **0,5 EL** Olivenöl unterrühren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

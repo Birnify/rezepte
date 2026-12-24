@@ -130,7 +130,12 @@
           "text": "**3 Minuten** unter ständigem Rühren mit dem Schneebesen anschwitzen.",
           "timer": 3,
           "waehrend": null,
-          "hinweis": "Hell, sandig, Butterkeksduft; keine Farbe"
+          "hinweis": "Hell, sandig, Butterkeks; keine Farbe"
+        },
+        {
+          "text": "Richtig: Die Schwitze schäumt feinblasig und bleibt hell.",
+          "timer": null,
+          "waehrend": null
         },
         {
           "text": "Topf vom Herd ziehen und **1 Minute** abkühlen lassen.",
@@ -167,12 +172,12 @@
         {
           "text": "Alle **5 Minuten** am Boden entlang rühren.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": 10
         },
         {
           "text": "Schaum und Haut mit einer Kelle vom Rand abheben.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": 10
         },
         {
           "text": "Nappe-Probe: Die Sauce überzieht den Löffelrücken dünn und gleichmäßig.",

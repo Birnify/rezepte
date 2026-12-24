@@ -1,0 +1,301 @@
+{
+  "id": "demi-glace",
+  "titel": "Demi-Glace",
+  "kurztitel": "Demi-Glace",
+  "untertitel": "Dunkle, glänzende Sauce aus Kalbsfond, zum Einfrieren in Würfeln",
+  "kategorie": "Soßen",
+  "merkmale": [
+    "einfrierbar",
+    "vorbereitbar"
+  ],
+  "portionen": 10,
+  "zeiten": {
+    "arbeit": 90,
+    "gesamt": 420,
+    "amTag": 15
+  },
+  "bild": "bilder/demi-glace.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 600 ml = 10 Würfel à 60 ml, je Würfel für 2 Personen.",
+    "Haltbar im Gefrierfach 3–6 Monate.",
+    "Madeira (100 ml), Sherryessig (1 TL) und Butter (50 g) gelten für alle 10 Würfel und kommen erst beim Servieren dazu.",
+    "Nie sprudelnd kochen, sonst wird die Sauce trüb.",
+    "Schnellkochtopf (6 l): höchstens halb füllen, erst nur ca. 1,2 l Fond mit den Knochen 60–90 Min. garen.",
+    "Schnellkochtopf: danach passieren und den restlichen Fond zugeben.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Demiglace.jpg (CC BY-SA 4.0)"
+  ],
+  "geraete": [
+    "Backblech",
+    "Topf ab 6 l",
+    "Passiertuch",
+    "feines Sieb",
+    "Silikonformen"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "demi",
+      "name": "Demi-Glace",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 3,
+        "text": "bis 3 Tage vorher",
+        "lagerung": "Tiefkühler",
+        "hinweis": "als Würfel eingefroren"
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 80,
+      "geraete": [
+        "Backblech",
+        "Topf ab 6 l",
+        "Passiertuch",
+        "feines Sieb",
+        "Silikonformen"
+      ],
+      "zutaten": [
+        {
+          "menge": 640,
+          "einheit": "g",
+          "name": "Rindermarkknochen"
+        },
+        {
+          "menge": 550,
+          "einheit": "g",
+          "name": "Hähnchenflügel",
+          "vorbereitung": "roh"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Zwiebel",
+          "vorbereitung": "groß, grob gewürfelt"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Karotte",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 300,
+          "einheit": "ml",
+          "name": "Rotwein, trocken",
+          "vorbereitung": "kräftig, z. B. Merlot"
+        },
+        {
+          "menge": 2,
+          "einheit": "l",
+          "name": "Kalbsfond, salzarm"
+        },
+        {
+          "menge": 4,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "Blätter",
+          "name": "Lorbeerblatt",
+          "skalierung": "fest",
+          "vorrat": true
+        },
+        {
+          "menge": 6,
+          "einheit": null,
+          "name": "Pfefferkörner",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ofen auf **220 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**640 g** Knochen und **550 g** Flügel mit Öl auf dem Blech **20 Minuten** rösten.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebel, Karotten und Sellerie zugeben, weitere **30 Minuten** rösten.",
+          "timer": 30,
+          "waehrend": null,
+          "hinweis": "Tiefbraun, aber nicht verbrannt"
+        },
+        {
+          "text": "Knochen, Flügel und Gemüse in einen Topf mit mindestens **6 l** geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Fett vom Blech abgießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Tomatenmark unterrühren und **3–5 Minuten** rösten.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Dunkelrot, riecht leicht säuerlich"
+        },
+        {
+          "text": "Mit **300 ml** Rotwein ablöschen, in ca. **10 Minuten** fast ganz einkochen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Röstreste vom Blech mit einem Schuss Wein lösen und dazugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kalbsfond, Thymian, Lorbeer und Pfefferkörner zugeben. Nicht salzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Aufkochen und **10–15 Minuten** gründlich abschäumen.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Nie sprudelnd kochen"
+        },
+        {
+          "text": "Hitze reduzieren und bei ca. **90 °C** **2–3 Stunden** ziehen lassen.",
+          "timer": 120,
+          "waehrend": null,
+          "hinweis": "Nur leises Blubbern"
+        },
+        {
+          "text": "Dabei regelmäßig abschäumen und entfetten.",
+          "timer": null,
+          "waehrend": 10
+        },
+        {
+          "text": "Durch ein feines Sieb mit Passiertuch gießen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Knochen nicht auspressen, sonst trüb"
+        },
+        {
+          "text": "Im breiten Topf auf **Stufe 3–4** in ca. **80 Minuten** auf **600 ml** einkochen.",
+          "timer": 80,
+          "waehrend": null,
+          "hinweis": "Überzieht den Löffel (nappiert)"
+        },
+        {
+          "text": "Abkühlen lassen und über Nacht kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das feste Fett abheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In Silikonformen à **60 ml** füllen und durchfrieren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Ergibt ca. 10 Portionen"
+        },
+        {
+          "text": "Würfel in einen Gefrierbeutel umfüllen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "servieren",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Madeira",
+          "vorbereitung": "oder Portwein"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Sherryessig"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorbereitung": "eiskalt",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Pro Portion **1 Würfel** (60 ml) sanft erhitzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht sprudelnd kochen"
+        },
+        {
+          "text": "**1 EL** Madeira oder Portwein separat auf die Hälfte einkochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "1 EL entspricht hier 10 ml"
+        },
+        {
+          "text": "Zur Sauce geben und mit wenigen Tropfen Sherryessig abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1 TL** kalte Butter (5 g) einrühren, erst jetzt salzen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

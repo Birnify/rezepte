@@ -1,0 +1,228 @@
+{
+  "id": "rinderrouladen-sous-vide",
+  "titel": "Rinderrouladen sous-vide",
+  "kurztitel": "Rinderrouladen",
+  "untertitel": "mit Speck, Gewürzgurke und Rotweinsauce",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 45,
+    "gesamt": 660,
+    "amTag": 660
+  },
+  "bild": "bilder/rinderrouladen-sous-vide.jpg",
+  "quelle": "https://sous-vide-profi.de/rezepte/rinderrouladen-sous-vide/",
+  "notizen": [],
+  "geraete": [
+    "Zahnstocher",
+    "Edelstahlpfanne",
+    "Vakuumierer",
+    "Thermomix"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "rouladen",
+      "name": "Rouladen sous-vide",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": "10 Std. Garzeit, früh anfangen"
+      },
+      "arbeit": 25,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "Zahnstocher",
+        "Edelstahlpfanne",
+        "Vakuumierer",
+        "Thermomix"
+      ],
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Rinderrouladen",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Senf"
+        },
+        {
+          "menge": 2,
+          "einheit": "Scheiben",
+          "name": "Speck",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Gewürzgurken",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "in Ringe geschnitten",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorrat": true,
+          "skalierung": "fest"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Wacholderbeeren",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Rouladen mit Senf bestreichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je Roulade **1 Scheibe** Speck, **1** Gewürzgurke und Zwiebelringe auflegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fest aufrollen und mit Zahnstochern fixieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Olivenöl in der Edelstahlpfanne auf **Stufe 8** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Rouladen von allen Seiten scharf anbraten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz und Pfeffer würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Lorbeerblatt und Wacholder in den Beutel legen und vakuumieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Wasserbad im Thermomix auf **68 °C** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Rouladen **10 Stunden** sous-vide garen, bis sie butterzart sind.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "name": "Sauce und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 20,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 125,
+          "einheit": "ml",
+          "name": "Rotwein"
+        },
+        {
+          "menge": 250,
+          "einheit": "ml",
+          "name": "Rinderbrühe"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Rouladen aus dem Beutel nehmen und den Saft auffangen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Rouladen abgedeckt ruhen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Saft aus dem Beutel in eine Pfanne gießen und den Rotwein zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 6–7** einkochen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Rinderbrühe zugeben und alles zu einer Sauce reduzieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Rouladen kurz in der Sauce erwärmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zahnstocher entfernen, Rouladen in Scheiben schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der Sauce servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

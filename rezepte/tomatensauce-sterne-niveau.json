@@ -1,0 +1,284 @@
+{
+  "id": "tomatensauce-sterne-niveau",
+  "titel": "Tomatensauce (Sterne-Niveau)",
+  "kurztitel": "Tomatensauce",
+  "untertitel": "Rote Grundsoße aus langsam gezogenen San-Marzano-Tomaten",
+  "kategorie": "Soßen",
+  "merkmale": [
+    "einfrierbar",
+    "vorbereitbar"
+  ],
+  "portionen": 1,
+  "zeiten": {
+    "arbeit": 50,
+    "gesamt": 160,
+    "amTag": 20
+  },
+  "bild": "bilder/tomatensauce-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 500 ml",
+    "Glatt, dicht und rund. Tomaten: San Marzano mit Siegel „Pomodoro San Marzano dell'Agro Sarnese-Nocerino DOP“.",
+    "Auf die Konsortiumsnummer auf der Dose achten. Ganze Tomaten nehmen, keine stückigen oder passierten: bessere Ware.",
+    "Guter Ersatz: ganze geschälte Datterini oder Corbarino.",
+    "Nicht im Hochleistungsmixer pürieren: wird orange und bitter. Durchs Sieb streichen dauert 5 Min. und gibt bessere Textur.",
+    "Zu sauer: 10–15 Min. länger ziehen lassen und eine Prise Zucker oder 10 g Butter zugeben. Die Karotte bringt schon Süße.",
+    "Wässrig (Wasserrand auf dem Teller): nach dem Passieren weiter einkochen.",
+    "Bitter oder brenzlig (Knoblauch, Tomatenmark zu dunkel, angesetzt): nicht zu retten. Nicht über Stufe 3, regelmäßig rühren.",
+    "Zum Einfrieren die Butter weglassen und erst beim Erwärmen einrühren (10 g je 250 ml).",
+    "Haltbar 5 Tage im Kühlschrank, eingefroren 6 Monate (z. B. à 250 ml). Warmhalten auf Stufe 1–2 ist unkritisch.",
+    "Arrabbiata (250 ml, 2 Portionen): 1 Zehe Knoblauch und 1 Prise Chiliflocken in 1 EL Olivenöl anschwitzen.",
+    "Tomaten-Sahne (250 ml): mit 50 ml Sahne 3 Min. einkochen. Zu Fisch: 50 ml Fischfond und 1 EL Olivenöl statt Butter.",
+    "Passt zu Pasta, Gnocchi, Parmigiana, Kalbsschnitzel, gebratenem Fisch, als Basis für Pizza und Schmorgerichte.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Large_pot_of_simmering_tomato_sauce_with_wooden_spoon.jpg (CC BY 2.0)"
+  ],
+  "geraete": [
+    "breiter Topf",
+    "feines Sieb",
+    "Kelle"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "sauce",
+      "name": "Tomatensauce",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 5,
+        "text": "bis 5 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "ohne Butter kühlen"
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 40,
+      "geraete": [
+        "breiter Topf",
+        "feines Sieb",
+        "Kelle"
+      ],
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": "Dose",
+          "name": "Tomaten, San Marzano",
+          "vorbereitung": "DOP, ganz, geschält, je 400 g"
+        },
+        {
+          "menge": 3,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Schalotten",
+          "vorbereitung": "fein gewürfelt"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Karotten",
+          "vorbereitung": "fein gewürfelt"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "angedrückt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": 4,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "skalierung": "fest",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 3,
+          "einheit": "Zweige",
+          "name": "Basilikum"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Tomaten samt Saft in einer Schüssel mit der Hand grob zerdrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Harte Stielansätze und Schalenreste entfernen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Olivenöl in einem breiten Topf auf **Stufe 4** erwärmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schalotten, Karotte und Knoblauch **8–10 Minuten** glasig dünsten.",
+          "timer": 8,
+          "waehrend": null,
+          "hinweis": "Ohne Farbe, riecht süß, brutzelt nicht"
+        },
+        {
+          "text": "Tomatenmark einrühren und **2 Minuten** auf **Stufe 5** anrösten.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "Etwas dunkler, setzt leicht an"
+        },
+        {
+          "text": "Tomaten zugeben, Dosen mit **150 ml** Wasser ausspülen und angießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**4 g** Salz, Zucker, Lorbeer und Thymian zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 6** einmal aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**90 Minuten** auf **Stufe 3** halb zugedeckt leise simmern lassen.",
+          "timer": 90,
+          "waehrend": null,
+          "hinweis": "Ein Drittel weniger, dunkelrot, sämig"
+        },
+        {
+          "text": "Nur einzeln blubbern lassen; spritzt es, auf **Stufe 2**.",
+          "timer": null,
+          "waehrend": 8,
+          "hinweis": "Fertig: orangeroter Ölfilm am Rand"
+        },
+        {
+          "text": "Alle **15 Minuten** am Boden entlang rühren.",
+          "timer": null,
+          "waehrend": 8,
+          "hinweis": "Fertig: rund, süßlich, nicht spitz-sauer"
+        },
+        {
+          "text": "Vom Herd nehmen, Basilikum einlegen, **10 Minuten** zugedeckt ziehen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Basilikum, Thymian, Lorbeer und Knoblauch herausnehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Portionsweise durch ein feines Sieb streichen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nur Kerne und Fasern bleiben"
+        },
+        {
+          "text": "Die Unterseite des Siebs abstreifen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "fertigstellen",
+      "name": "Fertigstellen",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorbereitung": "in Würfeln",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die passierte Sauce auf **Stufe 4** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Läuft sie dünn vom Löffel, **5–10 Minuten** offen einkochen.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "Deckt den Löffel, kein Wasserrand"
+        },
+        {
+          "text": "Vom Herd nehmen und die kalte Butter einrühren, bis sie glänzt.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

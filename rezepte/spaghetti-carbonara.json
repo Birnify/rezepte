@@ -1,0 +1,146 @@
+{
+  "id": "spaghetti-carbonara",
+  "titel": "Spaghetti Carbonara",
+  "kurztitel": "Spaghetti Carbonara",
+  "untertitel": "mit Guanciale, Ei und mittelaltem Pecorino",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 20,
+    "gesamt": 25,
+    "amTag": 25
+  },
+  "bild": "bilder/spaghetti-carbonara.jpg",
+  "quelle": "https://www.foodundco.de/original-italienische-spaghetti-carbonara/",
+  "notizen": [
+    "Zusätzliches Salz ist nicht nötig: Nudelwasser, Pecorino und Guanciale sind bereits salzig."
+  ],
+  "geraete": [
+    "Pastazange"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "carbonara",
+      "name": "Carbonara",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 20,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Spaghetti al bronzo"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "für das Nudelwasser"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Guanciale",
+          "vorbereitung": "oder Pancetta, 2 mm dick"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Eigelb",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Ei",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 140,
+          "einheit": "g",
+          "name": "Pecorino, mittelalt",
+          "vorbereitung": "frisch gerieben"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Nudelwasser",
+          "vorrat": true,
+          "vorbereitung": "100–200 ml, aus dem Topf"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Reichlich Wasser auf **Stufe 9** aufkochen und salzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Spaghetti nach Packungsangabe al dente kochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sobald die Nudeln drin sind, Guanciale auf **Stufe 5** in der Pfanne braten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "teils goldbraun, nicht ganz knusprig"
+        },
+        {
+          "text": "Eigelb, Eier, Pecorino und etwas Pfeffer in einer Schüssel verrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "sparsam, wenn am Teller nachgewürzt wird"
+        },
+        {
+          "text": "Die Spaghetti mit der Zange sofort in die Pfanne zum Speck heben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Nudelwasser aufbewahren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Herd ausschalten und sofort die Ei-Pecorino-Mischung zur Pasta geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zügig rühren und **100–200 ml** Nudelwasser unterrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "cremig, haftet an den Spaghetti"
+        },
+        {
+          "text": "Auf Tellern anrichten, nach Belieben mit frischem Pfeffer bestreuen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "id": "spareribs-aus-dem-ofen-niedrigtemperatur",
+  "titel": "Spareribs aus dem Ofen (Niedrigtemperatur im Bratschlauch)",
+  "kurztitel": "Spareribs",
+  "untertitel": "bei Niedrigtemperatur im Bratschlauch, mit scharfer Honigglasur",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 45,
+    "gesamt": 720,
+    "amTag": 270
+  },
+  "bild": "bilder/spareribs-aus-dem-ofen-niedrigtemperatur.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/1426751247563051/Spareribs-NT-im-Bratschlauch.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Vorbereiten: bis vor dem Grillen fertigstellen; ausgekühlte Rippchen bei 100 °C anwärmen, dann Grill zuschalten.",
+    "Mit der vollen Menge Chilipulver und Tabasco wird die Sauce recht scharf.",
+    "Zum Glasieren wird nicht die ganze Sauce gebraucht. Den Rest als Dip dazu reichen.",
+    "Geht auch auf dem Grill fertig; Vorsicht, die Rippchen sind sehr mürbe und fallen fast auseinander.",
+    "Dazu passen Ofenkartoffelecken, Brot und Salat."
+  ],
+  "geraete": [
+    "Bratschlauch",
+    "Stabmixer",
+    "Backpinsel"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "rippchen",
+      "name": "Rippchen würzen",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "über Nacht durchziehen"
+      },
+      "arbeit": 15,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 750,
+          "einheit": "g",
+          "name": "Spareribs",
+          "vorbereitung": "möglichst Babyribs, je 4–5 Rippchen"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Zucker, braun"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Paprikapulver, edelsüß"
+        },
+        {
+          "menge": 0.75,
+          "einheit": "TL",
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Chilipulver",
+          "vorbereitung": "je nach Schärfe weniger"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Thymian",
+          "vorrat": true,
+          "vorbereitung": "möglichst frisch gezupft"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Spareribs in Stücke zu je **4–5** Rippchen teilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Alle Zutaten für die Gewürzmischung vermengen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Rippchen kräftig damit einmassieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Über Nacht im Kühlschrank durchziehen lassen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "name": "Würzsauce",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "über Nacht ziehen lassen"
+      },
+      "arbeit": 10,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Weißwein"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "EL",
+          "name": "Weißweinessig"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Tabasco",
+          "vorbereitung": "nach Belieben weniger"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Honig"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Worcestershiresauce"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sojasauce"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Alle Zutaten für die Sauce vermengen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ebenfalls über Nacht im Kühlschrank ziehen lassen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "garen",
+      "name": "Garen im Schlauch",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": "3,5 Std. im Ofen"
+      },
+      "arbeit": 15,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "Bratschlauch",
+        "Stabmixer"
+      ],
+      "zutaten": [],
+      "schritte": [
+        {
+          "text": "Die Flüssigkeit, die sich bei den Rippchen gesammelt hat, zur Sauce gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Sauce mit dem Stabmixer kräftig durchmixen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Backofen auf **100 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1–2** Schlauchstücke in Blechlänge abschneiden, an einem Ende verknoten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Rippchen nebeneinander einfüllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Rippchen im Schlauch mit der Sauce begießen und den Schlauch zubinden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der Naht nach oben aufs Blech legen und oben **1 cm** breit einschneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2 Stunden 30 Minuten** bei **100 °C** Ober-/Unterhitze garen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **120–150 °C** Ober-/Unterhitze erhöhen und **1 Stunde** weitergaren.",
+          "timer": 60,
+          "waehrend": null,
+          "hinweis": "Knochen sichtbar, Fleisch löst sich"
+        }
+      ]
+    },
+    {
+      "id": "glasieren",
+      "name": "Glasur und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 20,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "Backpinsel"
+      ],
+      "zutaten": [],
+      "schritte": [
+        {
+          "text": "Den Bratschlauch aus dem Ofen nehmen und etwas abkühlen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Aufschneiden und die Sauce in einem Topf auffangen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Rippchen vorsichtig herausheben und beiseitestellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: sie zerfallen leicht"
+        },
+        {
+          "text": "Die Sauce auf **Stufe 8** unter häufigem Rühren sirupartig einkochen.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "ca. 5–8 Minuten"
+        },
+        {
+          "text": "Die Rippchen beidseitig mit Sauce bepinseln, aufs Backpapierblech legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter dem Backofengrill grillen, bis die Glasur dunkel ist.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "dabeibleiben, geht sehr schnell"
+        }
+      ]
+    }
+  ]
+}

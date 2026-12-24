@@ -1,0 +1,418 @@
+{
+  "id": "pizza-margherita-neapolitanisch-aus-dem",
+  "titel": "Pizza Margherita neapolitanisch aus dem Pizzaofen (Sterne-Niveau)",
+  "kurztitel": "Pizza Margherita",
+  "untertitel": "neapolitanisch aus dem Pizzaofen, mit langer kalter Gare",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar",
+    "einfrierbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 70,
+    "gesamt": 1850,
+    "amTag": 340
+  },
+  "bild": "bilder/pizza-margherita-neapolitanisch-aus-dem.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Neapolitanische Pizza mit luftigem, gefleckt gebackenem Rand, weicher Mitte und roher Tomatensauce.",
+    "Teigrechnung: 325 g Mehl, 205 g Wasser (63 %), 9 g Salz (2,8 %), 0,5 g Hefe (0,15 %): ca. 540 g, 10 g Reserve.",
+    "Mehl: Tipo 00 mit 12–13 % Eiweiß, W-Wert 260–320. Type 405 hält die lange Gare nicht aus, der Teig wird schlaff.",
+    "Spiralkneter: greift 325 g Mehl nicht, doppelt kneten und 2 Teiglinge nach der Stückgare kalt stellen/einfrieren.",
+    "Alternativ in der Küchenmaschine mit Knethaken 10–12 Minuten kneten.",
+    "Stein mit Infrarot-Thermometer messen. Ohne: 30 Min. höchste Flamme, Prise Semola: in 2–3 s dunkelbraun passt.",
+    "Wird die Semola sofort schwarz, die Flamme klein stellen und 2 Minuten warten.",
+    "Boden verbrannt, Belag roh: über 470 °C. Boden blass, trocken: zu kalt. Rand einseitig schwarz: spät gedreht.",
+    "Klebt am Schieber: zu lange belegt, Loch oder nasse Sauce. Rand anheben, Semola darunterblasen, rütteln.",
+    "Tomaten nur von Hand zerdrückt: gekocht oder gemixt wird die Sauce stumpf und wässert. Rest für Tomatensauce.",
+    "Fior di latte ist trockener. Büffelmozzarella mind. 4 Std. abtropfen, erst nach 30 s Backzeit auflegen.",
+    "Teiglinge nach dem Rundschleifen in geölten Dosen bis 4 Wochen einfrierbar.",
+    "Auftauen über Nacht im Kühlschrank, dann 4–5 Stunden bei Raumtemperatur reifen lassen.",
+    "Unzerteilt auf vorgewärmtem Teller oder Brett, nach Wunsch Olivenöl und 10 g Parmesan. Erst am Tisch schneiden.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg (CC BY 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Feinwaage",
+    "Spiralkneter",
+    "Teigbox",
+    "Gas-Pizzaofen",
+    "Infrarot-Thermometer",
+    "Pizzaschieber",
+    "Teigkarte"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "teig",
+      "name": "Pizzateig",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 2,
+        "text": "bis 2 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "Box geschlossen, 24–48 Std. bei 4–6 °C"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "Feinwaage",
+        "Spiralkneter",
+        "Teigbox"
+      ],
+      "zutaten": [
+        {
+          "menge": 0.5,
+          "einheit": "g",
+          "name": "Hefe, frisch"
+        },
+        {
+          "menge": 205,
+          "einheit": "g",
+          "name": "Wasser, kalt",
+          "vorrat": true,
+          "vorbereitung": "ca. 18 °C"
+        },
+        {
+          "menge": 325,
+          "einheit": "g",
+          "name": "Pizzamehl Tipo 00",
+          "vorbereitung": "12–13 % Eiweiß"
+        },
+        {
+          "menge": 9,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true,
+          "vorbereitung": "Meersalz"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Olivenöl",
+          "vorrat": true,
+          "vorbereitung": "für die Teigbox"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**0,5 g** Hefe auf der Feinwaage abwiegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Im Kessel des Spiralkneters in **205 g** kaltem Wasser vollständig auflösen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**325 g** Mehl zugeben und **3 Minuten** auf der langsamen Stufe mischen.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "kein trockenes Mehl mehr sichtbar"
+        },
+        {
+          "text": "**9 g** Salz einstreuen und **8–10 Minuten** langsam weiterkneten.",
+          "timer": 8,
+          "waehrend": null,
+          "hinweis": "glatt, löst sich vom Kesselrand"
+        },
+        {
+          "text": "Fertig, wenn sich ein Stück hauchdünn ausziehen lässt, ohne zu reißen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Teigtemperatur 23–25 °C"
+        },
+        {
+          "text": "Auf unbemehlter Fläche **15 Minuten** unter einer Schüssel entspannen lassen.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "Straff rund wirken und in eine mit **1 TL** Olivenöl ausgestrichene Box legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Deckel **2 Stunden** bei Raumtemperatur (20–22 °C) angehen lassen.",
+          "timer": 120,
+          "waehrend": null
+        },
+        {
+          "text": "Die geschlossene Box **24–48 Stunden** bei **4–6 °C** in den Kühlschrank stellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "teiglinge",
+      "name": "Teiglinge",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Teigbox"
+      ],
+      "zutaten": [
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Semola rimacinata",
+          "vorbereitung": "zum Bestreuen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**5 Stunden** vor dem Backen den Teig aus dem Kühlschrank nehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2 Teiglinge** von je **265 g** abwiegen und straff rund schleifen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Schluss unten zusammenkneifen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit **10 cm** Abstand in eine leicht mit Semola bestreute Box mit Deckel setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**4–5 Stunden** bei Raumtemperatur reifen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "verdoppelt, weich wie ein Ohrläppchen"
+        },
+        {
+          "text": "Fertig, wenn eine Fingerdelle langsam zur Hälfte zurückfedert.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "belag",
+      "name": "Tomaten und Mozzarella",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "Dose",
+          "name": "San-Marzano-Tomaten",
+          "vorbereitung": "400 g, ganz, geschält, DOP"
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true,
+          "vorbereitung": "Meersalz"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Fior di latte",
+          "vorbereitung": "Kuhmilch-Mozzarella"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Tomaten in ein Sieb gießen und abtropfen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**180 g** Tomatenfleisch abwiegen und harte Stielansätze entfernen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der Hand fein zerdrücken, nicht mixen, und mit **2 g** Salz würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fior di latte in **1 cm** dicke Streifen schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mindestens **1 Stunde** im Sieb im Kühlschrank abtropfen lassen.",
+          "timer": 60,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Backen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "Gas-Pizzaofen",
+        "Infrarot-Thermometer",
+        "Pizzaschieber",
+        "Teigkarte"
+      ],
+      "zutaten": [
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Semola rimacinata",
+          "vorbereitung": "zum Formen"
+        },
+        {
+          "menge": 10,
+          "einheit": "Blätter",
+          "name": "Basilikum"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Den Gas-Pizzaofen **25–30 Minuten** auf höchster Flamme vorheizen.",
+          "timer": 25,
+          "waehrend": null,
+          "hinweis": "Stein in der Mitte 430–450 °C"
+        },
+        {
+          "text": "Gemessen wird die Steintemperatur, nicht die Luft im Ofen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Einen Teigling mit der Teigkarte aus der Box heben, ohne ihn zu quetschen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In einem Häufchen Semola von beiden Seiten wenden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit flachen Fingerkuppen von der Mitte nach außen drücken, **2 cm** Rand frei lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf der Arbeitsfläche mit beiden Händen drehend auf **28–30 cm** ausziehen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "kein Nudelholz, sonst Rand ohne Luft"
+        },
+        {
+          "text": "**80 g** Tomatensauce mit der Kelle spiralförmig bis an den Rand verstreichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**4 Blätter** Basilikum und **100 g** Fior di latte verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1 EL** Olivenöl kreisförmig darüberträufeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf den leicht bestreuten Schieber ziehen, rund ziehen, kurz rütteln.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "bis die Pizza frei gleitet"
+        },
+        {
+          "text": "Vom Belegen bis zum Einschießen höchstens **1 Minute**, sonst klebt der Teig.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Flamme klein stellen und die Pizza mit kurzem Ruck auf den Stein schieben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nach **20–25 Sekunden** mit dem Schieber um ein Drittel drehen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Rand an der Flamme fleckt dunkel"
+        },
+        {
+          "text": "Danach alle **15–20 Sekunden** weiterdrehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nach insgesamt **60–90 Sekunden** herausnehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fertig: Rand hoch und dunkel gefleckt, Boden gleichmäßig braun gesprenkelt.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Käse geschmolzen, nicht gebräunt"
+        },
+        {
+          "text": "Mit **1** frischen Basilikumblatt belegen und sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Flamme wieder voll aufdrehen, den Stein **3–4 Minuten** auf **430 °C** nachheizen.",
+          "timer": 3,
+          "waehrend": null
+        },
+        {
+          "text": "Die zweite Pizza genauso formen, belegen und backen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

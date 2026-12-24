@@ -1,0 +1,253 @@
+{
+  "id": "rinderrippen-sous-vide",
+  "titel": "Rinderrippen sous-vide",
+  "kurztitel": "Rinderrippen",
+  "untertitel": "mit Ahornsirup-Senf-Glasur vom Grill",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 1170,
+    "amTag": 60
+  },
+  "bild": "bilder/rinderrippen-sous-vide.jpg",
+  "quelle": "https://twokooksinthekitchen.com/sous-vide-beef-ribs-mouthwatering/",
+  "notizen": [
+    "Statt Ahornsirup geht brauner Zucker. Wer es weniger süß mag, nimmt weniger.",
+    "Backofengrill: Blech mit Alufolie, beidseitig glasieren, Fleischseite oben ca. 15 cm unter den Grill, 2–3 Minuten bräunen.",
+    "Beim Backofengrill muss die Knochenseite nicht gegrillt werden; danach die restliche Glasur darauf verteilen.",
+    "Backofen: beidseitig glasieren, auf Alufolienblech bei 260 °C Ober-/Unterhitze 6–10 Minuten backen, bis gebräunt."
+  ],
+  "geraete": [
+    "Thermomix",
+    "Vakuumierer",
+    "feines Sieb",
+    "Gasgrill",
+    "Grillpinsel"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "rippen",
+      "name": "Rippen sous-vide",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": null,
+        "hinweis": "gart 18–24 Std. im Wasserbad"
+      },
+      "arbeit": 20,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "Thermomix",
+        "Vakuumierer"
+      ],
+      "zutaten": [
+        {
+          "menge": 1.35,
+          "einheit": "kg",
+          "name": "Rinderrippen vom Rücken",
+          "vorbereitung": "Beef Back Ribs, am Stück oder einzeln"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Steakgewürz",
+          "vorbereitung": "Montreal Steak Seasoning"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Das Wasserbad im Thermomix auf **68 °C** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bei Rippen am Stück die weiße Silberhaut auf der Knochenseite abziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Rippen rundum mit dem Steakgewürz bestreuen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ein ganzes Stück in **2–3** Abschnitte schneiden, damit es in die Beutel passt.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Rippen mit dem Vakuumierer vakuumieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bei **68 °C** die Beutel vollständig untertauchen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Abgedeckt **18–24 Stunden** garen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "höchstens 36 Stunden"
+        }
+      ]
+    },
+    {
+      "id": "glasur",
+      "name": "Glasur",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 15,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "feines Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 120,
+          "einheit": "ml",
+          "name": "Fleischsaft aus dem Beutel",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Dijonsenf"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Ahornsirup"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Balsamico",
+          "vorbereitung": "gute Qualität, optional"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Speisestärke",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Rippen aus dem Wasserbad nehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**120 ml** Fleischsaft durch ein feines Sieb in einen kleinen Topf gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30 Minuten** in Kühlschrank oder Gefrierfach stellen, bis das Fett fest wird.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Das Fett mit einem Löffel abnehmen und wegwerfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Senf, Ahornsirup, Balsamico (falls verwendet) und Stärke gut einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter Rühren auf **Stufe 7** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5 Minuten** auf **Stufe 5** köcheln, bis die Glasur einen Löffelrücken überzieht.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Die Glasur abschmecken.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "grillen",
+      "name": "Grillen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 15,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "Gasgrill",
+        "Grillpinsel"
+      ],
+      "zutaten": [
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "für Grillrost und Rippen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Den Gasgrill reinigen, den Rost ölen und auf hohe Hitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Rippen beidseitig mit Glasur bestreichen und leicht ölen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "damit sie nicht kleben"
+        },
+        {
+          "text": "Die Rippen **2–3 Minuten** je Seite grillen, bis sie leicht verkohlen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Beim Wenden weitere Glasur auftragen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In Portionsstücke schneiden und servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

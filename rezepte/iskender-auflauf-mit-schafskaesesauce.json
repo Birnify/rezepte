@@ -1,0 +1,367 @@
+{
+  "id": "iskender-auflauf-mit-schafskaesesauce",
+  "titel": "Iskender-Auflauf mit Schafskäsesauce",
+  "kurztitel": "Iskender-Auflauf",
+  "untertitel": "geschnetzeltes Fleisch auf Fladenbrot mit kalter Tomatensauce",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 55,
+    "gesamt": 180,
+    "amTag": 180
+  },
+  "bild": "bilder/iskender-auflauf-mit-schafskaesesauce.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/1682401276434700/Iskender-Auflauf-mit-Schafskaesesauce.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Je länger das Fleisch mariniert, desto intensiver der Geschmack, z. B. morgens für das Abendessen ansetzen.",
+    "Alle Komponenten lassen sich bis zum Schichten gut vorbereiten."
+  ],
+  "geraete": [
+    "Edelstahlpfanne",
+    "Auflaufform"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fleisch",
+      "name": "Mariniertes Fleisch",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Kalbfleisch",
+          "vorbereitung": "geschnetzelt, oder Putenfleisch"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Paprika, rot",
+          "vorbereitung": "geviertelt, in Streifen",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "geviertelt, in Ringe"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "mit etwas Salz zu Mus verrieben"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Oregano"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Minze",
+          "vorbereitung": "nach Belieben"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Paprika vierteln und in Streifen schneiden, **0,5** Zwiebel in Ringe schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**0,5 Zehe** Knoblauch mit etwas Salz zu Mus verreiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch mit Paprika, Zwiebel, Knoblauch, Olivenöl, Kräutern, Salz und Pfeffer mischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zugedeckt mindestens **2 Stunden** marinieren.",
+          "timer": 120,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "tomatensauce",
+      "name": "Tomatensauce",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Tomaten, Dose",
+          "vorbereitung": "gute Qualität, halbe Dose"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Honig"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": 0.25,
+          "einheit": "TL",
+          "name": "Pul Biber",
+          "vorbereitung": "türkische Paprikaflocken, sehr scharf"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Tomaten in eine Schüssel füllen und mit einem Messer grob zerkleinern.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Honig, Salz, Pfeffer und Pul Biber unterrühren und pikant abschmecken.",
+          "timer": null,
+          "waehrend": 3,
+          "hinweis": "Die Sauce bleibt kalt."
+        }
+      ]
+    },
+    {
+      "id": "kaesesauce",
+      "name": "Schafskäsesauce",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Milch"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Speisestärke",
+          "vorrat": true
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Schafskäse",
+          "vorbereitung": "zerkrümelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "mit etwas Salz zu Mus verrieben"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Petersilie",
+          "vorbereitung": "gehackt, nach Belieben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Etwas Milch abnehmen und mit der Speisestärke glatt rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schafskäse in der restlichen Milch auf **Stufe 3** schmelzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit **1 Zehe** Knoblauch, Salz und Pfeffer würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter Rühren auf **Stufe 5** einmal ganz kurz aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Angerührte Stärke einrühren und auf **Stufe 3** kurz köcheln lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Kleine Käsebröckchen dürfen bleiben."
+        },
+        {
+          "text": "Zum Schluss die gehackte Petersilie unterrühren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Backen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "Edelstahlpfanne",
+        "Auflaufform"
+      ],
+      "zutaten": [
+        {
+          "menge": 0.25,
+          "einheit": null,
+          "name": "Fladenbrot, türkisch"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Olivenöl",
+          "vorrat": true,
+          "vorbereitung": "zum Bepinseln"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Oliven, schwarz"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Petersilie",
+          "vorbereitung": "gehackt"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Den Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fladenbrot in ca. **2 cm** dicke Streifen schneiden und mit Olivenöl bepinseln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Im Ofen in **6–8 Minuten** knusprig goldgelb rösten.",
+          "timer": 6,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch mit Gemüse in der Edelstahlpfanne auf **Stufe 7–8** kurz anbraten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das geröstete Brot in eine Auflaufform legen, Fleisch und Gemüse darauf verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Erst die kalte Tomatensauce, zum Schluss die Schafskäsesauce darübergeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ca. **15 Minuten** bei **200 °C** Ober-/Unterhitze backen.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "Sofort servieren, mit schwarzen Oliven und Petersilie garniert.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}
