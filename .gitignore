@@ -1,0 +1,12 @@
+dist/
+.claude/
+entwurf-vorschau/
+rezept-assistent/
+grafik/
+rezepte_*.json
+*.zip
+.env
+node_modules/
+CLAUDE.md
+konzept-rezept-app.md
+plan/

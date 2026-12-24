@@ -1,0 +1,361 @@
+{
+  "id": "glasierte-ananas",
+  "titel": "Glasierte Ananas mit Blutorange und Kardamom, dunkle Schokoladencreme, Kakaobrösel",
+  "kurztitel": "Glasierte Ananas",
+  "untertitel": "Blutorange, Schokoladencreme, Kakaobrösel",
+  "kategorie": "Dessert",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 85,
+    "amTag": 25
+  },
+  "bild": "bilder/glasierte-ananas.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Warme glasierte Ananas mit kalter Schokoladencreme, ohne Alkohol. Die Creme braucht 4 Stunden Kühlzeit, am besten über Nacht.",
+    "Sirup und Creme kalt stellen, Brösel luftdicht bei Zimmertemperatur lagern.",
+    "Die Creme 10 Minuten vor dem Servieren aus dem Kühlschrank nehmen.",
+    "Bild: https://www.flickr.com/photos/10219195@N06/2321231628"
+  ],
+  "geraete": [
+    "hoher Becher",
+    "feines Sieb",
+    "Stabmixer",
+    "Passiertuch",
+    "große beschichtete Pfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "creme",
+      "name": "Schokoladencreme",
+      "farbe": "#6B4FA3",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "10 Minuten vor dem Servieren herausnehmen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 70,
+          "einheit": "g",
+          "name": "Edelbitterschokolade 70 %"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Sahne"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Milch"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Eigelb, Größe L",
+          "vorrat": true
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 0.5,
+          "einheit": "g",
+          "name": "Fleur de Sel",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Schokolade fein hacken und in einen hohen Becher geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sahne und Milch auf **Stufe 4** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Eigelb mit **15 g** Zucker verrühren und die heiße Sahnemilch unterrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Alles im Topf auf **Stufe 3** unter Rühren auf **82 °C** bringen, nicht kochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Durch ein Sieb auf die Schokolade gießen und **1 Minute** stehen lassen.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Die Hälfte des Fleur de Sel zugeben und mit dem Stabmixer glatt mixen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Folie direkt auf die Oberfläche legen und die Creme **4 Stunden** durchkühlen, am besten über Nacht.",
+          "timer": 240,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "sirup",
+      "name": "Blutorangensirup",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 3,
+          "einheit": null,
+          "name": "Blutorangen"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Vanilleschote, längs aufgeschnitten"
+        },
+        {
+          "menge": 0.2,
+          "einheit": "g",
+          "name": "Kardamom, gemahlen (ca. 1 Prise)"
+        },
+        {
+          "menge": 5,
+          "einheit": "ml",
+          "name": "Zitronensaft"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**3** Blutorangen auspressen und **180 ml** Saft abmessen.",
+          "timer": null,
+          "waehrend": 6
+        },
+        {
+          "text": "Mit **30 g** Zucker und der Vanilleschote auf **Stufe 6** in ca. **12 Minuten** auf ca. **80 ml** einkochen.",
+          "timer": 12,
+          "waehrend": 6
+        },
+        {
+          "text": "Sirup vom Herd nehmen, die Hälfte des Kardamoms einrühren und **5 Minuten** ziehen lassen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Durch das Passiertuch geben und mit dem Zitronensaft abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bei Bedarf den restlichen Kardamom zugeben. Er soll nur im Hintergrund schmecken.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "broesel",
+      "name": "Kakaobrösel",
+      "farbe": "#6E7480",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Zimmertemperatur",
+        "hinweis": "luftdicht lagern"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Backkakao"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ofen auf **160 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": 6
+        },
+        {
+          "text": "Mehl, Backkakao, **25 g** Zucker, **30 g** kalte Butter und **1 Prise** Salz zu groben Streuseln reiben.",
+          "timer": null,
+          "waehrend": 6
+        },
+        {
+          "text": "**16 Minuten** backen, nach der Hälfte einmal wenden. Die Brösel werden erst beim Auskühlen knusprig.",
+          "timer": 16,
+          "waehrend": 6
+        }
+      ]
+    },
+    {
+      "id": "ananas",
+      "name": "Glasierte Ananas",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Ananasfruchtfleisch, vollreif (ca. eine halbe kleine Ananas)"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ananas ohne Strunk in **4** gleichmäßige Riegel schneiden (ca. **2,5 cm** dick) und trocken tupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Abstand in der großen beschichteten Pfanne ohne Fett auf **Stufe 7** rundum kräftig goldbraun braten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je Seite ca. **2 Minuten** braten, insgesamt **8 Minuten**.",
+          "timer": 8,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 4** gehen, **15 g** Butter und den Sirup zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ananas **3–4 Minuten** ständig übergießen, bis sie glänzt und der Sirup leicht dickt.",
+          "timer": 4,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Blutorange"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Kakaonibs"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "g",
+          "name": "Fleur de Sel",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die vierte Blutorange filetieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brösel links der Mitte aufstreuen und **2** Ananasriegel pro Teller leicht versetzt daranlegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Creme als Nocke auf die Brösel setzen, nicht auf die heiße Frucht.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Filets anlegen, Sirup in Punkten aufsetzen, mit Kakaonibs und dem restlichen Fleur de Sel bestreuen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+const svg = (w, h, box, inhalt, strich = 2, farbe = 'currentColor') =>
+  `<svg aria-hidden="true" width="${w}" height="${h}" viewBox="${box}" fill="none" stroke="${farbe}" stroke-width="${strich}" stroke-linecap="round" stroke-linejoin="round">${inhalt}</svg>`;
+
+const BAND = {
+  rezepte: '<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h6"/>',
+  plan: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  einkauf: '<path d="M4 5h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',
+  kochen: '<path d="M5 11h14v5a4 4 0 01-4 4H9a4 4 0 01-4-4z"/><path d="M3 11h18M9 7c0-1.5 1.5-1.5 1.5-3M13.5 7c0-1.5 1.5-1.5 1.5-3"/>',
+  bring: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+  picnic: '<path d="M5 9h14l-1.5 10a2 2 0 01-2 1.7h-7a2 2 0 01-2-1.7z"/><path d="M9 9l3-5 3 5"/>',
+  zurueck: '<path d="M15 5l-7 7 7 7"/>',
+  weiter: '<path d="M9 5l7 7-7 7"/>',
+  fertig: '<path d="M5 12l5 5 9-10"/>'
+};
+
+export const bandSymbol = (name, haupt) => svg(24, 24, '0 0 24 24', BAND[name], haupt ? 2.2 : 1.8);
+export const lupe = svg(18, 18, '0 0 18 18', '<circle cx="8" cy="8" r="6"/><path d="M13 13l4 4"/>', 2);
+export const pfeilRechts = svg(10, 16, '0 0 10 16', '<path d="M2 2l6 6-6 6"/>', 2);
+export const pfeilLinks = svg(10, 16, '0 0 10 16', '<path d="M8 2L2 8l6 6"/>', 2.2);
+export const kreuz = svg(14, 14, '0 0 20 20', '<path d="M3 3l14 14M17 3L3 17"/>', 2.4);
+export const liste = svg(18, 15, '0 0 22 18', '<path d="M7 3h13M7 9h13M7 15h13M2 3h.01M2 9h.01M2 15h.01"/>', 2.2);
+export const uhr = svg(20, 20, '0 0 22 22', '<circle cx="11" cy="12" r="8"/><path d="M11 8v4l3 2M8 1.5h6"/>', 2.2);
+export const haken = svg(16, 12, '0 0 18 14', '<path d="M2 7l5 5L16 2"/>', 2.6, '#FFFFFF');

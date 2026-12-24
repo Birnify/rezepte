@@ -1,0 +1,158 @@
+// Bereitstellen und Kochmodus
+import { esc, fett, skaliere, mengeText } from '../helfer.js';
+import { kreuz, liste as listeSymbol, uhr } from '../icons.js';
+import { z, speichern } from '../zustand.js';
+import { rezept, faellig, faktor, erledigt, geplant, terminFuer, tagVon, tageText, kochSchritte } from '../modell.js';
+import { punkt, band, hakenZeile, zutatZeile } from '../ui.js';
+import * as timer from '../timer.js';
+
+const STUFEN = [56, 48, 40, 34, 30];
+const schliessen = (r) => `<a class="rund" href="#/rezept/${esc(r.id)}" aria-label="Schließen">${kreuz}</a>`;
+
+export const bereit = {
+  zeichne(id) {
+    const r = rezept(id);
+    const bausteine = faellig(r);
+    const haken = (z.bereit[r.id] ||= {});
+    const f = faktor(r);
+    const zeilen = bausteine.flatMap((b) => b.zutaten.map((x, i) => `${b.id}:${i}`));
+    const fertig = zeilen.filter((k) => haken[k]).length;
+    const tage = [...new Set(bausteine.map((b) => b.vorab?.tage || 0))];
+    const wann = tage.length === 1 ? tageText(tage[0]) : `${bausteine.length} Bausteine`;
+    return {
+      html: `<div class="titelzeile oben">${schliessen(r)}<h1>Bereitstellen</h1></div>
+      <div class="seite eng">
+        ${bausteine.length ? `<p class="neben">Heute: ${wann} · ${fertig} von ${zeilen.length} bereit</p>` : '<p>Alles erledigt.</p>'}
+        ${bausteine.map((b) => `<div class="karte"><div class="titelzeile karten-titel">${punkt(b)}<h2>${esc(b.name)}</h2></div>
+          ${b.zutaten.map((x, i) => hakenZeile({ aktion: 'bereit', key: `${b.id}:${i}`, an: haken[`${b.id}:${i}`], name: x.name, rechts: mengeText(skaliere(x.menge, f, x.einheit), x.einheit) })).join('')}</div>`).join('')}
+        ${r.geraete?.length ? `<p><b>Geräte:</b> ${esc(r.geraete.join(', '))}</p>` : ''}
+      </div>`,
+      leiste: band([
+        { text: 'Zurück', symbol: 'zurueck', href: `#/rezept/${r.id}` },
+        { text: 'Kochen', symbol: 'kochen', href: `#/kochen/${r.id}`, haupt: true }
+      ]),
+      aktionen: {
+        bereit: (el) => { haken[el.dataset.key] = el.checked; speichern(); return true; }
+      }
+    };
+  }
+};
+
+/** Ein Schritt je Bildschirm; Stand bleibt erhalten, solange dieselben Bausteine fällig sind. */
+function stand(r) {
+  const bausteine = faellig(r);
+  const { alle, heutige } = kochSchritte(r, bausteine);
+  const schluessel = bausteine.map((b) => b.id).join(',');
+  let s = z.kochen[r.id];
+  if (!s || s.schluessel !== schluessel) s = z.kochen[r.id] = { schluessel, i: 0 };
+  s.i = Math.min(s.i, Math.max(0, heutige.length - 1));
+  return { alle, heutige, s };
+}
+
+let zutatenOffen = false;
+let sperre = null;
+let wach = false;
+
+async function wachhalten() {
+  wach = true;
+  try {
+    if (navigator.wakeLock && !sperre && document.visibilityState === 'visible') {
+      sperre = await navigator.wakeLock.request('screen');
+      sperre.addEventListener('release', () => { sperre = null; });
+      if (!wach) sperre.release();
+    }
+  } catch { /* z. B. Stromsparmodus */ }
+}
+document.addEventListener('visibilitychange', () => { if (wach) wachhalten(); });
+
+/** Größte Stufe, bei der der Satz ohne Überlauf passt. */
+export function passeSchriftAn() {
+  const flaeche = document.getElementById('satzflaeche');
+  const satz = document.getElementById('satz');
+  if (!flaeche) return;
+  flaeche.classList.remove('rollt');
+  // Das längste Wort muss ungetrennt in die Zeile passen (Zeichenbreite etwa 0,56 der Schriftgröße).
+  const laengstes = Math.max(...satz.textContent.split(/\s+/).map((w) => w.length));
+  for (const px of STUFEN) {
+    if (px !== STUFEN.at(-1) && laengstes * px * 0.56 > satz.clientWidth) continue;
+    satz.style.fontSize = `${px}px`;
+    const zuBreit = satz.scrollWidth > satz.clientWidth + 1
+      || [...satz.querySelectorAll('strong')].some((s) => s.offsetWidth > satz.clientWidth);
+    if (!zuBreit && flaeche.scrollHeight <= flaeche.clientHeight + 1) return;
+  }
+  flaeche.classList.add('rollt');
+}
+
+export const kochen = {
+  zeichne(id) {
+    const r = rezept(id);
+    const { alle, heutige, s } = stand(r);
+    wachhalten();
+    if (!heutige.length) {
+      return {
+        html: `<div class="kochkopf">${schliessen(r)}</div><div class="seite"><p>Für heute ist alles erledigt.</p></div>`,
+        leiste: band([{ text: 'Zurück', symbol: 'zurueck', href: `#/rezept/${r.id}` }])
+      };
+    }
+    const schritt = heutige[s.i];
+    const b = schritt.b;
+    const f = faktor(r);
+    const n = heutige.length;
+    const bezug = schritt.waehrend != null ? alle[schritt.waehrend] : null;
+    const laeuft = timer.laeuft(r.id, schritt.nr);
+    const letzter = s.i === n - 1;
+    return {
+      html: `<div class="kochmodus">
+        <div class="kochkopf">${schliessen(r)}<button type="button" class="rund" data-aktion="zutaten" aria-label="Zutaten für ${esc(b.name)}" aria-expanded="${zutatenOffen}">${listeSymbol}</button></div>
+        <div class="kochinhalt">
+          <div class="titelzeile">${punkt(b, 56)}<div class="spalte"><b class="kochname">${esc(b.name)}</b><span>Schritt ${s.i + 1} von ${n}</span></div></div>
+          <div class="fortschritt" role="img" aria-label="Fortschritt: ${s.i + 1} von ${n}"><div style="width:${Math.round(((s.i + 1) / n) * 100)}%"></div></div>
+          ${bezug ? `<p class="etikett">währenddessen: ${esc(bezug.b.id === b.id ? `Schritt ${s.i} läuft` : bezug.b.name)}</p>` : ''}
+          ${f !== 1 ? `<p class="neben">Mengen im Satz gelten für ${r.portionen} Portionen.</p>` : ''}
+          <div id="satzflaeche" class="satzflaeche"><p id="satz" lang="de">${fett(schritt.text)}</p></div>
+          ${schritt.timer ? `<button type="button" class="timerknopf" data-aktion="timer">${uhr}${laeuft ? 'Timer beenden' : `Timer ${schritt.timer} Min.`}</button>` : ''}
+        </div>
+      </div>`,
+      leiste: band([
+        { text: 'Zurück', symbol: 'zurueck', aktion: 'zurueck' },
+        { text: letzter ? 'Fertig' : 'Weiter', symbol: letzter ? 'fertig' : 'weiter', aktion: 'weiter', haupt: true }
+      ]),
+      blatt: zutatenOffen ? `<div class="abdeckung" data-aktion="zutaten"></div>
+        <div class="zutatenblatt" role="dialog" aria-label="Zutaten für ${esc(b.name)}">
+          <div class="kartenkopf"><h2>${esc(b.name)}</h2><button type="button" class="rund" data-aktion="zutaten" aria-label="Zutaten schließen">${kreuz}</button></div>
+          ${b.zutaten.map((x) => zutatZeile(x.name, skaliere(x.menge, f, x.einheit), x.einheit)).join('')}
+        </div>` : '',
+      aktionen: {
+        zutaten: () => { zutatenOffen = !zutatenOffen; return true; },
+        timer: () => { if (laeuft) timer.beenden(`${r.id}:${schritt.nr}`); else timer.starten(r, schritt); return true; },
+        zurueck: () => {
+          zutatenOffen = false;
+          if (s.i === 0) { location.hash = `#/bereit/${r.id}`; return false; }
+          s.i -= 1; speichern(); return true;
+        },
+        weiter: () => {
+          zutatenOffen = false;
+          if (letzter) { s.i = 0; speichern(); location.hash = `#/rezept/${r.id}`; return false; }
+          s.i += 1; speichern(); return true;
+        }
+      },
+      danach: () => { passeSchriftAn(); document.fonts?.ready.then(passeSchriftAn); }
+    };
+  },
+  verlassen() {
+    zutatenOffen = false;
+    wach = false;
+    sperre?.release();
+  }
+};
+
+/** Beim Antippen einer Timer-Kapsel zum Schritt springen. */
+export function springeZu(rid, nr) {
+  const r = rezept(rid);
+  if (!r) return false;
+  const i = stand(r).heutige.findIndex((x) => x.nr === nr);
+  if (i < 0) return false;
+  z.kochen[rid].i = i;
+  speichern();
+  return true;
+}

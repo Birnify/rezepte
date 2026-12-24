@@ -1,0 +1,92 @@
+// Erzeugt dist/ aus app/, bilder/, rezepte/ und daten/. Ohne Pakete.
+// Aufruf: node werkzeug/bauen.mjs   (Basis-URL über SEITE_URL änderbar)
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { WURZEL, pruefe, melde } from './pruefen.mjs';
+
+const SEITE_URL = (process.env.SEITE_URL || 'https://birnify.github.io/rezepte/').replace(/\/*$/, '/');
+
+const html = (text) => String(text)
+  .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const ohneMarken = (text) => text.replaceAll('**', '');
+const zahl = (n) => String(n).replace('.', ',');
+const zutatZeile = (z) => [z.menge === null ? null : zahl(z.menge), z.menge === null ? null : z.einheit, z.name]
+  .filter(Boolean).join(' ');
+
+function rezeptSeite(r) {
+  const zutaten = r.bausteine.flatMap((b) => b.zutaten.map(zutatZeile));
+  const schritte = r.bausteine.flatMap((b) => b.schritte.map((s) => ohneMarken(s.text)));
+  const bild = r.bild ? new URL(r.bild, SEITE_URL).href : null;
+  const daten = {
+    '@context': 'https://schema.org',
+    '@type': 'Recipe',
+    name: r.titel,
+    ...(bild && { image: [bild] }),
+    recipeCategory: r.kategorie,
+    recipeYield: `${r.portionen} Portionen`,
+    recipeIngredient: zutaten,
+    recipeInstructions: schritte.map((text) => ({ '@type': 'HowToStep', text })),
+  };
+  // „<" maskieren, damit kein Text das script-Element schließen kann.
+  const jsonLd = JSON.stringify(daten, null, 2).replaceAll('<', '\\u003c');
+
+  return `<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${html(r.titel)}</title>
+<style>body{font-family:system-ui,Inter,sans-serif;max-width:40rem;margin:0 auto;padding:20px;line-height:1.5;color:#111}img{max-width:100%;border-radius:20px}</style>
+<script type="application/ld+json">
+${jsonLd}
+</script>
+</head>
+<body>
+<p><a href="../../#/rezept/${r.id}">In der App öffnen</a></p>
+<h1>${html(r.titel)}</h1>
+${r.bild ? `<img src="../../${html(r.bild)}" alt="">\n` : ''}<p>${r.portionen} Portionen</p>
+<h2>Zutaten</h2>
+<ul>
+${zutaten.map((z) => `<li>${html(z)}</li>`).join('\n')}
+</ul>
+<h2>Zubereitung</h2>
+<ol>
+${schritte.map((s) => `<li>${html(s)}</li>`).join('\n')}
+</ol>
+</body>
+</html>
+`;
+}
+
+const ergebnis = pruefe();
+melde(ergebnis);
+if (ergebnis.fehler.length) {
+  console.error('Bau abgebrochen.');
+  process.exit(1);
+}
+
+const dist = join(WURZEL, 'dist');
+// maxRetries: OneDrive sperrt frisch geschriebene Dateien manchmal kurz.
+rmSync(dist, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+mkdirSync(dist, { recursive: true });
+
+for (const ordner of ['app', 'bilder']) {
+  const quelle = join(WURZEL, ordner);
+  if (existsSync(quelle)) cpSync(quelle, ordner === 'app' ? dist : join(dist, ordner), { recursive: true, filter: (q) => !/[\\/]app[\\/]test([\\/]|$)/.test(q) });
+  else console.warn(`Hinweis: ${ordner}/ fehlt, wird übersprungen.`);
+}
+
+const aktive = ergebnis.rezepte.filter((r) => r.status === 'aktiv');
+writeFileSync(join(dist, 'daten.json'), JSON.stringify({
+  stand: new Date().toISOString(),
+  rezepte: aktive,
+  vorrat: ergebnis.vorrat,
+}));
+
+for (const r of aktive) {
+  mkdirSync(join(dist, 'r', r.id), { recursive: true });
+  writeFileSync(join(dist, 'r', r.id, 'index.html'), rezeptSeite(r));
+}
+
+console.log(`Gebaut: dist/ mit ${aktive.length} Rezepten (Basis ${SEITE_URL}).`);

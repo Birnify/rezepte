@@ -1,0 +1,49 @@
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (z) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z]));
+
+/** **…** wird halbfett und nicht umbrochen. */
+export const fett = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+const TAGE = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];
+export const TAGE_LANG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const zwei = (n) => String(n).padStart(2, '0');
+
+export const isoTag = (d) => `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}`;
+export const heute = () => isoTag(new Date());
+export const alsDatum = (iso) => { const [j, m, t] = iso.split('-').map(Number); return new Date(j, m - 1, t); };
+export const tagMinus = (iso, n) => { const d = alsDatum(iso); d.setDate(d.getDate() - n); return isoTag(d); };
+export const tagKurz = (iso) => { const d = alsDatum(iso); return `${TAGE[d.getDay()]}, ${d.getDate()}.${d.getMonth() + 1}.`; };
+export const uhrMinus = (zeit, minuten) => {
+  const [h, m] = zeit.split(':').map(Number);
+  const x = (((h * 60 + m - minuten) % 1440) + 1440) % 1440;
+  return `${zwei(Math.floor(x / 60))}:${zwei(x % 60)}`;
+};
+
+export function dauer(min) {
+  if (min == null) return '–';
+  if (min < 60) return `${min} Min.`;
+  const h = Math.floor(min / 60);
+  return min % 60 ? `${h} Std. ${min % 60} Min.` : `${h} Std.`;
+}
+
+export const zahl = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 2 });
+
+/** Menge mit Faktor umrechnen und küchentauglich runden. */
+export function skaliere(menge, faktor, einheit) {
+  if (menge == null) return null;
+  if (faktor === 1) return menge;
+  const x = menge * faktor;
+  const e = (einheit || '').toLowerCase();
+  const raster = (s) => Math.max(s, Math.round(x / s) * s);
+  if (e === 'g' || e === 'ml') return x >= 250 ? raster(10) : x >= 50 ? raster(5) : x >= 10 ? raster(1) : raster(0.5);
+  if (e === 'kg' || e === 'l') return raster(0.05);
+  return x >= 10 ? raster(1) : raster(0.5);
+}
+
+export function mengeText(menge, einheit) {
+  if (menge == null) return einheit || '';
+  let m = menge;
+  let e = einheit || '';
+  if (m >= 1000 && e === 'g') { m /= 1000; e = 'kg'; }
+  if (m >= 1000 && e === 'ml') { m /= 1000; e = 'l'; }
+  return e ? `${zahl(m)} ${e}` : zahl(m);
+}

@@ -1,0 +1,437 @@
+{
+  "id": "rote-bete-salzkruste",
+  "titel": "Rote Bete aus der Salzkruste, Meerrettich-Espuma, Apfel, Dill",
+  "kurztitel": "Rote Bete aus der Salzkruste",
+  "untertitel": "Meerrettich-Espuma, Apfel, Dill",
+  "kategorie": "Vorspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 60,
+    "gesamt": 135,
+    "amTag": 15
+  },
+  "bild": "bilder/rote-bete-salzkruste.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Lauwarme lackierte Bete mit kühlem Meerrettichschaum und Pumpernickel-Crunch. Die Espuma braucht 2 Stunden Kühlzeit.",
+    "Den Crunch luftdicht bei Zimmertemperatur lagern, alles andere kalt.",
+    "Espuma und Dillöl reichen auch für 3 Portionen.",
+    "Bild: https://commons.wikimedia.org/w/index.php?curid=102660088"
+  ],
+  "geraete": [
+    "Auflaufform",
+    "Kerntemperaturthermometer",
+    "feines Sieb",
+    "Sahnesiphon",
+    "Hochleistungsmixer",
+    "Passiertuch",
+    "Food Processor",
+    "breite Pfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "salzbete",
+      "name": "Bete in Salzkruste",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Rote Bete, klein, mit Schale (2 Stück à ca. 150 g)"
+        },
+        {
+          "menge": 800,
+          "einheit": "g",
+          "name": "Meersalz, grob"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Eiweiß",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ofen auf **180 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Rote Bete waschen und trocknen, nicht schälen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**800 g** Meersalz mit **2 Eiweiß** mischen und die Knollen in der Auflaufform vollständig darin einpacken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**75 Minuten** backen, bis der Kern **92–95 °C** hat (Fühler durch die Kruste stecken).",
+          "timer": 75,
+          "waehrend": null
+        },
+        {
+          "text": "Kruste aufklopfen und die Bete **10 Minuten** abkühlen lassen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Salz abbürsten, Bete schälen und in dicke Segmente schneiden.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "espuma",
+      "name": "Meerrettich-Espuma",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "liegend im Siphon kalt stellen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Meerrettich, frisch"
+        },
+        {
+          "menge": 120,
+          "einheit": "ml",
+          "name": "Sahne, mind. 30 %"
+        },
+        {
+          "menge": 40,
+          "einheit": "ml",
+          "name": "Milch"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Doppelrahm-Frischkäse aus Kuhmilch"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Crème fraîche"
+        },
+        {
+          "menge": 10,
+          "einheit": "ml",
+          "name": "Zitronensaft"
+        },
+        {
+          "menge": 1,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**15 g** Meerrettich fein reiben.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Sahne und Milch auf **Stufe 3** auf ca. **60 °C** erwärmen, vom Herd nehmen und den Meerrettich einrühren.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Zugedeckt **20 Minuten** ziehen lassen.",
+          "timer": 20,
+          "waehrend": 3
+        },
+        {
+          "text": "Danach durch ein feines Sieb geben, gut ausdrücken und kalt stellen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Die kalte Meerrettichsahne mit Frischkäse, Crème fraîche, Zitronensaft und **1 g** Salz glatt rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Durch ein feines Sieb in den Siphon füllen, **1 Kapsel** aufschrauben und kräftig schütteln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Siphon liegend **2 Stunden** kalt stellen.",
+          "timer": 120,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "eingelegt",
+      "name": "Eingelegte Bete",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Gelbe Bete oder Chioggia-Bete"
+        },
+        {
+          "menge": 60,
+          "einheit": "ml",
+          "name": "Apfelessig"
+        },
+        {
+          "menge": 60,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Gelbe Bete schälen, hauchdünn schneiden und rund ausstechen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Apfelessig, **60 ml** Wasser, Zucker und **2 g** Salz auf **Stufe 6** aufkochen und heiß darübergießen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "**60 Minuten** ziehen lassen.",
+          "timer": 60,
+          "waehrend": 3
+        }
+      ]
+    },
+    {
+      "id": "dilloel",
+      "name": "Dillöl",
+      "farbe": "#177E7E",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Dill"
+        },
+        {
+          "menge": 80,
+          "einheit": "ml",
+          "name": "Öl, neutral",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ein paar schöne Dillspitzen beiseitelegen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Den restlichen Dill **10 Sekunden** blanchieren, in Eiswasser abschrecken und sehr gut ausdrücken.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Mit dem Öl **2 Minuten** im Hochleistungsmixer mixen.",
+          "timer": 2,
+          "waehrend": 3
+        },
+        {
+          "text": "**30 Minuten** durch das Passiertuch ablaufen lassen, nicht drücken.",
+          "timer": 30,
+          "waehrend": 3
+        }
+      ]
+    },
+    {
+      "id": "lack",
+      "name": "Lack",
+      "farbe": "#6B4FA3",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Rote-Bete-Saft"
+        },
+        {
+          "menge": 15,
+          "einheit": "ml",
+          "name": "Balsamico"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Rote-Bete-Saft und Balsamico auf **Stufe 6** in ca. **15 Minuten** auf ca. **40 ml** sirupartig einkochen.",
+          "timer": 15,
+          "waehrend": 3
+        },
+        {
+          "text": "Gegen Ende auf **Stufe 3** gehen, da der Lack schnell anbrennt.",
+          "timer": null,
+          "waehrend": 3
+        }
+      ]
+    },
+    {
+      "id": "crunch",
+      "name": "Pumpernickel-Crunch",
+      "farbe": "#6E7480",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Zimmertemperatur",
+        "hinweis": "luftdicht lagern"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Pumpernickel"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Pumpernickel im Food Processor grob zerkleinern.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "In der Butter **8 Minuten** auf **Stufe 5** knusprig rösten und auf Küchenpapier auskühlen lassen.",
+          "timer": 8,
+          "waehrend": 3
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Glasieren und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Apfel, säuerlich"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Meerrettich, frisch"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Bete in einer breiten Pfanne im Lack **4 Minuten** auf **Stufe 3** glasieren, bis sie lauwarm ist.",
+          "timer": 4,
+          "waehrend": null
+        },
+        {
+          "text": "Den Apfel fein würfeln.",
+          "timer": null,
+          "waehrend": 24
+        },
+        {
+          "text": "Crunch als Bogen auf eine Tellerseite streuen und **4–5** Bete-Segmente pro Teller daraufsetzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Eingelegte Scheiben und Apfel dazwischen verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Espuma mit **1 cm** Abstand innen neben den Bogen setzen und einige Tropfen Dillöl dazugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Dillspitzen auflegen und **5 g** Meerrettich frisch darüberreiben.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

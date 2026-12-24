@@ -1,0 +1,443 @@
+{
+  "stand": "2026-12-24",
+  "rezepte": [
+    {
+      "id": "eigelb-raviolo",
+      "titel": "Eigelb-Raviolo mit Steinpilzbutter, Sellerie, Kräuterseitling, Pilz-Portwein-Jus",
+      "kurztitel": "Eigelb-Raviolo",
+      "untertitel": "mit Steinpilzbutter, Sellerie, Kräuterseitling, Pilz-Portwein-Jus",
+      "kategorie": "Hauptspeise",
+      "merkmale": [
+        "vorbereitbar"
+      ],
+      "portionen": 2,
+      "zeiten": {
+        "arbeit": 120,
+        "gesamt": 240,
+        "amTag": 60
+      },
+      "bild": "bilder/eigelb-raviolo.jpg",
+      "quelle": "",
+      "notizen": [],
+      "geraete": [
+        "Nudelmaschine",
+        "größter Topf",
+        "Schaumlöffel",
+        "breite Pfanne"
+      ],
+      "bewertung": null,
+      "gekocht": [],
+      "status": "aktiv",
+      "bausteine": [
+        {
+          "id": "jus",
+          "name": "Pilz-Portwein-Jus",
+          "farbe": "#1F4E9C",
+          "bild": "bilder/bausteine/eigelb-raviolo/jus.jpg",
+          "vorab": {
+            "tage": 3,
+            "text": "bis 3 Tage vorher",
+            "lagerung": "Kühlschrank",
+            "hinweis": "bis Samstag im Kühlschrank"
+          },
+          "merkmale": [
+            "einfrierbar"
+          ],
+          "zukaufen": null,
+          "zutaten": [
+            {
+              "menge": 400,
+              "einheit": "g",
+              "name": "Champignons, braun"
+            },
+            {
+              "menge": 150,
+              "einheit": "g",
+              "name": "Zwiebeln"
+            },
+            {
+              "menge": 100,
+              "einheit": "g",
+              "name": "Karotten"
+            },
+            {
+              "menge": 100,
+              "einheit": "g",
+              "name": "Knollensellerie"
+            },
+            {
+              "menge": 30,
+              "einheit": "ml",
+              "name": "Öl, neutral",
+              "vorrat": true
+            },
+            {
+              "menge": 20,
+              "einheit": "g",
+              "name": "Tomatenmark"
+            },
+            {
+              "menge": 150,
+              "einheit": "ml",
+              "name": "Tawny Port"
+            },
+            {
+              "menge": 200,
+              "einheit": "ml",
+              "name": "Rotwein, trocken"
+            },
+            {
+              "menge": 20,
+              "einheit": "g",
+              "name": "Steinpilze, getrocknet"
+            },
+            {
+              "menge": 15,
+              "einheit": "ml",
+              "name": "Sojasauce"
+            },
+            {
+              "menge": 2,
+              "einheit": "Zweige",
+              "name": "Thymian",
+              "vorrat": true
+            },
+            {
+              "menge": 1,
+              "einheit": "",
+              "name": "Lorbeerblatt"
+            },
+            {
+              "menge": 1.2,
+              "einheit": "l",
+              "name": "Wasser, kalt",
+              "vorrat": true
+            },
+            {
+              "menge": 2,
+              "einheit": "g",
+              "name": "Speisestärke"
+            },
+            {
+              "menge": 30,
+              "einheit": "g",
+              "name": "Butter, kalt, gewürfelt",
+              "vorrat": true
+            },
+            {
+              "menge": 5,
+              "einheit": "ml",
+              "name": "Balsamico"
+            }
+          ],
+          "schritte": [
+            {
+              "text": "Gemüse klein schneiden, mit **30 ml** Öl auf **Stufe 8** **30 Minuten** dunkelbraun rösten.",
+              "timer": 30,
+              "waehrend": null
+            },
+            {
+              "text": "Mit Port und Rotwein ablöschen und fast ganz einkochen.",
+              "timer": 10,
+              "waehrend": null
+            },
+            {
+              "text": "Alles mit Pilzen, Gewürzen und **1,2 l** Wasser in den Schnellkochtopf, **35 Minuten** auf **Stufe 5**.",
+              "timer": 35,
+              "waehrend": null
+            },
+            {
+              "text": "Fond durch Sieb und Passiertuch geben, auf **Stufe 7** auf **120 ml** einkochen. Erst danach salzen.",
+              "timer": 30,
+              "waehrend": null
+            }
+          ]
+        },
+        {
+          "id": "nudelteig",
+          "name": "Nudelteig",
+          "farbe": "#F2C230",
+          "bild": "bilder/bausteine/eigelb-raviolo/nudelteig.jpg",
+          "vorab": {
+            "tage": 1,
+            "text": "am Vortag",
+            "lagerung": "Kühlschrank",
+            "hinweis": "über Nacht im Kühlschrank"
+          },
+          "merkmale": [],
+          "zukaufen": {
+            "name": "Nudelteig, frisch",
+            "menge": 200,
+            "einheit": "g"
+          },
+          "zutaten": [
+            {
+              "menge": 120,
+              "einheit": "g",
+              "name": "Mehl Tipo 00",
+              "vorrat": true
+            },
+            {
+              "menge": 1,
+              "einheit": "",
+              "name": "Ei",
+              "vorrat": true
+            },
+            {
+              "menge": 1,
+              "einheit": "",
+              "name": "Eigelb",
+              "vorrat": true
+            }
+          ],
+          "schritte": [
+            {
+              "text": "Mehl mit **1 Ei** und **1 Eigelb** etwa **8 Minuten** glatt und fest kneten.",
+              "timer": 8,
+              "waehrend": 2
+            }
+          ]
+        },
+        {
+          "id": "fuellung",
+          "name": "Füllung",
+          "farbe": "#E07B2E",
+          "bild": "bilder/bausteine/eigelb-raviolo/fuellung.jpg",
+          "vorab": {
+            "tage": 1,
+            "text": "am Vortag",
+            "lagerung": "Kühlschrank",
+            "hinweis": "im Spritzbeutel kalt stellen"
+          },
+          "merkmale": [],
+          "zukaufen": null,
+          "zutaten": [
+            {
+              "menge": 160,
+              "einheit": "g",
+              "name": "Ricotta"
+            },
+            {
+              "menge": 40,
+              "einheit": "g",
+              "name": "Parmigiano Reggiano"
+            },
+            {
+              "menge": 8,
+              "einheit": "g",
+              "name": "Schnittlauch"
+            },
+            {
+              "menge": 0.5,
+              "einheit": "",
+              "name": "Bio-Zitrone"
+            },
+            {
+              "menge": null,
+              "einheit": "",
+              "name": "Muskat",
+              "vorrat": true
+            },
+            {
+              "menge": 2,
+              "einheit": "",
+              "name": "Eigelbe, sehr frisch",
+              "vorrat": true
+            }
+          ],
+          "schritte": [
+            {
+              "text": "Ricotta abtropfen lassen, mit Parmesan, Schnittlauch, Zitrone und Muskat verrühren. In den Spritzbeutel füllen.",
+              "timer": null,
+              "waehrend": 2
+            }
+          ]
+        },
+        {
+          "id": "pueree",
+          "name": "Selleriepüree",
+          "farbe": "#177E7E",
+          "bild": "bilder/bausteine/eigelb-raviolo/pueree.jpg",
+          "vorab": {
+            "tage": 1,
+            "text": "am Vortag",
+            "lagerung": "Kühlschrank",
+            "hinweis": "am Samstag auf Stufe 2 erwärmen"
+          },
+          "merkmale": [],
+          "zukaufen": null,
+          "zutaten": [
+            {
+              "menge": 50,
+              "einheit": "g",
+              "name": "Butter",
+              "vorrat": true
+            },
+            {
+              "menge": 350,
+              "einheit": "g",
+              "name": "Knollensellerie"
+            },
+            {
+              "menge": 150,
+              "einheit": "ml",
+              "name": "Sahne"
+            },
+            {
+              "menge": 100,
+              "einheit": "ml",
+              "name": "Milch"
+            },
+            {
+              "menge": 3,
+              "einheit": "g",
+              "name": "Salz",
+              "vorrat": true
+            }
+          ],
+          "schritte": [
+            {
+              "text": "Sellerie in Sahne und Milch **25 Minuten** auf **Stufe 3** weich garen, mit brauner Butter fein mixen.",
+              "timer": 25,
+              "waehrend": 3
+            }
+          ]
+        },
+        {
+          "id": "sellerie",
+          "name": "Marinierter Sellerie",
+          "farbe": "#6E7480",
+          "bild": "bilder/bausteine/eigelb-raviolo/sellerie.jpg",
+          "vorab": {
+            "tage": 0,
+            "text": "am Tag",
+            "lagerung": "",
+            "hinweis": "frisch"
+          },
+          "merkmale": [],
+          "zukaufen": null,
+          "zutaten": [
+            {
+              "menge": 50,
+              "einheit": "g",
+              "name": "Knollensellerie"
+            }
+          ],
+          "schritte": [
+            {
+              "text": "Sellerie in feine Streifen schneiden, mit Zitronensaft und Salz **20 Minuten** ziehen lassen.",
+              "timer": 20,
+              "waehrend": null
+            }
+          ]
+        },
+        {
+          "id": "pilze",
+          "name": "Kräuterseitlinge",
+          "farbe": "#6B4FA3",
+          "bild": "bilder/bausteine/eigelb-raviolo/pilze.jpg",
+          "vorab": {
+            "tage": 0,
+            "text": "am Tag",
+            "lagerung": "",
+            "hinweis": "frisch"
+          },
+          "merkmale": [],
+          "zukaufen": null,
+          "zutaten": [
+            {
+              "menge": 250,
+              "einheit": "g",
+              "name": "Kräuterseitlinge"
+            },
+            {
+              "menge": 15,
+              "einheit": "ml",
+              "name": "Öl, neutral",
+              "vorrat": true
+            },
+            {
+              "menge": 25,
+              "einheit": "g",
+              "name": "Butter",
+              "vorrat": true
+            },
+            {
+              "menge": 2,
+              "einheit": "Zweige",
+              "name": "Thymian",
+              "vorrat": true
+            }
+          ],
+          "schritte": [
+            {
+              "text": "Pilze einritzen, je Seite **4 Minuten** auf **Stufe 7** goldbraun braten.",
+              "timer": 4,
+              "waehrend": null
+            },
+            {
+              "text": "Butter und Thymian zugeben, auf **Stufe 5** arrosieren und salzen.",
+              "timer": null,
+              "waehrend": null
+            }
+          ]
+        },
+        {
+          "id": "raviolo",
+          "name": "Ravioli und Anrichten",
+          "farbe": "#111111",
+          "bild": "bilder/bausteine/eigelb-raviolo/raviolo.jpg",
+          "vorab": {
+            "tage": 0,
+            "text": "am Tag",
+            "lagerung": "",
+            "hinweis": "alles frisch, ca. 1 Std."
+          },
+          "merkmale": [],
+          "zukaufen": null,
+          "zutaten": [
+            {
+              "menge": 20,
+              "einheit": "g",
+              "name": "Butter",
+              "vorrat": true
+            },
+            {
+              "menge": 4,
+              "einheit": "g",
+              "name": "Steinpilzpulver"
+            }
+          ],
+          "schritte": [
+            {
+              "text": "Teig **1 mm** dünn ausrollen, füllen, je **1** Eigelb hineingeben, verschließen und ausstechen.",
+              "timer": null,
+              "waehrend": null
+            },
+            {
+              "text": "Ravioli in siedendem Salzwasser **2 Minuten 45 Sekunden** garen.",
+              "timer": 3,
+              "waehrend": null
+            },
+            {
+              "text": "Butter auf **Stufe 4** aufschäumen, Pilzpulver ziehen lassen, Ravioli darin überglänzen.",
+              "timer": null,
+              "waehrend": null
+            },
+            {
+              "text": "Püree als Spiegel auf die Teller, Raviolo, Pilze und Sellerie daraufsetzen, Jus angießen.",
+              "timer": null,
+              "waehrend": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vorrat": [
+    "Salz",
+    "Mehl",
+    "Muskat",
+    "Eier"
+  ]
+}
