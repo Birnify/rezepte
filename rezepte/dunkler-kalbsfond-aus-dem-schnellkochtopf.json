@@ -1,0 +1,319 @@
+{
+  "id": "dunkler-kalbsfond-aus-dem-schnellkochtopf",
+  "titel": "Dunkler Kalbsfond aus dem Schnellkochtopf (Sterne-Niveau)",
+  "kurztitel": "Dunkler Kalbsfond",
+  "untertitel": "aus gerösteten Knochen und Kalbsfuß, mit Weißwein und Röstgemüse",
+  "kategorie": "Fonds",
+  "merkmale": [
+    "einfrierbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 50,
+    "gesamt": 240,
+    "amTag": 240
+  },
+  "bild": "bilder/dunkler-kalbsfond-aus-dem-schnellkochtopf.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 2 l",
+    "Tiefbrauner, stark gelierender Kalbsfond aus gerösteten Knochen und Kalbsfuß, die Grundlage für Demi-Glace, Kalbsjus, Schmorgerichte und dunkle Saucen. Zum Entfetten ohne Fetttrennkanne über Nacht kalt stellen.",
+    "Die Charge ergibt etwa die 2 l Kalbsfond für die Demi-Glace aus der Sammlung. Eine fehlende Menge mit Wasser auffüllen, nicht mit Wein. Der Fond ist ungesalzen, wie dort verlangt.",
+    "Füllmenge im 6-l-Topf: 1,6 kg Knochen (ca. 1,3 l) plus Röstgemüse (ca. 0,3 l) plus 2,2 l Wasser ergeben etwa 3,9 l und bleiben knapp unter der Zwei-Drittel-Grenze von 4 l. Deshalb nicht mehr Knochen nehmen.",
+    "Nicht salzen. Der Fond wird für Jus und Demi-Glace auf ein Viertel und weniger eingekocht, dabei würde sich das Salz vervielfachen. Gesalzen wird erst die fertige Sauce.",
+    "Einkauf: Kalbsknochen ein paar Tage vorher beim Metzger bestellen und walnussgroß sägen lassen, den Kalbsfuß in Scheiben. Gelenk- und Brustknochen mit Knorpel geben mehr Gelatine als Röhrenknochen. Der Kalbsfuß sorgt dafür, dass der Fond kalt schnittfest geliert.",
+    "Weißwein hält den Fond vielseitig. Den Rotwein bringt die Demi-Glace selbst mit.",
+    "Schwarze Stellen an Knochen oder Gemüse wegschneiden, sie machen den Fond bitter. Das Tomatenmark nur dunkelrot rösten, nicht braun.",
+    "Remouillage: die ausgekochten Knochen mit 1,5 l frischem Wasser nochmals 45 Minuten auf Ring 2 garen. Dieser zweite, dünnere Auszug ersetzt beim nächsten Fond das Wasser (doppelter Fond).",
+    "Haltbarkeit: im Kühlschrank 3–4 Tage, im Tiefkühler 6 Monate. Vor dem Kühlen im Eiswasserbad rasch herunterkühlen.",
+    "Portionieren: den gelierten, kalten Fond in Beuteln zu 500 ml vakuumieren und flach einfrieren. Eingekochten Jus in Silikonformen mit je 60 ml zu Würfeln frieren.",
+    "Füllmenge: Fissler nennt für stark schäumendes Gargut nur die halbe Füllung. Deshalb vor dem Verschließen gründlich abschäumen und den Füllstand prüfen; liegt er über der Zwei-Drittel-Markierung, Wasser abnehmen.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Vegan_Vegetable_Stock_(8530528590).jpg (CC BY-SA 2.0)"
+  ],
+  "geraete": [
+    "Bräter",
+    "Schnellkochtopf (6 l)",
+    "Küchenzange",
+    "Holzspatel",
+    "Schaumkelle",
+    "feines Sieb",
+    "Passiertuch",
+    "Fetttrennkanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fond",
+      "name": "Dunkler Kalbsfond",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 50,
+      "zutaten": [
+        {
+          "menge": 1.2,
+          "einheit": "kg",
+          "name": "Kalbsknochen",
+          "vorbereitung": "Gelenk- und Brustknochen, walnussgroß gesägt"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Kalbsfuß",
+          "vorbereitung": "in Scheiben gesägt"
+        },
+        {
+          "menge": 15,
+          "einheit": "ml",
+          "name": "Öl, neutral",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "ca. 2 Stück, grob gewürfelt"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Karotten",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Weißwein, trocken"
+        },
+        {
+          "menge": 2.2,
+          "einheit": "l",
+          "name": "Wasser, kalt",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "angedrückt"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorrat": true,
+          "skalierung": "fest"
+        },
+        {
+          "menge": 8,
+          "einheit": null,
+          "name": "Pfefferkörner, schwarz",
+          "vorrat": true
+        },
+        {
+          "menge": 4,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 6,
+          "einheit": null,
+          "name": "Petersilienstiele"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ofen auf **220 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1,2 kg** Kalbsknochen und **400 g** Kalbsfuß im Bräter mit **15 ml** Öl wenden und in einer Lage verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30 Minuten** rösten und nach **15 Minuten** einmal wenden.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebeln, **100 g** Karotten und **80 g** Knollensellerie grob würfeln.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "**2 Zehen** Knoblauch andrücken und **2,2 l** kaltes Wasser abmessen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Zwiebeln, Karotten und Sellerie zu den Knochen geben und durchmischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weitere **15 Minuten** rösten.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "Alles tiefbraun, aber nirgends schwarz"
+        },
+        {
+          "text": "Knochen und Kalbsfuß mit einer Zange in den Schnellkochtopf umfüllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Fett aus dem Bräter bis auf einen dünnen Film abgießen, das Gemüse bleibt im Bräter.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Bräter auf das Kochfeld stellen und **30 g** Tomatenmark unter das Gemüse rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2–3 Minuten** auf **Stufe 6** rösten.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "dunkelrot und setzt am Boden an"
+        },
+        {
+          "text": "Mit **150 ml** Weißwein in zwei Portionen ablöschen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Jedes Mal fast vollständig einkochen, zusammen etwa **5 Minuten**.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "**300 ml** vom Wasser angießen und den Bratensatz mit dem Holzspatel vollständig lösen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Alles in den Schnellkochtopf gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die restlichen **1,9 l** Wasser zugeben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Höchstens Zwei-Drittel-Marke (4 l)"
+        },
+        {
+          "text": "Offen auf **Stufe 8** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5 Minuten** Schaum und Fett abschöpfen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Knoblauch, Lorbeerblatt und **8** schwarze Pfefferkörner zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**4 Zweige** Thymian und **6** Petersilienstiele zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: Topf steht unter Druck"
+        },
+        {
+          "text": "Auf **Stufe 5** zurückschalten und **2 Stunden** auf **Ring 2** halten.",
+          "timer": 120,
+          "waehrend": null
+        },
+        {
+          "text": "Herd ausschalten und den Druck in etwa **25 Minuten** von selbst abbauen lassen.",
+          "timer": 25,
+          "waehrend": null,
+          "hinweis": "Nicht abdampfen"
+        },
+        {
+          "text": "Ein feines Sieb mit einem feuchten Passiertuch auslegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die groben Knochen mit einer Schaumkelle herausheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Fond mit einer Kelle durch das Tuch schöpfen und ablaufen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht ausdrücken, sonst wird er trüb"
+        },
+        {
+          "text": "Den Fond in Portionen in die Fetttrennkanne füllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5–10 Minuten** absetzen lassen und fettfrei abgießen.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "Oder kalt: Fettschicht abheben"
+        },
+        {
+          "text": "Alternativ im Eiswasserbad abkühlen, über Nacht kalt stellen und die feste Fettschicht abheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Menge messen: Für die Demi-Glace werden **2 l** gebraucht, sonst mit Wasser auffüllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Für Kalbsjus im breiten Topf auf **Stufe 6** offen auf **500 ml** einkochen (ca. **60 Minuten**).",
+          "timer": 60,
+          "waehrend": null,
+          "hinweis": "Nur bei Bedarf"
+        },
+        {
+          "text": "Beim Einkochen abschäumen. Nicht salzen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

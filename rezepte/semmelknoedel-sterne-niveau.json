@@ -1,0 +1,270 @@
+{
+  "id": "semmelknoedel-sterne-niveau",
+  "titel": "Semmelknödel (Sterne-Niveau)",
+  "kurztitel": "Semmelknödel",
+  "untertitel": "Locker, mit gerösteten Brotwürfeln und glatter Oberfläche",
+  "kategorie": "Beilage",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 90,
+    "amTag": 90
+  },
+  "bild": "bilder/semmelknoedel-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt 4 Knödel",
+    "Lockere Semmelknödel mit sichtbaren Brotwürfeln, Röstaroma aus den in Butter gebräunten Würfeln und einer glatten Oberfläche. Ruhezeit: 30 Minuten, die Brötchen müssen 2–3 Tage alt sein.",
+    "Verhältnis: auf 200 g trockenes Brot kommen 170 ml Milch und 2 Eier. Je trockener das Brot, desto mehr Milch nimmt es auf; frische Brötchen als Würfel 25 Minuten bei 120 °C Umluft im Ofen trocknen.",
+    "Sieden, nicht kochen: Sprudelndes Wasser reißt die Oberfläche auf und laugt die Knödel aus. Der Topf bleibt offen.",
+    "Den Probeknödel nicht auslassen. Brot saugt jedes Mal anders, und nur der Probeknödel zeigt, ob die Bindung stimmt.",
+    "Variante Serviettenknödel: Die Masse auf ein mit Wasser befeuchtetes, mit Butter bestrichenes Stück Frischhaltefolie geben und zu einer Rolle von 6 cm Durchmesser und ca. 20 cm Länge formen. Fest einrollen, die Enden verdrehen und die Rolle zusätzlich in Alufolie oder ein Passiertuch wickeln und abbinden. 40 Minuten im siedenden Wasser auf Stufe 4 garen, 5 Minuten ruhen lassen und in 2 cm dicke Scheiben schneiden. Die Scheiben in 20 g Butter 2 Minuten je Seite auf Stufe 5 goldbraun braten.",
+    "Verfeinern: 40 g fein gewürfelten, ausgelassenen Speck oder 20 g fein geriebenen Bergkäse unter die Masse mischen.",
+    "Vorbereiten: Die Masse hält abgedeckt 4 Stunden im Kühlschrank. Gegarte Knödel am nächsten Tag in Scheiben schneiden und in Butter braten. Roh geformte Knödel bis 2 Monate einfrieren und gefroren 25 Minuten sieden.",
+    "Anrichten: je 2 Knödel neben das Fleisch in die Sauce setzen, mit 1 TL Beurre noisette beträufeln und mit wenig Schnittlauch bestreuen. Dazu passen Rahmpilze, Schmorgerichte, Rotweinjus und Rotkohl.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Semmelkn%C3%B6del.jpg (CC BY-SA 2.5, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "breiter Topf",
+    "Schaumkelle"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "knoedel",
+      "name": "Semmelknödel",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 40,
+      "geraete": [
+        "breiter Topf",
+        "Schaumkelle"
+      ],
+      "zutaten": [
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Brötchen, altbacken",
+          "vorbereitung": "ca. 4 Stück, 2–3 Tage alt, 1 cm Würfel"
+        },
+        {
+          "menge": 35,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "1 kleine, sehr fein gewürfelt"
+        },
+        {
+          "menge": 170,
+          "einheit": "ml",
+          "name": "Milch",
+          "vorbereitung": "Vollmilch"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Ei, Größe M",
+          "skalierung": "ganz",
+          "vorrat": true
+        },
+        {
+          "menge": 4,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorbereitung": "frisch gerieben",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "weiß, frisch gemahlen",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "fein geschnitten"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Semmelbrösel",
+          "vorbereitung": "1–2 EL, nur bei Bedarf"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorbereitung": "für 3 l Kochwasser",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**50 g** der Brötchenwürfel abnehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**15 g** Butter in einer Pfanne auf **Stufe 5** aufschäumen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die **50 g** Würfel darin **3–4 Minuten** rundum goldbraun rösten.",
+          "timer": 3,
+          "waehrend": null
+        },
+        {
+          "text": "Mit den übrigen **150 g** Würfeln in eine große Schüssel geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Restliche **20 g** Butter in derselben Pfanne auf **Stufe 4** schmelzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebel darin **4–5 Minuten** glasig und weich dünsten, ohne Farbe.",
+          "timer": 4,
+          "waehrend": null
+        },
+        {
+          "text": "**170 ml** Milch angießen und auf **Stufe 5** lauwarm werden lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "ca. 40 °C, dann vom Herd ziehen"
+        },
+        {
+          "text": "Eier mit **4 g** Salz, Muskat und etwas weißem Pfeffer verquirlen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebelmilch, Eier und **10 g** Petersilie über die Brotwürfel geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit den Händen locker untermischen, bis alles gleichmäßig feucht ist.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "nicht kneten, Würfel erkennbar lassen"
+        },
+        {
+          "text": "Masse leicht andrücken und abgedeckt **30 Minuten** durchziehen lassen.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Fertig: feucht, hält beim Drücken, keine Milch am Schüsselboden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3 l** Wasser im breiten Topf auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": 10
+        },
+        {
+          "text": "**30 g** Salz darin lösen und auf **Stufe 4** zurückschalten.",
+          "timer": null,
+          "waehrend": 10
+        },
+        {
+          "text": "Das Wasser nur sieden lassen, nicht sprudeln.",
+          "timer": null,
+          "waehrend": 10,
+          "hinweis": "ca. 90–95 °C, einzelne Bläschen"
+        },
+        {
+          "text": "Mit nassen Händen einen walnussgroßen Probeknödel formen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Probeknödel **5 Minuten** im siedenden Wasser garen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Franst er aus: **1–2 EL** Brösel untermischen, **5 Minuten** quellen lassen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Ist er hart und kompakt, **1–2 EL** Milch untermischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Masse in **4 Portionen** von je ca. **135 g** teilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit nassen Händen Knödel formen und kräftig zusammendrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwischen den Handflächen rund drehen, bis keine Risse mehr bleiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Knödel ins Wasser gleiten lassen, offen **18–20 Minuten** auf **Stufe 4** ziehen.",
+          "timer": 18,
+          "waehrend": null,
+          "hinweis": "sinken erst ab, steigen dann auf"
+        },
+        {
+          "text": "Nach der halben Zeit einmal vorsichtig wenden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Gar: Sie drehen sich beim Anheben leicht, innen locker, nicht teigig.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Kerntemperatur ca. 85 °C"
+        },
+        {
+          "text": "Mit der Schaumkelle herausheben und auf einem Tuch kurz abtropfen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

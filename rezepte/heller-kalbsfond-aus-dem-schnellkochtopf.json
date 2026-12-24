@@ -1,0 +1,272 @@
+{
+  "id": "heller-kalbsfond-aus-dem-schnellkochtopf",
+  "titel": "Heller Kalbsfond aus dem Schnellkochtopf (Sterne-Niveau)",
+  "kurztitel": "Heller Kalbsfond",
+  "untertitel": "aus blanchierten Knochen und Kalbsfuß, fein-mild und fest gelierend",
+  "kategorie": "Fonds",
+  "merkmale": [
+    "einfrierbar"
+  ],
+  "portionen": 1.9,
+  "zeiten": {
+    "arbeit": 45,
+    "gesamt": 200,
+    "amTag": 200
+  },
+  "bild": "bilder/heller-kalbsfond-aus-dem-schnellkochtopf.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 1,9 l",
+    "Klarer, heller und fein-milder Kalbsfond, der kalt fest geliert. Grundlage für Kalbsvelouté, Blanquette, Kalbsrahmsauce, Risotto, helle Ragouts und zum Schmoren von Gemüse. Zum Entfetten ohne Fetttrennkanne über Nacht kalt stellen.",
+    "Unterschied zum dunklen Kalbsfond der Sammlung: Die Knochen werden blanchiert statt geröstet, es gibt kein Tomatenmark, keinen Wein und keine Karotte. So bleibt der Fond hell und neutral.",
+    "Füllmenge im 6-l-Topf: 1,5 kg Knochen und Kalbsfuß (ca. 1,3 l) plus Gemüse (ca. 0,4 l) plus 2 l Wasser ergeben ca. 3,7 l. Die Grenze sind zwei Drittel (4 l), nie darüber. Die halbe Füllung, die Fissler für stark schäumendes Gargut nennt, ist hier nicht nötig: Die Knochen sind blanchiert, der Fond ist abgeschäumt und der Druck baut sich von selbst ab. Wer vorsichtiger sein will, nimmt 1,6 l Wasser (dann ca. 3,3 l Füllung und ca. 1,5 l Fond).",
+    "Nicht salzen. Der Fond wird später oft auf die Hälfte oder weniger eingekocht, dabei würde sich das Salz vervielfachen. Gesalzen wird erst das fertige Gericht.",
+    "Einkauf: Kalbsknochen ein paar Tage vorher beim Metzger bestellen und walnussgroß sägen lassen, den Kalbsfuß in Scheiben. Brust- und Gelenkknochen mit Knorpel geben mehr Gelatine als Röhrenknochen. Markknochen weglassen, sie bringen vor allem Fett.",
+    "Das Blanchieren nicht auslassen. Kalbsknochen geben viel Eiweiß und Blut ab, ohne Blanchieren wird der Fond grau und trüb.",
+    "Mit Fleisch: 300 g Kalbsbrust oder Kalbshaxe am Stück mitgaren. Das gibt mehr Fleischgeschmack, und das Fleisch lässt sich gewürfelt für Ragout fin oder Suppeneinlage verwenden. Dann nur 1,8 l Wasser nehmen, damit die Füllmenge stimmt.",
+    "Kalbsvelouté: die Velouté aus der Sammlung mit 800 ml dieses Fonds statt mit hellem Hühnerfond ansetzen.",
+    "Remouillage: die ausgekochten Knochen mit 1,5 l frischem Wasser nochmals 45 Minuten auf Ring 2 garen. Dieser zweite, dünnere Auszug ersetzt beim nächsten Fond das Wasser (doppelter Fond).",
+    "Haltbarkeit: im Kühlschrank 3–4 Tage, im Tiefkühler 6 Monate. Vor dem Kühlen im Eiswasserbad rasch herunterkühlen.",
+    "Portionieren: den gelierten, kalten Fond in Beuteln zu 250 ml oder 500 ml vakuumieren und flach einfrieren. Eingekochten Fond in Silikonformen mit je 60 ml zu Würfeln frieren.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Broth_hg.jpg (CC BY 3.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Schnellkochtopf (6 l)",
+    "Schaumkelle",
+    "feines Sieb",
+    "Passiertuch",
+    "Fetttrennkanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fond",
+      "name": "Heller Kalbsfond",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 45,
+      "zutaten": [
+        {
+          "menge": 1.2,
+          "einheit": "kg",
+          "name": "Kalbsknochen",
+          "vorbereitung": "Brust- und Gelenkknochen, walnussgroß gesägt"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Kalbsfuß",
+          "vorbereitung": "in Scheiben gesägt"
+        },
+        {
+          "menge": 2,
+          "einheit": "l",
+          "name": "Wasser, kalt",
+          "vorrat": true,
+          "vorbereitung": "plus Wasser zum Blanchieren"
+        },
+        {
+          "menge": 120,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "1 Stück, geschält und halbiert"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Lauch",
+          "vorbereitung": "nur Weißes und Hellgrünes, in groben Stücken"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "vorbereitung": "geschält, grob gewürfelt"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Champignons",
+          "vorbereitung": "halbiert"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorrat": true,
+          "skalierung": "fest"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Gewürznelke",
+          "skalierung": "fest"
+        },
+        {
+          "menge": 6,
+          "einheit": null,
+          "name": "Pfefferkörner, weiß",
+          "vorrat": true
+        },
+        {
+          "menge": 3,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 6,
+          "einheit": null,
+          "name": "Petersilienstiele"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**1,2 kg** Kalbsknochen und **300 g** Kalbsfuß in den offenen Schnellkochtopf geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit kaltem Wasser knapp bedecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 9** aufkochen und **3 Minuten** sprudelnd kochen lassen (Blanchieren).",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Es steigt viel grauer Schaum auf"
+        },
+        {
+          "text": "Alles in ein Sieb abgießen und das Blanchierwasser wegschütten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Knochen und Kalbsfuß unter kaltem Wasser gründlich abspülen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Kein grauer Schaum, keine Splitter"
+        },
+        {
+          "text": "Den Topf auswaschen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Knochen und Kalbsfuß zurück in den Topf geben und mit **2 l** kaltem Wasser auffüllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Offen auf **Stufe 6** in etwa **20–25 Minuten** langsam zum Simmern bringen.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "Den aufsteigenden Schaum sorgfältig abschöpfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebel und **100 g** Lauch vorbereiten.",
+          "timer": null,
+          "waehrend": 7
+        },
+        {
+          "text": "**80 g** Knollensellerie und **80 g** Champignons vorbereiten.",
+          "timer": null,
+          "waehrend": 7
+        },
+        {
+          "text": "Das Lorbeerblatt mit der Nelke an einer Zwiebelhälfte feststecken.",
+          "timer": null,
+          "waehrend": 7
+        },
+        {
+          "text": "Gemüse mit der gespickten Zwiebel, Pfefferkörnern, Thymian und Petersilienstielen zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Füllstand prüfen, sonst etwas Wasser abnehmen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Höchstens Zwei-Drittel-Marke (4 l)"
+        },
+        {
+          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: Topf steht unter Druck"
+        },
+        {
+          "text": "Auf **Stufe 5** zurückschalten und **90 Minuten** auf **Ring 2** halten.",
+          "timer": 90,
+          "waehrend": null
+        },
+        {
+          "text": "Herd ausschalten und den Druck in etwa **25 Minuten** von selbst abbauen lassen.",
+          "timer": 25,
+          "waehrend": null,
+          "hinweis": "Nicht abdampfen, sonst wird er trüb"
+        },
+        {
+          "text": "Ein feines Sieb mit einem feuchten Passiertuch auslegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die groben Knochen mit einer Schaumkelle herausheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Fond mit einer Kelle durch das Tuch schöpfen und ablaufen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht drücken und nicht ausdrücken"
+        },
+        {
+          "text": "Den Fond in Portionen in die Fetttrennkanne füllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5–10 Minuten** absetzen lassen und fettfrei abgießen.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "Oder kalt: Fettschicht abheben"
+        },
+        {
+          "text": "Alternativ im Eiswasserbad abkühlen, über Nacht kalt stellen und die feste Fettschicht abheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Für Saucen den entfetteten Fond auf **Stufe 6** offen auf **1 l** einkochen (ca. **40 Minuten**).",
+          "timer": 40,
+          "waehrend": null,
+          "hinweis": "Nur nach Wunsch, im breiten Topf"
+        },
+        {
+          "text": "Beim Einkochen abschäumen. Nicht salzen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "id": "cr-me-br-l-e",
+  "titel": "Crème brûlée (Sterne-Niveau)",
+  "kurztitel": "Crème brûlée",
+  "untertitel": "Vanillecreme aus Sahne und Eigelb unter knackendem Karamell",
+  "kategorie": "Dessert",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 480,
+    "amTag": 40
+  },
+  "bild": "bilder/cr-me-br-l-e.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Reine Eigelb-Sahne-Creme, gerade eben gestockt, unter einer hauchdünnen, knackenden Karamellschicht. Kühlzeit mindestens 6 Stunden, am besten über Nacht; die Creme am Vortag garen und erst kurz vor dem Servieren karamellisieren.",
+    "Verhältnis: 55 g Eigelb auf 250 g Sahne (22 %) und 35 g Zucker (10 % der Masse). Mehr Eigelb macht die Creme fester und eiiger, weniger lässt sie nicht mehr stocken.",
+    "Ein Küchenbrenner (Gasbrenner) ist die bessere Lösung: Die Creme bleibt kalt und der Zucker bräunt in 30–40 Sekunden je Förmchen. Dafür braunen Rohrzucker verwenden, den Brenner in 8–10 cm Abstand kreisend führen. Eisbad und Tiefkühler entfallen dann.",
+    "Kniff für den Grill: 40 g Zucker ohne Wasser in einer Edelstahlpfanne auf Stufe 6 zu hellem Karamell schmelzen, dünn auf Backpapier gießen, erkalten lassen und im Food Processor oder Mörser zu Pulver mahlen. Je 8 g Pulver aufstreuen; es schmilzt unter dem Grill in 1–2 Minuten, bevor die Creme warm wird.",
+    "Flache Förmchen sind wichtig: Bei 2,5–3 cm Füllhöhe gart die Creme gleichmäßig und das Verhältnis von Karamell zu Creme stimmt. In hohen Förmchen verlängert sich die Garzeit auf 45–55 Minuten.",
+    "Fehlerbild Löcher und körnige Struktur: über 85 °C gegart oder Wasserbad hat gekocht. Fehlerbild flüssig nach dem Kühlen: unter 78 °C aus dem Ofen genommen.",
+    "Die Karamellschicht zieht nach 20–30 Minuten Wasser und wird weich. Immer erst unmittelbar vor dem Servieren karamellisieren.",
+    "Ableitungen: 1 Streifen Orangenschale oder 1 Tonkabohne (ein Viertel, gerieben) statt Vanille in der Sahne ziehen lassen; für Espresso-Crème 5 g gemahlenen Kaffee mitziehen lassen und passieren.",
+    "Anrichten: im Förmchen auf einem Teller mit gefalteter Serviette servieren, ohne Garnitur. Dazu passen ein paar frische Himbeeren separat.",
+    "Bild: https://commons.wikimedia.org/wiki/File:2014_0531_Cr%C3%A8me_br%C3%BBl%C3%A9e_Doi_Mae_Salong_(cropped).jpg (CC BY-SA 3.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "2 flache Förmchen",
+    "Auflaufform",
+    "feines Sieb",
+    "Küchenthermometer"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "creme",
+      "name": "Vanillecreme",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "mit Folie abgedeckt, mind. 6 Stunden"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "2 flache Förmchen",
+        "Auflaufform",
+        "feines Sieb",
+        "Küchenthermometer"
+      ],
+      "zutaten": [
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Sahne, mind. 30 %"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Vanilleschote",
+          "vorbereitung": "längs aufgeschlitzt, Mark ausgekratzt",
+          "skalierung": "fest"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 3,
+          "einheit": null,
+          "name": "Eigelb",
+          "vorbereitung": "Größe M, ca. 55 g",
+          "skalierung": "ganz",
+          "vorrat": true
+        },
+        {
+          "menge": 35,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Vanilleschote längs aufschlitzen und das Mark auskratzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sahne, Mark, Schote, Salz im kleinen Topf auf **Stufe 5** auf **80 °C** erhitzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "dauert 4–5 Minuten, nicht kochen"
+        },
+        {
+          "text": "Vom Herd nehmen und zugedeckt **15 Minuten** ziehen lassen.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "Ofen auf **130 °C** Ober-/Unterhitze vorheizen, Rost mittig.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "**2** Förmchen (je **150–180 ml**, 2,5–3 cm hoch) in eine Auflaufform stellen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Etwa **1 l** Wasser auf **Stufe 9** aufkochen und vom Herd nehmen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "**3 Eigelb** mit **35 g** Zucker nur glatt verrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "nicht schaumig schlagen"
+        },
+        {
+          "text": "Die Schote aus der Sahne nehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Warme Sahne (**60–65 °C**) in dünnem Strahl unter Rühren zum Eigelb gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Durch ein feines Sieb in einen Messbecher passieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5 Minuten** stehen lassen, dann Schaum und Bläschen abnehmen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Masse gleichmäßig in die Förmchen gießen (je ca. **165 g**).",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Form auf den Rost stellen, heißes Wasser bis halbe Förmchenhöhe angießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30–40 Minuten** bei **130 °C** garen, bis der Kern **80 °C** hat.",
+          "timer": 30,
+          "waehrend": null,
+          "hinweis": "ab 25 Minuten alle 5 Minuten prüfen"
+        },
+        {
+          "text": "Fertig: wackelt als Ganzes wie Pudding, keine flüssigen Wellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Förmchen sofort aus dem Wasserbad heben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30 Minuten** bei Raumtemperatur abkühlen lassen.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Frischhaltefolie abdecken und mindestens **6 Stunden** kalt stellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "am besten über Nacht"
+        }
+      ]
+    },
+    {
+      "id": "karamell",
+      "name": "Karamell und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Auflaufform",
+        "feines Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 16,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorbereitung": "fein und weiß, zum Karamellisieren",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": null,
+          "name": "Eiswürfel",
+          "vorbereitung": "ca., für das Eisbad"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Förmchen **20 Minuten** in den Tiefkühler stellen.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "Ofen **10 Minuten** mit Grill auf **250–275 °C** vorheizen.",
+          "timer": 10,
+          "waehrend": 18
+        },
+        {
+          "text": "Rost weit oben, Oberfläche **5–7 cm** unter den Heizstäben.",
+          "timer": null,
+          "waehrend": 18
+        },
+        {
+          "text": "Kondenswasser auf der Creme mit Küchenpapier vorsichtig abtupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je **8 g** Zucker dünn und lückenlos durch ein feines Sieb aufstreuen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Förmchen in die Auflaufform, mit Eiswürfeln und wenig Wasser umgeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2–4 Minuten** unter dem Grill karamellisieren, am Ofen bleiben.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Die Form nach der Hälfte der Zeit einmal drehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Herausnehmen, sobald der Zucker geschmolzen und bernsteinfarben ist.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "dunkle Punkte gut, schwarz wird bitter"
+        },
+        {
+          "text": "**2–3 Minuten** stehen lassen, bis das Karamell hart und glasig ist.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

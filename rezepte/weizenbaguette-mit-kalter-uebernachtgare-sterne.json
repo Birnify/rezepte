@@ -1,0 +1,314 @@
+{
+  "id": "weizenbaguette-mit-kalter-uebernachtgare-sterne",
+  "titel": "Weizenbaguette mit kalter Übernachtgare (Sterne-Niveau)",
+  "kurztitel": "Weizenbaguette",
+  "untertitel": "Offene Krume und splitternde Kruste durch kalte Übernachtgare",
+  "kategorie": "Backen",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 3,
+  "zeiten": {
+    "arbeit": 50,
+    "gesamt": 1080,
+    "amTag": 180
+  },
+  "bild": "bilder/weizenbaguette-mit-kalter-uebernachtgare-sterne.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt 3 Stück (je ca. 37 cm)",
+    "Tag 1 abends ca. 2,5 Std., dann 12–18 Std. Kühlschrank; Tag 2 ca. 2 Std. bis zum fertigen Baguette. Aktiv etwa 40 Minuten.",
+    "Offene, unregelmäßige Krume, cremefarbenes Inneres, dünne Kruste. Geschmack kommt aus wenig Hefe und kalter Gare, nicht vom Kneten.",
+    "70 % Wasser, 2,1 % Salz, 0,4 % Frischhefe aufs Mehl. Teiggewicht ca. 825 g.",
+    "Mehl Type 550 mit mindestens 11 % Eiweiß. Französisches T65 ist das Originalmehl: etwas kräftigere Farbe und mehr Aroma.",
+    "T65 nimmt meist 1–2 % weniger Wasser auf, dann 325 ml Wasser nehmen.",
+    "Statt 2 g Frischhefe 0,7 g Trockenhefe direkt mit dem Salz zugeben.",
+    "Ohne Küchenmaschine: Hefe und Salz 2 Min. mit nasser Hand einkneifen und falten.",
+    "Ohne Küchenmaschine in der Stockgare viermal statt dreimal dehnen und falten (nach 20, 40, 60 und 90 Min.).",
+    "Dampf in den ersten 10 Min. hält die Teighaut dehnbar (Schnitte reißen auf) und gibt Glanz.",
+    "Statt Wasser gehen 8–10 Eiswürfel in die heiße Form. Nie Wasser direkt auf Ofenboden oder Scheibe gießen.",
+    "Einschneiden zügig, ohne Druck, Klinge flach. Senkrechte Schnitte gehen in die Breite statt einen Ausbund (Ohr) zu bilden.",
+    "Flach und breit: Stückgare zu lang oder zu locker geformt. Dichte Krume, wilde Risse: Stückgare zu kurz.",
+    "Blasse, weiche Kruste: Ofen nicht lange genug vorgeheizt oder Dampf nicht abgelassen.",
+    "Teig ist klebrig: nass falten, beim Formen nur so viel Mehl, dass nichts klebt; eingearbeitetes Mehl gibt graue Streifen.",
+    "Am besten am Backtag. Einfrieren: 5 Min. kürzer backen, auskühlen; gefroren 8–10 Min. bei 220 °C O/U fertig backen.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Baguettes,_Paris,_France_-_panoramio.jpg (CC BY-SA 3.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Küchenmaschine",
+    "Teigwanne",
+    "Teigkarte",
+    "Leinentuch",
+    "2 Backbleche",
+    "Metallform",
+    "Backpapier",
+    "Rasierklinge"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "teig",
+      "name": "Baguetteteig",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "dicht verschlossen, 4–5 °C"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "Küchenmaschine",
+        "Teigwanne"
+      ],
+      "zutaten": [
+        {
+          "menge": 480,
+          "einheit": "g",
+          "name": "Mehl Type 550",
+          "vorrat": true
+        },
+        {
+          "menge": 335,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true,
+          "vorbereitung": "ca. 24 °C, 15 ml davon für die Hefe"
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Hefe, frisch"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 5,
+          "einheit": "ml",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "für die Schüssel"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**480 g** Mehl und **320 ml** Wasser mischen, bis kein trockenes Mehl mehr zu sehen ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Abdecken und **30 Minuten** (bis 45) ruhen lassen.",
+          "timer": 30,
+          "waehrend": null,
+          "hinweis": "Autolyse"
+        },
+        {
+          "text": "**2 g** Hefe in **15 ml** Wasser auflösen und mit **10 g** Salz auf den Teig geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit dem Knethaken **4 Minuten** auf niedrigster Stufe kneten.",
+          "timer": 4,
+          "waehrend": null
+        },
+        {
+          "text": "**2 Minuten** auf zweiter Stufe kneten, bis sich der Teig zu lösen beginnt.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "glatt, 23–25 °C"
+        },
+        {
+          "text": "Teig in die geölte, rechteckige Wanne legen und abdecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**90 Minuten** bei Raumtemperatur gehen lassen.",
+          "timer": 90,
+          "waehrend": null
+        },
+        {
+          "text": "Nach **30, 60 und 90 Minuten** jede der vier Seiten nass hochziehen und über die Mitte legen.",
+          "timer": null,
+          "waehrend": 6,
+          "hinweis": "dehnen und falten"
+        },
+        {
+          "text": "Wanne dicht verschließen und **12–18 Stunden** in den Kühlschrank stellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "um die Hälfte größer, große Blasen"
+        }
+      ]
+    },
+    {
+      "id": "backen",
+      "name": "Formen und Backen",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "Teigkarte",
+        "Leinentuch",
+        "2 Backbleche",
+        "Metallform",
+        "Backpapier",
+        "Rasierklinge"
+      ],
+      "zutaten": [
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Mehl Type 550",
+          "vorrat": true,
+          "vorbereitung": "zum Arbeiten"
+        },
+        {
+          "menge": 80,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true,
+          "vorbereitung": "heiß, für den Dampf"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Teig mit der Teigkarte auf die bemehlte Fläche gleiten lassen, ohne ihn zu entgasen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In **3 Stücke** à ca. **275 g** teilen und locker zu kurzen Zylindern einrollen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Schluss unten abgedeckt **25 Minuten** (bis 30) ruhen lassen.",
+          "timer": 25,
+          "waehrend": null
+        },
+        {
+          "text": "Blech in die zweite Schiene von unten, Metallform oder zweites Blech auf den Ofenboden.",
+          "timer": null,
+          "waehrend": 11
+        },
+        {
+          "text": "Ofen mindestens **40 Minuten** auf **250 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 40,
+          "waehrend": 11
+        },
+        {
+          "text": "Ein Leinen- oder Geschirrtuch kräftig bemehlen.",
+          "timer": null,
+          "waehrend": 11
+        },
+        {
+          "text": "Glatte Seite nach unten sanft zu ca. **20 × 12 cm** drücken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "große Blasen am Rand erhalten"
+        },
+        {
+          "text": "Oberes Drittel zur Mitte falten und andrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Um **180 °** drehen und wieder ein Drittel zur Mitte falten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Obere Kante zur unteren klappen und den Schluss mit dem Handballen fest verschließen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Von der Mitte nach außen auf **36–38 cm** rollen, Enden leicht spitz.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Schluss oben ins bemehlte Tuch legen und eine Tuchfalte als Stütze hochziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die anderen beiden genauso formen und je durch eine Falte getrennt danebenlegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Abgedeckt **35 Minuten** (bis 45) bei Raumtemperatur gehen lassen.",
+          "timer": 35,
+          "waehrend": null,
+          "hinweis": "Delle geht langsam, nicht ganz zurück"
+        },
+        {
+          "text": "Baguettes einzeln mit Schluss unten auf Backpapier rollen, **5 cm** Abstand.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Papier auf Brett oder Blechrückseite"
+        },
+        {
+          "text": "Jedes dreimal **5 mm** tief schräg einschneiden, Klinge ca. **30 °** flach.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "fast längs, ein Drittel überlappend"
+        },
+        {
+          "text": "Das Backpapier mit den Baguettes zügig auf das heiße Blech ziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**80 ml** heißes Wasser in die Form am Boden gießen, Tür sofort schließen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**10 Minuten** bei **250 °C** Ober-/Unterhitze backen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Tür einmal weit öffnen, Dampf ablassen und die Wasserform herausnehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **230 °C** senken und **12 Minuten** (bis 15) weiterbacken.",
+          "timer": 12,
+          "waehrend": null,
+          "hinweis": "goldbraun bis kastanienbraun, hohl"
+        },
+        {
+          "text": "Auf einem Gitter mindestens **30 Minuten** auskühlen lassen.",
+          "timer": 30,
+          "waehrend": null,
+          "hinweis": "die Kruste knistert hörbar"
+        }
+      ]
+    }
+  ]
+}

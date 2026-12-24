@@ -1,0 +1,332 @@
+{
+  "id": "kartoffelkloesse-aus-gekochten-kartoffeln-sterne",
+  "titel": "Kartoffelklöße aus gekochten Kartoffeln mit Brotkern, Butterbrösel",
+  "kurztitel": "Kartoffelklöße",
+  "untertitel": "aus gekochten Kartoffeln, mit knusprigem Brotkern und Butterbröseln",
+  "kategorie": "Beilage",
+  "merkmale": [
+    "vorbereitbar",
+    "einfrierbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 53,
+    "gesamt": 165,
+    "amTag": 55
+  },
+  "bild": "bilder/kartoffelkloesse-aus-gekochten-kartoffeln-sterne.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt 4 Klöße",
+    "Gelingsicherer als halb und halb. Kalte Masse: 20 % Stärke und 1 Eigelb auf ca. 430 g.",
+    "Weniger Stärke: zarter, aber empfindlicher. Mehr Stärke: gummiartig.",
+    "Nur mehligkochende (Agria, Adretta, Bintje), am besten gelagerte. Neue sind zu nass, zu wenig Stärke.",
+    "Warme Masse klebt und braucht mehr Stärke. Fertigen Teig sofort formen und garen, sonst wird er weich.",
+    "Sprudelndes Wasser reißt die Oberfläche auf. Topf so breit, dass alle Klöße nebeneinander schwimmen.",
+    "Salzwasser 1 %. Die Klöße nehmen dabei kaum Salz auf, deshalb ist der Teig mit ca. 1 % gewürzt.",
+    "Gegarte Klöße kalt abschrecken, kühlen, am Folgetag 10 Minuten in siedendem Salzwasser erwärmen.",
+    "Reste in 1 cm dicke Scheiben schneiden und in Butter auf Stufe 6 goldbraun braten.",
+    "Einfrieren: roh geformt auf bemehltem Brett anfrieren. Gefroren 25–28 Minuten ziehen lassen.",
+    "Je 2 Klöße neben das Fleisch, Brösel erst am Teller, Sauce an den Kloß, nicht darüber.",
+    "Passt zu Rinderroulade, Sauerbraten, Gans, Ente, Schweinebraten mit Apfelrotkohl und viel Jus.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Rindergulasch_Rotkohl_Kloesse_011.JPG (CC BY 3.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Kartoffelpresse",
+    "breiter Topf",
+    "Schaumkelle",
+    "Küchenwaage"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "masse",
+      "name": "Kartoffelmasse",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "offen trocknen lassen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Kartoffelpresse"
+      ],
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Kartoffeln, mehligkochend",
+          "vorbereitung": "gleich groß, ungeschält"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "l",
+          "name": "Wasser, kalt",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "fürs Kochwasser"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Kartoffeln waschen, ungeschält mit kaltem Wasser bedecken, salzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**25–30 Minuten** auf **Stufe 4** leise kochen.",
+          "timer": 25,
+          "waehrend": null,
+          "hinweis": "Messer gleitet ohne Widerstand hinein"
+        },
+        {
+          "text": "Abgießen und **2 Minuten** ausdampfen lassen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Heiß pellen und locker durch die Presse auf ein Blech drücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ausbreiten, mindestens **1 Stunde** offen kalt und trocken werden.",
+          "timer": 60,
+          "waehrend": null,
+          "hinweis": "Besser über Nacht im Kühlschrank"
+        }
+      ]
+    },
+    {
+      "id": "kern",
+      "name": "Brotkern",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 8,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 12,
+          "einheit": "g",
+          "name": "Weißbrot ohne Rinde",
+          "vorbereitung": "in 1 cm Würfeln"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**10 g** Butter auf **Stufe 5** aufschäumen lassen.",
+          "timer": null,
+          "waehrend": 5
+        },
+        {
+          "text": "Brotwürfel **4–5 Minuten** wendend goldbraun und knusprig rösten.",
+          "timer": 4,
+          "waehrend": 5
+        },
+        {
+          "text": "Auf Küchenpapier abkühlen lassen.",
+          "timer": null,
+          "waehrend": 5
+        }
+      ]
+    },
+    {
+      "id": "kloesse",
+      "name": "Klöße und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "breiter Topf",
+        "Schaumkelle",
+        "Küchenwaage"
+      ],
+      "zutaten": [
+        {
+          "menge": 85,
+          "einheit": "g",
+          "name": "Kartoffelstärke",
+          "vorbereitung": "plus etwas zum Formen"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Eigelb",
+          "vorrat": true,
+          "vorbereitung": "Größe M",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorrat": true,
+          "vorbereitung": "frisch gerieben"
+        },
+        {
+          "menge": 3,
+          "einheit": "l",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "fürs Siedewasser"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Semmelbrösel"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Kalte Kartoffelmasse wiegen, es sollen ca. **430 g** sein.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Stärke: 20 % der Masse"
+        },
+        {
+          "text": "Mit ca. **85 g** Stärke, Eigelb, **5 g** Salz und Muskat mischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In höchstens **1 Minute** zu glattem, formbarem Teig verkneten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Länger: zäh und klebrig"
+        },
+        {
+          "text": "**3 l** Wasser mit **30 g** Salz auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 4** zurückschalten, das Wasser soll nur sieden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "ca. 90 °C, einzelne Bläschen"
+        },
+        {
+          "text": "Walnussgroßen Probekloß rollen und **5 Minuten** sieden lassen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Zerfällt er, **10 g** Stärke unterkneten und erneut prüfen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Glatt und ganz ist richtig"
+        },
+        {
+          "text": "Teig in **4 Stücke** zu je ca. **135 g** teilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit bestärkten Händen flach drücken, **8–10** Brotwürfel in die Mitte.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Teig darüber schließen und glatt und rund rollen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Ohne Risse"
+        },
+        {
+          "text": "Mit der Schaumkelle ins siedende Wasser gleiten lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Klöße einmal vorsichtig vom Boden lösen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Offen **18–20 Minuten** auf **Stufe 4** gar ziehen lassen.",
+          "timer": 18,
+          "waehrend": null,
+          "hinweis": "Steigen nach ca. 10 Min. auf. Nie kochen"
+        },
+        {
+          "text": "**25 g** Butter auf **Stufe 5** aufschäumen lassen.",
+          "timer": null,
+          "waehrend": 21
+        },
+        {
+          "text": "Brösel **2–3 Minuten** rührend goldbraun rösten.",
+          "timer": 2,
+          "waehrend": 21,
+          "hinweis": "Die Butter riecht nussig"
+        },
+        {
+          "text": "Klöße herausheben und kurz auf einem Tuch abtropfen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit den Butterbröseln überziehen und sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

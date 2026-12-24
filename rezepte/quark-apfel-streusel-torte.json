@@ -1,0 +1,225 @@
+{
+  "id": "quark-apfel-streusel-torte",
+  "titel": "Quark-Apfel-Streusel-Torte",
+  "kurztitel": "Quark-Apfel-Torte",
+  "untertitel": "Omas Torte mit Streuselboden, Quarkcreme und Äpfeln",
+  "kategorie": "Backen",
+  "merkmale": [],
+  "portionen": 1,
+  "zeiten": {
+    "arbeit": 45,
+    "gesamt": 150,
+    "amTag": 150
+  },
+  "bild": "bilder/quark-apfel-streusel-torte.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/1961291319015581/Omas-Quark-Apfel-Streusel-Torte.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Ergibt 1 Springform; die Mengen passen rechnerisch zu 26 cm Durchmesser.",
+    "20-cm-Form (Faktor 0,59), Streusel: 178 g Mehl, 89 g Zucker, 118 g Butter, 5 g Vanillezucker, 1 Prise Salz.",
+    "20-cm-Form, Füllung: 148 ml Sahne, 296 g Magerquark, 59 g Zucker, 1 großes Ei (rechnerisch 1,2), 24 g Speisestärke,",
+    "außerdem 5 g Vanillezucker, 2 TL Zitronensaft und 590 g Äpfel."
+  ],
+  "geraete": [
+    "Springform",
+    "Handrührgerät"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "streusel",
+      "name": "Streuselboden",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Springform",
+        "Handrührgerät"
+      ],
+      "zutaten": [
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Mehl",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Päckchen",
+          "name": "Vanillezucker"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "zum Fetten der Form"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Backofen auf **180 °C** Ober-/Unterhitze vorheizen und die Springform fetten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mehl, Zucker, Butter, Vanillezucker und Salz mit den Knethaken verarbeiten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "bei Bedarf mit der Hand nachkneten"
+        },
+        {
+          "text": "Etwa **zwei Drittel** der Streusel in die Form geben und leicht andrücken.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "fuellung",
+      "name": "Quarkfüllung",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Handrührgerät"
+      ],
+      "zutaten": [
+        {
+          "menge": 250,
+          "einheit": "ml",
+          "name": "Sahne"
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Magerquark"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Ei",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Speisestärke",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Päckchen",
+          "name": "Vanillezucker"
+        },
+        {
+          "menge": 15,
+          "einheit": "ml",
+          "name": "Zitronensaft"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Sahne, Quark, Zucker, Eier, Stärke, Vanillezucker und Zitronensaft glatt verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Quarkmasse auf den Streuselboden geben.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "backen",
+      "name": "Äpfel und Backen",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "Springform"
+      ],
+      "zutaten": [
+        {
+          "menge": 1000,
+          "einheit": "g",
+          "name": "Apfel",
+          "vorbereitung": "geschält, in Spalten"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Äpfel schälen und in Spalten schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Spalten auf der Quarkmasse verteilen und die restlichen Streusel darüberstreuen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Im vorgeheizten Ofen **50 Minuten** (bis 60) bei **180 °C** backen.",
+          "timer": 50,
+          "waehrend": null
+        },
+        {
+          "text": "Den Kuchen mindestens **30 Minuten** in der Form auskühlen lassen.",
+          "timer": 30,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

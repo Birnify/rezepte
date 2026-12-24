@@ -1,0 +1,200 @@
+{
+  "id": "san-sebastian-cheesecake-baskischer-kaesekuchen",
+  "titel": "San Sebastian Cheesecake – baskischer Käsekuchen",
+  "kurztitel": "San Sebastian",
+  "untertitel": "Baskischer Käsekuchen mit dunkler Kruste und cremiger Mitte",
+  "kategorie": "Backen",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 1,
+  "zeiten": {
+    "arbeit": 35,
+    "gesamt": 330,
+    "amTag": 10
+  },
+  "bild": "bilder/san-sebastian-cheesecake-baskischer-kaesekuchen.jpg",
+  "quelle": "https://emmaduckworthbakes.com/san-sebastian-cheesecake/?utm_source=perplexity",
+  "notizen": [
+    "Ergibt 1 Springform (20 cm), 16 Stücke.",
+    "Statt feinem Zucker geht normaler Haushaltszucker.",
+    "Wird der Kuchen nicht am selben Tag serviert, im Papier und in der Springform im Kühlschrank aufbewahren."
+  ],
+  "geraete": [
+    "Springform 20 cm",
+    "Backpapier",
+    "Küchenmaschine",
+    "Winkelpalette",
+    "Sieb",
+    "Gitter"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "kuchen",
+      "name": "Käsekuchen",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "in Form und Papier lassen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "Springform 20 cm",
+        "Backpapier",
+        "Küchenmaschine",
+        "Winkelpalette",
+        "Sieb",
+        "Gitter"
+      ],
+      "zutaten": [
+        {
+          "menge": 800,
+          "einheit": "g",
+          "name": "Frischkäse",
+          "vorbereitung": "zimmerwarm"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true,
+          "vorbereitung": "fein"
+        },
+        {
+          "menge": 5,
+          "einheit": null,
+          "name": "Ei, Größe L",
+          "vorrat": true,
+          "vorbereitung": "zimmerwarm",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 360,
+          "einheit": "ml",
+          "name": "Sahne",
+          "vorbereitung": "zimmerwarm"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Vanillepaste"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**2 Bögen** Backpapier leicht versetzt über Boden und Rand in die Form drücken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Knittern ist gewollt"
+        },
+        {
+          "text": "Das Papier soll senkrecht stehen und mindestens **5 cm** überstehen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "sonst läuft die Füllung über"
+        },
+        {
+          "text": "Ofen auf **200 °C** Ober-/Unterhitze mindestens **20 Minuten** vorheizen.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "Frischkäse und Zucker mit dem Flachrührer auf niedriger bis mittlerer Stufe verrühren.",
+          "timer": null,
+          "waehrend": 2,
+          "hinweis": "glatt, Zucker gelöst"
+        },
+        {
+          "text": "Eier einzeln vollständig einarbeiten, dann Boden und Rand abschaben.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Sahne und Vanillepaste auf niedriger Stufe unterrühren, erneut abschaben.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Mehl dazusieben und nur so lange rühren, bis es gerade eingearbeitet ist.",
+          "timer": null,
+          "waehrend": 2,
+          "hinweis": "glatt und glänzend"
+        },
+        {
+          "text": "Sind Klümpchen sichtbar, die Masse durch ein feines Sieb streichen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Füllung in die Form gießen und mit der Winkelpalette glatt streichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Form einige Male auf die Arbeitsfläche klopfen, um Luftblasen zu entfernen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**40 Minuten** (bis 45) backen, die Ofentür nicht öffnen.",
+          "timer": 40,
+          "waehrend": null,
+          "hinweis": "goldbraun, Rand fest, Mitte wackelt"
+        },
+        {
+          "text": "Ist er zu hell, **1–2 Minuten** mit Grill nachbräunen und gut beobachten.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "In der Form auf einem Gitter ca. **4 Stunden** auf Raumtemperatur abkühlen lassen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "geraete": [],
+      "zutaten": [],
+      "schritte": [
+        {
+          "text": "Springform öffnen und das Papier vorsichtig von den Seiten abziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Kuchen auf dem Backpapier in Stücke schneiden.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

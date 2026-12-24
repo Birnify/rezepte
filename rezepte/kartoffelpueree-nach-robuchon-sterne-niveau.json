@@ -1,0 +1,203 @@
+{
+  "id": "kartoffelpueree-nach-robuchon-sterne-niveau",
+  "titel": "Kartoffelpüree nach Robuchon, kalte Butter, Muskat",
+  "kurztitel": "Kartoffelpüree",
+  "untertitel": "seidiges Butterpüree nach Joël Robuchon",
+  "kategorie": "Beilage",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 60,
+    "amTag": 60
+  },
+  "bild": "bilder/kartoffelpueree-nach-robuchon-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "25 % Butter vom Rohgewicht, gut 60 g je Portion. Als kleine Beilage reicht es auch für 3.",
+    "Robuchon nahm 250 g Butter auf 1 kg, in seinen Restaurants zeitweise noch mehr.",
+    "Leichter: 60 g kalte Butter und 150 ml heiße Milch. Bleibt glatt, schmeckt mehr nach Kartoffel.",
+    "In der Schale garen: Geschälte saugen Wasser, nehmen weniger Butter auf und schmecken wässrig.",
+    "Nie Stabmixer, Thermomix oder Food Processor: Die Stärke reißt, das Püree wird zäh wie Kleister.",
+    "Robuchon nahm La Ratte (festkochend). Mehlige (Agria, Bintje, Adretta) sind lockerer und sicherer.",
+    "Glänzt fettig und trennt sich (Butter zu schnell oder warm): 1–2 EL heiße Milch kräftig einschlagen.",
+    "Zu fest: esslöffelweise heiße Milch. Zu weich: 2–3 Minuten auf Stufe 3 rührend trocknen.",
+    "Warmhalten bis 30 Min. im Wasserbad auf Stufe 2, mit 1 EL heißer Milch bedeckt, dann aufschlagen.",
+    "Reste am nächsten Tag mit 2–3 EL heißer Milch auf Stufe 2 rührend wärmen. Nicht einfrieren.",
+    "Anrichten: Nocke mit heißem Löffel auf den warmen Teller, Mulde für den Jus ziehen.",
+    "Passt zu Geschmortem mit Rotweinjus oder Demi-Glace, Kurzgebratenem, Fisch mit Beurre blanc.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Sous_vide_mashed_potatoes.jpg (CC BY 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Kartoffelpresse",
+    "feines Sieb",
+    "Teigkarte",
+    "Holzlöffel",
+    "Schneebesen"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "pueree",
+      "name": "Kartoffelpüree",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "Kartoffelpresse",
+        "feines Sieb",
+        "Teigkarte",
+        "Holzlöffel",
+        "Schneebesen"
+      ],
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Kartoffeln, mehligkochend",
+          "vorbereitung": "gleich groß, ungeschält"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "l",
+          "name": "Wasser, kalt",
+          "vorrat": true
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "fürs Kochwasser"
+        },
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "eiskalt, in 1 cm Würfeln"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Milch",
+          "vorbereitung": "Vollmilch"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "zum Abschmecken"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorrat": true,
+          "vorbereitung": "frisch gerieben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Kartoffeln waschen, ungeschält mit kaltem Wasser bedecken, salzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**25–30 Minuten** auf **Stufe 4** leise kochen.",
+          "timer": 25,
+          "waehrend": null,
+          "hinweis": "Kartoffel rutscht vom Messer"
+        },
+        {
+          "text": "Butter würfeln und zurück in den Kühlschrank stellen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Feines Sieb, Teigkarte und zweiten Topf bereitstellen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Abgießen und **2 Minuten** im Sieb ausdampfen lassen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Heiß pellen und sofort in einen breiten Topf pressen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Mit Küchentuch oder Gabel halten"
+        },
+        {
+          "text": "**3–4 Minuten** auf **Stufe 4** kräftig mit dem Holzlöffel trockenrühren.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Kein Dampf, heller Film am Boden"
+        },
+        {
+          "text": "Milch auf **Stufe 5** rührend bis kurz vors Kochen erhitzen.",
+          "timer": null,
+          "waehrend": 7,
+          "hinweis": "Dann beiseitestellen"
+        },
+        {
+          "text": "Auf **Stufe 2** zurückschalten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kalte Butter in **5 Portionen** kräftig mit dem Holzlöffel einarbeiten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nächste Portion erst, wenn die vorige ganz aufgenommen ist.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Wird glatt und glänzend"
+        },
+        {
+          "text": "Heiße Milch in dünnem Strahl einrühren, bis es cremig fällt.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Je nach Kartoffel 80–100 ml"
+        },
+        {
+          "text": "Portionsweise mit der Teigkarte durch das feine Sieb streichen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht rühren, nur streichen"
+        },
+        {
+          "text": "**1 Minute** auf **Stufe 2** kräftig mit dem Schneebesen aufschlagen.",
+          "timer": 1,
+          "waehrend": null,
+          "hinweis": "Glänzt seidig"
+        },
+        {
+          "text": "Mit Salz und Muskat abschmecken, sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

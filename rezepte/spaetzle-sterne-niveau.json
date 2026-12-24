@@ -1,0 +1,249 @@
+{
+  "id": "spaetzle-sterne-niveau",
+  "titel": "Spätzle (Sterne-Niveau)",
+  "kurztitel": "Spätzle",
+  "untertitel": "Handgeschabt vom Brett, in Butter geschwenkt",
+  "kategorie": "Beilage",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 55,
+    "amTag": 55
+  },
+  "bild": "bilder/spaetzle-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Handgeschabte Spätzle mit unregelmäßiger Form und festem Biss. Geschabt wird vom Brett, einen Hobel oder eine Spätzlepresse braucht es nicht. Ruhezeit: 15 Minuten.",
+    "Verhältnis: auf 200 g Mehl kommen ca. 185 g Flüssigkeit aus Ei, Eigelb und Wasser, dazu 2 % Salz auf das Mehl. Der Teig zum Schaben ist fester als ein Teig für den Hobel.",
+    "Alternative Kartoffelpresse: Den Teig in 3 Portionen in die Presse füllen, über dem leise wallenden Wasser langsam durchdrücken und die Stränge mit einem nassen Messer an der Presse abschneiden, sobald sie 6–8 cm lang sind. Das ergibt lange, runde Spätzle. Die Presse nach jeder Portion kurz ins Kochwasser tauchen.",
+    "Das Schaben braucht zwei, drei Portionen Übung. Dicke Stücke sind kein Fehler, sie garen 30 Sekunden länger. Je dünner der Teig auf dem Brett ausgestrichen ist, desto feiner werden die Spätzle.",
+    "Das kurze Abschrecken stoppt das Garen und spült die Stärke ab, damit die Spätzle nicht zusammenkleben. Für sofortiges Servieren ohne Pfanne können sie auch direkt aus dem Kochwasser in eine vorgewärmte Schüssel mit der Butter gehoben werden.",
+    "Mit Nussbutter: statt der frischen Butter 20 g Beurre noisette aus der Sammlung verwenden.",
+    "Käsespätzle als Hauptspeise für 2: die Spätzle in einer Auflaufform mit 120 g geriebenem Bergkäse schichten, 8 Minuten bei 180 °C Umluft in den Ofen stellen und mit in Butter goldbraun geschmorten Zwiebeln belegen.",
+    "Vorbereiten: geschabte, abgeschreckte Spätzle mit 1 TL Öl vermischt bis 2 Tage abgedeckt im Kühlschrank lagern und in Butter erwärmen. Einfrieren bis 3 Monate.",
+    "Anrichten: als lockeres Häufchen neben Fleisch und Sauce setzen, nicht in die Sauce. Dazu passen Rotweinjus, Schmorgerichte, Rahmsaucen und der Rotkohl aus der Sammlung.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Sp%C3%A4tzle-02.jpg (CC BY-SA 2.5, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Holzbrett",
+    "Teigkarte oder Palette",
+    "breiter Topf",
+    "Schaumkelle"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "spaetzle",
+      "name": "Spätzle",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 40,
+      "geraete": [
+        "Holzbrett",
+        "Teigkarte oder Palette",
+        "breiter Topf",
+        "Schaumkelle"
+      ],
+      "zutaten": [
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorbereitung": "oder Spätzlemehl",
+          "vorrat": true
+        },
+        {
+          "menge": 4,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorbereitung": "frisch gerieben",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Ei, Größe M",
+          "vorbereitung": "zimmerwarm",
+          "skalierung": "ganz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Eigelb",
+          "vorbereitung": "Größe M",
+          "skalierung": "ganz",
+          "vorrat": true
+        },
+        {
+          "menge": 55,
+          "einheit": "ml",
+          "name": "Wasser, kalt",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorbereitung": "für 3 l Kochwasser",
+          "vorrat": true
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorbereitung": "zum Abschmecken",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**200 g** Mehl mit **4 g** Salz und Muskat mischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2 Eier**, **1 Eigelb** und **55 ml** kaltes Wasser zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit einem Kochlöffel zu einem glatten Teig verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Teig **4–5 Minuten** kräftig schlagen und dabei Luft unterziehen.",
+          "timer": 4,
+          "waehrend": null
+        },
+        {
+          "text": "Fertig: glänzt, wirft große Blasen, reißt zäh in langen Zungen ab.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fließt er, **1 EL** Mehl einschlagen; reißt er nicht, **1 EL** Wasser.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Teig abgedeckt **15 Minuten** ruhen lassen.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "**3 l** Wasser im breiten Topf auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": 6
+        },
+        {
+          "text": "**30 g** Salz darin lösen und auf **Stufe 5** zurückschalten.",
+          "timer": null,
+          "waehrend": 6
+        },
+        {
+          "text": "Das Wasser soll nur leise wallen; sprudelt es, eine Stufe herunter.",
+          "timer": null,
+          "waehrend": 6
+        },
+        {
+          "text": "Schüssel mit kaltem Wasser, Sieb und Schaumkelle bereitstellen.",
+          "timer": null,
+          "waehrend": 6
+        },
+        {
+          "text": "Holzbrett mit gerader Kante und gerade Klinge bereitlegen.",
+          "timer": null,
+          "waehrend": 6,
+          "hinweis": "Teigkarte, Palette oder langes Messer"
+        },
+        {
+          "text": "Brett und Klinge ins Kochwasser tauchen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**4 EL** Teig vorn aufs Brett geben und **3 mm** dünn zur Kante ausstreichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brett schräg über den Topf halten, Kante knapp über dem Wasser.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3–4 mm** schmale Streifen in kurzen, schnellen Zügen ins Wasser schaben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Klinge flach führen"
+        },
+        {
+          "text": "Nach jedem dritten Zug die Klinge kurz ins Wasser tauchen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Garen, bis sie aufsteigen, dann noch **30 Sekunden** ziehen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "zusammen etwa 90 Sekunden"
+        },
+        {
+          "text": "Mit der Schaumkelle herausheben und **5 Sekunden** in kaltes Wasser tauchen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Im Sieb abtropfen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den übrigen Teig in **5 weiteren Portionen** genauso schaben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**25 g** Butter in einer weiten Pfanne auf **Stufe 5** aufschäumen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Spätzle **2 Minuten** schwenken, bis sie heiß sind und glänzen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz und nach Wunsch Muskat abschmecken, sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

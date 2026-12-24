@@ -1,0 +1,376 @@
+{
+  "id": "garnelen-pasta-mit-cocktailtomaten-und",
+  "titel": "Garnelen-Pasta mit Cocktailtomaten und Beurre blanc",
+  "kurztitel": "Garnelen-Pasta",
+  "untertitel": "mit Cocktailtomaten und Beurre blanc",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 55,
+    "gesamt": 100,
+    "amTag": 100
+  },
+  "bild": "bilder/garnelen-pasta-mit-cocktailtomaten-und.jpg",
+  "quelle": "",
+  "notizen": [
+    "Garnelen nur ganz kurz braten, sonst werden sie gummiartig.",
+    "Butter immer kalt und abseits vom Herd einrühren. Bricht die Sauce: 1 EL kaltes Wasser oder 1 Eiswürfel einrühren.",
+    "Nur einen Wein verwenden, den man auch trinken würde.",
+    "Tiefgekühlte Garnelen gehen auch: über Nacht im Kühlschrank auftauen.",
+    "Fond und Weißweinbasis lassen sich 1 Stunde vorher vorbereiten."
+  ],
+  "geraete": [
+    "feines Sieb",
+    "Auflaufform",
+    "Edelstahlpfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fond",
+      "name": "Garnelenfond",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Garnelen, roh, mit Kopf",
+          "vorbereitung": "mit Schale, Größe 16/20"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Bio-Zitrone",
+          "vorbereitung": "Abrieb und Saft",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 500,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Backofen auf **150 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Garnelenköpfe abdrehen, Schalen abziehen und den Darm entfernen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Köpfe und Schalen aufheben"
+        },
+        {
+          "text": "Garnelenfleisch mit **0,5 TL** Salz und etwas Zitronenabrieb mischen, kühl stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Köpfe und Schalen in **2 EL** Olivenöl **5 Minuten** auf **Stufe 8** rösten.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Tomatenmark kurz mitrösten und mit **500 ml** Wasser aufgießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30 Minuten** auf **Stufe 3** sanft köcheln.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Fond durch ein feines Sieb passieren, dabei die Köpfe gut ausdrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In etwa **20 Minuten** auf **Stufe 6–7** auf ca. **150 ml** einkochen.",
+          "timer": 20,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "tomaten",
+      "name": "Schmortomaten",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Cocktailtomaten",
+          "vorbereitung": "halbiert"
+        },
+        {
+          "menge": 3,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "angedrückt"
+        },
+        {
+          "menge": 3,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Chiliflocken"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Tomaten mit Knoblauch, **3 EL** Olivenöl, Zucker, Salz und Chiliflocken mischen.",
+          "timer": null,
+          "waehrend": 5
+        },
+        {
+          "text": "Mit der Schnittfläche nach oben in eine Auflaufform setzen.",
+          "timer": null,
+          "waehrend": 5
+        },
+        {
+          "text": "Im Ofen **40–45 Minuten** bei **150 °C** Ober-/Unterhitze schmoren.",
+          "timer": 40,
+          "waehrend": 5,
+          "hinweis": "Weich, aber noch in Form"
+        }
+      ]
+    },
+    {
+      "id": "weinbasis",
+      "name": "Weißweinbasis",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Schalotten",
+          "vorbereitung": "fein gewürfelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Weißwein, trocken",
+          "vorbereitung": "z. B. Grauburgunder"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Schalotte in **1 EL** Olivenöl auf **Stufe 4–5** glasig dünsten.",
+          "timer": null,
+          "waehrend": 7
+        },
+        {
+          "text": "Mit Weißwein ablöschen.",
+          "timer": null,
+          "waehrend": 7
+        },
+        {
+          "text": "In **8–10 Minuten** auf **Stufe 6–7** auf **ein Drittel** einkochen.",
+          "timer": 8,
+          "waehrend": 7
+        },
+        {
+          "text": "Den reduzierten Fond dazugeben und **2 Minuten** kochen.",
+          "timer": 2,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Pasta und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorrat": true,
+          "vorbereitung": "in Stücken"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Spaghetti",
+          "vorbereitung": "oder Linguine, Bronzeform"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "für das Nudelwasser"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Olivenöl",
+          "vorrat": true,
+          "vorbereitung": "zum Braten und Anrichten"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Basilikum und Petersilie",
+          "vorbereitung": "glatte Petersilie"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Reichlich Wasser auf **Stufe 9** aufkochen und kräftig salzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nudeln darin **3 Minuten** kürzer kochen als auf der Packung angegeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**150 ml** Nudelwasser abschöpfen, dann die Nudeln abgießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Edelstahlpfanne auf **Stufe 8** sehr heiß werden lassen, etwas Olivenöl zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Garnelen **45–60 Sekunden** pro Seite braten, bis sie gerade glasig-weiß sind.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Garnelen herausnehmen und abgedeckt beiseitestellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weißweinbasis auf **Stufe 5** erhitzen und vom Herd nehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kalte Butter stückchenweise einrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bis die Sauce glänzt, leicht cremig"
+        },
+        {
+          "text": "Sauce mit Zitronensaft abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nudeln mit etwas Nudelwasser auf **Stufe 5** in der Sauce schwenken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bis die Sauce sämig haftet"
+        },
+        {
+          "text": "Die geschmorten Tomaten samt Öl unterheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Pasta auf vorgewärmten Tellern zu Nestern drehen, Garnelen daraufsetzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Kräutern, restlichem Zitronenabrieb und wenig Olivenöl vollenden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Sofort servieren"
+        }
+      ]
+    }
+  ]
+}

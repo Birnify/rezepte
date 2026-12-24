@@ -1,0 +1,121 @@
+{
+  "id": "chinesisches-knoblauchfleisch",
+  "titel": "Chinesisches Knoblauchfleisch",
+  "kurztitel": "Knoblauchfleisch",
+  "untertitel": "Rinderfiletstreifen in Soja-Sherry-Marinade",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 20,
+    "gesamt": 80,
+    "amTag": 80
+  },
+  "bild": "bilder/chinesisches-knoblauchfleisch.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/252431100378791/Chinesisches-Knoblauchfleisch.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Beilage laut Original: Risotto."
+  ],
+  "geraete": [],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "knoblauchfleisch",
+      "name": "Knoblauchfleisch",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Rinderfilet"
+        },
+        {
+          "menge": 4,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "zerdrückt"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zucker, braun"
+        },
+        {
+          "menge": 3,
+          "einheit": "EL",
+          "name": "Sojasauce"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Brühe"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Sherry, medium"
+        },
+        {
+          "menge": 4,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Rinderfilet in fingerlange, bleistiftdicke Streifen schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Knoblauch zerdrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Zucker, Sojasauce, Brühe und Sherry mischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch hineingeben und **60 Minuten** ziehen lassen.",
+          "timer": 60,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch abtropfen lassen, die Marinade aufbewahren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**4 EL** Olivenöl in einer Pfanne auf **Stufe 8** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch **3–4 Minuten** unter ständigem Rühren braten.",
+          "timer": 3,
+          "waehrend": null
+        },
+        {
+          "text": "Restliche Marinade zugeben und noch **1 Minute** schmoren.",
+          "timer": 1,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

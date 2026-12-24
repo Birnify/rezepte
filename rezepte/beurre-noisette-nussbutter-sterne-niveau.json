@@ -1,0 +1,176 @@
+{
+  "id": "beurre-noisette-nussbutter-sterne-niveau",
+  "titel": "Beurre noisette – Nussbutter (Sterne-Niveau)",
+  "kurztitel": "Nussbutter",
+  "untertitel": "Beurre noisette, gebräunte Butter als Sauce oder auf Vorrat",
+  "kategorie": "Soßen",
+  "merkmale": [
+    "einfrierbar"
+  ],
+  "portionen": 1,
+  "zeiten": {
+    "arbeit": 15,
+    "gesamt": 40,
+    "amTag": 40
+  },
+  "bild": "bilder/beurre-noisette-nussbutter-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 155 g",
+    "Gebräunte Butter mit dem Duft gerösteter Nüsse. Das Aroma kommt allein aus dem gebräunten Milcheiweiß der Butter; der Name beschreibt Farbe und Geruch, das Rezept enthält keine Nüsse.",
+    "Ausbeute: 200 g Butter mit 82 % Fett enthalten 164 g Butterfett. Passiert bleiben nach den Verlusten an Schaum, Tuch und Topf ca. 155 g, mit Milcheiweiß sind es ca. 160 g.",
+    "Temperaturen: bis 105 °C verdampft das Wasser, ab 130 °C beginnt das Bräunen, bei 145–150 °C ist die Nussbutter fertig. Ab 160 °C wird der Bodensatz dunkelbraun bis schwarz und bitter, dann ist sie nicht mehr zu retten.",
+    "Ohne Thermometer nach Gehör, Farbe und Geruch arbeiten: still, bernsteinfarben, nussig. Im Zweifel einen Löffel auf einen weißen Teller geben und die Farbe prüfen. Lieber 10 Sekunden zu früh umgießen, die Restwärme bräunt nach.",
+    "Passieren oder nicht: Passiert ist die Nussbutter klar, hält länger und eignet sich zum Braten bis Stufe 6 und für Emulsionen. Mit Milcheiweiß schmeckt sie kräftiger und passt zu Pasta, Püree und Gebäck.",
+    "Kleine Mengen direkt in der Pfanne: 60 g Butter brauchen auf Stufe 5 nur 4–5 Minuten. Die Pfanne dann vom Herd ziehen und die Butter 1–2 Minuten abkühlen lassen, bevor der Zitronensaft dazukommt.",
+    "Verwendung: über Ravioli, Spätzle, Semmelknödel und Kartoffelklöße, zu gebratenem Fisch nach Müllerinart mit Kapern, Zitrone und Petersilie, zu Spargel, Blumenkohl und Bundmöhren, ins Kartoffelpüree (20 g je Portion statt eines Teils der Butter), in die Vinaigrette und in Rührteige wie Financiers und Madeleines.",
+    "Hollandaise mit Nussbutter: in der Hollandaise aus der Sammlung die geklärte Butter durch 100 g passierte, 50–55 °C warme Nussbutter ersetzen. Zu Spargel, Steinbutt und Kalb.",
+    "Haltbarkeit: passiert 4 Wochen im Kühlschrank und 6 Monate im Tiefkühler, mit Milcheiweiß 2 Wochen im Kühlschrank. Praktisch sind Würfel à 20 g, in einer Silikonform gefroren.",
+    "Anrichten: als Sauce erst am Tisch oder unmittelbar vor dem Servieren schäumend über das Gericht löffeln, 1 EL je Teller genügt.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Beurre_noisette_sauced_halibut_with_vegetables.jpg (CC BY 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "heller Edelstahltopf",
+    "Metallschüssel",
+    "feines Sieb",
+    "Passiertuch",
+    "Schneebesen",
+    "Thermometer",
+    "Schraubglas"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "nussbutter",
+      "name": "Nussbutter",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "ungesalzen, mind. 82 % Fett, 2-cm-Würfel"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Zitronensaft",
+          "vorbereitung": "erst beim Servieren"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "erst beim Servieren"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Metallschüssel, feines Sieb und Passiertuch neben dem Herd bereitstellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Topf mit hellem Edelstahlboden wählen, damit der Bodensatz sichtbar ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Der Topf muss dreimal so hoch sein wie die flüssige Butter.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: schäumt stark auf"
+        },
+        {
+          "text": "**200 g** Butterwürfel **2–3 Minuten** auf **Stufe 5** schmelzen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 5** weiterkochen, **3–4 Minuten**.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "schäumt grob, knistert laut (100–105 °C)"
+        },
+        {
+          "text": "Dabei alle **30 Sekunden** mit dem Schneebesen am Boden entlang rühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "damit das Milcheiweiß nicht ansetzt"
+        },
+        {
+          "text": "Wird das Knistern leiser, ständig rühren und den Topf nicht verlassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "feiner Schaum steigt, Hitze klettert"
+        },
+        {
+          "text": "Noch **2–3 Minuten**, bis es still ist und das Fett bernsteinfarben klar.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "nussbraun, duftet; 145–150 °C"
+        },
+        {
+          "text": "Sofort vom Herd nehmen und in die kalte Metallschüssel umgießen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Die Restwärme bräunt sonst weiter"
+        },
+        {
+          "text": "Klar und haltbar: durch das Sieb mit Passiertuch gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mehr Aroma: den Bodensatz mit dem Schneebesen lösen und mit umfüllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zum Servieren in der Schüssel **5 Minuten** auf ca. **80 °C** abkühlen.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "Achtung: heißer spritzt sie heftig"
+        },
+        {
+          "text": "Je **40 g** Nussbutter **1 TL** Zitronensaft und **1 Prise** Salz einrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "schäumt kurz auf"
+        },
+        {
+          "text": "Die übrige Nussbutter **20 Minuten** abkühlen lassen.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "In ein sauberes Schraubglas füllen und kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unpassierte beim Festwerden zweimal umrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bodensatz verteilt sich gleichmäßig"
+        }
+      ]
+    }
+  ]
+}

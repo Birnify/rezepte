@@ -1,0 +1,169 @@
+{
+  "id": "vinaigrette-sterne-niveau",
+  "titel": "Vinaigrette",
+  "kurztitel": "Vinaigrette",
+  "untertitel": "Emulgierte Haus-Vinaigrette auf Vorrat",
+  "kategorie": "Soßen",
+  "merkmale": [],
+  "portionen": 12,
+  "zeiten": {
+    "arbeit": 10,
+    "gesamt": 10,
+    "amTag": 10
+  },
+  "bild": "bilder/vinaigrette-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 200 ml.",
+    "Emulgierte Haus-Vinaigrette als Vorrat: cremig, rund in der Säure und stabil genug, um mehrere Tage gebunden zu bleiben.",
+    "Verhältnis nach Gewicht: 3 Teile Öl (120 g) auf 1 Teil Essig (40 g), dazu ein halber Teil Wasser (20 g), 12 g Senf als Emulgator und 3 g Salz (1,5 % der Gesamtmenge). Das Wasser macht die Säure milder und die Emulsion stabiler.",
+    "Dosierung: 2 EL (30 ml) auf 100 g geputzten Blattsalat für 2 Portionen. Den Salat erst unmittelbar vor dem Servieren in einer großen Schüssel mit den Händen locker durchheben, bis jedes Blatt dünn glänzt, und mit einer Prise Salz nachwürzen.",
+    "Ohne Stabmixer: alles in ein Schraubglas geben und 30 Sekunden kräftig schütteln. Die Emulsion hält dann nur etwa 30 Minuten und wird vor dem Anmachen neu geschüttelt.",
+    "Mit Fond statt Wasser: 20 g kalten, flüssigen hellen Hühnerfond oder Gemüsefond aus der Sammlung nehmen. Das gibt Körper und Tiefe, die Haltbarkeit sinkt auf 4 Tage.",
+    "Abwandlung Schalotte und Kräuter: unter 4 EL Vinaigrette 1 EL sehr fein gewürfelte Schalotte (10 Sekunden in kochendem Wasser blanchiert) und je 1 TL fein geschnittenen Schnittlauch und Kerbel rühren. Erst beim Anmachen zugeben, im Vorrat verkürzen Schalotten die Haltbarkeit.",
+    "Abwandlung Honig und Senf: den Zucker durch 10 g Honig ersetzen und zusätzlich 10 g groben Senf einrühren. Zu Feldsalat, Chicorée und geräuchertem Fisch.",
+    "Abwandlung Zitrone: beide Essige durch 40 g Zitronensaft ersetzen, 0,5 TL fein geriebene Bio-Zitronenschale zugeben und statt 40 g Olivenöl 60 g nehmen (dafür nur 60 g neutrales Öl). Zu Fisch, Fenchel, Spargel und Avocado.",
+    "Abwandlung Nussbutter (warm): 40 g Beurre noisette aus der Sammlung auf Stufe 3 verflüssigen und mit 2 EL Vinaigrette und 1 TL Sherryessig verrühren. Lauwarm zu Spargel, Lauch, Blumenkohl oder gebratenem Fisch.",
+    "Haltbarkeit: im Kühlschrank 2 Wochen. Das Olivenöl flockt in der Kälte aus, deshalb 10 Minuten vorher herausnehmen und schütteln.",
+    "Anrichten: den angemachten Salat mit den Fingern locker und hoch in die Tellermitte setzen, überschüssige Vinaigrette bleibt in der Schüssel und nicht auf dem Teller.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Making_vinaigrette.jpg (CC BY 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Stabmixer",
+    "hoher schmaler Becher",
+    "Schraubglas"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "vinaigrette",
+      "name": "Vinaigrette",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Stabmixer",
+        "hoher schmaler Becher",
+        "Schneebesen",
+        "Schraubglas"
+      ],
+      "zutaten": [
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Weißweinessig"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Sherryessig"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Wasser, kalt",
+          "vorrat": true
+        },
+        {
+          "menge": 12,
+          "einheit": "g",
+          "name": "Dijonsenf"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Öl, neutral",
+          "vorbereitung": "z. B. Traubenkern- oder Rapsöl",
+          "vorrat": true
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Olivenöl",
+          "vorbereitung": "mild",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "weiß, frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Salz, Zucker, beide Essige und Wasser im hohen Becher verrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Salz löst sich nur in der Säure"
+        },
+        {
+          "text": "Rühren, bis keine Körnchen mehr am Boden liegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Dijonsenf einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Neutrales Öl mit dem Stabmixer auf höchster Stufe dünn einlaufen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "ca. 20 Sek., bis hell und cremig"
+        },
+        {
+          "text": "Olivenöl von Hand mit dem Schneebesen in dünnem Strahl einrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Im Stabmixer würde es bitter"
+        },
+        {
+          "text": "Mit weißem Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Probieren: sämig wie flüssige Sahne, pur deutlich salzig und sauer.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Am besten mit einem Salatblatt"
+        },
+        {
+          "text": "In ein sauberes Schraubglas oder eine Flasche füllen und kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Vor jeder Verwendung **10 Sekunden** kräftig schütteln.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

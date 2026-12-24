@@ -1,0 +1,92 @@
+{
+  "id": "geroestetes-apfelpueree",
+  "titel": "Geröstetes Apfelpüree",
+  "kurztitel": "Apfelpüree",
+  "untertitel": "Aus im Ofen gerösteten Granny Smith, seidig passiert",
+  "kategorie": "Dessert",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 15,
+    "gesamt": 45,
+    "amTag": 45
+  },
+  "bild": "bilder/geroestetes-apfelpueree.jpg",
+  "quelle": "",
+  "notizen": [],
+  "geraete": [
+    "Thermomix oder Hochleistungsmixer",
+    "feines Sieb"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "pueree",
+      "name": "Apfelpüree",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Thermomix oder Hochleistungsmixer",
+        "feines Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Äpfel, Granny Smith"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Vanilleschote",
+          "vorbereitung": "nach Wunsch, nur das Mark",
+          "skalierung": "fest"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Backofen auf **180 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Äpfel waschen und die Schale mit einer Gabel mehrmals einstechen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Etwa **25 Minuten** rösten, bis die Schale dunkel und die Äpfel weich sind.",
+          "timer": 25,
+          "waehrend": null
+        },
+        {
+          "text": "Die noch warmen Äpfel im Mixer vollständig glatt pürieren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Thermomix oder Hochleistungsmixer"
+        },
+        {
+          "text": "Nach Wunsch das Vanillemark mitpürieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Püree durch ein feines Sieb streichen, bis es seidig ist.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

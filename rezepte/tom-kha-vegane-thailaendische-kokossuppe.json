@@ -1,0 +1,165 @@
+{
+  "id": "tom-kha-vegane-thailaendische-kokossuppe",
+  "titel": "Tom Kha – vegane thailändische Kokossuppe",
+  "kurztitel": "Tom Kha",
+  "untertitel": "vegane thailändische Kokossuppe mit Shiitake und Tofu",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vegan"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 20,
+    "gesamt": 30,
+    "amTag": 30
+  },
+  "bild": "bilder/tom-kha-vegane-thailaendische-kokossuppe.jpg",
+  "quelle": "https://theluckytofu.com/yummy/vegane-tom-kha-thailaendische-kokossuppe",
+  "notizen": [
+    "Kaffirlimettenblätter, Galgant und Zitronengras werden nicht mitgegessen. Wer möchte, entfernt sie vor dem Servieren."
+  ],
+  "geraete": [],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "tom-kha",
+      "name": "Tom Kha",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Zitronengras",
+          "vorbereitung": "1 Stängel, geviertelt",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 2,
+          "einheit": "Blätter",
+          "name": "Kaffirlimettenblätter",
+          "vorbereitung": "geviertelt",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Thai-Chilis",
+          "vorbereitung": "1–2 Stück, gedrittelt",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Galgant",
+          "vorbereitung": "ca. 2,5 cm, in Scheiben",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Shiitake oder Champignons",
+          "vorbereitung": "in Scheiben"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Tofu",
+          "vorbereitung": "2-cm-Würfel"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Gemüsebrühe"
+        },
+        {
+          "menge": 400,
+          "einheit": "ml",
+          "name": "Kokosmilch"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Palmzucker",
+          "vorbereitung": "oder Rohrohrzucker"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "EL",
+          "name": "Fischsauce, vegan",
+          "vorbereitung": "oder Sojasauce"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Limettensaft"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Bund",
+          "name": "Koriander",
+          "vorbereitung": "grob gehackt, zum Garnieren"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Zitronengras und Kaffirlimettenblätter vierteln, Thai-Chilis dritteln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Galgant und Pilze in Scheiben schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Tofu in etwa **2 cm** große Würfel schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brühe, Zitronengras und Galgant im Topf auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kokosmilch, Palmzucker, Fischsauce und Kaffirlimettenblätter zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Pilze, Thai-Chilis und Tofu dazugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Alles **10 Minuten** auf **Stufe 3** köcheln lassen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Den Topf vom Herd nehmen und den Limettensaft einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Suppe auf Teller verteilen und mit Koriander garnieren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Galgant und Blätter nicht mitessen"
+        }
+      ]
+    }
+  ]
+}

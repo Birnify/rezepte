@@ -1,0 +1,326 @@
+{
+  "id": "kuerbissuppe-aus-geroestetem-hokkaido-sterne",
+  "titel": "Kürbissuppe aus geröstetem Hokkaido",
+  "kurztitel": "Kürbissuppe",
+  "untertitel": "aus geröstetem Hokkaido mit Beurre noisette und Kürbiskernöl",
+  "kategorie": "Vorspeise",
+  "merkmale": [
+    "vorbereitbar",
+    "einfrierbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 35,
+    "gesamt": 75,
+    "amTag": 15
+  },
+  "bild": "bilder/kuerbissuppe-aus-geroestetem-hokkaido-sterne.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Tiefe durch Röstaromen statt durch viel Sahne: Der Hokkaido wird im Ofen karamellisiert, die Suppe im Hochleistungsmixer seidig gemixt, passiert und am Ende mit Säure ausbalanciert.",
+    "Hokkaido wird mit Schale verwendet; sie gibt Farbe und wird im Mixer vollständig fein. Dunkle, verholzte Stellen und den Stielansatz wegschneiden.",
+    "Gemüsefond: 300 ml ungesalzener Gemüsefond aus dem Schnellkochtopf. Für mehr Tiefe geht auch Heller Hühnerfond. Bei gesalzenem, gekauftem Fond vorsichtig nachsalzen.",
+    "Salz: Die fertige Suppe (ca. 600 ml) braucht insgesamt etwa 5 g Salz (0,8 %). 2 g stecken schon im Kürbis, also zum Schluss mit ca. 3 g beginnen.",
+    "Säure zum Schluss: Essig verliert beim Kochen seine Frische, deshalb erst vor dem Anrichten zugeben. Statt Apfelessig gehen Limettensaft oder weißer Balsamico.",
+    "Beurre noisette: ausführlich im gleichnamigen Rezept. Die braune Molke bleibt im Sieb, sonst wird die Suppe gesprenkelt.",
+    "Fehlerbild stumpf und mehlig: zu wenig Flüssigkeit oder zu kurz gemixt. Fehlerbild flach: Es fehlen Salz und Säure, nicht Sahne.",
+    "Ohne Hochleistungsmixer mit dem Stabmixer 3 Minuten mixen und unbedingt passieren.",
+    "Vorbereiten: Die passierte Suppe hält sich 3 Tage im Kühlschrank und lässt sich 3 Monate einfrieren. Nach dem Aufwärmen kurz mit dem Stabmixer aufschäumen und erneut mit Essig abschmecken. Beurre noisette, Kürbiskernöl und Kerne immer frisch daraufgeben.",
+    "Anrichten: tiefe, vorgewärmte Teller. Das dunkelgrüne Kernöl und die goldene Beurre noisette in getrennten Tropfen setzen und mit einem Holzspieß einmal durchziehen, Kerne als kleiner Haufen in die Mitte. Kürbiskernöl nie erhitzen.",
+    "Als Hauptspeise die Mengen verdoppeln und geröstetes Baguette dazu reichen.",
+    "Bild: https://commons.wikimedia.org/wiki/File:K%C3%BCrbissuppe_mit_Kern%C3%B6l.JPG (CC BY-SA 4.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Backblech",
+    "Hochleistungsmixer",
+    "feines Sieb"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "suppe",
+      "name": "Kürbissuppe",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 2,
+        "text": "bis 2 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "abgedeckt, hält 3 Tage"
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "Backblech",
+        "Hochleistungsmixer",
+        "feines Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 350,
+          "einheit": "g",
+          "name": "Hokkaido-Kürbis",
+          "vorbereitung": "entkernt gewogen, mit Schale, 2 cm Spalten"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorbereitung": "für den Kürbis",
+          "vorrat": true
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Schalotten",
+          "vorbereitung": "in feinen Scheiben"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Ingwer",
+          "vorbereitung": "geschält, fein gewürfelt"
+        },
+        {
+          "menge": 40,
+          "einheit": "ml",
+          "name": "Weißwein, trocken"
+        },
+        {
+          "menge": 300,
+          "einheit": "ml",
+          "name": "Gemüsefond",
+          "vorbereitung": "ungesalzen"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Sahne"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ofen auf **200 °C** Umluft vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kürbisspalten mit Olivenöl und **2 g** Salz mischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit einer Schnittfläche nach unten auf Backpapier auf dem Blech verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**25–30 Minuten** rösten, bis der Kürbis weich ist.",
+          "timer": 25,
+          "waehrend": null,
+          "hinweis": "Kanten dunkel, aber nicht schwarz"
+        },
+        {
+          "text": "Die Spalten nach **15 Minuten** wenden.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "**10 g** der Butter auf **Stufe 4** aufschäumen lassen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Schalotten und Ingwer **5 Minuten** glasig und weich schwitzen.",
+          "timer": 5,
+          "waehrend": 3,
+          "hinweis": "Ohne Farbe"
+        },
+        {
+          "text": "Mit Weißwein ablöschen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "**2 Minuten** auf **Stufe 6** fast vollständig einkochen.",
+          "timer": 2,
+          "waehrend": 3
+        },
+        {
+          "text": "**30 g** Butter im hellen Topf **4–5 Minuten** auf **Stufe 5** schwenken.",
+          "timer": 4,
+          "waehrend": 3
+        },
+        {
+          "text": "Fertig, wenn der Schaum fällt und die Molke nussbraun riecht.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Die Beurre noisette sofort durch ein feines Sieb in ein Schälchen gießen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Kürbis und Gemüsefond zu den Schalotten geben, auf **Stufe 7** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**10 Minuten** auf **Stufe 3** zugedeckt köcheln lassen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Sahne einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In den Hochleistungsmixer füllen, Deckeleinsatz leicht öffnen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: Dampf muss entweichen"
+        },
+        {
+          "text": "Niedrig starten, dann **90 Sekunden** auf höchster Stufe seidig mixen.",
+          "timer": 1.5,
+          "waehrend": null
+        },
+        {
+          "text": "In den letzten **10 Sekunden** **15 g** Beurre noisette einlaufen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Durch ein feines Sieb zurück in den Topf passieren und durchstreichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Suppe soll dickflüssig vom Löffel laufen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Zu dick: 2–4 EL Fond oder Wasser"
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Würzen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 8,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Kürbiskerne"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Apfelessig"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Cayennepfeffer"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorbereitung": "frisch gerieben",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Kürbiskernöl, steirisch"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Kürbiskerne ohne Fett **3–4 Minuten** auf **Stufe 5** rösten.",
+          "timer": 3,
+          "waehrend": 3,
+          "hinweis": "Bis sie sich aufblähen und knacken"
+        },
+        {
+          "text": "Die Kerne leicht salzen und beiseitestellen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Suppe auf **Stufe 4** erhitzen, ohne zu kochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit **1 Prise** Cayenne, **1 Prise** Muskat und Salz würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1 TL** Apfelessig einrühren und probieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Restlichen **0,5 TL** tropfenweise zugeben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Süße soll frisch, nicht flach wirken"
+        },
+        {
+          "text": "In vorgewärmte tiefe Teller füllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Restliche Beurre noisette (ca. **10 g**) in Tropfen aufsetzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je **1 TL** Kürbiskernöl auftropfen, Kerne in die Mitte streuen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

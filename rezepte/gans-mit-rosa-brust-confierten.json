@@ -1,0 +1,397 @@
+{
+  "id": "gans-mit-rosa-brust-confierten",
+  "titel": "Gans mit rosa Brust, confierten Keulen und Jus (Sterne-Niveau)",
+  "kurztitel": "Gans mit Jus",
+  "untertitel": "Rosa Brust, confierte Keulen und tiefdunkler Jus (Sterne-Niveau)",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 4,
+  "zeiten": {
+    "arbeit": 110,
+    "gesamt": 1800,
+    "amTag": 135
+  },
+  "bild": "bilder/gans-mit-rosa-brust-confierten.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 4–6 Portionen. Zubereitung am besten über 2–3 Tage.",
+    "Rosa Gänsebrust ist in der gehobenen Küche Standard, genau wie bei der Ente.",
+    "Für durchgegarte Brust bis 68–70 °C Kerntemperatur garen; das Fleisch wird dann merklich trockener.",
+    "Dazu: Rotkohl mit Apfel und Zimt, Kartoffelknödel oder Schupfnudeln, glasierte Maronen, karamellisierte Äpfel.",
+    "Das übrige Gänsefett aufheben: Darin werden Bratkartoffeln hervorragend.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Christmas-goose-(Weihnachtsgans)_1.jpg (CC BY-SA 2.0 de)"
+  ],
+  "geraete": [
+    "Geflügelschere",
+    "Bräter",
+    "Gitter",
+    "feines Tuch",
+    "Kernthermometer"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "poekeln",
+      "name": "Gans pökeln",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 2,
+        "text": "bis 2 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "offen auf einem Gitter kalt stellen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 35,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Gans",
+          "vorbereitung": "4,5–5 kg, mit Hals und Innereien",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Meersalz, grob"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, grob gemörsert"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Majoran, getrocknet"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Beifuß, getrocknet"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Bio-Orange",
+          "vorbereitung": "Schale abgerieben",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Von der Gans Keulen und Flügel abtrennen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Rückgrat mit der Geflügelschere heraustrennen, die Brust bleibt am Knochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Das ist die „Krone“"
+        },
+        {
+          "text": "Rückgrat, Flügel und Hals in Stücke hacken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das lose Bauchfett abziehen und für später aufheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Brusthaut rautenförmig einritzen, ohne ins Fleisch zu schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Krone und Keulen auf ein Gitter legen und mit kochendem Wasser übergießen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Haut zieht sich zusammen, wird knusprig"
+        },
+        {
+          "text": "Krone und Keulen gründlich trocken tupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**60 g** Meersalz, **15 g** Zucker, **1 TL** grob gemörserten Pfeffer mischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2 EL** Majoran, **1 TL** Beifuß und die Schale von **1 Bio-Orange** untermischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Krone und Keulen damit rundum einreiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Offen auf einem Gitter **24–48 Stunden** in den Kühlschrank stellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Würzt tief ein und trocknet die Haut"
+        }
+      ]
+    },
+    {
+      "id": "jus",
+      "name": "Gänsejus",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "kalt stellen, vorm Servieren aufkochen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 35,
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Karotten",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 300,
+          "einheit": "ml",
+          "name": "Rotwein",
+          "vorbereitung": "kräftig"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Portwein, rot"
+        },
+        {
+          "menge": 1,
+          "einheit": "l",
+          "name": "Geflügelfond, ungesalzen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Karkasse, Flügel und Hals **45 Minuten** bei **220 °C** Ober-/Unterhitze rösten.",
+          "timer": 45,
+          "waehrend": null,
+          "hinweis": "Tiefbraun"
+        },
+        {
+          "text": "Parallel das Bauchfett langsam auslassen und durch ein Sieb gießen.",
+          "timer": null,
+          "waehrend": 11
+        },
+        {
+          "text": "Zwiebeln, Karotten und Sellerie in etwas Gänsefett kräftig anrösten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Tomatenmark kurz mitrösten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Rotwein und Portwein in mehreren Schritten ablöschen und sirupartig einkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Knochen und **1 l** ungesalzenen Geflügelfond dazugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Etwa **3 Stunden** knapp unter dem Siedepunkt ziehen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Darf nicht sprudeln"
+        },
+        {
+          "text": "Fett abschöpfen und alles durch ein feines Tuch passieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Jus auf etwa **250 ml** reduzieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "keulen",
+      "name": "Confierte Keulen",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "im Fett kalt lagern, hält mehrere Tage"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 4,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "angedrückt"
+        },
+        {
+          "menge": 4,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Gänseschmalz",
+          "vorbereitung": "plus ausgelassenes Fett der Gans"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Salz von den Keulen abwischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Keulen mit **4 Zehen** Knoblauch und **4 Zweigen** Thymian in einen Bräter legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit **500 g** Gänseschmalz und dem ausgelassenen Fett bedecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bei **90 °C** Ober-/Unterhitze **3–4 Stunden** garen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Fleisch löst sich leicht vom Knochen"
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Brust und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "zutaten": [
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Butter, kalt, gewürfelt",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Würzung von der Krone abtupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Krone mit der Haut nach unten in eine kalte Pfanne legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Etwa **10 Minuten** auf **Stufe 5** Fett auslassen, bis die Haut goldbraun ist.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Im Ofen bei **80 °C** Ober-/Unterhitze bis **56 °C** Kerntemperatur garen.",
+          "timer": 60,
+          "waehrend": null,
+          "hinweis": "Dauert etwa 60–90 Minuten"
+        },
+        {
+          "text": "Krone **15 Minuten** ruhen lassen.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "Den Ofen auf **250 °C** mit Grillfunktion stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Keulen (Haut oben) und Krone **6–10 Minuten** knusprig grillen.",
+          "timer": 6,
+          "waehrend": null,
+          "hinweis": "Brust im Kern 58–60 °C"
+        },
+        {
+          "text": "Den Jus aufkochen und vom Herd nehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**40 g** kalte Butterwürfel einschwenken, nicht mehr kochen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brust vom Knochen lösen, schräg tranchieren, mit Keulen und Jus servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

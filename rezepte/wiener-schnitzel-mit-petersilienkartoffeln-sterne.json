@@ -1,0 +1,338 @@
+{
+  "id": "wiener-schnitzel-mit-petersilienkartoffeln-sterne",
+  "titel": "Wiener Schnitzel mit Petersilienkartoffeln (Sterne-Niveau)",
+  "kurztitel": "Wiener Schnitzel",
+  "untertitel": "mit Petersilienkartoffeln, in Butterschmalz soufflierend gebacken",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 45,
+    "gesamt": 55,
+    "amTag": 55
+  },
+  "bild": "bilder/wiener-schnitzel-mit-petersilienkartoffeln-sterne.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Wiener Schnitzel aus Kalb mit lockerer, wellig aufgegangener Panade, schwimmend in Butterschmalz gebacken.",
+    "Soufflieren gelingt durch vier Dinge: dünn plattieren, Brösel nicht andrücken, jedes Schnitzel erst unmittelbar vor dem Backen panieren und das Schnitzel im Fett schwimmen lassen und mit heißem Fett überspülen.",
+    "Fleisch: Oberschale oder Kaiserteil vom Kalb. Beim Metzger gegen die Faser geschnittene Schnitzel verlangen, gern im Schmetterlingsschnitt. Plattiert misst jedes Schnitzel ca. 18 × 16 cm und schwimmt so frei in der 28-cm-Pfanne; einzeln backen.",
+    "Brösel: feine, ungewürzte Semmelbrösel vom Bäcker, kein Panko.",
+    "Fetttemperatur: 165–175 °C. Darunter saugt sich die Panade voll, darüber wird sie dunkel, bevor sie aufgeht. Ohne Thermometer: Ein Holzlöffelstiel im Fett wirft sofort lebhaft feine Blasen. Das Kerntemperaturthermometer nur verwenden, wenn es bis 200 °C misst.",
+    "Sicherheit: heißes Fett nie unbeaufsichtigt lassen, Deckel bereitlegen, kein Wasser in die Nähe. Auf Induktion nach dem Einlegen bei Bedarf auf Stufe 7 nachregeln, dann zurück auf Stufe 6.",
+    "Das erste Schnitzel wartet ca. 5 Minuten auf dem Gitter und bleibt knusprig. Nicht im Ofen warm halten und nicht abdecken.",
+    "Das Butterschmalz nach dem Abkühlen durch ein feines Sieb mit Küchenpapier gießen. Es lässt sich im Kühlschrank aufbewahren und noch 1–2 Mal zum Braten verwenden.",
+    "Statt Petersilienkartoffeln: Kartoffelsalat mit Speck und Brühe, lauwarm serviert. Klassisch dazu 2 EL Preiselbeeren.",
+    "Anrichten: Schnitzel flach auf den Teller, Zitronenspalte daneben, Kartoffeln getrennt. Nichts auf die Panade legen oder gießen, sonst weicht sie auf.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Wiener-Schnitzel02.jpg (CC BY-SA 2.5, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Edelstahlpfanne 28 cm",
+    "Fettthermometer",
+    "Plattiereisen",
+    "Gefrierbeutel oder Folie",
+    "Gitter",
+    "Küchenpapier",
+    "3 flache Teller"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "kartoffeln",
+      "name": "Salzkartoffeln",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Kartoffeln, festkochend",
+          "vorbereitung": "klein, z. B. Drillinge"
+        },
+        {
+          "menge": 1,
+          "einheit": "l",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Kartoffeln waschen und mit Schale in **1 l** Wasser mit **10 g** Salz setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Kartoffelwasser auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kartoffeln **18–22 Minuten** auf **Stufe 5** kochen.",
+          "timer": 18,
+          "waehrend": null,
+          "hinweis": "Messer gleitet ohne Widerstand hinein"
+        },
+        {
+          "text": "Abgießen und **2 Minuten** ausdampfen lassen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Die Kartoffeln pellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "vorbereiten",
+      "name": "Schnitzel klopfen",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 320,
+          "einheit": "g",
+          "name": "Kalbsoberschale",
+          "vorbereitung": "2 Schnitzel à 160 g, gegen die Faser"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Ei, Größe M",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sahne"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Semmelbrösel",
+          "vorbereitung": "fein, ungewürzt"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Schnitzel einzeln zwischen Folie oder in einen aufgeschnittenen Gefrierbeutel legen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Mit Plattiereisen oder Topfboden von innen nach außen auf **5 mm** klopfen.",
+          "timer": null,
+          "waehrend": 2,
+          "hinweis": "ca. 18 × 16 cm groß"
+        },
+        {
+          "text": "Ziehend drücken statt schlagen, damit keine Löcher entstehen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Sehnen am Rand einschneiden.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Drei flache Teller mit Mehl, Eiern mit Sahne und Semmelbröseln füllen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Eier mit Sahne nur mit der Gabel verschlagen, bis gerade gemischt.",
+          "timer": null,
+          "waehrend": 2,
+          "hinweis": "nicht schaumig"
+        },
+        {
+          "text": "Ein Gitter mit Küchenpapier neben den Herd stellen.",
+          "timer": null,
+          "waehrend": 2
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Backen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "fein geschnitten"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Butterschmalz"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Bio-Zitrone",
+          "vorbereitung": "in Spalten"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Butter im Kartoffeltopf auf **Stufe 4** aufschäumen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kartoffeln **2 Minuten** darin schwenken, bis sie heiß und glänzend sind.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Petersilie unterheben, salzen und zugedeckt auf **Stufe 2** warm halten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Butterschmalz in der Pfanne auf **Stufe 6** schmelzen und auf **170 °C** erhitzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Mit dem Thermometer messen"
+        },
+        {
+          "text": "Das Fett soll **1 cm** hoch stehen und die Pfanne höchstens halb füllen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: Fett nie allein lassen"
+        },
+        {
+          "text": "Erst jetzt das erste Schnitzel beidseitig mit der Hälfte der **3 g** Salz würzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Das zweite bleibt noch unpaniert"
+        },
+        {
+          "text": "In Mehl wenden und kräftig abklopfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Durch das Ei ziehen und abtropfen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In die Brösel legen, bedecken und nur leicht abschütteln.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Brösel auf keinen Fall andrücken"
+        },
+        {
+          "text": "Das Schnitzel sofort vom Körper weg in das heiße Fett gleiten lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1,5–2 Minuten** backen und die Pfanne ständig leicht rütteln.",
+          "timer": 1.5,
+          "waehrend": null,
+          "hinweis": "Fett schwappt in Wellen darüber"
+        },
+        {
+          "text": "Wenden, sobald die Unterseite goldgelb ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weitere **1,5–2 Minuten** unter Rütteln backen.",
+          "timer": 1.5,
+          "waehrend": null,
+          "hinweis": "rundherum goldbraun"
+        },
+        {
+          "text": "Herausheben, abtropfen lassen und auf das Küchenpapier legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Wieder **170 °C** abwarten, das zweite Schnitzel mit dem übrigen Salz würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Genauso panieren, sofort einlegen und genauso backen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "goldbraun wie das erste"
+        },
+        {
+          "text": "Mit Zitronenspalten und Kartoffeln sofort auf warmen Tellern servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

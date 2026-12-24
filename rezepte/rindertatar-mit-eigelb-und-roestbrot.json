@@ -1,0 +1,401 @@
+{
+  "id": "rindertatar-mit-eigelb-und-roestbrot",
+  "titel": "Rindertatar mit Eigelb und Röstbrot",
+  "kurztitel": "Rindertatar",
+  "untertitel": "mit Eigelb, Würzsauce und Röstbrot",
+  "kategorie": "Vorspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 45,
+    "gesamt": 50,
+    "amTag": 50
+  },
+  "bild": "bilder/rindertatar-mit-eigelb-und-roestbrot.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Von Hand geschnittenes Tatar: klare 4-mm-Würfel mit Biss statt Hackmasse, nach Gewicht gewürzt und erst im letzten Moment angemacht. Keine Wartezeiten außer 20 Minuten Anfrieren.",
+    "Fleischwahl: Filet-Mittelstück ist am zartesten und fast sehnenfrei. Mehr Geschmack bei etwas mehr Biss haben Hüfte oder Oberschale, dann besonders gründlich parieren. Beim Metzger ein Stück am Stück „für Tatar“ kaufen, am Tag des Einkaufs verarbeiten. Kein fertiges Hackfleisch verwenden.",
+    "Hygiene und Kühlkette: Fleisch mit Kühlakku heimtragen und bei höchstens 4 °C lagern. Nur die Oberfläche eines Stücks trägt Keime, deshalb erst kurz vor dem Essen schneiden. Geschnittenes Fleisch höchstens 2 Stunden abgedeckt im Kühlschrank halten, angemachtes Tatar sofort essen. Reste nicht aufheben.",
+    "Rohes Fleisch und rohes Eigelb sind nichts für Schwangere, kleine Kinder, alte oder immungeschwächte Menschen.",
+    "Würzen nach Gewicht: 1 g Salz auf 180 g Fleisch sind ca. 0,6 % als Grundwürze. Kapern, Senf und Worcestershiresauce bringen weiteres Salz mit, deshalb erst nach dem Mischen abschmecken und in Prisen nachsalzen.",
+    "Salz und Säure erst zum Schluss: Salz zieht Saft, Zitronensaft färbt das Fleisch grau. Angemacht verliert Tatar nach 10 Minuten sichtbar Farbe und Biss.",
+    "Variante mit confiertem Eigelb: 2 Eigelb in einer kleinen ofenfesten Form vollständig mit 150 ml neutralem Öl bedecken und 50–60 Minuten bei 65 °C Ober-/Unterhitze im Ofen garen (Öltemperatur mit dem Thermometer prüfen). Das Eigelb wird wachsweich und cremig wie eine Sauce. Mit einem Löffel herausheben und kurz auf Küchenpapier abtropfen.",
+    "Anrichten: gekühlte flache Teller, Tatar im 8-cm-Ring leicht aus der Mitte gesetzt (ca. 2,5 cm hoch), Eigelb obenauf, Röstbrot angelehnt. Dazu passen einige Tupfen Mayonnaise, Schnittlauchspitzen oder ein paar Blätter Frisée mit Vinaigrette.",
+    "Als Hauptspeise die Mengen verdoppeln (180 g Fleisch pro Person) und Röstkartoffeln aus dem Ofen dazu reichen.",
+    "Die 3 übrigen Eiweiß halten sich 3 Tage im Kühlschrank oder eingefroren 3 Monate; 2 davon klären die Rinderkraftbrühe.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Classic_steak_tartare.jpg (CC BY 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Metallschüssel",
+    "2 Dessertringe (8 cm)",
+    "scharfes Messer"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fleisch",
+      "name": "Fleisch",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "Metallschüssel",
+        "2 Dessertringe (8 cm)",
+        "scharfes Messer"
+      ],
+      "zutaten": [
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Rinderfilet",
+          "vorbereitung": "Mittelstück am Stück, pariert ca. 180 g"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Das Filet bis zuletzt im Kühlschrank lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: wird roh gegessen"
+        },
+        {
+          "text": "Metallschüssel, zwei Teller und zwei Dessertringe (**8 cm**) kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brett und Messer heiß abwaschen, abtrocknen und das Messer abziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sehnen, Silberhaut und Fett entfernen, es bleiben ca. **180 g**.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf einem Teller **20 Minuten** in den Tiefkühler legen.",
+          "timer": 20,
+          "waehrend": null,
+          "hinweis": "Außen fest, aber nicht gefroren"
+        },
+        {
+          "text": "Quer zur Faser in **4 mm** dicke Scheiben schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Dann in **4 mm** breite Streifen und **4 mm** große Würfel schneiden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Ziehend schneiden, nicht hacken"
+        },
+        {
+          "text": "Sofort in die kalte Schüssel geben, abdecken und kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "wuerze",
+      "name": "Würze und Sauce",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "kleines Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Schalotten",
+          "vorbereitung": "feinst gewürfelt"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Cornichons",
+          "vorbereitung": "feinst gewürfelt"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Kapern, klein",
+          "vorbereitung": "Nonpareilles, abgetropft, fein gehackt"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Schnittlauch",
+          "vorbereitung": "in feinen Röllchen"
+        },
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "fein geschnitten"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Eigelb, sehr frisch",
+          "vorbereitung": "Ei Größe M",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 8,
+          "einheit": "g",
+          "name": "Dijonsenf"
+        },
+        {
+          "menge": 4,
+          "einheit": "g",
+          "name": "Worcestershiresauce"
+        },
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Zitronensaft"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Tabasco",
+          "vorbereitung": "4 Tropfen"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Olivenöl",
+          "vorbereitung": "mild",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Schalotte in feinste Würfel schneiden.",
+          "timer": null,
+          "waehrend": 4
+        },
+        {
+          "text": "Im Sieb **10 Sekunden** kalt abspülen und trocken tupfen.",
+          "timer": null,
+          "waehrend": 4
+        },
+        {
+          "text": "Cornichons fein würfeln und Kapern hacken.",
+          "timer": null,
+          "waehrend": 4
+        },
+        {
+          "text": "Schnittlauch und Petersilie schneiden, alles kalt stellen.",
+          "timer": null,
+          "waehrend": 4
+        },
+        {
+          "text": "**3** Eier trennen, **2** Eigelb unbeschädigt einzeln kalt stellen.",
+          "timer": null,
+          "waehrend": 4,
+          "hinweis": "Achtung: Eigelb bleibt roh"
+        },
+        {
+          "text": "Drittes Eigelb mit Senf, Worcester, Zitronensaft und Tabasco glatt rühren.",
+          "timer": null,
+          "waehrend": 4
+        },
+        {
+          "text": "Olivenöl tropfenweise unterschlagen, bis die Sauce leicht bindet.",
+          "timer": null,
+          "waehrend": 4
+        },
+        {
+          "text": "Die Würzsauce kalt stellen.",
+          "timer": null,
+          "waehrend": 4
+        }
+      ]
+    },
+    {
+      "id": "roestbrot",
+      "name": "Röstbrot",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 6,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 4,
+          "einheit": "Scheiben",
+          "name": "Baguette",
+          "vorbereitung": "oder Sauerteigbrot, 1 cm dick"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Butter in einer Pfanne auf **Stufe 5** aufschäumen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brot je Seite **2 Minuten** goldbraun und knusprig rösten.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Auf Küchenpapier legen und leicht salzen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anmachen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 8,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorbereitung": "Meersalz, ca. 0,6 % vom Fleisch",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorbereitung": "zum Nachsalzen",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Eigelb, sehr frisch",
+          "vorbereitung": "Ei Größe M",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Fleur de Sel",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Erst kurz vor dem Servieren Würfel und Sauce zum Fleisch geben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Angemachtes Tatar sofort essen"
+        },
+        {
+          "text": "Mit **1 g** Meersalz und **6–8 Umdrehungen** Pfeffer würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit einem Löffel nur locker unterheben, bis alles verteilt ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Abschmecken und in Prisen nachsalzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bei Bedarf mit Tropfen Zitronensaft oder Tabasco nachwürzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ringe auf die kalten Teller setzen und das Tatar einfüllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit dem Löffelrücken nur leicht andrücken und eine Mulde formen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Ring gerade nach oben abziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je **1** Eigelb in die Mulde setzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: Eigelb bleibt roh"
+        },
+        {
+          "text": "Mit Fleur de Sel und Pfeffer bestreuen, sofort mit Röstbrot servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "id": "ofengemuese-mit-beurre-noisette-sterne",
+  "titel": "Ofengemüse mit Beurre noisette, Sherryessig, Honig, Thymian",
+  "kurztitel": "Ofengemüse",
+  "untertitel": "Wurzelgemüse und Kürbis mit Nussbutter, Sherryessig und Honig",
+  "kategorie": "Beilage",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 70,
+    "amTag": 70
+  },
+  "bild": "bilder/ofengemuese-mit-beurre-noisette-sterne.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Röstaromen statt Dünsten: Blech vorheizen, Gemüse trocken und einlagig mit Abstand, hohe Hitze.",
+    "850 g Gemüse sind das Maximum je Blech. Für 4 Portionen zwei Bleche, nach halber Zeit tauschen.",
+    "Hartes (Möhre, Pastinake, Sellerie, Rote Bete, Petersilienwurzel): 30–35 Minuten.",
+    "Mittleres (Kürbis, Zwiebel, Fenchel, Blumenkohl, halbierter Rosenkohl): 18–20 Minuten.",
+    "Zartes (Zucchini, Paprika, grüner Spargel, Brokkoli): 10–12 Minuten. Gestaffelt aufs Blech geben.",
+    "Frühjahr: Möhren, Fenchel, Spargel, Frühlingszwiebeln. Sommer: Zucchini, Paprika, Aubergine, Kirschtomate.",
+    "Herbst/Winter: diese Fassung, auch mit Rosenkohl oder Roter Bete (getrennt marinieren, färbt).",
+    "Salz knapp 0,6 %, Fleur de Sel erst am Schluss. Honig erst in die Butter, bei 200 °C wird er bitter.",
+    "Ohne Umluft: 220 °C Ober-/Unterhitze, Blech unterste Schiene, gleiche Zeiten.",
+    "Nussbutter genauer im Rezept Beurre noisette. Alternativ Zitronensaft; Kerbel, Schnittlauch, Dill.",
+    "Dazu: 30 g Feta oder Ziegenfrischkäse, 20 g Walnüsse oder Kürbiskerne, 2 EL Joghurt mit Zitronenschale.",
+    "Locker und hoch auf warmer Platte anrichten, Nussbutter vom Schüsselboden darüberträufeln.",
+    "Passt zu Lamm, Geflügel, Bratfisch; mit Burrata oder Joghurt als vegetarisches Hauptgericht.",
+    "Bild: https://commons.wikimedia.org/wiki/File:95870_jaffa_dish_of_hummus_PikiWiki_Israel.jpg (CC BY 2.5, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Backblech",
+    "kleiner heller Topf"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "gemuese",
+      "name": "Ofengemüse",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "Backblech",
+        "kleiner heller Topf"
+      ],
+      "zutaten": [
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Karotten",
+          "vorbereitung": "geschält, längs geviertelt, 6 cm lang"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Pastinaken",
+          "vorbereitung": "geschält, 1,5 cm dicke Stifte"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "vorbereitung": "geschält, 2 cm Würfel"
+        },
+        {
+          "menge": 25,
+          "einheit": "ml",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Hokkaido-Kürbis",
+          "vorbereitung": "entkernt, mit Schale, 2 cm Spalten"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Zwiebeln, rot",
+          "vorbereitung": "ca. 100 g, 6 Spalten mit Wurzelansatz",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "ungeschält, angedrückt",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 3,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 5,
+          "einheit": "ml",
+          "name": "Sherryessig"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Honig"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "fein geschnitten"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Fleur de Sel",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Leeres Blech in die Mitte, Ofen auf **200 °C** Umluft vorheizen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Ohne Backpapier"
+        },
+        {
+          "text": "Das Blech mindestens **10 Minuten** mit aufheizen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Gemüse zuschneiden und mit Küchenpapier gut trocken tupfen.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "Möhren, Pastinaken, Sellerie mit **15 ml** Öl und **3 g** Salz mischen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Alles dünn überzogen"
+        },
+        {
+          "text": "Sofort einlagig auf das heiße Blech geben, es soll zischen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Stücke berühren sich nicht"
+        },
+        {
+          "text": "**15 Minuten** rösten.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "Kürbis, Zwiebel, Knoblauch, Thymian in derselben Schüssel würzen.",
+          "timer": null,
+          "waehrend": 5,
+          "hinweis": "10 ml Öl und 2 g Salz"
+        },
+        {
+          "text": "Gemüse wenden, zusammenschieben, Kürbismix einlagig daneben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weitere **18–20 Minuten** rösten.",
+          "timer": 18,
+          "waehrend": null,
+          "hinweis": "Kanten dunkel, Möhren messerweich"
+        },
+        {
+          "text": "Nach **10 Minuten** einmal wenden.",
+          "timer": null,
+          "waehrend": 8
+        },
+        {
+          "text": "**25 g** Butter in hellem Topf auf **Stufe 5** schmelzen.",
+          "timer": null,
+          "waehrend": 8,
+          "hinweis": "In den letzten 5 Minuten"
+        },
+        {
+          "text": "**3–4 Minuten** unter Schwenken bräunen.",
+          "timer": 3,
+          "waehrend": 8,
+          "hinweis": "Molke goldbraun, duftet nussig"
+        },
+        {
+          "text": "Vom Herd nehmen, Essig und Honig einrühren.",
+          "timer": null,
+          "waehrend": 8,
+          "hinweis": "Achtung: Es spritzt"
+        },
+        {
+          "text": "Gemüse in eine vorgewärmte Schüssel geben, Thymian entfernen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Knoblauch aus der Schale drücken und untermischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nussbutter und Petersilie zugeben und alles durchschwenken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Fleur de Sel und Pfeffer abschmecken, sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

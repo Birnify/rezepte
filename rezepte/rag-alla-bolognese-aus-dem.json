@@ -1,0 +1,356 @@
+{
+  "id": "rag-alla-bolognese-aus-dem",
+  "titel": "Ragù alla Bolognese aus dem Schnellkochtopf",
+  "kurztitel": "Ragù alla Bolognese",
+  "untertitel": "mit Grauburgunder, Milch, Demi-Glace und Madeira",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 6,
+  "zeiten": {
+    "arbeit": 70,
+    "gesamt": 135,
+    "amTag": 15
+  },
+  "bild": "bilder/rag-alla-bolognese-aus-dem.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Maximale Füllmenge im 6-l-Vitaquick ist zwei Drittel, das passt hier gut.",
+    "Gegen Anbrennen: vor dem Schließen den Boden ablöschen und abkratzen, nach den Tomaten nicht mehr bis zum Boden umrühren.",
+    "Am nächsten Tag schmeckt das Ragù noch besser.",
+    "Lässt sich gut in 2er-Portionen einfrieren (ca. 3 Monate).",
+    "Bild: https://commons.wikimedia.org/wiki/File:Tagliatelle_al_rag%C3%B9_(image_modified).jpg (CC BY-SA 3.0)"
+  ],
+  "geraete": [
+    "Schnellkochtopf",
+    "Schaumkelle",
+    "Holzspatel"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "ragu",
+      "name": "Ragù",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "schmeckt am nächsten Tag noch besser"
+      },
+      "arbeit": 60,
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "geraete": [
+        "Schnellkochtopf",
+        "Schaumkelle",
+        "Holzspatel"
+      ],
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Bacon",
+          "vorbereitung": "in feinen Würfeln"
+        },
+        {
+          "menge": 700,
+          "einheit": "g",
+          "name": "Hackfleisch, gemischt"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "sehr fein gewürfelt"
+        },
+        {
+          "menge": 120,
+          "einheit": "g",
+          "name": "Karotten",
+          "vorbereitung": "sehr fein gewürfelt"
+        },
+        {
+          "menge": 70,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "vorbereitung": "sehr fein gewürfelt"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Grauburgunder, trocken"
+        },
+        {
+          "menge": 250,
+          "einheit": "ml",
+          "name": "Vollmilch"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorrat": true,
+          "vorbereitung": "frisch gerieben"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Tomatenfruchtfleisch"
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Kalbsfond"
+        },
+        {
+          "menge": 3,
+          "einheit": "EL",
+          "name": "Demi-Glace"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Madeira"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Parmesanrinde",
+          "vorbereitung": "ca. 5 cm",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorrat": true,
+          "skalierung": "fest"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**2 EL** Olivenöl im offenen Schnellkochtopf auf **Stufe 5** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Bacon ca. **6 Minuten** langsam knusprig auslassen.",
+          "timer": 6,
+          "waehrend": null,
+          "hinweis": "nicht verbrennen lassen"
+        },
+        {
+          "text": "Mit der Schaumkelle herausnehmen, das Fett im Topf lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 8** hochschalten und das Hack in zwei Portionen anbraten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "insgesamt ca. 8 Minuten"
+        },
+        {
+          "text": "Flach andrücken und **3–4 Minuten** nicht bewegen.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "bis eine braune Kruste entsteht"
+        },
+        {
+          "text": "Dann zerkrümeln und herausnehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebel, Möhre und Sellerie mit einer Prise Salz auf **Stufe 5** anschwitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ca. **10 Minuten** garen, bis alles weich und leicht goldig ist.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Sellerie soll wirklich weich sein"
+        },
+        {
+          "text": "Den Knoblauch zugeben und **1 Minute** mitrühren.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Tomatenmark **2–3 Minuten** unter Rühren rösten.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "dunkelrot, setzt am Boden leicht an"
+        },
+        {
+          "text": "Mit **200 ml** Grauburgunder ablöschen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Bodensatz mit dem Holzspatel gründlich lösen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: brennt sonst unter Druck an"
+        },
+        {
+          "text": "In ca. **4 Minuten** fast vollständig einkochen.",
+          "timer": 4,
+          "waehrend": null
+        },
+        {
+          "text": "Hack und Bacon zurück in den Topf geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**250 ml** Vollmilch und **1 Prise** Muskat zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ca. **8 Minuten** köcheln, bis das Fleisch die Milch fast ganz aufgenommen hat.",
+          "timer": 8,
+          "waehrend": null
+        },
+        {
+          "text": "Tomaten, Kalbsfond, Demi-Glace, Parmesanrinde und Lorbeer einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kurz aufkochen und den Boden noch einmal abkratzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Deckel schließen und auf **Stufe 8** bis zum **zweiten Ring** aufheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 2–3** zurückschalten und **35 Minuten** unter Druck garen.",
+          "timer": 35,
+          "waehrend": null,
+          "hinweis": "Ring 2 halten"
+        },
+        {
+          "text": "Herd ausschalten und den Druck **10 Minuten** von selbst abbauen lassen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Danach den Restdruck ablassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Parmesanrinde und Lorbeer entfernen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Offen ca. **20 Minuten** auf **Stufe 3–4** einkochen, gelegentlich rühren.",
+          "timer": 20,
+          "waehrend": null,
+          "hinweis": "bis die Sauce dick ist und glänzt"
+        },
+        {
+          "text": "In den letzten **5 Minuten** **2 EL** Madeira zugeben.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 10,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorrat": true,
+          "vorbereitung": "in Stücken"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Kaltes Ragù vom Vortag langsam heiß werden lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Vom Herd nehmen und **30 g** kalte Butter in Stücken unterrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Erst jetzt mit **1 TL** Salz und **0,5 TL** Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bacon, Demi-Glace und Rinde salzen mit"
+        },
+        {
+          "text": "Pasta mit etwas Nudelwasser in der Sauce schwenken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit frisch geriebenem Parmesan servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

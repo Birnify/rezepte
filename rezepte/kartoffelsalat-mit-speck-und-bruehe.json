@@ -1,0 +1,176 @@
+{
+  "id": "kartoffelsalat-mit-speck-und-bruehe",
+  "titel": "Kartoffelsalat mit Speck, Schalotte, warmer Senf-Brühe-Marinade",
+  "kurztitel": "Kartoffelsalat",
+  "untertitel": "mit Speck, Schalotte und warmer Brühe-Marinade",
+  "kategorie": "Beilage",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 230,
+    "amTag": 230
+  },
+  "bild": "bilder/kartoffelsalat-mit-speck-und-bruehe.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/2358901374765893/Kartoffelsalat-wie-vom-Sternekoch.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Sind die Kartoffeln etwas mehlig, entsprechend mehr Marinade ansetzen."
+  ],
+  "geraete": [
+    "Schneebesen"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "salat",
+      "name": "Kartoffelsalat",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "Schneebesen"
+      ],
+      "zutaten": [
+        {
+          "menge": 550,
+          "einheit": "g",
+          "name": "Kartoffeln, festkochend"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "grob, aus der Mühle"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": 170,
+          "einheit": "ml",
+          "name": "Fleischbrühe"
+        },
+        {
+          "menge": 0.75,
+          "einheit": "TL",
+          "name": "Senf, scharf"
+        },
+        {
+          "menge": 20,
+          "einheit": "ml",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "Rapsöl"
+        },
+        {
+          "menge": 10,
+          "einheit": "ml",
+          "name": "Melfor-Essig"
+        },
+        {
+          "menge": 55,
+          "einheit": "g",
+          "name": "Speck, durchwachsen",
+          "vorbereitung": "klein gewürfelt"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Schalotten",
+          "vorbereitung": "klein, fein gewürfelt",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Kartoffeln in der Schale auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ca. **25 Minuten** auf **Stufe 5** kochen.",
+          "timer": 25,
+          "waehrend": null
+        },
+        {
+          "text": "Abgießen und mindestens zweimal kalt abschrecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ca. **1 Stunde** beiseitestellen.",
+          "timer": 60,
+          "waehrend": null
+        },
+        {
+          "text": "Lauwarm pellen und in dünne Scheiben schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Leicht mit Salz und Pfeffer würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleischbrühe auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Senf, **2 TL** Rapsöl und Essig mit dem Schneebesen unterrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die heiße Marinade über die Kartoffeln gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Speck mit **2 TL** Rapsöl auf **Stufe 5** goldgelb auslassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht dunkel werden lassen"
+        },
+        {
+          "text": "Schalotte die letzten **2 Minuten** glasig mitdünsten.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "Ebenfalls nicht dunkel"
+        },
+        {
+          "text": "Speck und Schalotte zu den Kartoffeln geben und gut mischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ca. **2 Stunden** ziehen lassen, gelegentlich durchmischen.",
+          "timer": 120,
+          "waehrend": null,
+          "hinweis": "Bis die Marinade ganz eingezogen ist"
+        }
+      ]
+    }
+  ]
+}

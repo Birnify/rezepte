@@ -1,0 +1,326 @@
+{
+  "id": "dunkler-rinderfond-aus-dem-schnellkochtopf",
+  "titel": "Dunkler Rinderfond aus dem Schnellkochtopf (Sterne-Niveau)",
+  "kurztitel": "Dunkler Rinderfond",
+  "untertitel": "aus gerösteten Knochen und Ochsenschwanz, mit kräftigem Rotwein",
+  "kategorie": "Fonds",
+  "merkmale": [
+    "einfrierbar"
+  ],
+  "portionen": 1.8,
+  "zeiten": {
+    "arbeit": 50,
+    "gesamt": 270,
+    "amTag": 270
+  },
+  "bild": "bilder/dunkler-rinderfond-aus-dem-schnellkochtopf.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 1,8 l",
+    "Der klassische Bratenfond: kräftig, dunkel und fleischig durch geröstete Knochen und Ochsenschwanz. Grundlage für Bratensauce, Rouladen, Sauerbraten, Gulasch, Zwiebelsuppe und Rotweinjus. Zum Entfetten ohne Fetttrennkanne über Nacht kalt stellen.",
+    "Füllmenge im 6-l-Topf: 1,8 kg Knochen und Ochsenschwanz (ca. 1,5 l) plus Röstgemüse (ca. 0,3 l) plus 2 l Wasser ergeben etwa 3,8 l und bleiben unter der Zwei-Drittel-Grenze von 4 l.",
+    "Nicht salzen. Der Fond wird für Saucen auf ein Drittel und weniger eingekocht, dabei würde sich das Salz vervielfachen. Gesalzen wird erst die fertige Sauce.",
+    "Einkauf: Knochen beim Metzger walnussgroß sägen lassen. Sand- und Fleischknochen nehmen, höchstens 2–3 Markknochen, denn Mark bringt vor allem Fett. Statt Ochsenschwanz gehen 500 g Beinscheibe.",
+    "Das Fleisch vom Ochsenschwanz ist nach dem Garen weich und essbar, zum Beispiel gezupft in einer Suppe oder als Ravioli-Füllung.",
+    "Schwarze Stellen an Knochen oder Gemüse wegschneiden, sie machen den Fond bitter.",
+    "Doppelter Fond: eine zweite Charge gerösteter Knochen statt mit Wasser mit dem fertigen Fond aufsetzen. Ergibt die Basis für einen Jus ohne Bindung.",
+    "Klären zur Rinderkraftbrühe: 1 l kalten, entfetteten Fond mit 200 g magerem Rinderhack, 2 Eiweiß und 50 g fein gewürfelter Karotte und Sellerie verrühren, unter Rühren auf Stufe 5 langsam erhitzen, bis das Eiweiß aufsteigt. Dann nicht mehr rühren, 30 Minuten auf Stufe 2–3 ziehen lassen und durch ein Passiertuch schöpfen.",
+    "Haltbarkeit: im Kühlschrank 3–4 Tage, im Tiefkühler 6 Monate. Vor dem Kühlen im Eiswasserbad rasch herunterkühlen.",
+    "Portionieren: den gelierten, kalten Fond in Beuteln zu 250 ml oder 500 ml vakuumieren und flach einfrieren. Eingekochten Fond in Silikonformen mit je 60 ml zu Würfeln frieren.",
+    "Füllmenge: Fissler nennt für stark schäumendes Gargut nur die halbe Füllung. Deshalb vor dem Verschließen gründlich abschäumen und den Füllstand prüfen; liegt er über der Zwei-Drittel-Markierung, Wasser abnehmen.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Making_stock_for_pho_bo.jpg (CC BY 2.0)"
+  ],
+  "geraete": [
+    "Bräter",
+    "Schnellkochtopf (6 l)",
+    "Küchenzange",
+    "Holzspatel",
+    "Schaumkelle",
+    "feines Sieb",
+    "Passiertuch",
+    "Fetttrennkanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fond",
+      "name": "Dunkler Rinderfond",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 50,
+      "zutaten": [
+        {
+          "menge": 1.3,
+          "einheit": "kg",
+          "name": "Rinderknochen",
+          "vorbereitung": "Sand- und Fleischknochen, walnussgroß gesägt"
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Ochsenschwanz",
+          "vorbereitung": "in Scheiben"
+        },
+        {
+          "menge": 15,
+          "einheit": "ml",
+          "name": "Öl, neutral",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "ca. 2 Stück, grob gewürfelt"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Karotten",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Rotwein, trocken",
+          "vorbereitung": "kräftig"
+        },
+        {
+          "menge": 2,
+          "einheit": "l",
+          "name": "Wasser, kalt",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "angedrückt"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorrat": true,
+          "skalierung": "fest"
+        },
+        {
+          "menge": 8,
+          "einheit": null,
+          "name": "Pfefferkörner, schwarz",
+          "vorrat": true
+        },
+        {
+          "menge": 3,
+          "einheit": null,
+          "name": "Pimentkörner"
+        },
+        {
+          "menge": 4,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 6,
+          "einheit": null,
+          "name": "Petersilienstiele"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ofen auf **220 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1,3 kg** Rinderknochen und **500 g** Ochsenschwanz im Bräter mit **15 ml** Öl wenden und in einer Lage verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30 Minuten** rösten und nach **15 Minuten** einmal wenden.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebeln, **100 g** Karotten und **80 g** Knollensellerie grob würfeln.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "**2 Zehen** Knoblauch andrücken und **2 l** kaltes Wasser abmessen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Zwiebeln, Karotten und Sellerie zu den Knochen geben und durchmischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weitere **15 Minuten** rösten.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "Alles tiefbraun, aber nirgends schwarz"
+        },
+        {
+          "text": "Knochen und Ochsenschwanz mit einer Zange in den Schnellkochtopf umfüllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Fett aus dem Bräter bis auf einen dünnen Film abgießen, das Gemüse bleibt im Bräter.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Bräter auf das Kochfeld stellen und **30 g** Tomatenmark unter das Gemüse rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2–3 Minuten** auf **Stufe 6** rösten.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "dunkelrot und setzt am Boden an"
+        },
+        {
+          "text": "Mit **200 ml** Rotwein in zwei Portionen ablöschen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Jedes Mal fast vollständig einkochen, zusammen etwa **6 Minuten**.",
+          "timer": 6,
+          "waehrend": null
+        },
+        {
+          "text": "**300 ml** vom Wasser angießen und den Bratensatz mit dem Holzspatel vollständig lösen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Alles in den Schnellkochtopf gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die restlichen **1,7 l** Wasser zugeben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Höchstens Zwei-Drittel-Marke (4 l)"
+        },
+        {
+          "text": "Offen auf **Stufe 8** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5 Minuten** Schaum und Fett abschöpfen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Knoblauch, **2** Lorbeerblätter, **8** Pfeffer- und **3** Pimentkörner zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**4 Zweige** Thymian und **6** Petersilienstiele zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: Topf steht unter Druck"
+        },
+        {
+          "text": "Auf **Stufe 5** zurückschalten und **2 Stunden** auf **Ring 2** halten.",
+          "timer": 120,
+          "waehrend": null
+        },
+        {
+          "text": "Weitere **30 Minuten** auf **Ring 2** halten.",
+          "timer": 30,
+          "waehrend": null,
+          "hinweis": "Insgesamt 2 Stunden 30 Minuten"
+        },
+        {
+          "text": "Herd ausschalten und den Druck in etwa **25 Minuten** von selbst abbauen lassen.",
+          "timer": 25,
+          "waehrend": null,
+          "hinweis": "Nicht abdampfen"
+        },
+        {
+          "text": "Ein feines Sieb mit einem feuchten Passiertuch auslegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die groben Knochen mit einer Schaumkelle herausheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Fond mit einer Kelle durch das Tuch schöpfen und ablaufen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht ausdrücken, sonst wird er trüb"
+        },
+        {
+          "text": "Den Fond in Portionen in die Fetttrennkanne füllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5–10 Minuten** absetzen lassen und fettfrei abgießen.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "Oder kalt: Fettschicht abheben"
+        },
+        {
+          "text": "Alternativ im Eiswasserbad abkühlen, über Nacht kalt stellen und die feste Fettschicht abheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Für Bratensaucen im breiten Topf auf **Stufe 6** offen auf **600 ml** einkochen (ca. **50 Minuten**).",
+          "timer": 50,
+          "waehrend": null,
+          "hinweis": "Nur nach Wunsch"
+        },
+        {
+          "text": "Beim Einkochen abschäumen. Nicht salzen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

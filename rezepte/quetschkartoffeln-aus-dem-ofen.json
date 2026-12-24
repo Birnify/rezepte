@@ -1,0 +1,147 @@
+{
+  "id": "quetschkartoffeln-aus-dem-ofen",
+  "titel": "Quetschkartoffeln aus dem Ofen, Olivenöl, Kräuter, Fleur de Sel",
+  "kurztitel": "Quetschkartoffeln",
+  "untertitel": "vom Blech mit Olivenöl, Thymian oder Rosmarin und Fleur de Sel",
+  "kategorie": "Beilage",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 15,
+    "gesamt": 60,
+    "amTag": 60
+  },
+  "bild": "bilder/quetschkartoffeln-aus-dem-ofen.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/2304051367676997/Quetschkartoffeln-vom-Backblech-Crushed-Potatoes.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Statt frischer Kräuter gehen auch getrocknete.",
+    "Lässt sich gut vorbereiten.",
+    "Zu Kurzgebratenem mit Sour Cream. Vegetarisch mit Joghurtdip und Pfannengemüse, dann mehr Menge."
+  ],
+  "geraete": [
+    "Backblech",
+    "Kartoffelstampfer",
+    "Backpinsel"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "kartoffeln",
+      "name": "Quetschkartoffeln",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Backblech",
+        "Kartoffelstampfer",
+        "Backpinsel"
+      ],
+      "zutaten": [
+        {
+          "menge": 600,
+          "einheit": "g",
+          "name": "Kartoffeln, klein",
+          "vorbereitung": "vorzugsweise junge"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Fleur de Sel",
+          "vorrat": true,
+          "vorbereitung": "oder Salzflocken"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Thymian",
+          "vorrat": true,
+          "vorbereitung": "frisch, nach Belieben"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Rosmarin",
+          "vorbereitung": "frisch, nach Belieben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Kartoffeln mit Schale in Wasser auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 5** etwa **15–20 Minuten** bissfest kochen.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "Je nach Größe"
+        },
+        {
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "Etwas Olivenöl auf einem Backblech verteilen.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "Kartoffeln abgießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Aufs Blech legen und stampfen, bis die Schale breit aufplatzt.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nicht zu flach quetschen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Mindestens so hoch wie Rösti"
+        },
+        {
+          "text": "Mit etwas Olivenöl bepinseln, pfeffern, Fleur de Sel aufstreuen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nach Belieben Thymian- oder Rosmarinzweige darauflegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf der zweiten Schiene von oben **20–25 Minuten** backen.",
+          "timer": 20,
+          "waehrend": null,
+          "hinweis": "200 °C Ober-/Unterhitze"
+        }
+      ]
+    }
+  ]
+}

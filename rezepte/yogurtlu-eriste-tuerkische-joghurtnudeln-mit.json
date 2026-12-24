@@ -1,0 +1,181 @@
+{
+  "id": "yogurtlu-eriste-tuerkische-joghurtnudeln-mit",
+  "titel": "Yogurtlu Eriste – türkische Joghurtnudeln mit Hackfleisch",
+  "kurztitel": "Yogurtlu Eriste",
+  "untertitel": "türkische Joghurtnudeln mit Hackfleisch und Paprikabutter",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 25,
+    "gesamt": 35,
+    "amTag": 35
+  },
+  "bild": "bilder/yogurtlu-eriste-tuerkische-joghurtnudeln-mit.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/279982666451/Yogurtlu-Eriste-Turkish-Pasta.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "eriste",
+      "name": "Joghurtnudeln",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "zutaten": [
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Nudeln",
+          "vorbereitung": "z. B. Eliche oder Fusilli"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Fleischtomaten",
+          "vorbereitung": "enthäutet, gewürfelt"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "groß, fein gewürfelt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "zum Braten"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Rinderhackfleisch",
+          "vorbereitung": "oder Lammhackfleisch"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Joghurt"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "gepresst"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Paprikapulver"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Petersilie",
+          "vorbereitung": "zum Garnieren"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Salzwasser für die Nudeln auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Tomaten enthäuten und würfeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Nudeln nach Packungsanleitung kochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Etwas Öl in einer Pfanne auf **Stufe 7** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Hackfleisch mit der Zwiebel darin anbraten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "bis es gebräunt ist"
+        },
+        {
+          "text": "Die Würfel von **1 Tomate** zugeben und weiterbraten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz und Pfeffer würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Joghurt mit dem Knoblauch verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nudeln abgießen, abtropfen lassen und den Knoblauchjoghurt untermischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Nudeln auf das Hackfleisch geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Butter im kleinen Topf auf **Stufe 5** schmelzen, Paprika darin kurz rösten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "nur kurz, sonst wird er bitter"
+        },
+        {
+          "text": "Die Paprikabutter über die Nudeln gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit restlichen Tomatenwürfeln und Petersilie garnieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

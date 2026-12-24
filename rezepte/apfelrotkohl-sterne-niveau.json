@@ -1,0 +1,308 @@
+{
+  "id": "apfelrotkohl-sterne-niveau",
+  "titel": "Apfelrotkohl (Sterne-Niveau)",
+  "kurztitel": "Apfelrotkohl",
+  "untertitel": "Mariniert mit Rotwein und Portwein, glänzend glasiert",
+  "kategorie": "Beilage",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 55,
+    "gesamt": 870,
+    "amTag": 130
+  },
+  "bild": "bilder/apfelrotkohl-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Menge: 500 g geputzter Kohl ergeben zwei großzügige Beilagenportionen (ca. 600 g fertig).",
+    "Der Kohl wird durch das Marinieren mürbe, behält die Farbe und schmeckt bis in den Kern. Ohne Essig wird er beim Garen blaugrau.",
+    "Größere Menge lohnt: alles verdoppeln oder verdreifachen, Schmorzeit bleibt, das offene Einkochen dauert länger.",
+    "Salz: 6 g auf 500 g Kohl sind 1,2 %. Erst nach dem Einkochen nachsalzen, die Reduktion konzentriert.",
+    "Fond: selbstgemachter heller Hühnerfond (Schnellkochtopf), vegetarisch Gemüsefond oder Apfelsaft; Schmalz dann durch 25 g Butter.",
+    "Schnellkochtopf (ab doppelter Menge): im Bräter anschwitzen, mit Marinade, Fond, Gewürzen umfüllen; mind. 300 ml Flüssigkeit.",
+    "Bei einfacher Menge 30 ml Wasser ergänzen. Stufe 9 bis Ring 2 ankochen, 10 Min. auf Stufe 5 halten, natürlich abdampfen.",
+    "Danach offen im Bräter 15–20 Min. auf Stufe 6 einkochen und fertigstellen. Der Kohl wird weicher als beim langsamen Schmoren.",
+    "Schmeckt am 2. und 3. Tag am besten: bis zum Einkochen fertigstellen, kühlen, auf Stufe 4 mit Gelee, Butter, Essig vollenden.",
+    "Hält 5 Tage im Kühlschrank und 6 Monate eingefroren.",
+    "Varianten: 1 EL Preiselbeeren statt Gelee; 1 Streifen Orangenschale ins Säckchen; 1 EL fein gewürfelten rohen Apfel unterheben.",
+    "Anrichten: mit der Fleischgabel als kleines Nest neben das Fleisch drehen, so läuft kein violetter Saft in die Sauce.",
+    "Passt zu Gans, Ente, Rinderroulade, Sauerbraten, Reh und Ochsenbäckchen, dazu Kartoffelklöße oder Semmelknödel.",
+    "Bild: https://commons.wikimedia.org/wiki/File:02021_0921_(3)_Grilled_pork_neck_fillet_steak_witt_red_cabbage.jpg (CC BY-SA 4.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "große Schüssel",
+    "Hobel",
+    "Bräter",
+    "Passiertuch",
+    "Sieb"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "marinade",
+      "name": "Marinierter Rotkohl",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "12–24 Stunden marinieren"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "große Schüssel",
+        "Hobel"
+      ],
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Rotkohl",
+          "vorbereitung": "geputzt gewogen, 2 mm Streifen"
+        },
+        {
+          "menge": 6,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "ml",
+          "name": "Rotweinessig"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Rotwein, trocken"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Portwein, rot"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Apfel, säuerlich",
+          "vorbereitung": "z. B. Boskop; schälen, grob reiben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Äußere Blätter entfernen, Kohl vierteln und den Strunk keilförmig herausschneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**500 g** geputzten Kohl in **2 mm** feine Streifen hobeln oder schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kohl mit **6 g** Salz und **15 g** Zucker bestreuen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2 Minuten** kräftig mit den Händen durchkneten.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "glänzt und zieht Saft"
+        },
+        {
+          "text": "Apfel schälen und grob reiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30 ml** Essig, Rotwein, Portwein und den Apfel untermischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fest andrücken, abdecken und **12–24 Stunden** im Kühlschrank marinieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "schmoren",
+      "name": "Schmoren und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 35,
+      "geraete": [
+        "Bräter",
+        "Passiertuch",
+        "Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorrat": true,
+          "skalierung": "fest"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Nelken"
+        },
+        {
+          "menge": 3,
+          "einheit": null,
+          "name": "Wacholderbeeren",
+          "vorbereitung": "angedrückt"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zimtstange",
+          "skalierung": "fest"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Gänseschmalz"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "in feine Streifen"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Hühnerfond, hell",
+          "vorbereitung": "ungesalzen"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Johannisbeergelee"
+        },
+        {
+          "menge": 5,
+          "einheit": "ml",
+          "name": "Rotweinessig"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "kalt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Lorbeer, Nelken, Wacholder und Zimtstange in ein Stück Passiertuch binden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Kohl in ein Sieb geben und die Marinade auffangen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Gänseschmalz im Bräter oder schweren Topf auf **Stufe 5** zerlassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebel **5 Minuten** auf **Stufe 5** glasig schwitzen, ohne Farbe.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Abgetropften Kohl **5 Minuten** auf **Stufe 6** rühren, bis er zusammenfällt.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Marinade, **100 ml** Fond und Gewürzsäckchen zugeben, auf **Stufe 7** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Deckel auflegen und **75 Minuten** auf **Stufe 3** leise schmoren.",
+          "timer": 75,
+          "waehrend": null,
+          "hinweis": "weich, noch leichter Biss"
+        },
+        {
+          "text": "Alle **20 Minuten** umrühren; ohne Flüssigkeit am Boden **2–3 EL** Wasser zugeben.",
+          "timer": null,
+          "waehrend": 13
+        },
+        {
+          "text": "Probieren, Deckel abnehmen und **10 Minuten** (bis 15) auf **Stufe 5** einkochen.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "sirupartig, kaum Saft am Boden"
+        },
+        {
+          "text": "Gewürzsäckchen entfernen. Gelee einrühren und schmelzen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 2** zurückschalten und **15 g** kalte Butter einschwenken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit **1 TL** Essig, Salz und Pfeffer deutlich süß-sauer abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fehlt Frische, tropfenweise mehr Essig; fehlt Rundung, **1 TL** Gelee zusätzlich.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

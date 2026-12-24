@@ -1,0 +1,273 @@
+{
+  "id": "schokoladenfondant-mit-fluessigem-kern-sterne",
+  "titel": "Schokoladenfondant mit flüssigem Kern (Sterne-Niveau)",
+  "kurztitel": "Schokoladenfondant",
+  "untertitel": "Warmer Kuchen mit dünner Hülle und fließendem Kern",
+  "kategorie": "Dessert",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 140,
+    "amTag": 40
+  },
+  "bild": "bilder/schokoladenfondant-mit-fluessigem-kern-sterne.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Warmer Schokoladenkuchen mit dünner gebackener Hülle und fließendem Kern. Der Kern ist keine Füllung, sondern nicht durchgebackener Teig; deshalb entscheidet die Backzeit auf die Minute. Vorbereitung bis 2 Tage im Kühlschrank oder 4 Wochen gefroren.",
+    "Probe backen: Jeder Ofen und jede Form backt anders. Beim ersten Mal die doppelte Menge ansetzen und einen Fondant vorab zur Probe backen, die Zeit notieren und danach nur in Schritten von 1 Minute ändern.",
+    "Gefroren backen ist die sicherste Methode: Der Rand bäckt fest, während der Kern noch kalt ist, und das Zeitfenster wird größer.",
+    "In Förmchen statt Ringen (Porzellan oder Metall, 150–180 ml): genauso buttern und ausstäuben, 1 Minute länger backen, 1 Minute ruhen lassen, mit einem Messer am Rand lösen, Teller auflegen und stürzen.",
+    "Fehlerbild läuft beim Abheben des Rings auseinander: zu kurz gebacken oder nicht geruht. Fehlerbild kein flüssiger Kern: 1–2 Minuten zu lang; schmeckt dann wie ein saftiger Schokoladenkuchen.",
+    "Fehlerbild klebt am Ring: Butter zu dünn oder Kakao lückenhaft. Die Ringe nach dem Buttern 5 Minuten kalt stellen und ein zweites Mal buttern, dann ausstäuben.",
+    "Mit Kakao statt Mehl ausstäuben, damit keine weißen Ränder entstehen.",
+    "Variante mit sicherem Kern: 2 Kugeln Ganache (je 15 g, aus 18 g Kuvertüre und 12 g Sahne, gefroren) in die Mitte der Masse drücken. Dann darf der Fondant 1 Minute länger backen.",
+    "Anrichten: Fondant leicht aus der Tellermitte versetzt, daneben eine Nocke Vanilleeis oder leicht geschlagene, ungesüßte Sahne und einige Himbeeren. 1 Prise Fleur de Sel auf den Fondant.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Chocolate_Fondant.jpg (CC BY-SA 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "2 Dessertringe 7–7,5 cm",
+    "Backpapier",
+    "Handrührgerät",
+    "Metallschüssel",
+    "Palette"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fondants",
+      "name": "Fondant-Masse",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 2,
+        "text": "bis 2 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "in den Ringen kalt stellen"
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 25,
+      "geraete": [
+        "2 Dessertringe 7–7,5 cm",
+        "Backpapier",
+        "Handrührgerät",
+        "Metallschüssel"
+      ],
+      "zutaten": [
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter",
+          "vorbereitung": "weich, für die Ringe",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Backkakao",
+          "vorbereitung": "ungesüßt, zum Ausstäuben"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Kuvertüre, dunkel",
+          "vorbereitung": "70 % Kakao, gehackt"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Butter",
+          "vorbereitung": "in Würfeln",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei, Größe M",
+          "skalierung": "ganz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Eigelb",
+          "vorbereitung": "Größe M",
+          "skalierung": "ganz",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorbereitung": "gesiebt",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**2** Ringe innen mit **10 g** Butter in senkrechten Strichen dick auspinseln.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Ringe 7–7,5 cm, mind. 4,5 cm hoch"
+        },
+        {
+          "text": "Mit Kakao ausstäuben und drehen, bis die Wand lückenlos bedeckt ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Überschuss ausklopfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Jeden Ring auf Backpapier (ca. **12 cm**) auf einen flachen Teller setzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Teller muss in den Tiefkühler passen"
+        },
+        {
+          "text": "Kuvertüre und **60 g** Butter in Metallschüssel auf **Stufe 3** schmelzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "leicht simmern, Schüssel über dem Wasser"
+        },
+        {
+          "text": "Glatt rühren und bei **45–50 °C** vom Wasserbad nehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ei, Eigelb, Zucker und Salz **3 Minuten** auf höchster Stufe aufschlagen.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "hell, dickcremig, fällt im Band"
+        },
+        {
+          "text": "Schokoladenbutter in zwei Portionen mit dem Teigschaber unterheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mehl darübersieben, nur unterheben, bis keine Mehlnester mehr sind.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**20 Minuten** kalt stellen, bis die Masse dick wie Pudding ist.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "In die Ringe füllen (je ca. **115 g**, 2,5–3 cm hoch) und glatt streichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mindestens **1 Stunde** in den Kühlschrank oder **3 Stunden** tiefkühlen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "gefroren in Folie: 4 Wochen haltbar"
+        }
+      ]
+    },
+    {
+      "id": "backen",
+      "name": "Backen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "geraete": [
+        "Palette"
+      ],
+      "zutaten": [],
+      "schritte": [
+        {
+          "text": "Ofen mit Blech in der Mitte auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 20,
+          "waehrend": null,
+          "hinweis": "mindestens 20 Minuten"
+        },
+        {
+          "text": "Die Dessertteller bereitstellen.",
+          "timer": null,
+          "waehrend": 12
+        },
+        {
+          "text": "Die Ringe mit dem Backpapier direkt auf das heiße Blech ziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Gekühlt **10 Minuten** bei **200 °C** backen, gefroren **14 Minuten**.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Ofentür nicht öffnen"
+        },
+        {
+          "text": "Fertig: matt mit feinen Rissen, Rand ca. **1 cm** fest und vom Ring gelöst.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Mitte gibt auf Druck noch deutlich weich nach.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Glänzt die Mitte noch feucht, **1 Minute** länger backen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Herausnehmen und genau **1 Minute** stehen lassen.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Mit einer Palette samt Ring auf den Teller heben und stürzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Unterseite liegt dann oben"
+        },
+        {
+          "text": "Backpapier abziehen, Ring vorsichtig senkrecht abheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

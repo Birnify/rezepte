@@ -1,0 +1,173 @@
+{
+  "id": "suesskartoffel-hackfleisch-auflauf-mit-feta",
+  "titel": "Süßkartoffel-Hackfleisch-Auflauf mit Feta",
+  "kurztitel": "Süßkartoffel-Auflauf",
+  "untertitel": "mit Hackfleisch, Feta und Mozzarella",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 70,
+    "amTag": 70
+  },
+  "bild": "bilder/suesskartoffel-hackfleisch-auflauf-mit-feta.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/3379261502718800/Suesskartoffel-Hackfleisch-Auflauf-mit-Feta.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [
+    "Auflaufform"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "auflauf",
+      "name": "Süßkartoffel-Auflauf",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "zutaten": [
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Süßkartoffeln"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Hackfleisch, gemischt"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "fein gewürfelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "klein, fein gehackt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Oregano"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": 75,
+          "einheit": "g",
+          "name": "Feta",
+          "vorbereitung": "zerbröckelt"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Sahne"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Mozzarella",
+          "vorbereitung": "gerieben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Süßkartoffeln schälen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Salzwasser in einem Topf auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Süßkartoffeln darin **20 Minuten** auf **Stufe 5** gar kochen.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Hackfleisch in einer Pfanne auf **Stufe 7** krümelig braten.",
+          "timer": null,
+          "waehrend": 2,
+          "hinweis": "bis es krümelig und gebräunt ist"
+        },
+        {
+          "text": "Zwiebel und Knoblauch dazugeben und kurz mitbraten.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Tomatenmark und Oregano unterrühren, mit Salz und Pfeffer würzen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Süßkartoffeln abgießen und in Scheiben schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Hälfte der Scheiben in eine Auflaufform legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je die Hälfte Hackfleisch und Feta darübergeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Rest in derselben Reihenfolge darüberschichten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sahne darübergießen und Mozzarella darüberstreuen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30 Minuten** bei **200 °C** Ober-/Unterhitze backen.",
+          "timer": 30,
+          "waehrend": null,
+          "hinweis": "bis der Käse goldbraun ist"
+        }
+      ]
+    }
+  ]
+}

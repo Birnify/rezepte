@@ -1,0 +1,229 @@
+{
+  "id": "dal-makhani-veganes-linsen-curry",
+  "titel": "Dal Makhani – veganes Linsen-Curry",
+  "kurztitel": "Dal Makhani",
+  "untertitel": "veganes Linsen-Curry mit Belugalinsen und Süßkartoffel",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 25,
+    "gesamt": 55,
+    "amTag": 55
+  },
+  "bild": "bilder/dal-makhani-veganes-linsen-curry.jpg",
+  "quelle": "https://biancazapatka.com/de/beluga-linsen-curry-indisches-dal-makhani/",
+  "notizen": [
+    "Statt Reis passt auch Naan; das Curry eignet sich auch als Füllung für Tortillas.",
+    "Rest Kokosmilch (Dose 400 ml) und passierte Tomaten anderweitig verwenden oder gleich die dreifache Menge kochen."
+  ],
+  "geraete": [],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "dal",
+      "name": "Dal Makhani",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Kokosöl"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zwiebel",
+          "vorbereitung": "klein, gewürfelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "klein, gehackt"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Ingwer",
+          "vorbereitung": "gehackt"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Karotte",
+          "vorbereitung": "klein, Scheiben oder Würfel"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Currypaste",
+          "vorbereitung": "oder Currypulver"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Belugalinsen"
+        },
+        {
+          "menge": 135,
+          "einheit": "ml",
+          "name": "Tomaten, passiert"
+        },
+        {
+          "menge": 135,
+          "einheit": "ml",
+          "name": "Kokosmilch"
+        },
+        {
+          "menge": 185,
+          "einheit": "ml",
+          "name": "Gemüsebrühe"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Süßkartoffel",
+          "vorbereitung": "gewürfelt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Zitronensaft",
+          "vorbereitung": "oder Limettensaft"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Babyspinat",
+          "vorbereitung": "1 kleine Handvoll"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Joghurt, pflanzlich"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Petersilie",
+          "vorbereitung": "oder Koriander, gehackt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Sesam"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Reis",
+          "vorbereitung": "als Beilage"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Zwiebel, Knoblauch, Ingwer, Karotte und Süßkartoffel schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kokosöl in einer großen Pfanne mit Deckel auf **Stufe 6** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebel, Knoblauch, Ingwer und Karotte **1–2 Minuten** anbraten.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Currypaste und Linsen **1 Minute** mit anschwitzen.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Tomaten, Kokosmilch und **80 ml** Brühe dazugeben und gut umrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 7** unter Rühren aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zugedeckt **20–25 Minuten** auf **Stufe 3** köcheln, ab und zu rühren.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "Dabei die restliche Brühe nach und nach zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Reis nach Packungsangabe garen.",
+          "timer": null,
+          "waehrend": 6
+        },
+        {
+          "text": "Süßkartoffel zugeben und ca. **15 Minuten** weiterkochen.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "Weich; Curry dick und cremig"
+        },
+        {
+          "text": "Ist es zu dick, etwas Wasser zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz, Pfeffer und Zitronen- oder Limettensaft abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Spinat unterheben und **1 Minute** zusammenfallen lassen.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Joghurt, Petersilie oder Koriander und Sesam garnieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Reis servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

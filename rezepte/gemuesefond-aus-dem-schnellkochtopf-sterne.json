@@ -1,0 +1,266 @@
+{
+  "id": "gemuesefond-aus-dem-schnellkochtopf-sterne",
+  "titel": "Gemüsefond aus dem Schnellkochtopf (Sterne-Niveau)",
+  "kurztitel": "Gemüsefond",
+  "untertitel": "klar und golden, mit Champignons, Steinpilzen und Tomate",
+  "kategorie": "Fonds",
+  "merkmale": [
+    "einfrierbar"
+  ],
+  "portionen": 2.2,
+  "zeiten": {
+    "arbeit": 35,
+    "gesamt": 90,
+    "amTag": 90
+  },
+  "bild": "bilder/gemuesefond-aus-dem-schnellkochtopf-sterne.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 2,2 l",
+    "Klarer, goldener Gemüsefond mit Tiefe durch Champignons, Steinpilze und Tomate. Grundlage für Risotto, Gemüsesuppen, vegetarische Saucen, zum Pochieren und zum Glasieren von Gemüse.",
+    "Füllmenge im 6-l-Topf: ca. 1,3 kg Gemüse (ca. 1,3 l) plus 2,3 l Wasser ergeben etwa 3,6 l und bleiben unter der Zwei-Drittel-Grenze von 4 l.",
+    "Nicht salzen. Der Fond wird in Risotto und Saucen eingekocht, dabei würde sich das Salz vervielfachen. Gesalzen wird erst das fertige Gericht.",
+    "Gemüse wird hier ausnahmsweise direkt im Schnellkochtopf angeschwitzt, weil nichts bräunen und kein Bratensatz entstehen soll.",
+    "Nicht länger als 15–20 Minuten unter Druck garen. Danach verliert der Fond die Frische und wird dumpf.",
+    "Einkauf: nur frisches, festes Gemüse nehmen, keine Reste und keine Schalen. Kein Kohl, kein Brokkoli, keine Paprika und keine Kartoffeln, sie machen den Fond dominant oder trüb. Sellerie nicht über die angegebene Menge erhöhen.",
+    "Mehr Umami: 1 Stück Kombu (5 g) mit einweichen und mitgaren, oder 1 EL helle Sojasauce erst im fertigen Gericht.",
+    "Dunkle Variante für vegetarische Jus: Zwiebeln halbieren und die Schnittflächen ohne Fett in einer Edelstahlpfanne auf Stufe 7 fast schwarz rösten, das übrige Gemüse 25 Minuten bei 200 °C Umluft im Ofen bräunen, mit 20 g Tomatenmark im Bräter rösten und ablöschen, dann wie beschrieben garen.",
+    "Haltbarkeit: im Kühlschrank 3–4 Tage, im Tiefkühler 6 Monate. Vor dem Kühlen im Eiswasserbad rasch herunterkühlen.",
+    "Portionieren: in Gefrierbeuteln zu 250 ml oder 500 ml flach einfrieren. Gemüsefond geliert nicht, zum Vakuumieren deshalb erst im offenen Beutel anfrieren und dann verschweißen. Eingekochten Fond in Silikonformen mit je 60 ml zu Würfeln frieren.",
+    "Füllmenge: Fissler nennt für stark schäumendes Gargut nur die halbe Füllung. Deshalb vor dem Verschließen gründlich abschäumen und den Füllstand prüfen; liegt er über der Zwei-Drittel-Markierung, Wasser abnehmen.",
+    "Bild: https://commons.wikimedia.org/wiki/File:K%C3%A9sz%C3%BCl_a_h%C3%BAsleves.jpg (CC BY-SA 4.0)"
+  ],
+  "geraete": [
+    "Schnellkochtopf (6 l)",
+    "feines Sieb",
+    "Passiertuch",
+    "Fetttrennkanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fond",
+      "name": "Gemüsefond",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 35,
+      "zutaten": [
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Steinpilze, getrocknet"
+        },
+        {
+          "menge": 2.3,
+          "einheit": "l",
+          "name": "Wasser, kalt",
+          "vorrat": true
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "2 Stück, 1 cm groß gewürfelt"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Karotten",
+          "vorbereitung": "in dünnen Scheiben"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Lauch",
+          "vorbereitung": "nur Weißes und Hellgrünes, in Ringen"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "vorbereitung": "1 cm groß gewürfelt"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Fenchel",
+          "vorbereitung": "in dünnen Scheiben"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Champignons",
+          "vorbereitung": "in Scheiben"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "angedrückt"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Weißwein, trocken"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Tomaten",
+          "vorbereitung": "2 Stück, geviertelt"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorrat": true,
+          "skalierung": "fest"
+        },
+        {
+          "menge": 8,
+          "einheit": null,
+          "name": "Pfefferkörner, weiß",
+          "vorrat": true
+        },
+        {
+          "menge": 4,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": null,
+          "name": "Petersilienstiele"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**10 g** Steinpilze kurz kalt abbrausen und in **300 ml** vom Wasser einweichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebeln, **200 g** Karotten und **150 g** Lauch klein schneiden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Kleine Stücke geben mehr Geschmack"
+        },
+        {
+          "text": "Je **150 g** Sellerie und Fenchel und **200 g** Champignons klein schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2 Zehen** Knoblauch andrücken und die Tomaten vierteln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2 EL** Olivenöl im offenen Schnellkochtopf auf **Stufe 5** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebeln, Karotten, Lauch, Sellerie, Fenchel, Champignons und Knoblauch zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**8 Minuten** unter Rühren anschwitzen.",
+          "timer": 8,
+          "waehrend": null,
+          "hinweis": "Das Gemüse darf keine Farbe nehmen"
+        },
+        {
+          "text": "Mit **100 ml** Weißwein ablöschen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In etwa **2 Minuten** fast vollständig einkochen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Tomaten, Steinpilze samt Einweichwasser und die restlichen **2 l** Wasser zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Lorbeerblätter, **8** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Höchstens Zwei-Drittel-Marke (4 l)"
+        },
+        {
+          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen (ca. **10 Minuten**).",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Achtung: Topf steht unter Druck"
+        },
+        {
+          "text": "Auf **Stufe 5** zurückschalten und **15 Minuten** auf **Ring 2** halten.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "Herd ausschalten und den Druck in etwa **15 Minuten** von selbst abbauen lassen.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "Nicht abdampfen"
+        },
+        {
+          "text": "Sofort durch ein feines Sieb mit feuchtem Passiertuch gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**10 Minuten** abtropfen lassen.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Nicht ausdrücken, sonst wird er trüb"
+        },
+        {
+          "text": "Das Gemüse nicht im Fond stehen lassen, sonst schmeckt er kohlig.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fettaugen mit der Fetttrennkanne abtrennen oder nach dem Kaltstellen abheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Für Saucen und Risotto auf **Stufe 6** offen auf **1,2 l** einkochen (ca. **40 Minuten**).",
+          "timer": 40,
+          "waehrend": null,
+          "hinweis": "Nur nach Wunsch, im breiten Topf"
+        },
+        {
+          "text": "Nicht salzen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

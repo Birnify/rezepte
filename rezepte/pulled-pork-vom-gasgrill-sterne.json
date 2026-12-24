@@ -1,0 +1,506 @@
+{
+  "id": "pulled-pork-vom-gasgrill-sterne",
+  "titel": "Pulled Pork vom Gasgrill",
+  "kurztitel": "Pulled Pork",
+  "untertitel": "mit Rauch, Gewürzkruste und essigbetonter Sauce",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 8,
+  "zeiten": {
+    "arbeit": 90,
+    "gesamt": 1440,
+    "amTag": 660
+  },
+  "bild": "bilder/pulled-pork-vom-gasgrill-sterne.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 1 kg gezupftes Fleisch (8 Portionen à 120 g für Burger); 1,8 kg verlieren 40–45 %. Unter 1,5 kg lohnt nicht, wird trocken.",
+    "Für 19 Uhr: 7:30 Rub, 8:00 auflegen, 9:00 Chips, ab 11:00 sprühen, ca. 13:00 einwickeln, 16–17 Uhr runter, bis 18:30 ruhen.",
+    "Puffer: Eingewickelt hält es 3 Stunden heiß, Kern nicht unter 65 °C. Zu spät lässt sich nicht aufholen. Bei 88 °C noch nicht zupfbar.",
+    "Alufolie doppelt statt Papier: ca. 30 Minuten schneller, Kruste weicher. Kein beschichtetes Backpapier über direkter Flamme.",
+    "Rauch ist optional, das Rauchpaprika liefert die Note. Deckelthermometer weicht 15–25 °C ab. Bei Wind und Kälte Ersatzgasflasche.",
+    "Ofen: Gitter über Blech mit 500 ml Wasser, 120 °C Ober-/Unterhitze, gleiche Kerntemperaturen und Zeiten. Kein Rauch, Kruste weicher.",
+    "Reste zu 250 g mit Saft vakuumieren, 3 Monate im Frost. Über Nacht auftauen, 30 Minuten bei 70 °C im Wasserbad (Sous-vide im Thermomix).",
+    "Burger: 120 g Fleisch auf in Butter geröstetem Bun (Buns aus der Sammlung am Vortag backen), Krautsalat und Sauce darauf.",
+    "Sauce: hält gekühlt 2 Wochen; für süßer 20 g Honig einrühren.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Pulled_pork_while_pulling.JPG (CC BY-SA 3.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Gasgrill",
+    "Räucherbox",
+    "Tropfschale",
+    "Kerntemperaturthermometer",
+    "Sprühflasche",
+    "Butcher Paper",
+    "Kühlbox oder Bräter",
+    "Fetttrennkanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "salzen",
+      "name": "Fleisch salzen",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "offen auf dem Gitter, 12–24 Std."
+      },
+      "arbeit": 15,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 1.8,
+          "einheit": "kg",
+          "name": "Schweinenacken ohne Knochen",
+          "vorbereitung": "am Stück"
+        },
+        {
+          "menge": 18,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Schweinenacken trocken tupfen, lose Fettlappen und Silberhaut abschneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Eine vorhandene Fettauflage auf **5 mm** stutzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Rundum mit **18 g** Salz einreiben, das ist 1 % des Gewichts.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Offen auf einem Gitter **12–24 Stunden** in den Kühlschrank stellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "rub",
+      "name": "Rub und Senf",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 15,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Zucker, braun"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Paprikapulver, edelsüß"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Paprikapulver, geräuchert"
+        },
+        {
+          "menge": 6,
+          "einheit": "g",
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, grob gemahlen"
+        },
+        {
+          "menge": 4,
+          "einheit": "g",
+          "name": "Knoblauchgranulat"
+        },
+        {
+          "menge": 4,
+          "einheit": "g",
+          "name": "Zwiebelgranulat"
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Senfpulver"
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Kreuzkümmel, gemahlen"
+        },
+        {
+          "menge": 1,
+          "einheit": "g",
+          "name": "Cayennepfeffer"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Senf, mittelscharf"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Alle Zutaten für den Rub mischen, das ergibt **54 g**.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5 g** Rub für die Sauce beiseitestellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Fleisch dünn mit **15 g** Senf bestreichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die übrigen **49 g** Rub rundum gleichmäßig aufstreuen und andrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Fleisch bis zum Auflegen bei Raumtemperatur liegen lassen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "grillen",
+      "name": "Räuchern und Garen",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": "ca. 9 Std. am Grill"
+      },
+      "arbeit": 40,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "Gasgrill",
+        "Räucherbox",
+        "Tropfschale",
+        "Kerntemperaturthermometer",
+        "Sprühflasche",
+        "Butcher Paper"
+      ],
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true,
+          "vorbereitung": "für die Tropfschale"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Holzchips",
+          "vorbereitung": "Hickory, Buche oder Apfel, trocken"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Apfelsaft",
+          "vorbereitung": "zum Besprühen"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Apfelessig",
+          "vorbereitung": "zum Besprühen"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Apfelsaft",
+          "vorbereitung": "zum Einwickeln"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Grill auf indirekte Hitze einrichten: nur einen äußeren Brenner zünden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Räucherbox mit **50 g** Holzchips direkt über diesen Brenner stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Tropfschale mit **500 ml** Wasser unter den Rost der unbeheizten Seite setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brenner voll aufdrehen, Deckel zu, bis die Chips nach ca. **10 Minuten** rauchen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Brenner herunterregeln, bis der Garraumfühler auf Rosthöhe unbeheizt **110–120 °C** zeigt.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch mit der Fettseite nach oben auf die unbeheizte Seite legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Garraumfühler 5 cm neben dem Fleisch am Rost befestigen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kernfühler mitten in die dickste Stelle stecken, nicht in eine Fettader.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Deckel schließen und **1 Stunde** bei **110–120 °C** nicht öffnen.",
+          "timer": 60,
+          "waehrend": null
+        },
+        {
+          "text": "**50 g** Holzchips in die Räucherbox nachfüllen, Deckel nur kurz öffnen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Deckel weitere **2 Stunden** geschlossen lassen.",
+          "timer": 120,
+          "waehrend": null
+        },
+        {
+          "text": "**100 ml** Apfelsaft und **50 ml** Apfelessig in einer Sprühflasche mischen.",
+          "timer": null,
+          "waehrend": 19
+        },
+        {
+          "text": "Nach 3 Stunden einmal pro Stunde rundum dünn besprühen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Dabei die Tropfschale prüfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bei **65–75 °C** Kern steht die Temperatur **1–2 Stunden**. Brenner nicht hochdrehen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Plateauphase: abwarten"
+        },
+        {
+          "text": "Bei **70–72 °C** Kern und dunkler, fester Kruste einwickeln.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "mahagonifarben, nach ca. 4,5–5,5 Std."
+        },
+        {
+          "text": "Zwei Bahnen Butcher Paper überlappend auslegen und das Fleisch daraufsetzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit **50 ml** Apfelsaft beträufeln und straff einschlagen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Kernfühler durch das Papier wieder in die Mitte stecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Paket mit der Naht nach unten zurück auf die unbeheizte Seite legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Garraum auf **125–130 °C** anheben und ca. **3–4 Stunden** bis **92–95 °C** Kern garen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Fühler gleitet wie in weiche Butter"
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "name": "Grillsauce",
+      "farbe": "#177E7E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 15,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Tomatenketchup"
+        },
+        {
+          "menge": 60,
+          "einheit": "ml",
+          "name": "Apfelessig"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Apfelsaft"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Zucker, braun"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Worcestershiresauce"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Dijonsenf"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ketchup, **60 ml** Apfelessig, **50 ml** Apfelsaft und **30 g** braunen Zucker in einen Topf geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Worcestershiresauce, Dijonsenf und die **5 g** Rub unterrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter Rühren auf **Stufe 5** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**10 Minuten** auf **Stufe 3** köcheln lassen, bis ca. **200 ml** übrig sind.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz abschmecken.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Zupfen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 20,
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "Kühlbox oder Bräter",
+        "Fetttrennkanne"
+      ],
+      "zutaten": [],
+      "schritte": [
+        {
+          "text": "Das Paket ungeöffnet in zwei Handtücher wickeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In Kühlbox oder Bräter mit Deckel mindestens **1 Stunde**, höchstens **3 Stunden** ruhen.",
+          "timer": 60,
+          "waehrend": null,
+          "hinweis": "Saft verteilt sich, Bindegewebe geliert"
+        },
+        {
+          "text": "Das Paket über einer großen Schale öffnen und den Saft auffangen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Saft in der Fetttrennkanne entfetten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Fleisch mit zwei Gabeln in grobe Fasern zupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Große Fettstücke aussortieren, die Kruste gleichmäßig untermischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch mit dem entfetteten Saft und **100 ml** Sauce mischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Erst probieren und nur bei Bedarf nachsalzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die restliche Sauce dazu reichen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

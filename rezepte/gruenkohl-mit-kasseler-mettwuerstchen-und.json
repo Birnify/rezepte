@@ -1,0 +1,246 @@
+{
+  "id": "gruenkohl-mit-kasseler-mettwuerstchen-und",
+  "titel": "Grünkohl mit Kasseler, Mettwürstchen und Kartoffeln",
+  "kurztitel": "Grünkohl mit Kasseler",
+  "untertitel": "mit Mettwürstchen, Speck und kleinen Kartoffeln",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 300,
+    "amTag": 40
+  },
+  "bild": "bilder/gruenkohl-mit-kasseler-mettwuerstchen-und.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/1196461225381119/Gruenkohl-mit-Kasseler-Mettwuerstchen-und-Kartoffeln.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Statt Kartoffelmehl binden auch Haferflocken."
+  ],
+  "geraete": [
+    "Bräter"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "gruenkohl",
+      "name": "Grünkohl",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "über Nacht durchziehen lassen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Butterschmalz"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "gewürfelt"
+        },
+        {
+          "menge": 2,
+          "einheit": "Scheiben",
+          "name": "Speck",
+          "vorbereitung": "à 60 g"
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Grünkohl, TK"
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Gemüsebrühe"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "frisch gemahlen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Muskat",
+          "vorrat": true
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Senf"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Mettenden",
+          "vorbereitung": "oder/und Pinkelwürste"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Butterschmalz im Bräter auf **Stufe 6** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebelwürfel und Speckscheiben darin anbraten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Grünkohl zufügen und etwas angehen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit **100 ml** Brühe ablöschen, salzen, pfeffern, Muskat und Senf einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zugedeckt gut **45 Minuten** auf **Stufe 3** garen.",
+          "timer": 45,
+          "waehrend": null
+        },
+        {
+          "text": "Würste dazugeben, bei Bedarf Brühe nachgießen und **30 Minuten** weitergaren.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Vom Herd nehmen und am besten über Nacht ziehen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Mindestens einige Stunden"
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Kasseler und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": "Scheiben",
+          "name": "Kasseler-Kotelett"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Kartoffeln, klein",
+          "vorbereitung": "ungeschält"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "für Kochwasser und zum Würzen"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "EL",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Kartoffelmehl",
+          "vorbereitung": "oder Haferflocken"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Grünkohl auf **Stufe 5** wieder erhitzen und erst jetzt das Kasseler zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kasseler ca. **20 Minuten** auf **Stufe 3** mitgaren.",
+          "timer": 20,
+          "waehrend": null,
+          "hinweis": "So bleibt es saftig"
+        },
+        {
+          "text": "Bei Bedarf noch etwas Brühe angießen, damit nichts anbrennt.",
+          "timer": null,
+          "waehrend": 8
+        },
+        {
+          "text": "Kartoffeln mit Schale in Salzwasser auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": 8
+        },
+        {
+          "text": "Kartoffeln in ca. **20 Minuten** auf **Stufe 5** gar kochen.",
+          "timer": 20,
+          "waehrend": 8
+        },
+        {
+          "text": "Kartoffeln abgießen, in der Butter schwenken und würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kasseler, Mettenden und Speck aus dem Bräter nehmen, abgedeckt beiseitestellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Grünkohl noch einmal abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kartoffelmehl mit wenig kaltem Wasser glatt rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter den Grünkohl rühren und kurz aufkochen, bis er bindet.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Grünkohl mit Kasseler, Mettenden, Speck und Kartoffeln auf Tellern anrichten.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

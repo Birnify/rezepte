@@ -1,0 +1,134 @@
+{
+  "id": "waffeln",
+  "titel": "Waffeln",
+  "kurztitel": "Waffeln",
+  "untertitel": "aus Rührteig mit Vanillinzucker und Rum, heiß serviert",
+  "kategorie": "Dessert",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 30,
+    "amTag": 30
+  },
+  "bild": "bilder/waffeln.jpg",
+  "quelle": "",
+  "notizen": [
+    "Variante für den Winter: Zimt unter den Teig rühren."
+  ],
+  "geraete": [
+    "Waffeleisen",
+    "Handrührgerät"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "waffeln",
+      "name": "Waffeln",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei",
+          "vorrat": true,
+          "vorbereitung": "verquirlt",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Margarine",
+          "vorbereitung": "zimmerwarm"
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Vanillinzucker",
+          "vorbereitung": "ca. 0,5 TL"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Rum",
+          "vorbereitung": "1 kleiner Schuss"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 1.5,
+          "einheit": "g",
+          "name": "Backpulver",
+          "vorbereitung": "knapp 0,5 TL"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Milch"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Fett",
+          "vorrat": true,
+          "vorbereitung": "für das Waffeleisen, nach Bedarf"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Das Ei mit **50 g** Zucker und Margarine mit dem Handrührgerät glatt und schaumig rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Vanillinzucker und Rum hinzufügen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mehl und Backpulver dazugeben und verrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Der Teig wird etwas klebrig"
+        },
+        {
+          "text": "Zuletzt nach und nach die Milch unterrühren, bis der Teig glatt und weich ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Waffeleisen aufheizen und bei Bedarf fetten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Teig portionsweise zu Waffeln backen und heiß servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

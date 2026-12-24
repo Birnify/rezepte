@@ -1,0 +1,161 @@
+{
+  "id": "fruehlingspfanne-mit-schupfnudeln-und-gruenem",
+  "titel": "Frühlingspfanne mit Schupfnudeln und grünem Spargel",
+  "kurztitel": "Frühlingspfanne",
+  "untertitel": "mit Schupfnudeln und grünem Spargel",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 35,
+    "gesamt": 35,
+    "amTag": 35
+  },
+  "bild": "bilder/fruehlingspfanne-mit-schupfnudeln-und-gruenem.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/4030571620506729/Fruehlingspfanne-mit-Schupfnudeln-und-gruenem-Spargel.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [
+    "große Pfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "pfanne",
+      "name": "Frühlingspfanne",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 35,
+      "zutaten": [
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Pinienkerne"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Schalotten",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Spargel, grün"
+        },
+        {
+          "menge": 75,
+          "einheit": "g",
+          "name": "Kräuterseitlinge"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Bund",
+          "name": "Salbei"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "EL",
+          "name": "Bärlauchbutter",
+          "vorbereitung": "oder Kräuterbutter"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Schupfnudeln",
+          "vorbereitung": "aus dem Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Olivenöl",
+          "vorrat": true,
+          "vorbereitung": "oder Chiliöl, etwas bei Bedarf"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Cherrytomaten"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Parmesan",
+          "vorbereitung": "gehobelt"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Pinienkerne ohne Fett auf **Stufe 5** goldbraun rösten und beiseitestellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schalotte abziehen und fein hacken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Spargelenden großzügig abschneiden, Stangen in mundgerechte Stücke schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kräuterseitlinge putzen und längs in dünne Scheiben schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Salbeiblätter grob zupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bärlauch- oder Kräuterbutter in der großen Pfanne auf **Stufe 5** schmelzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schalotte, Schupfnudeln und Spargel **5–10 Minuten** in der Butter schwenken.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "Bis der Spargel etwas weicher ist"
+        },
+        {
+          "text": "Kräuterseitlinge und Salbei mitbraten, dabei immer wieder durchschwenken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Etwas Öl zugeben, falls die Schupfnudeln die Butter schon aufgenommen haben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Haben die Pilze die gewünschte Konsistenz, Cherrytomaten im Ganzen zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Cherrytomaten kurz mitdünsten, bis sie warm sind.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Pinienkerne unterheben und mit gehobeltem Parmesan bestreut servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

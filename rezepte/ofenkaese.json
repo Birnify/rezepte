@@ -1,0 +1,131 @@
+{
+  "id": "ofenkaese",
+  "titel": "Ofenkäse",
+  "kurztitel": "Ofenkäse",
+  "untertitel": "Camembert aus dem Ofen mit Feigen, Nüssen und Honig",
+  "kategorie": "Vorspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 10,
+    "gesamt": 25,
+    "amTag": 25
+  },
+  "bild": "bilder/ofenkaese.jpg",
+  "quelle": "https://www.gaumenfreundin.de/ofenkaese-selber-machen/",
+  "notizen": [
+    "Ohne Haselnüsse: 30 g nur Walnüsse verwenden."
+  ],
+  "geraete": [
+    "Backblech"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "ofenkaese",
+      "name": "Ofenkäse",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Backblech"
+      ],
+      "zutaten": [
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Nüsse",
+          "vorbereitung": "z. B. Walnüsse und Haselnüsse, grob zerkleinert"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Feigen",
+          "vorbereitung": "gewaschen, geviertelt",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zweig",
+          "name": "Rosmarin",
+          "vorbereitung": "klein gehackt"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zweig",
+          "name": "Thymian",
+          "vorbereitung": "klein gehackt",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Camembert in Holzschale",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Honig"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nüsse grob zerkleinern.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Feigen waschen und vierteln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Thymian und Rosmarin klein hacken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Camembert auf Backpapier auf das Blech setzen und **10 Minuten** backen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Herausnehmen, den Käse kreuzweise einritzen und die Seiten umklappen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Honig beträufeln, mit Rosmarin und Thymian würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weitere **5 Minuten** backen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Ofenkäse mit Feigen und Nüssen garnieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

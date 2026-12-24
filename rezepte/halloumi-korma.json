@@ -1,0 +1,305 @@
+{
+  "id": "halloumi-korma",
+  "titel": "Halloumi Korma",
+  "kurztitel": "Halloumi Korma",
+  "untertitel": "mit Cashew-Kokos-Sauce, Gemüse und Basmatireis",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 50,
+    "amTag": 50
+  },
+  "bild": "bilder/halloumi-korma.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/4105011646125003/Halloumi-Korma.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [
+    "beschichtete Pfanne",
+    "Stabmixer"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "reis",
+      "name": "Basmatireis",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Basmatireis",
+          "vorbereitung": "oder Gewürzreis"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Currypulver",
+          "vorbereitung": "nach Wunsch"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Kurkumapulver",
+          "vorbereitung": "nach Wunsch"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Den Reis nach Packungsangabe zubereiten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nach Wunsch etwas Curry- und Kurkumapulver ins Kochwasser geben.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "korma",
+      "name": "Korma",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "zutaten": [
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Cashewkerne"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Halloumi",
+          "vorbereitung": "1-cm-Würfel"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "klein, klein geschnitten"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Paprika, rot",
+          "vorbereitung": "klein geschnitten"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zucchini",
+          "vorbereitung": "klein geschnitten"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Ingwer",
+          "vorbereitung": "geschält"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Kokosmilch"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "frisch gemahlen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Cayennepfeffer"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Chiliflocken"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Ras el Hanout"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Currypulver"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Kurkumapulver"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Garam Masala"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Tikka-Masala-Paste"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Zitronensaft",
+          "vorbereitung": "1 kleiner Schuss, oder Limettensaft"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Naturjoghurt",
+          "vorbereitung": "oder griechischer Joghurt"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Etwa **65 g** Cashewkerne mit kochendem Wasser übergießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**10–30 Minuten** einweichen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Halloumi und **35 g** Cashewkerne auf **Stufe 6** rundum goldbraun braten.",
+          "timer": null,
+          "waehrend": 3,
+          "hinweis": "Beschichtete Pfanne"
+        },
+        {
+          "text": "Aus der Pfanne nehmen und beiseitestellen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Die Zwiebeln in der Pfanne auf **Stufe 4–5** dünsten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Paprika und Zucchini auf **Stufe 6** braten, bis das Gemüse gar ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Eingeweichte Cashewkerne abgießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Ingwer in der Kokosmilch mit Stabmixer oder Hochleistungsmixer fein pürieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Hitze auf **Stufe 3** senken und die Cashew-Kokosmilch zum Gemüse geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz, Pfeffer, Cayenne, Chiliflocken und Ras el Hanout würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Curry, Kurkuma, Garam Masala, Tikka-Paste und Zitronensaft abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zum Binden den Joghurt einrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht mehr kochen, sonst trennt das Fett"
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Koriander",
+          "vorbereitung": "frisch"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Garam Masala",
+          "vorbereitung": "klein"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Kurz vor dem Servieren Halloumi und gebratene Cashewkerne unterheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Koriander hacken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Reis auf Tellern oder in Schüsseln anrichten und Sauce großzügig darübergeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Koriander und **1 Prise** Garam Masala bestreuen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

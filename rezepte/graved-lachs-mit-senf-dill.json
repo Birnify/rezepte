@@ -1,0 +1,385 @@
+{
+  "id": "graved-lachs-mit-senf-dill",
+  "titel": "Graved Lachs mit Senf-Dill-Sauce",
+  "kurztitel": "Graved Lachs",
+  "untertitel": "mit Senf-Dill-Sauce und Röstbrot",
+  "kategorie": "Vorspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 50,
+    "gesamt": 2600,
+    "amTag": 25
+  },
+  "bild": "bilder/graved-lachs-mit-senf-dill.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 280 g Scheiben: 2 Vorspeisen à 80 g, Rest ca. 120 g.",
+    "Trocken gebeizter Lachs nach Gewicht: 3,5 % Salz und 2,5 % Zucker ziehen im Vakuumbeutel vollständig ein, der Fisch kann nicht versalzen. Beizzeit 36 Stunden plus 6–12 Stunden Trocknen im Kühlschrank, also zwei Tage vorher beginnen.",
+    "Fischqualität und Parasiten: Die Beize tötet weder Parasiten noch Keime. Sicher ist Zuchtlachs aus Aquakultur (Norwegen, Schottland, Färöer) in Sushi-Qualität vom Fischhändler, am Kauftag verarbeitet. Wildlachs oder Fisch unklarer Herkunft vor dem Beizen vakuumiert mindestens 7 Tage bei −18 °C oder kälter durchfrieren und im Kühlschrank auftauen.",
+    "Roher gebeizter Fisch ist nichts für Schwangere, kleine Kinder, alte oder immungeschwächte Menschen (Listerien).",
+    "Beizdauer: 24 Stunden ergeben einen weicheren, milderen Lachs, 48 Stunden einen festeren, würzigeren. Unter 24 Stunden ist das Salz in einem 3 cm dicken Stück noch nicht bis in die Mitte gezogen.",
+    "Abspülen nur kurz, sonst wäscht man Geschmack aus. Wichtiger ist das gründliche Trocknen danach.",
+    "Ertrag: Aus 400 g Filet bleiben nach Parieren, Lakeverlust und Haut ca. 280 g Scheiben. 160 g für 2 Vorspeisen, der Rest (ca. 120 g) reicht für ein Frühstück oder als Einlage zu Rührei oder Kartoffelrösti.",
+    "Haltbarkeit: am Stück in Frischhaltefolie gewickelt 5 Tage im Kühlschrank, aufgeschnitten 2 Tage. Am Stück vakuumiert 2 Monate einfrierbar; leicht angefroren lässt er sich besonders dünn schneiden.",
+    "Senf-Dill-Sauce: ergibt ca. 110 g, das reicht für 4 Portionen und hält sich 5 Tage im Kühlschrank. Milder und klassisch schwedisch mit 12 g süßem Senf und 13 g Dijonsenf; statt Zucker geht 15 g Honig.",
+    "Varianten der Beize: 10 ml Gin oder Aquavit auf die Fleischseite träufeln; für einen roten Rand 60 g roh geriebene Rote Bete mit in den Beutel geben; statt Zitrone Orangenschale.",
+    "Ohne Vakuumierer: Lachs mit der Beize straff in Frischhaltefolie wickeln, in eine Schale legen und mit einem Brett und 500 g Gewicht beschweren. Beizzeit und Wenden bleiben gleich.",
+    "Anrichten: kalte flache Teller, Scheiben fächerförmig, Sauce sparsam, obenauf Dillspitzen und einige Tropfen Zitronensaft. Dazu passen Rösti, Pellkartoffeln oder ein Gurkensalat mit Vinaigrette.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Laxr%C3%A4tter.jpg (CC BY-SA 3.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Pinzette",
+    "Mörser",
+    "Vakuumierer",
+    "Gitter",
+    "langes scharfes Messer"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "beizlachs",
+      "name": "Gebeizter Lachs",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 2,
+        "text": "bis 2 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "am Stück in Folie, hält 5 Tage"
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 25,
+      "geraete": [
+        "Pinzette",
+        "Mörser",
+        "Vakuumierer",
+        "Gitter"
+      ],
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Lachsfilet mit Haut",
+          "vorbereitung": "Mittelstück, ca. 3 cm dick, Sushi-Qualität"
+        },
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Pfefferkörner, weiß"
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Koriandersaat"
+        },
+        {
+          "menge": 4,
+          "einheit": null,
+          "name": "Wacholderbeeren",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 14,
+          "einheit": "g",
+          "name": "Meersalz, grob",
+          "vorbereitung": "3,5 % des Fischgewichts"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorbereitung": "2,5 % des Fischgewichts",
+          "vorrat": true
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Bio-Zitrone",
+          "vorbereitung": "nur abgeriebene Schale"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Dill",
+          "vorbereitung": "mit Stielen, grob gehackt"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Lachs kalt abspülen und sehr gründlich trocken tupfen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: wird roh gegessen"
+        },
+        {
+          "text": "Gegen den Strich tasten und Stehgräten mit der Pinzette ziehen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "In Faserrichtung ziehen"
+        },
+        {
+          "text": "Dünnen Bauchlappen gerade abschneiden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "So ist das Stück gleichmäßig dick"
+        },
+        {
+          "text": "Lachs wiegen, Salz (**3,5 %**) und Zucker (**2,5 %**) anpassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Pfeffer, Koriandersaat und Wacholder im Mörser grob zerstoßen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Meersalz, Zucker und Zitronenschale mischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Beize auf der Fleischseite verteilen und leicht andrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "An der dicksten Stelle etwas mehr, eine Prise auch auf die Hautseite.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Gehackten Dill auf die Fleischseite legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der Hautseite nach unten in den Vakuumbeutel schieben und vakuumieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Flach in einer Schale **36 Stunden** bei **2–4 °C** beizen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Unterstes Kühlschrankfach"
+        },
+        {
+          "text": "Alle **12 Stunden** wenden und die Lake durch den Beutel einmassieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nach dem Beizen den Lachs aus dem Beutel nehmen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Fest, dunkler, leicht glasig"
+        },
+        {
+          "text": "Dill und Gewürze abstreifen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5 Sekunden** kalt abspülen und sofort sehr gründlich trocken tupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der Haut nach unten auf ein Gitter über einem Teller legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**6–12 Stunden** offen im Kühlschrank trocknen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bis matt und leicht klebrig"
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "name": "Senf-Dill-Sauce",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 2,
+        "text": "bis 2 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "abgedeckt, hält 5 Tage"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Schneebesen"
+      ],
+      "zutaten": [
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Dijonsenf"
+        },
+        {
+          "menge": 12,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Weißweinessig"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Öl, neutral",
+          "vorbereitung": "Raps- oder Sonnenblumenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 8,
+          "einheit": "g",
+          "name": "Dill",
+          "vorbereitung": "nur Spitzen, fein geschnitten"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Senf, Zucker, Essig und Salz verrühren, bis der Zucker gelöst ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**60 g** Öl erst tropfenweise mit dem Schneebesen unterschlagen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Dann in dünnem Strahl einrühren, bis die Sauce dicklich glänzt.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Dillspitzen unterrühren und **30 Minuten** kalt stellen.",
+          "timer": 30,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Aufschneiden, Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "langes scharfes Messer"
+      ],
+      "zutaten": [
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Dill",
+          "vorbereitung": "nur Spitzen, fein geschnitten"
+        },
+        {
+          "menge": 4,
+          "einheit": "Scheiben",
+          "name": "Roggenbrot",
+          "vorbereitung": "oder Sauerteigbrot, dünn geschnitten"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Bio-Zitrone",
+          "vorbereitung": "in Spalten"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Lachs mit der Haut nach unten auf ein Brett legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Am Schwanzende sehr flach mit langen, ziehenden Schnitten beginnen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Langes, sehr scharfes Messer"
+        },
+        {
+          "text": "**2–3 mm** dünne Scheiben bis auf die Haut schneiden und ablösen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Graue Fettschicht bleibt an der Haut"
+        },
+        {
+          "text": "Die Klinge zwischendurch feucht abwischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brotscheiben mit der Butter dünn bestreichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 5** knusprig rösten.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Je **80 g** Lachs überlappend oder als Rosetten auf kalte Teller legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit den Dillspitzen bestreuen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sauce als Nocke oder Tupfen daneben setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Röstbrot und Zitronenspalten dazu reichen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

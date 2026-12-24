@@ -1,0 +1,182 @@
+{
+  "id": "allgaeuer-kaesspatzen",
+  "titel": "Allgäuer Kässpatzen",
+  "kurztitel": "Kässpatzen",
+  "untertitel": "geschichtet mit Emmentaler, Bergkäse, Romadur und Röstzwiebeln",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 50,
+    "gesamt": 60,
+    "amTag": 60
+  },
+  "bild": "bilder/allgaeuer-kaesspatzen.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/1279831233330574/Allgaeuer-Kaesspatzen.html?utm_source=com.apple.UIKit.activity.CopyToPasteboard&utm_medium=Social%2520Sharing%2520CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Wer mag, schließt mit einer Käseschicht ab und lässt sie im Backofen unter Oberhitze (Grillfunktion) goldgelb werden.",
+    "Dazu passt grüner Salat mit Vinaigrette."
+  ],
+  "geraete": [
+    "Spätzlehobel",
+    "großer Topf",
+    "Schaumlöffel",
+    "Auflaufform"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "spatzen",
+      "name": "Kässpatzen",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 50,
+      "zutaten": [
+        {
+          "menge": 1.5,
+          "einheit": null,
+          "name": "Zwiebeln, groß"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "reichlich, zum Braten"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Mehl",
+          "vorrat": true,
+          "vorbereitung": "am besten Spätzlemehl"
+        },
+        {
+          "menge": 3,
+          "einheit": null,
+          "name": "Ei, Größe M",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 40,
+          "einheit": "ml",
+          "name": "Mineralwasser"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 75,
+          "einheit": "g",
+          "name": "Emmentaler, Allgäuer",
+          "vorbereitung": "gerieben"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Bergkäse",
+          "vorbereitung": "gerieben"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Romadur oder Weißlacker",
+          "vorbereitung": "gerieben, nach Geschmack mehr"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Zwiebeln schälen und in dünne halbe Ringe schneiden oder hobeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In einer Pfanne in reichlich Butter auf **Stufe 5** Farbe nehmen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nach Geschmack auch etwas dunkler"
+        },
+        {
+          "text": "Mehl in eine Schüssel sieben. Eier, Mineralwasser und eine gute Prise Salz zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Von Hand oder mit dem Handrührgerät schlagen, bis der Teig Blasen schlägt.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Der Teig soll schwer reißend vom Löffel fallen, sonst mit Wasser oder Mehl ausgleichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Teig kurz ruhen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Backofen mit Auflaufform auf **80 °C** Ober-/Unterhitze vorwärmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Im großen Topf reichlich Wasser auf **Stufe 9** aufkochen und salzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 3–4** zurückschalten und simmern lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Emmentaler, Bergkäse und Romadur reiben und vermengen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Teig portionsweise in den Spätzlehobel füllen und ins simmernde Wasser hobeln.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Dürfen nicht am Topfboden ansetzen"
+        },
+        {
+          "text": "Schwimmen die Spätzle oben, noch **30 Sekunden** ziehen lassen.",
+          "timer": 0.5,
+          "waehrend": null
+        },
+        {
+          "text": "Mit dem Schaumlöffel abschöpfen und in die warme Auflaufform geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Eine Lage Käse darüberstreuen. Wiederholen, bis der Teig verbraucht ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die gebräunten Zwiebeln auf den Kässpatzen verteilen und sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

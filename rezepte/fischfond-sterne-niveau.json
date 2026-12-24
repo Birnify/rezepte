@@ -1,0 +1,285 @@
+{
+  "id": "fischfond-sterne-niveau",
+  "titel": "Fischfond (Sterne-Niveau)",
+  "kurztitel": "Fischfond",
+  "untertitel": "hell und klar, ohne Druck, mit Weißwein, Noilly Prat und Zitrone",
+  "kategorie": "Fonds",
+  "merkmale": [
+    "einfrierbar"
+  ],
+  "portionen": 1,
+  "zeiten": {
+    "arbeit": 45,
+    "gesamt": 110,
+    "amTag": 110
+  },
+  "bild": "bilder/fischfond-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 1 l",
+    "Heller, klarer Fischfond ohne Druck und mit kurzer Ziehzeit, Grundlage für Weißweinsauce, Beurre blanc mit Fond, Fischsuppen, Risotto und zum Pochieren.",
+    "Kein Schnellkochtopf: Gräten geben den Geschmack in 20 Minuten ab. Längeres oder heißeres Garen löst Kalk und Leim, der Fond wird trüb, bitter und tranig.",
+    "Nur Gräten von magerem Weißfisch verwenden. Lachs, Makrele, Hering und andere fette Fische machen den Fond tranig. Plattfische wie Steinbutt und Seezunge geben die meiste Gelatine.",
+    "Einkauf: Gräten und Köpfe beim Fischhändler vorbestellen und am selben Tag verarbeiten. Sie müssen nach Meer riechen, nicht nach Fisch. Kiemen immer entfernen lassen, sie machen den Fond bitter und grau.",
+    "Nicht salzen. Der Fond wird für Saucen stark eingekocht, dabei würde sich das Salz vervielfachen. Gesalzen wird erst die fertige Sauce.",
+    "Ohne Noilly Prat die Weißweinmenge auf 200 ml erhöhen.",
+    "Doppelter Fond: frische Gräten statt mit Wasser mit dem fertigen, kalten Fischfond aufsetzen. Ergibt die Basis für eine sehr intensive Weißweinsauce.",
+    "Haltbarkeit: im Kühlschrank höchstens 2 Tage, im Tiefkühler 3 Monate.",
+    "Portionieren: in Gefrierbeuteln zu 250 ml flach einfrieren, zum Vakuumieren erst im offenen Beutel anfrieren und dann verschweißen. Eingekochtes Fumet in Silikonformen mit je 60 ml zu Würfeln frieren.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Fumet_(Lubina).jpg (CC BY-SA 2.0)"
+  ],
+  "geraete": [
+    "großer Topf (mind. 4 l)",
+    "feines Sieb",
+    "Passiertuch",
+    "Schaumkelle",
+    "Fetttrennkanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fond",
+      "name": "Fischfond",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 45,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "kg",
+          "name": "Weißfischgräten und -köpfe",
+          "vorbereitung": "z. B. Steinbutt, Seezunge, Zander, Kabeljau; ohne Kiemen"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Schalotten",
+          "vorbereitung": "2 Stück, in feinen Scheiben"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Lauch",
+          "vorbereitung": "nur Weißes, in feinen Ringen"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Fenchel",
+          "vorbereitung": "in feinen Scheiben"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Staudensellerie",
+          "vorbereitung": "in feinen Scheiben"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Champignons",
+          "vorbereitung": "in Scheiben"
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Weißwein, trocken"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Noilly Prat"
+        },
+        {
+          "menge": 1.2,
+          "einheit": "l",
+          "name": "Wasser, kalt",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorrat": true,
+          "skalierung": "fest"
+        },
+        {
+          "menge": 5,
+          "einheit": null,
+          "name": "Pfefferkörner, weiß",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 6,
+          "einheit": null,
+          "name": "Petersilienstiele"
+        },
+        {
+          "menge": 2,
+          "einheit": "Scheiben",
+          "name": "Bio-Zitrone"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**1 kg** Gräten und Köpfe in handgroße Stücke schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kiemen, Blutreste entlang der Mittelgräte, Flossen und Hautreste entfernen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Stücke in einer Schüssel mit kaltem Wasser bedecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30 Minuten** wässern, das Wasser dabei zweimal wechseln.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Schalotten, **100 g** Lauch und **100 g** Fenchel fein schneiden.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "**60 g** Staudensellerie und **60 g** Champignons fein schneiden.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Die Gräten abgießen und abtropfen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30 g** Butter im großen Topf auf **Stufe 4** schmelzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Gemüse darin **5 Minuten** ohne Farbe anschwitzen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Die Gräten zugeben und **3 Minuten** mitschwitzen.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Fleisch wird weiß, nichts bräunt"
+        },
+        {
+          "text": "Mit **150 ml** Weißwein und **50 ml** Noilly Prat ablöschen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Etwa **3 Minuten** auf **Stufe 7** auf die Hälfte einkochen.",
+          "timer": 3,
+          "waehrend": null
+        },
+        {
+          "text": "**1,2 l** kaltes Wasser angießen, die Gräten sollen knapp bedeckt sein.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In etwa **10 Minuten** auf **Stufe 6** langsam bis kurz vor den Siedepunkt bringen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Den Schaum sorgfältig abschöpfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Lorbeerblatt, **5** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**20 Minuten** offen auf **Stufe 2** ziehen lassen (ca. **85–90 °C**).",
+          "timer": 20,
+          "waehrend": null,
+          "hinweis": "Nur leicht zittern, nie kochen"
+        },
+        {
+          "text": "Zittert der Fond gar nicht mehr, auf **Stufe 3** gehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Topf vom Herd ziehen und **2 Scheiben** Zitrone einlegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**10 Minuten** ziehen lassen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Ein feines Sieb mit einem feuchten Passiertuch auslegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Fond mit einer Kelle hindurchschöpfen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bodensatz bleibt, nicht ausdrücken"
+        },
+        {
+          "text": "Fettaugen mit der Fetttrennkanne abtrennen oder mit Küchenpapier abziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Fond im Eiswasserbad rasch abkühlen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Für Fumet auf **Stufe 6** offen auf **600 ml** einkochen (ca. **25 Minuten**).",
+          "timer": 25,
+          "waehrend": null,
+          "hinweis": "Nur nach Wunsch"
+        },
+        {
+          "text": "Nicht salzen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

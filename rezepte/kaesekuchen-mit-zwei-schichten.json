@@ -1,0 +1,253 @@
+{
+  "id": "kaesekuchen-mit-zwei-schichten",
+  "titel": "Käsekuchen mit zwei Schichten",
+  "kurztitel": "Zweischicht-Kuchen",
+  "untertitel": "Quarkmasse auf Mürbeteig mit lockerer Eischneeschicht",
+  "kategorie": "Backen",
+  "merkmale": [],
+  "portionen": 1,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 180,
+    "amTag": 180
+  },
+  "bild": "bilder/kaesekuchen-mit-zwei-schichten.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/369841122576721/Kaesekuchen-mit-2-Schichten.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Ergibt 1 Springform (28 cm)"
+  ],
+  "geraete": [
+    "Springform 28 cm",
+    "Handrührgerät"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "muerbeteig",
+      "name": "Mürbeteig",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Springform 28 cm"
+      ],
+      "zutaten": [
+        {
+          "menge": 65,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 75,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Mehl",
+          "vorrat": true
+        },
+        {
+          "menge": 8,
+          "einheit": "g",
+          "name": "Backpulver"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "zum Fetten der Form"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Butter, Zucker, Mehl, Backpulver und Ei zu einem Mürbeteig kneten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Teig kurz in den Kühlschrank stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Backofen auf **175 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "quarkmasse",
+      "name": "Quarkmasse",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Handrührgerät",
+        "Springform 28 cm"
+      ],
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Quark"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 3,
+          "einheit": null,
+          "name": "Eigelb",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Schmand"
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Öl, neutral",
+          "vorrat": true
+        },
+        {
+          "menge": 125,
+          "einheit": "ml",
+          "name": "Milch"
+        },
+        {
+          "menge": 1,
+          "einheit": "Päckchen",
+          "name": "Vanillepuddingpulver",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Quark, **150 g** Zucker, Eigelbe, Schmand, Öl, Milch und Puddingpulver gut verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ca. **150 ml** der Masse abnehmen und beiseitestellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Springform fetten und den Mürbeteig gleichmäßig auf Boden und Rand verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Quarkmasse auf den Teig geben.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "backen",
+      "name": "Backen und Baiser",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Handrührgerät"
+      ],
+      "zutaten": [
+        {
+          "menge": 3,
+          "einheit": null,
+          "name": "Eiweiß",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 3,
+          "einheit": "EL",
+          "name": "Zucker",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Im vorgeheizten Ofen **45 Minuten** bei **175 °C** backen.",
+          "timer": 45,
+          "waehrend": null
+        },
+        {
+          "text": "Eiweiße mit **1 Prise** Salz und **3 EL** Zucker steif schlagen.",
+          "timer": null,
+          "waehrend": 7,
+          "hinweis": "kurz vor Ende der Backzeit"
+        },
+        {
+          "text": "Die beiseitegestellte Quarkmasse unterheben.",
+          "timer": null,
+          "waehrend": 7
+        },
+        {
+          "text": "Die Creme auf den Kuchen geben und weitere **15 Minuten** backen.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "Bei leicht geöffneter Ofentür langsam auskühlen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "damit er nicht zusammenfällt"
+        }
+      ]
+    }
+  ]
+}

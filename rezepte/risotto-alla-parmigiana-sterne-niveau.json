@@ -1,0 +1,257 @@
+{
+  "id": "risotto-alla-parmigiana-sterne-niveau",
+  "titel": "Risotto alla parmigiana (Sterne-Niveau)",
+  "kurztitel": "Risotto parmigiana",
+  "untertitel": "Carnaroli mit Parmesan und kalter Butter, all’onda",
+  "kategorie": "Beilage",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 35,
+    "gesamt": 40,
+    "amTag": 40
+  },
+  "bild": "bilder/risotto-alla-parmigiana-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Grundrezept für cremiges Risotto: Tostatura, heißer Fond nach und nach, Mantecatura abseits der Hitze mit kalter Butter und Parmesan, Konsistenz all'onda.",
+    "Menge: 140 g Reis ergeben 2 Portionen als Beilage oder Zwischengang. Als Hauptspeise 180 g Reis, 750 ml Fond, 80 ml Wein, 45 g Butter und 45 g Parmesan nehmen.",
+    "Fond: selbstgemachter heller Hühnerfond aus dem Schnellkochtopf, vegetarisch der Gemüsefond. Der Fond muss ungesalzen und kochend heiß sein. Kalter Fond unterbricht das Garen und der Reis wird außen matschig. Bei gesalzenem Fond die 3 g Salz weglassen.",
+    "Reis: Carnaroli hält den Biss am besten. Vialone Nano geht auch (1–2 Minuten kürzer), Arborio wird schneller weich. Reis nie waschen, die Stärke an der Oberfläche bindet das Risotto.",
+    "Parmesan fein mit der Microplane reiben und erst abseits der Hitze einrühren, sonst zieht er Fäden und wird fettig.",
+    "Variante Steinpilzrisotto: 10 g getrocknete Steinpilze 20 Minuten in 150 ml warmem Wasser einweichen, ausdrücken und fein hacken. Das Einweichwasser durch ein feines Sieb mit Passiertuch gießen und 100 ml davon statt 100 ml Fond verwenden. Die Pilze mit der Schalotte anschwitzen. Nach Wunsch 150 g frische Steinpilze oder Kräuterseitlinge in Scheiben getrennt in einer Edelstahlpfanne auf Stufe 7 goldbraun braten und obenauf anrichten.",
+    "Variante Safranrisotto (alla milanese): 0,1 g Safranfäden (ca. 25 Fäden) in 2 EL heißem Fond 15 Minuten ziehen lassen und samt Flüssigkeit 5 Minuten vor Garende einrühren. Zitronensaft weglassen.",
+    "Fehlerbild pappig und fest: zu lange gegart oder zu lange gestanden. Risotto wartet nicht, die Gäste warten.",
+    "Vorbereiten wie im Restaurant: Reis nach 10 Minuten Garzeit auf ein kaltes Blech streichen und kühlen. Den vorgegarten Reis innerhalb von 1 Stunde in den Kühlschrank stellen und am selben Tag fertig garen. Zum Servieren mit heißem Fond in 5–6 Minuten fertig garen und montieren.",
+    "Anrichten: 2 Kellen in die Mitte eines flachen, vorgewärmten Tellers geben und mit der flachen Hand von unten gegen den Tellerboden klopfen, bis sich das Risotto gleichmäßig flach verteilt.",
+    "Passt zu geschmortem Kalb oder Rind, gebratenen Jakobsmuscheln, gebratenem Lachs und Pilzen.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Risotto_with_speck_and_goat_cheese_(6101067436).jpg (CC BY 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Sauteuse",
+    "Microplane",
+    "Kelle"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "risotto",
+      "name": "Risotto",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 35,
+      "geraete": [
+        "Sauteuse",
+        "Microplane",
+        "Kelle"
+      ],
+      "zutaten": [
+        {
+          "menge": 600,
+          "einheit": "ml",
+          "name": "Hühnerfond, hell",
+          "vorbereitung": "ungesalzen"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorbereitung": "zum Anschwitzen",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Schalotten",
+          "vorbereitung": "1 Stück, sehr fein gewürfelt"
+        },
+        {
+          "menge": 140,
+          "einheit": "g",
+          "name": "Risottoreis, Carnaroli",
+          "vorbereitung": "ungewaschen"
+        },
+        {
+          "menge": 60,
+          "einheit": "ml",
+          "name": "Weißwein, trocken"
+        },
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 35,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorbereitung": "eiskalt, in Würfeln",
+          "vorrat": true
+        },
+        {
+          "menge": 35,
+          "einheit": "g",
+          "name": "Parmigiano Reggiano",
+          "vorbereitung": "24 Monate gereift, fein gerieben"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Zitronensaft"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "weiß, frisch gemahlen",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorbereitung": "zum Abschmecken",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**600 ml** Fond im kleinen Topf auf **Stufe 7** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Fond auf **Stufe 3** heiß halten und eine Kelle bereitlegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**35 g** Butter würfeln und kalt stellen, Parmesan reiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**15 g** Butter im breiten Topf auf **Stufe 4** aufschäumen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schalotte **3 Minuten** glasig schwitzen, ohne Farbe.",
+          "timer": 3,
+          "waehrend": null
+        },
+        {
+          "text": "Reis **2 Minuten** auf **Stufe 6** unter ständigem Rühren rösten.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "Körner am Rand glasig, leises Knistern"
+        },
+        {
+          "text": "Der Reis darf dabei nicht bräunen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit **60 ml** Weißwein ablöschen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter Rühren in etwa **1 Minute** vollständig verkochen lassen.",
+          "timer": 1,
+          "waehrend": null,
+          "hinweis": "kein Alkoholgeruch mehr"
+        },
+        {
+          "text": "Auf **Stufe 5** zurückschalten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3 g** Salz und Fond zugeben, bis der Reis knapp bedeckt ist (ca. **150 ml**).",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Leise köcheln lassen und alle **30–60 Sekunden** rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bleibt der Boden kurz sichtbar, nächste Kelle (ca. **80 ml**) Fond zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "So insgesamt **15–17 Minuten** ab dem ersten Fond garen.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "insgesamt 500–600 ml Fond"
+        },
+        {
+          "text": "Ab **Minute 13** Körner probieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Beim letzten Fond etwas flüssiger lassen als das fertige Risotto.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Vom Herd ziehen, wenn das Korn außen weich ist, der Kern noch Biss hat.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "gart noch etwa 2 Minuten nach"
+        },
+        {
+          "text": "**1 Minute** zugedeckt ruhen lassen.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Eiskalte Butter (**35 g**) und Parmesan zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1 Minute** kräftig einrühren und den Topf rütteln, bis es cremig glänzt.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Zitronensaft, weißem Pfeffer und bei Bedarf Salz abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Konsistenz prüfen: Beim Rütteln soll es in einer Welle fließen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "auf dem Teller läuft es langsam breit"
+        },
+        {
+          "text": "Ist es zu fest, **1–2 EL** heißen Fond einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sofort auf vorgewärmten Tellern servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

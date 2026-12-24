@@ -1,0 +1,524 @@
+{
+  "id": "coq-au-vin-aus-dem",
+  "titel": "Coq au vin aus dem Schnellkochtopf (Sterne-Niveau)",
+  "kurztitel": "Coq au vin",
+  "untertitel": "aus dem Schnellkochtopf mit Speck, Perlzwiebeln und Champignons",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 95,
+    "gesamt": 165,
+    "amTag": 35
+  },
+  "bild": "bilder/coq-au-vin-aus-dem.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Vorsalzen über Nacht macht saftiger. Wer mag, legt die Keulen zusätzlich 12–24 Stunden in den Wein und kocht ihn danach ein.",
+    "Dunklere Sauce: 100 ml des Fonds durch dunklen Kalbsfond ersetzen. Nur ungesalzen, idealerweise selbstgemachter Hühnerfond.",
+    "Perlzwiebeln ersetzen: 120 g kleine Schalotten, längs halbiert, oder TK-Perlzwiebeln ohne Blanchieren.",
+    "Die Haut wird beim Schmoren weich, das gehört so. Die Garnitur getrennt braten, mitgeschmort wird sie grau und weich.",
+    "Dazu Kartoffelpüree, Spätzle, frisches Baguette oder breite Nudeln aus dem Eiteig.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Gourmet_coq_au_vin.jpg (CC BY 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Bräter",
+    "Schnellkochtopf",
+    "Fetttrennkanne",
+    "feines Sieb",
+    "Sauteuse",
+    "Edelstahlpfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "schmorhuhn",
+      "name": "Schmorhuhn und Sauce",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "Fleisch in der Sauce kalt stellen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 60,
+      "geraete": [
+        "Bräter",
+        "Schnellkochtopf",
+        "Fetttrennkanne",
+        "feines Sieb",
+        "Sauteuse"
+      ],
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Hähnchenkeulen, mit Haut",
+          "vorbereitung": "zus. ca. 600 g, im Gelenk geteilt",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 6,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 375,
+          "einheit": "ml",
+          "name": "Rotwein, trocken",
+          "vorbereitung": "Spätburgunder"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Räucherspeck, durchwachsen",
+          "vorbereitung": "am Stück, 5 mm Stifte"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "1 Stück, grob gewürfelt"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Karotten",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "angedrückt"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 30,
+          "einheit": "ml",
+          "name": "Cognac",
+          "vorbereitung": "oder Weinbrand"
+        },
+        {
+          "menge": 250,
+          "einheit": "ml",
+          "name": "Hühnerfond, hell",
+          "vorbereitung": "ungesalzen"
+        },
+        {
+          "menge": 3,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "skalierung": "fest",
+          "vorrat": true
+        },
+        {
+          "menge": 4,
+          "einheit": "Zweige",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "nur die Stiele"
+        },
+        {
+          "menge": 8,
+          "einheit": "g",
+          "name": "Butter",
+          "vorbereitung": "weich",
+          "vorrat": true
+        },
+        {
+          "menge": 6,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Rotweinessig"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Hähnchenteile trocken tupfen und rundum mit **6 g** Salz würzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "1 Prozent des Fleischgewichts"
+        },
+        {
+          "text": "Mindestens **30 Minuten** bei Raumtemperatur liegen lassen.",
+          "timer": 30,
+          "waehrend": null,
+          "hinweis": "Besser über Nacht offen im Kühlschrank"
+        },
+        {
+          "text": "**375 ml** Rotwein in einem breiten Topf auf **Stufe 8** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In **10–12 Minuten** auf **200 ml** einkochen und abmessen.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Alkohol muss vorher heraus"
+        },
+        {
+          "text": "Gemüse und Speck schneiden.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Speck in **6–8 Minuten** im kalten Bräter auf **Stufe 5** goldbraun auslassen.",
+          "timer": 6,
+          "waehrend": null
+        },
+        {
+          "text": "Speck mit der Schaumkelle auf Küchenpapier heben, Fett im Bräter lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Hähnchenteile nochmals trocken tupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Hautseite unten **5–6 Minuten** auf **Stufe 7** tief goldbraun braten.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "Kräftig braten: gibt Röstaromen"
+        },
+        {
+          "text": "Wenden, **2 Minuten** weiterbraten und herausnehmen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Das Fett bis auf ca. **1 EL** abgießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebel und Karotte **4 Minuten** auf **Stufe 5** anrösten.",
+          "timer": 4,
+          "waehrend": null
+        },
+        {
+          "text": "Knoblauch und Tomatenmark **1–2 Minuten** mitrösten.",
+          "timer": 1,
+          "waehrend": null,
+          "hinweis": "Bis das Mark dunkelrot ist"
+        },
+        {
+          "text": "Mit **30 ml** Cognac ablöschen und fast vollständig einkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Reduzierten Wein und **250 ml** Hühnerfond angießen und aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bratensatz mit dem Holzspatel vollständig lösen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Alles in den Schnellkochtopf gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Hähnchen mit der Haut nach oben einlegen, Kräuter zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**12 Minuten** auf **Ring 2** halten, dafür auf **Stufe 5** zurückschalten.",
+          "timer": 12,
+          "waehrend": null,
+          "hinweis": "Keulen über 350 g: 14 Minuten"
+        },
+        {
+          "text": "Herd aus, Druck ca. **10 Minuten** von selbst abbauen lassen.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Länger garen macht faserig"
+        },
+        {
+          "text": "Hähnchenteile vorsichtig herausheben und abgedeckt ruhen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fond durch ein feines Sieb in die Fetttrennkanne gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Gemüse mit einer Kelle kräftig ausdrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5 Minuten** absetzen lassen und fettfrei in eine breite Sauteuse gießen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "**8 g** weiche Butter und **6 g** Mehl mit der Gabel glatt verkneten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Das ist die Beurre manié"
+        },
+        {
+          "text": "Sauce in **8–10 Minuten** auf ca. **250 ml** auf **Stufe 8** einkochen.",
+          "timer": 8,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 4** die Beurre manié in vier Portionen einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3 Minuten** leise köcheln, bis die Sauce einen Löffelrücken überzieht.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Darf nicht mehr nach Mehl schmecken"
+        },
+        {
+          "text": "Mit **1 TL** Essig, Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Zu sauer? 1 Prise Zucker"
+        }
+      ]
+    },
+    {
+      "id": "perlzwiebeln",
+      "name": "Glasierte Perlzwiebeln",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 120,
+          "einheit": "g",
+          "name": "Perlzwiebeln"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 80,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Perlzwiebeln **1 Minute** in kochendes Wasser geben.",
+          "timer": 1,
+          "waehrend": 3
+        },
+        {
+          "text": "Kalt abschrecken und die Schale abziehen.",
+          "timer": null,
+          "waehrend": 3,
+          "hinweis": "Wurzelansatz nur knapp abschneiden"
+        },
+        {
+          "text": "Mit Butter, Zucker, Salz und **80 ml** Wasser in einen kleinen Topf geben.",
+          "timer": null,
+          "waehrend": 19
+        },
+        {
+          "text": "Zugedeckt **8 Minuten** auf **Stufe 4** garen.",
+          "timer": 8,
+          "waehrend": 19
+        },
+        {
+          "text": "Offen **4–5 Minuten** auf **Stufe 6** einkochen und schwenken.",
+          "timer": 4,
+          "waehrend": 19,
+          "hinweis": "Fertig, wenn goldbraun glasiert"
+        }
+      ]
+    },
+    {
+      "id": "champignons",
+      "name": "Champignons",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Champignons, braun",
+          "vorbereitung": "klein, geviertelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Champignons vierteln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1 EL** Öl in einer Edelstahlpfanne auf **Stufe 7** erhitzen.",
+          "timer": null,
+          "waehrend": 19
+        },
+        {
+          "text": "Pilze in einer Lage **2 Minuten** unbewegt braten.",
+          "timer": 2,
+          "waehrend": 19
+        },
+        {
+          "text": "**2–3 Minuten** unter Schwenken goldbraun braten.",
+          "timer": 2,
+          "waehrend": 19
+        },
+        {
+          "text": "**10 g** Butter durchschwenken, erst jetzt salzen und beiseitestellen.",
+          "timer": null,
+          "waehrend": 19
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "fein geschnitten"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Hähnchen, Speck, Perlzwiebeln und Champignons in die Sauce legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5 Minuten** auf **Stufe 3** erwärmen, dabei mehrmals übergießen.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "Vom Vortag: 10 Minuten aufwärmen"
+        },
+        {
+          "text": "Je Ober- und Unterschenkel aufs Püree in vorgewärmte tiefe Teller.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Sauce überziehen, Garnitur darum, Petersilie zuletzt.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

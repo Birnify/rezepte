@@ -1,0 +1,549 @@
+{
+  "id": "boeuf-bourguignon",
+  "titel": "Bœuf bourguignon aus dem Schnellkochtopf (Sterne-Niveau)",
+  "kurztitel": "Bœuf bourguignon",
+  "untertitel": "aus dem Schnellkochtopf mit Speck, Perlzwiebeln und Champignons",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar",
+    "einfrierbar"
+  ],
+  "portionen": 4,
+  "zeiten": {
+    "arbeit": 110,
+    "gesamt": 270,
+    "amTag": 45
+  },
+  "bild": "bilder/boeuf-bourguignon.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Für 4 Portionen gedacht: zwei essen, zwei einfrieren. Hält gekühlt 3 Tage und schmeckt am zweiten Tag runder.",
+    "Ersatz: Rinderschulter oder Hohe Rippe, dann nur 35 Minuten auf Ring 2. Würfel groß lassen, kleine werden trocken.",
+    "Perlzwiebeln ersetzen: 200 g kleine Schalotten, längs halbiert, oder TK-Perlzwiebeln ohne Blanchieren.",
+    "Einfrieren ohne Champignons, vakuumiert zu 2 Portionen, 3 Monate. Gekühlt auftauen, 15 Min. Stufe 3, Garnitur frisch.",
+    "Bis 1,5 kg Fleisch: alle Mengen mal 1,5, Garzeit gleich. 1 kg ergibt ca. 2,2 l, weit unter zwei Drittel von 4 l.",
+    "Fond selbstgemacht, ersatzweise dunkler Kalbsfond. Dazu Püree, Spätzle, Semmelknödel, Eiteig-Nudeln oder Baguette.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Beef_bourguignon_NYT.jpg (CC BY-SA 4.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Bräter",
+    "Schnellkochtopf",
+    "Fetttrennkanne",
+    "feines Sieb",
+    "Edelstahlpfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "schmorfleisch",
+      "name": "Schmorfleisch & Sauce",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "Fleisch in der Sauce, Speck extra"
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 75,
+      "geraete": [
+        "Bräter",
+        "Schnellkochtopf",
+        "Fetttrennkanne",
+        "feines Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "kg",
+          "name": "Rinderwade, ohne Knochen",
+          "vorbereitung": "pariert, 4 cm Würfel, ca. 65 g"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 750,
+          "einheit": "ml",
+          "name": "Rotwein, trocken",
+          "vorbereitung": "Spätburgunder"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Räucherspeck, durchwachsen",
+          "vorbereitung": "am Stück, 5 mm Stifte"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorbereitung": "zum Anbraten",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "2 Stück, grob gewürfelt"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Karotten",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 3,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "angedrückt"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 40,
+          "einheit": "ml",
+          "name": "Cognac",
+          "vorbereitung": "oder Weinbrand"
+        },
+        {
+          "menge": 400,
+          "einheit": "ml",
+          "name": "Rinderfond, dunkel",
+          "vorbereitung": "ungesalzen"
+        },
+        {
+          "menge": 4,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "skalierung": "fest",
+          "vorrat": true
+        },
+        {
+          "menge": 6,
+          "einheit": "Zweige",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "nur die Stiele"
+        },
+        {
+          "menge": 8,
+          "einheit": null,
+          "name": "Pfefferkörner, schwarz"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorbereitung": "weich",
+          "vorrat": true
+        },
+        {
+          "menge": 12,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Rotweinessig"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Fleisch trocken tupfen und rundum mit **10 g** Salz würzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "1 Prozent des Fleischgewichts"
+        },
+        {
+          "text": "Mindestens **1 Stunde** bei Raumtemperatur liegen lassen.",
+          "timer": 60,
+          "waehrend": null,
+          "hinweis": "Besser über Nacht offen im Kühlschrank"
+        },
+        {
+          "text": "**750 ml** Rotwein in einem breiten Topf auf **Stufe 8** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In **15–18 Minuten** auf **350 ml** einkochen und abmessen.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "Unreduziert schmeckt die Sauce spitz"
+        },
+        {
+          "text": "Speck in **6–8 Minuten** im kalten Bräter auf **Stufe 5** goldbraun auslassen.",
+          "timer": 6,
+          "waehrend": 3
+        },
+        {
+          "text": "Speck mit der Schaumkelle auf Küchenpapier heben, Fett im Bräter lassen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Gemüse grob schneiden.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Fleisch nochmals trocken tupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In drei Portionen je **6–7 Minuten** auf **Stufe 8** rundum dunkelbraun braten.",
+          "timer": 6,
+          "waehrend": null,
+          "hinweis": "Mit Abstand einlegen, sonst kocht es"
+        },
+        {
+          "text": "Wird der Bräter trocken, **1 EL** Öl zugeben. Fleisch herausnehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fett bis auf ca. **1 EL** abgießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebeln, Karotten und Sellerie **5 Minuten** auf **Stufe 6** anrösten.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Knoblauch und Tomatenmark **2 Minuten** mitrösten.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "Bis das Mark dunkelrot ansetzt"
+        },
+        {
+          "text": "Mit **40 ml** Cognac ablöschen und fast vollständig einkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Reduzierten Wein und **400 ml** Rinderfond angießen und aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bratensatz mit dem Holzspatel vollständig lösen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Alles in den Schnellkochtopf gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch samt Saft, Thymian, Lorbeer, Petersilienstiele und Pfeffer zugeben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Topf ist etwa ein Drittel voll"
+        },
+        {
+          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**45 Minuten** auf **Ring 2** halten, dafür auf **Stufe 5** zurückschalten.",
+          "timer": 45,
+          "waehrend": null
+        },
+        {
+          "text": "Herd aus, Druck ca. **20 Minuten** von selbst abbauen lassen.",
+          "timer": 20,
+          "waehrend": null,
+          "hinweis": "Nicht abdampfen, sonst wird es trocken"
+        },
+        {
+          "text": "Ein Fleischstück mit der Gabel prüfen: weich, aber noch ganz.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Noch fest? 8–10 Min. auf Ring 2"
+        },
+        {
+          "text": "Fleisch mit der Schaumkelle in eine Schüssel heben und abdecken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht im Ofen warm halten"
+        },
+        {
+          "text": "Fond durch ein feines Sieb gießen und das Gemüse kräftig ausdrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In Portionen in die Fetttrennkanne füllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5 Minuten** absetzen lassen und fettfrei in einen breiten Topf gießen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "**15 g** weiche Butter und **12 g** Mehl mit der Gabel glatt verkneten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Das ist die Beurre manié"
+        },
+        {
+          "text": "Sauce in **12–15 Minuten** auf ca. **500 ml** auf **Stufe 8** einkochen.",
+          "timer": 12,
+          "waehrend": null,
+          "hinweis": "Dabei den Schaum abheben"
+        },
+        {
+          "text": "Auf **Stufe 4** die Beurre manié in vier Portionen einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3 Minuten** leise köcheln, bis die Sauce einen Löffelrücken überzieht.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Dünn: einkochen. Dick: 3–4 EL Fond"
+        },
+        {
+          "text": "Mit **1 TL** Essig, Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Zu sauer? 1 Prise Zucker"
+        }
+      ]
+    },
+    {
+      "id": "perlzwiebeln",
+      "name": "Glasierte Perlzwiebeln",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Perlzwiebeln"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Perlzwiebeln **1 Minute** in kochendes Wasser geben.",
+          "timer": 1,
+          "waehrend": 19
+        },
+        {
+          "text": "Kalt abschrecken und schälen.",
+          "timer": null,
+          "waehrend": 19
+        },
+        {
+          "text": "Mit Butter, Zucker, Salz und **100 ml** Wasser in einen kleinen Topf geben.",
+          "timer": null,
+          "waehrend": 19
+        },
+        {
+          "text": "Zugedeckt **8 Minuten** auf **Stufe 4** garen.",
+          "timer": 8,
+          "waehrend": 19
+        },
+        {
+          "text": "Offen **5–6 Minuten** auf **Stufe 6** einkochen und schwenken.",
+          "timer": 5,
+          "waehrend": 19,
+          "hinweis": "Fertig, wenn goldbraun glasiert"
+        }
+      ]
+    },
+    {
+      "id": "champignons",
+      "name": "Champignons",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Champignons, braun",
+          "vorbereitung": "klein, geviertelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Champignons vierteln.",
+          "timer": null,
+          "waehrend": 19
+        },
+        {
+          "text": "**1 EL** Öl in einer Edelstahlpfanne auf **Stufe 7** erhitzen.",
+          "timer": null,
+          "waehrend": 19
+        },
+        {
+          "text": "Pilze in einer Lage **2 Minuten** unbewegt braten.",
+          "timer": 2,
+          "waehrend": 19
+        },
+        {
+          "text": "**3 Minuten** unter Schwenken goldbraun braten.",
+          "timer": 3,
+          "waehrend": 19
+        },
+        {
+          "text": "**15 g** Butter durchschwenken, erst jetzt salzen und beiseitestellen.",
+          "timer": null,
+          "waehrend": 19
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "fein geschnitten"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Fleisch, Speck, Perlzwiebeln und Champignons in die Sauce legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**8–10 Minuten** auf **Stufe 3** erwärmen, nicht mehr kochen.",
+          "timer": 8,
+          "waehrend": null
+        },
+        {
+          "text": "In vorgewärmten tiefen Tellern **3–4** Stücke neben das Püree setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Sauce überziehen, Speck und Gemüse obenauf, Petersilie zuletzt.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

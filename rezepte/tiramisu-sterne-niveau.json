@@ -1,0 +1,247 @@
+{
+  "id": "tiramisu-sterne-niveau",
+  "titel": "Tiramisu (Sterne-Niveau)",
+  "kurztitel": "Tiramisu",
+  "untertitel": "mit Marsala-Sabayon, nur außen getränkten Savoiardi und Kakao",
+  "kategorie": "Dessert",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 3,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 420,
+    "amTag": 10
+  },
+  "bild": "bilder/tiramisu-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt 3–4 Portionen (1 Form ca. 18 × 12 cm)",
+    "Luftige Mascarponecreme auf einem über dem Wasserbad aufgeschlagenen Marsala-Sabayon, dazu nur außen getränkte Savoiardi. Kühlzeit mindestens 6 Stunden, am besten 12–24 Stunden; am zweiten Tag ist es am besten.",
+    "Entscheidung für die Sabayon-Methode statt rohem Eigelb und Eischnee: Das Eigelb wird bei 78 °C pasteurisiert und gibt der Creme Stand, rohes Eiweiß entfällt ganz. Die Luftigkeit, die sonst der Eischnee bringt, kommt aus dem Sabayon und 100 g halbsteifer Sahne. So hält das Tiramisu 2–3 Tage und schneidet sauber.",
+    "Ganz klassische Fassung: die Sahne weglassen und 2 Eiweiß (ca. 65 g) mit 10 g Zucker zu cremigem Schnee schlagen und unterheben. Dann am selben oder nächsten Tag essen.",
+    "Ohne Alkohol: Marsala im Sabayon durch 30 ml Wasser ersetzen und im Espresso weglassen. Mit Amaretto statt Marsala wird es süßer und mandelbetont; dann den Zucker auf 50 g senken.",
+    "Der Espresso muss kalt und ungesüßt sein. Heißer Kaffee weicht die Biskuits sofort durch, dann steht Flüssigkeit in der Form.",
+    "Statt Espresso aus der Maschine gehen Kaffee aus der Moka-Kanne oder sehr starker Filterkaffee genauso.",
+    "Vom Espresso bleibt absichtlich etwas übrig: Zum Tauchen braucht die Schale eine gewisse Füllhöhe.",
+    "Echte Savoiardi verwenden: Sie sind fester und trockener als weiche Löffelbiskuits und bleiben nach dem Durchziehen saftig, ohne zu zerfallen. Je nach Form die Biskuits passend brechen.",
+    "Fehlerbild flüssige Creme: Sabayon zu warm eingearbeitet oder Mascarpone zu lange gerührt. Fehlerbild Pfütze am Boden: Biskuits zu lange getaucht.",
+    "Kakao erst vor dem Servieren aufstäuben, sonst zieht er Feuchtigkeit und wird fleckig und bitter.",
+    "Anrichten: mit einem in heißes Wasser getauchten Messer in Rechtecke schneiden und mit einer Palette herausheben, oder von Anfang an in 3–4 Gläsern schichten (Biskuits dafür halbieren). Einige geröstete Kaffeebohnen oder Späne dunkler Kuvertüre obenauf.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Tiramisu_-_Raffaele_Diomede.jpg (CC BY 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Metallschüssel",
+    "Handrührgerät",
+    "Küchenthermometer",
+    "Teigschaber",
+    "Palette",
+    "feines Sieb",
+    "Form ca. 18 × 12 cm"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "creme",
+      "name": "Creme und Biskuits",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "abgedeckt, mindestens 6 Stunden kalt"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 35,
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Espresso",
+          "vorbereitung": "frisch gebrüht, ca. 5 einfache Espressi"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Marsala secco",
+          "vorbereitung": "davon 20 ml für den Espresso"
+        },
+        {
+          "menge": 3,
+          "einheit": null,
+          "name": "Eigelb",
+          "vorrat": true,
+          "vorbereitung": "Größe M, ca. 55 g",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 55,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Mascarpone",
+          "vorbereitung": "kalt"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Sahne, mind. 30 %",
+          "vorbereitung": "kalt"
+        },
+        {
+          "menge": 14,
+          "einheit": null,
+          "name": "Löffelbiskuits",
+          "vorbereitung": "Savoiardi, ca. 120 g",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**150 ml** Espresso brühen und mit **20 ml** Marsala in eine flache Schale gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Espressomischung vollständig abkühlen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "ungesüßt und kalt verwenden"
+        },
+        {
+          "text": "Im Topf **3 cm** hoch Wasser auf **Stufe 9** aufkochen, dann auf **Stufe 4** leise simmern lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "3 Eigelb, **55 g** Zucker und **30 ml** Marsala in einer Metallschüssel verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Schüssel auf den Topf setzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Schüssel darf das Wasser nicht berühren"
+        },
+        {
+          "text": "Die Eigelbmasse mit Handrührgerät oder Schneebesen **4–6 Minuten** auf **78 °C** aufschlagen.",
+          "timer": 4,
+          "waehrend": null,
+          "hinweis": "hell, dick, dreifaches Volumen"
+        },
+        {
+          "text": "Prüfen: Das Sabayon fällt als breites Band, die Spur bleibt **3 Sekunden** stehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Schüssel sofort in ein kaltes Wasserbad stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Sabayon **3–4 Minuten** weiterschlagen, bis es unter **25 °C** hat.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Warm verflüssigt es die Mascarpone"
+        },
+        {
+          "text": "**250 g** Mascarpone in großer Schüssel mit dem Teigschaber **10–15 Sekunden** glatt rühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht schlagen, sonst wird sie körnig"
+        },
+        {
+          "text": "Ein Drittel des Sabayons unter die Mascarpone rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Rest in zwei Portionen locker unterheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**100 ml** kalte Sahne halbsteif schlagen, bis sie weiche Spitzen bildet.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Sahne mit dem Teigschaber unter die Mascarponecreme heben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**7** Löffelbiskuits einzeln je **1 Sekunde** pro Seite in den kalten Espresso tauchen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Außen feucht, im Kern noch trocken"
+        },
+        {
+          "text": "Dicht nebeneinander in die Form legen (ca. 18 × 12 cm, mindestens 6 cm hoch).",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Hälfte der Creme (ca. **240 g**) darauf verstreichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die übrigen **7** Löffelbiskuits genauso tauchen und auflegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die restliche Creme darübergeben und mit der Palette glatt streichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Form abdecken und mindestens **6 Stunden**, am besten **12–24 Stunden**, kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": "erst unmittelbar vor dem Servieren"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Backkakao",
+          "vorbereitung": "ungesüßt"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**10 g** Kakaopulver durch ein feines Sieb gleichmäßig über die Oberfläche stäuben.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

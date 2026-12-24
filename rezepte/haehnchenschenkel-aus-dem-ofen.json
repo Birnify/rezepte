@@ -1,0 +1,133 @@
+{
+  "id": "haehnchenschenkel-aus-dem-ofen",
+  "titel": "Hähnchenschenkel aus dem Ofen",
+  "kurztitel": "Hähnchenschenkel",
+  "untertitel": "Zart mit geräuchertem Paprika und Kokosöl",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 15,
+    "gesamt": 70,
+    "amTag": 70
+  },
+  "bild": "bilder/haehnchenschenkel-aus-dem-ofen.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/3330831494533000/Haehnchenschenkel-superzart-aus-dem-Backofen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [
+    "Auflaufform",
+    "Küchenpinsel"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "schenkel",
+      "name": "Hähnchenschenkel",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Hähnchenschenkel",
+          "vorbereitung": "je ca. 350–400 g",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "Himalaya- oder Meersalz"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer, weiß",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Paprikapulver, geräuchert",
+          "vorbereitung": "edelsüß"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Kokosöl",
+          "vorbereitung": "cremig; in festem Zustand etwas mehr"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Eine Auflaufform oder ein tiefes Backblech bereitstellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schenkel waschen und mit Küchenpapier trocken tupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kräftig salzen, pfeffern und mit dem Paprikapulver gut einreiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Schenkel in die Form legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Kokosöl in einer kleinen Pfanne auf **Stufe 3** kurz schmelzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Oberseite der Schenkel mit etwas Öl bepinseln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Im Ofen **15 Minuten** braten.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "Schenkel wenden, wieder mit Öl bepinseln und **15 Minuten** braten.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "Noch einmal wenden und nach Geschmack mit Paprikapulver nachwürzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weitere **15 Minuten** braten, ab und zu mit Öl aus der Form bepinseln.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "Gar bei 80 °C Kerntemperatur"
+        }
+      ]
+    }
+  ]
+}

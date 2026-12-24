@@ -1,0 +1,231 @@
+{
+  "id": "glasiertes-huhn-mit-hoisinsauce-und",
+  "titel": "Glasiertes Huhn mit Hoisinsauce und Cashewkernen",
+  "kurztitel": "Hoisin-Huhn",
+  "untertitel": "Glasiert im Wok mit Frühlingszwiebeln und Cashewkernen",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 25,
+    "gesamt": 40,
+    "amTag": 40
+  },
+  "bild": "bilder/glasiertes-huhn-mit-hoisinsauce-und.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/2564751401396427/Glasiertes-Huhn-mit-Hoisinsauce-und-Cashewkernen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Dazu passt weißer Reis.",
+    "Das Original rechnet 4 Portionen nur zusammen mit weiteren Gerichten.",
+    "Als alleiniges Hauptgericht für 2 sind 250 g Fleisch eher knapp: reichlich Reis einplanen oder Mengen verdoppeln.",
+    "Bei doppelter Menge in zwei Etappen braten, sonst sinkt die Wok-Temperatur und das Huhn kocht."
+  ],
+  "geraete": [
+    "Wok",
+    "feines Sieb"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "marinade",
+      "name": "Mariniertes Huhn",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 8,
+          "einheit": "g",
+          "name": "Eiweiß",
+          "vorrat": true,
+          "vorbereitung": "etwa ein Viertel von 1 Eiweiß"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Hähnchenfleisch",
+          "vorbereitung": "ohne Haut und Knochen, 1-cm-Würfel"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Pfeffer, weiß",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Reiswein, Shaoxing"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Speisestärke",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Sesamöl"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Das Eiweiß schaumig aufschlagen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch, Salz, weißen Pfeffer, **1 TL** Reiswein und Stärke dazugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Alles in eine Richtung unterrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mindestens **15 Minuten** marinieren.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "Das Sesamöl erst kurz vor Schluss unterrühren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Wok und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Frühlingszwiebeln",
+          "vorbereitung": "ca. ein Viertel Bund"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "klein, fein gehackt"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "zum Braten"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Reiswein, Shaoxing"
+        },
+        {
+          "menge": 2.5,
+          "einheit": "EL",
+          "name": "Hoisinsauce"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Cashewkerne, geröstet"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Frühlingszwiebeln schräg in Ringe schneiden, weiße und grüne Teile trennen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Knoblauch schälen und fein hacken.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Ein feines Sieb über eine Schüssel hängen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Wok auf **Stufe 8** kräftig aufheizen und **1 EL** Öl darin schwenken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sobald es raucht, Fleisch unter ständigem Rühren etwa **1 Minute** braten.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "**1,5 TL** Reiswein am Rand eingießen und weitere **30 Sekunden** rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch ins Sieb geben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Soll hell sein und sich samtig anfühlen"
+        },
+        {
+          "text": "Wok auswischen, wieder auf **Stufe 8** heiß werden lassen und **0,5 EL** Öl erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Knoblauch und weiße Zwiebelteile unter Rühren etwa **30 Sekunden** braten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bis sie duften"
+        },
+        {
+          "text": "Hoisinsauce dazugeben und gut durchrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch zurück in den Wok geben und Cashewkerne hinzufügen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit den grünen Frühlingszwiebeln bestreuen und sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

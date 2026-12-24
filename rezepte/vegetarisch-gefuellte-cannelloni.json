@@ -1,0 +1,258 @@
+{
+  "id": "vegetarisch-gefuellte-cannelloni",
+  "titel": "Vegetarisch gefüllte Cannelloni",
+  "kurztitel": "Gefüllte Cannelloni",
+  "untertitel": "vegetarisch mit Spinat, Mozzarella und Tomaten-Sahne-Sauce",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 75,
+    "amTag": 60
+  },
+  "bild": "bilder/vegetarisch-gefuellte-cannelloni.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/2318261369582873/Vegetarisch-gefuellte-Cannelloni.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [
+    "Auflaufform",
+    "hoher Topf"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "sauce",
+      "name": "Tomaten-Sahne-Sauce",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "abgedeckt im Kühlschrank"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "mittelgroß, fein gewürfelt"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "klein, fein gewürfelt"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Tomaten, püriert"
+        },
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Sahne"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Chilischote",
+          "vorbereitung": "geraspelt, oder Cayennepfeffer"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Olivenöl in einem hohen Topf auf **Stufe 5** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebel und Knoblauch darin anschwitzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "bis sie glasig sind"
+        },
+        {
+          "text": "Mit den pürierten Tomaten ablöschen und die Sahne zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Sauce **10 Minuten** auf **Stufe 3** köcheln lassen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz, Pfeffer und Chili oder Cayennepfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "fuellung",
+      "name": "Spinatfüllung",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Blattspinat, TK",
+          "vorbereitung": "angetaut"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Mozzarella",
+          "vorbereitung": "gerieben"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Muskat",
+          "vorrat": true,
+          "vorbereitung": "frisch gerieben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Spinat mit wenig Wasser im Topf auf **Stufe 7** aufkochen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Das überschüssige Wasser abgießen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Den geriebenen Mozzarella unterrühren und schmelzen lassen.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Mit Salz, Pfeffer und Muskat abschmecken.",
+          "timer": null,
+          "waehrend": 3
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Backen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Mozzarella",
+          "vorbereitung": "gut abgetropft, gewürfelt"
+        },
+        {
+          "menge": 10,
+          "einheit": null,
+          "name": "Cannelloni",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den abgetropften Mozzarella würfeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Cannelloni mit einem Teelöffel mit der Spinatmischung füllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Cannelloni nebeneinander in eine Auflaufform legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sauce gleichmäßig darüber verteilen, Mozzarellawürfel darüberstreuen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30 Minuten** bei **200 °C** auf mittlerer Schiene überbacken.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Zum Schluss **1–2 Minuten** unter dem Grill bräunen.",
+          "timer": 1,
+          "waehrend": null,
+          "hinweis": "bis goldbraun"
+        }
+      ]
+    }
+  ]
+}

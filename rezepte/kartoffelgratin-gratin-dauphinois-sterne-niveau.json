@@ -1,0 +1,257 @@
+{
+  "id": "kartoffelgratin-gratin-dauphinois-sterne-niveau",
+  "titel": "Kartoffelgratin dauphinois, Knoblauch, Thymian, Muskat",
+  "kurztitel": "Kartoffelgratin",
+  "untertitel": "Gratin dauphinois mit Sahne, Knoblauch und Thymian, ohne Käse und Ei",
+  "kategorie": "Beilage",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 35,
+    "gesamt": 100,
+    "amTag": 30
+  },
+  "bild": "bilder/kartoffelgratin-gratin-dauphinois-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Klassisch ohne Käse und Ei: Die Bindung kommt allein aus Kartoffelstärke und eingekochter Sahne.",
+    "400 g Kartoffeln auf 250 ml Flüssigkeit (60 % Sahne, 40 % Milch), 4 g Salz sind gut 0,6 %.",
+    "Das Vorgaren macht gelingsicher: Stärke bindet vor dem Ofen, Garzeit kalkulierbar, Schichten gewürzt.",
+    "Niedrige Temperatur ist Absicht: über 170 °C flockt die Sahne aus, das Gratin wird fettig und körnig.",
+    "Sorten: Agria, Marabel oder Laura. Sehr mehlige zerfallen, festkochende binden zu wenig.",
+    "Sahne geronnen: Ofen zu heiß oder Sahne zu mager. Zu flüssig: Kartoffeln gewaschen oder zu kurz geruht.",
+    "Exakte Stücke: kalt mit Ring oder Messer ausstechen und auf Backpapier erwärmen.",
+    "Gratin savoyard: 250 ml heller Hühnerfond statt Milch und Sahne, 40 g Gruyère darüber.",
+    "Passt zu Lammkarree, Rinderfilet, Kalbsrücken und Geschmortem mit Rotweinjus.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Gratin_dauphinois.jpg (CC BY-SA 3.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Auflaufform 0,8 l",
+    "Hobel",
+    "breiter Topf",
+    "Schaumkelle"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "gratin",
+      "name": "Gratin",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "abgedeckt kühlen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "Auflaufform 0,8 l",
+        "Hobel",
+        "breiter Topf"
+      ],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "halbiert",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "weich"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Kartoffeln, vorwiegend fest",
+          "vorbereitung": "geschält gewogen, ca. 480 g ungeschält"
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Sahne",
+          "vorbereitung": "mindestens 30 % Fett"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Milch",
+          "vorbereitung": "Vollmilch"
+        },
+        {
+          "menge": 4,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorrat": true,
+          "vorbereitung": "frisch gerieben"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "weiß, frisch gemahlen"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zweig",
+          "name": "Thymian",
+          "vorrat": true,
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ofen auf **160 °C** Ober-/Unterhitze vorheizen, Rost in die Mitte.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auflaufform mit der Schnittfläche einer Knoblauchhälfte ausreiben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "ca. 18 × 12 cm, 0,8 l"
+        },
+        {
+          "text": "Die Form mit **5 g** Butter ausstreichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kartoffeln schälen, kurz abspülen und trocken tupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In gleichmäßige Scheiben von **2–3 mm** hobeln oder schneiden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht mehr waschen: Stärke bindet"
+        },
+        {
+          "text": "Sahne, Milch, Salz, Muskat, Pfeffer in einen breiten Topf geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Thymian und Knoblauch zugeben, unter Rühren auf **Stufe 5** simmern.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kartoffeln zugeben und **8 Minuten** auf **Stufe 4** leise köcheln.",
+          "timer": 8,
+          "waehrend": null,
+          "hinweis": "Biegsam, aber noch nicht gar"
+        },
+        {
+          "text": "Dabei alle **1–2 Minuten** mit dem Teigschaber vom Boden lösen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Flüssigkeit wird leicht sämig"
+        },
+        {
+          "text": "Knoblauch und Thymian herausnehmen und abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Deutlich gesalzen ist richtig"
+        },
+        {
+          "text": "Kartoffeln mit der Schaumkelle flach in die Form schichten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Oberste Lage dachziegelartig"
+        },
+        {
+          "text": "Flüssigkeit angießen, bis sie die oberste Lage gerade erreicht.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht bedecken"
+        },
+        {
+          "text": "Restliche **10 g** Butter in Flöckchen darauf verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Form auf ein Blech stellen und **45–50 Minuten** backen.",
+          "timer": 45,
+          "waehrend": null,
+          "hinweis": "Goldbraun, Rand blubbert träge"
+        },
+        {
+          "text": "Ein Messer muss ohne Widerstand durch alle Schichten gleiten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ist es noch blass, **2–3 Minuten** unter dem Grill bräunen.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "Dabei stehen bleiben"
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Erwärmen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "geraete": [
+        "Dessertring",
+        "Palette"
+      ],
+      "zutaten": [],
+      "schritte": [
+        {
+          "text": "Gratin vom Vortag bei **150 °C** Ober-/Unterhitze **20–25 Minuten** wärmen.",
+          "timer": 20,
+          "waehrend": null,
+          "hinweis": "Frisch gebacken: Schritt entfällt"
+        },
+        {
+          "text": "Gratin **10 Minuten** ruhen lassen.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Sahne zieht an, gut portionierbar"
+        },
+        {
+          "text": "Ein Stück mit Dessertring oder scharfem Messer ausstechen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der Palette auf den vorgewärmten Teller setzen, Kruste oben.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

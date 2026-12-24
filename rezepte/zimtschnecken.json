@@ -1,0 +1,270 @@
+{
+  "id": "zimtschnecken",
+  "titel": "Zimtschnecken",
+  "kurztitel": "Zimtschnecken",
+  "untertitel": "Hefeschnecken mit Zimtbutter und Frischkäseglasur",
+  "kategorie": "Backen",
+  "merkmale": [],
+  "portionen": 10,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 150,
+    "amTag": 150
+  },
+  "bild": "bilder/zimtschnecken.jpg",
+  "quelle": "https://www.einfachbacken.de/rezepte/zimtschnecken-einfach-selbstgemacht",
+  "notizen": [
+    "Ergibt 10 Stück",
+    "Am besten direkt servieren."
+  ],
+  "geraete": [
+    "Küchenmaschine",
+    "Auflaufform Ø 30 cm",
+    "Nudelholz",
+    "scharfes Messer"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "teig",
+      "name": "Hefeteig",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Küchenmaschine"
+      ],
+      "zutaten": [
+        {
+          "menge": 270,
+          "einheit": "ml",
+          "name": "Milch"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Päckchen",
+          "name": "Vanillinzucker"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 21,
+          "einheit": "g",
+          "name": "Hefe, frisch"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Milch mit der Butter auf **Stufe 3** erwärmen, bis die Butter zerlassen ist.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "nur lauwarm"
+        },
+        {
+          "text": "Mehl, Zucker, Vanillinzucker und Salz mischen und die Hefe hineinbröckeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Lauwarme Milch zugeben und **5 Minuten** glatt kneten (Knethaken oder Spiralkneter).",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Zugedeckt **45 Minuten** ruhen lassen.",
+          "timer": 45,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "fuellung",
+      "name": "Zimtfüllung",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Auflaufform Ø 30 cm",
+        "Nudelholz",
+        "scharfes Messer"
+      ],
+      "zutaten": [
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "weich"
+        },
+        {
+          "menge": 70,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Zimt",
+          "vorbereitung": "nach Geschmack bis 3 TL"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "zum Fetten der Form"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Mehl Type 405",
+          "vorrat": true,
+          "vorbereitung": "zum Ausrollen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die runde Auflaufform mit Butter fetten.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Die weiche Butter aufschlagen und Zucker und Zimt unterrühren.",
+          "timer": null,
+          "waehrend": 3
+        },
+        {
+          "text": "Teig auf leicht bemehlter Fläche durchkneten und zu ca. **40 × 30 cm** ausrollen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zimtbutter dünn aufstreichen, dabei ca. **1 cm** Rand frei lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Von der langen Seite her aufrollen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit scharfem Messer in **10 Scheiben** schneiden und in die Form legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zugedeckt **30 Minuten** ruhen lassen.",
+          "timer": 30,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "backen",
+      "name": "Backen und Glasur",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Auflaufform Ø 30 cm"
+      ],
+      "zutaten": [
+        {
+          "menge": 70,
+          "einheit": "g",
+          "name": "Frischkäse"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "weich"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Puderzucker",
+          "vorbereitung": "gehäuft"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Backofen auf **180 °C** Ober-/Unterhitze (oder **160 °C** Umluft) vorheizen.",
+          "timer": null,
+          "waehrend": 10
+        },
+        {
+          "text": "Die Zimtschnecken ca. **25 Minuten** backen.",
+          "timer": 25,
+          "waehrend": null
+        },
+        {
+          "text": "Etwas auskühlen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Für die Glasur Frischkäse, weiche Butter und Puderzucker aufschlagen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Dünn auf die lauwarmen Zimtschnecken streichen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

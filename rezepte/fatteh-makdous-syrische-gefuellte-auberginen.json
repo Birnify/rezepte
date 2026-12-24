@@ -1,0 +1,457 @@
+{
+  "id": "fatteh-makdous-syrische-gefuellte-auberginen",
+  "titel": "Fatteh Makdous – syrische gefüllte Auberginen",
+  "kurztitel": "Fatteh Makdous",
+  "untertitel": "Syrische gefüllte Auberginen mit Joghurtdip und Brotchips",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 60,
+    "gesamt": 60,
+    "amTag": 60
+  },
+  "bild": "bilder/fatteh-makdous-syrische-gefuellte-auberginen.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/3904321595063751/Fatteh-Makdous-Syrische-gefuellte-Auberginen.html?utm_source=com.apple.UIKit.activity.CopyToPasteboard&utm_medium=Social%2520Sharing%2520CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [
+    "Edelstahlpfannen",
+    "Küchenpapier"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "auberginen",
+      "name": "Auberginen",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Auberginen",
+          "vorbereitung": "klein"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Olivenöl",
+          "vorrat": true,
+          "vorbereitung": "zum Braten"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Auberginenstiele abschneiden und etwa die Hälfte der Schale abschälen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auberginen rundherum salzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In Olivenöl **20–30 Minuten** auf **Stufe 5** rundherum braten und schmoren.",
+          "timer": 20,
+          "waehrend": null,
+          "hinweis": "Überall weich und zusammengefallen"
+        }
+      ]
+    },
+    {
+      "id": "fuellung",
+      "name": "Hackfüllung",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 12,
+          "einheit": "g",
+          "name": "Pinienkerne"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Ghee",
+          "vorbereitung": "zum Braten"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Olivenöl",
+          "vorrat": true,
+          "vorbereitung": "zum Braten"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Lammhackfleisch"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zimt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "frisch gemahlen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Pinienkerne in zweiter Pfanne in Olivenöl und Ghee auf **Stufe 4** vorsichtig anbraten.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Pinienkerne auf Küchenpapier beiseitelegen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Zwiebel fein hacken und in derselben Pfanne auf **Stufe 5** glasig braten.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Lammhack und **1 Prise** Zimt zugeben und **5 Minuten** auf **Stufe 6** braten.",
+          "timer": 5,
+          "waehrend": 2
+        },
+        {
+          "text": "**Die Hälfte** der Pinienkerne untermischen, mit Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": 2
+        }
+      ]
+    },
+    {
+      "id": "tomatensauce",
+      "name": "Tomatensauce",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Topf"
+      ],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Tomaten",
+          "vorbereitung": "groß"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "in feinen Streifen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Olivenöl",
+          "vorrat": true,
+          "vorbereitung": "zum Anschwitzen"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "frisch gemahlen"
+        },
+        {
+          "menge": 60,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Wasser in einem Topf auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Tomate einritzen und etwa **1 Minute** überbrühen.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Tomate abschrecken, schälen und klein würfeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebel in feine Streifen schneiden und in Olivenöl auf **Stufe 5** anschwitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Tomatenmark zugeben und etwa **1 Minute** mitrösten.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Tomatenwürfel, **1 Prise** Zucker, Salz, Pfeffer und **60 ml** Wasser zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zugedeckt **10–15 Minuten** auf **Stufe 3** köcheln, regelmäßig umrühren.",
+          "timer": 10,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "joghurtdip",
+      "name": "Joghurtdip",
+      "farbe": "#177E7E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Naturjoghurt"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Tahin"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Zitronensaft",
+          "vorbereitung": "1 Spritzer"
+        },
+        {
+          "menge": 2,
+          "einheit": "Blätter",
+          "name": "Minze",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 25,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "frisch gemahlen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Joghurt mit Tahin, Knoblauch, Zitronensaft, Minze und **25 ml** Wasser verrühren.",
+          "timer": null,
+          "waehrend": 14
+        },
+        {
+          "text": "Dip mit Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": 14
+        }
+      ]
+    },
+    {
+      "id": "brotchips",
+      "name": "Brotchips",
+      "farbe": "#6E7480",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 8,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Fladenbrot",
+          "vorbereitung": "dünn"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Olivenöl",
+          "vorrat": true,
+          "vorbereitung": "reichlich, zum Rösten"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Ghee",
+          "vorbereitung": "reichlich, zum Rösten"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Fladenbrot in etwa **2 cm** große Quadrate schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In reichlich Olivenöl und Ghee auf **Stufe 6** kross rösten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brotchips auf Küchenpapier entfetten.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 7,
+      "zutaten": [
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Petersilie",
+          "vorbereitung": "fein gehackt"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Butter in einem Pfännchen auf **Stufe 3** schmelzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brotchips auf zwei Teller verteilen, Joghurtdip und Tomatensauce darübergeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je eine Aubergine daraufsetzen, längs einritzen und mit der Hackmischung füllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit restlichen Pinienkernen und Petersilie bestreuen und mit Butter übergießen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

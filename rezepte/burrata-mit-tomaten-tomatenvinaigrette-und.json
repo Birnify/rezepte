@@ -1,0 +1,361 @@
+{
+  "id": "burrata-mit-tomaten-tomatenvinaigrette-und",
+  "titel": "Burrata mit Tomaten, Tomatenvinaigrette und Basilikumöl",
+  "kurztitel": "Burrata mit Tomaten",
+  "untertitel": "mit Tomatenvinaigrette, Basilikumöl und Röstbrot",
+  "kategorie": "Vorspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 35,
+    "gesamt": 75,
+    "amTag": 60
+  },
+  "bild": "bilder/burrata-mit-tomaten-tomatenvinaigrette-und.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ein Gericht, das allein von der Produktqualität lebt: reife Tomaten, vorab gesalzen und temperiert, der eigene Saft als Vinaigrette, dazu leuchtend grünes Basilikumöl und cremige Burrata. Nur in der Tomatensaison (Juli bis September) in dieser Form machen.",
+    "Tomaten nie im Kühlschrank lagern, sie verlieren dort Aroma. Mindestens drei Sorten mischen: eine fleischige (Ochsenherz), eine süße (Kirsch- oder Datteltomate) und eine säuerliche (grüne oder gelbe Sorte).",
+    "Das Salzen nach Gewicht (1 %) würzt die Tomaten durch und zieht den Saft, der die Vinaigrette trägt. Deshalb zum Schluss nur noch wenig Fleur de Sel auf die Burrata geben.",
+    "Basilikumöl: ergibt ca. 80 ml, gebraucht werden 4 TL. Der Rest hält sich im Kühlschrank 4 Tage; länger in Eiswürfelformen einfrieren (3 Monate). Passt zu Pasta, Risotto, Fisch und Tomatensuppe.",
+    "Neutrales Öl statt Olivenöl für das Basilikumöl: Olivenöl wird im Hochleistungsmixer leicht bitter und überdeckt die Farbe. Das Blanchieren hält das Öl grün; ohne Blanchieren wird es nach einem Tag braun.",
+    "Ist die Menge für den großen Mixbehälter zu klein und die Messer greifen nicht, die doppelte Menge ansetzen oder im hohen, schmalen Becher 3 Minuten mit dem Stabmixer mixen.",
+    "Wintertauglich mit confierten Kirschtomaten: 300 g Kirschtomaten mit 30 g Olivenöl, 3 g Salz, 3 g Zucker, 2 Zweigen Thymian und 1 angedrückten Knoblauchzehe in einer Auflaufform mischen und 60–75 Minuten bei 120 °C Umluft garen, bis sie geschrumpft und süß, aber noch ganz sind. Lauwarm mit dem Sud statt der rohen Tomaten und der Vinaigrette anrichten, dazu 1 TL Sherryessig in den Sud rühren.",
+    "Burrata frisch kaufen und innerhalb von 2 Tagen essen; das Haltbarkeitsdatum sollte möglichst weit entfernt sein. Statt 2 kleiner geht 1 große Burrata (200–250 g), am Tisch geteilt. Ersatz: Büffelmozzarella, in Stücke gerissen.",
+    "Anrichten: flache, zimmerwarme Teller, Tomaten als lockerer Kranz mit Schnittflächen nach oben, Burrata in die Mitte, Öl in klaren grünen Tropfen in die Vinaigrette setzen und nicht verrühren.",
+    "Als Brot passen geröstete Scheiben vom selbst gebackenen Baguette.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Burrata2.jpg (CC0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Hochleistungsmixer",
+    "feines Sieb",
+    "Passiertuch",
+    "große Platte"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "basilikumoel",
+      "name": "Basilikumöl",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 3,
+        "text": "bis 3 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "kühl im Schraubglas, hält 4 Tage"
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Hochleistungsmixer",
+        "feines Sieb",
+        "Passiertuch"
+      ],
+      "zutaten": [
+        {
+          "menge": 1000,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorbereitung": "zum Blanchieren",
+          "vorrat": true
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Basilikum",
+          "vorbereitung": "nur Blätter, von 2 großen Bund"
+        },
+        {
+          "menge": 120,
+          "einheit": "g",
+          "name": "Öl, neutral",
+          "vorbereitung": "Traubenkern- oder Rapsöl",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**1 l** Wasser auf **Stufe 9** aufkochen, Eiswasser bereitstellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Basilikum **10 Sekunden** blanchieren und sofort ins Eiswasser geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Herausheben und in einem Tuch sehr kräftig trocken ausdrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Öl und Salz im Hochleistungsmixer **2 Minuten** auf höchster Stufe mixen.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "Bis tiefgrün und handwarm"
+        },
+        {
+          "text": "Sieb mit Passiertuch auslegen und das Öl hineingießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**15 Minuten** von selbst durchlaufen lassen.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "Nicht ausdrücken, sonst trüb"
+        }
+      ]
+    },
+    {
+      "id": "tomaten",
+      "name": "Tomaten und Vinaigrette",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "große Platte"
+      ],
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Tomaten",
+          "vorbereitung": "reif, verschiedene Sorten und Farben, z. B. Ochsenherz, Kirschtomaten, gelbe und grüne"
+        },
+        {
+          "menge": 4,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorbereitung": "Meersalz, 1 % des Tomatengewichts",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Sherryessig",
+          "vorbereitung": "oder weißer Balsamico"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Olivenöl",
+          "vorbereitung": "bestes",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Burrata **45 Minuten** vor dem Servieren in der Lake aus dem Kühlschrank holen.",
+          "timer": 45,
+          "waehrend": null,
+          "hinweis": "Raumtemperatur, kalt fehlt Geschmack"
+        },
+        {
+          "text": "Große Tomaten in **1 cm** dicke Scheiben oder Spalten schneiden.",
+          "timer": null,
+          "waehrend": 5
+        },
+        {
+          "text": "Mittlere Tomaten vierteln, Kirschtomaten halbieren, Stielansatz entfernen.",
+          "timer": null,
+          "waehrend": 5
+        },
+        {
+          "text": "In einer Lage auf eine große Platte legen.",
+          "timer": null,
+          "waehrend": 5
+        },
+        {
+          "text": "Gleichmäßig mit **4 g** Meersalz und **1 Prise** Zucker bestreuen.",
+          "timer": null,
+          "waehrend": 5
+        },
+        {
+          "text": "**20 Minuten** bei Raumtemperatur ziehen lassen.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "Ausgetretenen Saft in eine Schüssel gießen, es sollen ca. **2 EL** sein.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Sherryessig verrühren und Olivenöl mit einer Gabel unterschlagen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Abschmecken: deutlich nach Tomate, frisch und leicht salzig.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "roestbrot",
+      "name": "Röstbrot",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 6,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": "Scheiben",
+          "name": "Sauerteigbrot",
+          "vorbereitung": "oder Ciabatta, 1,5 cm dick"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "halbiert",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Brotscheiben beidseitig mit **10 g** Olivenöl bestreichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 6** goldbraun rösten.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Eine Seite mit der Schnittfläche der Knoblauchzehe abreiben.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 8,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Burrata",
+          "vorbereitung": "à 100–125 g",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Fleur de Sel",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Basilikum",
+          "vorbereitung": "einige kleine Blätter"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Tomaten locker, nach Farben gemischt, auf zwei flache Teller legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der Tomatenvinaigrette beträufeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Burrata aus der Lake heben und auf Küchenpapier abtropfen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je eine Burrata in die Mitte setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Burrata oben leicht einreißen, damit die Creme austritt.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je **2 TL** Basilikumöl in Tropfen um die Tomaten und über die Burrata geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Fleur de Sel, Pfeffer und Basilikum vollenden, Röstbrot dazu reichen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

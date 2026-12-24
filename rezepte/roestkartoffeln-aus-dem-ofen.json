@@ -1,0 +1,113 @@
+{
+  "id": "roestkartoffeln-aus-dem-ofen",
+  "titel": "Röstkartoffeln aus dem Ofen",
+  "kurztitel": "Röstkartoffeln",
+  "untertitel": "Knusprige Würfel vom Blech mit Rosmarin und Kräutern der Provence",
+  "kategorie": "Beilage",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 15,
+    "gesamt": 45,
+    "amTag": 45
+  },
+  "bild": "bilder/roestkartoffeln-aus-dem-ofen.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/564021154699343/Roestkartoffeln-aus-dem-Backofen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "roestkartoffeln",
+      "name": "Röstkartoffeln",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 650,
+          "einheit": "g",
+          "name": "Kartoffeln",
+          "vorbereitung": "geschält, klein gewürfelt"
+        },
+        {
+          "menge": 4,
+          "einheit": "TL",
+          "name": "Gemüsebrühepulver"
+        },
+        {
+          "menge": 0.75,
+          "einheit": "TL",
+          "name": "Rosmarin",
+          "vorbereitung": "Nadeln"
+        },
+        {
+          "menge": 0.75,
+          "einheit": "TL",
+          "name": "Kräuter der Provence"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ein Backblech mit Backpapier auslegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kartoffeln schälen und in kleine Würfel schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Brühepulver, Rosmarin, Kräutern, Öl, Salz und Pfeffer vermengen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf dem Blech verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Etwa **30 Minuten** backen, bis die Kartoffeln knusprig sind.",
+          "timer": 30,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

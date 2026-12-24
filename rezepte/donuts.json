@@ -1,0 +1,224 @@
+{
+  "id": "donuts",
+  "titel": "Donuts",
+  "kurztitel": "Donuts",
+  "untertitel": "Frittierte Hefekringel mit Zuckerglasur und Perlen",
+  "kategorie": "Backen",
+  "merkmale": [],
+  "portionen": 12,
+  "zeiten": {
+    "arbeit": 60,
+    "gesamt": 120,
+    "amTag": 120
+  },
+  "bild": "bilder/donuts.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/3108401463733459/Donuts.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Ergibt 12 Stück",
+    "Ofenvariante: Donuts mit Butter bestreichen und bei 200 °C Ober-/Unterhitze 15 Minuten backen.",
+    "Ohne Donut-Ausstecher: zwei unterschiedlich große Gläser oder Plätzchen-Ausstecher verwenden.",
+    "Zusätzlich rund 60 Minuten Gehzeit einplanen."
+  ],
+  "geraete": [
+    "Küchenmaschine",
+    "Nudelholz",
+    "Donut-Ausstecher",
+    "Topf zum Frittieren",
+    "Schaumkelle",
+    "Küchenpapier",
+    "Holzstiel",
+    "Sieb"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "teig",
+      "name": "Hefeteig",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "geraete": [
+        "Küchenmaschine",
+        "Nudelholz",
+        "Donut-Ausstecher"
+      ],
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Milch"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 375,
+          "einheit": "g",
+          "name": "Mehl",
+          "vorrat": true
+        },
+        {
+          "menge": 7,
+          "einheit": "g",
+          "name": "Trockenhefe"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Mehl",
+          "vorrat": true,
+          "vorbereitung": "für die Arbeitsfläche"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**150 ml** Milch auf **Stufe 3** erwärmen und die Butter darin schmelzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mehl und Trockenhefe in einer Schüssel vermengen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zucker, Ei, Salz und die warme Milch-Butter-Mischung zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit dem Knethaken ca. **5 Minuten** zu einem glatten Teig kneten.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Mindestens **30 Minuten** an einem warmen Ort gehen lassen.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Teig auf bemehlter Fläche mit den Händen durchkneten und gut **1 cm** dick ausrollen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit dem Donut-Ausstecher (**8–9 cm**) Teigstücke ausstechen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Teigstücke erneut ca. **30 Minuten** gehen lassen.",
+          "timer": 30,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "ausbacken",
+      "name": "Ausbacken und Glasur",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 35,
+      "geraete": [
+        "Topf zum Frittieren",
+        "Schaumkelle",
+        "Küchenpapier",
+        "Holzstiel",
+        "Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pflanzenöl",
+          "vorrat": true,
+          "vorbereitung": "zum Ausbacken"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Puderzucker"
+        },
+        {
+          "menge": 15,
+          "einheit": "ml",
+          "name": "Milch",
+          "vorbereitung": "für die Glasur"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Zuckerperlen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Pflanzenöl in einem Topf auf **180 °C** erhitzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bläschen am Holzstiel"
+        },
+        {
+          "text": "Die Donuts im heißen Öl je Seite **2 Minuten** ausbacken.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der Schaumkelle herausnehmen und auf Küchenpapier abtropfen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Entweder in gesiebtem Puderzucker wälzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Oder in eine Glasur aus **15 ml** Milch und dem Puderzucker tauchen und Perlen aufstreuen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

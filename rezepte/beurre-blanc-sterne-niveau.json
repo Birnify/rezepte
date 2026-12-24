@@ -1,0 +1,180 @@
+{
+  "id": "beurre-blanc-sterne-niveau",
+  "titel": "Beurre blanc (Sterne-Niveau)",
+  "kurztitel": "Beurre blanc",
+  "untertitel": "aufgeschlagene Buttersauce mit Weißwein und Schalotte",
+  "kategorie": "Soßen",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 20,
+    "gesamt": 25,
+    "amTag": 25
+  },
+  "bild": "bilder/beurre-blanc-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Aufgeschlagene Buttersauce ohne Ei: leicht, säuerlich-frisch und cremig. Gebunden wird sie nur durch die Milchbestandteile der Butter, deshalb zählt die Temperatur.",
+    "Verhältnis: 2 EL Reduktion auf 100 g Butter. Für 4 Portionen alles verdoppeln.",
+    "Temperaturfenster: 50–58 °C. Über 60 °C trennt sich das Butterfett, unter 45 °C wird die Sauce fest. Kalte Butter und kleine Portionen sind die Temperaturregelung.",
+    "Warmhalten: höchstens 30 Minuten bei 50–55 °C, am besten in einer mit heißem Wasser vorgewärmten Thermoskanne oder im Wasserbad neben dem Herd, zwischendurch umschwenken. Auf vorgewärmte, aber nicht heiße Teller geben. Nicht aufwärmen.",
+    "Stabiler für Gäste: nach dem Einkochen 1 EL Sahne zur Reduktion geben und einmal aufkochen, dann erst die Butter einmontieren. Die Sauce verträgt so einige °C mehr und hält länger.",
+    "Rettung, wenn sie bricht (klar-ölig, dünn): sofort vom Herd nehmen, 1 EL kaltes Wasser oder 1 Eiswürfel zugeben und kräftig aufschlagen oder mit dem Stabmixer mixen. Hilft das nicht, 1 EL Sahne in einem sauberen Topf aufkochen und die gebrochene Sauce nach und nach einschlagen.",
+    "Fehlerbild zu sauer oder zu scharf: Reduktion zu wenig eingekocht oder zu wenig Butter. 10–20 g Butter mehr einmontieren.",
+    "Fehlerbild zu dick und fest: zu kalt geworden. Auf Stufe 2 unter Rühren auf 50 °C bringen oder 1 TL warmes Wasser einrühren.",
+    "Beurre rouge: statt Weißwein und Weißweinessig 100 ml trockenen Rotwein (z. B. Pinot Noir) und 20 ml Rotweinessig auf 2 EL einkochen, sonst gleich. Zu Lachs, Zander, Kalbsfilet.",
+    "Mit Fischfond (Beurre blanc nantais zu Fisch): 100 ml Fischfond zusammen mit Wein und Essig auf ca. 3 EL einkochen und nur 80 g Butter einmontieren. Schmeckt voller und ist etwas stabiler.",
+    "Weitere Varianten: am Ende 1 TL Schnittlauchröllchen, 1 Prise Safran (in der Reduktion mitkochen) oder 1 TL Forellenkaviar unterziehen.",
+    "Passt zu gebratenem und pochiertem Fisch, Jakobsmuscheln, Garnelen, Hummer, Spargel und Lauch.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Purple_asparagus_in_Beurre_blanc_sauce.jpg (CC BY-SA 2.0)"
+  ],
+  "geraete": [
+    "kleine Sauteuse",
+    "Schneebesen",
+    "feines Sieb",
+    "Thermometer"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "beurre-blanc",
+      "name": "Beurre blanc",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Butter, kalt, gewürfelt",
+          "vorrat": true,
+          "vorbereitung": "eiskalt, 2-cm-Würfel"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Schalotten",
+          "vorbereitung": "ca. 30 g, sehr fein gewürfelt"
+        },
+        {
+          "menge": 80,
+          "einheit": "ml",
+          "name": "Weißwein, trocken",
+          "vorbereitung": "z. B. Muscadet oder Riesling"
+        },
+        {
+          "menge": 30,
+          "einheit": "ml",
+          "name": "Weißweinessig"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "weiß, frisch gemahlen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Zitronensaft",
+          "vorbereitung": "wenige Tropfen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Butterwürfel bis zum Montieren eiskalt in den Kühlschrank stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schalotte, Weißwein und Essig in eine kleine Sauteuse geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**6–8 Minuten** auf **Stufe 6** auf ca. **2 EL** einkochen.",
+          "timer": 6,
+          "waehrend": null,
+          "hinweis": "Löffelspur läuft nur langsam zu"
+        },
+        {
+          "text": "Nicht trocken einkochen und keine Farbe nehmen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 2** zurückschalten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Reduktion **1 Minute** abkühlen lassen, bis sie nicht mehr kocht.",
+          "timer": 1,
+          "waehrend": null,
+          "hinweis": "ca. 70 °C"
+        },
+        {
+          "text": "**20 g** Butter (3 Würfel) einrühren oder kreisend einschwenken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "bis sie fast geschmolzen sind"
+        },
+        {
+          "text": "Die übrige Butter in **4–5** Portionen einmontieren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nachlegen, wenn fast aufgenommen"
+        },
+        {
+          "text": "Die Sauce dabei bei **50–58 °C** halten, nie über **60 °C**.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Am Rand glasig: vom Herd, kalte Butter"
+        },
+        {
+          "text": "Stockt das Schmelzen, kurz zurück auf **Stufe 2**.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fertig, wenn cremig, hellgelb, matt und den Löffelrücken dünn überzieht.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "keine klaren Fettaugen"
+        },
+        {
+          "text": "Mit Salz, weißem Pfeffer und wenig Zitronensaft abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Für eine glatte Sauce passieren und die Schalotten gut ausdrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

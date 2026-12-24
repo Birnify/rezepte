@@ -1,0 +1,318 @@
+{
+  "id": "burger-buns-aus-brioche-teig",
+  "titel": "Burger-Buns aus Brioche-Teig (Sterne-Niveau)",
+  "kurztitel": "Brioche-Buns",
+  "untertitel": "Weiche Burger-Brötchen mit Tangzhong und Sesam",
+  "kategorie": "Backen",
+  "merkmale": [],
+  "portionen": 6,
+  "zeiten": {
+    "arbeit": 55,
+    "gesamt": 240,
+    "amTag": 240
+  },
+  "bild": "bilder/burger-buns-aus-brioche-teig.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt 6 Stück (je ca. 87 g Teig, ca. 10 cm nach dem Backen), passend für Patties von 150–180 g. Teiggewicht ca. 525 g.",
+    "Weiche, feinporige Brioche-Buns mit glänzender Kruste, die den Burger tragen, ohne durchzuweichen. Gehzeiten zusammen etwa 2–2,5 Stunden.",
+    "Mit kalter Stockgare über Nacht (8–12 Stunden Kühlschrank statt 60–75 Minuten warm) werden Aroma und Formbarkeit noch besser.",
+    "Auf 270 g Mehl: Milch und Ei zusammen 68 %, Butter 15 %, Zucker 9 %, Salz 2 %, Frischhefe 3 %.",
+    "Das Kochstück bindet 5,5 % des Mehls vor und hält die Buns 2–3 Tage weich.",
+    "Spiralkneter: 4 Min. langsam mischen, 5 Min. schnell kneten, Butter stückweise zugeben, weitere 4–5 Min. kneten.",
+    "Bei dieser kleinen Menge greift der Spiralkneter oft schlecht; dann die doppelte Menge ansetzen und 12 Buns backen.",
+    "Kalte Milch und kaltes Ei: Langes Kneten erwärmt den Teig um 8–10 °C. Über 28 °C wird die Butter ölig und der Teig schmiert.",
+    "Statt Frischhefe 3 g Trockenhefe nehmen und direkt mit dem Mehl mischen.",
+    "Flache, breite Buns: Stückgare zu lang oder nicht straff geschliffen. Dichte Krume mit Rissen an der Seite: Stückgare zu kurz.",
+    "Einfrieren: ausgekühlt am Backtag, 3 Monate. 1 Std. bei Raumtemperatur auftauen oder 8 Min. bei 150 °C Umluft aufbacken.",
+    "Vor dem Belegen Schnittflächen 1–2 Min. auf Stufe 6 trocken oder leicht gebuttert goldbraun rösten; hält Saucen und Fleischsaft ab.",
+    "Varianten: ohne Sesam für glänzende Buns. Kartoffel-Buns: siehe nächste Zeile.",
+    "Kartoffel-Buns: 60 g Teigmehl durch 80 g fein gepresste, kalte mehligkochende Kartoffel ersetzen, Teigmilch auf 40 g senken.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Sesame_seed_hamburger_buns.jpg (CC BY 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Küchenmaschine",
+    "Thermometer",
+    "Schneebesen",
+    "Backblech",
+    "Backpapier",
+    "Backpinsel",
+    "Gitter"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "teig",
+      "name": "Teig",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 35,
+      "geraete": [
+        "Küchenmaschine",
+        "Thermometer",
+        "Schneebesen"
+      ],
+      "zutaten": [
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Mehl Type 550",
+          "vorrat": true,
+          "vorbereitung": "für das Kochstück"
+        },
+        {
+          "menge": 75,
+          "einheit": "ml",
+          "name": "Milch",
+          "vorbereitung": "für das Kochstück"
+        },
+        {
+          "menge": 255,
+          "einheit": "g",
+          "name": "Mehl Type 550",
+          "vorrat": true,
+          "vorbereitung": "für den Teig"
+        },
+        {
+          "menge": 60,
+          "einheit": "ml",
+          "name": "Milch",
+          "vorbereitung": "kalt, für den Teig"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei, Größe M",
+          "vorrat": true,
+          "vorbereitung": "kalt, ca. 50 g",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 8,
+          "einheit": "g",
+          "name": "Hefe, frisch",
+          "vorbereitung": "zerbröckelt"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 5.5,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "weich, in 4 Stücken"
+        },
+        {
+          "menge": 5,
+          "einheit": "ml",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "für die Schüssel"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Für das Kochstück **15 g** Mehl und **75 ml** Milch klümpchenfrei verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter Rühren **2 Minuten** auf **Stufe 4** bis **65 °C** erhitzen.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "bis Pudding, Schneebesen zieht Spuren"
+        },
+        {
+          "text": "In ein Schälchen füllen und direkt auf der Oberfläche abdecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Kochstück auf unter **30 °C** abkühlen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kochstück, **255 g** Mehl, **60 ml** kalte Milch, Ei, Hefe, Zucker und Salz in die Schüssel geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit dem Knethaken **5 Minuten** auf niedrigster Stufe mischen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "**6 Minuten** auf zweiter Stufe kneten, bis sich der Teig vom Schüsselrand löst.",
+          "timer": 6,
+          "waehrend": null
+        },
+        {
+          "text": "Butter in **4 Stücken** zugeben, jedes erst vollständig einkneten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weitere **6 Minuten** (bis 8) auf zweiter Stufe kneten.",
+          "timer": 6,
+          "waehrend": null,
+          "hinweis": "glatt, glänzend, elastisch; 24–26 °C"
+        },
+        {
+          "text": "Fenstertest: ein walnussgroßes Stück mit bemehlten Fingern langsam dünn ziehen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "durchscheinende Haut, ohne zu reißen"
+        },
+        {
+          "text": "Reißt der Teig, **2 Minuten** weiterkneten und erneut prüfen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Teig rund wirken, in die geölte Schüssel legen und abdecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**60 Minuten** (bis 75) bei **24–26 °C** gehen lassen, bis er knapp verdoppelt ist.",
+          "timer": 60,
+          "waehrend": null,
+          "hinweis": "Stockgare"
+        }
+      ]
+    },
+    {
+      "id": "backen",
+      "name": "Formen und Backen",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "Backblech",
+        "Backpapier",
+        "Backpinsel",
+        "Thermometer",
+        "Gitter"
+      ],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Eigelb",
+          "vorrat": true,
+          "vorbereitung": "zum Bestreichen",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 15,
+          "einheit": "ml",
+          "name": "Milch",
+          "vorbereitung": "zum Bestreichen"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "zum Bestreichen"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Sesam, hell"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Teig auf unbemehlter Fläche flach drücken und in **6 Stücke** à ca. **87 g** teilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Jedes Stück unter der hohlen Hand mit leichtem Druck rund schleifen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "straff und glatt, Schluss unten"
+        },
+        {
+          "text": "Mit Schluss unten und **6 cm** Abstand auf das Blech mit Backpapier setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der flachen Hand auf ca. **8 cm** Durchmesser drücken und locker abdecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**45 Minuten** (bis 60) bei Raumtemperatur gehen lassen.",
+          "timer": 45,
+          "waehrend": null,
+          "hinweis": "Delle geht nur langsam zurück"
+        },
+        {
+          "text": "Ofen auf **190 °C** Ober-/Unterhitze vorheizen, Rost mittig.",
+          "timer": null,
+          "waehrend": 17
+        },
+        {
+          "text": "Eigelb mit **15 ml** Milch und **1 Prise** Salz verquirlen.",
+          "timer": null,
+          "waehrend": 17
+        },
+        {
+          "text": "Teiglinge dünn mit der Eistreiche bepinseln und **5 Minuten** antrocknen lassen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Ein zweites Mal bepinseln und mit **10 g** Sesam bestreuen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**14 Minuten** (bis 16) bei **190 °C** backen, bis die Buns tief goldbraun sind.",
+          "timer": 14,
+          "waehrend": null,
+          "hinweis": "Kern 94–96 °C"
+        },
+        {
+          "text": "Auf einem Gitter vollständig auskühlen lassen, erst dann aufschneiden.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

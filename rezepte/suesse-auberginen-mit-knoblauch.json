@@ -1,0 +1,155 @@
+{
+  "id": "suesse-auberginen-mit-knoblauch",
+  "titel": "Süße Auberginen mit Knoblauch",
+  "kurztitel": "Süße Auberginen",
+  "untertitel": "aus dem Wok mit Knoblauch, Sojasauce, Apfelessig und Sherry",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 30,
+    "amTag": 5
+  },
+  "bild": "bilder/suesse-auberginen-mit-knoblauch.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/366731122194046/Suesse-Auberginen-mit-Knoblauch.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [
+    "Wok"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "auberginen",
+      "name": "Süße Auberginen",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 2,
+        "text": "bis 2 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "abgedeckt im Kühlschrank"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "geraete": [
+        "Wok"
+      ],
+      "zutaten": [
+        {
+          "menge": 1.5,
+          "einheit": null,
+          "name": "Auberginen",
+          "vorbereitung": "mittelgroß, in 3-cm-Stücken"
+        },
+        {
+          "menge": 3.5,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true
+        },
+        {
+          "menge": 0.75,
+          "einheit": "TL",
+          "name": "Knoblauch",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Zucker",
+          "vorrat": true,
+          "vorbereitung": "fein"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sojasauce"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Apfelessig"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Sherry, trocken"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Auberginen längs halbieren und in 3 cm breite Streifen schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Streifen in 3 cm lange Stücke schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3 EL** Öl im Wok auf **Stufe 8** erhitzen und durch behutsames Schwenken verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auberginen **5 Minuten** unter Rühren braten.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "bis gebräunt und Öl aufgesogen"
+        },
+        {
+          "text": "Die Auberginen auf einen Teller geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**0,5 EL** Öl im Wok erhitzen und den Knoblauch darin anbraten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zucker, Sojasauce, Essig und Sherry zugeben und unter Rühren aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auberginen zurückgeben und **3 Minuten** auf **Stufe 3** köcheln.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "bis die Sauce aufgenommen ist"
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [],
+      "schritte": [
+        {
+          "text": "Die Auberginen bei Zimmertemperatur servieren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Gekühlte rechtzeitig herausnehmen"
+        }
+      ]
+    }
+  ]
+}

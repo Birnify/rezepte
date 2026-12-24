@@ -1,0 +1,296 @@
+{
+  "id": "panna-cotta-mit-himbeersauce-sterne",
+  "titel": "Panna cotta mit Himbeersauce (Sterne-Niveau)",
+  "kurztitel": "Panna cotta",
+  "untertitel": "mit Vanille, Himbeersauce und frischen Himbeeren",
+  "kategorie": "Dessert",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 35,
+    "gesamt": 400,
+    "amTag": 10
+  },
+  "bild": "bilder/panna-cotta-mit-himbeersauce-sterne.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Gekochte Sahne, nur so weit gebunden, dass sie gestürzt gerade steht und beim Antippen deutlich wackelt. Kühlzeit mindestens 6 Stunden, am besten über Nacht; die volle Festigkeit ist nach etwa 12 Stunden erreicht.",
+    "Bindung: 3,2 g Gelatine auf 330 g Masse (Sahne, Milch und Zucker) sind rund 0,97 %. Gelatine wiegen, nicht zählen; Blätter wiegen je nach Marke 1,7–2 g.",
+    "Im Glas serviert, ohne Stürzen, genügen 2 g Gelatine; die Panna cotta wird dann noch zarter.",
+    "Nicht kochen: 80 °C reichen, um Zucker zu lösen und Vanille auszuziehen. Gekochte Sahne schmeckt nach Kochmilch, und Gelatine verliert bei langem Kochen an Bindekraft.",
+    "Fehlerbild gummiartig und schnittfest: zu viel Gelatine. Fehlerbild läuft auf dem Teller auseinander: zu kurz gekühlt oder Gelatine nicht nachgewogen. Fehlerbild Vanille am Boden: zu warm eingefüllt.",
+    "Die Milch macht die Panna cotta leichter. Mit 300 g Sahne ohne Milch wird sie üppiger, die Gelatinemenge bleibt gleich.",
+    "Statt der Himbeersauce passt ein Kompott aus 150 g entsteinten Zwetschgen oder Sauerkirschen, mit 25 g Zucker, 30 ml Rotwein und 1 Stück Zimtstange 8 Minuten auf Stufe 4 weich gekocht.",
+    "Haltbarkeit: abgedeckt im Kühlschrank 3 Tage, die Sauce 4 Tage. Nicht einfrieren.",
+    "Anrichten: auf einem tiefen, kalten Teller, die Panna cotta in der Mitte, die Sauce als Spiegel ringsum, Himbeeren mit der Öffnung nach unten angelegt. Einige Tropfen gutes Olivenöl oder etwas Zitronenabrieb darüber heben die Sahne.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Panna_Cotta_with_cream_and_garnish.jpg (CC BY-SA 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Feinwaage",
+    "2 Förmchen",
+    "feines Sieb",
+    "Stabmixer",
+    "Küchenthermometer"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "panna-cotta",
+      "name": "Panna cotta",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "abgedeckt, mind. 6 Stunden"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "Feinwaage",
+        "2 Förmchen",
+        "feines Sieb",
+        "Küchenthermometer"
+      ],
+      "zutaten": [
+        {
+          "menge": 3.2,
+          "einheit": "g",
+          "name": "Blattgelatine",
+          "vorbereitung": "je nach Marke knapp 2 Blatt"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Sahne, mind. 30 %"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Milch",
+          "vorbereitung": "Vollmilch"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Vanilleschote",
+          "vorbereitung": "längs aufgeschlitzt, Mark ausgekratzt",
+          "skalierung": "fest"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Öl, neutral",
+          "vorbereitung": "für die Förmchen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**3,2 g** Gelatine auf der Feinwaage nachwiegen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "je nach Marke knapp 2 Blatt"
+        },
+        {
+          "text": "Gelatine **5–10 Minuten** in reichlich eiskaltem Wasser einweichen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "**2** Förmchen (je **150–180 ml**) hauchdünn mit Öl auspinseln.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "Vanilleschote längs aufschlitzen und das Mark auskratzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sahne, Milch, Zucker, Mark, Schote und Salz in einen kleinen Topf geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter Rühren auf **Stufe 5** auf **80 °C** erhitzen, bis der Zucker gelöst ist.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "dauert 4–5 Minuten, nicht kochen"
+        },
+        {
+          "text": "Vom Herd nehmen und zugedeckt **10 Minuten** ziehen lassen.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Schote herausnehmen und die Gelatine gut ausdrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Gelatine in der noch **60–70 °C** warmen Sahne unter Rühren auflösen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Durch ein feines Sieb in eine Metallschüssel passieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Im Eiswasserbad langsam rühren, in **5–8 Minuten** auf **25–30 °C** kühlen.",
+          "timer": 5,
+          "waehrend": null,
+          "hinweis": "leicht angedickt, Mark bleibt schweben"
+        },
+        {
+          "text": "In die Förmchen gießen (je ca. **160 g**) und Bläschen abnehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Abdecken und mindestens **6 Stunden**, am besten über Nacht, kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "name": "Himbeersauce",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "kalt stellen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Stabmixer",
+        "feines Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Himbeeren",
+          "vorbereitung": "frisch oder tiefgekühlt"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zitronensaft"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**150 g** Himbeeren mit **20 g** Zucker und Zitronensaft in kleinen Topf geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3 Minuten** auf **Stufe 5** erhitzen, bis die Beeren zerfallen.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Zucker ist gelöst"
+        },
+        {
+          "text": "Mit dem Stabmixer pürieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Durch ein feines Sieb streichen, bis nur die Kerne zurückbleiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kalt stellen. Es sollen ca. **110 ml** sein.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Himbeeren",
+          "vorbereitung": "frisch"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Jedes Förmchen **5 Sekunden** bis knapp unter den Rand in heißes Wasser.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Panna cotta am Rand mit der Fingerkuppe leicht von der Wand drücken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "so kommt Luft darunter"
+        },
+        {
+          "text": "Kalten Teller auflegen, wenden und mit kurzem Ruck lösen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Himbeersauce um die Panna cotta gießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**60 g** frische Himbeeren anlegen und sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "mousse-au-chocolat-sterne-niveau",
+  "titel": "Mousse au chocolat (Sterne-Niveau)",
+  "kurztitel": "Mousse au chocolat",
+  "untertitel": "Dunkle Kuvertüre mit Pâte à bombe und halbsteifer Sahne",
+  "kategorie": "Dessert",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 4,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 400,
+    "amTag": 10
+  },
+  "bild": "bilder/mousse-au-chocolat-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 360 g (3–4 Portionen)",
+    "Dichte, zugleich luftige Mousse aus dunkler Kuvertüre, gebunden mit einer über dem Wasserbad aufgeschlagenen Pâte à bombe und halbsteifer Sahne, ohne rohes Ei und ohne Gelatine. Kühlzeit mindestens 6 Stunden, am besten über Nacht.",
+    "Verhältnis: 110 g Kuvertüre auf 180 g Sahne, das sind rund 30 % Schokolade in der fertigen Mousse. Das reicht mit 65–70 % Kakao für standfeste Nocken.",
+    "Die Temperaturen entscheiden: Kuvertüre 45 °C beim Einrühren der ersten Sahne, 35–38 °C beim Unterheben der restlichen Sahne. Zu kalt, und die Schokolade zieht in Körnchen an; zu warm, und die Sahne fällt zusammen.",
+    "Sahne nur halbsteif schlagen. Steif geschlagene Sahne lässt sich nicht glatt unterheben und macht die Mousse fettig-körnig.",
+    "Pâte à bombe über dem Wasserbad statt mit auf 118 °C gekochtem Zuckersirup: Bei 2 Eigelb lässt sich so wenig Sirup nicht zuverlässig messen. Das Ergebnis ist gleichwertig, das Eigelb ist bei 78 °C pasteurisiert.",
+    "Bei Kuvertüre mit 55–60 % Kakao die Menge auf 125 g erhöhen und den Zucker auf 15 g senken. Milchkuvertüre bindet deutlich schwächer und braucht ein anderes Rezept.",
+    "Fehlerbild körnig: Schokolade beim Unterheben zu kalt oder Sahne zu steif. Fehlerbild flach und schwer: zu lange gerührt oder Masse zu warm.",
+    "Ableitungen: 15 ml Rum, Cognac oder Espresso statt 15 ml des Wassers in der Pâte à bombe; Abrieb von einer halben Bio-Orange in die geschmolzene Kuvertüre.",
+    "Haltbarkeit: abgedeckt im Kühlschrank 3 Tage. Am zweiten Tag lässt sie sich am besten abstechen.",
+    "Anrichten: 2 Nocken leicht versetzt auf einem kalten Teller, einige Flocken Fleur de Sel und ein paar Tropfen gutes Olivenöl darüber, dazu Orangenfilets, Himbeeren oder die Himbeersauce der Panna cotta.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Chocolate_coffee_mousse.jpg (CC BY 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Metallschüsseln",
+    "Handrührgerät",
+    "Küchenthermometer"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "mousse",
+      "name": "Schokoladenmousse",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "Folie direkt auf die Oberfläche"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 35,
+      "geraete": [
+        "Metallschüsseln",
+        "Handrührgerät",
+        "Küchenthermometer"
+      ],
+      "zutaten": [
+        {
+          "menge": 180,
+          "einheit": "g",
+          "name": "Sahne, mind. 30 %",
+          "vorbereitung": "kalt"
+        },
+        {
+          "menge": 110,
+          "einheit": "g",
+          "name": "Kuvertüre, dunkel",
+          "vorbereitung": "65–70 % Kakao, fein gehackt"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Eigelb",
+          "vorbereitung": "Größe M, ca. 36 g",
+          "skalierung": "ganz",
+          "vorrat": true
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 20,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**180 g** kalte Sahne halbsteif schlagen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "weiche, umkippende, glänzende Spitzen"
+        },
+        {
+          "text": "**45 g** Sahne abnehmen und bei Raumtemperatur lassen, Rest kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Wasser **3 cm** hoch auf **Stufe 9** aufkochen, auf **Stufe 3** schalten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kuvertüre darüber unter Rühren schmelzen, bis sie **45–50 °C** hat.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Schüssel berührt das Wasser nicht"
+        },
+        {
+          "text": "Die Schüssel vom Topf nehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Eigelb, **25 g** Zucker, **20 ml** Wasser und Salz in Metallschüssel verrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "ergibt die Pâte à bombe"
+        },
+        {
+          "text": "Das Wasserbad auf **Stufe 4** stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3–4 Minuten** darüber aufschlagen, bis **78 °C** und dickschaumig.",
+          "timer": 3,
+          "waehrend": null
+        },
+        {
+          "text": "Vom Wasserbad nehmen und **3–4 Minuten** mit dem Handrührer kalt schlagen.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "höchste Geschwindigkeit"
+        },
+        {
+          "text": "Fertig: hell, dick, fällt im Band und hat etwa **28–30 °C**.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kuvertüre prüfen: Sie soll **45 °C** haben, sonst kurz nachwärmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die **45 g** Sahne zügig in die Kuvertüre rühren, bis sie elastisch glänzt.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Pâte à bombe in zwei Portionen mit dem Teigschaber unterheben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Masse jetzt 35–38 °C"
+        },
+        {
+          "text": "Die restliche kalte Sahne (**135 g**) einmal kurz durchrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ein Drittel der Sahne zügig unterheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Rest von unten nach oben unterheben, bis keine Schlieren mehr sind.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In eine flache Schale füllen, Folie direkt auf die Oberfläche legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mindestens **6 Stunden**, am besten über Nacht, kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "geraete": [],
+      "zutaten": [],
+      "schritte": [
+        {
+          "text": "Einen großen Löffel in heißes Wasser tauchen und abtrocknen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Flach ansetzen, in einem Zug durch die Mousse ziehen, zur Nocke eindrehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nocke am Schüsselrand abstreifen und auf den Teller gleiten lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Löffel für jede Nocke neu erwärmen, pro Portion **2 Nocken**.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

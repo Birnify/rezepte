@@ -1,0 +1,445 @@
+{
+  "id": "pastateig-fuer-gefuellte-pasta-ravioli",
+  "titel": "Pastateig für Ravioli und Tortellini, Ricotta-Zitronen-Füllung, Salbeibutter",
+  "kurztitel": "Ravioli-Teig",
+  "untertitel": "für gefüllte Pasta, mit Ricotta-Zitronen-Füllung und Salbei-Nussbutter",
+  "kategorie": "Beilage",
+  "merkmale": [
+    "einfrierbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 85,
+    "gesamt": 210,
+    "amTag": 210
+  },
+  "bild": "bilder/pastateig-fuer-gefuellte-pasta-ravioli.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 26 Ravioli",
+    "Eigelbreich, sehr dehnbar: hauchdünn walzbar und am doppelten Rand trotzdem zart.",
+    "110 g Ei auf 150 g Mehl (73 %). Eigelb hat weniger Wasser: Wassergehalt wie beim Ganzei-Teig, ca. 43 %.",
+    "Drei Viertel reichen; das vierte ist Reserve. Reste als Maltagliati antrocknen, für Suppe oder TK.",
+    "Ricotta muss trocken sein: aus 250 g werden ca. 220 g. Zu weiche Füllung mit 10 g Parmesan binden.",
+    "Tortellini: 5-cm-Quadrate, je 3 g Füllung, zum Dreieck falten, Ränder andrücken.",
+    "Dann die spitzen Ecken um die Fingerkuppe legen und zusammendrücken. Garzeit 2–3 Minuten.",
+    "Die ganze Füllung (ca. 260 g) gäbe ca. 85 Tortellini; für 40 Stück nur 130 g nehmen.",
+    "Ohne Spritzbeutel die Füllung mit zwei Teelöffeln aufsetzen.",
+    "Statt frisch: 45 g Beurre noisette aus der Sammlung auf Stufe 4 wärmen und genauso emulgieren.",
+    "Auch: Spinat-Ricotta, Kürbis-Amaretti, Kartoffel-Bergkäse, Ochsenschwanz aus dem Rinderfond.",
+    "Geformt höchstens 2 Stunden auf Semola im Kühlschrank, sonst weicht der Boden durch.",
+    "Auf dem Blech anfrieren, bis 2 Monate. Gefroren ins Wasser geben, Garzeit 4–5 Minuten.",
+    "Die 3 Eiweiß halten 3 Tage im Kühlschrank oder lassen sich einfrieren, z. B. zum Fondklären.",
+    "Je 6–7 Ravioli leicht überlappend im Kreis in warme tiefe Teller legen, die übrigen nachreichen.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Ravioli_med_skinke_og_asparges_i_mascarponecreme.jpg (CC BY-SA 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Nudelmaschine",
+    "Spritzbeutel",
+    "Teigrad",
+    "Pinsel",
+    "breiter Topf",
+    "Schaumkelle"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fuellung",
+      "name": "Ricotta-Füllung",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Spritzbeutel"
+      ],
+      "zutaten": [
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Ricotta",
+          "vorbereitung": "2 Stunden im Sieb abgetropft"
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Parmigiano Reggiano",
+          "vorbereitung": "fein gerieben"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Bio-Zitrone",
+          "vorbereitung": "Schale fein abgerieben"
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorrat": true,
+          "vorbereitung": "frisch gerieben"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "weiß, frisch gemahlen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ricotta **2 Stunden** im Sieb abtropfen lassen.",
+          "timer": 120,
+          "waehrend": null,
+          "hinweis": "Ergibt ca. 220 g"
+        },
+        {
+          "text": "Mit Parmesan, Zitronenschale, Salz, Muskat, Pfeffer glatt rühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Kräftig würzen, Löffel steht"
+        },
+        {
+          "text": "In den Spritzbeutel füllen und kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "teig",
+      "name": "Pastateig",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Teigkarte"
+      ],
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Mehl Tipo 00",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei, Größe M",
+          "vorrat": true,
+          "vorbereitung": "zimmerwarm",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 3,
+          "einheit": null,
+          "name": "Eigelb",
+          "vorrat": true,
+          "vorbereitung": "Größe M, mit dem Ei auf 110 g abgewogen",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 5,
+          "einheit": "ml",
+          "name": "Olivenöl",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Mehl häufen und eine Mulde hineindrücken.",
+          "timer": null,
+          "waehrend": 0
+        },
+        {
+          "text": "**1 Ei** und **3 Eigelb** verquirlen und auf **110 g** bringen.",
+          "timer": null,
+          "waehrend": 0,
+          "hinweis": "Fehlende Menge mit Wasser ergänzen"
+        },
+        {
+          "text": "Ei und **5 ml** Olivenöl in die Mulde geben.",
+          "timer": null,
+          "waehrend": 0
+        },
+        {
+          "text": "Mit der Gabel von innen nach außen das Mehl einrühren.",
+          "timer": null,
+          "waehrend": 0
+        },
+        {
+          "text": "Alles mit der Teigkarte zu einem Kloß zusammenschieben.",
+          "timer": null,
+          "waehrend": 0
+        },
+        {
+          "text": "**10 Minuten** kräftig von Hand kneten.",
+          "timer": 10,
+          "waehrend": 0,
+          "hinweis": "Glatt, seidig, sattgelb, federt zurück"
+        },
+        {
+          "text": "Straff in Folie **60 Minuten** bei Raumtemperatur ruhen lassen.",
+          "timer": 60,
+          "waehrend": 0,
+          "hinweis": "Weicher als Ganzei-Teig"
+        }
+      ]
+    },
+    {
+      "id": "ravioli",
+      "name": "Ravioli und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 60,
+      "geraete": [
+        "Nudelmaschine",
+        "Teigrad",
+        "Pinsel",
+        "breiter Topf",
+        "Schaumkelle"
+      ],
+      "zutaten": [
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Semola rimacinata",
+          "vorbereitung": "zum Bestäuben"
+        },
+        {
+          "menge": 3,
+          "einheit": "l",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "fürs Kochwasser"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 6,
+          "einheit": "Blätter",
+          "name": "Salbei"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Parmigiano Reggiano",
+          "vorbereitung": "frisch gehobelt"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Bio-Zitrone",
+          "vorbereitung": "1 TL Saft und etwas Schale"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "zum Abschmecken"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "weiß, frisch gemahlen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Teig vierteln, drei Viertel wieder einwickeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ein Viertel flach drücken und durch die dickste Stufe drehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Dreifach falten, um ein Viertel drehen, wieder durchdrehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**4–5 Mal** wiederholen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Glatt und fast walzenbreit"
+        },
+        {
+          "text": "Ohne Falten bis zur letzten Stufe walzen (ca. **0,6–0,7 mm**).",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Hand scheint durch. Reißt: vorletzte"
+        },
+        {
+          "text": "Nicht antrocknen lassen: eine Bahn walzen und sofort füllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bahn auf die leicht mit Semola bestäubte Fläche legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf die vordere Hälfte je **10 g** Füllung im Abstand von **6,5 cm**.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Mitte zu Mitte, etwa walnussgroß"
+        },
+        {
+          "text": "Die freie Hälfte mit Pinsel oder Sprühstoß hauchdünn anfeuchten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Freie Hälfte locker über die Füllung klappen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit den Fingerkanten erst am Falz, dann zwischen den Häufchen andrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Luft zum Rand hinausstreichen, dann den Rand verschließen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: Luftblasen lassen sie platzen"
+        },
+        {
+          "text": "Mit dem Teigrad ca. **6 cm** große Ravioli schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ränder nochmals andrücken, getrennt auf bestreutes Tuch legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwei weitere Viertel genauso verarbeiten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "ca. 26 Stück, bis Füllung aufgebraucht"
+        },
+        {
+          "text": "**3 l** Wasser auf **Stufe 9** aufkochen und **30 g** Salz lösen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 5** zurückschalten, das Wasser wallt nur leise.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Sprudelt es, eine Stufe herunter"
+        },
+        {
+          "text": "**60 g** Butter **4–5 Minuten** auf **Stufe 5** schmelzen und bräunen.",
+          "timer": 4,
+          "waehrend": null,
+          "hinweis": "Helle, weite Pfanne"
+        },
+        {
+          "text": "Fertig: Knistern vorbei, Satz nussbraun, Duft nach Röstnüssen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Schaum feinporig"
+        },
+        {
+          "text": "Salbei **20 Sekunden** knusprig werden lassen, Pfanne wegziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ravioli ins leise wallende Wasser gleiten lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3 Minuten** garen, bis sie oben schwimmen.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Rand mit leichtem Biss"
+        },
+        {
+          "text": "Pfanne auf **Stufe 4** stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3 EL** Nudelwasser und **1 TL** Zitronensaft sämig einschwenken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ravioli mit der Schaumkelle in die Pfanne heben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30 Sekunden** vorsichtig schwenken, bis sie glänzen.",
+          "timer": 0.5,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz abschmecken und sofort anrichten, Salbeibutter darüber.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Parmesan, Zitronenschale und weißem Pfeffer vollenden.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

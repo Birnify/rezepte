@@ -1,0 +1,208 @@
+{
+  "id": "verlorene-eier-mit-blumenkohl-in",
+  "titel": "Verlorene Eier mit Blumenkohl in Senfsauce",
+  "kurztitel": "Verlorene Eier",
+  "untertitel": "mit Blumenkohl in Senfsauce",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 25,
+    "gesamt": 50,
+    "amTag": 50
+  },
+  "bild": "bilder/verlorene-eier-mit-blumenkohl-in.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/3294071489065350/Verlorene-Eier-mit-Blumenkohl-in-Senfsauce.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Für den großen Hunger Salzkartoffeln dazu servieren."
+  ],
+  "geraete": [
+    "Schneebesen",
+    "weite Pfanne mit Deckel",
+    "Kelle"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "blumenkohl",
+      "name": "Blumenkohl",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Blumenkohlröschen"
+        },
+        {
+          "menge": 500,
+          "einheit": "ml",
+          "name": "Gemüsebrühe",
+          "vorbereitung": "kräftig, aus Instantpulver"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "nach Belieben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Gemüsebrühe auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Blumenkohl darin auf **Stufe 5** bissfest kochen, nach Belieben mit **1 Prise** Salz.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht zu lange, er gart noch nach"
+        },
+        {
+          "text": "Abgießen und das Kochwasser auffangen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "300 ml werden für die Sauce gebraucht"
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Sauce und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Milch"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Senf"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Weinessig"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": 4,
+          "einheit": null,
+          "name": "Ei",
+          "vorrat": true,
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Butter in einer tiefen, weiten Pfanne auf **Stufe 5** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mehl darüberstäuben und mit dem Schneebesen rührend hell anschwitzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Das Mehl soll hell bleiben"
+        },
+        {
+          "text": "**300 ml** Kochwasser unter ständigem Rühren angießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Milch zufügen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sauce auf **Stufe 3** unter Rühren einige Minuten köcheln.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "weiterrühren, damit nichts ansetzt"
+        },
+        {
+          "text": "Bei Bedarf etwas Brühe oder Milch zufügen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Sauce mit Senf, Zucker, Essig, Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Blumenkohl hineingeben und dabei Platz für die Eier lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Eier aufschlagen und einzeln mit einer Kelle in die Sauce setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Deckel auflegen, je nach Eigröße **10–15 Minuten** auf **Stufe 2** ziehen lassen.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "bis die Eier gestockt sind"
+        }
+      ]
+    }
+  ]
+}

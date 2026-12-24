@@ -1,0 +1,139 @@
+{
+  "id": "alpenschmaus",
+  "titel": "Alpenschmaus",
+  "kurztitel": "Alpenschmaus",
+  "untertitel": "Gnocchi mit Appenzeller und Südtiroler Speck überbacken",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 25,
+    "gesamt": 25,
+    "amTag": 25
+  },
+  "bild": "bilder/alpenschmaus.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/1349381239709719/Alpenschmaus.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [
+    "Auflaufform, flach",
+    "beschichtete Pfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "alpenschmaus",
+      "name": "Alpenschmaus",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Gnocchi, Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Muskat",
+          "vorbereitung": "frisch gerieben",
+          "vorrat": true
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Appenzeller",
+          "vorbereitung": "grob gerieben"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Speck, Südtiroler",
+          "vorbereitung": "in hauchdünnen Scheiben"
+        },
+        {
+          "menge": 0.25,
+          "einheit": "Bund",
+          "name": "Schnittlauch",
+          "vorbereitung": "in Röllchen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Backofen auf **250 °C** Grillfunktion vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Appenzeller grob reiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1 EL** Butter in der beschichteten Pfanne auf **Stufe 6** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Gnocchi darin goldbraun braten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz, Pfeffer und Muskat würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In einer flachen Auflaufform verteilen und den Käse darüberstreuen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Im Ofen kurz überbacken, bis der Käse zerlaufen ist.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Speckscheiben darauflegen und noch einmal kurz in den Ofen geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schnittlauch in Röllchen schneiden und über die Gnocchi streuen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

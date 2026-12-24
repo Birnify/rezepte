@@ -1,0 +1,308 @@
+{
+  "id": "frischer-pastateig-mit-ei-fuer",
+  "titel": "Frischer Pastateig mit Ei für die Nudelmaschine",
+  "kurztitel": "Frischer Pastateig",
+  "untertitel": "mit Ei und Semola, für Tagliatelle, Spaghetti oder Lasagne",
+  "kategorie": "Beilage",
+  "merkmale": [
+    "vorbereitbar",
+    "einfrierbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 55,
+    "gesamt": 130,
+    "amTag": 75
+  },
+  "bild": "bilder/frischer-pastateig-mit-ei-fuer.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 310 g frische Pasta. Als Hauptgericht 100 g Mehl je Person, als Vorspeise oder Beilage reicht es für 3–4.",
+    "Bissfester, goldgelber Eiteig mit rauer Oberfläche durch Semola, an der die Sauce haftet.",
+    "57,5 % Ei aufs Mehl (115 g auf 200 g). Eier schwanken stark, deshalb wiegen statt zählen.",
+    "70 % Tipo 00 für Geschmeidigkeit, 30 % Semola für Biss und Farbe. Mehr Biss (Spaghetti): je 100 g.",
+    "Kein Salz und Öl im Teig: Salz zieht Wasser und macht fleckig. Gewürzt wird über das Kochwasser, 10 g je l.",
+    "Teig bröselt nach 3 Minuten noch: Hände anfeuchten, weiterkneten. Klebt er an der Walze: 1 TL Tipo 00.",
+    "Küchenmaschine: 8 Minuten Knethaken auf niedriger Stufe, dann 2 Minuten von Hand.",
+    "Food Processor: 30–40 Sekunden zu feuchten Krümeln wie Couscous mixen, andrücken, 3 Minuten kneten.",
+    "Nur mit Semola bestäuben. Feines Mehl wird im Kochwasser schleimig und verklebt die Nester.",
+    "Lasagneplatten gehen bei flüssiger Sauce auch roh. Dazu Béchamel und Ragù aus dem Schnellkochtopf.",
+    "Teigkloß hält in Folie bis 24 Stunden im Kühlschrank; er wird leicht grau, das ist harmlos.",
+    "Nester 2 Stunden offen liegen lassen oder auf Blech anfrieren, bis 2 Monate einfrieren.",
+    "Gefrorene Nester direkt ins kochende Wasser geben, Garzeit plus 1 Minute.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Nests_of_tagliatelle_bolognesi.jpg (CC BY-SA 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Nudelmaschine",
+    "Teigkarte",
+    "Frischhaltefolie",
+    "Küchenwaage"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "teig",
+      "name": "Pastateig",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "in Folie, Graufärbung ist harmlos"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Teigkarte",
+        "Küchenwaage"
+      ],
+      "zutaten": [
+        {
+          "menge": 140,
+          "einheit": "g",
+          "name": "Mehl Tipo 00",
+          "vorrat": true
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Semola rimacinata"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Ei, Größe M",
+          "vorrat": true,
+          "vorbereitung": "zimmerwarm, verquirlt, auf 115 g abgewogen",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Mehl und Semola mischen, häufen und eine Mulde drücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2 Eier** verquirlen und auf genau **115 g** bringen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Zu wenig: Wasser. Zu viel: abnehmen."
+        },
+        {
+          "text": "Ei in die Mulde gießen und mit der Gabel zu dickem Brei rühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Von innen nach außen"
+        },
+        {
+          "text": "Restliches Mehl mit der Teigkarte darüberschieben, zum Kloß drücken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Trocken und krümelig ist richtig"
+        },
+        {
+          "text": "Teig **10 Minuten** kräftig von Hand kneten.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Kein Wasser in den ersten 3 Minuten"
+        },
+        {
+          "text": "Dabei mit dem Ballen wegschieben, zurückfalten, um ein Viertel drehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fertig: glatt, seidig matt, eine Delle federt langsam zurück.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Schnitt ohne Mehlnester und Blasen"
+        },
+        {
+          "text": "In Folie **45 Minuten** bei Raumtemperatur ruhen lassen.",
+          "timer": 45,
+          "waehrend": null,
+          "hinweis": "Mindestens 30 Min., höchstens 2 Std."
+        }
+      ]
+    },
+    {
+      "id": "pasta",
+      "name": "Walzen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 40,
+      "geraete": [
+        "Nudelmaschine",
+        "größter Topf"
+      ],
+      "zutaten": [
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Semola rimacinata",
+          "vorbereitung": "zum Bestäuben"
+        },
+        {
+          "menge": 3,
+          "einheit": "l",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "fürs Kochwasser"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Gekühlten Teig **30 Minuten** vor dem Walzen herausnehmen.",
+          "timer": 30,
+          "waehrend": null,
+          "hinweis": "Nur, wenn er vom Vortag ist"
+        },
+        {
+          "text": "Teig halbieren und eine Hälfte wieder einwickeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Andere Hälfte **1 cm** flach drücken und hauchdünn mit Semola bestäuben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Durch die dickste Stufe drehen, dreifach falten, um ein Viertel drehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Falten und walzen **5–6 Mal** wiederholen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Glatt, rechteckig, fast walzenbreit"
+        },
+        {
+          "text": "Ohne Falten Stufe für Stufe dünner walzen, keine überspringen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bahn über den Handrücken führen, nur bei Kleben bestäuben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Länger als 40 cm: halbieren"
+        },
+        {
+          "text": "Tagliatelle bis zur vorletzten Stufe walzen (ca. **1 mm**).",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Lasagne bis zur vorletzten oder letzten Stufe walzen (**0,7–1 mm**).",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Spaghetti nur bis zur drittletzten Stufe walzen (ca. **1,5–2 mm**).",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "So wird der Querschnitt quadratisch"
+        },
+        {
+          "text": "Die zweite Teighälfte genauso walzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auf bestäubtem Tuch **10–15 Minuten** antrocknen, einmal wenden.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Lederartig trocken, noch biegsam"
+        },
+        {
+          "text": "Bahnen auf **25 cm** Länge schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Tagliatelle: breiter Schneidaufsatz oder gerollt in **7 mm** schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Spaghetti durch den schmalen Aufsatz drehen; Lasagne **10 × 15 cm**.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sofort mit Semola auflockern und zu losen Nestern legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3 l** Wasser auf **Stufe 9** sprudelnd aufkochen, **30 g** Salz lösen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Pasta einlegen und sofort umrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Tagliatelle **90–120 Sekunden** garen, Spaghetti **2–3 Minuten**.",
+          "timer": 1.5,
+          "waehrend": null,
+          "hinweis": "Biss, innen nicht mehr mehlig weiß"
+        },
+        {
+          "text": "Lasagneplatten nur **30 Sekunden** blanchieren.",
+          "timer": 0.5,
+          "waehrend": null
+        },
+        {
+          "text": "Platten kalt abschrecken und nebeneinander auf ein Tuch legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Pasta mit der Zange tropfnass in die heiße Sauce heben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit **2–3 EL** Nudelwasser **30–60 Sekunden** auf **Stufe 5** schwenken.",
+          "timer": 0.5,
+          "waehrend": null,
+          "hinweis": "Sauce haftet cremig an der Pasta"
+        },
+        {
+          "text": "Mit Fleischgabel und Kelle zu hohem Nest drehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mittig in vorgewärmte tiefe Teller setzen, Sauce darüberlöffeln.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

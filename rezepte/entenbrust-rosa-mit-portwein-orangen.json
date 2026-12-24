@@ -1,0 +1,400 @@
+{
+  "id": "entenbrust-rosa-mit-portwein-orangen",
+  "titel": "Entenbrust rosa mit Portwein-Orangen-Jus (Sterne-Niveau)",
+  "kurztitel": "Entenbrust rosa",
+  "untertitel": "mit kleinem Jus aus Portwein, Orange und Kalbsfond",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 50,
+    "gesamt": 90,
+    "amTag": 90
+  },
+  "bild": "bilder/entenbrust-rosa-mit-portwein-orangen.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Noch knusprigere Haut: gesalzene Brüste am Vortag offen auf einem Gitter 12–24 Stunden im Kühlschrank trocknen.",
+    "Statt Kalbsfond: 2 Demi-Glace-Würfel à 60 ml und 60 ml Wasser, dann nur 5–6 Minuten auf ca. 80 ml einkochen.",
+    "Oder Rotweinjus (Sterne-Niveau) vom Vortag statt dieses Jus: nur Bratensatz und Fleischsaft einrühren.",
+    "Weibliche Brust (200–250 g) je Person. Eine männliche (350–400 g) für zwei: 12–16 Minuten Ofen, 1 Prozent Salz.",
+    "Entenfett (ca. 50–60 g) gesiebt 4 Wochen kühl haltbar, ideal für Röstkartoffeln oder Rotkohl.",
+    "Dazu Rotkohl und Kartoffelklöße, oder leichter Kartoffelpüree und glasierte Bundmöhren.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Magret_de_pato_-_listo_para_ser_cortado.jpg (CC BY-SA 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Edelstahlpfanne",
+    "Kerntemperaturthermometer",
+    "Sauteuse",
+    "Gitter mit Blech",
+    "feines Sieb"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "ente",
+      "name": "Entenbrust",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Entenbrust, Barbarie",
+          "vorbereitung": "mit Haut, je ca. 220 g",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 4.5,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Entenbrüste **30 Minuten** vor dem Braten aus dem Kühlschrank nehmen.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Silberhaut und Sehnen auf der Fleischseite abziehen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Überstehende Hautränder bündig abschneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Haut mit Küchenpapier sehr gründlich trocken tupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Haut im Abstand von **5 mm** rautenförmig einschneiden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht ins Fleisch, sonst läuft Saft aus"
+        },
+        {
+          "text": "Beide Seiten mit **4,5 g** Salz würzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "1 Prozent des Fleischgewichts"
+        },
+        {
+          "text": "Ofen auf **140 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Ein Gitter mit Blech darunter auf die mittlere Schiene setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brüste mit der Haut nach unten in eine kalte Pfanne ohne Fett legen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Kalte Pfanne, sonst bleibt Haut dick"
+        },
+        {
+          "text": "Fett **12–14 Minuten** auf **Stufe 4** auslassen, nicht bewegen.",
+          "timer": 12,
+          "waehrend": null,
+          "hinweis": "Leise brutzeln, nicht spritzen"
+        },
+        {
+          "text": "Dabei ausgetretenes Fett zwei- bis dreimal in eine Schale abgießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fertig: Fettschicht ca. **2 mm**, Haut tief goldbraun und fest.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brüste wenden und die Fleischseite **1 Minute** auf **Stufe 6** anbraten.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Schnittkanten mit der Zange je **20 Sekunden** an den Boden drücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Herd aus, Fett bis auf ca. **1 EL** abgießen und aufheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der Haut nach oben auf das Gitter im Ofen legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Thermometer seitlich in die Mitte der dicksten Stelle stecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**8–12 Minuten** garen, bis die Kerntemperatur **53 °C** erreicht ist.",
+          "timer": 8,
+          "waehrend": null,
+          "hinweis": "Medium: 57 °C. Über 62 °C wird grau"
+        },
+        {
+          "text": "Herausnehmen und **8 Minuten** offen, Haut oben, ruhen lassen.",
+          "timer": 8,
+          "waehrend": null,
+          "hinweis": "Nicht abdecken. Endwert 57–58 °C"
+        }
+      ]
+    },
+    {
+      "id": "jus",
+      "name": "Portwein-Orangen-Jus",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Schalotte",
+          "vorbereitung": "ca. 30 g, in feinen Scheiben"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zweig",
+          "name": "Thymian",
+          "vorrat": true
+        },
+        {
+          "menge": 4,
+          "einheit": null,
+          "name": "Pfefferkörner, schwarz",
+          "vorbereitung": "angedrückt"
+        },
+        {
+          "menge": 60,
+          "einheit": "ml",
+          "name": "Portwein, rot"
+        },
+        {
+          "menge": 60,
+          "einheit": "ml",
+          "name": "Orangensaft",
+          "vorbereitung": "frisch gepresst, ca. 1 Orange"
+        },
+        {
+          "menge": 300,
+          "einheit": "ml",
+          "name": "Kalbsfond, dunkel",
+          "vorbereitung": "ungesalzen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**5 g** Butter in einer Sauteuse auf **Stufe 5** aufschäumen lassen.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "Schalotte darin **3 Minuten** weich schwitzen.",
+          "timer": 3,
+          "waehrend": 9
+        },
+        {
+          "text": "Thymian und Pfefferkörner zugeben.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "Mit **60 ml** Portwein und **60 ml** Orangensaft ablöschen.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "In **5–6 Minuten** auf ca. **2 EL** sirupartig auf **Stufe 7** einkochen.",
+          "timer": 5,
+          "waehrend": 9
+        },
+        {
+          "text": "**300 ml** Kalbsfond angießen.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "In **10–12 Minuten** auf ca. **80 ml** auf **Stufe 7** einkochen.",
+          "timer": 10,
+          "waehrend": 9,
+          "hinweis": "Dabei Schaum abheben"
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Jus und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Bio-Orange, Schale",
+          "vorbereitung": "ca. 5 cm Streifen, ohne Weißes"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorbereitung": "eiskalt, in Würfeln",
+          "vorrat": true
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Sherryessig"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Meersalzflocken"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Restliches Fett (ca. **1 EL**) aus der Pfanne abgießen.",
+          "timer": null,
+          "waehrend": 18
+        },
+        {
+          "text": "Bratensatz mit **2 EL** Wasser auf **Stufe 5** lösen und zum Jus geben.",
+          "timer": null,
+          "waehrend": 18
+        },
+        {
+          "text": "Orangenschale zugeben und **2 Minuten** auf **Stufe 3** ziehen lassen.",
+          "timer": 2,
+          "waehrend": 18
+        },
+        {
+          "text": "Jus durch ein feines Sieb in einen kleinen Topf passieren.",
+          "timer": null,
+          "waehrend": 18
+        },
+        {
+          "text": "Die Schalotten dabei mit einem Löffel ausdrücken.",
+          "timer": null,
+          "waehrend": 18
+        },
+        {
+          "text": "Jus auf **Stufe 4** bis zum Aufwallen erhitzen, dann auf **Stufe 2**.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den ausgetretenen Fleischsaft einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**15 g** eiskalte Butter würfelweise einschwenken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Jus glänzt und überzieht den Löffel"
+        },
+        {
+          "text": "Mit **0,5 TL** Sherryessig und Salz abschmecken, nicht mehr kochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Dünn: vorher mehr. Dick: 1–2 EL Wasser"
+        },
+        {
+          "text": "Brüste, Haut unten, quer zur Faser in **1 cm** Scheiben schneiden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "So bricht die knusprige Haut nicht"
+        },
+        {
+          "text": "Schnittflächen mit Meersalzflocken und Pfeffer würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Püree als Nocke links auf vorgewärmte Teller setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5–6** Scheiben Ente leicht gefächert, Haut oben, anlegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Jus als Spiegel daneben gießen, nicht über die Haut.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "glasierte-bundmoehren-sterne-niveau",
+  "titel": "Glasierte Bundmöhren in Möhrensaft, Estragon, Fleur de Sel",
+  "kurztitel": "Glasierte Bundmöhren",
+  "untertitel": "in Möhrensaft und Butter gegart, mit Estragon und Fleur de Sel",
+  "kategorie": "Beilage",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 20,
+    "gesamt": 35,
+    "amTag": 35
+  },
+  "bild": "bilder/glasierte-bundmoehren-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Junge Möhren, unterm Backpapierdeckel gegart und glänzend glasiert. Beilage zum Hühnerfrikassee.",
+    "Möhrensaft statt Wasser konzentriert beim Einkochen den Geschmack, anders als bei normalen Möhren.",
+    "Im Frikassee-Ablauf passt das gut in die 20 Minuten, in denen die Velouté köchelt.",
+    "Fertig glasiert kurz warten lassen, vor dem Servieren mit 1 Löffel Wasser erwärmen, bis es glänzt.",
+    "Statt Bundmöhren gehen normale Möhren, schräg in 1 cm dicke Stücke geschnitten.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Ginger_glazed_carrots_2010.jpg (CC BY 2.0)"
+  ],
+  "geraete": [
+    "Edelstahlpfanne",
+    "Backpapier"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "moehren",
+      "name": "Glasierte Möhren",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "Edelstahlpfanne",
+        "Backpapier"
+      ],
+      "zutaten": [
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Bundmöhren",
+          "vorbereitung": "mit Grün, ca. 8 kleine"
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Möhrensaft",
+          "vorbereitung": "Direktsaft"
+        },
+        {
+          "menge": 30,
+          "einheit": "ml",
+          "name": "Geflügelfond",
+          "vorbereitung": "optional, vom Frikassee"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 0.25,
+          "einheit": "TL",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 0.25,
+          "einheit": "TL",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "kalt, gewürfelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zweig",
+          "name": "Estragon",
+          "vorbereitung": "Blätter fein geschnitten",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 2.5,
+          "einheit": "ml",
+          "name": "Zitronensaft"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Fleur de Sel",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Möhren dünn schälen, das Grün bis auf ca. **1 cm** abschneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Dickere Möhren längs halbieren, damit alle gleich dick sind.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "So werden sie gleichzeitig gar"
+        },
+        {
+          "text": "Ein paar zarte Blättchen vom Möhrengrün zupfen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Backpapier rund auf Pfannengröße schneiden, kleines Loch in die Mitte.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Hält Feuchtigkeit, lässt etwas Dampf"
+        },
+        {
+          "text": "Möhren in einer Lage in die Edelstahlpfanne legen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Saft, Fond (optional), **20 g** Butter, Zucker und Salz zugeben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Je 0,25 TL Zucker und Salz"
+        },
+        {
+          "text": "Auf **Stufe 6** aufkochen, dann auf **Stufe 4** zurückschalten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Deckel direkt auflegen und etwa **11 Minuten** garen.",
+          "timer": 11,
+          "waehrend": null,
+          "hinweis": "Messer dringt leicht ein, noch Biss"
+        },
+        {
+          "text": "Deckel abnehmen und auf **Stufe 6** stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In etwa **4 Minuten** sirupartig einkochen, dabei schwenken.",
+          "timer": 4,
+          "waehrend": null,
+          "hinweis": "Rundum glänzend, nicht braun"
+        },
+        {
+          "text": "Herd aus und **10 g** kalte Butter einschwenken, bis es seidig glänzt.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Estragon und **0,5 TL** Zitronensaft unterschwenken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Anrichten, mit Fleur de Sel und Möhrengrün vollenden.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

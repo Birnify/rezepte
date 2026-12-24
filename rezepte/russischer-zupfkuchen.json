@@ -1,0 +1,252 @@
+{
+  "id": "russischer-zupfkuchen",
+  "titel": "Russischer Zupfkuchen",
+  "kurztitel": "Zupfkuchen",
+  "untertitel": "Schokoteig, Vanillequark und gezupfte Teigstücke",
+  "kategorie": "Backen",
+  "merkmale": [],
+  "portionen": 1,
+  "zeiten": {
+    "arbeit": 45,
+    "gesamt": 150,
+    "amTag": 150
+  },
+  "bild": "bilder/russischer-zupfkuchen.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/2636361414129018/Russischer-Zupfkuchen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Ergibt 1 Springform (26 cm)",
+    "Für einen dickeren Boden zwei Drittel statt der Hälfte des Teigs für den Boden verwenden."
+  ],
+  "geraete": [
+    "Handrührgerät",
+    "Frischhaltefolie",
+    "Schneebesen",
+    "Springform 26 cm",
+    "Nudelholz",
+    "Kuchengitter"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "teig",
+      "name": "Kakaoteig",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Handrührgerät",
+        "Frischhaltefolie"
+      ],
+      "zutaten": [
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Mehl",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Backkakao"
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Backpulver",
+          "vorbereitung": "gestrichen"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Päckchen",
+          "name": "Vanillezucker"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Mehl, Kakao und Backpulver in einer Rührschüssel mischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zucker, Vanillezucker, Ei und Butter zugeben und zu einem Teig verarbeiten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zur Kugel formen und in Folie mindestens **30 Minuten** kalt stellen.",
+          "timer": 30,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "fuellung",
+      "name": "Quarkfüllung",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Schneebesen"
+      ],
+      "zutaten": [
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Magerquark"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Päckchen",
+          "name": "Vanillezucker"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Vanilleschote",
+          "vorbereitung": "Mark auskratzen",
+          "skalierung": "fest"
+        },
+        {
+          "menge": 3,
+          "einheit": null,
+          "name": "Ei",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": "Päckchen",
+          "name": "Vanillepuddingpulver",
+          "skalierung": "ganz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Butter auf **Stufe 3** zerlassen und abkühlen lassen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Quark, Zucker, Vanillezucker, Vanillemark, Eier und Puddingpulver in eine Schüssel geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zerlassene Butter zugeben und mit dem Schneebesen zu einer gebundenen Masse rühren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "backen",
+      "name": "Schichten und Backen",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Springform 26 cm",
+        "Nudelholz",
+        "Kuchengitter"
+      ],
+      "zutaten": [
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "zum Fetten der Form"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Backofen auf **180 °C** Ober-/Unterhitze vorheizen und den Formboden fetten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die **Hälfte** des Teigs ausrollen und die Form mit ca. **2 cm** Rand auskleiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Quarkfüllung in die Form geben und glatt streichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den restlichen Teig in kleine Stücke zupfen und auf der Füllung verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Im unteren Ofendrittel auf dem Rost ca. **60 Minuten** bei **180 °C** backen.",
+          "timer": 60,
+          "waehrend": null
+        },
+        {
+          "text": "Den Kuchen in der Form auf einem Kuchengitter erkalten lassen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

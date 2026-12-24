@@ -1,0 +1,309 @@
+{
+  "id": "hackfleischbaellchen-mit-schafskaese-in-tomatensauce",
+  "titel": "Hackfleischbällchen mit Schafskäse in Tomatensauce",
+  "kurztitel": "Hackbällchen",
+  "untertitel": "Gefüllt mit Schafskäse, in Tomatensauce aus dem Ofen",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 75,
+    "amTag": 75
+  },
+  "bild": "bilder/hackfleischbaellchen-mit-schafskaese-in-tomatensauce.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/1263571231659978/Hackfleischbaellchen-mit-Schafskaese-in-Tomatensauce.html?utm_source=com.apple.UIKit.activity.CopyToPasteboard&utm_medium=Social%2520Sharing%2520CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [
+    "Edelstahlpfanne",
+    "Auflaufform"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "baellchen",
+      "name": "Hackbällchen",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Brötchen",
+          "vorbereitung": "vom Vortag"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Hackfleisch, gemischt"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei",
+          "vorrat": true,
+          "vorbereitung": "Größe S",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "mittelgroß, fein gewürfelt"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "zerdrückt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "frisch gemahlen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Paprikapulver"
+        },
+        {
+          "menge": 75,
+          "einheit": "g",
+          "name": "Schafskäse",
+          "vorbereitung": "in 5 Würfeln"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "zum Braten"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Brötchen in Wasser einweichen und gut ausdrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Hack, Ei, halbe Zwiebel, Knoblauch und Brötchen gut vermischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz, Pfeffer und Paprikapulver pikant würzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Aus dem Fleischteig **5 Kugeln** formen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kugeln flach drücken und je einen Würfel Schafskäse in die Mitte setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Fleischteig umschließen und zu Klößchen formen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Öl in einer Edelstahlpfanne auf **Stufe 6–7** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Klößchen rundherum anbraten und in eine Auflaufform setzen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "name": "Tomatensauce",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "mittelgroß, fein gewürfelt"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "zerdrückt"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "EL",
+          "name": "Mehl",
+          "vorrat": true
+        },
+        {
+          "menge": 125,
+          "einheit": "ml",
+          "name": "Fleischbrühe"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Tomaten, passiert"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Wasser",
+          "vorrat": true,
+          "vorbereitung": "nach Bedarf"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "nach Bedarf"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Basilikum, getrocknet"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Zwiebel und Knoblauch im Bratfett auf **Stufe 5** anbraten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Mehl darüberstäuben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter ständigem Rühren Fleischbrühe und passierte Tomaten dazugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Rühren und Wasser zugeben, bis eine nicht zu dünne Sauce entsteht.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Zucker und bei Bedarf Salz abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**5 Minuten** auf **Stufe 3** köcheln lassen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Zum Schluss das Basilikum unterrühren.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Schmoren und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Schafskäse",
+          "vorbereitung": "zerbröckelt"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Sahne"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Sauce über die Hackbällchen gießen und **25 g** Schafskäse darüberbröckeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**20 Minuten** auf der mittleren Schiene im Ofen schmoren.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "Herausnehmen und die Sahne unterrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weitere **10 Minuten** in den Ofen geben.",
+          "timer": 10,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

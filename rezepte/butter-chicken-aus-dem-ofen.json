@@ -1,0 +1,276 @@
+{
+  "id": "butter-chicken-aus-dem-ofen",
+  "titel": "Butter Chicken aus dem Ofen",
+  "kurztitel": "Butter Chicken",
+  "untertitel": "indisches Hähnchen aus dem Ofen in würziger Tomaten-Sahne-Sauce",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 40,
+    "gesamt": 120,
+    "amTag": 45
+  },
+  "bild": "bilder/butter-chicken-aus-dem-ofen.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/2766911428603391/Indisches-Butter-Chicken-aus-dem-Ofen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Dazu passt Reis oder Naan."
+  ],
+  "geraete": [
+    "Auflaufform",
+    "Fleischthermometer"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "marinade",
+      "name": "Mariniertes Hähnchen",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "mind. 1 Std., besser über Nacht"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Hähnchenbrust",
+          "vorbereitung": "in Stücken"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Paprikapulver"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Limettensaft",
+          "vorbereitung": "oder Zitronensaft"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Joghurt",
+          "vorbereitung": "1 Becher"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Cayennepfeffer"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Garam Masala"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ingwer, Stück",
+          "vorbereitung": "daumengroß, fein gerieben"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "fein gerieben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ingwer und Knoblauch fein reiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Joghurt, Limettensaft, Salz und Gewürzen zur Marinade rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Hähnchenstücke mit der Marinade mischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mindestens **1 Stunde** durchziehen lassen.",
+          "timer": 60,
+          "waehrend": null,
+          "hinweis": "Besser über Nacht im Kühlschrank"
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "name": "Butter-Sauce",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Zwiebel",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 4,
+          "einheit": "EL",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Tomaten, passiert"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zimt"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Cayennepfeffer"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ingwer, Stück",
+          "vorbereitung": "daumengroß, fein gerieben"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "fein gerieben"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Honig"
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Sahne"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Zwiebel fein hacken, Ingwer und Knoblauch reiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebel in **2 EL** Butter auf **Stufe 4–5** glasig anschwitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Tomaten, Zimt, Salz, Cayennepfeffer, Ingwer und Knoblauch zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zugedeckt **20 Minuten** auf **Stufe 3** köcheln, ab und zu rühren.",
+          "timer": 20,
+          "waehrend": null
+        },
+        {
+          "text": "Restliche **2 EL** Butter, Honig und Sahne einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weitere **3 Minuten** köcheln.",
+          "timer": 3,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Ofen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Koriander",
+          "vorbereitung": "gehackt, optional"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch in einer Auflaufform **25 Minuten** garen.",
+          "timer": 25,
+          "waehrend": null,
+          "hinweis": "Ziel: 65 °C Kerntemperatur"
+        },
+        {
+          "text": "Fleisch aus der Marinade heben, in die Sauce geben und kurz umrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**2 Minuten** in der Sauce mitköcheln lassen.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Nach Wunsch mit gehacktem Koriander bestreuen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

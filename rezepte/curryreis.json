@@ -1,0 +1,106 @@
+{
+  "id": "curryreis",
+  "titel": "Curryreis",
+  "kurztitel": "Curryreis",
+  "untertitel": "Langkornreis in Gemüsebrühe mit Zwiebel und Curry",
+  "kategorie": "Beilage",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 10,
+    "gesamt": 30,
+    "amTag": 30
+  },
+  "bild": "bilder/curryreis.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/1510101256333922/Curryreis.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "curryreis",
+      "name": "Curryreis",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Zwiebeln",
+          "vorbereitung": "abziehen, würfeln"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Langkornreis"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Currypulver"
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Gemüsebrühe"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Zwiebel abziehen und in Würfel schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Butter in einem Topf auf **Stufe 5** zerlassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwiebelwürfel und Reis darin kurz andünsten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Currypulver darüberstreuen und kurz mitdünsten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Gemüsebrühe zugießen und zugedeckt **15–20 Minuten** auf **Stufe 3** garen.",
+          "timer": 15,
+          "waehrend": null
+        },
+        {
+          "text": "Bei Bedarf mit Salz abschmecken.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

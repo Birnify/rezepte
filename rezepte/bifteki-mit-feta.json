@@ -1,0 +1,163 @@
+{
+  "id": "bifteki-mit-feta",
+  "titel": "Bifteki mit Feta",
+  "kurztitel": "Bifteki mit Feta",
+  "untertitel": "gefüllte Hackrollen aus der Pfanne",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 35,
+    "gesamt": 35,
+    "amTag": 35
+  },
+  "bild": "bilder/bifteki-mit-feta.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/3695611557864693/Bifteki-mit-Feta.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "bifteki",
+      "name": "Bifteki",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 35,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Zwiebel",
+          "vorbereitung": "klein, fein gewürfelt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Öl, neutral",
+          "vorbereitung": "zum Braten",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "Zweige",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 330,
+          "einheit": "g",
+          "name": "Rinderhackfleisch"
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Oregano"
+        },
+        {
+          "menge": 0.75,
+          "einheit": "TL",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 0.25,
+          "einheit": "TL",
+          "name": "Pfeffer",
+          "vorrat": true
+        },
+        {
+          "menge": 0.75,
+          "einheit": "TL",
+          "name": "Kreuzkümmel"
+        },
+        {
+          "menge": 4,
+          "einheit": "TL",
+          "name": "Semmelbrösel"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei",
+          "vorbereitung": "Größe L",
+          "skalierung": "ganz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Zitronensaft"
+        },
+        {
+          "menge": 70,
+          "einheit": "g",
+          "name": "Feta",
+          "vorbereitung": "in kleinen Würfeln"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Zwiebel schälen und klein schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In etwas Öl auf **Stufe 5** anschwitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Petersilie fein hacken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Feta in kleine Würfel schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Hackfleisch, Zwiebel, Petersilie und Gewürze in eine Schüssel geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Semmelbrösel, Ei und Zitronensaft zugeben und alles gut vermengen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Masse zu gleich großen, flachen Fladen formen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mittig etwas Feta verteilen und mit dem Fleisch verschließen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit angefeuchteten Händen zu Rollen formen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In Öl rundherum **10–12 Minuten** auf **Stufe 6** durchbraten.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Fertig bei 70 °C Kerntemperatur"
+        }
+      ]
+    }
+  ]
+}

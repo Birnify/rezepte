@@ -1,0 +1,369 @@
+{
+  "id": "auberginenkebab-mit-rindfleisch",
+  "titel": "Auberginenkebab mit Rindfleisch",
+  "kurztitel": "Auberginenkebab",
+  "untertitel": "geschmortes Rindfleisch auf Ofenauberginen mit Tomatensauce",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 50,
+    "gesamt": 150,
+    "amTag": 150
+  },
+  "bild": "bilder/auberginenkebab-mit-rindfleisch.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/3183991473924187/Auberginenkebab-mit-Rindfleisch.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [],
+  "geraete": [
+    "Auflaufform"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fleisch",
+      "name": "Schmorfleisch",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 330,
+          "einheit": "g",
+          "name": "Rindfleisch",
+          "vorbereitung": "in kleinen Stücken"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Olivenöl",
+          "vorbereitung": "zum Braten",
+          "vorrat": true
+        },
+        {
+          "menge": 35,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorbereitung": "kochend, bei Bedarf",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Rindfleisch in kleine Stücke schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In einem Topf in Olivenöl auf **Stufe 8** anbraten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zugedeckt **60–90 Minuten** auf **Stufe 3** köcheln, bis es weich ist.",
+          "timer": 60,
+          "waehrend": null
+        },
+        {
+          "text": "Bei Bedarf später ca. **35 ml** kochendes Wasser zugeben.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "auberginen",
+      "name": "Ofenauberginen",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Aubergine",
+          "vorbereitung": "klein"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Aubergine streifenweise schälen, einen Teil der Schale stehen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In kleine Stücke schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**10 Minuten** in Salzwasser legen, damit die Bitterstoffe austreten.",
+          "timer": 10,
+          "waehrend": null
+        },
+        {
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Aubergine aus dem Salzwasser in eine Auflaufform geben.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Salzen und mit **1 EL** Öl beträufeln.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Im Ofen ca. **30 Minuten** garen.",
+          "timer": 30,
+          "waehrend": 2
+        }
+      ]
+    },
+    {
+      "id": "pfanne",
+      "name": "Pfannenfleisch",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Zwiebel",
+          "vorbereitung": "mittelgroß, klein geschnitten"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Peperoni",
+          "vorbereitung": "halb gehackt, halb in Scheiben"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "klein, klein geschnitten"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Olivenöl",
+          "vorbereitung": "zum Braten",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pul Biber"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Zwiebel und Knoblauch klein schneiden.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Eine Hälfte der Peperoni klein schneiden.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Die andere Hälfte in Scheiben für die Dekoration beiseitelegen.",
+          "timer": null,
+          "waehrend": 2
+        },
+        {
+          "text": "Zwiebel, gehackte Peperoni, Knoblauch in Olivenöl auf **Stufe 6** anbraten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz, Pfeffer und Pul Biber abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das weich gegarte Fleisch zugeben und kurz mitbraten.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "name": "Tomatensauce",
+      "farbe": "#177E7E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Paprikamark"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Olivenöl",
+          "vorbereitung": "zum Braten",
+          "vorrat": true
+        },
+        {
+          "menge": 70,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorbereitung": "kochend",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Tomaten- und Paprikamark in Olivenöl auf **Stufe 5** anbraten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**70 ml** kochendes Wasser zugießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz und Pfeffer abschmecken und aufkochen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Ofen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Tomate",
+          "vorbereitung": "klein, in Scheiben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Tomate in Scheiben schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Auberginen aus dem Ofen nehmen und das Fleisch darauf verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Tomatensauce darübergießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Tomaten- und Peperonischeiben belegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weitere **30 Minuten** bei **200 °C** Ober-/Unterhitze garen.",
+          "timer": 30,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

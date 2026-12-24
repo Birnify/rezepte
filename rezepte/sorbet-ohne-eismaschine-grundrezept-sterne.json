@@ -1,0 +1,233 @@
+{
+  "id": "sorbet-ohne-eismaschine-grundrezept-sterne",
+  "titel": "Sorbet ohne Eismaschine – Grundrezept (Sterne-Niveau)",
+  "kurztitel": "Sorbet-Grundrezept",
+  "untertitel": "Beispiel Himbeere: flach gefroren und cremig gemixt",
+  "kategorie": "Dessert",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 6,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 450,
+    "amTag": 45
+  },
+  "bild": "bilder/sorbet-ohne-eismaschine-grundrezept-sterne.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 700 ml. Die Zutaten sind das Beispiel Himbeersorbet.",
+    "Allgemeines Grundrezept für Fruchtsorbet ohne Eismaschine: Die Masse wird flach durchgefroren und dann im Thermomix oder Hochleistungsmixer cremig gemixt. Gefrierzeit mindestens 6 Stunden, danach 30–60 Minuten nachfrieren.",
+    "Grundregel: 25–28 % Gesamtzucker in der Masse (Fruchtzucker mitgerechnet), bei sehr saurem Saft bis 30 %. Weniger Zucker ergibt ein hartes, eisiges Sorbet, mehr Zucker ein weiches, das nicht fest wird. Das Beispiel hat rund 26 %.",
+    "Mengen für andere Früchte, jeweils Püree | Zucker | Glukosesirup | Wasser | Zitronensaft:",
+    "Himbeere: 450 g | 140 g | 30 g | 80 g | 15 g",
+    "Erdbeere: 450 g | 135 g | 30 g | 80 g | 20 g",
+    "Mango: 450 g | 95 g | 30 g | 110 g | 25 g (Limette passt besser als Zitrone)",
+    "Aprikose oder Pfirsich: 450 g | 120 g | 30 g | 90 g | 20 g",
+    "Zitrone: 200 g Saft | 170 g | 30 g | 300 g | entfällt (dazu Abrieb von 1 Bio-Zitrone im Sirup ziehen lassen und passieren)",
+    "Die Tabelle gilt für reife Früchte. Sehr süße oder sehr saure Früchte vor dem Einfrieren abschmecken und mit 10–15 g Zucker oder 5–10 g Zitronensaft ausgleichen.",
+    "Glukosesirup macht das Sorbet geschmeidiger und bremst große Eiskristalle, ohne stark zu süßen. Ohne Glukosesirup stattdessen 25 g Zucker mehr nehmen; das Sorbet wird etwas härter und süßer.",
+    "Steinobst (Aprikose, Pfirsich) vor dem Pürieren entsteinen und 5 Minuten mit dem Wasser und Zucker auf Stufe 4 weich dünsten, dann pürieren; roh wird es braun. Mango und Beeren roh verarbeiten.",
+    "Im Hochleistungsmixer statt Thermomix: Stücke einfüllen, auf niedriger Geschwindigkeit starten, rasch auf höchste Geschwindigkeit stellen und mit dem Stößel 30–45 Sekunden nach unten drücken.",
+    "Schnellweg mit gefrorenen Früchten: die Früchte tiefgekühlt direkt mit dem kalten Sirup, Zitronensaft und Salz 40–60 Sekunden mixen. Bei Himbeeren 600 g nehmen (die Kerne bleiben dann drin), bei Mangowürfeln 450 g.",
+    "Länger gelagertes Sorbet wird hart, weil die eingemixte Luft fehlt, die eine Eismaschine einarbeitet. Vor dem Servieren 10–15 Minuten in den Kühlschrank stellen oder in Stücke schneiden und 15 Sekunden erneut mixen. Am besten ist es innerhalb von 2 Tagen.",
+    "Anrichten: Nocken oder Kugeln in vorgekühlten Schalen oder Gläsern, den Löffel in heißes Wasser tauchen. Als Zwischengang 1 Nocke mit einem Schuss Sekt, als Dessert mit frischen Früchten und einem knusprigen Element wie Mandelkrokant.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Strawberry_sorbet_zoomed.jpg (CC BY-SA 2.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Thermomix",
+    "feines Sieb",
+    "Gefrierbeutel 3 l",
+    "Behälter mit Deckel 1 l"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "masse",
+      "name": "Sorbetmasse",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Tiefkühler",
+        "hinweis": "flach im Beutel, mind. 6 Stunden"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "feines Sieb",
+        "Gefrierbeutel 3 l",
+        "Behälter mit Deckel 1 l"
+      ],
+      "zutaten": [
+        {
+          "menge": 600,
+          "einheit": "g",
+          "name": "Himbeeren",
+          "vorbereitung": "frisch oder aufgetaut, ergibt ca. 450 g Püree"
+        },
+        {
+          "menge": 80,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": 140,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Glukosesirup"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Zitronensaft",
+          "vorbereitung": "frisch gepresst"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "**600 g** Himbeeren fein pürieren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Hochleistungs- oder Stabmixer"
+        },
+        {
+          "text": "Durch ein feines Sieb streichen, bis nur die Kerne zurückbleiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**450 g** Püree abwiegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**80 ml** Wasser, **140 g** Zucker und Glukosesirup in kleinen Topf geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3–4 Minuten** auf **Stufe 6** rühren, bis klar und gerade aufgekocht.",
+          "timer": 3,
+          "waehrend": null
+        },
+        {
+          "text": "Vom Herd nehmen und auf Raumtemperatur abkühlen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sirup mit dem Püree, **15 g** Zitronensaft und Salz verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Abschmecken: deutlich süßer und säuerlicher als gewünscht.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Kälte dämpft beides"
+        },
+        {
+          "text": "In einen Gefrierbeutel (**3 l**) füllen, Luft herausstreichen, verschließen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Flach, höchstens **1,5–2 cm** dick, auf Brett oder Blech in den Tiefkühler.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mindestens **6 Stunden**, am besten über Nacht, bei **−18 °C** durchfrieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Einen flachen Behälter mit Deckel (ca. **1 l**) in den Tiefkühler stellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "mixen",
+      "name": "Mixen und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Thermomix"
+      ],
+      "zutaten": [],
+      "schritte": [
+        {
+          "text": "Platte im Beutel über einer Tischkante in Stücke bis **3 cm** brechen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Stücke im Thermomix **30–40 Sekunden** auf **Stufe 8** mixen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "mit dem Spatel nachschieben"
+        },
+        {
+          "text": "Einmal öffnen und die Masse vom Rand nach unten schaben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weitere **10–20 Sekunden** mixen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fertig: hell, glatt, cremig wie Softeis, ohne Eisstücke.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "nicht länger mixen, sonst schmilzt es"
+        },
+        {
+          "text": "Sofort als weiches Sorbet servieren oder in den kalten Behälter füllen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Glatt streichen und verschließen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**30–60 Minuten** nachfrieren, bis es sich abstechen lässt.",
+          "timer": 30,
+          "waehrend": null,
+          "hinweis": "für Kugeln oder Nocken"
+        }
+      ]
+    }
+  ]
+}

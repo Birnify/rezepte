@@ -1,0 +1,256 @@
+{
+  "id": "doppelt-gegartes-schweinefleisch-mit-gruenen",
+  "titel": "Doppelt gegartes Schweinefleisch mit grünen Bohnen und Erdnüssen",
+  "kurztitel": "Schwein mit Bohnen",
+  "untertitel": "doppelt gegart, mit grünen Bohnen und Erdnüssen",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 45,
+    "gesamt": 240,
+    "amTag": 90
+  },
+  "bild": "bilder/doppelt-gegartes-schweinefleisch-mit-gruenen.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/3371241501420065/Doppelt-gegartes-Schweinefleisch-mit-gruenen-Bohnen-und-Erdnuessen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Dazu gekochten Reis servieren."
+  ],
+  "geraete": [
+    "Wok oder große Pfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fleisch",
+      "name": "Mariniertes Fleisch",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "zwischendurch wenden"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "zutaten": [
+        {
+          "menge": 375,
+          "einheit": "g",
+          "name": "Schweinebraten"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Thai-Chilischote",
+          "vorbereitung": "in dünnen Scheiben",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Ingwer",
+          "vorbereitung": "1 Stück, fein gewürfelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "groß, fein gewürfelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sherry, trocken"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "EL",
+          "name": "Sojasauce, hell"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sojasauce, dunkel"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Schweinebraten in ca. **4 mm** dünne Scheiben schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Wasser in einem Topf auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch hineingeben und alles einmal aufkochen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In ein Sieb gießen, gut abtropfen und auskühlen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Chili in Scheiben schneiden, Ingwer und Knoblauch fein würfeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Sherry, heller und dunkler Sojasauce in eine Schüssel geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch mindestens **2 Stunden** im Kühlschrank marinieren, wenden.",
+          "timer": 120,
+          "waehrend": null,
+          "hinweis": "Am besten über Nacht"
+        }
+      ]
+    },
+    {
+      "id": "bohnen",
+      "name": "Grüne Bohnen",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Bohnen, grün, TK",
+          "vorbereitung": "aufgetaut"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Bohnen in Salzwasser ca. **10 Minuten** kochen.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Fast gar, aber noch bissfest"
+        },
+        {
+          "text": "Kalt abschrecken und in einem Sieb abtropfen lassen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Wok und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": "1 Std. vorher abtropfen lassen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Öl, neutral",
+          "vorbereitung": "Sonnenblumenöl zum Braten",
+          "vorrat": true
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Sojabohnen, fermentiert",
+          "vorbereitung": "schwarz"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Speisestärke",
+          "vorbereitung": "gehäuft",
+          "vorrat": true
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Erdnüsse, ungesalzen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ca. **1 Stunde** vorher das Fleisch in einem Sieb abtropfen lassen.",
+          "timer": 60,
+          "waehrend": null
+        },
+        {
+          "text": "Die Marinade in einer Schüssel auffangen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Öl im Wok oder in einer großen Pfanne auf **Stufe 8** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Das Fleisch darin pfannenrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Bohnen, Sojabohnen und Marinade zugeben, einmal aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Stärke mit etwas kaltem Wasser verrühren, zugeben, kurz aufkochen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zum Schluss die Erdnüsse zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit schwarzem Pfeffer und bei Bedarf Sojasauce abschmecken.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

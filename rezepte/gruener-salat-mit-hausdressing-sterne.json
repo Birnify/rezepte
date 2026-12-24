@@ -1,0 +1,289 @@
+{
+  "id": "gruener-salat-mit-hausdressing-sterne",
+  "titel": "Grüner Salat mit cremigem Senf-Schalotten-Hausdressing, Schnittlauch",
+  "kurztitel": "Grüner Salat",
+  "untertitel": "mit cremigem Senf-Schalotten-Dressing und Schnittlauch",
+  "kategorie": "Beilage",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 30,
+    "gesamt": 40,
+    "amTag": 5
+  },
+  "bild": "bilder/gruener-salat-mit-hausdressing-sterne.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 280 ml Dressing auf Vorrat, reicht für 6–7 Salate für 2. Dosis: 40 ml auf 150 g Blätter.",
+    "Öl zu Essig 4:1, gestreckt mit Fond und Joghurt: leichter als Vinaigrette, haftet trotzdem. Salz ca. 1,8 %.",
+    "Lieber zu wenig Dressing und nachgeben: richtig, wenn nach dem Essen keine Flüssigkeit im Teller steht.",
+    "Trockene Blätter sind das Wichtigste: an nassem Salat haftet nichts, es verwässert und läuft ab.",
+    "Dressing hält 5 Tage (Schalotte, Joghurt). Vor Gebrauch kräftig schütteln, bei Bedarf kurz aufmixen.",
+    "Fond: heller Hühnerfond aus dem Schnellkochtopf oder Gemüsefond. Sonst 50 ml kaltes Wasser, flacher.",
+    "Ohne Joghurt: 50 g durch 30 ml Fond und 10 g Senf ersetzen, hält dann 7–10 Tage.",
+    "Kopfsalat, Romana, Eichblatt, Batavia, Feldsalat (2–3-mal waschen), für Bitterkeit Frisée, Radicchio.",
+    "Gewaschene, trockene Blätter halten in einer Dose zwischen Küchenpapier 2 Tage im Kühlschrank.",
+    "Varianten: je mit 1 EL Kerbel, Estragon, Petersilie als Kräutersalat; zu Fisch plus 1 TL Zitronensaft.",
+    "Variante: mit 20 g gehobeltem Parmesan und Croûtons.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Salad_(4).jpg (Public domain, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "Stabmixer",
+    "hoher Mixbecher",
+    "Schraubglas",
+    "Salatschleuder"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "dressing",
+      "name": "Hausdressing",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 5,
+        "text": "bis 5 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "vor Gebrauch kräftig schütteln"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Stabmixer",
+        "hoher Mixbecher",
+        "Schraubglas"
+      ],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Schalotten",
+          "vorbereitung": "ca. 30 g, sehr fein gewürfelt",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 30,
+          "einheit": "ml",
+          "name": "Weißweinessig"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Dijon-Senf"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Honig"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Hühnerfond, hell",
+          "vorbereitung": "ungesalzen, kalt"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Naturjoghurt 3,5 %"
+        },
+        {
+          "menge": 90,
+          "einheit": "ml",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "z. B. Rapsöl"
+        },
+        {
+          "menge": 30,
+          "einheit": "ml",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "weiß, frisch gemahlen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Schalotte, Essig und Salz im hohen Mixbecher verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**10 Minuten** ziehen lassen.",
+          "timer": 10,
+          "waehrend": null,
+          "hinweis": "Nimmt Schärfe, löst das Salz"
+        },
+        {
+          "text": "Senf, Honig, Fond und Joghurt zur Schalotte geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Stabmixer auf den Becherboden setzen und beide Öle angießen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**20–30 Sekunden** mixen, dabei langsam hochziehen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Hell, cremig, überzieht den Löffel dünn"
+        },
+        {
+          "text": "Mit weißem Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Pur zu kräftig, sauer, salzig: richtig"
+        },
+        {
+          "text": "In ein Schraubglas füllen und kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "salat",
+      "name": "Blattsalat",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "locker abgedeckt und trocken"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "Salatschleuder"
+      ],
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Blattsalat",
+          "vorbereitung": "geputzt gewogen, z. B. Kopfsalat oder Romana"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Äußere und welke Blätter entfernen, Strunk herausschneiden.",
+          "timer": null,
+          "waehrend": 1
+        },
+        {
+          "text": "Blätter ablösen, große mundgerecht zupfen, nicht schneiden.",
+          "timer": null,
+          "waehrend": 1,
+          "hinweis": "Helle Herzblätter ganz lassen"
+        },
+        {
+          "text": "Blätter **1 Minute** in kaltem Wasser vorsichtig bewegen.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "**5 Minuten** liegen lassen, damit der Sand zu Boden sinkt.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "Mit den Händen herausheben, nicht abgießen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bei Sand am Boden: erneut waschen"
+        },
+        {
+          "text": "In 2 Portionen ins Küchentuch schlagen und kräftig ausschwenken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Oder in die Salatschleuder"
+        },
+        {
+          "text": "Vollständig trocken auf ein Tuch breiten, abdecken, kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": "erst unmittelbar vor dem Essen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Schnittlauch",
+          "vorbereitung": "in feinen Röllchen"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Fleur de Sel",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Blätter in eine große, weite Schüssel geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**40 ml** Dressing am Schüsselrand angießen, nicht auf die Blätter.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit den Händen von unten locker durchheben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Dünn glänzend, keine Pfütze"
+        },
+        {
+          "text": "Schnittlauch und Fleur de Sel aufstreuen, sofort servieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Locker und hoch mittig auf kalte Teller setzen, Herzblätter oben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht andrücken"
+        }
+      ]
+    }
+  ]
+}

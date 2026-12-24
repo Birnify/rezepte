@@ -1,0 +1,474 @@
+{
+  "id": "klare-rinderkraftbruehe-mit-flaedle-und",
+  "titel": "Klare Rinderkraftbrühe mit Flädle und Gemüsewürfeln",
+  "kurztitel": "Rinderkraftbrühe",
+  "untertitel": "mit Flädle und Gemüsewürfeln",
+  "kategorie": "Vorspeise",
+  "merkmale": [
+    "vorbereitbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 60,
+    "gesamt": 140,
+    "amTag": 25
+  },
+  "bild": "bilder/klare-rinderkraftbruehe-mit-flaedle-und.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 750 ml Brühe: 2 Portionen à 200 ml, Rest zum Einfrieren.",
+    "Consommé: dunkler Rinderfond, mit Klärfleisch und Eiweiß geklärt und dabei ein zweites Mal mit Fleisch und Gemüse verstärkt. Glasklar, bernsteinfarben und kräftig. Den Fond am Vortag kochen oder auftauen, er muss kalt und fettfrei sein.",
+    "Grundlage ist der Dunkle Rinderfond aus dem Schnellkochtopf (1 l, nicht eingekocht). Er muss vollständig entfettet sein, am sichersten über Nacht kalt gestellt und die Fettschicht abgehoben. Fett behindert die Klärung.",
+    "Hellere, klassische Fassung: statt des dunklen Fonds eine frische Rinderbrühe ansetzen. 800 g Beinscheibe und 500 g Rinderknochen 3 Minuten blanchieren und abspülen, mit 1 halbierten, in der trockenen Pfanne dunkel gerösteten Zwiebel, 100 g Karotte, 80 g Sellerie, 80 g Lauch und 1,8 l kaltem Wasser im Schnellkochtopf 60 Minuten auf Ring 2 garen (ankochen auf Stufe 9, halten auf Stufe 5), natürlich abdampfen, passieren und entfetten. Füllmenge ca. 3,3 l und damit unter der Zwei-Drittel-Grenze.",
+    "Warum es funktioniert: Das Eiweiß aus Eiklar und Fleisch gerinnt beim langsamen Erhitzen zu einem Netz, das Trübstoffe einfängt und als Kuchen aufsteigt. Die Brühe filtert sich beim Ziehen durch diesen Kuchen. Die Eiswürfel verlängern die Aufheizphase.",
+    "Fehlerbild trüb: zu schnell erhitzt, nach dem Flocken weitergerührt oder sprudelnd gekocht. Rettung: Brühe vollständig abkühlen, mit 2 frischen Eiweiß verrühren und noch einmal langsam klären.",
+    "Hoher, schmaler Topf: Der Fleischkuchen muss die Oberfläche geschlossen bedecken. In einem breiten Topf reißt er auf.",
+    "Salz: 6 g auf 750 ml sind 0,8 %. Die Brühe wird sehr heiß gegessen und wirkt dann milder gesalzen als lauwarm beim Abschmecken.",
+    "Flädle: Der Teig ergibt 3 dünne Pfannkuchen, für 2 Portionen braucht es etwa die Hälfte. Die übrigen Streifen locker einfrieren und gefroren in die heiße Brühe geben.",
+    "Einlage immer getrennt garen und erst im Teller mit der Brühe zusammenbringen, sonst trübt sie die Consommé.",
+    "Aufbewahren: Die restlichen ca. 350 ml Brühe halten sich 3 Tage im Kühlschrank oder 6 Monate im Tiefkühler. Beim Aufwärmen nur bis kurz vor den Siedepunkt erhitzen.",
+    "Anrichten: vorgewärmte tiefe Teller, Einlage in die Mitte, Brühe am Tisch aus einem Kännchen angießen. Gemüsewürfel und Flädle exakt gleich fein schneiden.",
+    "Alternative Einlage: Markklößchen oder kleine Semmelknödel; als Schuss statt Sherry passt auch 1 TL Portwein.",
+    "Die 2 übrigen Eigelb für Mayonnaise, Hollandaise oder Pastateig verwenden.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Consomme_de_volaille.jpg (CC BY-SA 4.0, Wikimedia Commons)"
+  ],
+  "geraete": [
+    "hoher schmaler Topf",
+    "Holzspatel",
+    "Kelle",
+    "feines Sieb",
+    "Passiertuch",
+    "beschichtete Pfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "bruehe",
+      "name": "Kraftbrühe",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 2,
+        "text": "bis 2 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "abgedeckt, hält 3 Tage"
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "hoher schmaler Topf",
+        "Holzspatel",
+        "Kelle",
+        "feines Sieb",
+        "Passiertuch"
+      ],
+      "zutaten": [
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Rinderhackfleisch, mager",
+          "vorbereitung": "Klärfleisch aus Wade oder Keule, grob gewolft"
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Karotten",
+          "vorbereitung": "fein gewürfelt"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Lauch",
+          "vorbereitung": "heller Teil, fein gewürfelt"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "vorbereitung": "fein gewürfelt"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Tomaten",
+          "vorbereitung": "grob gewürfelt"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Eiweiß",
+          "vorbereitung": "Größe M, ca. 70 g",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Eiswürfel"
+        },
+        {
+          "menge": 5,
+          "einheit": null,
+          "name": "Pfefferkörner, schwarz",
+          "vorbereitung": "angedrückt",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorbereitung": "klein",
+          "vorrat": true,
+          "skalierung": "fest"
+        },
+        {
+          "menge": 3,
+          "einheit": null,
+          "name": "Petersilienstiele",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": "l",
+          "name": "Rinderfond, dunkel",
+          "vorbereitung": "ungesalzen, entfettet, kalt"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Hackfleisch, Karotten, Lauch, Sellerie und Tomaten im Topf mischen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Hoch und schmal, ca. 3 l"
+        },
+        {
+          "text": "Eiweiß mit einer Gabel kurz anschlagen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Eiswürfeln, Gewürzen und Petersilie gründlich unters Fleisch rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**1 l** kalten Rinderfond angießen und alles gut verrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Kalt, sonst gerinnt das Eiweiß zu früh"
+        },
+        {
+          "text": "**15–20 Minuten** auf **Stufe 5** erhitzen und ständig langsam rühren.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "Holzspatel über den Topfboden"
+        },
+        {
+          "text": "Ab ca. **65 °C**, wenn graue Flocken aufsteigen, nicht mehr rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Weiter erhitzen, bis der Fleischkuchen schließt und Brühe durchbricht.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sofort auf **Stufe 3** zurückschalten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit der Kelle an der Durchbruchstelle ein Loch von ca. **4 cm** öffnen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**45 Minuten** offen auf **Stufe 3** ziehen lassen, nicht rühren.",
+          "timer": 45,
+          "waehrend": null,
+          "hinweis": "Nur leise wallen, nie sprudeln"
+        },
+        {
+          "text": "Feines Sieb mit feuchtem Passiertuch auf einen sauberen Topf setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Brühe vorsichtig durch das Loch schöpfen und durchlaufen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht drücken; ca. 750 ml, glasklar"
+        },
+        {
+          "text": "Fettaugen mit einem flach gezogenen Blatt Küchenpapier entfernen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "flaedle",
+      "name": "Flädle",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "aufgerollt und geschnitten, abgedeckt"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "beschichtete Pfanne"
+      ],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei, Größe M",
+          "vorrat": true,
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 80,
+          "einheit": "ml",
+          "name": "Milch"
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorbereitung": "frisch gerieben",
+          "vorrat": true
+        },
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Schnittlauch",
+          "vorbereitung": "in feinen Röllchen"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Ei, Milch, Mehl, Salz und Muskat mit dem Schneebesen glatt rühren.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "**3 g** Schnittlauch unterrühren.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "Den Teig **20 Minuten** quellen lassen.",
+          "timer": 20,
+          "waehrend": 9
+        },
+        {
+          "text": "Pfanne (**24 cm**) auf **Stufe 5** erhitzen und dünn mit Butter ausstreichen.",
+          "timer": null,
+          "waehrend": 9,
+          "hinweis": "Butter reicht für 3 Pfannkuchen"
+        },
+        {
+          "text": "Ein Drittel des Teigs eingießen und hauchdünn verschwenken.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "Je Seite **60–90 Sekunden** hellgolden backen.",
+          "timer": 1,
+          "waehrend": 9
+        },
+        {
+          "text": "Zwei weitere Pfannkuchen ebenso backen.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "Auskühlen lassen, eng aufrollen und in **2 mm** feine Streifen schneiden.",
+          "timer": null,
+          "waehrend": 9
+        }
+      ]
+    },
+    {
+      "id": "gemuese",
+      "name": "Gemüsewürfel",
+      "farbe": "#E07B2E",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Karotten",
+          "vorbereitung": "2 mm gewürfelt"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "vorbereitung": "2 mm gewürfelt"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Lauch",
+          "vorbereitung": "heller Teil, 2 mm gewürfelt"
+        },
+        {
+          "menge": 500,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorbereitung": "zum Blanchieren",
+          "vorrat": true
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorbereitung": "für das Blanchierwasser",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Karotte, Sellerie und Lauch in **2 mm** große Würfel schneiden.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "**500 ml** Wasser mit **5 g** Salz auf **Stufe 9** aufkochen.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "Karotte und Sellerie **2 Minuten** garen.",
+          "timer": 2,
+          "waehrend": 9
+        },
+        {
+          "text": "Lauch für die letzten **30 Sekunden** zugeben.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "In ein Sieb gießen, eiskalt abschrecken und abtropfen lassen.",
+          "timer": null,
+          "waehrend": 9
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 8,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 6,
+          "einheit": "g",
+          "name": "Salz, fein",
+          "vorbereitung": "höchstens, 0,8 % der Brühe",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "ml",
+          "name": "Sherry, trocken (Fino)",
+          "vorbereitung": "oder Madeira"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Schnittlauch",
+          "vorbereitung": "in feinen Röllchen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Brühe auf **Stufe 6** bis kurz vor den Siedepunkt erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit **10 ml** Sherry und zuerst **4 g** Salz abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Dann grammweise bis höchstens **6 g** nachsalzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zwei tiefe Teller mit heißem Wasser vorwärmen und abtrocknen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je die Hälfte der Gemüsewürfel in die Teller geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Je eine kleine Handvoll Flädle dazugeben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Zusammen ca. 1,5 Pfannkuchen"
+        },
+        {
+          "text": "Je **200 ml** sehr heiße Brühe angießen und mit Schnittlauch bestreuen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

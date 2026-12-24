@@ -1,0 +1,133 @@
+{
+  "id": "tiroler-kaiserschmarrn",
+  "titel": "Tiroler Kaiserschmarrn",
+  "kurztitel": "Kaiserschmarrn",
+  "untertitel": "mit Rosinen und Puderzucker aus der zugedeckten Pfanne",
+  "kategorie": "Dessert",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 25,
+    "gesamt": 25,
+    "amTag": 25
+  },
+  "bild": "bilder/tiroler-kaiserschmarrn.jpg",
+  "quelle": "https://www.chefkoch.de/rezepte/1014251206624261/Tiroler-Kaiserschmarrn.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "notizen": [
+    "Ist der Teig zu schwer, um ihn im Ganzen zu wenden, vorher in vier Teile teilen."
+  ],
+  "geraete": [
+    "beschichtete Pfanne mit Deckel",
+    "Pfannenwender"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "schmarrn",
+      "name": "Kaiserschmarrn",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "zutaten": [
+        {
+          "menge": 70,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 125,
+          "einheit": "ml",
+          "name": "Milch"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Ei",
+          "vorrat": true,
+          "vorbereitung": "Größe L",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "zum Backen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Rosinen",
+          "vorbereitung": "einige"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Puderzucker",
+          "vorbereitung": "zum Bestäuben"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Mehl mit Milch und Salz zu einem glatten Teig verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Eier hineinschlagen und vorsichtig unterheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Butter in einer beschichteten Pfanne auf **Stufe 5** erhitzen und den Teig hineingeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Rosinen bestreuen und zugedeckt auf beiden Seiten goldgelb backen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Ist er zu schwer: vorher vierteln"
+        },
+        {
+          "text": "Den Schmarrn mit dem Pfannenwender in Stücke zerteilen und **25 g** Zucker dazugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Den Deckel noch einmal kurz auflegen, dann alles verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Zum Servieren mit Puderzucker bestäuben.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

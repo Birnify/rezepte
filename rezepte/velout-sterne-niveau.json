@@ -1,0 +1,208 @@
+{
+  "id": "velout-sterne-niveau",
+  "titel": "Velouté",
+  "kurztitel": "Velouté",
+  "untertitel": "Helle Grundsoße aus hellem Hühnerfond",
+  "kategorie": "Soßen",
+  "merkmale": [
+    "einfrierbar"
+  ],
+  "portionen": 4,
+  "zeiten": {
+    "arbeit": 20,
+    "gesamt": 60,
+    "amTag": 60
+  },
+  "bild": "bilder/velout-sterne-niveau.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 500 ml.",
+    "Helle Grundsoße: seidig, glänzend, ohne Mehlgeschmack. Die Qualität hängt fast ganz am Fond, deshalb den eigenen hellen Fond aus dem Schnellkochtopf nehmen.",
+    "Verhältnis: 60 g Mehlschwitze (30 g Butter und 30 g Mehl) je 1 l Fond am Anfang, danach um gut ein Drittel einkochen. Für eine dickere Basis (Füllungen, Ragout fin) 30 g Butter und 30 g Mehl auf 800 ml nehmen.",
+    "Sauce suprême (2 Portionen): 250 ml Geflügelvelouté mit 100 ml Sahne auf Stufe 5 auf ca. 250 ml einkochen, vom Herd nehmen, 20 g kalte Butter einschwenken, mit Zitronensaft und Salz abschmecken. Zu Geflügel, Kalbsbries, Spargel.",
+    "Sauce allemande (2 Portionen): 1 Eigelb mit 50 ml Sahne verrühren, 3 EL von 250 ml heißer Velouté einrühren und alles zurück in den Topf geben. Auf Stufe 3 unter Rühren auf 82–85 °C erhitzen, nicht kochen, mit Zitronensaft und 1 Prise Muskat abschmecken, passieren. Zu Kalb, Zunge, Frikassee.",
+    "Weißweinsauce (2 Portionen): 1 fein gewürfelte Schalotte mit 100 ml trockenem Weißwein und 50 ml Noilly Prat auf ca. 3 EL einkochen, 250 ml Velouté und 80 ml Sahne zugeben, 5 Minuten auf Stufe 3 simmern, passieren und 20 g kalte Butter einmixen. Zu Fisch die Velouté mit Fischfond ansetzen.",
+    "Fehlerbild Klümpchen: Fond zu schnell oder zu heiß angegossen. Rettung: kräftig aufkochen, mit dem Stabmixer glatt mixen und passieren.",
+    "Fehlerbild Mehlgeschmack oder stumpfer Glanz: zu kurz ausgekocht. Weitere 10–15 Minuten simmern und abschäumen.",
+    "Zu dick: mit heißem Fond esslöffelweise verdünnen. Zu dünn: weiter einkochen, nicht nachträglich Mehl zugeben.",
+    "Angebrannter Boden: nicht kratzen, sofort in einen sauberen Topf umgießen. Schmeckt die Sauce danach bitter, ist sie nicht zu retten.",
+    "Haltbarkeit: abgedeckt 3 Tage im Kühlschrank, eingefroren 3 Monate (z. B. in Portionen à 250 ml). Beim Erwärmen auf Stufe 4 mit dem Schneebesen aufrühren, bei Bedarf einen Schuss Fond zugeben.",
+    "Warmhalten: bis 1 Stunde auf Stufe 1–2 mit Butterflöckchen oder direkt aufliegender Folie.",
+    "Kalbsvelouté: nur mit hellem, ungeröstetem Kalbsfond (Knochen blanchiert, kein Tomatenmark). Der dunkle Kalbsfond der Sammlung ist dafür ungeeignet.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Making_White_sauce_5.jpg (CC BY-SA 3.0)"
+  ],
+  "geraete": [
+    "Topf mit schwerem Boden",
+    "Schneebesen",
+    "feines Sieb"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "veloute",
+      "name": "Velouté",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 20,
+      "geraete": [
+        "Topf mit schwerem Boden",
+        "Schneebesen",
+        "Kelle",
+        "feines Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 800,
+          "einheit": "ml",
+          "name": "Hühnerfond, hell",
+          "vorbereitung": "ungesalzen, zimmerwarm und flüssig"
+        },
+        {
+          "menge": 24,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 24,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorbereitung": "in Flöckchen, für die Oberfläche",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "weiß, frisch gemahlen",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Zitronensaft",
+          "vorbereitung": "wenige Tropfen"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Fond abmessen und kalt oder zimmerwarm bereitstellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "So klumpt die Mehlschwitze nicht"
+        },
+        {
+          "text": "**24 g** Butter auf **Stufe 4** schmelzen, bis sie aufschäumt.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Topf mit schwerem Boden"
+        },
+        {
+          "text": "**24 g** Mehl auf einmal einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**3 Minuten** unter ständigem Rühren mit dem Schneebesen anschwitzen.",
+          "timer": 3,
+          "waehrend": null,
+          "hinweis": "Hell, sandig, Butterkeksduft; keine Farbe"
+        },
+        {
+          "text": "Topf vom Herd ziehen und **1 Minute** abkühlen lassen.",
+          "timer": 1,
+          "waehrend": null
+        },
+        {
+          "text": "Ein Drittel des Fonds angießen und sofort glatt rühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Dicke, klümpchenfreie Paste"
+        },
+        {
+          "text": "Übrigen Fond in zwei Portionen einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Unter Rühren auf **Stufe 6** aufkochen, auch an der Topfkante.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sobald die Sauce kocht, auf **Stufe 3** zurückschalten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**40 Minuten** offen auf **Stufe 3** leise simmern, bis ca. **500 ml** übrig sind.",
+          "timer": 40,
+          "waehrend": null,
+          "hinweis": "Kein Mehlgeschmack mehr"
+        },
+        {
+          "text": "Alle **5 Minuten** am Boden entlang rühren.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "Schaum und Haut mit einer Kelle vom Rand abheben.",
+          "timer": null,
+          "waehrend": 9
+        },
+        {
+          "text": "Nappe-Probe: Die Sauce überzieht den Löffelrücken dünn und gleichmäßig.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Fingerstrich bleibt stehen"
+        },
+        {
+          "text": "Durch ein feines Sieb in einen sauberen Topf passieren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Salz, weißem Pfeffer und wenigen Tropfen Zitronensaft abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Für Ableitungen erst dort salzen"
+        },
+        {
+          "text": "Butterflöckchen auf der heißen Oberfläche schmelzen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "So bildet sich keine Haut"
+        },
+        {
+          "text": "Sofort weiterverarbeiten oder abkühlen lassen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}

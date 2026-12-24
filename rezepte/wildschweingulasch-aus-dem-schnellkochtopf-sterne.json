@@ -1,0 +1,538 @@
+{
+  "id": "wildschweingulasch-aus-dem-schnellkochtopf-sterne",
+  "titel": "Wildschweingulasch aus dem Schnellkochtopf (Sterne-Niveau)",
+  "kurztitel": "Wildschweingulasch",
+  "untertitel": "aus dem Schnellkochtopf mit Schalotten, Champignons, Speck und Spätzle",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar",
+    "einfrierbar"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 90,
+    "gesamt": 180,
+    "amTag": 45
+  },
+  "bild": "bilder/wildschweingulasch-aus-dem-schnellkochtopf-sterne.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt 2–3 Portionen",
+    "Wildschweingulasch mit gerösteten Gewürzen, stufenweise eingekochtem Rotwein und Demi-Glace, dazu Garnitur und Spätzle in brauner Butter.",
+    "Am besten am Vortag bis zum Passieren und Entfetten kochen und Sauce und Fleisch getrennt kalt stellen.",
+    "Nur reines Schmalz nehmen, kein Griebenschmalz.",
+    "Wenn die Sauce nach dem Passieren zu dünn ist, lieber länger einkochen als mit Mehl binden.",
+    "Übrige Portionen lassen sich einfrieren, die Garnitur dann aber frisch machen.",
+    "Passt dazu: ein Klecks Preiselbeeren auf dem Teller und ein Blaufränkisch.",
+    "Bild: https://commons.wikimedia.org/wiki/File:Jabal%C3%AD_estofado_-_juantiagues_2013.jpg (CC BY-SA 2.0)"
+  ],
+  "geraete": [
+    "Vitaquick",
+    "Bräter oder Eisenpfanne",
+    "Mörser",
+    "Stabmixer",
+    "feines Sieb",
+    "Fetttrennkanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "gulasch",
+      "name": "Schmorfleisch und Sud",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "Sauce und Fleisch getrennt kalt stellen"
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 60,
+      "geraete": [
+        "Vitaquick",
+        "Bräter oder Eisenpfanne",
+        "Mörser",
+        "Stabmixer",
+        "feines Sieb",
+        "Fetttrennkanne"
+      ],
+      "zutaten": [
+        {
+          "menge": 5,
+          "einheit": null,
+          "name": "Wacholderbeeren"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Pimentkörner"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Pfefferkörner, schwarz"
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Wildschweingulasch",
+          "vorbereitung": "3–4 cm große Würfel"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Schweineschmalz",
+          "vorbereitung": "oder Butterschmalz"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "in dünnen Halbringen"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Paprika, edelsüß"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Paprika, rosenscharf"
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Rotwein, trocken"
+        },
+        {
+          "menge": 300,
+          "einheit": "ml",
+          "name": "Wildfond",
+          "vorbereitung": "oder dunkler Kalbsfond, wenig Salz"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Demi-Glace",
+          "vorbereitung": "gefroren, 2 Würfel à 50 ml"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorrat": true,
+          "skalierung": "fest"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Majoran, getrocknet"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Bio-Orangenschale",
+          "vorbereitung": "Streifen, mit dem Sparschäler"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Wacholder, Piment und Pfeffer **2 Minuten** auf **Stufe 5** trocken rösten.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "bis sie duften"
+        },
+        {
+          "text": "Sofort aus der Pfanne nehmen und im Mörser fein zerstoßen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch von Silberhaut und groben Sehnen befreien.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Feines Bindegewebe dranlassen"
+        },
+        {
+          "text": "Zu große Stücke auf **3–4 cm** nachschneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Trocken tupfen und **30 Minuten** Zimmertemperatur annehmen lassen.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Bräter oder unbeschichtete Pfanne mit **1 EL** Schmalz auf **Stufe 8** erhitzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Fleisch in Portionen rundum kräftig braun anbraten.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Herausnehmen, beiseitestellen und den Saft auffangen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Restliches Schmalz und Zwiebeln in dieselbe Pfanne auf **Stufe 5** geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**20 Minuten** unter gelegentlichem Rühren schmoren.",
+          "timer": 20,
+          "waehrend": null,
+          "hinweis": "tief goldbraun; bei Ansatz Wasser zugeben"
+        },
+        {
+          "text": "Knoblauch und Tomatenmark **2 Minuten** unter Rühren mitrösten.",
+          "timer": 2,
+          "waehrend": null,
+          "hinweis": "bis das Mark dunkler wird"
+        },
+        {
+          "text": "Pfanne vom Herd nehmen und beide Paprikapulver einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Nach **30 Sekunden** mit einem Drittel Rotwein ablöschen.",
+          "timer": 0.5,
+          "waehrend": null
+        },
+        {
+          "text": "Auf **Stufe 6** zurückstellen und fast ganz einkochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "bis es sirupartig glänzt"
+        },
+        {
+          "text": "Mit dem 2. und 3. Drittel Wein wiederholen, insgesamt ca. **8 Minuten**.",
+          "timer": 8,
+          "waehrend": null,
+          "hinweis": "Bratensatz immer lösen"
+        },
+        {
+          "text": "Mit Wildfond ablöschen und den Bratensatz vollständig lösen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Alles mit Fleisch und Saft in den sauberen Vitaquick geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Demi-Glace, Lorbeer, Gewürze, Majoran, Orangenschale und Salz zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Kurz erhitzen und rühren, bis die Demi-Glace geschmolzen ist.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nichts darf am Boden ansetzen"
+        },
+        {
+          "text": "Deckel schließen und auf **Ring 2** bringen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Achtung: Topf steht unter Druck"
+        },
+        {
+          "text": "**30 Minuten** auf **Stufe 5** garen.",
+          "timer": 30,
+          "waehrend": null
+        },
+        {
+          "text": "Herd aus und den Druck **15 Minuten** von selbst abbauen lassen.",
+          "timer": 15,
+          "waehrend": null,
+          "hinweis": "so bleibt das Fleisch saftiger"
+        },
+        {
+          "text": "Ein Stück probieren: Es soll sich mit der Gabel leicht zerteilen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "sonst 5–10 Min. auf Ring 2 garen"
+        },
+        {
+          "text": "Fleisch mit der Schaumkelle herausheben und abgedeckt beiseitestellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Lorbeer und Orangenschale entfernen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Sauce kurz mit dem Stabmixer pürieren und durch ein feines Sieb streichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "In die Fetttrennkanne gießen, absetzen lassen und das Fett abtrennen.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "garnitur",
+      "name": "Garnitur",
+      "farbe": "#F2C230",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "zutaten": [
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Speck, durchwachsen",
+          "vorbereitung": "in feinen Stäbchen"
+        },
+        {
+          "menge": 6,
+          "einheit": null,
+          "name": "Schalotten",
+          "vorbereitung": "klein, geschält, größere halbiert"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Champignons, braun",
+          "vorbereitung": "halbiert oder geviertelt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Die Pfanne ausspülen.",
+          "timer": null,
+          "waehrend": 20
+        },
+        {
+          "text": "Speck darin auf **Stufe 5** knusprig auslassen und herausnehmen.",
+          "timer": null,
+          "waehrend": 20
+        },
+        {
+          "text": "Schalotten mit **10 g** Butter, Zucker und 3 EL Wasser in einen kleinen Topf geben.",
+          "timer": null,
+          "waehrend": 20
+        },
+        {
+          "text": "Zugedeckt **10–12 Minuten** weich garen.",
+          "timer": 10,
+          "waehrend": 20
+        },
+        {
+          "text": "Dann offen glänzend glasieren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "bis sie glänzen"
+        },
+        {
+          "text": "Speckfett richtig heiß werden lassen, Champignons in einer Lage zugeben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit **10 g** Butter **2–3 Minuten** braten, ohne zu rühren.",
+          "timer": 2,
+          "waehrend": null
+        },
+        {
+          "text": "Fertig braten, erst am Ende salzen und alles beiseitestellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "bis die Pilze gebräunt sind"
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Sauce und Anrichten",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "zutaten": [
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Edelbitterschokolade 70 %"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Rotweinessig"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorrat": true,
+          "vorbereitung": "gewürfelt"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "für braune Butter"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Spätzle, frisch",
+          "vorbereitung": "Frischepackung"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "fein geschnitten"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Sauce in einer breiten Pfanne offen auf **Stufe 5** einkochen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "bis sie den Löffelrücken überzieht"
+        },
+        {
+          "text": "Auf **Stufe 2** stellen und die Schokolade einrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Rotweinessig und Salz abschmecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "**20 g** kalte Butter Stück für Stück einschwenken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Ab jetzt nicht mehr kochen"
+        },
+        {
+          "text": "Das Fleisch **5 Minuten** in der Sauce erwärmen.",
+          "timer": 5,
+          "waehrend": null
+        },
+        {
+          "text": "**25 g** Butter in großer Pfanne auf **Stufe 6** aufschäumen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "bis sie nussig riecht, hellbraun"
+        },
+        {
+          "text": "Spätzle dazugeben und mit einer Gabel auflockern.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Etwa **6 Minuten** unter gelegentlichem Wenden braten.",
+          "timer": 6,
+          "waehrend": null,
+          "hinweis": "heiß und stellenweise goldbraun"
+        },
+        {
+          "text": "Die Spätzle leicht salzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Die Garnitur kurz in der Pfanne erwärmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Gulasch in vorgewärmte tiefe Teller geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Schalotten, Champignons und Speck darauf verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "text": "Mit Petersilie bestreuen und die Spätzle daneben anrichten.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    }
+  ]
+}
