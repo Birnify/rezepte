@@ -85,9 +85,13 @@ export const uebersicht = {
 
 const kochBand = (r) => band([
   { text: 'Einkauf', symbol: 'einkauf', href: '#/einkauf', aktion: 'einkaufFuer' },
+  { text: 'Planen', symbol: 'plan', href: '#/plan', aktion: 'planFuer' },
   { text: 'Kochen', symbol: 'kochen', href: `#/bereit/${r.id}`, haupt: true }
 ]);
-const bandAktionen = (r) => ({ einkaufFuer: () => { z.einkaufRezept = r.id; speichern(); } });
+const bandAktionen = (r) => ({
+  einkaufFuer: () => { z.einkaufRezept = r.id; speichern(); },
+  planFuer: () => { z.planRezept = r.id; speichern(); }
+});
 
 function vorabGruppen(r) {
   const tage = [...new Set(r.bausteine.map((b) => b.vorab?.tage || 0))].sort((a, b) => b - a);

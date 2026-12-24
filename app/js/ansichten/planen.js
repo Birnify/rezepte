@@ -12,10 +12,12 @@ export const plan = {
   zeichne() {
     const t = termin();
     const r = t && rezept(t.rezept);
-    const offen = terminOffen || !t;
-    const formular = `<div class="karte termin-formular">
-      <label><span>Rezept</span><select data-wahl="termin" name="rezept">${daten.rezepte.map((x) => `<option value="${esc(x.id)}"${x.id === t?.rezept ? ' selected' : ''}>${esc(x.kurztitel || x.titel)}</option>`).join('')}</select></label>
-      <label><span>Datum</span><input type="date" data-wahl="termin" name="datum" value="${t?.datum || ''}" min="${heute()}"></label>
+    // Das Rezept kommt von der Rezeptseite („Planen"), nicht aus einer Auswahlliste.
+    const wahl = rezept(z.planRezept) || r;
+    const offen = terminOffen || !t || (wahl && wahl !== r);
+    const formular = !wahl ? `<div class="karte termin-formular"><p class="leer">Öffne ein Rezept und tippe unten auf „Planen".</p><a class="zeile" href="#/">Zu den Rezepten</a></div>` : `<div class="karte termin-formular">
+      <label><span>Rezept</span><b>${esc(wahl.kurztitel || wahl.titel)}</b><input type="hidden" name="rezept" value="${esc(wahl.id)}"></label>
+      <label><span>Datum</span><input type="date" data-wahl="termin" name="datum" value="${wahl === r ? t?.datum || '' : ''}" min="${heute()}"></label>
       <label><span>Uhrzeit</span><input type="time" data-wahl="termin" name="zeit" value="${t?.zeit || '19:00'}"></label>
     </div>`;
 
@@ -58,6 +60,7 @@ export const plan = {
           // Formular offen halten, damit Rezept und Uhrzeit noch geändert werden können
           terminOffen = true;
           setzeTermin(datum ? { rezept: wert('rezept'), datum, zeit: wert('zeit') || '19:00' } : null);
+          if (datum) z.planRezept = null;
           speichern();
           return true;
         }
