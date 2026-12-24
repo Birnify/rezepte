@@ -1,4 +1,4 @@
-import { esc, mengeText } from './helfer.js';
+import { esc, mengeText, zutatMenge } from './helfer.js';
 import { bandSymbol, haken, pfeilLinks, pfeilRechts } from './icons.js';
 
 /** Foto mit Farbring; ohne Foto Kreis in der Farbe mit Anfangsbuchstabe. */
@@ -17,8 +17,8 @@ export function ersatz(klasse, stil, buchstabe) {
 }
 
 /** Kopf- und Kartenbilder; fehlt das Foto, bleibt eine ruhige Fläche. */
-export const foto = (r, klasse) => (r.bild
-  ? `<img class="${klasse}" src="${esc(r.bild)}" alt="" data-ersatz>`
+export const foto = (r, klasse, zusatz = '') => (r.bild
+  ? `<img class="${klasse}" src="${esc(r.bild)}" alt="" ${zusatz} data-ersatz>`
   : `<span class="${klasse} ohne-bild" aria-hidden="true"></span>`);
 
 export const pfeil = `<span class="pfeil">${pfeilRechts}</span>`;
@@ -52,8 +52,15 @@ export function hakenZeile({ aktion, key, an, name, unter, rechts, vor = '', kla
     ${klasse.includes('haken-rechts') ? `<span class="box" aria-hidden="true">${haken}</span>` : ''}</label>`;
 }
 
-export const zutatZeile = (name, menge, einheit) =>
-  `<div class="zeile"><span class="zeile-text"><span>${esc(name)}</span></span><span class="menge">${esc(mengeText(menge, einheit))}</span></div>`;
+export const zutatZeile = (x, faktor) =>
+  `<div class="zeile"><span class="zeile-text"><span>${esc(x.name)}</span>${x.vorbereitung ? `<small>${esc(x.vorbereitung)}</small>` : ''}</span><span class="menge">${esc(mengeText(zutatMenge(x, faktor), x.einheit))}</span></div>`;
+
+/** Bei anderer Portionszahl: Schritttexte und Gefäße werden nicht umgerechnet. */
+export function mengenHinweis(r, faktor, klasse = 'neben') {
+  if (faktor === 1) return '';
+  const n = r.portionen === 1 ? '1 Portion' : `${r.portionen} Portionen`;
+  return `<p class="${klasse}">Mengen im Text gelten für ${n}.${faktor >= 2 ? ' Topf- und Pfannengröße prüfen.' : ''}</p>`;
+}
 
 let uhr;
 export function hinweis(text) {

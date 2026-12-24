@@ -1,6 +1,6 @@
 // Ableitungen aus Rezeptdaten und Gerätezustand. Kein DOM.
 import { z, einkaufStand } from './zustand.js';
-import { heute, tagMinus, skaliere } from './helfer.js';
+import { heute, tagMinus, zutatMenge } from './helfer.js';
 
 export const daten = { stand: null, rezepte: [], vorrat: [] };
 export const rezept = (id) => daten.rezepte.find((r) => r.id === id);
@@ -48,7 +48,7 @@ export function einkaufsListe(r) {
   const kaufen = new Map();
   const vorrat = new Map();
   const nimm = (ziel, zutat, woher) => {
-    let menge = skaliere(zutat.menge, f, zutat.einheit);
+    let menge = zutatMenge(zutat, f);
     let einheit = zutat.einheit || '';
     if (menge != null && einheit === 'kg') { menge *= 1000; einheit = 'g'; }
     if (menge != null && einheit === 'l') { menge *= 1000; einheit = 'ml'; }

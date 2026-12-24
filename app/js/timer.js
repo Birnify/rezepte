@@ -10,6 +10,8 @@ let geaendert = () => {};
 
 const id = (rid, nr) => `${rid}:${nr}`;
 export const laeuft = (rid, nr) => z.timer.some((t) => t.id === id(rid, nr));
+/** Gestartet und noch nicht abgelaufen. */
+export const laeuftNoch = (rid, nr) => z.timer.some((t) => t.id === id(rid, nr) && t.ende > Date.now());
 
 /** Muss aus einer Berührung heraus aufgerufen werden, sonst bleibt der Ton stumm. */
 export function tonFreigeben() {
@@ -39,7 +41,7 @@ function ton() {
 
 export function starten(r, schritt) {
   tonFreigeben();
-  z.timer.push({ id: id(r.id, schritt.nr), rezept: r.id, baustein: schritt.b.id, nr: schritt.nr, ende: Date.now() + schritt.timer * 60000 });
+  z.timer.push({ id: id(r.id, schritt.nr), rezept: r.id, baustein: schritt.b.id, nr: schritt.nr, ende: Date.now() + Math.round(schritt.timer * 60) * 1000 });
   speichern();
   zeichnen();
 }
@@ -81,8 +83,13 @@ export function zeichnen() {
 
 export function takt(beiAenderung) {
   geaendert = beiAenderung;
+  const abgelaufen = () => z.timer.filter((t) => t.ende <= Date.now()).length;
+  let zuletzt = abgelaufen();
   setInterval(() => {
     zeichnen();
+    const jetzt = abgelaufen();
+    if (jetzt > zuletzt) { zuletzt = jetzt; geaendert(); }
+    zuletzt = jetzt;
     // höchstens eine Minute lang alle 2 Sekunden läuten
     const um = z.timer.some((t) => t.ende <= Date.now() && Date.now() - t.ende < 60000);
     if (um && Date.now() - letzterTon > 1900) { letzterTon = Date.now(); ton(); }

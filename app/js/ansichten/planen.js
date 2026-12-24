@@ -28,7 +28,9 @@ export const plan = {
         gruppen.get(tag).push(b);
       }
       tage = [...gruppen.keys()].sort().map((tag) => {
-        const rechts = tag === t.datum && r.zeiten?.amTag ? `um ${uhrMinus(t.zeit, r.zeiten.amTag)} anfangen` : '';
+        const arbeit = gruppen.get(tag).reduce((n, b) => n + (b.arbeit || 0), 0);
+        // Am Essenstag zählt die Startzeit (wie im Entwurf), sonst die Arbeitsminuten.
+        const rechts = tag === t.datum && r.zeiten?.amTag ? `um ${uhrMinus(t.zeit, r.zeiten.amTag)} anfangen` : arbeit ? `ca. ${arbeit} Min. Arbeit` : '';
         return `<div class="karte"><div class="kartenkopf"><h2>${tagKurz(tag)}</h2><span class="neben">${rechts}</span></div>
           ${gruppen.get(tag).map((b) => hakenZeile({
     aktion: 'fertig', key: b.id, an: erledigt(r, b), name: b.name,

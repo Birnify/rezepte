@@ -1,9 +1,9 @@
 // Bereitstellen und Kochmodus
-import { esc, fett, skaliere, mengeText } from '../helfer.js';
+import { esc, fett, mengeText, zutatMenge, minutenText } from '../helfer.js';
 import { kreuz, liste as listeSymbol, uhr } from '../icons.js';
 import { z, speichern } from '../zustand.js';
 import { rezept, faellig, faktor, erledigt, geplant, terminFuer, tagVon, tageText, kochSchritte } from '../modell.js';
-import { punkt, band, hakenZeile, zutatZeile } from '../ui.js';
+import { punkt, band, hakenZeile, zutatZeile, mengenHinweis } from '../ui.js';
 import * as timer from '../timer.js';
 
 const STUFEN = [56, 48, 40, 34, 30];
@@ -19,13 +19,20 @@ export const bereit = {
     const fertig = zeilen.filter((k) => haken[k]).length;
     const tage = [...new Set(bausteine.map((b) => b.vorab?.tage || 0))];
     const wann = tage.length === 1 ? tageText(tage[0]) : `${bausteine.length} Bausteine`;
+    // Geräte nur für die heutigen Bausteine; ohne Angaben an den Bausteinen die des Rezepts.
+    const geraete = r.bausteine.some((b) => b.geraete?.length)
+      ? [...new Set(bausteine.flatMap((b) => b.geraete || []))]
+      : r.geraete || [];
+    const vorhanden = r.bausteine.filter((b) => erledigt(r, b))
+      .map((b) => (b.vorab?.lagerung ? `${b.name} (${b.vorab.lagerung})` : b.name));
     return {
       html: `<div class="titelzeile oben">${schliessen(r)}<h1>Bereitstellen</h1></div>
       <div class="seite eng">
         ${bausteine.length ? `<p class="neben">Heute: ${wann} · ${fertig} von ${zeilen.length} bereit</p>` : '<p>Alles erledigt.</p>'}
+        ${vorhanden.length ? `<p>Fertig: ${esc(vorhanden.join(', '))}</p>` : ''}
         ${bausteine.map((b) => `<div class="karte"><div class="titelzeile karten-titel">${punkt(b)}<h2>${esc(b.name)}</h2></div>
-          ${b.zutaten.map((x, i) => hakenZeile({ aktion: 'bereit', key: `${b.id}:${i}`, an: haken[`${b.id}:${i}`], name: x.name, rechts: mengeText(skaliere(x.menge, f, x.einheit), x.einheit) })).join('')}</div>`).join('')}
-        ${r.geraete?.length ? `<p><b>Geräte:</b> ${esc(r.geraete.join(', '))}</p>` : ''}
+          ${b.zutaten.map((x, i) => hakenZeile({ aktion: 'bereit', key: `${b.id}:${i}`, an: haken[`${b.id}:${i}`], name: x.name, unter: x.vorbereitung, rechts: mengeText(zutatMenge(x, f), x.einheit) })).join('')}</div>`).join('')}
+        ${geraete.length ? `<p><b>Geräte:</b> ${esc(geraete.join(', '))}</p>` : ''}
       </div>`,
       leiste: band([
         { text: 'Zurück', symbol: 'zurueck', href: `#/rezept/${r.id}` },
@@ -71,10 +78,10 @@ export function passeSchriftAn() {
   const satz = document.getElementById('satz');
   if (!flaeche) return;
   flaeche.classList.remove('rollt');
-  // Das längste Wort muss ungetrennt in die Zeile passen (Zeichenbreite etwa 0,56 der Schriftgröße).
+  // Das längste Wort muss ungetrennt in die Zeile passen (Zeichenbreite vorsichtig 0,62 der Schriftgröße).
   const laengstes = Math.max(...satz.textContent.split(/\s+/).map((w) => w.length));
   for (const px of STUFEN) {
-    if (px !== STUFEN.at(-1) && laengstes * px * 0.56 > satz.clientWidth) continue;
+    if (px !== STUFEN.at(-1) && laengstes * px * 0.62 > satz.clientWidth) continue;
     satz.style.fontSize = `${px}px`;
     const zuBreit = satz.scrollWidth > satz.clientWidth + 1
       || [...satz.querySelectorAll('strong')].some((s) => s.offsetWidth > satz.clientWidth);
@@ -98,7 +105,10 @@ export const kochen = {
     const b = schritt.b;
     const f = faktor(r);
     const n = heutige.length;
-    const bezug = schritt.waehrend != null ? alle[schritt.waehrend] : null;
+    // Nur ein früherer Schritt desselben Durchgangs, dessen Timer noch läuft.
+    const bezug = schritt.waehrend != null && schritt.waehrend < schritt.nr
+      ? heutige.find((x) => x.nr === schritt.waehrend && timer.laeuftNoch(r.id, x.nr))
+      : null;
     const laeuft = timer.laeuft(r.id, schritt.nr);
     const letzter = s.i === n - 1;
     return {
@@ -107,10 +117,10 @@ export const kochen = {
         <div class="kochinhalt">
           <div class="titelzeile">${punkt(b, 56)}<div class="spalte"><b class="kochname">${esc(b.name)}</b><span>Schritt ${s.i + 1} von ${n}</span></div></div>
           <div class="fortschritt" role="img" aria-label="Fortschritt: ${s.i + 1} von ${n}"><div style="width:${Math.round(((s.i + 1) / n) * 100)}%"></div></div>
-          ${bezug ? `<p class="etikett">währenddessen: ${esc(bezug.b.id === b.id ? `Schritt ${s.i} läuft` : bezug.b.name)}</p>` : ''}
-          ${f !== 1 ? `<p class="neben">Mengen im Satz gelten für ${r.portionen} Portionen.</p>` : ''}
-          <div id="satzflaeche" class="satzflaeche"><p id="satz" lang="de">${fett(schritt.text)}</p></div>
-          ${schritt.timer ? `<button type="button" class="timerknopf" data-aktion="timer">${uhr}${laeuft ? 'Timer beenden' : `Timer ${schritt.timer} Min.`}</button>` : ''}
+          ${bezug ? `<p class="etikett">solange: ${esc(bezug.b.name)}</p>` : ''}
+          ${mengenHinweis(r, f)}
+          <div id="satzflaeche" class="satzflaeche"><p id="satz" lang="de">${fett(schritt.text)}</p>${schritt.hinweis ? `<p class="kochhinweis" lang="de">${esc(schritt.hinweis)}</p>` : ''}</div>
+          ${schritt.timer ? `<button type="button" class="timerknopf" data-aktion="timer">${uhr}${laeuft ? 'Timer beenden' : `Timer ${minutenText(schritt.timer)} Min.`}</button>` : ''}
         </div>
       </div>`,
       leiste: band([
@@ -120,7 +130,7 @@ export const kochen = {
       blatt: zutatenOffen ? `<div class="abdeckung" data-aktion="zutaten"></div>
         <div class="zutatenblatt" role="dialog" aria-label="Zutaten für ${esc(b.name)}">
           <div class="kartenkopf"><h2>${esc(b.name)}</h2><button type="button" class="rund" data-aktion="zutaten" aria-label="Zutaten schließen">${kreuz}</button></div>
-          ${b.zutaten.map((x) => zutatZeile(x.name, skaliere(x.menge, f, x.einheit), x.einheit)).join('')}
+          ${b.zutaten.map((x) => zutatZeile(x, f)).join('')}
         </div>` : '',
       aktionen: {
         zutaten: () => { zutatenOffen = !zutatenOffen; return true; },

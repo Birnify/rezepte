@@ -52,7 +52,12 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
 .kurz { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pfeil { flex: none; display: flex; color: var(--neben); }
 .aufklappen { width: 100%; min-height: 64px; text-align: left; }
-.aufklappen[aria-expanded="true"] .pfeil { transform: rotate(90deg); }
+.aufklappen[aria-expanded="true"] .pfeil, details[open] .pfeil { transform: rotate(90deg); }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary:focus-visible { outline-offset: -4px; }
+summary ~ .zeile { border-top: 1px solid var(--linie); }
+.notiz { padding-top: 12px; padding-bottom: 12px; overflow-wrap: anywhere; }
 
 .cb { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .box { flex: none; width: 28px; height: 28px; border-radius: 9px; border: 2px solid #8A8A85; display: flex; align-items: center; justify-content: center; }
@@ -142,7 +147,9 @@ body[data-ansicht="kochen"] .ansicht { padding-bottom: 0; }
 .kochname { font-size: 20px; }
 .fortschritt { flex: none; height: 4px; border-radius: 2px; background: var(--linie); }
 .fortschritt div { height: 4px; border-radius: 2px; background: var(--schrift); }
-.etikett { align-self: flex-start; padding: 6px 14px; border-radius: var(--radius); background: var(--flaeche); font-size: 14px; }
+.etikett { align-self: flex-start; padding: 6px 14px; border-radius: var(--radius); background: var(--flaeche); color: var(--neben); }
+.kochmodus, .kochmodus .neben { font-size: 20px; }
+.kochhinweis { margin-top: 16px; color: var(--neben); }
 .satzflaeche { flex: 1; min-height: 0; overflow: hidden; }
 .satzflaeche.rollt { overflow-y: auto; }
 #satz { font-size: 48px; line-height: 1.15; hyphens: auto; -webkit-hyphens: auto; text-wrap: balance; overflow-wrap: break-word; }

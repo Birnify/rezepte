@@ -1,9 +1,9 @@
 // Übersicht, Rezept, Baustein
-import { esc, fett, dauer, tagKurz, heute, mengeText, skaliere } from '../helfer.js';
+import { esc, fett, dauer, tagKurz, heute } from '../helfer.js';
 import { lupe, bandSymbol } from '../icons.js';
 import { z, speichern } from '../zustand.js';
 import { daten, rezept, baustein, termin, erledigt, portionen, faktor, faellig, tagVon, tageText } from '../modell.js';
-import { punkt, foto, pfeil, band, reiter, zurueckKnopf, zutatZeile } from '../ui.js';
+import { punkt, foto, pfeil, band, reiter, zurueckKnopf, zutatZeile, mengenHinweis } from '../ui.js';
 
 const KATEGORIEN = ['Vorspeise', 'Hauptspeise', 'Dessert', 'Backen', 'Beilage', 'Soßen', 'Fonds'];
 let suche = '';
@@ -14,7 +14,7 @@ const passt = (r) => {
   if (kategorie && r.kategorie !== kategorie) return false;
   const q = suche.trim().toLocaleLowerCase('de');
   if (!q) return true;
-  return [r.titel, r.kurztitel, r.untertitel, ...r.bausteine.flatMap((b) => b.zutaten.map((x) => x.name))]
+  return [r.titel, r.kurztitel, r.untertitel, ...r.bausteine.flatMap((b) => [b.name, ...b.zutaten.map((x) => x.name)])]
     .some((t) => (t || '').toLocaleLowerCase('de').includes(q));
 };
 
@@ -26,16 +26,18 @@ function heroZeile(r) {
 }
 
 function treffer() {
-  const liste = daten.rezepte.filter(passt);
+  const liste = daten.rezepte.filter(passt)
+    .sort((a, b) => (a.kurztitel || a.titel).localeCompare(b.kurztitel || b.titel, 'de'));
   if (!liste.length) return '<p class="leer">Nichts gefunden.</p>';
   const t = termin();
-  const gross = liste.find((r) => r.id === t?.rezept) || liste[0];
-  return `<a class="hero" href="#/rezept/${esc(gross.id)}">
+  const gross = liste.find((r) => r.id === t?.rezept);
+  const hero = gross ? `<a class="hero" href="#/rezept/${esc(gross.id)}">
       ${foto(gross, 'hero-bild')}
-      ${t?.rezept === gross.id ? `<span class="hero-marke glas">Geplant für ${tagKurz(t.datum)}</span>` : ''}
+      <span class="hero-marke glas">Geplant für ${tagKurz(t.datum)}</span>
       <span class="hero-fuss glas"><span class="gross">${esc(gross.kurztitel || gross.titel)}</span><span class="klein">${esc(heroZeile(gross))}</span></span>
-    </a>` + liste.filter((r) => r !== gross).map((r) => `<div class="karte"><a class="rezeptzeile" href="#/rezept/${esc(r.id)}">
-      ${foto(r, 'vorschau')}
+    </a>` : '';
+  return hero + liste.filter((r) => r !== gross).map((r) => `<div class="karte"><a class="rezeptzeile" href="#/rezept/${esc(r.id)}">
+      ${foto(r, 'vorschau', 'width="84" height="84" loading="lazy" decoding="async"')}
       <span class="zeile-text"><b>${esc(r.kurztitel || r.titel)}</b><small class="kurz">${esc((r.untertitel || '').replace(/^mit /, ''))}</small><small>${esc(r.kategorie)} · ${dauer(r.zeiten?.arbeit)} Arbeit</small></span>
       ${pfeil}</a></div>`).join('');
 }
@@ -76,18 +78,32 @@ function vorabGruppen(r) {
 const anzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 const marke = (b) => (b.merkmale?.includes('einfrierbar') ? 'einfrierbar' : b.zukaufen || b.merkmale?.includes('grundrezept') ? 'Grundrezept' : '');
 
+function quelle(text) {
+  if (!text) return '';
+  if (!/^https?:\/\//i.test(text)) return `<p class="neben">Quelle: ${esc(text)}</p>`;
+  let name = text;
+  try { name = new URL(text).hostname.replace(/^www\./, ''); } catch { /* ganze Adresse zeigen */ }
+  return `<p class="neben">Quelle: <a class="textlink" href="${esc(text)}" target="_blank" rel="noopener">${esc(name)}</a></p>`;
+}
+
+const notizen = (r) => (r.notizen?.length
+  ? `<details class="karte"><summary class="zeile aufklappen"><b class="zeile-text">Notizen</b>${pfeil}</summary>${r.notizen.map((n) => `<p class="zeile notiz">${esc(n)}</p>`).join('')}</details>`
+  : '');
+
 export const rezeptSeite = {
   zeichne(id) {
     const r = rezept(id);
     return {
       html: `<div class="kopfbild">${foto(r, 'kopf')}${zurueckKnopf('#/', 'Zurück zur Übersicht', 'glas schwebt')}</div>
       <div class="blattseite">
-        <div class="kopftext"><h1>${esc(r.kurztitel || r.titel)}</h1><p class="neben">${esc(r.untertitel)}</p></div>
+        <div class="kopftext"><h1>${esc(r.kurztitel || r.titel)}</h1><p class="neben">${esc(r.untertitel)}</p>${r.merkmale?.length ? `<small>${esc(r.merkmale.join(' · '))}</small>` : ''}</div>
         <div class="zeiten">${[['arbeit', 'Arbeit'], ['gesamt', 'gesamt'], ['amTag', 'am Tag selbst']].map(([k, t]) => `<div><b>${dauer(r.zeiten?.[k])}</b><small>${t}</small></div>`).join('')}</div>
         ${vorabGruppen(r)}
         <div class="karte">${r.bausteine.map((b) => `<a class="zeile bausteinzeile${erledigt(r, b) ? ' erledigt' : ''}" href="#/rezept/${esc(r.id)}/${esc(b.id)}">
           ${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${anzahl(b.zutaten.length, 'Zutat', 'Zutaten')} · ${anzahl(b.schritte.length, 'Schritt', 'Schritte')}${erledigt(r, b) ? ' · fertig' : ''}</small></span>
           <small>${marke(b)}</small>${pfeil}</a>`).join('')}</div>
+        ${notizen(r)}
+        ${quelle(r.quelle)}
       </div>`,
       leiste: kochBand(r),
       aktionen: bandAktionen(r)
@@ -113,9 +129,9 @@ export const bausteinSeite = {
             <button type="button" class="rund" data-aktion="portion" data-key="-1" aria-label="Eine Portion weniger">−</button>
             <button type="button" class="rund" data-aktion="portion" data-key="1" aria-label="Eine Portion mehr">+</button></div>
           ${zutaten
-    ? b.zutaten.map((x) => zutatZeile(x.name, skaliere(x.menge, f, x.einheit), x.einheit)).join('')
-    : (f !== 1 ? `<p class="zeile neben">Mengen in den Schritten gelten für ${r.portionen} Portionen.</p>` : '') +
-      b.schritte.map((s, i) => `<div class="zeile schritt"><span class="nr">${i + 1}</span><span lang="de">${fett(s.text)}</span></div>`).join('')}
+    ? b.zutaten.map((x) => zutatZeile(x, f)).join('')
+    : mengenHinweis(r, f, 'zeile neben') +
+      b.schritte.map((s, i) => `<div class="zeile schritt"><span class="nr">${i + 1}</span><span class="zeile-text" lang="de"><span>${fett(s.text)}</span>${s.hinweis ? `<small>${esc(s.hinweis)}</small>` : ''}</span></div>`).join('')}
         </div>
       </div>`,
       leiste: kochBand(r),

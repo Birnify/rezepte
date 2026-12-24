@@ -39,6 +39,20 @@ export function skaliere(menge, faktor, einheit) {
   return x >= 10 ? raster(1) : raster(0.5);
 }
 
+/** Menge einer Zutat beim Umrechnen: „fest" bleibt, „ganz" wird auf ganze Stücke aufgerundet. */
+export function zutatMenge(zutat, faktor) {
+  const { menge, einheit, skalierung } = zutat;
+  if (menge == null || faktor === 1 || skalierung === 'fest') return menge ?? null;
+  if (skalierung === 'ganz') return Math.max(1, Math.ceil(menge * faktor - 1e-9));
+  return skaliere(menge, faktor, einheit);
+}
+
+/** Timerdauer in Minuten, Sekunden als Dezimalminute: 2.75 wird „2:45". */
+export function minutenText(min) {
+  const s = Math.round(min * 60);
+  return s % 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : `${s / 60}`;
+}
+
 export function mengeText(menge, einheit) {
   if (menge == null) return einheit || '';
   let m = menge;
