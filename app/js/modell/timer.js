@@ -1,7 +1,8 @@
 // Mehrere Timer, als Endzeit gespeichert: Sie laufen über Ansichtswechsel und Neuladen weiter.
 import { z, speichern } from './stand.js';
 import { rezept, baustein } from './rezepte.js';
-import { ausListe, listenText, kochAuswahl, kochSchritte, standEintrag } from './kochen.js';
+import { ausListe, listenText, kochAuswahl, kochSchritte, standEintrag, schrittText } from './kochen.js';
+import { kurz } from '../helfer.js';
 
 export const timerId = (rid, nr) => `${rid}:${nr}`;
 const vorhanden = (t) => !!baustein(rezept(t.rezept), t.baustein);
@@ -21,9 +22,16 @@ export function starteTimer(r, schritt, liste, jetzt = Date.now()) {
   speichern();
 }
 
+/** Liefert, wie man den Timer zurückholt; ein inzwischen neu gestarteter bleibt. */
 export function beendeTimer(id) {
+  const weg = findeTimer(id);
   z.timer = z.timer.filter((t) => t.id !== id);
   speichern();
+  return () => {
+    if (!weg || findeTimer(id)) return;
+    z.timer.push(weg);
+    speichern();
+  };
 }
 
 /** Timer, deren Rezept oder Baustein es nicht mehr gibt, aussortieren. */
@@ -45,6 +53,38 @@ export function uhrText(s) {
   const h = Math.floor(s / 3600);
   const m = String(Math.floor((s % 3600) / 60)).padStart(h ? 2 : 1, '0');
   return `${h ? `${h}:` : ''}${m}:${String(s % 60).padStart(2, '0')}`;
+}
+
+const zweistellig = (n) => String(n).padStart(2, '0');
+
+/** Anzeige in der Ablage: „08:30", „1:20:00"; nach dem Ablauf die Zeit seitdem, „+1:12". */
+export function ablageZeit(t, jetzt = Date.now()) {
+  if (abgelaufen(t, jetzt)) return `+${uhrText(Math.floor((jetzt - t.ende) / 1000))}`;
+  const s = restSekunden(t, jetzt);
+  return s < 3600 ? `${zweistellig(Math.floor(s / 60))}:${zweistellig(s % 60)}` : uhrText(s);
+}
+
+/**
+ * Die Timer für die Ablage neben Schritt `nr` von Rezept `rid`: `abgelaufen` (am längsten zuerst), `eigener` (der noch
+ * laufende dieses Schritts oder null) und `uebrige` (die kürzeste Restzeit zuerst).
+ */
+export function timerAblage(rid, nr, jetzt = Date.now()) {
+  const alle = timerListe().sort((a, b) => a.ende - b.ende);
+  const laufende = alle.filter((t) => !abgelaufen(t, jetzt));
+  const id = timerId(rid, nr);
+  return {
+    abgelaufen: alle.filter((t) => abgelaufen(t, jetzt)),
+    eigener: laufende.find((t) => t.id === id) || null,
+    uebrige: laufende.filter((t) => t.id !== id)
+  };
+}
+
+/** Zweite Zeile eines Timers: der Satz seines Schritts, bei einem anderen Gericht als `rid` dessen Name. */
+export function timerZeile(t, rid) {
+  const r = rezept(t.rezept);
+  if (r.id !== rid) return kurz(r);
+  const schritt = kochSchritte(r, r.bausteine).find((x) => x.nr === t.nr);
+  return schritt ? schrittText(r, schritt).replaceAll('**', '') : '';
 }
 
 /** Der frühere Schritt desselben Durchgangs, während dessen Timer dieser Schritt erledigt wird; sonst null. */

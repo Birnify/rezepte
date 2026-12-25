@@ -1,7 +1,7 @@
 // Bereitstellen: abzuhakende Zutaten, Geräte und für welchen Tag.
-import { heute } from '../helfer.js';
+import { heute, portionenText } from '../helfer.js';
 import { z, speichern } from './stand.js';
-import { erledigt } from './rezepte.js';
+import { erledigt, faktor, portionen } from './rezepte.js';
 import { terminFuer, tagVon } from './plan.js';
 
 export const bereitHaken = (r) => z.bereit[r.id] || {};
@@ -18,6 +18,22 @@ export function geraeteFuer(r, bausteine) {
   return r.bausteine.some((b) => b.geraete?.length)
     ? [...new Set(bausteine.flatMap((b) => b.geraete || []))]
     : r.geraete || [];
+}
+
+export const geraetSchluessel = (name) => `geraet:${name}`;
+
+/** Zähler am Tablet: dort sind auch die Geräte abzuhaken. */
+export function bereitZaehler(r, bausteine) {
+  const haken = bereitHaken(r);
+  const zeilen = [...bereitSchluessel(bausteine), ...geraeteFuer(r, bausteine).map(geraetSchluessel)];
+  return { fertig: zeilen.filter((k) => haken[k]).length, gesamt: zeilen.length };
+}
+
+/** Bei anderer Portionszahl der Satz unter dem Titel, sonst leer. */
+export function portionenHinweis(r) {
+  const f = faktor(r);
+  if (f === 1) return '';
+  return `für ${portionenText(portionen(r))}${f >= 2 ? ' · Topf- und Pfannengröße prüfen' : ''}`;
 }
 
 /** Für welchen Tag: ohne genannte Liste heute; bei einer Liste ihr gemeinsamer Plantag, falls er nicht heute ist. */

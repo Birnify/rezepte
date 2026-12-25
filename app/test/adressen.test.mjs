@@ -17,6 +17,8 @@ test('jede Adresse hat die gewohnte Form', () => {
   assert.equal(adresse.bereit('huhn', 'jus'), '#/bereit/huhn/jus');
   assert.equal(adresse.kochen('huhn', 'jus,teig'), '#/kochen/huhn/jus,teig');
   assert.equal(adresse.kochen('huhn', ['jus', 'teig']), '#/kochen/huhn/jus,teig');
+  assert.equal(adresse.teilen('huhn'), 'r/huhn/');
+  assert.equal(adresse.teilen('huhn', 'jus & co'), 'r/huhn/?teil=jus%20%26%20co');
 });
 
 test('hin und zurück, auch mit Zeichen, die kodiert werden müssen', () => {

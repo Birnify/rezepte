@@ -3,7 +3,7 @@ import { esc, fett, portionenText } from '../helfer.js';
 import { rezept, baustein, portionen, faktor, naechstePortionen, setzePortionen } from '../modell/rezepte.js';
 import { adresse } from '../adressen.js';
 import { punkt, zutatZeile, mengenHinweis } from '../ui/bausteine.js';
-import { zurueckZeile } from '../ui/leisten.js';
+import { zurueckZeile, teilenKnopf } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
 import { rezeptAktionsreihe, rezeptAktionen } from './teile/rezeptleiste.js';
 import { terminBlatt, blattEingaben } from './teile/terminblatt.js';
@@ -42,7 +42,7 @@ export const bausteinSeite = {
     const b = baustein(r, bid);
     const unter = [b.vorab?.text, b.vorab?.lagerung, ...(b.merkmale || [])].filter(Boolean).join(' · ');
     return {
-      html: `${zurueckZeile(adresse.rezept(r.id))}
+      html: `${zurueckZeile(adresse.rezept(r.id), teilenKnopf('Teil'))}
       <div class="seite eng">
         <div class="titelzeile">${punkt(b, 56)}<div><h1>${esc(b.name)}</h1><span class="neben">${esc(unter)}</span></div></div>
         ${umschalter(b)}
@@ -55,7 +55,7 @@ export const bausteinSeite = {
       blatt: terminBlatt(),
       danach: stelleRollstandHer,
       aktionen: {
-        ...rezeptAktionen(r),
+        ...rezeptAktionen(r, b),
         umschalten: (el) => { gezeigt = el.dataset.key; return true; },
         portion: (el) => {
           setzePortionen(r, naechstePortionen(r, Number(el.dataset.key)));

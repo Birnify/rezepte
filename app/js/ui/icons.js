@@ -29,4 +29,5 @@ export const pfeilLinks = svg(10, 16, '0 0 10 16', '<path d="M8 2L2 8l6 6"/>', 2
 export const kreuz = svg(14, 14, '0 0 20 20', '<path d="M3 3l14 14M17 3L3 17"/>', 2.4);
 export const liste = svg(18, 15, '0 0 22 18', '<path d="M7 3h13M7 9h13M7 15h13M2 3h.01M2 9h.01M2 15h.01"/>', 2.2);
 export const uhr = svg(20, 20, '0 0 22 22', '<circle cx="11" cy="12" r="8"/><path d="M11 8v4l3 2M8 1.5h6"/>', 2.2);
+export const teilenSymbol = svg(18, 20, '0 0 20 22', '<path d="M10 14V2M5.5 6L10 1.5 14.5 6M4 10H3a1 1 0 00-1 1v8a1 1 0 001 1h14a1 1 0 001-1v-8a1 1 0 00-1-1h-1"/>', 2);
 export const haken = svg(16, 12, '0 0 18 14', '<path d="M2 7l5 5L16 2"/>', 2.6, '#FFFFFF');

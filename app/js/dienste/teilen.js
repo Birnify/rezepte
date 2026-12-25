@@ -12,3 +12,21 @@ export async function teilen(text, { kopiert = 'Text kopiert.', frage = 'Text zu
     window.prompt(frage, text);
   }
 }
+
+/**
+ * Einen Verweis weitergeben: Teilen-Menü mit Titel; ohne das in die Zwischenablage.
+ * Liefert 'geteilt', 'abgebrochen', 'kopiert' oder 'gezeigt'.
+ */
+export async function teileLink(titel, url) {
+  if (navigator.share) {
+    try { await navigator.share({ title: titel, url }); return 'geteilt'; } catch (e) { if (e.name === 'AbortError') return 'abgebrochen'; }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    hinweis('Link kopiert');
+    return 'kopiert';
+  } catch {
+    window.prompt('Link zum Kopieren:', url);
+    return 'gezeigt';
+  }
+}

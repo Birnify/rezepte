@@ -6,7 +6,8 @@
 import { heute } from '../helfer.js';
 import { adresse, istKochablauf } from '../adressen.js';
 import { z, speichern } from './stand.js';
-import { rezept, erledigt, arbeitVon } from './rezepte.js';
+import { rezept, erledigt, arbeitVon, faktor } from './rezepte.js';
+import { satzUmgerechnet } from './schrittzutaten.js';
 import { geplant, terminFuer, tagVon, termin } from './plan.js';
 
 const offene = (r) => geplant(r).filter((b) => !erledigt(r, b));
@@ -71,6 +72,9 @@ export function kochSchritte(r, bausteine) {
   const ids = new Set(bausteine.map((b) => b.id));
   return alle.filter((s) => ids.has(s.b.id));
 }
+
+/** Der Satz eines Schritts mit den Mengen für die eingestellten Portionen (fette Stellen in **…**). */
+export const schrittText = (r, schritt) => satzUmgerechnet(schritt.text, schritt.b, faktor(r), r.portionen);
 
 /** Zum Ändern: der gespeicherte Eintrag dieses Kochens, wird bei Bedarf angelegt. */
 export const standEintrag = (rid, liste) => ((z.kochen[rid] ||= {})[liste] ||= { i: 0 });

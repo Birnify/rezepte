@@ -85,3 +85,10 @@ Bedeutung eines alten Felds, einen Schritt an `FORM.schritte` anhängen und in `
 Lesen und Ändern als Funktionen im passenden Modell.
 
 **Neues Symbol:** Pfad unter einem Namen in `ui/icons.js` (`REITER` oder `AKTIONEN`, nie in beiden); sonst nur den Namen nennen.
+
+## Tablet-Modus und Kochmodus
+
+- `ui/lage.js` liest die Lage (`telefon`, `hoch`, `quer`) aus der CSS-Variable `--lage`; die Grenzwerte stehen nur in `app.css`.
+- `modell/schrittzutaten.js`: Zutaten eines Schritts aus dem Satz, Mengen im Satz umrechnen. `modell/rangfolge.js`: was bei vollem Bildschirm weicht. Beide rein und getestet.
+- `ansichten/teile/kochtafel.js` (Karte mit Satz), `kochablage.js` (Timer, Zutaten des Schritts, „Danach", Blätter), `kochteile.js` (Gemeinsames); `kochen.js` setzt sie je Lage zusammen.
+- Teilen: Adresse über `adresse.teilen`, Weitergabe über `dienste/teilen.js`; die Zielseiten `r/<id>/` erzeugt `werkzeug/bauen.mjs`.

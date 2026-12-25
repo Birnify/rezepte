@@ -3,6 +3,7 @@ import { gerichte, heute, tagKurz, tagKnapp } from '../../helfer.js';
 import { adresse } from '../../adressen.js';
 import { planListe, inDenPlan, einplanStand, zuSchnell } from '../../modell/plan.js';
 import { hinweis } from '../../ui/hinweis.js';
+import { teileLink } from '../../dienste/teilen.js';
 import { oeffneTermin, blattAktionen } from './terminblatt.js';
 
 let abgelegtUm = 0;
@@ -29,8 +30,13 @@ export const rezeptAktionsreihe = (r, bid) => [
   }
 ];
 
-export const rezeptAktionen = (r) => ({
+export const rezeptAktionen = (r, b) => ({
   ...blattAktionen(),
+  teilen: () => {
+    const name = b ? `${b.name} (${r.kurztitel || r.titel})` : r.kurztitel || r.titel;
+    teileLink(name, new URL(adresse.teilen(r.id, b?.id), document.baseURI).href);
+    return false;
+  },
   einplanen: () => {
     inDenPlan(r.id);
     abgelegtUm = Date.now();

@@ -14,12 +14,27 @@ const zahl = (n) => String(n).replace('.', ',');
 const zutatZeile = (z) => [z.menge === null ? null : zahl(z.menge), z.menge === null ? null : z.einheit, z.name]
   .filter(Boolean).join(' ');
 
+const dauerText = (min) => (min >= 60 ? `${zahl(Math.round((min / 60) * 10) / 10)} Std.` : `${min} Min.`);
+/** Zeile unter dem Namen in der Vorschaukarte eines Chats. */
+const vorschauText = (r) => [r.untertitel, portionenText(r), r.zeiten?.arbeit ? `${dauerText(r.zeiten.arbeit)} Arbeit` : null]
+  .filter(Boolean).join(' · ');
+
 const portionenText = (r) => `${r.portionen} ${r.portionen === 1 ? 'Portion' : 'Portionen'}`;
 
 function rezeptSeite(r) {
   const zutaten = r.bausteine.flatMap((b) => b.zutaten.map(zutatZeile));
   const schritte = r.bausteine.flatMap((b) => b.schritte.map((s) => ohneMarken(s.text)));
   const bild = r.bild ? new URL(r.bild, SEITE_URL).href : null;
+  const name = r.kurztitel || r.titel;
+  const seite = new URL(`r/${encodeURIComponent(r.id)}/`, SEITE_URL).href;
+  const vorschau = [
+    ['og:type', 'article'], ['og:site_name', 'Rezepte'], ['og:locale', 'de_DE'],
+    ['og:title', name], ['og:description', vorschauText(r)], ['og:url', seite],
+    ...(bild ? [['og:image', bild], ['og:image:alt', name]] : []),
+  ].map(([k, v]) => `<meta property="${k}" content="${html(v)}">`).join('\n');
+  // Wer den Link öffnet, landet in der App; Vorschaudienste führen kein Skript aus und lesen die Angaben oben.
+  const weiter = `(function(){var t=new URLSearchParams(location.search).get('teil');`
+    + `location.replace('../../#/rezept/${encodeURIComponent(r.id)}'+(t?'/'+encodeURIComponent(t):''));})();`;
   const daten = {
     '@context': 'https://schema.org',
     '@type': 'Recipe',
@@ -39,7 +54,11 @@ function rezeptSeite(r) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${html(r.titel)}</title>
+<title>${html(name)}</title>
+<meta name="description" content="${html(vorschauText(r))}">
+${vorschau}
+<meta name="twitter:card" content="${bild ? 'summary_large_image' : 'summary'}">
+<script>${weiter}</script>
 <style>body{font-family:system-ui,Inter,sans-serif;max-width:40rem;margin:0 auto;padding:20px;line-height:1.5;color:#111}img{max-width:100%;border-radius:20px}</style>
 <script type="application/ld+json">
 ${jsonLd}

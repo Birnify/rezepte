@@ -8,7 +8,7 @@ const HUELLE = 'rezepte-huelle-v15';
 const INHALT = 'rezepte-inhalt';
 const GEDULD = 3000;
 // DATEIEN:anfang (erzeugt von werkzeug/sw-liste.mjs, nicht von Hand ändern)
-const STAND = 'c83fe06e6a9c';
+const STAND = 'cbbcaa4cdf86';
 const DATEIEN = [
   './',
   'index.html',
@@ -25,7 +25,10 @@ const DATEIEN = [
   'js/ansichten/rezept.js',
   'js/ansichten/teile/entfernen.js',
   'js/ansichten/teile/erledigt.js',
+  'js/ansichten/teile/kochablage.js',
   'js/ansichten/teile/kochanzeige.js',
+  'js/ansichten/teile/kochtafel.js',
+  'js/ansichten/teile/kochteile.js',
   'js/ansichten/teile/rezeptleiste.js',
   'js/ansichten/teile/schliessen.js',
   'js/ansichten/teile/tagblatt.js',
@@ -49,7 +52,9 @@ const DATEIEN = [
   'js/modell/einkaufsauftrag.js',
   'js/modell/kochen.js',
   'js/modell/plan.js',
+  'js/modell/rangfolge.js',
   'js/modell/rezepte.js',
+  'js/modell/schrittzutaten.js',
   'js/modell/stand.js',
   'js/modell/tagesplan.js',
   'js/modell/timer.js',
@@ -58,6 +63,7 @@ const DATEIEN = [
   'js/ui/hinweis.js',
   'js/ui/icons.js',
   'js/ui/karussell.js',
+  'js/ui/lage.js',
   'js/ui/leisten.js',
   'js/ui/rollstand.js',
   'js/ui/timerkapsel.js',

@@ -1,7 +1,7 @@
 // Die untere Zone (Aktionsreihe, Reiter, Kapsel „Weiterkochen") und die Zurück-Knöpfe.
 import { esc } from '../helfer.js';
 import { nameVon, woher } from '../kern/router.js';
-import { reiterSymbol, aktionsSymbol, pfeilLinks, kreuz } from './icons.js';
+import { reiterSymbol, aktionsSymbol, pfeilLinks, kreuz, teilenSymbol } from './icons.js';
 
 /** Wie die Seite heißt, zu der „Zurück" führt. */
 export const herkunftName = (rueckfall) => nameVon(woher() ?? rueckfall);
@@ -13,8 +13,12 @@ const herkunftVerweis = (rueckfall, klasse, inhalt) => `<a class="${klasse}" hre
 export const zurueckKnopf = (rueckfall, klasse = '') => herkunftVerweis(rueckfall, `rund ${klasse}`, pfeilLinks);
 
 /** Kopfzeile mit Pfeil und Zielname. */
-export const zurueckZeile = (rueckfall) => `<div class="kopfzeile">`
-  + `${herkunftVerweis(rueckfall, 'zurueck', `${pfeilLinks}<span>${esc(herkunftName(rueckfall))}</span>`)}</div>`;
+export const zurueckZeile = (rueckfall, rechts = '') => `<div class="kopfzeile">`
+  + `${herkunftVerweis(rueckfall, 'zurueck', `${pfeilLinks}<span>${esc(herkunftName(rueckfall))}</span>`)}${rechts}</div>`;
+
+/** Runder Knopf „Teilen"; die Aktion `teilen` liefert die Ansicht. */
+export const teilenKnopf = (name, klasse = '') => `<button type="button" class="rund teilenknopf ${klasse}" data-aktion="teilen" `
+  + `aria-label="${esc(name)} teilen">${teilenSymbol}</button>`;
 
 /**
  * Eine Aktion: { text, symbol, href | aktion, haupt, kurz, label, aus, extern, ersetzen }.

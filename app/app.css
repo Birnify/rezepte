@@ -5,6 +5,10 @@
   --unten: max(22px, calc(env(safe-area-inset-bottom) + 6px));
   --oben: env(safe-area-inset-top);
 }
+/* Lage des Bildschirms, auch für js/ui/lage.js; die Tablet-Regeln stehen am Ende unter denselben Bedingungen */
+:root { --lage: telefon; }
+@media (min-width: 700px) and (orientation: portrait) { :root { --lage: hoch; } }
+@media (min-width: 900px) and (min-height: 700px) and (orientation: landscape) { :root { --lage: quer; } }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--grund); }
 body {
@@ -242,11 +246,18 @@ body[data-ansicht="vollbild"] .ansicht { padding-bottom: 0; }
 .kochmodus .restzeit { display: flex; justify-content: space-between; gap: 12px; margin-top: -8px; font-size: 17px; color: var(--neben); }
 .rueckzeile { flex: none; align-self: flex-start; min-height: 44px; margin-top: -8px; padding: 0 16px; border-radius: var(--radius); background: var(--flaeche); font-size: 17px; font-weight: 600; }
 .kochhinweis { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--linie, rgba(17,17,17,.08)); }
-.kochinhalt.schrittvorschau :is(.kochhinweis, .timerknopf, .restzeit, .etikett) { visibility: hidden; }
+.kochinhalt.schrittvorschau :is(.kochhinweis, .satzzutaten, .timerknopf, .restzeit, .etikett) { visibility: hidden; }
 .satzflaeche { flex: 1; min-height: 0; overflow: hidden; }
 .satzflaeche.rollt { overflow-y: auto; }
 #satz { font-size: 34px; line-height: 1.2; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
 #satz strong { white-space: nowrap; }
+.satzzutaten { flex: none; border-top: 1px solid var(--linie); padding-top: 6px; font-size: 17px; }
+.satzzutaten p { min-height: 36px; padding: 6px 0; display: flex; align-items: baseline; gap: 12px; }
+.satzzutaten b { flex: none; min-width: 76px; white-space: nowrap; }
+.satzzutaten span { min-width: 0; overflow-wrap: break-word; }
+.satzzutaten button { display: none; width: 100%; min-height: 44px; padding: 0; align-items: center; justify-content: space-between; text-align: left; }
+.satzzutaten.zu p { display: none; }
+.satzzutaten.zu button { display: flex; }
 .timerknopf { flex: none; align-self: center; min-height: 52px; padding: 0 24px; border-radius: 26px; background: rgba(17,17,17,.08); font-weight: 600; display: flex; align-items: center; gap: 10px; }
 .abdeckung { position: fixed; inset: 0; z-index: 4; background: rgba(17,17,17,.4); }
 .zutatenblatt { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 480px; max-height: 80dvh; overflow-y: auto; overscroll-behavior: contain; background: #FFFFFF; border-radius: var(--radius) var(--radius) 0 0; padding-bottom: var(--unten); }
@@ -256,3 +267,193 @@ body[data-ansicht="vollbild"] .ansicht { padding-bottom: 0; }
 [hidden] { display: none !important; }
 .hinweis.unten { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; padding-bottom: 4px; }
 .hinweis.unten a, .hinweis.unten button { flex: none; min-height: 44px; padding: 0; display: inline-flex; align-items: center; color: #FFFFFF; font-weight: 600; text-decoration: underline; }
+
+/* Kochmodus am Tablet (Maße aus entwurf-vorschau/T1–T2). `.kochtafel` gibt es nur in der Lage „hoch" oder „quer". */
+body:has(.kochtafel) { max-width: none; --strich: rgba(17,17,17,.45); }
+body:has(.kochtafel) .unterzone { display: none; }
+.kochtafel { --rand-y: 28px; --rand-x: 36px; --fuss: max(var(--rand-y), calc(env(safe-area-inset-bottom) + 6px)); height: 100vh; height: 100dvh; display: flex; font-size: 24px; }
+.kochkarte { flex: 1; min-width: 0; padding: calc(var(--rand-y) + var(--oben)) var(--rand-x) var(--fuss); display: flex; flex-direction: column; gap: 20px; }
+.kochkarte > * { flex: none; }
+.tafelkopf { display: flex; align-items: center; gap: 16px; }
+.tafelkopf .rund { width: 56px; height: 56px; }
+.tafelkopf .rund svg { width: 17px; height: 17px; }
+.tafelname { flex: 1; min-width: 0; color: var(--neben); }
+.tafelname b { font-size: 28px; line-height: 1.15; color: var(--schrift); overflow-wrap: break-word; }
+.tafelzeit { flex: none; align-items: flex-end; font-size: 20px; color: var(--neben); }
+.tafelzeit b { font-size: 28px; line-height: 1.2; color: var(--schrift); }
+.kochtafel .fortschritt { height: 8px; margin: 12px 0; border-radius: 4px; background: var(--strich); cursor: default; }
+.kochtafel .fortschritt::before { inset: -24px -16px; }
+.kochtafel .fortschritt div { height: 8px; border-radius: 4px; }
+.kochtafel .fortschritt div::after { right: -16px; top: -12px; width: 32px; height: 32px; box-shadow: 0 0 0 4px var(--grund); }
+.kochkarte > .satzflaeche { flex: 1 1 0; }
+.kochtafel #satz { font-size: 56px; line-height: 1.18; letter-spacing: -.01em; }
+.umgerechnet { margin-top: 12px; color: var(--neben); }
+.kochtafel .kochhinweis { margin-top: 24px; padding: 0 0 0 20px; border-top: 0; border-left: 4px solid var(--schrift); font-size: 34px; line-height: 1.25; }
+.tafelfuss { display: flex; flex-direction: column; gap: 16px; }
+.tafelpaar { display: flex; gap: 32px; }
+.tafelknopf { flex: 1 1 0; min-width: 0; min-height: 72px; padding: 0 20px; border-radius: 36px; border: 1.5px solid var(--strich); background: #FFFFFF; font-size: 24px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.tafelfuss > .tafelknopf { flex: none; }
+.tafelknopf svg { flex: none; width: 24px; height: 24px; }
+.tafelknopf.haupt { border-color: var(--schrift); background: var(--schrift); color: #FFFFFF; font-weight: 600; }
+.tafelknopf.rand { border: 2px solid var(--schrift); font-weight: 600; }
+.tafelknopf:disabled { opacity: .35; cursor: default; }
+.kochtafel.schrittvorschau :is(.kochhinweis, .tafelzeit, .eigener, .schrittteil, .danach) { visibility: hidden; }
+
+/* Ablage: Timer, Dieser Schritt, Danach */
+.ablage { flex: none; display: flex; flex-direction: column; gap: 12px; }
+.ablage > * { flex: none; }
+.ablage h2 { padding: 0 4px; font-size: 20px; line-height: 1.35; color: var(--neben); }
+.ablage button { text-align: left; }
+.quer > .ablage { width: 440px; padding: calc(var(--rand-y) + var(--oben)) 20px var(--fuss); background: rgba(17,17,17,.035); border-left: 1px solid var(--linie); overflow: hidden; }
+.timerblock, .abgelaufene { display: flex; flex-direction: column; gap: 12px; }
+.ablagezeit { flex: none; font-size: 44px; line-height: 1; white-space: nowrap; }
+.timersatz { font-size: 20px; line-height: 1.35; color: var(--neben); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.laufname, .abgelaufen-name { min-width: 0; font-weight: 600; line-height: 1.15; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+
+.abgelaufen { position: relative; display: grid; align-items: center; column-gap: 12px; border-radius: var(--radius); background: var(--schrift); color: #FFFFFF; }
+.sprungflaeche { position: absolute; inset: 0; padding: 0; border-radius: var(--radius); }
+.abgelaufen > :not(button) { pointer-events: none; }
+.abgelaufen .punkt { grid-area: foto; }
+.abgelaufen-name { grid-area: name; font-size: 28px; }
+.abgelaufen-wort { grid-area: wort; }
+.abgelaufen .ablagezeit { grid-area: zeit; }
+.abgelaufen .timersatz { grid-area: satz; color: rgba(255,255,255,.85); }
+.aus { grid-area: aus; position: relative; height: 72px; padding: 0 30px; border-radius: 36px; background: #FFFFFF; font-weight: 600; }
+.quer .abgelaufen { grid-template: "foto name wort" auto "zeit zeit aus" auto "satz satz satz" auto / 40px minmax(0, 1fr) auto; row-gap: 6px; padding: 14px 12px 14px 16px; }
+.quer .aus { justify-self: end; }
+.hoch .abgelaufen { grid-template: "foto name wort zeit aus" auto "foto satz wort zeit aus" auto / 40px minmax(0, 1fr) auto auto auto; column-gap: 14px; min-height: 88px; padding: 0 8px 0 16px; }
+
+.eigener { width: 100%; min-height: 88px; padding: 0 12px 0 16px; border-radius: var(--radius); background: #FFFFFF; box-shadow: inset 0 0 0 1.5px var(--strich); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.eigener.start { justify-content: center; font-weight: 600; }
+.eigener.start svg { width: 28px; height: 28px; }
+.ueberzeit { font-size: 20px; color: var(--neben); }
+.beenden { flex: none; height: 56px; padding: 0 22px; border: 1.5px solid var(--strich); border-radius: 28px; background: #FFFFFF; }
+
+.uebrige { border-radius: var(--radius); background: #FFFFFF; overflow: hidden; }
+.laufzeile { width: 100%; min-width: 0; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 4px; }
+.laufzeile + .laufzeile { border-top: 1px solid var(--linie); }
+.laufkopf { width: 100%; display: flex; align-items: center; gap: 12px; }
+.laufzeile > .timersatz { max-width: 100%; }
+.laufname { flex: 1; font-size: 24px; }
+.hoch .uebrige { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border-radius: 0; background: none; overflow: visible; }
+.hoch .uebrige .laufzeile { border: 0; border-radius: var(--radius); background: #FFFFFF; }
+.hoch .uebrige .laufzeile:only-child { grid-column: 1 / -1; }
+.eingeklappt { display: none; width: 100%; min-height: 68px; padding: 0 10px 0 12px; border-radius: var(--radius); background: #FFFFFF; align-items: center; gap: 10px; }
+.eingeklappt .mehr { flex: none; color: var(--neben); }
+
+.schrittteil { display: flex; flex-direction: column; gap: 12px; }
+.timerblock + .schrittteil { margin-top: 20px; }
+.schrittzutaten { border-radius: var(--radius); background: #FFFFFF; overflow: hidden; }
+.schrittzutat { min-height: 64px; padding: 14px 16px; display: flex; align-items: baseline; gap: 12px; font-size: 28px; line-height: 1.2; }
+.schrittzutat b { flex: none; min-width: 104px; white-space: nowrap; }
+.schrittzutat span { flex: 1; min-width: 0; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+.quer .schrittzutaten > * + * { border-top: 1px solid var(--linie); }
+.alle { width: 100%; min-height: 64px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 24px; }
+.quer #weitere::after { content: ' · '; white-space: pre; }
+.hoch .schrittzutaten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; border-radius: 0; background: none; overflow: visible; }
+.hoch .schrittzutaten > * { border-radius: var(--radius); background: #FFFFFF; }
+.hoch .schrittzutat:nth-child(odd) { grid-column: 1; }
+.hoch .schrittzutat:nth-child(even) { grid-column: 2; }
+.hoch .schrittzutat.allein { grid-column: 1 / span 2; }
+.hoch .alle { grid-column: 3; grid-row: 1 / span var(--reihen, 1); padding: 0 14px; justify-content: center; }
+.hoch .allewort { display: flex; flex-direction: column; }
+.hoch .schrittzutaten:not(.ohne) .zutatenwort { display: none; }
+.hoch .ohne .alle { grid-column: 1 / -1; padding: 0 16px; justify-content: space-between; }
+
+.danach { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+.danach p { padding: 0 4px; line-height: 1.3; color: var(--neben); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hoch .danach { margin-top: 20px; gap: 12px; }
+
+/* Rangfolge, wenn der Platz nicht reicht; die Stufe wählt `passeSchriftAn` */
+.kochtafel:is([data-weg="1"], [data-weg="2"], [data-weg="3"], [data-weg="4"]) .danach { display: none; }
+.kochtafel:is([data-weg="2"], [data-weg="3"], [data-weg="4"]) .timersatz { display: none; }
+.hoch:is([data-weg="2"], [data-weg="3"], [data-weg="4"]) .abgelaufen { grid-template: "foto name wort zeit aus" auto / 40px minmax(0, 1fr) auto auto auto; }
+.quer:is([data-weg="2"], [data-weg="3"], [data-weg="4"]) .abgelaufen { grid-template: "foto name wort" auto "zeit zeit aus" auto / 40px minmax(0, 1fr) auto; }
+.kochtafel:is([data-weg="3"], [data-weg="4"]) .uebrige { display: none; }
+.kochtafel:is([data-weg="3"], [data-weg="4"]) .eingeklappt { display: flex; }
+.kochtafel[data-weg="4"] .schrittzutat { min-height: 52px; padding: 9px 16px; }
+/* Notfall: Die Timer bleiben stehen, nur die Zutaten rollen */
+.ablage.rollt .schrittteil { flex: 1 1 0; min-height: 140px; overflow-y: auto; }
+
+/* Blatt über der Ablage; Lage und Breite setzt `legeBlatt` */
+.ablageblatt { position: fixed; z-index: 5; bottom: 0; max-height: 80dvh; display: flex; flex-direction: column; background: #FFFFFF; border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -8px 32px rgba(0,0,0,.18); font-size: 24px; }
+.ablageblatt[style*="top: "]:not([style*="auto"]) { max-height: none; }
+.ablageblatt + .abdeckung { display: none; }
+.ablageblatt .kartenkopf { flex: none; align-items: center; padding: 12px 12px 12px 16px; border-bottom: 1px solid var(--linie); }
+.ablageblatt h2 { font-size: 28px; line-height: 1.15; }
+.ablageblatt .rund { width: 56px; height: 56px; }
+.ablageblatt .rund svg { width: 17px; height: 17px; }
+.blattliste { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: var(--unten); }
+.blattliste .zeile { min-height: 64px; font-size: 28px; line-height: 1.2; }
+.blattliste .zeile small { font-size: 20px; }
+.blattliste .laufzeile { text-align: left; }
+body:has(.hoch) .zutatenliste .blattliste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+body:has(.hoch) .zutatenliste .zeile:nth-child(2) { border-top: 0; }
+
+/* Meldung über Zurück und Weiter */
+body:has(.kochtafel) .hinweis { bottom: 116px; max-width: 560px; font-size: 20px; }
+body:has(.kochtafel.quer) .hinweis { left: 36px; right: 476px; }
+
+/* Kleines Tablet quer */
+@media (max-width: 1150px), (max-height: 760px) {
+  .kochtafel.quer { --rand-y: 20px; --rand-x: 32px; }
+  .quer > .ablage { width: 400px; }
+  body:has(.kochtafel.quer) .hinweis { right: 432px; }
+}
+/* Schmales Tablet hoch (iPad mini): der vollste Fall passt nur mit schmalerem Rand */
+@media (max-width: 800px) {
+  .kochtafel.hoch { --rand-y: 20px; --rand-x: 28px; }
+  .hoch > .kochkarte { gap: 16px; }
+}
+
+/* Bereitstellen (Maße aus entwurf-vorschau/T3–T4). `.bereitseite` steht in jeder Lage, die Tablet-Regeln hängen an der Abfrage. */
+.nur-tablet { display: none !important; }
+.karten-titel + .gruppenzeilen > .zeile:first-child { border-top: 1px solid var(--linie); }
+@media (min-width: 700px) and (orientation: portrait), (min-width: 900px) and (min-height: 700px) and (orientation: landscape) {
+  .nur-telefon { display: none !important; }
+  .nur-tablet:is(p, div) { display: block !important; }
+  .nur-tablet:is(span) { display: inline !important; }
+  body:has(.bereitseite) { max-width: none; --aktion-h: 80px; }
+  .bereitkopf { position: sticky; top: 0; z-index: 2; background: var(--grund); gap: 16px; }
+  .titelzeile.oben.bereitkopf { padding: calc(28px + var(--oben)) 36px 20px; }
+  .bereitkopf .rund { width: 56px; height: 56px; }
+  .bereitkopf .rund svg { width: 17px; height: 17px; }
+  .bereittitel { flex: 1; }
+  .bereitkopf h1 { font-size: 34px; line-height: 1.15; }
+  .bereitrezept, .bereitkopf .bereitportionen { font-size: 24px; color: var(--neben); }
+  .bereitzaehler { flex: none; font-size: 28px; font-weight: 600; white-space: nowrap; }
+  .seite.eng.bereitseite { padding: 0 36px; font-size: 24px; }
+  .bereitseite .gross-knopf { min-height: 72px; border-radius: 36px; }
+  .bereitgruppen { columns: 1; column-gap: 28px; }
+  .bereitgruppe { display: block; break-inside: avoid; margin-bottom: 12px; border-radius: 0; background: none; overflow: visible; }
+  .bereitgruppe .karten-titel { gap: 12px; min-height: 60px; padding: 8px 4px 12px; }
+  .bereitgruppe .punkt { width: 40px; height: 40px; }
+  .bereitgruppe h2 { flex: 1; min-width: 0; font-size: 24px; overflow-wrap: break-word; }
+  .bereitminuten { flex: none; font-size: 20px; color: var(--neben); }
+  .gruppenzeilen { border-radius: var(--radius); background: #FFFFFF; overflow: hidden; }
+  .karten-titel + .gruppenzeilen > .zeile:first-child { border-top: 0; }
+  /* Menge links, Name, Kästchen rechts; die feste erste Spalte bleibt auch ohne Menge */
+  .bereitgruppe .zeile { display: grid; grid-template-columns: 120px minmax(0, 1fr) 28px; column-gap: 14px; min-height: 64px; padding: 8px 20px; font-size: 28px; line-height: 1.2; cursor: pointer; }
+  .bereitgruppe .zeile > :not(.cb) { grid-row: 1; }
+  .bereitgruppe .menge { grid-column: 1; white-space: normal; }
+  .bereitgruppe .zeile-text { grid-column: 2; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+  .bereitgruppe .zeile-text small { font-size: 20px; }
+  .bereitgruppe .box { grid-column: 3; }
+  .geraetegruppe .zeile { grid-template-columns: minmax(0, 1fr) 28px; column-gap: 12px; padding: 8px 16px; font-size: 24px; }
+  .geraetegruppe .zeile-text { grid-column: 1; }
+  .geraetegruppe .box { grid-column: 2; }
+  .bereitgruppe .cb:checked ~ :is(.zeile-text, .menge) { color: var(--neben); }
+  .bereitgruppe .cb:checked ~ .zeile-text { text-decoration: line-through; }
+  .bereitgruppe .cb:checked ~ .zeile-text small { text-decoration: line-through; }
+  body:has(.bereitseite) .unterzone { width: calc(100% - 72px); }
+  body:has(.bereitseite) .unterzone::before { left: -36px; right: -36px; top: -24px; background: linear-gradient(to bottom, rgba(250,250,247,0), var(--grund) 24px); }
+  body:has(.bereitseite) .aktion.haupt { height: 72px; border-radius: 36px; font-size: 24px; }
+  body:has(.bereitseite) .aktion.haupt svg { width: 24px; height: 24px; }
+}
+@media (min-width: 900px) and (min-height: 700px) and (orientation: landscape) {
+  .bereitgruppen { columns: 2; }
+}
+
+/* Teilen: über dem Rezeptfoto rechts, auf der Seite eines Teils rechts in der Kopfzeile */
+.schwebt.rechts { left: auto; right: 16px; }
+.kopfzeile .teilenknopf { margin-left: auto; }

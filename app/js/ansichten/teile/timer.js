@@ -10,6 +10,7 @@ import { hinweis } from '../../ui/hinweis.js';
 
 let letzterTon = 0;
 let geaendert = () => {};
+let abgelaufen = () => {};
 let gezeigt = '';
 
 /** Kapseln neu aufbauen, wenn sich die Liste ändert; die Zeiten bei jedem Aufruf. */
@@ -26,7 +27,15 @@ export function zeichneKapseln() {
     const t = liste.find((x) => x.id === el.dataset.zeit);
     if (t) el.textContent = um(t) ? 'fertig' : timer.uhrText(timer.restSekunden(t));
   }
+  // Ablage am Tablet
+  for (const el of document.querySelectorAll('[data-rest]')) {
+    const t = timer.findeTimer(el.dataset.rest);
+    if (t) el.textContent = timer.ablageZeit(t);
+  }
 }
+
+/** Was geschieht, sobald ein Timer abläuft, noch vor dem Neuzeichnen. */
+export const beiAblauf = (tun) => { abgelaufen = tun; };
 
 /** Aus einer Berührung heraus aufrufen, damit der Ton später spielen darf. */
 export function starten(r, schritt, liste) {
@@ -35,10 +44,12 @@ export function starten(r, schritt, liste) {
   zeichneKapseln();
 }
 
+/** Liefert, wie man den Timer zurückholt. */
 export function beenden(id) {
-  timer.beendeTimer(id);
+  const zurueck = timer.beendeTimer(id);
   zeichneKapseln();
   geaendert();
+  return zurueck;
 }
 
 export function takt(beiAenderung) {
@@ -48,7 +59,7 @@ export function takt(beiAenderung) {
   setInterval(() => {
     zeichneKapseln();
     const jetzt = timer.anzahlAbgelaufen();
-    if (jetzt > zuletzt) { zuletzt = jetzt; geaendert(); }
+    if (jetzt > zuletzt) { zuletzt = jetzt; abgelaufen(); geaendert(); }
     zuletzt = jetzt;
     if (timer.klingelt() && Date.now() - letzterTon > 1900) { letzterTon = Date.now(); ton(); }
   }, 500);
@@ -62,11 +73,10 @@ function offenesKochen() {
   return seite === 'kochen' && rid && rest ? { rid, liste: rest } : null;
 }
 
-/** Tipp auf eine Kapsel: abgelaufen beenden, sonst zum Schritt springen. */
-registriereAktion('kapsel', (ziel) => {
-  const t = timer.findeTimer(ziel.dataset.key);
+/** Zum Schritt eines Timers springen, auch in ein anderes Kochen. */
+export function springe(id) {
+  const t = timer.findeTimer(id);
   if (!t) return;
-  if (timer.abgelaufen(t)) return beenden(t.id);
   const wohin = timer.springeZuTimer(t, offenesKochen());
   if (!wohin) return hinweis('Den Schritt gibt es nicht mehr.');
   const hin = adresse.kochen(wohin.rid, wohin.liste);
@@ -74,4 +84,11 @@ registriereAktion('kapsel', (ziel) => {
   // Aus Kochen oder Bereitstellen ohne neuen Eintrag, damit ein Schritt zurück hinausführt.
   else if (istKochablauf(location.hash)) ersetze(hin);
   else gehe(hin);
+}
+
+/** Tipp auf eine Kapsel: abgelaufen beenden, sonst zum Schritt springen. */
+registriereAktion('kapsel', (ziel) => {
+  const t = timer.findeTimer(ziel.dataset.key);
+  if (!t) return;
+  if (timer.abgelaufen(t)) beenden(t.id); else springe(t.id);
 });
