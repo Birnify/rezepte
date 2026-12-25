@@ -47,7 +47,6 @@ export function terminBlatt() {
 }
 
 export const blattAktionen = {
-  blattZu: () => { schliesseBlatt(); return true; },
   blattDatum: (el) => { offenesBlatt().datum = el.dataset.key; return true; },
   blattGericht: (el) => {
     const { an } = offenesBlatt();

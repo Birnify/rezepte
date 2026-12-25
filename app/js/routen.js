@@ -10,13 +10,14 @@ import { einkauf } from './ansichten/einkauf.js';
 import { bereit } from './ansichten/bereit.js';
 import { kochen } from './ansichten/kochen.js';
 
-const mitRezept = (ansicht) => ([rid]) => (rezept(rid) ? [ansicht, [rid]] : null);
+// Zweiter Teil (wahlfrei): die Bausteine, die gekocht werden, als Liste „jus,teig".
+const mitRezept = (ansicht) => ([rid, liste]) => (rezept(rid) ? [ansicht, [rid, liste]] : null);
 
 export const tabelle = {
   standard: [uebersicht, []],
   routen: new Map([
     ['plan', ([rid]) => (rezept(rid) && planEintrag(rezept(rid)) ? [gericht, [rid]] : [plan, []])],
-    ['einkauf', () => [einkauf, []]],
+    ['einkauf', ([rid]) => [einkauf, rezept(rid) ? [rid] : []]],
     ['rezept', ([rid, bid]) => {
       if (!rezept(rid)) return null;
       return bid && baustein(rezept(rid), bid) ? [bausteinSeite, [rid, bid]] : [rezeptSeite, [rid]];

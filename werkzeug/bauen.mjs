@@ -13,6 +13,8 @@ const zahl = (n) => String(n).replace('.', ',');
 const zutatZeile = (z) => [z.menge === null ? null : zahl(z.menge), z.menge === null ? null : z.einheit, z.name]
   .filter(Boolean).join(' ');
 
+const portionenText = (r) => `${r.portionen} ${r.portionen === 1 ? 'Portion' : 'Portionen'}`;
+
 function rezeptSeite(r) {
   const zutaten = r.bausteine.flatMap((b) => b.zutaten.map(zutatZeile));
   const schritte = r.bausteine.flatMap((b) => b.schritte.map((s) => ohneMarken(s.text)));
@@ -23,7 +25,7 @@ function rezeptSeite(r) {
     name: r.titel,
     ...(bild && { image: [bild] }),
     recipeCategory: r.kategorie,
-    recipeYield: `${r.portionen} Portionen`,
+    recipeYield: portionenText(r),
     recipeIngredient: zutaten,
     recipeInstructions: schritte.map((text) => ({ '@type': 'HowToStep', text })),
   };
@@ -45,7 +47,7 @@ ${jsonLd}
 <body>
 <p><a href="../../#/rezept/${r.id}">In der App öffnen</a></p>
 <h1>${html(r.titel)}</h1>
-${r.bild ? `<img src="../../${html(r.bild)}" alt="">\n` : ''}<p>${r.portionen} Portionen</p>
+${r.bild ? `<img src="../../${html(r.bild)}" alt="">\n` : ''}<p>${portionenText(r)}</p>
 <h2>Zutaten</h2>
 <ul>
 ${zutaten.map((z) => `<li>${html(z)}</li>`).join('\n')}

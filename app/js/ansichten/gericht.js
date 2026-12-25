@@ -1,19 +1,19 @@
 // Ein Gericht im Plan: seine Bausteine mit Tag und Häkchen.
-import { z, speichern } from '../kern/zustand.js';
+import { speichern } from '../kern/zustand.js';
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../kern/blatt.js';
-import { gehe } from '../kern/router.js';
-import { esc, tagKurz, heute, wochentag, anzahl, kurz } from '../helfer.js';
+import { verlasse } from '../kern/router.js';
+import { esc, tagKurz, heute, wochentag, portionenText, kurz } from '../helfer.js';
 import { rezept, baustein, erledigt, hakeAb, portionen, arbeitVon } from '../modell/rezepte.js';
 import { terminFuer, geplant, tagVon, setzeTag } from '../modell/plan.js';
 import { punkt, foto, pfeil, hakenKnopf } from '../ui/bausteine.js';
-import { band, zurueckKnopf } from '../ui/leisten.js';
+import { band, zurueckKnopf, herkunftName } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
 import { tagBlatt, haelt } from './teile/tagblatt.js';
 import { entfernen } from './teile/entfernen.js';
 
 function kopfKarte(r, t) {
-  const wann = t ? `${tagKurz(t.datum)} · ${esc(t.zeit)} · ${anzahl(portionen(r), 'Portion', 'Portionen')}` : 'Noch ohne Termin';
+  const wann = t ? `${tagKurz(t.datum)} · ${esc(t.zeit)} · ${portionenText(portionen(r))}` : 'Noch ohne Termin';
   return `<a class="karte zeile gross-zeile" href="#/rezept/${esc(r.id)}">
           ${foto(r, 'zeilenbild', 'width="48" height="48"')}
           <span class="zeile-text"><b>${esc(kurz(r))}</b><small>${wann}</small></span>
@@ -44,7 +44,7 @@ function sortiert(r, t) {
 }
 
 const leiste = (r) => band([
-  { text: 'Einkauf', symbol: 'einkauf', href: '#/einkauf', aktion: 'einkaufFuer' },
+  { text: 'Einkauf', symbol: 'einkauf', href: `#/einkauf/${r.id}` },
   { text: 'Termin', symbol: 'plan', aktion: 'terminBlatt' },
   { text: 'Kochen', symbol: 'kochen', href: `#/bereit/${r.id}`, haupt: true }
 ]);
@@ -58,7 +58,6 @@ function blattHtml(r, t) {
 
 const aktionen = (r) => ({
   ...blattAktionen,
-  einkaufFuer: () => { z.einkaufRezept = r.id; speichern(); },
   terminBlatt: () => { oeffneTermin([r.id], false, heute()); return true; },
   tagBlatt: (el) => { oeffneBlatt({ art: 'tag', baustein: el.dataset.key }); vergissRollstand('bogen'); return true; },
   tagWahl: (el) => {
@@ -68,16 +67,17 @@ const aktionen = (r) => ({
     return true;
   },
   fertig: (el) => { hakeAb(r, el.dataset.key, el.checked); speichern(); return true; },
-  herausnehmen: () => { entfernen(r.id); gehe('#/plan'); }
+  herausnehmen: () => { entfernen(r.id); verlasse('#/plan'); }
 });
 
 export const gericht = {
+  titel: (id) => kurz(rezept(id)),
   zeichne(id) {
     merkeRollstand();
     const r = rezept(id);
     const t = terminFuer(r);
     return {
-      html: `<div class="kopfzeile">${zurueckKnopf('#/plan', 'Zurück zum Plan')}<b>Plan</b></div>
+      html: `<div class="kopfzeile">${zurueckKnopf('#/plan')}<b>${esc(herkunftName('#/plan'))}</b></div>
       <div class="seite eng">
         ${kopfKarte(r, t)}
         <div class="karte">${sortiert(r, t).map((b) => bausteinZeile(r, t, b)).join('')}</div>
@@ -89,6 +89,5 @@ export const gericht = {
       danach: stelleRollstandHer
     };
   },
-  eingaben: blattEingaben,
-  verlassen: schliesseBlatt
+  eingaben: blattEingaben
 };

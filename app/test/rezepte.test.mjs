@@ -30,3 +30,9 @@ test('passt: sucht in Titel, Baustein und Zutat, Kategorie schränkt ein', () =>
   assert.ok(!r.passt(rezept, '', 'Dessert'));
   assert.ok(!r.passt(rezept, 'fisch', null));
 });
+
+test('portionenText: Einzahl und Mehrzahl', async () => {
+  const { portionenText } = await import('../js/helfer.js');
+  assert.equal(portionenText(1), '1 Portion');
+  assert.equal(portionenText(4), '4 Portionen');
+});

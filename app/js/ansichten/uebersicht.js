@@ -1,8 +1,8 @@
 // Übersicht: Suche, Kategorien, Karussell und alle Rezepte.
-import { esc, dauer, tagKurz, heute, kurz } from '../helfer.js';
+import { esc, dauer, tagKurz, kurz } from '../helfer.js';
 import { daten, passt } from '../modell/rezepte.js';
-import { planListe, termin, tagVon } from '../modell/plan.js';
-import { faellig } from '../modell/kochen.js';
+import { planListe, termin } from '../modell/plan.js';
+import { faelligHeute } from '../modell/kochen.js';
 import { lupe } from '../ui/icons.js';
 import { foto, pfeil } from '../ui/bausteine.js';
 import { reiter } from '../ui/leisten.js';
@@ -15,7 +15,7 @@ let kategorie = null;
 /** Zweite Zeile im Karussell: beim geplanten Rezept, was heute dran ist. */
 function heroZeile(r) {
   if (termin()?.rezept !== r.id) return r.untertitel || '';
-  const dran = faellig(r).filter((b) => tagVon(termin(), b) <= heute());
+  const dran = faelligHeute(r);
   if (!dran.length) return r.untertitel || '';
   return dran.length === 1 ? `Heute dran: ${dran[0].name} vorbereiten` : `Heute dran: ${dran.length} Bausteine`;
 }
@@ -24,7 +24,8 @@ const zahlen = new Map();
 const wuerfel = (id) => zahlen.get(id) ?? (zahlen.set(id, Math.random()), zahlen.get(id));
 
 function dia(r, i, geplantFuer) {
-  return `<a class="hero" href="#/rezept/${esc(r.id)}">
+  // Das geplante Gericht führt in den Plan.
+  return `<a class="hero" href="#/${geplantFuer ? 'plan' : 'rezept'}/${esc(r.id)}">
       ${foto(r, 'hero-bild', i ? 'loading="lazy" decoding="async"' : '')}
       ${geplantFuer ? `<span class="hero-marke glas">Geplant für ${tagKurz(geplantFuer)}</span>` : ''}
       <span class="hero-fuss glas"><span class="gross">${esc(kurz(r))}</span><span class="klein">${esc(heroZeile(r))}</span></span>
@@ -63,6 +64,7 @@ const suchfeld = () => `<label class="suchfeld">${lupe}<input type="search" data
   + `aria-label="Rezepte durchsuchen" placeholder="Titel oder Zutat" value="${esc(suche)}"></label>`;
 
 export const uebersicht = {
+  titel: () => 'Rezepte',
   zeichne: () => ({
     html: `<div class="seite">
       <h1>Rezepte</h1>

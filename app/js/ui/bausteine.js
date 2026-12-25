@@ -1,5 +1,5 @@
 // Wiederverwendbare HTML-Bausteine ohne Fachlogik.
-import { esc, mengeText, zutatMenge, tagKurz, wochentag, alsDatum } from '../helfer.js';
+import { esc, mengeText, zutatMenge, tagKurz, wochentag, alsDatum, portionenText } from '../helfer.js';
 import { haken, pfeilRechts } from './icons.js';
 
 /** Foto mit Farbring; ohne Foto Kreis in der Farbe mit Anfangsbuchstabe. */
@@ -66,8 +66,7 @@ export function zutatZeile(x, faktor) {
 /** Bei anderer Portionszahl: Schritttexte und Gefäße werden nicht umgerechnet. */
 export function mengenHinweis(r, faktor, klasse = 'neben') {
   if (faktor === 1) return '';
-  const n = r.portionen === 1 ? '1 Portion' : `${r.portionen} Portionen`;
-  return `<p class="${klasse}">Mengen im Text gelten für ${n}.${faktor >= 2 ? ' Topf- und Pfannengröße prüfen.' : ''}</p>`;
+  return `<p class="${klasse}">Mengen im Text gelten für ${portionenText(r.portionen)}.${faktor >= 2 ? ' Topf- und Pfannengröße prüfen.' : ''}</p>`;
 }
 
 /** Ein Tag in Wochenleiste oder Datumsauswahl. */

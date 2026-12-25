@@ -1,9 +1,9 @@
 // Mehrere Timer; laufen über Ansichts- und Schrittwechsel und Neuladen weiter (gespeichert als Endzeit).
 import { z, speichern } from '../kern/zustand.js';
 import { registriereAktion, neuZeichnen } from '../kern/buehne.js';
-import { gehe } from '../kern/router.js';
+import { gehe, ersetze, teile } from '../kern/router.js';
 import { rezept, baustein } from '../modell/rezepte.js';
-import { springeZu } from '../modell/kochen.js';
+import { springeZuTimer } from '../modell/kochen.js';
 import { esc } from '../helfer.js';
 import { punkt } from '../ui/bausteine.js';
 import { hinweis } from '../ui/hinweis.js';
@@ -43,10 +43,11 @@ function ton() {
   navigator.vibrate?.([300, 150, 300]);
 }
 
-export function starten(r, schritt) {
+/** `liste`: die Bausteine des Kochens, aus dem der Timer stammt. */
+export function starten(r, schritt, liste) {
   tonFreigeben();
   const ende = Date.now() + Math.round(schritt.timer * 60) * 1000;
-  z.timer.push({ id: id(r.id, schritt.nr), rezept: r.id, baustein: schritt.b.id, nr: schritt.nr, ende });
+  z.timer.push({ id: id(r.id, schritt.nr), rezept: r.id, baustein: schritt.b.id, nr: schritt.nr, liste, ende });
   speichern();
   zeichnen();
 }
@@ -109,12 +110,23 @@ export function takt(beiAenderung) {
   zeichnen();
 }
 
+/** Das gerade gezeigte Kochen, sonst null. */
+function offenesKochen() {
+  const [bereich, rid, liste] = teile(location.hash);
+  return bereich === 'kochen' && rid && liste ? { rid, liste } : null;
+}
+
 /** Tipp auf eine Kapsel: abgelaufen beenden, sonst zum Schritt springen. */
 registriereAktion('kapsel', (ziel) => {
   const t = z.timer.find((x) => x.id === ziel.dataset.key);
   if (!t) return;
   if (t.ende <= Date.now()) return beenden(t.id);
-  if (!springeZu(t.rezept, t.nr)) return hinweis('Der Schritt steht heute nicht mehr an.');
-  const hin = `#/kochen/${t.rezept}`;
-  if (location.hash === hin) neuZeichnen(); else gehe(hin);
+  const offen = offenesKochen();
+  const wohin = springeZuTimer(t, offen);
+  if (!wohin) return hinweis('Den Schritt gibt es nicht mehr.');
+  const hin = `#/kochen/${wohin.rid}/${wohin.liste}`;
+  if (location.hash === hin) neuZeichnen();
+  // Aus Kochen oder Bereitstellen ohne neuen Eintrag, damit ein Schritt zurück hinausführt.
+  else if (['kochen', 'bereit'].includes(teile(location.hash)[0])) ersetze(hin);
+  else gehe(hin);
 });

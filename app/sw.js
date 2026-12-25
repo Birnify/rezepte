@@ -1,12 +1,12 @@
 // Alles: Netz zuerst, ohne Netz aus dem Zwischenspeicher.
-const HUELLE = 'rezepte-huelle-v11';
-const INHALT = 'rezepte-inhalt-v11';
+const HUELLE = 'rezepte-huelle-v12';
+const INHALT = 'rezepte-inhalt-v12';
 const DATEIEN = [
   './', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest',
   'js/helfer.js', 'js/routen.js',
   'js/ansichten/baustein.js', 'js/ansichten/bereit.js', 'js/ansichten/einkauf.js', 'js/ansichten/gericht.js',
   'js/ansichten/kochen.js', 'js/ansichten/plan.js', 'js/ansichten/rezept.js', 'js/ansichten/uebersicht.js',
-  'js/ansichten/teile/entfernen.js', 'js/ansichten/teile/kochanzeige.js', 'js/ansichten/teile/rezeptleiste.js',
+  'js/ansichten/teile/entfernen.js', 'js/ansichten/teile/erledigt.js', 'js/ansichten/teile/kochanzeige.js', 'js/ansichten/teile/rezeptleiste.js',
   'js/ansichten/teile/schliessen.js', 'js/ansichten/teile/tagblatt.js', 'js/ansichten/teile/terminblatt.js',
   'js/dienste/bring.js', 'js/dienste/picnic.js', 'js/dienste/timer.js',
   'js/kern/blatt.js', 'js/kern/buehne.js', 'js/kern/router.js', 'js/kern/zustand.js',

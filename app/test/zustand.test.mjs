@@ -7,7 +7,7 @@ const { ausText, z } = await import('../js/kern/zustand.js');
 
 test('leerer oder unlesbarer Speicher ergibt den leeren Stand', () => {
   for (const text of [null, '', 'kein json']) assert.deepEqual(ausText(text).plan, []);
-  assert.deepEqual(Object.keys(z), ['portionen', 'plan', 'erledigt', 'einkauf', 'einkaufRezept', 'bereit', 'kochen', 'timer']);
+  assert.deepEqual(Object.keys(z), ['portionen', 'plan', 'erledigt', 'einkauf', 'bereit', 'kochen', 'timer']);
 });
 
 test('Migration: Termin und Vorauswahl werden Plan-Einträge, ohne Doppelte', () => {
@@ -20,4 +20,10 @@ test('neue Felder werden ergänzt, vorhandene bleiben', () => {
   const stand = ausText(JSON.stringify({ portionen: { a: 4 } }));
   assert.equal(stand.portionen.a, 4);
   assert.deepEqual(stand.timer, []);
+});
+
+test('Migration: der gemerkte Einzel-Einkauf entfällt, der Kochstand hängt an der Bausteinliste', () => {
+  const stand = ausText(JSON.stringify({ einkaufRezept: 'weg', kochen: { a: { schluessel: 'jus,teig', i: 4 } } }));
+  assert.ok(!('einkaufRezept' in stand));
+  assert.deepEqual(stand.kochen.a, { 'jus,teig': { i: 4 } });
 });

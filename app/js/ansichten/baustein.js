@@ -1,13 +1,14 @@
 // Ein Baustein: Zutaten oder Schritte, Portionen.
 import { speichern } from '../kern/zustand.js';
-import { esc, fett, anzahl, kurz } from '../helfer.js';
+import { esc, fett, portionenText } from '../helfer.js';
 import { rezept, baustein, portionen, faktor, naechstePortionen, setzePortionen } from '../modell/rezepte.js';
 import { punkt, zutatZeile, mengenHinweis } from '../ui/bausteine.js';
-import { zurueckKnopf } from '../ui/leisten.js';
+import { zurueckKnopf, herkunftName } from '../ui/leisten.js';
 import { kochBand, bandAktionen } from './teile/rezeptleiste.js';
 
-// Bleibt beim Wechsel zwischen Bausteinen stehen.
+// Bleibt beim Wechsel zwischen den Bausteinen eines Rezepts stehen, nicht darüber hinaus.
 let reiterBaustein = 'zutaten';
+let reiterRezept = null;
 
 function umschalter(b) {
   const knoepfe = [['zutaten', `Zutaten ${b.zutaten.length}`], ['schritte', `Schritte ${b.schritte.length}`]]
@@ -15,7 +16,7 @@ function umschalter(b) {
   return `<div class="umschalter">${knoepfe.join('')}</div>`;
 }
 
-const portionenWahl = (n) => `<div class="portionen"><b>${anzahl(n, 'Portion', 'Portionen')}</b>
+const portionenWahl = (n) => `<div class="portionen"><b>${portionenText(n)}</b>
             <button type="button" class="rund" data-aktion="portion" data-key="-1" aria-label="Eine Portion weniger">−</button>
             <button type="button" class="rund" data-aktion="portion" data-key="1" aria-label="Eine Portion mehr">+</button></div>`;
 
@@ -29,12 +30,15 @@ function inhalt(r, b) {
 }
 
 export const bausteinSeite = {
+  titel: (rid, bid) => baustein(rezept(rid), bid).name,
   zeichne(rid, bid) {
     const r = rezept(rid);
     const b = baustein(r, bid);
+    if (reiterRezept !== rid) { reiterRezept = rid; reiterBaustein = 'zutaten'; }
+    const eltern = `#/rezept/${r.id}`;
     const unter = [b.vorab?.text, b.vorab?.lagerung, ...(b.merkmale || [])].filter(Boolean).join(' · ');
     return {
-      html: `<div class="kopfzeile">${zurueckKnopf(`#/rezept/${esc(r.id)}`)}<b>${esc(kurz(r))}</b></div>
+      html: `<div class="kopfzeile">${zurueckKnopf(eltern)}<b>${esc(herkunftName(eltern))}</b></div>
       <div class="seite eng">
         <div class="titelzeile">${punkt(b, 56)}<div><h1>${esc(b.name)}</h1><span class="neben">${esc(unter)}</span></div></div>
         ${umschalter(b)}
@@ -43,7 +47,7 @@ export const bausteinSeite = {
           ${inhalt(r, b)}
         </div>
       </div>`,
-      leiste: kochBand(r),
+      leiste: kochBand(r, b.id),
       aktionen: {
         ...bandAktionen(r),
         reiter: (el) => { reiterBaustein = el.dataset.key; return true; },

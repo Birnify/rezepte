@@ -16,13 +16,94 @@ test('restzeit: Timer zählen ihre Dauer, Schritte während eines Timers nichts,
   assert.equal(k.restzeit([{ b: lang }], 0), 10, 'höchstens 10 Minuten je Schritt');
 });
 
-test('kochStand und springeZu: nur Schritte fälliger Bausteine', () => {
-  const r = probeRezept('k');
-  r.bausteine.forEach((b) => { b.schritte = [{ text: b.id }]; });
-  daten.rezepte = [r];
+const { z } = await import('../js/kern/zustand.js');
+const plan = await import('../js/modell/plan.js');
+const { heute, tagPlus } = await import('../js/helfer.js');
+
+/** Rezept mit je zwei Schritten; Essen in `inTagen` Tagen (null: nicht im Plan). */
+function vorbereitet(id, inTagen) {
+  const r = probeRezept(id);
+  r.bausteine.forEach((b) => { b.schritte = [{ text: `${b.id} 1` }, { text: `${b.id} 2` }]; });
+  daten.rezepte.push(r);
+  if (inTagen != null) plan.setzeTermin([id], tagPlus(heute(), inTagen), '19:00');
+  return r;
+}
+const ids = (bausteine) => bausteine.map((b) => b.id);
+
+test('Auswahl: genannter Baustein, sonst heute Fälliges, sonst alles bei nicht eingeplantem Gericht', () => {
+  const frei = vorbereitet('frei', null);
+  assert.deepEqual(ids(k.kochAuswahl(frei).bausteine), ['jus', 'teig', 'teller']);
+  const r = vorbereitet('wahl', 3);
+  assert.deepEqual(ids(k.kochAuswahl(r).bausteine), ['jus']);
+  assert.deepEqual(ids(k.kochAuswahl(r, 'teller').bausteine), ['teller']);
+  assert.deepEqual(ids(k.kochAuswahl(r, 'teller,teig').bausteine), ['teig', 'teller'], 'Reihenfolge des Rezepts');
+  hakeAb(r, 'teller', true);
+  assert.deepEqual(ids(k.kochAuswahl(r, 'teller').bausteine), ['teller'], 'Abgehaktes lässt sich ausdrücklich kochen');
+});
+
+test('Auswahl: alles für heute erledigt bietet den nächsten Tag an, statt ihn als heute zu zeigen', () => {
+  const r = vorbereitet('fertig', 3);
   hakeAb(r, 'jus', true);
-  assert.deepEqual(k.kochStand(r).heutige.map((s) => s.nr), [1, 2]);
-  assert.ok(k.springeZu('k', 2));
-  assert.equal(k.kochStand(r).s.i, 1);
-  assert.ok(!k.springeZu('k', 0));
+  const a = k.kochAuswahl(r);
+  assert.deepEqual(a.bausteine, []);
+  assert.equal(a.naechster.tag, tagPlus(heute(), 2));
+  assert.deepEqual(ids(a.naechster.bausteine), ['teig']);
+});
+
+test('Kochstand bleibt bei gleicher Bausteinliste, auch nach Abhaken im Plan', () => {
+  const r = vorbereitet('stand', 0);
+  k.blaettere(k.kochStand(r, k.kochAuswahl(r).bausteine).s, 3);
+  hakeAb(r, 'jus', true);
+  const weiter = k.kochAuswahl(r);
+  assert.deepEqual(ids(weiter.bausteine), ['jus', 'teig', 'teller'], 'begonnenes Kochen geht weiter');
+  assert.equal(k.kochStand(r, weiter.bausteine).s.i, 3);
+  assert.equal(k.kochStand(r, k.kochAuswahl(r, 'teig').bausteine).s.i, 0, 'anderer Umfang, eigener Stand');
+  assert.equal(k.kochStand(r, k.kochAuswahl(r, 'jus,teig,teller').bausteine).s.i, 3);
+});
+
+test('Fertig hakt die gekochten Bausteine ab, leert den Stand; Rückgängig stellt beides her', () => {
+  const r = vorbereitet('ab', 0);
+  hakeAb(r, 'jus', true);
+  const bausteine = k.kochAuswahl(r, 'jus,teig').bausteine;
+  k.kochStand(r, bausteine).s.i = 2;
+  const abschluss = k.fertigGekocht(r, bausteine);
+  assert.equal(abschluss.anzahl, 1, 'schon Abgehaktes zählt nicht');
+  assert.deepEqual(z.erledigt.ab, { jus: true, teig: true });
+  assert.deepEqual(z.kochen.ab, {});
+  abschluss.rueckgaengig();
+  assert.deepEqual(z.erledigt.ab, { jus: true, teig: false });
+  assert.deepEqual(z.kochen.ab, { 'jus,teig': { i: 2 } });
+  const frei = vorbereitet('ohne', null);
+  assert.equal(k.fertigGekocht(frei, frei.bausteine).anzahl, 0, 'nicht im Plan: nichts abhaken');
+  assert.equal(z.erledigt.ohne, undefined);
+});
+
+test('Sprung zum Timer merkt die Stelle; selbst blättern verwirft sie', () => {
+  const r = vorbereitet('timer', 0);
+  const alle = k.kochStand(r, r.bausteine);
+  alle.s.i = 4;
+  const zeitgeber = { rezept: 'timer', baustein: 'jus', nr: 1, liste: 'jus,teig,teller' };
+  const offen = { rid: 'timer', liste: 'jus,teig,teller' };
+  assert.deepEqual(k.springeZuTimer(zeitgeber, offen), offen);
+  assert.equal(alle.s.i, 1);
+  assert.equal(alle.s.merke.i, 4);
+  k.springeZuTimer(zeitgeber, offen);
+  assert.equal(k.zurGemerktenStelle(alle.s).i, 4);
+  assert.equal(alle.s.i, 4);
+  assert.equal(alle.s.merke, undefined);
+  k.springeZuTimer(zeitgeber, null);
+  k.blaettere(alle.s, 2);
+  assert.equal(alle.s.merke, undefined);
+});
+
+test('Sprung zum Timer eines anderen Kochens führt auch dorthin zurück', () => {
+  const a = vorbereitet('eins', 0);
+  const b = vorbereitet('zwei', 0);
+  k.kochStand(a, a.bausteine).s.i = 5;
+  const offen = { rid: 'eins', liste: 'jus,teig,teller' };
+  const ziel = k.springeZuTimer({ rezept: 'zwei', baustein: 'teig', nr: 3, liste: 'teig' }, offen);
+  assert.deepEqual(ziel, { rid: 'zwei', liste: 'teig' });
+  const stand = k.kochStand(b, k.kochAuswahl(b, ziel.liste).bausteine).s;
+  assert.equal(stand.i, 1);
+  assert.deepEqual(k.zurGemerktenStelle(stand), { ...offen, i: 5 });
 });

@@ -1,11 +1,12 @@
 // Zeichnet Ansicht, Leiste und Blatt und verteilt Ereignisse auf Aktionen, Wahlen und Eingaben.
-import { finde } from './router.js';
-import { schliesseMitEscape } from './blatt.js';
+import { finde, erfasse, ersetze, zurueck } from './router.js';
+import { schliesseBlatt, verwerfeBlatt, verlaufGeaendert, schliesseMitEscape } from './blatt.js';
 
 const el = (id) => document.getElementById(id);
 const globaleAktionen = new Map();
 const nachlaeufer = [];
-let route = null;
+const rollstaende = new Map(); // Stelle im Verlauf → { hash, y }
+let gezeigt = null; // der gezeichnete Verlaufseintrag: { i, hash }
 let ansicht = null;
 let bild = null;
 
@@ -14,6 +15,15 @@ export const registriereAktion = (name, tun) => { globaleAktionen.set(name, tun)
 /** Läuft nach jedem Zeichnen, noch vor dem danach() der Ansicht. */
 export const nachDemZeichnen = (tun) => { nachlaeufer.push(tun); };
 
+/** Neue Seite oben; eine Seite, zu der man zurückkehrt, an der alten Stelle. */
+function rollziel(ort, gewechselt) {
+  if (!gewechselt) return window.scrollY;
+  if (gezeigt) rollstaende.set(gezeigt.i, { hash: gezeigt.hash, y: window.scrollY });
+  if (ort.neu) rollstaende.delete(ort.i);
+  const alt = rollstaende.get(ort.i);
+  return alt?.hash === ort.hash ? alt.y : 0;
+}
+
 /** Damit der Tastaturfokus das Neuzeichnen derselben Seite übersteht. */
 function stelleFokusHer({ aktion, key }) {
   const schluessel = key ? `[data-key="${CSS.escape(key)}"]` : '';
@@ -21,13 +31,15 @@ function stelleFokusHer({ aktion, key }) {
 }
 
 function zeichne() {
+  const ort = erfasse();
   const [neu, werte] = finde(location.hash);
-  const gewechselt = route !== location.hash;
-  const rolle = gewechselt ? 0 : window.scrollY;
+  const gewechselt = gezeigt?.i !== ort.i || gezeigt.hash !== ort.hash;
+  const rolle = rollziel(ort, gewechselt);
+  if (gewechselt && gezeigt) verwerfeBlatt();
   const fokus = !gewechselt && document.activeElement?.dataset;
   if (ansicht && ansicht !== neu) ansicht.verlassen?.();
   ansicht = neu;
-  route = location.hash;
+  gezeigt = ort;
   bild = neu.zeichne(...werte);
   document.body.dataset.ansicht = neu.vollbild ? 'kochen' : 'seite';
   el('ansicht').innerHTML = bild.html;
@@ -45,15 +57,28 @@ export const neuZeichnen = () => window.dispatchEvent(new Event('neuzeichnen'));
 /** Im Sekundentakt: nur Ansichten mit `takt` zeichnen sich neu. */
 export const takten = () => { if (ansicht?.takt) zeichne(); };
 
-async function ausfuehren(ziel) {
+// Gelten in jeder Ansicht: Blatt schließen, und Zurück-Knöpfe (Verweise mit der Elternseite als Rückfall).
+registriereAktion('blattZu', () => { schliesseBlatt(); return true; });
+registriereAktion('herkunft', (ziel, ereignis) => {
+  ereignis.preventDefault();
+  zurueck(ziel.getAttribute('href'));
+});
+
+async function ausfuehren(ziel, ereignis) {
   const name = ziel.dataset.aktion;
   const tun = globaleAktionen.get(name) || ansicht.aktionen?.[name] || bild.aktionen?.[name];
-  if (tun && (await tun(ziel)) === true) zeichne();
+  if (tun && (await tun(ziel, ereignis)) === true) zeichne();
 }
 
 function beiKlick(ereignis) {
+  const tausch = ereignis.target.closest('a[data-ersetzen]');
+  if (tausch) {
+    ereignis.preventDefault();
+    ersetze(tausch.getAttribute('href'));
+    return;
+  }
   const ziel = ereignis.target.closest('[data-aktion]');
-  if (ziel && ziel.type !== 'checkbox') ausfuehren(ziel);
+  if (ziel && ziel.type !== 'checkbox') ausfuehren(ziel, ereignis);
 }
 
 function beiAenderung(ereignis) {
@@ -71,6 +96,10 @@ export function verteileEreignisse() {
 
 /** Erst aufrufen, wenn die Daten geladen sind. */
 export function starteBuehne() {
+  // Den Rollstand verwaltet die Bühne selbst.
+  history.scrollRestoration = 'manual';
+  window.addEventListener('popstate', () => { if (verlaufGeaendert()) zeichne(); });
+  verlaufGeaendert(); // neu geladen, während ein Blatt offen war
   window.addEventListener('hashchange', zeichne);
   window.addEventListener('neuzeichnen', zeichne);
   zeichne();

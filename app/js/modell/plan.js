@@ -67,7 +67,6 @@ export function setzeTermin(ids, datum, zeit) {
     e.datum = datum;
     if (zeit) e.zeit = zeit;
   }
-  z.einkaufRezept = null;
 }
 
 export function setzeTag(r, b, datum) {

@@ -1,18 +1,56 @@
-// Bereitstellen und Kochen: was heute fällig ist, Schrittfolge, Kochstand, Restzeit.
+// Bereitstellen und Kochen: was gekocht wird, Schrittfolge, Kochstand, Restzeit, Abschluss.
+//
+// Kochstand: z.kochen[rezept][liste] = { i, merke? }. `liste` sind die IDs der gekochten Bausteine („jus,teig"),
+// `i` der Schritt darin, `merke` = { rid, liste, i } die Stelle, von der ein Sprung zum Timer weggeführt hat.
 import { z, speichern } from '../kern/zustand.js';
 import { heute } from '../helfer.js';
-import { rezept, erledigt, arbeitVon } from './rezepte.js';
-import { geplant, terminFuer, tagVon } from './plan.js';
+import { rezept, erledigt, hakeAb, arbeitVon } from './rezepte.js';
+import { planEintrag, geplant, terminFuer, tagVon } from './plan.js';
 
-/** Heute fällige, offene Bausteine. Ohne Termin: alle offenen. Ist heute noch nichts fällig: der nächste Plantag. */
-export function faellig(r) {
-  const offen = geplant(r).filter((b) => !erledigt(r, b));
+const offene = (r) => geplant(r).filter((b) => !erledigt(r, b));
+/** Die Bausteine einer Liste in der Reihenfolge des Rezepts. */
+const ausListe = (r, liste) => {
+  const ids = new Set(liste.split(','));
+  return r.bausteine.filter((b) => ids.has(b.id));
+};
+export const listenText = (bausteine) => bausteine.map((b) => b.id).join(',');
+
+/** Heute fällige, offene Bausteine. Ohne Termin: alle offenen. */
+export function faelligHeute(r) {
   const t = terminFuer(r);
-  if (!t) return offen;
-  const jetzt = offen.filter((b) => tagVon(t, b) <= heute());
-  if (jetzt.length || !offen.length) return jetzt;
-  const naechster = offen.map((b) => tagVon(t, b)).sort()[0];
-  return offen.filter((b) => tagVon(t, b) === naechster);
+  return offene(r).filter((b) => !t || tagVon(t, b) <= heute());
+}
+
+/** Der nächste Plantag nach heute mit offenen Bausteinen. */
+function naechsterTag(r) {
+  const t = terminFuer(r);
+  if (!t) return null;
+  const spaeter = offene(r).filter((b) => tagVon(t, b) > heute());
+  const tag = spaeter.map((b) => tagVon(t, b)).sort()[0];
+  return tag ? { tag, bausteine: spaeter.filter((b) => tagVon(t, b) === tag) } : null;
+}
+
+/**
+ * Ein begonnenes Kochen, das alles heute Fällige enthält und noch Offenes hat. So geht die Stelle nicht verloren,
+ * wenn unterwegs ein Teil abgehakt wird. Ist heute nichts mehr fällig, wird nichts Altes als „heute" ausgegeben.
+ */
+function begonnen(r, faellig) {
+  if (!faellig.length) return null;
+  for (const [liste, s] of Object.entries(z.kochen[r.id] || {})) {
+    const bausteine = ausListe(r, liste);
+    const ids = new Set(bausteine.map((b) => b.id));
+    if (s.i > 0 && faellig.every((b) => ids.has(b.id)) && bausteine.some((b) => !erledigt(r, b))) return bausteine;
+  }
+  return null;
+}
+
+/** Was gekocht wird: die genannte Liste (auch Abgehaktes), sonst das begonnene Kochen oder das heute Fällige. */
+export function kochAuswahl(r, liste) {
+  const genannt = liste ? ausListe(r, liste) : [];
+  if (genannt.length) return { bausteine: genannt, genannt: true, naechster: null };
+  const faellig = faelligHeute(r);
+  const bausteine = begonnen(r, faellig) || faellig;
+  return { bausteine, genannt: false, naechster: bausteine.length ? null : naechsterTag(r) };
 }
 
 /** Alle Schritte des Rezepts mit laufender Nummer und davon die der gewählten Bausteine. */
@@ -23,26 +61,78 @@ export function kochSchritte(r, bausteine) {
   return { alle, heutige: alle.filter((s) => ids.has(s.b.id)) };
 }
 
-/** Ein Schritt je Bildschirm; Stand bleibt erhalten, solange dieselben Bausteine fällig sind. */
-export function kochStand(r) {
-  const bausteine = faellig(r);
+/** Ein Schritt je Bildschirm; der Stand hängt nur an Rezept und Bausteinliste. */
+export function kochStand(r, bausteine) {
   const { alle, heutige } = kochSchritte(r, bausteine);
-  const schluessel = bausteine.map((b) => b.id).join(',');
-  let s = z.kochen[r.id];
-  if (!s || s.schluessel !== schluessel) s = z.kochen[r.id] = { schluessel, i: 0 };
+  const s = ((z.kochen[r.id] ||= {})[listenText(bausteine)] ||= { i: 0 });
   s.i = Math.min(s.i, Math.max(0, heutige.length - 1));
   return { alle, heutige, s };
 }
 
-/** Kochstand auf den Schritt mit der Nummer nr setzen; false, wenn er heute nicht ansteht. */
-export function springeZu(rid, nr) {
-  const r = rezept(rid);
-  if (!r) return false;
-  const i = kochStand(r).heutige.findIndex((x) => x.nr === nr);
-  if (i < 0) return false;
-  z.kochen[rid].i = i;
+/** Selbst geblättert: die gemerkte Stelle verfällt. */
+export function blaettere(s, i) {
+  s.i = i;
+  delete s.merke;
   speichern();
-  return true;
+}
+
+/** In welchem Kochen der Schritt eines Timers liegt: das offene, das beim Start, ein begonnenes, das heutige. */
+function listeFuer(r, timer, offen) {
+  const hat = (liste) => !!liste && ausListe(r, liste).some((b) => b.id === timer.baustein);
+  if (offen?.rid === r.id && hat(offen.liste)) return offen.liste;
+  const heutige = listenText(kochAuswahl(r, null).bausteine);
+  return [timer.liste, ...Object.keys(z.kochen[r.id] || {}), heutige].find(hat) || timer.baustein;
+}
+
+/**
+ * Zum Schritt eines Timers springen und die verlassene Stelle merken. `offen` ist das gerade gezeigte Kochen
+ * ({ rid, liste }) oder null. Liefert { rid, liste } des Ziels, null ohne passenden Schritt.
+ */
+export function springeZuTimer(timer, offen) {
+  const r = rezept(timer.rezept);
+  if (!r) return null;
+  const bausteine = ausListe(r, listeFuer(r, timer, offen));
+  const liste = listenText(bausteine);
+  const vorher = z.kochen[r.id]?.[liste]?.i;
+  const { heutige, s } = kochStand(r, bausteine);
+  const i = heutige.findIndex((x) => x.nr === timer.nr);
+  if (i < 0) return null;
+  const woanders = offen && !(offen.rid === r.id && offen.liste === liste);
+  if (woanders) s.merke = { ...offen, i: z.kochen[offen.rid]?.[offen.liste]?.i ?? 0 };
+  else if (!s.merke && vorher != null && vorher !== i) s.merke = { rid: r.id, liste, i: vorher };
+  if (s.merke?.rid === r.id && s.merke.liste === liste && s.merke.i === i) delete s.merke;
+  s.i = i;
+  speichern();
+  return { rid: r.id, liste };
+}
+
+/** Zurück an die gemerkte Stelle; liefert sie, damit die Seite dorthin wechseln kann. */
+export function zurGemerktenStelle(s) {
+  const merke = s.merke;
+  if (!merke) return null;
+  delete s.merke;
+  ((z.kochen[merke.rid] ||= {})[merke.liste] ||= { i: 0 }).i = merke.i;
+  speichern();
+  return merke;
+}
+
+/**
+ * „Fertig": Kochstand leeren und, wenn das Gericht im Plan ist, die gekochten Bausteine abhaken.
+ * Liefert die Zahl der neu abgehakten und wie man es zurücknimmt.
+ */
+export function fertigGekocht(r, bausteine) {
+  const liste = listenText(bausteine);
+  const stand = z.kochen[r.id]?.[liste];
+  if (stand) delete z.kochen[r.id][liste];
+  const neu = planEintrag(r) ? bausteine.filter((b) => !erledigt(r, b)) : [];
+  neu.forEach((b) => hakeAb(r, b.id, true));
+  return {
+    anzahl: neu.length,
+    rueckgaengig() {
+      neu.forEach((b) => hakeAb(r, b.id, false));
+      if (stand) (z.kochen[r.id] ||= {})[liste] = stand;
+    }
+  };
 }
 
 /**
@@ -64,7 +154,7 @@ export function restzeit(schritte, i) {
 /** Schlüssel aller Zutaten, die beim Bereitstellen abzuhaken sind. */
 export const bereitSchluessel = (bausteine) => bausteine.flatMap((b) => b.zutaten.map((x, i) => `${b.id}:${i}`));
 
-/** Geräte nur für die heutigen Bausteine; ohne Angaben an den Bausteinen die des Rezepts. */
+/** Geräte nur für die gekochten Bausteine; ohne Angaben an den Bausteinen die des Rezepts. */
 export function geraeteFuer(r, bausteine) {
   return r.bausteine.some((b) => b.geraete?.length)
     ? [...new Set(bausteine.flatMap((b) => b.geraete || []))]

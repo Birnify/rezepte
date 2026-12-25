@@ -56,10 +56,11 @@ function kopf(r) {
 }
 
 export const rezeptSeite = {
+  titel: (id) => kurz(rezept(id)),
   zeichne(id) {
     const r = rezept(id);
     return {
-      html: `<div class="kopfbild">${foto(r, 'kopf')}${zurueckKnopf('#/', 'Zurück zur Übersicht', 'glas schwebt')}</div>
+      html: `<div class="kopfbild">${foto(r, 'kopf')}${zurueckKnopf('#/', 'glas schwebt')}</div>
       <div class="blattseite">
         ${kopf(r)}
         ${zeiten(r)}

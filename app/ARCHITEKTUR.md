@@ -6,7 +6,7 @@ Statische Web-App aus ES-Modulen, ohne Framework und ohne Pakete. `app.js` enth�
 app.js            Daten laden, Routen und Dienste an den Kern hängen, Service Worker
 js/routen.js      Tabelle: Adresse → Ansicht (einzige Liste aller Ansichten)
 js/helfer.js      Text, Datum, Mengen
-js/kern/          zustand (Speicher, Migration), router, buehne (zeichnen, Ereignisse), blatt
+js/kern/          zustand (Speicher, Migration), router (Adressen, Zurück), buehne (zeichnen, Ereignisse, Rollstand), blatt
 js/modell/        rezepte, einkauf, plan, kochen: reine Fachlogik
 js/dienste/       timer, bring, picnic: Außenwelt
 js/ui/            icons, bausteine, leisten, hinweis, rollstand, wischen, karussell
@@ -35,12 +35,37 @@ test/             node --test app/test/ (je Modell-Datei und für den Zustand ei
 Texteingaben laufen über `data-eingabe` und `ansicht.eingaben` und zeichnen nicht neu.
 Außerhalb einer Aktion (Wischen, Ziehen, Rückgängig) ruft man `neuZeichnen()`.
 
+## Adressen
+
+`#/`, `#/plan[/<rezept>]`, `#/rezept/<rezept>[/<baustein>]`, `#/einkauf` (gewählte Plan-Gerichte),
+`#/einkauf/<rezept>` (nur dieses), `#/bereit|kochen/<rezept>[/<baustein,baustein>]` (ohne Liste: das heute Fällige).
+
+## Zurück
+
+- Jeder Verlaufseintrag trägt in `history.state` seine Stelle und die Adresse davor (`router.erfasse`).
+- Zurück-Pfeile und Kreuze sind `<a href="Elternseite" data-aktion="herkunft">` (`zurueckKnopf`, `schliessen`):
+  Sie gehen im Verlauf zurück; hat die App auf der Seite begonnen, führen sie zur Elternseite.
+- Ihr Ziel nennt `herkunftName()`; dafür liefert jede Ansicht `titel(...werte)`.
+- `<a data-ersetzen>` oder `ersetze()` tauscht die Seite ohne neuen Eintrag (Bereitstellen → Kochmodus).
+  `verlasse()` für Seiten, die sich erledigt haben.
+
+## Blätter
+
+Nur über `kern/blatt.js`: `oeffneBlatt()` legt einen Verlaufseintrag mit gleicher Adresse an, Zurück-Wischen
+schließt das Blatt. Abdeckung und Kreuz tragen `data-aktion="blattZu"` (gilt überall), `schliesseBlatt()` nimmt
+den Eintrag wieder weg. Beim Seitenwechsel verwirft die Bühne das Blatt selbst.
+
+## Rollstand
+
+Die Bühne merkt je Verlaufseintrag die Rollposition: Zurückkehren stellt sie her, eine neue Seite beginnt oben.
+`ui/rollstand.js` hält nur die Wischpositionen innerhalb einer Seite beim Neuzeichnen.
+
 ## Neue Ansicht
 
-1. `js/ansichten/name.js`: `export const name = { zeichne(...werte) { return { html, leiste, aktionen }; }, verlassen() {} }`.
+1. `js/ansichten/name.js`: `export const name = { titel(...werte), zeichne(...werte) { return { html, leiste, aktionen }; }, verlassen() {} }`.
    Optional `vollbild: true` (Kochmodus-Layout) und `takt: true` (im Sekundentakt neu zeichnen).
 2. In `js/routen.js` eintragen; die Funktion liefert `[ansicht, werte]` oder `null` (dann die Übersicht).
-3. Flüchtigen Ansichtszustand in `verlassen` zurücksetzen.
+3. Flüchtigen Ansichtszustand in `verlassen` zurücksetzen (Blätter nicht, das tut die Bühne).
 4. Datei in `sw.js` (`DATEIEN`) ergänzen und die Cache-Namen hochzählen.
 
 ## Neue Aktion
