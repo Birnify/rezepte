@@ -1,7 +1,7 @@
 // Übergabe an Picnic: Die Liste geht als Text an Claude, Claude füllt den Warenkorb.
 import { mengeText, portionenText, kurz } from '../helfer.js';
 import { portionen } from '../modell/rezepte.js';
-import { hinweis } from '../ui/hinweis.js';
+import { teilen } from './teilen.js';
 
 export function picnicText(rezepte, zeilen) {
   const kopf = rezepte.map((r) => `${kurz(r)} (${portionenText(portionen(r))})`).join(', ');
@@ -9,15 +9,12 @@ export function picnicText(rezepte, zeilen) {
     ...zeilen.map((x) => `- ${[x.menge != null ? mengeText(x.menge, x.einheit) : '', x.name].filter(Boolean).join(' ')}`)].join('\n');
 }
 
-/** Teilen-Menü; ohne das in die Zwischenablage, zur Not zum Abschreiben anzeigen. */
-export async function teilen(text) {
-  if (navigator.share) {
-    try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; }
-  }
-  try {
-    await navigator.clipboard.writeText(text);
-    hinweis('Liste kopiert. Jetzt Claude geben.');
-  } catch {
-    window.prompt('Liste zum Kopieren:', text);
-  }
-}
+export const picnic = {
+  id: 'picnic',
+  name: 'Picnic',
+  symbol: 'picnic',
+  art: 'direkt', // übergibt die angehakten Zeilen sofort
+  haupt: true,
+  uebergeben: ({ rezepte, zeilen }) => teilen(picnicText(rezepte, zeilen),
+    { kopiert: 'Liste kopiert. Jetzt Claude geben.', frage: 'Liste zum Kopieren:' })
+};

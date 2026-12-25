@@ -1,5 +1,5 @@
 // Die untere Zone (Aktionsreihe, Reiter, Kapsel „Weiterkochen") und die Zurück-Knöpfe.
-import { esc, anzahl } from '../helfer.js';
+import { esc } from '../helfer.js';
 import { nameVon, woher } from '../kern/router.js';
 import { reiterSymbol, aktionsSymbol, pfeilLinks, kreuz } from './icons.js';
 
@@ -33,29 +33,23 @@ function aktionsKnopf({ text, kurz, label, symbol, href, aktion, haupt, extern, 
   return `<button type="button" class="${klasse}"${tun}${name}${aus ? ' disabled' : ''}>${inhalt}</button>`;
 }
 
-const BEREICHE = [
-  { id: 'rezepte', text: 'Rezepte', href: '#/' },
-  { id: 'plan', text: 'Plan', href: '#/plan' },
-  { id: 'einkauf', text: 'Einkauf', href: '#/einkauf' }
-];
+/** Zahl am Reiter; `marke` = { zahl, text }. */
+const markeHtml = ({ zahl, text }) => `<span class="anzahl" aria-label="${text}">${zahl}</span>`;
 
-const planMarke = (n) => `<span class="anzahl" aria-label="${anzahl(n, 'Gericht', 'Gerichte')} im Plan">${n}</span>`;
-
-function reiterKnopf({ id, text, href }, { aktiv, imPlan }) {
+function reiterKnopf({ id, name, symbol, adresse, marke }, aktiv) {
   const an = id === aktiv;
-  const marke = id === 'plan' && imPlan ? planMarke(imPlan) : '';
-  return `<a class="reiter-knopf"${an ? ' aria-current="page"' : ''} href="${href}" data-aktion="bereich">`
-    + `${reiterSymbol(id, an)}<span>${text}</span>${marke}</a>`;
+  return `<a class="reiter-knopf"${an ? ' aria-current="page"' : ''} href="${adresse}" data-aktion="bereich">`
+    + `${reiterSymbol(symbol, an)}<span>${name}</span>${marke?.zahl ? markeHtml(marke) : ''}</a>`;
 }
 
 /**
- * Aktionsreihe über den Reitern. `reiter` ({ aktiv, imPlan }) fehlt im Kochablauf;
+ * Aktionsreihe über den Reitern. `reiter` ({ aktiv, orte }) fehlt im Kochablauf;
  * `art` 'schritte' macht alle Knöpfe gleich breit und höher.
  */
 export function untereLeiste({ aktionen = [], reiter, art = '' }) {
   const reihe = aktionen.length ? `<div class="aktionen ${art}">${aktionen.map(aktionsKnopf).join('')}</div>` : '';
   const orte = reiter
-    ? `<nav class="reiter" aria-label="Hauptbereiche">${BEREICHE.map((b) => reiterKnopf(b, reiter)).join('')}</nav>`
+    ? `<nav class="reiter" aria-label="Hauptbereiche">${reiter.orte.map((o) => reiterKnopf(o, reiter.aktiv)).join('')}</nav>`
     : '';
   return reihe + orte;
 }

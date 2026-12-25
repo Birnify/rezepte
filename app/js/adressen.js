@@ -1,0 +1,36 @@
+// Alle Adressen der App werden hier gebaut und gelesen. Kein anderes Modul setzt eine Adresse selbst zusammen.
+
+const entschluesselt = (teil) => {
+  try { return decodeURIComponent(teil); } catch { return teil; }
+};
+
+/** Die Teile einer Adresse, z. B. ['kochen', 'huhn', 'jus']. */
+export const adressTeile = (hash) => hash.replace(/^#\/?/, '').split('/').map(entschluesselt);
+
+const seite = (...teile) => `#/${teile.filter(Boolean).map(encodeURIComponent).join('/')}`;
+/** „jus,teig": jede ID einzeln kodiert, das Komma trennt. Nimmt eine Liste als Text oder als Feld. */
+const mitListe = (basis, ids) => {
+  const liste = [].concat(ids || []).join(',');
+  return liste ? `${basis}/${liste.split(',').map(encodeURIComponent).join(',')}` : basis;
+};
+
+export const adresse = {
+  seite,
+  rezepte: () => seite(),
+  plan: () => seite('plan'),
+  rezept: (id) => seite('rezept', id),
+  baustein: (id, bid) => seite('rezept', id, bid),
+  gericht: (id) => seite('plan', id),
+  einkauf: (id) => seite('einkauf', id),
+  bereit: (id, teile) => mitListe(seite('bereit', id), teile),
+  kochen: (id, teile) => mitListe(seite('kochen', id), teile)
+};
+
+/** { seite, rid, rest }; `rest` ist der Baustein oder die Bausteinliste. */
+export function lies(hash) {
+  const [name, rid, rest] = adressTeile(hash);
+  return { seite: name, rid, rest };
+}
+
+/** Bereitstellen oder Kochmodus. */
+export const istKochablauf = (hash) => ['bereit', 'kochen'].includes(lies(hash).seite);

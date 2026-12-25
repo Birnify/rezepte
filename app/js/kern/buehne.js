@@ -12,8 +12,26 @@ let bild = null;
 let ausloeser = null; // der letzte Tipp außerhalb eines Blatts: { aktion, key }
 let blattDa = false;
 
+const gewarnt = new Set();
+function warne(satz) {
+  if (gewarnt.has(satz)) return;
+  gewarnt.add(satz);
+  console.warn(satz);
+}
+
 /** Aktion, die in jeder Ansicht gilt. Liefert sie true, wird neu gezeichnet. */
-export const registriereAktion = (name, tun) => { globaleAktionen.set(name, tun); };
+export function registriereAktion(name, tun) {
+  if (globaleAktionen.has(name)) warne(`Aktion „${name}" ist zweimal für alle Seiten angemeldet.`);
+  globaleAktionen.set(name, tun);
+}
+
+/** Gleiche Namen an zwei Orten würden sich still verdecken: es gewinnt global, dann die Ansicht, dann das Gezeichnete. */
+function pruefeNamen(eigene = {}, gezeichnete = {}) {
+  for (const name of Object.keys({ ...eigene, ...gezeichnete })) {
+    if (globaleAktionen.has(name)) warne(`Aktion „${name}" der Seite wird von der gleichnamigen für alle Seiten verdeckt.`);
+    else if (eigene[name] && gezeichnete[name]) warne(`Aktion „${name}" gibt es in der Ansicht doppelt.`);
+  }
+}
 /** Läuft nach jedem Zeichnen mit dem, was die Ansicht geliefert hat, noch vor Rollstand und danach(). */
 export const nachDemZeichnen = (tun) => { nachlaeufer.push(tun); };
 
@@ -54,8 +72,11 @@ function zeichne() {
   if (ansicht && ansicht !== neu) ansicht.verlassen?.();
   ansicht = neu;
   gezeigt = ort;
+  // Was beim Betreten einer Seite festzuhalten ist, geschieht hier; zeichne() ändert keinen Zustand.
+  if (gewechselt) neu.betreten?.(...werte);
   bild = neu.zeichne(...werte);
-  document.body.dataset.ansicht = neu.vollbild ? 'kochen' : 'seite';
+  pruefeNamen(neu.aktionen, bild.aktionen);
+  document.body.dataset.ansicht = neu.vollbild ? 'vollbild' : 'seite';
   el('ansicht').innerHTML = bild.html;
   el('blatt').innerHTML = bild.blatt || '';
   // Erst die untere Zone, dann rollen: sie bestimmt, wie weit die Seite reicht.

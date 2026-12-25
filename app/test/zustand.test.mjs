@@ -3,7 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './umgebung.mjs';
 
-const { ausText, z } = await import('../js/kern/zustand.js');
+const { ausText: lies } = await import('../js/kern/zustand.js');
+const { z, FORM } = await import('../js/modell/stand.js');
+const ausText = (text, beiDefekt) => lies(text, FORM, beiDefekt);
 
 test('leerer oder unlesbarer Speicher ergibt den leeren Stand', () => {
   for (const text of [null, '', 'kein json']) assert.deepEqual(ausText(text).plan, []);

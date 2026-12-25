@@ -3,10 +3,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { probeRezept } from './umgebung.mjs';
 
-const { bereichVon } = await import('../js/kern/router.js');
+// Die Ansichten melden beim Laden Horcher an; ohne Browser reicht eine Attrappe.
+globalThis.window = { addEventListener() {} };
+globalThis.document = { addEventListener() {} };
+
+const { bereichVon, richteRoutenEin } = await import('../js/kern/router.js');
+const { tabelle } = await import('../js/routen.js');
 const { daten, hakeAb } = await import('../js/modell/rezepte.js');
+richteRoutenEin(tabelle);
+daten.rezepte.push(probeRezept('huhn'));
 const plan = await import('../js/modell/plan.js');
 const k = await import('../js/modell/kochen.js');
+const { fertigGekocht } = await import('../js/modell/abschluss.js');
 
 test('Bereich: Hauptansichten setzen ihn, Rezept und Kochen behalten ihn', () => {
   assert.equal(bereichVon('#/', 'plan'), 'rezepte');
@@ -45,13 +53,12 @@ test('Einplanen-Knopf: frei, geplant, Termin; Doppeltipp wird geschluckt', () =>
 test('laufendes Kochen: erst nach dem Blättern, das neueste, nicht wenn beendet oder verworfen', async () => {
   const a = neu('lauf-a');
   const b = neu('lauf-b');
-  const standA = k.kochStand(a, a.bausteine).s;
-  assert.equal(k.laufendesKochen(), null, 'nur geöffnet');
-  k.blaettere(standA, 3);
+    assert.equal(k.laufendesKochen(), null, 'nur geöffnet');
+  k.blaettere(a, a.bausteine, 3);
   assert.equal(k.laufendesKochen().r.id, 'lauf-a');
   assert.equal(k.laufendesKochen().i, 3);
   await new Promise((fertig) => setTimeout(fertig, 5));
-  k.blaettere(k.kochStand(b, [b.bausteine[0]]).s, 1);
+  k.blaettere(b, [b.bausteine[0]], 1);
   assert.equal(k.laufendesKochen().liste, 'jus');
   hakeAb(b, 'jus', true);
   assert.equal(k.laufendesKochen().r.id, 'lauf-a', 'alles abgehakt zählt nicht');
@@ -59,7 +66,7 @@ test('laufendes Kochen: erst nach dem Blättern, das neueste, nicht wenn beendet
   assert.equal(k.laufendesKochen(), null);
   zurueck();
   assert.equal(k.laufendesKochen().i, 3);
-  k.fertigGekocht(a, a.bausteine);
+  fertigGekocht(a, a.bausteine);
   assert.equal(k.laufendesKochen(), null, 'nach „Fertig"');
   assert.equal(k.verwerfeKochen('lauf-a', 'jus,teig,teller'), null);
 });

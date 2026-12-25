@@ -5,7 +5,7 @@ import { speicher, probeRezept } from './umgebung.mjs';
 
 speicher['rezepte.zustand'] = JSON.stringify({ termin: { rezept: 'a', datum: '2099-03-10', zeit: '19:30' }, planRezept: 'b' });
 
-const { z, speichern } = await import('../js/kern/zustand.js');
+const { z, speichern } = await import('../js/modell/stand.js');
 const r = await import('../js/modell/rezepte.js');
 const m = await import('../js/modell/plan.js');
 const { heute, tagMinus } = await import('../js/helfer.js');

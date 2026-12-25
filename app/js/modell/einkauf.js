@@ -1,13 +1,25 @@
 // Was eingekauft werden muss: Zukaufen oder selbst machen, Vorrat, Zusammenfassen, Auswahl.
-import { einkaufStand } from '../kern/zustand.js';
-import { heute, tagPlus, zutatMenge, kurz } from '../helfer.js';
+import { heute, tagPlus, zutatMenge, mengeText, kurz } from '../helfer.js';
+import { z, speichern } from './stand.js';
 import { daten, faktor, erledigt } from './rezepte.js';
+
+// Einkaufsentscheidungen je Liste (Rezept-ID oder '*' für den ganzen Plan). Lesen legt nichts an.
+const eintragFuer = (rid) => (z.einkauf[rid] ||= { zukauf: {}, auswahl: {} });
 
 /**
  * Wird dieser Teil gekauft statt selbst gemacht? Voreinstellung: zukaufen, wenn der Baustein `zukaufen` hat.
  * Liste, Plan, Bereitstellen und Kochen fragen alle hier.
  */
-export const wirdGekauft = (r, b) => !!b.zukaufen && (einkaufStand(r.id).zukauf[b.id] ?? true);
+export const wirdGekauft = (r, b) => !!b.zukaufen && (z.einkauf[r.id]?.zukauf[b.id] ?? true);
+
+export function setzeZukauf(rid, bid, kaufen) {
+  eintragFuer(rid).zukauf[bid] = kaufen;
+  speichern();
+}
+
+/** Alle Bausteine, bei denen die Wahl „selbst machen oder zukaufen" besteht. */
+export const zukaufbare = (rezepte) => rezepte
+  .flatMap((r) => r.bausteine.filter((b) => b.zukaufen && !erledigt(r, b)).map((b) => ({ r, b })));
 
 export function istVorrat(zutat) {
   if (zutat.vorrat) return true;
@@ -72,13 +84,38 @@ export function einkaufsListe(rezepte) {
 }
 
 /** Zu kaufen ist vorab angehakt, Vorrat vorab abgewählt. */
-export const gewaehlt = (rid, key, ausVorrat) => einkaufStand(rid).auswahl[key] ?? !ausVorrat;
+export const gewaehlt = (rid, key, ausVorrat) => z.einkauf[rid]?.auswahl[key] ?? !ausVorrat;
+
+export function setzeAuswahl(rid, key, an) {
+  eintragFuer(rid).auswahl[key] = an;
+  speichern();
+}
+/** Die ganze Auswahl einer Liste, z. B. um sie beim Rückgängigmachen wiederherzustellen. */
+export const auswahlVon = (rid) => z.einkauf[rid]?.auswahl;
+export function ersetzeAuswahl(rid, auswahl) {
+  eintragFuer(rid).auswahl = auswahl;
+  speichern();
+}
+export function leereAuswahl(rid) {
+  if (!z.einkauf[rid]) return;
+  z.einkauf[rid].auswahl = {};
+  speichern();
+}
 
 /** Alle angehakten Zeilen einer Liste, zuerst „Zu kaufen", dann Vorrat. */
 export const ausgewaehlt = (stand, { kaufen, vorrat }) => [
   ...kaufen.filter((x) => gewaehlt(stand, x.key, false)),
   ...vorrat.filter((x) => gewaehlt(stand, x.key, true))
 ];
+
+export const anzahlGewaehlt = (rid, zeilen, ausVorrat) => zeilen.filter((x) => gewaehlt(rid, x.key, ausVorrat)).length;
+
+/** Die Grundnamen der Vorratszeilen, ohne Doppelte: „Salz, Pfeffer". */
+export const vorratsNamen = (zeilen) => [...new Set(zeilen.map((x) => x.name.split(',')[0]))].join(', ');
+
+/** Bei mehreren Herkünften: wie viel woher. */
+export const herkunftText = (zeile) => (zeile.teile.length < 2 ? '' : zeile.teile
+  .map((x) => `${x.menge != null ? `${mengeText(x.menge, x.einheit)} ` : ''}${x.woher}`).join(', '));
 
 const wannText = (e) => `${e.datum} ${e.zeit}`;
 

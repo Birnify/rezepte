@@ -3,6 +3,7 @@
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { WURZEL, pruefe, melde } from './pruefen.mjs';
+import { schreibe as schreibeSwListe } from './sw-liste.mjs';
 
 const SEITE_URL = (process.env.SEITE_URL || 'https://birnify.github.io/rezepte/').replace(/\/*$/, '/');
 
@@ -67,6 +68,9 @@ if (ergebnis.fehler.length) {
   console.error('Bau abgebrochen.');
   process.exit(1);
 }
+
+// Vor dem Kopieren: Dateiliste und Stand des Service Workers.
+schreibeSwListe();
 
 const dist = join(WURZEL, 'dist');
 // maxRetries: OneDrive sperrt frisch geschriebene Dateien manchmal kurz.

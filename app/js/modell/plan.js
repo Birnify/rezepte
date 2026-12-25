@@ -1,8 +1,8 @@
 // Der Plan: welche Gerichte, wann gegessen und an welchem Tag welcher Baustein gemacht wird.
-import { z, einkaufStand } from '../kern/zustand.js';
-import { heute, tagMinus, tagPlus, tagKurz } from '../helfer.js';
-import { rezept, erledigt, arbeitVon } from './rezepte.js';
-import { wirdGekauft } from './einkauf.js';
+import { heute, tagMinus } from '../helfer.js';
+import { z, speichern, STANDARD_ZEIT } from './stand.js';
+import { rezept } from './rezepte.js';
+import { wirdGekauft, auswahlVon, ersetzeAuswahl, leereAuswahl } from './einkauf.js';
 
 /** Plan-Einträge, die zu einem vorhandenen Rezept gehören. */
 export const planListe = () => z.plan.filter((e) => rezept(e.rezept));
@@ -25,9 +25,7 @@ export const tagVon = (t, b) => t.tage?.[b.id] || vorschlagTag(t, b);
 export const geplant = (r) => r.bausteine.filter((b) => !wirdGekauft(r, b));
 
 /** Die Zutaten-Auswahl der Sammelliste gilt nur, solange dieselben Gerichte im Plan sind. */
-function vergissSammelAuswahl() {
-  if (z.einkauf['*']) z.einkauf['*'].auswahl = {};
-}
+const vergissSammelAuswahl = () => leereAuswahl('*');
 
 /** Ein neuer Durchgang: Häkchen, Bereitstellen und Einkaufsauswahl beginnen von vorn; ein laufendes Kochen bleibt. */
 function neuBeginnen(rid) {
@@ -36,17 +34,23 @@ function neuBeginnen(rid) {
   const laufend = Object.entries(z.kochen[rid] || {}).filter(([, s]) => s.um && s.i > 0);
   if (laufend.length) z.kochen[rid] = Object.fromEntries(laufend);
   else delete z.kochen[rid];
-  if (z.einkauf[rid]) z.einkauf[rid].auswahl = {};
+  leereAuswahl(rid);
   vergissSammelAuswahl();
+}
+
+function eintragOderNeu(rid) {
+  let e = z.plan.find((x) => x.rezept === rid);
+  if (!e) {
+    neuBeginnen(rid);
+    z.plan.push((e = { rezept: rid, datum: null, zeit: STANDARD_ZEIT, tage: {} }));
+  }
+  return e;
 }
 
 /** Rezept ohne Termin in den Plan legen; ist es schon drin, bleibt alles wie es ist. */
 export function inDenPlan(rid) {
-  let e = z.plan.find((x) => x.rezept === rid);
-  if (!e) {
-    neuBeginnen(rid);
-    z.plan.push((e = { rezept: rid, datum: null, zeit: '19:00', tage: {} }));
-  }
+  const e = eintragOderNeu(rid);
+  speichern();
   return e;
 }
 
@@ -67,8 +71,9 @@ export function ausDemPlan(rid) {
   const [eintrag] = z.plan.splice(stelle, 1);
   const stand = z.erledigt[rid];
   delete z.erledigt[rid];
-  const sammel = z.einkauf['*']?.auswahl;
+  const sammel = auswahlVon('*');
   vergissSammelAuswahl();
+  speichern();
   return { eintrag, stelle, stand, sammel };
 }
 
@@ -76,7 +81,8 @@ export function zurueckInDenPlan({ eintrag, stelle, stand, sammel }) {
   z.plan = z.plan.filter((e) => e.rezept !== eintrag.rezept);
   z.plan.splice(stelle, 0, eintrag);
   if (stand) z.erledigt[eintrag.rezept] = stand;
-  if (sammel) einkaufStand('*').auswahl = sammel;
+  if (sammel) ersetzeAuswahl('*', sammel);
+  speichern();
 }
 
 /**
@@ -85,7 +91,7 @@ export function zurueckInDenPlan({ eintrag, stelle, stand, sammel }) {
  */
 export function setzeTermin(ids, datum, zeit) {
   for (const rid of ids) {
-    const e = inDenPlan(rid);
+    const e = eintragOderNeu(rid);
     if (e.datum !== datum) {
       e.ab = heute();
       if (datum) e.tage = Object.fromEntries(Object.entries(e.tage || {}).filter(([, tag]) => tag <= datum));
@@ -93,6 +99,7 @@ export function setzeTermin(ids, datum, zeit) {
     e.datum = datum;
     if (zeit) e.zeit = zeit;
   }
+  speichern();
 }
 
 export function setzeTag(r, b, datum) {
@@ -100,51 +107,22 @@ export function setzeTag(r, b, datum) {
   if (!e) return;
   if (datum === vorschlagTag(e, b)) delete e.tage[b.id];
   else e.tage[b.id] = datum;
+  speichern();
 }
 
-/** Alle geplanten Bausteine aller Gerichte mit Termin, je mit ihrem Tag. */
-export const posten = () => planListe().filter((e) => e.datum).flatMap((e) => {
-  const r = rezept(e.rezept);
-  return geplant(r).map((b) => ({ e, r, b, tag: tagVon(e, b), fertig: erledigt(r, b) }));
-});
-export const arbeit = (liste) => liste.reduce((n, p) => n + arbeitVon(p.b), 0);
-
-/** Posten eines Tages; heute stehen offene, überfällige davor und sind mit `alt` markiert. */
-export function postenAmTag(alle, tag) {
-  const ueberfaellig = tag === heute()
-    ? alle.filter((p) => p.tag < tag && !p.fertig).sort((a, b) => a.tag.localeCompare(b.tag)).map((p) => ({ ...p, alt: true }))
-    : [];
-  return [...ueberfaellig, ...alle.filter((p) => p.tag === tag)];
+/** Womit das Terminblatt beginnt. `mitListe`: mehrere Gerichte, ohne eigenen bisherigen Termin. */
+export function terminVorgabe(ids, mitListe, vorgabe) {
+  const e = mitListe ? null : planEintrag(rezept(ids[0]));
+  return {
+    datum: e?.datum >= heute() ? e.datum : vorgabe,
+    zeit: e?.zeit || STANDARD_ZEIT,
+    entfernbar: !!e?.datum,
+    imPlan: !!e
+  };
 }
 
-/** Was bei einem Gericht als Nächstes dran ist. */
-export function naechstes(e, r) {
-  const alle = geplant(r);
-  const offen = alle.filter((b) => !erledigt(r, b));
-  if (!offen.length) return 'alles erledigt';
-  if (alle.every((b) => tagVon(e, b) === e.datum)) return 'alles am Tag';
-  const tag = offen.map((b) => tagVon(e, b)).sort()[0];
-  const wann = tag < heute() ? 'überfällig' : tag === heute() ? 'heute' : tag === tagPlus(heute(), 1) ? 'morgen' : tagKurz(tag);
-  return `${wann}: ${offen.filter((b) => tagVon(e, b) === tag).map((b) => b.name).join(', ')}`;
-}
-
-/** Tage, auf die sich die Vorbereitung bei einem Essen am `datum` verteilen würde (ohne den Esstag). */
-export function vorbereitungsTage(ids, datum) {
-  const tage = new Set();
-  for (const id of ids) {
-    for (const b of geplant(rezept(id))) {
-      const tag = tagMinus(datum, b.vorab?.tage || 0);
-      if (tag !== datum && tag >= heute()) tage.add(tag);
-    }
-  }
-  return [...tage].sort();
-}
-
-/** Tage, an denen der Baustein gemacht werden kann. Liegt das Essen schon zurück, bleibt nur der Esstag. */
-export function moeglicheTage(t, b) {
-  const frueh = tagMinus(t.datum, b.vorab?.tage || 0);
-  const ab = frueh > heute() ? frueh : heute();
-  const tage = [];
-  for (let iso = ab < t.datum ? ab : t.datum; iso <= t.datum; iso = tagPlus(iso, 1)) tage.push(iso);
-  return tage;
+/** Das Häkchen eines Gerichts auf der Einkaufsseite. */
+export function waehleFuerEinkauf(rid, an) {
+  z.plan.find((x) => x.rezept === rid).einkauf = an;
+  speichern();
 }

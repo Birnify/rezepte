@@ -5,7 +5,7 @@ import './umgebung.mjs';
 
 const { daten } = await import('../js/modell/rezepte.js');
 const e = await import('../js/modell/einkauf.js');
-const { z } = await import('../js/kern/zustand.js');
+const { z } = await import('../js/modell/stand.js');
 
 const zutat = (menge, einheit, name, mehr) => ({ menge, einheit, name, ...mehr });
 const rezept = (id, bausteine) => ({ id, titel: `Titel ${id}`, kurztitel: id, portionen: 2, bausteine });

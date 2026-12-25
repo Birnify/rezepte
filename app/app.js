@@ -1,16 +1,17 @@
-// Start: Daten laden, Kern mit Routen und Diensten verbinden.
+// Start: Daten laden, Kern mit Routen, unterer Zone und Timern verbinden.
 import { daten } from './js/modell/rezepte.js';
 import { richteRoutenEin } from './js/kern/router.js';
 import { verteileEreignisse, starteBuehne, nachDemZeichnen, takten } from './js/kern/buehne.js';
 import { ersetzeFehlendesFoto } from './js/ui/bausteine.js';
-import * as timer from './js/dienste/timer.js';
-import * as unterzone from './js/dienste/unterzone.js';
+import { unterzone } from './js/ui/unterzone.js';
+import { takt, zeichneKapseln } from './js/ansichten/teile/timer.js';
+import { weiterkochen } from './js/ansichten/teile/weiterkochen.js';
 import { tabelle } from './js/routen.js';
 
 richteRoutenEin(tabelle);
 verteileEreignisse();
-nachDemZeichnen(unterzone.zeichnen);
-nachDemZeichnen(timer.zeichnen);
+nachDemZeichnen(unterzone(weiterkochen));
+nachDemZeichnen(zeichneKapseln);
 // Fehlende Fotos ersetzen
 document.addEventListener('error', ersetzeFehlendesFoto, true);
 
@@ -30,7 +31,7 @@ async function start() {
     return;
   }
   starteBuehne();
-  timer.takt(takten);
+  takt(takten);
 }
 
 if ('serviceWorker' in navigator) {

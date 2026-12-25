@@ -226,8 +226,8 @@ a.gross-knopf { display: flex; align-items: center; justify-content: center; }
 .kapsel-zeit { font-weight: 600; }
 
 /* Kochmodus: ein Bildschirm, kein Scrollen */
-body[data-ansicht="kochen"] { overflow: hidden; overscroll-behavior: none; }
-body[data-ansicht="kochen"] .ansicht { padding-bottom: 0; }
+body[data-ansicht="vollbild"] { overflow: hidden; overscroll-behavior: none; }
+body[data-ansicht="vollbild"] .ansicht { padding-bottom: 0; }
 .kochmodus { height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding-bottom: calc(var(--unten-zone) + 16px); }
 .kochkopf { display: flex; justify-content: space-between; padding: calc(16px + var(--oben)) 16px 0; }
 .kochinhalt { flex: 1; min-height: 0; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 20px; }

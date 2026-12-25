@@ -1,10 +1,9 @@
 // Plan-Seite: Wochenleiste, gewählter Tag, Gerichte nach Termin.
-import { speichern } from '../kern/zustand.js';
-import { offenesBlatt } from '../kern/blatt.js';
 import { neuZeichnen } from '../kern/buehne.js';
-import { esc, tagKurz, heute, vierzehnTage, anzahl, kurz } from '../helfer.js';
-import { rezept, erledigt, hakeAb, arbeitVon } from '../modell/rezepte.js';
-import { planListe, nachDatum, posten, arbeit, postenAmTag, geplant, naechstes } from '../modell/plan.js';
+import { adresse } from '../adressen.js';
+import { esc, tagKurz, heute, vierzehnTage, gerichte, kurz } from '../helfer.js';
+import { rezept, hakeAb, arbeitVon } from '../modell/rezepte.js';
+import { posten, tagesListe, tagOderHeute, tagArt, planGliederung, fortschritt, naechstes } from '../modell/tagesplan.js';
 import { punkt, foto, pfeil, hakenKnopf, tagKnopf, LEERER_PLAN } from '../ui/bausteine.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import { wischbar } from '../ui/wischen.js';
@@ -12,18 +11,13 @@ import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile
 import { entfernen } from './teile/entfernen.js';
 
 let gewaehlterTag = null;
-const tagGewaehlt = () => (gewaehlterTag > heute() ? gewaehlterTag : heute());
-const gerichte = (n) => anzahl(n, 'Gericht', 'Gerichte');
 
 /** Schwarzer Punkt: hier wird gegessen. Grauer Punkt: hier ist Vorbereitung offen. */
-function tagZeichen(iso, alle, datiert) {
-  if (datiert.some((e) => e.datum === iso)) return '<i class="esstag"></i>';
-  return alle.some((p) => p.tag === iso && !p.fertig) ? '<i class="esstag vorab"></i>' : '';
-}
+const ZEICHEN = { essen: '<i class="esstag"></i>', vorab: '<i class="esstag vorab"></i>' };
 
 function wochenLeiste(alle, datiert) {
   const tage = vierzehnTage().map((iso) => tagKnopf(
-    iso, iso === tagGewaehlt(), 'tagAnsehen', `<span class="zeichen">${tagZeichen(iso, alle, datiert)}</span>`
+    iso, iso === tagOderHeute(gewaehlterTag), 'tagAnsehen', `<span class="zeichen">${ZEICHEN[tagArt(iso, alle, datiert)] || ''}</span>`
   ));
   return `<div class="karte"><div class="woche">${tage.join('')}</div></div>`;
 }
@@ -31,16 +25,15 @@ function wochenLeiste(alle, datiert) {
 function postenZeile({ r, b, alt, fertig }) {
   const unter = `${alt ? 'überfällig · ' : ''}${esc(kurz(r))}`;
   return `<div class="zeile gross-zeile">
-      <a class="zeile-ziel" href="#/rezept/${esc(r.id)}/${esc(b.id)}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>`
+      <a class="zeile-ziel" href="${esc(adresse.baustein(r.id, b.id))}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>`
     + `<small>${unter}</small></span><span class="neben minuten">${arbeitVon(b)} Min.</span></a>
-      ${hakenKnopf({ aktion: 'fertig', key: `${r.id}/${b.id}`, an: fertig, label: `${b.name} erledigt` })}</div>`;
+      ${hakenKnopf({ aktion: 'teilAbhaken', key: `${r.id}/${b.id}`, an: fertig, label: `${b.name} erledigt` })}</div>`;
 }
 
 function tagesKarte(alle) {
-  const tag = tagGewaehlt();
-  const liste = postenAmTag(alle, tag);
-  const min = arbeit(liste.filter((p) => !p.fertig));
-  const summe = min ? `<span class="neben">gesamt ca. ${min} Min.</span>` : '';
+  const tag = tagOderHeute(gewaehlterTag);
+  const { liste, minuten } = tagesListe(alle, tag);
+  const summe = minuten ? `<span class="neben">gesamt ca. ${minuten} Min.</span>` : '';
   return `<div class="karte"><div class="kartenkopf"><h2>${tag === heute() ? 'Heute' : tagKurz(tag)}</h2>${summe}</div>
     ${liste.length ? liste.map(postenZeile).join('') : '<div class="zeile neben">Nichts zu tun.</div>'}
   </div>`;
@@ -48,10 +41,10 @@ function tagesKarte(alle) {
 
 function gerichtZeile(e) {
   const r = rezept(e.rezept);
-  const alle = geplant(r);
-  const stand = e.datum ? `<small>${alle.filter((b) => erledigt(r, b)).length} von ${alle.length}</small>` : '';
+  const { fertig, von } = fortschritt(r);
+  const stand = e.datum ? `<small>${fertig} von ${von}</small>` : '';
   return `<div class="wisch" data-wisch="${esc(r.id)}"><span class="wisch-flaeche" aria-hidden="true">Aus dem Plan</span>
-    <a class="zeile gross-zeile wisch-zeile" href="#/plan/${esc(r.id)}" draggable="false">
+    <a class="zeile gross-zeile wisch-zeile" href="${esc(adresse.gericht(r.id))}" draggable="false">
       ${foto(r, 'zeilenbild', 'width="48" height="48" draggable="false"')}
       <span class="zeile-text"><b class="kurz">${esc(kurz(r))}</b><small class="kurz">${e.datum ? esc(naechstes(e, r)) : 'Termin setzen'}</small></span>
       ${stand}
@@ -60,13 +53,11 @@ function gerichtZeile(e) {
 
 const leererPlan = () => `<div class="karte">`
   + `<p class="leer">${LEERER_PLAN}</p>`
-  + `<a class="zeile" href="#/"><span class="zeile-text">Zu den Rezepten</span>${pfeil}</a></div>`;
+  + `<a class="zeile" href="${esc(adresse.rezepte())}"><span class="zeile-text">Zu den Rezepten</span>${pfeil}</a></div>`;
 
-function terminAbschnitt(datum, datiert) {
-  const amTag = datiert.filter((e) => e.datum === datum);
-  return `<div class="abschnitt"><h2>${tagKurz(datum)}</h2><span class="neben">Essen um ${esc(amTag[0].zeit)}</span></div>
+const terminAbschnitt = ({ datum, zeit, gerichte: amTag }) =>
+  `<div class="abschnitt"><h2>${tagKurz(datum)}</h2><span class="neben">Essen um ${esc(zeit)}</span></div>
           <div class="karte">${amTag.map(gerichtZeile).join('')}</div>`;
-}
 
 function ohneTermin(offen, hatDatierte) {
   if (!offen.length) return '';
@@ -77,13 +68,12 @@ function ohneTermin(offen, hatDatierte) {
           ${hatDatierte ? '' : erklaerung}`;
 }
 
-function seitenInhalt(liste, datiert, offen) {
+function seitenInhalt({ liste, datiert, tage, offen }) {
   if (!liste.length) return leererPlan();
   const alle = posten();
-  const tage = [...new Set(datiert.map((e) => e.datum))];
   return `${wochenLeiste(alle, datiert)}
         ${tagesKarte(alle)}
-        ${tage.map((datum) => terminAbschnitt(datum, datiert)).join('')}
+        ${tage.map(terminAbschnitt).join('')}
         ${ohneTermin(offen, !!datiert.length)}`;
 }
 
@@ -96,27 +86,26 @@ function nachZeichnen() {
 }
 
 export const plan = {
+  bereich: 'plan',
   titel: () => 'Plan',
   zeichne() {
     merkeRollstand();
-    const liste = planListe();
-    const datiert = liste.filter((e) => e.datum).sort(nachDatum);
-    const offen = liste.filter((e) => !e.datum);
+    const gliederung = planGliederung();
+    const kopfKnopf = gliederung.liste.length ? `<a class="pille" href="${esc(adresse.rezepte())}">Rezept hinzufügen</a>` : '';
     return {
       html: `<div class="seite">
-        <div class="planskopf"><h1>Plan</h1>${liste.length ? '<a class="pille" href="#/">Rezept hinzufügen</a>' : ''}</div>
-        ${seitenInhalt(liste, datiert, offen)}
+        <div class="planskopf"><h1>Plan</h1>${kopfKnopf}</div>
+        ${seitenInhalt(gliederung)}
       </div>`,
       leiste: { reiter: true },
-      blatt: offenesBlatt()?.art === 'termin' ? terminBlatt() : '',
+      blatt: terminBlatt(),
       aktionen: {
-        ...blattAktionen,
+        ...blattAktionen(),
         tagAnsehen: (el) => { gewaehlterTag = el.dataset.key; return true; },
-        terminAlle: () => { oeffneTermin(offen.map((e) => e.rezept), true, tagGewaehlt()); return true; },
-        fertig: (el) => {
+        terminAlle: () => { oeffneTermin(gliederung.offen.map((e) => e.rezept), true, tagOderHeute(gewaehlterTag)); return true; },
+        teilAbhaken: (el) => {
           const [rid, bid] = el.dataset.key.split('/');
           hakeAb(rezept(rid), bid, el.checked);
-          speichern();
           return true;
         }
       },

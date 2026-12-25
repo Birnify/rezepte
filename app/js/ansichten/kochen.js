@@ -1,17 +1,19 @@
 // Kochmodus: ein Schritt je Bildschirm.
-import { speichern } from '../kern/zustand.js';
 import { offenesBlatt, oeffneBlatt } from '../kern/blatt.js';
 import { neuZeichnen } from '../kern/buehne.js';
 import { ersetze, zurueck, verlasse } from '../kern/router.js';
-import { esc, fett, minutenText, dauer, anzahl, kurz } from '../helfer.js';
+import { adresse } from '../adressen.js';
+import { esc, fett, minutenText, dauer, kurz } from '../helfer.js';
 import { rezept, faktor } from '../modell/rezepte.js';
-import { kochAuswahl, kochStand, listenText, blaettere, zurGemerktenStelle, fertigGekocht, restzeit } from '../modell/kochen.js';
-import * as timer from '../dienste/timer.js';
+import { kochAuswahl, kochStand, listenText, blaettere, zurGemerktenStelle, restSchaetzung } from '../modell/kochen.js';
+import { fertigGekocht, abschlussText } from '../modell/abschluss.js';
+import { laeuft as timerLaeuft, bezugSchritt, timerId } from '../modell/timer.js';
+import * as timer from './teile/timer.js';
 import { kreuz, liste as listeSymbol, uhr } from '../ui/icons.js';
 import { punkt, zutatZeile, mengenHinweis, bogen } from '../ui/bausteine.js';
 import { schliessen, zumStart, elternSeite } from './teile/schliessen.js';
 import { nichtsZuTun } from './teile/erledigt.js';
-import { hinweis } from '../ui/hinweis.js';
+import { mitRueckgaengig } from '../ui/hinweis.js';
 import { wachhalten, wachBeenden, passeSchriftAn, balkenZiehen } from './teile/kochanzeige.js';
 
 const zutatenOffen = () => offenesBlatt()?.art === 'zutaten';
@@ -39,17 +41,15 @@ function fortschritt(i, n) {
     + `aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${i + 1}">${balken}</div>`;
 }
 
-/** Richtwert: auf 5 Minuten gerundet, dazu die Uhrzeit, zu der alles fertig wäre. */
 function restZeile(heutige, i) {
-  const rest = Math.max(5, Math.round(restzeit(heutige, i) / 5) * 5);
-  const fertigUm = new Date(Date.now() + rest * 60000).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-  return `<p class="restzeit"><span>noch ca. ${dauer(rest)}</span><span>fertig gegen ${fertigUm}</span></p>`;
+  const { minuten, fertigUm } = restSchaetzung(heutige, i);
+  const uhrzeit = fertigUm.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  return `<p class="restzeit"><span>noch ca. ${dauer(minuten)}</span><span>fertig gegen ${uhrzeit}</span></p>`;
 }
 
 /** „solange: …" nur für einen früheren Schritt desselben Durchgangs, dessen Timer noch läuft. */
 function bezugEtikett(r, schritt, heutige) {
-  if (schritt.waehrend == null || schritt.waehrend >= schritt.nr) return '';
-  const bezug = heutige.find((x) => x.nr === schritt.waehrend && timer.laeuftNoch(r.id, x.nr));
+  const bezug = bezugSchritt(r, schritt, heutige);
   return bezug ? `<p class="etikett">solange: ${esc(bezug.b.name)}</p>` : '';
 }
 
@@ -87,7 +87,7 @@ function seite(r, kreuzKnopf, heutige, s) {
           ${bezugEtikett(r, schritt, heutige)}
           ${mengenHinweis(r, faktor(r))}
           ${satzFlaeche(schritt)}
-          ${timerKnopf(schritt, timer.laeuft(r.id, schritt.nr))}
+          ${timerKnopf(schritt, timerLaeuft(r.id, schritt.nr))}
         </div>
       </div>`;
 }
@@ -103,47 +103,40 @@ const leiste = (erster, letzter) => ({
 /** Abschluss: abhaken, zurück zum Startort, mit „Rückgängig". */
 function fertig(r, bausteine, eltern, von) {
   const abschluss = fertigGekocht(r, bausteine);
-  speichern();
-  if (abschluss.anzahl || abschluss.ausDemPlan) {
-    const text = abschluss.ausDemPlan ? 'Gekocht · aus dem Plan genommen' : `${anzahl(abschluss.anzahl, 'Teil', 'Teile')} erledigt`;
-    hinweis(text, {
-      knopf: 'Rückgängig',
-      dauer: 5000,
-      tun: () => { abschluss.rueckgaengig(); speichern(); neuZeichnen(); }
-    });
-  }
+  const text = abschlussText(abschluss);
+  if (text) mitRueckgaengig(text, abschluss.rueckgaengig);
   if (von) verlasse(von); else zurueck(eltern);
 }
 
 function aktionen({ r, bausteine, eltern, heutige, s }) {
   const schritt = heutige[s.i];
-  const laeuft = timer.laeuft(r.id, schritt.nr);
+  const laeuft = timerLaeuft(r.id, schritt.nr);
+  const blaettern = (i) => { blaettere(r, bausteine, i); return true; };
   return {
     zutaten: () => { oeffneBlatt({ art: 'zutaten' }); return true; },
     timer: () => {
-      if (laeuft) timer.beenden(`${r.id}:${schritt.nr}`); else timer.starten(r, schritt, listenText(bausteine));
+      if (laeuft) timer.beenden(timerId(r.id, schritt.nr)); else timer.starten(r, schritt, listenText(bausteine));
       return true;
     },
-    voriger: () => { blaettere(s, Math.max(0, s.i - 1)); return true; },
+    voriger: () => blaettern(Math.max(0, s.i - 1)),
     weiter: () => {
       if (s.i === heutige.length - 1) { fertig(r, bausteine, eltern, s.von); return false; }
-      blaettere(s, s.i + 1);
-      return true;
+      return blaettern(s.i + 1);
     },
     zurStelle: () => {
-      const ziel = zurGemerktenStelle(s);
+      const ziel = zurGemerktenStelle(r, bausteine);
       if (ziel.rid === r.id && ziel.liste === listenText(bausteine)) return true;
-      ersetze(`#/kochen/${ziel.rid}/${ziel.liste}`);
+      ersetze(adresse.kochen(ziel.rid, ziel.liste));
       return false;
     }
   };
 }
 
-function nachZeichnen(heutige, s) {
+function nachZeichnen(r, bausteine, heutige, s) {
   passeSchriftAn();
   document.fonts?.ready.then(passeSchriftAn);
   balkenZiehen(heutige, () => s.i, (i) => {
-    blaettere(s, i);
+    blaettere(r, bausteine, i);
     neuZeichnen();
   }, neuZeichnen);
 }
@@ -159,14 +152,14 @@ export const kochen = {
     wachhalten();
     if (!heutige.length) return nichtsOffen(r, naechster);
     // Die Bausteine gehören in die Adresse: Tageswechsel oder Abhaken ändern dann nicht, was gekocht wird.
-    if (!genannt) return { html: '', danach: () => ersetze(`#/kochen/${r.id}/${listenText(bausteine)}`) };
+    if (!genannt) return { html: '', danach: () => ersetze(adresse.kochen(r.id, listenText(bausteine))) };
     const eltern = s.von || elternSeite(r, bausteine);
     return {
       html: seite(r, s.von ? zumStart(s.von) : schliessen(eltern), heutige, s),
       leiste: leiste(s.i === 0, s.i === heutige.length - 1),
       blatt: zutatenBlatt(heutige[s.i].b, faktor(r)),
       aktionen: aktionen({ r, bausteine, eltern, heutige, s }),
-      danach: () => nachZeichnen(heutige, s)
+      danach: () => nachZeichnen(r, bausteine, heutige, s)
     };
   },
   verlassen: wachBeenden

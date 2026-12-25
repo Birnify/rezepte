@@ -1,48 +1,47 @@
-// Hash → Ansicht und der Weg zurück. Die Tabelle wird beim Start übergeben; der Router selbst kennt keine Ansicht.
+// Hash → Ansicht und der Weg zurück. Die Tabelle wird beim Start übergeben; der Router selbst kennt keine Seite.
 //
 // Jeder Verlaufseintrag trägt in history.state seine Stelle `i` in dieser App-Sitzung und `von`, die Adresse davor.
 // So weiß jede Seite, wohin „Zurück" führt, auch nach Neuladen. Dazu `bereich`: unter welchem Reiter man ist.
+import { adressTeile } from '../adressen.js';
+
 let routen = new Map();
 let standard = null;
+let reiter = [];
 let letzter = null; // zuletzt gezeigter Eintrag: { i, hash, bereich }
 let unterwegs = false;
 
 /**
- * routen: Map von erstem Hash-Teil zu (restliche Teile) → [ansicht, werte] oder null.
- * standard: [ansicht, werte] für alles Unbekannte.
+ * routen: Map von erstem Hash-Teil zu (restliche Teile) → [ansicht, werte, statt?] oder null.
+ * standard: [ansicht, werte] für alles Unbekannte. bereiche: die Reiter, der erste ist die Startseite.
  */
 export function richteRoutenEin(tabelle) {
   routen = tabelle.routen;
   standard = tabelle.standard;
+  reiter = tabelle.bereiche;
   window.addEventListener('popstate', () => { unterwegs = false; });
 }
 
-const entschluesselt = (teil) => {
-  try { return decodeURIComponent(teil); } catch { return teil; }
-};
-
-/** Die Teile einer Adresse, z. B. ['kochen', 'huhn', 'jus']. */
-export const teile = (hash) => hash.replace(/^#\/?/, '').split('/').map(entschluesselt);
-
-// Adressen, die selbst einen Bereich bestimmen; alle anderen bleiben in dem, aus dem man kommt.
-const ORTE = { '': 'rezepte', plan: 'plan', einkauf: 'einkauf' };
-
-/** Der Bereich einer Seite; `vorher` ist der Bereich, aus dem man kommt (nach Neuladen ohne Merker: keiner). */
-export function bereichVon(hash, vorher) {
-  const [erster, zweiter] = teile(hash);
-  // „Kaufen" (#/einkauf/<id>) ist eine Handlung und wechselt den Bereich nicht.
-  const ort = erster === 'einkauf' && zweiter ? null : ORTE[erster];
-  return ort || vorher || 'rezepte';
-}
-
-/** Der Bereich der gezeigten Seite. */
-export const bereich = () => history.state?.bereich || bereichVon(location.hash);
+export const bereiche = () => reiter;
 
 /** [ansicht, werte, statt?]: `statt` ist die Adresse der gezeigten Seite, wenn die verlangte es nicht (mehr) gibt. */
 export function finde(hash) {
-  const [bereich, ...rest] = teile(hash);
-  return routen.get(bereich)?.(rest) || (teile(hash).join('/') ? [...standard, '#/'] : standard);
+  const alle = adressTeile(hash);
+  const [erster, ...rest] = alle;
+  return routen.get(erster)?.(rest) || (alle.join('/') ? [...standard, reiter[0].adresse] : standard);
 }
+
+/**
+ * Der Bereich einer Seite: Die Ansicht nennt ihn in `bereich` (Text oder Funktion der Werte). Nennt sie keinen, bleibt
+ * der, aus dem man kommt (`vorher`; nach Neuladen ohne Merker: der erste).
+ */
+export function bereichVon(hash, vorher) {
+  const [ansicht, werte] = finde(hash);
+  const eigen = typeof ansicht.bereich === 'function' ? ansicht.bereich(...werte) : ansicht.bereich;
+  return eigen || vorher || reiter[0].id;
+}
+
+/** Der Bereich der gezeigten Seite. */
+export const aktiverBereich = () => history.state?.bereich || bereichVon(location.hash);
 
 /** Die Adresse stillschweigend berichtigen, ohne neu zu zeichnen. */
 export function berichtige(hash) {
@@ -62,7 +61,7 @@ export function erfasse() {
   if (neu) {
     history.replaceState({ i: letzter ? letzter.i + 1 : 0, von: letzter ? letzter.hash : null, bereich: bereichVon(location.hash, letzter?.bereich) }, '');
   }
-  letzter = { i: history.state.i, hash: location.hash, bereich: bereich() };
+  letzter = { i: history.state.i, hash: location.hash, bereich: aktiverBereich() };
   return { ...letzter, neu };
 }
 

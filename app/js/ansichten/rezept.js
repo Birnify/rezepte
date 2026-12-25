@@ -1,11 +1,12 @@
 // Ein Rezept: Kopfbild, Zeiten, Vorabgruppen, Bausteine, Notizen.
 import { esc, dauer, anzahl, kurz } from '../helfer.js';
 import { rezept, erledigt, tageText } from '../modell/rezepte.js';
+import { adresse } from '../adressen.js';
 import { punkt, foto, pfeil } from '../ui/bausteine.js';
 import { zurueckKnopf } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
-import { rezeptAktionsreihe, rezeptAktionen, rezeptBlatt } from './teile/rezeptleiste.js';
-import { blattEingaben } from './teile/terminblatt.js';
+import { rezeptAktionsreihe, rezeptAktionen } from './teile/rezeptleiste.js';
+import { terminBlatt, blattEingaben } from './teile/terminblatt.js';
 
 const ZEITEN = [['arbeit', 'Arbeit'], ['gesamt', 'gesamt'], ['amTag', 'am Tag selbst']];
 
@@ -21,7 +22,7 @@ function vorabGruppen(r) {
 function vorabGruppe(r, n) {
   const liste = r.bausteine.filter((b) => (b.vorab?.tage || 0) === n);
   const label = `${tageText(n)}: ${esc(liste.map((b) => b.name).join(', '))}`;
-  return `<a class="gruppe" href="#/rezept/${esc(r.id)}/${esc(liste[0].id)}" aria-label="${label}">
+  return `<a class="gruppe" href="${esc(adresse.baustein(r.id, liste[0].id))}" aria-label="${label}">
       <span class="klein">${tageText(n)}</span><span class="haufen">${liste.map((b) => punkt(b, 32, 'weiss')).join('')}</span></a>`;
 }
 
@@ -32,7 +33,7 @@ const marke = (b) => (b.merkmale?.includes('einfrierbar')
 function bausteinZeile(r, b) {
   const fertig = erledigt(r, b);
   const umfang = `${anzahl(b.zutaten.length, 'Zutat', 'Zutaten')} · ${anzahl(b.schritte.length, 'Schritt', 'Schritte')}`;
-  return `<a class="zeile bausteinzeile${fertig ? ' erledigt' : ''}" href="#/rezept/${esc(r.id)}/${esc(b.id)}">
+  return `<a class="zeile bausteinzeile${fertig ? ' erledigt' : ''}" href="${esc(adresse.baustein(r.id, b.id))}">
           ${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${umfang}${fertig ? ' · erledigt' : ''}</small></span>
           <small>${marke(b)}</small>${pfeil}</a>`;
 }
@@ -63,7 +64,7 @@ export const rezeptSeite = {
     merkeRollstand();
     const r = rezept(id);
     return {
-      html: `<div class="kopfbild">${foto(r, 'kopf')}${zurueckKnopf('#/', 'glas schwebt')}</div>
+      html: `<div class="kopfbild">${foto(r, 'kopf')}${zurueckKnopf(adresse.rezepte(), 'glas schwebt')}</div>
       <div class="blattseite">
         ${kopf(r)}
         ${zeiten(r)}
@@ -73,7 +74,7 @@ export const rezeptSeite = {
         ${quelle(r.quelle)}
       </div>`,
       leiste: { reiter: true, aktionen: rezeptAktionsreihe(r) },
-      blatt: rezeptBlatt(),
+      blatt: terminBlatt(),
       aktionen: rezeptAktionen(r),
       danach: stelleRollstandHer
     };

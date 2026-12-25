@@ -9,3 +9,12 @@ export function bringLink(r) {
   bring.searchParams.set('requestedQuantity', portionen(r));
   return bring.href;
 }
+
+export const bring = {
+  id: 'bring',
+  name: 'Bring',
+  symbol: 'bring',
+  art: 'blatt', // je Gericht ein Verweis
+  hinweis: 'Bring übernimmt das ganze Rezept, nicht deine Auswahl.',
+  uebergeben: (rezepte) => rezepte.map((r) => ({ r, href: bringLink(r) }))
+};
