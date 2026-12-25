@@ -138,12 +138,8 @@
         {
           "text": "Den Teig **4–5 Minuten** kräftig schlagen und dabei Luft unterziehen.",
           "timer": 4,
-          "waehrend": null
-        },
-        {
-          "text": "Fertig: glänzt, wirft große Blasen, reißt zäh in langen Zungen ab.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Fertig: glänzt, wirft große Blasen, reißt zäh in langen Zungen ab"
         },
         {
           "text": "Fließt er, **1 EL** Mehl einschlagen; reißt er nicht, **1 EL** Wasser.",
@@ -158,27 +154,23 @@
         {
           "text": "**3 l** Wasser im breiten Topf auf **Stufe 9** aufkochen.",
           "timer": null,
-          "waehrend": 6
+          "waehrend": 5
         },
         {
-          "text": "**30 g** Salz darin lösen und auf **Stufe 5** zurückschalten.",
+          "text": "**30 g** Salz darin lösen, auf **Stufe 5** zurückschalten; das Wasser soll nur leise wallen.",
           "timer": null,
-          "waehrend": 6
-        },
-        {
-          "text": "Das Wasser soll nur leise wallen; sprudelt es, eine Stufe herunter.",
-          "timer": null,
-          "waehrend": 6
+          "waehrend": 5,
+          "hinweis": "Sprudelt es, eine Stufe herunter"
         },
         {
           "text": "Schüssel mit kaltem Wasser, Sieb und Schaumkelle bereitstellen.",
           "timer": null,
-          "waehrend": 6
+          "waehrend": 5
         },
         {
           "text": "Holzbrett mit gerader Kante und gerade Klinge bereitlegen.",
           "timer": null,
-          "waehrend": 6,
+          "waehrend": 5,
           "hinweis": "Teigkarte, Palette oder langes Messer"
         },
         {
@@ -197,15 +189,10 @@
           "waehrend": null
         },
         {
-          "text": "**3–4 mm** schmale Streifen in kurzen, schnellen Zügen ins Wasser schaben.",
+          "text": "**3–4 mm** schmale Streifen ins Wasser schaben, nach jedem dritten Zug die Klinge eintauchen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Klinge flach führen"
-        },
-        {
-          "text": "Nach jedem dritten Zug die Klinge kurz ins Wasser tauchen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Kurze, schnelle Züge; Klinge flach führen"
         },
         {
           "text": "Garen, bis sie aufsteigen, dann noch **30 Sekunden** ziehen lassen.",

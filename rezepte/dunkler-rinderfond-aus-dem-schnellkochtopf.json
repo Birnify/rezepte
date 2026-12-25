@@ -209,12 +209,7 @@
           "hinweis": "dunkelrot und setzt am Boden an"
         },
         {
-          "text": "Mit **200 ml** Rotwein in zwei Portionen ablöschen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Jedes Mal fast vollständig einkochen, zusammen etwa **6 Minuten**.",
+          "text": "Mit **200 ml** Rotwein in zwei Portionen ablöschen, jede fast ganz einkochen (zusammen **6 Minuten**).",
           "timer": 6,
           "waehrend": null
         },
@@ -310,15 +305,10 @@
           "waehrend": null
         },
         {
-          "text": "Für Bratensaucen im breiten Topf auf **Stufe 6** offen auf **600 ml** einkochen (ca. **50 Minuten**).",
+          "text": "Für Bratensaucen auf **Stufe 6** offen auf **600 ml** einkochen (ca. **50 Minuten**), abschäumen.",
           "timer": 50,
           "waehrend": null,
-          "hinweis": "Nur nach Wunsch"
-        },
-        {
-          "text": "Beim Einkochen abschäumen. Nicht salzen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Nur nach Wunsch. Nicht salzen"
         }
       ]
     }

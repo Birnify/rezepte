@@ -115,15 +115,10 @@
       ],
       "schritte": [
         {
-          "text": "Salz, Zucker, beide Essige und Wasser im hohen Becher verrühren.",
+          "text": "Salz, Zucker, beide Essige und Wasser verrühren, bis keine Körnchen mehr am Boden liegen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Salz löst sich nur in der Säure"
-        },
-        {
-          "text": "Rühren, bis keine Körnchen mehr am Boden liegen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Im hohen Becher. Salz löst sich nur in der Säure"
         },
         {
           "text": "Dijonsenf einrühren.",

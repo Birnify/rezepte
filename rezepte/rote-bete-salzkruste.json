@@ -327,12 +327,8 @@
         {
           "text": "Rote-Bete-Saft und Balsamico auf **Stufe 6** in ca. **15 Minuten** auf ca. **40 ml** sirupartig einkochen.",
           "timer": 15,
-          "waehrend": 3
-        },
-        {
-          "text": "Gegen Ende auf **Stufe 3** gehen, da der Lack schnell anbrennt.",
-          "timer": null,
-          "waehrend": 3
+          "waehrend": 3,
+          "hinweis": "Gegen Ende auf Stufe 3 gehen, der Lack brennt schnell an"
         }
       ]
     },
@@ -409,7 +405,7 @@
         {
           "text": "Den Apfel fein würfeln.",
           "timer": null,
-          "waehrend": 24
+          "waehrend": 23
         },
         {
           "text": "Crunch als Bogen auf eine Tellerseite streuen und **4–5** Bete-Segmente pro Teller daraufsetzen.",

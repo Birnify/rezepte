@@ -192,15 +192,10 @@
           "waehrend": 10
         },
         {
-          "text": "**30 g** Salz darin lösen und auf **Stufe 4** zurückschalten.",
-          "timer": null,
-          "waehrend": 10
-        },
-        {
-          "text": "Das Wasser nur sieden lassen, nicht sprudeln.",
+          "text": "**30 g** Salz darin lösen, auf **Stufe 4** zurückschalten und nur sieden lassen.",
           "timer": null,
           "waehrend": 10,
-          "hinweis": "ca. 90–95 °C, einzelne Bläschen"
+          "hinweis": "Nicht sprudeln: ca. 90–95 °C, einzelne Bläschen"
         },
         {
           "text": "Mit nassen Händen einen walnussgroßen Probeknödel formen.",
@@ -238,15 +233,10 @@
           "waehrend": null
         },
         {
-          "text": "Knödel ins Wasser gleiten lassen, offen **18–20 Minuten** auf **Stufe 4** ziehen.",
+          "text": "Knödel ins Wasser geben, offen **18–20 Minuten** auf **Stufe 4** ziehen, nach halber Zeit wenden.",
           "timer": 18,
           "waehrend": null,
-          "hinweis": "sinken erst ab, steigen dann auf"
-        },
-        {
-          "text": "Nach der halben Zeit einmal vorsichtig wenden.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Sinken erst ab, steigen dann auf. Vorsichtig wenden"
         },
         {
           "text": "Gar: Sie drehen sich beim Anheben leicht, innen locker, nicht teigig.",

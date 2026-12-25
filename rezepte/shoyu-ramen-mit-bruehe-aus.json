@@ -154,15 +154,10 @@
           "waehrend": null
         },
         {
-          "text": "**1,8 l** kaltes Wasser angießen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Höchstens bis zur **Zwei-Drittel-Markierung** (4 l) füllen.",
+          "text": "**1,8 l** kaltes Wasser angießen, höchstens bis zur **Zwei-Drittel-Markierung** (4 l) füllen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "sonst etwas Wasser abnehmen"
+          "hinweis": "Sonst etwas Wasser abnehmen"
         },
         {
           "text": "Offen auf **Stufe 8** aufkochen und **5 Minuten** Schaum abschöpfen.",
@@ -262,7 +257,7 @@
         {
           "text": "Sake und Mirin auf **Stufe 7** aufkochen und **1 Minute** kochen.",
           "timer": 1,
-          "waehrend": 11
+          "waehrend": 10
         },
         {
           "text": "Sojasauce, braunen Zucker, Kombu und Shiitake zugeben.",
@@ -364,12 +359,12 @@
         {
           "text": "Wasser in einem kleinen Topf auf **Stufe 9** sprudelnd aufkochen.",
           "timer": null,
-          "waehrend": 24
+          "waehrend": 23
         },
         {
           "text": "Die **2** kalten Eier mit einem Löffel einlegen.",
           "timer": null,
-          "waehrend": 24
+          "waehrend": 23
         },
         {
           "text": "Genau **6,5 Minuten** auf **Stufe 7** kochen.",
@@ -549,12 +544,12 @@
         {
           "text": "Die Schalen ausgießen.",
           "timer": null,
-          "waehrend": 42
+          "waehrend": 41
         },
         {
           "text": "Je Schale **35 ml** Tare (2,5 EL) und **1 EL** Aromaöl hineingeben.",
           "timer": null,
-          "waehrend": 42
+          "waehrend": 41
         },
         {
           "text": "Die Nudeln im Sieb kräftig abschütteln.",

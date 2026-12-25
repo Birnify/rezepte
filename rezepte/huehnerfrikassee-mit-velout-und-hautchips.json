@@ -261,7 +261,8 @@
         {
           "text": "Das Keulenfleisch einlegen und **25 Minuten** ziehen lassen.",
           "timer": 25,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nach 10 Minuten kommt eine Brust dazu"
         },
         {
           "text": "Nach **10 Minuten** eine Brust dazugeben und bis **65 °C** Kern pochieren.",
@@ -563,12 +564,7 @@
           "waehrend": null
         },
         {
-          "text": "Eigelb mit **2 EL** Sahne verquirlen und etwas heiße Sauce einrühren.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Alles zurück in den Topf geben.",
+          "text": "Eigelb mit **2 EL** Sahne verquirlen, etwas heiße Sauce einrühren, alles zurück in den Topf.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: ab jetzt nicht mehr kochen"

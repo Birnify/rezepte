@@ -130,12 +130,7 @@
           "text": "**3 Minuten** unter ständigem Rühren mit dem Schneebesen anschwitzen.",
           "timer": 3,
           "waehrend": null,
-          "hinweis": "Hell, sandig, Butterkeks; keine Farbe"
-        },
-        {
-          "text": "Richtig: Die Schwitze schäumt feinblasig und bleibt hell.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Schäumt feinblasig, bleibt hell; sandig, duftet nach Butterkeks; keine Farbe"
         },
         {
           "text": "Topf vom Herd ziehen und **1 Minute** abkühlen lassen.",
@@ -164,20 +159,10 @@
           "waehrend": null
         },
         {
-          "text": "**40 Minuten** offen auf **Stufe 3** leise simmern, bis ca. **500 ml** übrig sind.",
+          "text": "**40 Minuten** offen auf **Stufe 3** leise simmern, alle **5 Minuten** am Boden rühren, Schaum und Haut vom Rand abheben.",
           "timer": 40,
           "waehrend": null,
-          "hinweis": "Kein Mehlgeschmack mehr"
-        },
-        {
-          "text": "Alle **5 Minuten** am Boden entlang rühren.",
-          "timer": null,
-          "waehrend": 10
-        },
-        {
-          "text": "Schaum und Haut mit einer Kelle vom Rand abheben.",
-          "timer": null,
-          "waehrend": 10
+          "hinweis": "Bis ca. 500 ml übrig sind, kein Mehlgeschmack mehr"
         },
         {
           "text": "Nappe-Probe: Die Sauce überzieht den Löffelrücken dünn und gleichmäßig.",

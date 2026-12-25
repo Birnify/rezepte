@@ -266,15 +266,10 @@
           "waehrend": null
         },
         {
-          "text": "Deckel auflegen und **75 Minuten** auf **Stufe 3** leise schmoren.",
+          "text": "Zugedeckt **75 Minuten** auf **Stufe 3** leise schmoren, alle **20 Minuten** umrühren.",
           "timer": 75,
           "waehrend": null,
-          "hinweis": "weich, noch leichter Biss"
-        },
-        {
-          "text": "Alle **20 Minuten** umrühren; ohne Flüssigkeit am Boden **2–3 EL** Wasser zugeben.",
-          "timer": null,
-          "waehrend": 13
+          "hinweis": "Weich, leichter Biss. Ohne Flüssigkeit am Boden 2–3 EL Wasser zugeben"
         },
         {
           "text": "Probieren, Deckel abnehmen und **10 Minuten** (bis 15) auf **Stufe 5** einkochen.",
@@ -295,12 +290,8 @@
         {
           "text": "Mit **1 TL** Essig, Salz und Pfeffer deutlich süß-sauer abschmecken.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Fehlt Frische, tropfenweise mehr Essig; fehlt Rundung, **1 TL** Gelee zusätzlich.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Fehlt Frische: tropfenweise Essig. Fehlt Rundung: 1 TL Gelee dazu"
         }
       ]
     }

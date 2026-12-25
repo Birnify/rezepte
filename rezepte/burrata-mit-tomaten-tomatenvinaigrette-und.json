@@ -110,12 +110,7 @@
           "hinweis": "Bis tiefgrün und handwarm"
         },
         {
-          "text": "Sieb mit Passiertuch auslegen und das Öl hineingießen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "**15 Minuten** von selbst durchlaufen lassen.",
+          "text": "Öl in ein Sieb mit Passiertuch gießen und **15 Minuten** von selbst durchlaufen lassen.",
           "timer": 15,
           "waehrend": null,
           "hinweis": "Nicht ausdrücken, sonst trüb"
@@ -183,22 +178,22 @@
         {
           "text": "Große Tomaten in **1 cm** dicke Scheiben oder Spalten schneiden.",
           "timer": null,
-          "waehrend": 5
+          "waehrend": 4
         },
         {
           "text": "Mittlere Tomaten vierteln, Kirschtomaten halbieren, Stielansatz entfernen.",
           "timer": null,
-          "waehrend": 5
+          "waehrend": 4
         },
         {
           "text": "In einer Lage auf eine große Platte legen.",
           "timer": null,
-          "waehrend": 5
+          "waehrend": 4
         },
         {
           "text": "Gleichmäßig mit **4 g** Meersalz und **1 Prise** Zucker bestreuen.",
           "timer": null,
-          "waehrend": 5
+          "waehrend": 4
         },
         {
           "text": "**20 Minuten** bei Raumtemperatur ziehen lassen.",
@@ -211,14 +206,10 @@
           "waehrend": null
         },
         {
-          "text": "Mit Sherryessig verrühren und Olivenöl mit einer Gabel unterschlagen.",
+          "text": "Mit Sherryessig verrühren, Olivenöl mit einer Gabel unterschlagen und abschmecken.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Abschmecken: deutlich nach Tomate, frisch und leicht salzig.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Deutlich nach Tomate, frisch und leicht salzig"
         }
       ]
     },

@@ -282,14 +282,10 @@
           "waehrend": null
         },
         {
-          "text": "Mit Abstand in der großen beschichteten Pfanne ohne Fett auf **Stufe 7** rundum kräftig goldbraun braten.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Je Seite ca. **2 Minuten** braten, insgesamt **8 Minuten**.",
+          "text": "Ananas mit Abstand ohne Fett auf **Stufe 7** goldbraun braten, je Seite ca. **2 Minuten**, insgesamt **8 Minuten**.",
           "timer": 8,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Große beschichtete Pfanne; rundum kräftig bräunen"
         },
         {
           "text": "Auf **Stufe 4** gehen, **15 g** Butter und den Sirup zugeben.",

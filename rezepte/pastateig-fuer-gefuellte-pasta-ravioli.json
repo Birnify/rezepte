@@ -312,15 +312,10 @@
           "hinweis": "Glatt und fast walzenbreit"
         },
         {
-          "text": "Ohne Falten bis zur letzten Stufe walzen (ca. **0,6–0,7 mm**).",
+          "text": "Ohne Falten bis zur letzten Stufe walzen (ca. **0,6–0,7 mm**), eine Bahn, sofort füllen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Hand scheint durch. Reißt: vorletzte"
-        },
-        {
-          "text": "Nicht antrocknen lassen: eine Bahn walzen und sofort füllen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Nicht antrocknen lassen. Hand scheint durch. Reißt: vorletzte"
         },
         {
           "text": "Bahn auf die leicht mit Semola bestäubte Fläche legen.",
@@ -344,12 +339,7 @@
           "waehrend": null
         },
         {
-          "text": "Mit den Fingerkanten erst am Falz, dann zwischen den Häufchen andrücken.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Luft zum Rand hinausstreichen, dann den Rand verschließen.",
+          "text": "Mit den Fingerkanten am Falz, dann dazwischen andrücken, Luft ausstreichen, Rand schließen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: Luftblasen lassen sie platzen"
@@ -382,16 +372,10 @@
           "hinweis": "Sprudelt es, eine Stufe herunter"
         },
         {
-          "text": "**60 g** Butter **4–5 Minuten** auf **Stufe 5** schmelzen und bräunen.",
+          "text": "**60 g** Butter **4–5 Minuten** auf **Stufe 5** bräunen, bis das Knistern vorbei und der Satz nussbraun ist.",
           "timer": 4,
           "waehrend": null,
-          "hinweis": "Helle, weite Pfanne"
-        },
-        {
-          "text": "Fertig: Knistern vorbei, Satz nussbraun, Duft nach Röstnüssen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Schaum feinporig"
+          "hinweis": "Helle, weite Pfanne. Schaum feinporig, Duft nach Röstnüssen"
         },
         {
           "text": "Salbei **20 Sekunden** knusprig werden lassen, Pfanne wegziehen.",

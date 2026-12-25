@@ -220,12 +220,7 @@
           "hinweis": "bis das Mark dunkler wird"
         },
         {
-          "text": "Pfanne vom Herd nehmen und beide Paprikapulver einrühren.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Nach **30 Sekunden** mit einem Drittel Rotwein ablöschen.",
+          "text": "Vom Herd nehmen, beide Paprikapulver einrühren, nach **30 Sekunden** mit einem Drittel Rotwein ablöschen.",
           "timer": 0.5,
           "waehrend": null
         },
@@ -263,15 +258,10 @@
           "hinweis": "Nichts darf am Boden ansetzen"
         },
         {
-          "text": "Deckel schließen und auf **Ring 2** bringen.",
-          "timer": null,
+          "text": "Deckel schließen, auf **Ring 2** bringen und **30 Minuten** auf **Stufe 5** garen.",
+          "timer": 30,
           "waehrend": null,
           "hinweis": "Achtung: Topf steht unter Druck"
-        },
-        {
-          "text": "**30 Minuten** auf **Stufe 5** garen.",
-          "timer": 30,
-          "waehrend": null
         },
         {
           "text": "Herd aus und den Druck **15 Minuten** von selbst abbauen lassen.",
@@ -363,22 +353,22 @@
         {
           "text": "Die Pfanne ausspülen.",
           "timer": null,
-          "waehrend": 20
+          "waehrend": 18
         },
         {
           "text": "Speck darin auf **Stufe 5** knusprig auslassen und herausnehmen.",
           "timer": null,
-          "waehrend": 20
+          "waehrend": 18
         },
         {
           "text": "Schalotten mit **10 g** Butter, Zucker und 3 EL Wasser in einen kleinen Topf geben.",
           "timer": null,
-          "waehrend": 20
+          "waehrend": 18
         },
         {
           "text": "Zugedeckt **10–12 Minuten** weich garen.",
           "timer": 10,
-          "waehrend": 20
+          "waehrend": 18
         },
         {
           "text": "Dann offen glänzend glasieren.",
@@ -392,15 +382,10 @@
           "waehrend": null
         },
         {
-          "text": "Mit **10 g** Butter **2–3 Minuten** braten, ohne zu rühren.",
+          "text": "Mit **10 g** Butter **2–3 Minuten** braten, ohne zu rühren, dann fertig braten.",
           "timer": 2,
-          "waehrend": null
-        },
-        {
-          "text": "Fertig braten, erst am Ende salzen und alles beiseitestellen.",
-          "timer": null,
           "waehrend": null,
-          "hinweis": "bis die Pilze gebräunt sind"
+          "hinweis": "Erst am Ende salzen, beiseitestellen. Pilze sollen gebräunt sein"
         }
       ]
     },

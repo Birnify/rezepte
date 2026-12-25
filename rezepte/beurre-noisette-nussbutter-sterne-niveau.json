@@ -103,28 +103,16 @@
           "waehrend": null
         },
         {
-          "text": "Auf **Stufe 5** weiterkochen, **3–4 Minuten**.",
+          "text": "Auf **Stufe 5** **3–4 Minuten** weiterkochen, alle **30 Sekunden** am Boden entlang rühren, damit das Milcheiweiß nicht ansetzt.",
           "timer": 3,
           "waehrend": null,
           "hinweis": "schäumt grob, knistert laut (100–105 °C)"
         },
         {
-          "text": "Dabei alle **30 Sekunden** mit dem Schneebesen am Boden entlang rühren.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "damit das Milcheiweiß nicht ansetzt"
-        },
-        {
-          "text": "Wird das Knistern leiser, ständig rühren und den Topf nicht verlassen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "feiner Schaum steigt, Hitze klettert"
-        },
-        {
-          "text": "Noch **2–3 Minuten**, bis es still ist und das Fett bernsteinfarben klar.",
+          "text": "Wird das Knistern leiser, ständig rühren und am Topf bleiben: noch **2–3 Minuten**, bis es still und das Fett bernsteinfarben klar ist.",
           "timer": 2,
           "waehrend": null,
-          "hinweis": "nussbraun, duftet; 145–150 °C"
+          "hinweis": "Feiner Schaum steigt, Hitze klettert; nussbraun, duftet; 145–150 °C"
         },
         {
           "text": "Sofort vom Herd nehmen und in die kalte Metallschüssel umgießen.",
@@ -133,12 +121,7 @@
           "hinweis": "Die Restwärme bräunt sonst weiter"
         },
         {
-          "text": "Klar und haltbar: durch das Sieb mit Passiertuch gießen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Mehr Aroma: den Bodensatz mit dem Schneebesen lösen und mit umfüllen.",
+          "text": "Klar und haltbar: durch Sieb mit Passiertuch gießen. Mehr Aroma: Bodensatz mit dem Schneebesen lösen und mit umfüllen.",
           "timer": null,
           "waehrend": null
         },
@@ -162,13 +145,8 @@
         {
           "text": "In ein sauberes Schraubglas füllen und kalt stellen.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Unpassierte beim Festwerden zweimal umrühren.",
-          "timer": null,
           "waehrend": null,
-          "hinweis": "Bodensatz verteilt sich gleichmäßig"
+          "hinweis": "Unpassierte beim Festwerden 2× umrühren, Bodensatz verteilt sich"
         }
       ]
     }

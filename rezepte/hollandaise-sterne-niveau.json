@@ -162,16 +162,10 @@
           "waehrend": null
         },
         {
-          "text": "Topf **3 cm** hoch mit Wasser füllen und auf **Stufe 9** aufkochen.",
+          "text": "Topf **3 cm** hoch mit Wasser füllen, auf **Stufe 9** aufkochen, dann auf **Stufe 3** zurückschalten.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Die Schüssel muss sicher sitzen"
-        },
-        {
-          "text": "Auf **Stufe 3** zurückschalten.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Nur dampfen, Schüssel ohne Wasserkontakt"
+          "hinweis": "Nur dampfen. Die Schüssel muss sicher sitzen, ohne Wasserkontakt"
         },
         {
           "text": "Eigelbe mit 1 Prise Salz zur Reduktion geben und sofort verrühren.",
@@ -179,21 +173,10 @@
           "waehrend": null
         },
         {
-          "text": "Auf dem Wasserbad **3–4 Minuten** in Achterbewegungen auf **65–70 °C** aufschlagen.",
+          "text": "Im Wasserbad **3–4 Minuten** in Achten auf **65–70 °C** schlagen: hell, dickschaumig, dreifach, Band bleibt **2–3 Sekunden**, Besenspur zeigt Boden.",
           "timer": 3,
           "waehrend": null,
-          "hinweis": "Achtung: nie über 75 °C, stockt"
-        },
-        {
-          "text": "Fertig: hell, dickschaumig, dreifaches Volumen, Band bleibt **2–3 Sekunden**.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Besenspur zeigt kurz den Boden"
-        },
-        {
-          "text": "Wird der Rand zu heiß, Schüssel kurz abheben und weiterschlagen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Nie über 75 °C, sonst stockt es. Wird der Rand zu heiß: abheben, weiterschlagen"
         },
         {
           "text": "Schüssel vom Wasserbad nehmen und auf ein feuchtes Tuch stellen.",
@@ -201,12 +184,7 @@
           "waehrend": null
         },
         {
-          "text": "**50–55 °C** warme Butter unter Schlagen erst tropfenweise einarbeiten.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Dann im dünnen Strahl einschlagen.",
+          "text": "**50–55 °C** warme Butter unter Schlagen erst tropfenweise, dann im dünnen Strahl einarbeiten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Erst nachgießen, wenn aufgenommen"
@@ -215,12 +193,7 @@
           "text": "Mit Zitronensaft, Cayennepfeffer und Salz abschmecken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Dick, glatt, wie flüssige Mayonnaise"
-        },
-        {
-          "text": "Ist die Sauce zu fest, **1 TL** warmes Wasser einrühren.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Dick, glatt, wie flüssige Mayonnaise. Zu fest: 1 TL warmes Wasser einrühren"
         },
         {
           "text": "Sofort servieren oder warm halten.",

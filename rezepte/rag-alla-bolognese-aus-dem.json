@@ -169,16 +169,10 @@
           "waehrend": null
         },
         {
-          "text": "Auf **Stufe 8** hochschalten und das Hack in zwei Portionen anbraten.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "insgesamt ca. 8 Minuten"
-        },
-        {
-          "text": "Flach andrücken und **3–4 Minuten** nicht bewegen.",
+          "text": "Auf **Stufe 8** Hack in zwei Portionen anbraten: flach drücken, **3–4 Minuten** nicht bewegen.",
           "timer": 3,
           "waehrend": null,
-          "hinweis": "bis eine braune Kruste entsteht"
+          "hinweis": "Bis eine braune Kruste entsteht; insgesamt ca. 8 Minuten"
         },
         {
           "text": "Dann zerkrümeln und herausnehmen.",
@@ -208,12 +202,7 @@
           "hinweis": "dunkelrot, setzt am Boden leicht an"
         },
         {
-          "text": "Mit **200 ml** Grauburgunder ablöschen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Den Bodensatz mit dem Holzspatel gründlich lösen.",
+          "text": "Mit **200 ml** Grauburgunder ablöschen und den Bodensatz mit dem Holzspatel gründlich lösen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: brennt sonst unter Druck an"
@@ -275,15 +264,10 @@
           "waehrend": null
         },
         {
-          "text": "Offen ca. **20 Minuten** auf **Stufe 3–4** einkochen, gelegentlich rühren.",
+          "text": "Offen ca. **20 Minuten** auf **Stufe 3–4** einkochen, in den letzten **5 Minuten** **2 EL** Madeira zugeben.",
           "timer": 20,
           "waehrend": null,
-          "hinweis": "bis die Sauce dick ist und glänzt"
-        },
-        {
-          "text": "In den letzten **5 Minuten** **2 EL** Madeira zugeben.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Gelegentlich rühren, bis die Sauce dick ist und glänzt"
         }
       ]
     },

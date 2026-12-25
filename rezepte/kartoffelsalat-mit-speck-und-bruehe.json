@@ -143,16 +143,10 @@
           "waehrend": null
         },
         {
-          "text": "Speck mit **2 TL** Rapsöl auf **Stufe 5** goldgelb auslassen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Nicht dunkel werden lassen"
-        },
-        {
-          "text": "Schalotte die letzten **2 Minuten** glasig mitdünsten.",
+          "text": "Speck mit **2 TL** Rapsöl auf **Stufe 5** goldgelb auslassen, Schalotte die letzten **2 Minuten** glasig mitdünsten.",
           "timer": 2,
           "waehrend": null,
-          "hinweis": "Ebenfalls nicht dunkel"
+          "hinweis": "Speck und Schalotte nicht dunkel werden lassen"
         },
         {
           "text": "Speck und Schalotte zu den Kartoffeln geben und gut mischen.",

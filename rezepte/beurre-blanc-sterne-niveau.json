@@ -109,23 +109,13 @@
           "waehrend": null
         },
         {
-          "text": "**6–8 Minuten** auf **Stufe 6** auf ca. **2 EL** einkochen.",
+          "text": "**6–8 Minuten** auf **Stufe 6** auf ca. **2 EL** einkochen, nicht trocken, ohne Farbe.",
           "timer": 6,
           "waehrend": null,
           "hinweis": "Löffelspur läuft nur langsam zu"
         },
         {
-          "text": "Nicht trocken einkochen und keine Farbe nehmen lassen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Auf **Stufe 2** zurückschalten.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Die Reduktion **1 Minute** abkühlen lassen, bis sie nicht mehr kocht.",
+          "text": "Auf **Stufe 2** zurückschalten, **1 Minute** abkühlen, bis sie nicht mehr kocht.",
           "timer": 1,
           "waehrend": null,
           "hinweis": "ca. 70 °C"
@@ -137,21 +127,10 @@
           "hinweis": "bis sie fast geschmolzen sind"
         },
         {
-          "text": "Die übrige Butter in **4–5** Portionen einmontieren.",
+          "text": "Übrige Butter in **4–5** Portionen einmontieren, Sauce bei **50–58 °C**, nie über **60 °C**; stockt es, kurz **Stufe 2**.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Nachlegen, wenn fast aufgenommen"
-        },
-        {
-          "text": "Die Sauce dabei bei **50–58 °C** halten, nie über **60 °C**.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Am Rand glasig: vom Herd, kalte Butter"
-        },
-        {
-          "text": "Stockt das Schmelzen, kurz zurück auf **Stufe 2**.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Nachlegen, wenn fast aufgenommen. Am Rand glasig: vom Herd, kalte Butter"
         },
         {
           "text": "Fertig, wenn cremig, hellgelb, matt und den Löffelrücken dünn überzieht.",

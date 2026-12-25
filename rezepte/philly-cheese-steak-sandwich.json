@@ -134,13 +134,8 @@
           "waehrend": null
         },
         {
-          "text": "Steakscheiben auf die freie Fläche geben, höchstens **2 Minuten** braten.",
+          "text": "Steakscheiben auf die freie Fläche geben, höchstens **2 Minuten** braten, dann alles vermischen.",
           "timer": 2,
-          "waehrend": null
-        },
-        {
-          "text": "Dann alles vermischen.",
-          "timer": null,
           "waehrend": null
         },
         {

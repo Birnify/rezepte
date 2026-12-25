@@ -167,13 +167,8 @@
           "waehrend": null
         },
         {
-          "text": "Offen auf **Stufe 6** in etwa **20–25 Minuten** langsam zum Simmern bringen.",
+          "text": "Offen auf **Stufe 6** in **20–25 Minuten** langsam zum Simmern bringen, Schaum abschöpfen.",
           "timer": 20,
-          "waehrend": null
-        },
-        {
-          "text": "Den aufsteigenden Schaum sorgfältig abschöpfen.",
-          "timer": null,
           "waehrend": null
         },
         {
@@ -247,15 +242,10 @@
           "waehrend": null
         },
         {
-          "text": "Für Saucen den entfetteten Fond auf **Stufe 6** offen auf **1 l** einkochen (ca. **40 Minuten**).",
+          "text": "Für Saucen entfetteten Fond auf **Stufe 6** offen auf **1 l** einkochen (ca. **40 Minuten**), abschäumen.",
           "timer": 40,
           "waehrend": null,
-          "hinweis": "Nur nach Wunsch, im breiten Topf"
-        },
-        {
-          "text": "Beim Einkochen abschäumen. Nicht salzen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Nur nach Wunsch, im breiten Topf. Nicht salzen"
         }
       ]
     }

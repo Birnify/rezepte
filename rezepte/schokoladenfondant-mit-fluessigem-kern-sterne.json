@@ -146,15 +146,10 @@
           "hinweis": "Teller muss in den Tiefkühler passen"
         },
         {
-          "text": "Kuvertüre und **60 g** Butter in Metallschüssel auf **Stufe 3** schmelzen.",
+          "text": "Kuvertüre und **60 g** Butter auf **Stufe 3** schmelzen, glatt rühren, bei **45–50 °C** abnehmen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "leicht simmern, Schüssel über dem Wasser"
-        },
-        {
-          "text": "Glatt rühren und bei **45–50 °C** vom Wasserbad nehmen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Metallschüssel über dem leicht simmernden Wasser"
         },
         {
           "text": "Ei, Eigelb, Zucker und Salz **3 Minuten** auf höchster Stufe aufschlagen.",
@@ -218,7 +213,7 @@
         {
           "text": "Die Dessertteller bereitstellen.",
           "timer": null,
-          "waehrend": 12
+          "waehrend": 11
         },
         {
           "text": "Die Ringe mit dem Backpapier direkt auf das heiße Blech ziehen.",
@@ -226,25 +221,10 @@
           "waehrend": null
         },
         {
-          "text": "Gekühlt **10 Minuten** bei **200 °C** backen, gefroren **14 Minuten**.",
+          "text": "Gekühlt **10 Minuten** bei **200 °C** backen (gefroren **14 Minuten**), bis matt mit feinen Rissen, Rand ca. 1 cm fest und vom Ring gelöst.",
           "timer": 10,
           "waehrend": null,
-          "hinweis": "Ofentür nicht öffnen"
-        },
-        {
-          "text": "Fertig: matt mit feinen Rissen, Rand ca. **1 cm** fest und vom Ring gelöst.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Die Mitte gibt auf Druck noch deutlich weich nach.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Glänzt die Mitte noch feucht, **1 Minute** länger backen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Ofentür zu. Mitte gibt noch deutlich nach; glänzt sie feucht: 1 Minute länger"
         },
         {
           "text": "Herausnehmen und genau **1 Minute** stehen lassen.",

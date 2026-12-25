@@ -151,15 +151,10 @@
           "waehrend": null
         },
         {
-          "text": "**40–50 Minuten** bis zur gewünschten Kerntemperatur garen.",
+          "text": "**40–50 Minuten** bis zur gewünschten Kerntemperatur garen, ab **35 Minuten** kontrollieren.",
           "timer": 40,
           "waehrend": null,
           "hinweis": "44 °C rare, 48 medium rare, 53 medium"
-        },
-        {
-          "text": "Ab **35 Minuten** die Kerntemperatur kontrollieren.",
-          "timer": null,
-          "waehrend": null
         },
         {
           "text": "Steaks herausnehmen und **10 Minuten** offen auf dem Gitter liegen lassen.",
@@ -170,7 +165,7 @@
         {
           "text": "Knoblauch, Thymian und Butter bereitlegen und die Teller vorwärmen.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": 8
         },
         {
           "text": "Eine Edelstahlpfanne **3 Minuten** leer auf **Stufe 8** vorheizen.",
@@ -204,15 +199,10 @@
           "waehrend": null
         },
         {
-          "text": "Pfanne kippen und die Steaks **45–60 Sekunden** mit schäumender Butter übergießen.",
+          "text": "Pfanne kippen, Steaks **45–60 Sekunden** mit schäumender Butter übergießen, zur Hälfte wenden.",
           "timer": 0.75,
           "waehrend": null,
           "hinweis": "Butter nussbraun, nicht schwarz"
-        },
-        {
-          "text": "Nach der Hälfte der Zeit einmal wenden.",
-          "timer": null,
-          "waehrend": null
         }
       ]
     },
@@ -254,7 +244,7 @@
         {
           "text": "Die Pfeffersauce in der Steakpfanne fertigstellen.",
           "timer": null,
-          "waehrend": 19
+          "waehrend": 17
         },
         {
           "text": "Gegen die Faser in **1,5 cm** dicke Tranchen schneiden.",

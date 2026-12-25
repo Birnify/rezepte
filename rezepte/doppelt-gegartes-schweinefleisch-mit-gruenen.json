@@ -211,13 +211,8 @@
       ],
       "schritte": [
         {
-          "text": "Ca. **1 Stunde** vorher das Fleisch in einem Sieb abtropfen lassen.",
+          "text": "Ca. **1 Stunde** vorher das Fleisch im Sieb abtropfen lassen, die Marinade in einer Schüssel auffangen.",
           "timer": 60,
-          "waehrend": null
-        },
-        {
-          "text": "Die Marinade in einer Schüssel auffangen.",
-          "timer": null,
           "waehrend": null
         },
         {

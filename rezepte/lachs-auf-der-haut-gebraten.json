@@ -263,15 +263,10 @@
           "waehrend": null
         },
         {
-          "text": "Kalte Butter in 4–5 Portionen mit dem Schneebesen einmontieren.",
+          "text": "Kalte Butter in 4–5 Portionen mit dem Schneebesen einmontieren; die Sauce bei **50–58 °C** halten, nie über **60 °C**.",
           "timer": null,
           "waehrend": null,
           "hinweis": "nächste, wenn die vorige fast weg ist"
-        },
-        {
-          "text": "Die Sauce bei **50–58 °C** halten, nie über **60 °C** steigen lassen.",
-          "timer": null,
-          "waehrend": null
         },
         {
           "text": "Mit Salz, weißem Pfeffer und wenigen Tropfen Zitronensaft abschmecken.",
@@ -336,15 +331,10 @@
           "hinweis": "damit sich die Haut nicht wölbt"
         },
         {
-          "text": "**6–7 Minuten** auf **Stufe 5** nur auf der Haut braten, ohne die Filets zu bewegen.",
+          "text": "**6–7 Minuten** auf **Stufe 5** nur auf der Haut braten, nicht bewegen, bis sie von unten zu etwa zwei Dritteln hell und undurchsichtig sind.",
           "timer": 6,
           "waehrend": null,
           "hinweis": "Haut goldbraun und hart"
-        },
-        {
-          "text": "Fertig, wenn das Fleisch von unten zu etwa zwei Dritteln hell und undurchsichtig ist.",
-          "timer": null,
-          "waehrend": null
         },
         {
           "text": "Filets wenden, Pfanne vom Kochfeld ziehen, **30–60 Sekunden** nachziehen lassen.",

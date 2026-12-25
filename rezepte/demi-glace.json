@@ -186,15 +186,10 @@
           "hinweis": "Nie sprudelnd kochen"
         },
         {
-          "text": "Hitze reduzieren und bei ca. **90 °C** **2–3 Stunden** ziehen lassen.",
+          "text": "Bei ca. **90 °C** **2–3 Stunden** ziehen lassen, regelmäßig abschäumen und entfetten.",
           "timer": 120,
           "waehrend": null,
           "hinweis": "Nur leises Blubbern"
-        },
-        {
-          "text": "Dabei regelmäßig abschäumen und entfetten.",
-          "timer": null,
-          "waehrend": 10
         },
         {
           "text": "Durch ein feines Sieb mit Passiertuch gießen.",

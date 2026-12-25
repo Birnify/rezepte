@@ -145,15 +145,9 @@
           "hinweis": "Bis das Öl sich oben abgesetzt hat"
         },
         {
-          "text": "Stabmixer bis zum Boden über das Eigelb setzen, höchste Stufe.",
+          "text": "Stabmixer bis zum Boden über das Eigelb setzen, höchste Stufe, **10–15 Sekunden** nicht bewegen.",
           "timer": null,
           "waehrend": null
-        },
-        {
-          "text": "**10–15 Sekunden** am Boden halten, ohne zu bewegen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Dicke weiße Emulsion steigt auf"
         },
         {
           "text": "Dann in ca. **15 Sekunden** hochziehen und kippen, bis alles Öl drin ist.",

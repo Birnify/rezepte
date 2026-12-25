@@ -203,12 +203,7 @@
           "hinweis": "dunkelrot und setzt am Boden an"
         },
         {
-          "text": "Mit **150 ml** Weißwein in zwei Portionen ablöschen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Jedes Mal fast vollständig einkochen, zusammen etwa **5 Minuten**.",
+          "text": "Mit **150 ml** Weißwein in zwei Portionen ablöschen, jedes Mal fast ganz einkochen (zusammen ca. **5 Minuten**).",
           "timer": 5,
           "waehrend": null
         },
@@ -249,15 +244,10 @@
           "waehrend": null
         },
         {
-          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Achtung: Topf steht unter Druck"
-        },
-        {
-          "text": "Auf **Stufe 5** zurückschalten und **2 Stunden** auf **Ring 2** halten.",
+          "text": "Deckel schließen, auf **Stufe 9** bis **Ring 2** ankochen, dann **2 Stunden** auf **Stufe 5** halten.",
           "timer": 120,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Dabei auf Ring 2 halten. Achtung: Topf steht unter Druck"
         },
         {
           "text": "Herd ausschalten und den Druck in etwa **25 Minuten** von selbst abbauen lassen.",
@@ -306,12 +296,7 @@
           "text": "Für Kalbsjus im breiten Topf auf **Stufe 6** offen auf **500 ml** einkochen (ca. **60 Minuten**).",
           "timer": 60,
           "waehrend": null,
-          "hinweis": "Nur bei Bedarf"
-        },
-        {
-          "text": "Beim Einkochen abschäumen. Nicht salzen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Nur bei Bedarf. Dabei abschäumen, nicht salzen"
         }
       ]
     }

@@ -179,22 +179,10 @@
           "waehrend": null
         },
         {
-          "text": "**90 Minuten** auf **Stufe 3** halb zugedeckt leise simmern lassen.",
+          "text": "**90 Minuten** halb zugedeckt auf **Stufe 3** nur einzeln blubbern lassen (spritzt es: **Stufe 2**), alle **15 Minuten** am Boden rühren.",
           "timer": 90,
           "waehrend": null,
-          "hinweis": "Ein Drittel weniger, dunkelrot, sämig"
-        },
-        {
-          "text": "Nur einzeln blubbern lassen; spritzt es, auf **Stufe 2**.",
-          "timer": null,
-          "waehrend": 8,
-          "hinweis": "Fertig: orangeroter Ölfilm am Rand"
-        },
-        {
-          "text": "Alle **15 Minuten** am Boden entlang rühren.",
-          "timer": null,
-          "waehrend": 8,
-          "hinweis": "Fertig: rund, süßlich, nicht spitz-sauer"
+          "hinweis": "Fertig: ⅓ weniger, sämig, dunkelrot, oranger Ölfilm am Rand; rund, nicht spitz-sauer"
         },
         {
           "text": "Vom Herd nehmen, Basilikum einlegen, **10 Minuten** zugedeckt ziehen.",

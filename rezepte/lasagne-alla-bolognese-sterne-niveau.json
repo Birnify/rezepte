@@ -183,12 +183,8 @@
         {
           "text": "Das Ragù **5 Minuten** auf **Stufe 4** erwärmen, bis es streichfähig ist.",
           "timer": 5,
-          "waehrend": 8
-        },
-        {
-          "text": "Ist es sehr fest, **2–3 EL** Wasser einrühren.",
-          "timer": null,
-          "waehrend": 8
+          "waehrend": 8,
+          "hinweis": "Ist es sehr fest, 2–3 EL Wasser einrühren"
         }
       ]
     },
@@ -358,15 +354,10 @@
           "waehrend": null
         },
         {
-          "text": "**30–35 Minuten** auf der mittleren Schiene backen.",
+          "text": "**30–35 Minuten** auf der mittleren Schiene backen, bis die Mitte mindestens **75 °C** Kerntemperatur hat.",
           "timer": 30,
           "waehrend": null,
           "hinweis": "blubbert am Rand, goldbraun gefleckt"
-        },
-        {
-          "text": "Fertig, wenn die Mitte mindestens **75 °C** Kerntemperatur hat.",
-          "timer": null,
-          "waehrend": null
         },
         {
           "text": "Für mehr Kruste am Ende **2–3 Minuten** grillen und dabeibleiben.",

@@ -133,20 +133,11 @@
         {
           "text": "Kräuterseitlinge und Salbei mitbraten, dabei immer wieder durchschwenken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Etwas Öl zugeben, falls die Schupfnudeln die Butter schon aufgenommen haben"
         },
         {
-          "text": "Etwas Öl zugeben, falls die Schupfnudeln die Butter schon aufgenommen haben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Haben die Pilze die gewünschte Konsistenz, Cherrytomaten im Ganzen zugeben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Cherrytomaten kurz mitdünsten, bis sie warm sind.",
+          "text": "Haben die Pilze die gewünschte Konsistenz, Cherrytomaten im Ganzen zugeben und kurz warm dünsten.",
           "timer": null,
           "waehrend": null
         },

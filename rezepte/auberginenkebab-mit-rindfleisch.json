@@ -71,12 +71,8 @@
         {
           "text": "Zugedeckt **60–90 Minuten** auf **Stufe 3** köcheln, bis es weich ist.",
           "timer": 60,
-          "waehrend": null
-        },
-        {
-          "text": "Bei Bedarf später ca. **35 ml** kochendes Wasser zugeben.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Bei Bedarf später ca. 35 ml kochendes Wasser zugeben"
         }
       ]
     },
@@ -218,12 +214,7 @@
           "waehrend": 2
         },
         {
-          "text": "Eine Hälfte der Peperoni klein schneiden.",
-          "timer": null,
-          "waehrend": 2
-        },
-        {
-          "text": "Die andere Hälfte in Scheiben für die Dekoration beiseitelegen.",
+          "text": "Eine Hälfte der Peperoni klein schneiden, die andere in Scheiben zur Dekoration beiseitelegen.",
           "timer": null,
           "waehrend": 2
         },

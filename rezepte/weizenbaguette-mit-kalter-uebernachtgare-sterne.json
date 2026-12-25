@@ -133,15 +133,10 @@
           "waehrend": null
         },
         {
-          "text": "**90 Minuten** bei Raumtemperatur gehen lassen.",
+          "text": "**90 Minuten** bei Raumtemperatur gehen lassen; nach **30, 60 und 90 Minuten** jede der vier Seiten nass hochziehen und über die Mitte legen.",
           "timer": 90,
-          "waehrend": null
-        },
-        {
-          "text": "Nach **30, 60 und 90 Minuten** jede der vier Seiten nass hochziehen und über die Mitte legen.",
-          "timer": null,
-          "waehrend": 6,
-          "hinweis": "dehnen und falten"
+          "waehrend": null,
+          "hinweis": "Dehnen und falten"
         },
         {
           "text": "Wanne dicht verschließen und **12–18 Stunden** in den Kühlschrank stellen.",
@@ -210,17 +205,17 @@
         {
           "text": "Blech in die zweite Schiene von unten, Metallform oder zweites Blech auf den Ofenboden.",
           "timer": null,
-          "waehrend": 11
+          "waehrend": 10
         },
         {
           "text": "Ofen mindestens **40 Minuten** auf **250 °C** Ober-/Unterhitze vorheizen.",
           "timer": 40,
-          "waehrend": 11
+          "waehrend": 10
         },
         {
           "text": "Ein Leinen- oder Geschirrtuch kräftig bemehlen.",
           "timer": null,
-          "waehrend": 11
+          "waehrend": 10
         },
         {
           "text": "Glatte Seite nach unten sanft zu ca. **20 × 12 cm** drücken.",

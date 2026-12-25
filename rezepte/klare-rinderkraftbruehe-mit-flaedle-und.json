@@ -163,23 +163,13 @@
           "hinweis": "Kalt, sonst gerinnt das Eiweiß zu früh"
         },
         {
-          "text": "**15–20 Minuten** auf **Stufe 5** erhitzen und ständig langsam rühren.",
+          "text": "**15–20 Minuten** auf **Stufe 5** erhitzen, langsam rühren; ab ca. **65 °C** nicht mehr rühren.",
           "timer": 15,
           "waehrend": null,
-          "hinweis": "Holzspatel über den Topfboden"
+          "hinweis": "Holzspatel über den Boden. Schluss, wenn graue Flocken aufsteigen"
         },
         {
-          "text": "Ab ca. **65 °C**, wenn graue Flocken aufsteigen, nicht mehr rühren.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Weiter erhitzen, bis der Fleischkuchen schließt und Brühe durchbricht.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Sofort auf **Stufe 3** zurückschalten.",
+          "text": "Weiter erhitzen, bis der Fleischkuchen schließt und Brühe durchbricht, sofort auf **Stufe 3**.",
           "timer": null,
           "waehrend": null
         },
@@ -278,43 +268,43 @@
         {
           "text": "Ei, Milch, Mehl, Salz und Muskat mit dem Schneebesen glatt rühren.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": 7
         },
         {
           "text": "**3 g** Schnittlauch unterrühren.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": 7
         },
         {
           "text": "Den Teig **20 Minuten** quellen lassen.",
           "timer": 20,
-          "waehrend": 9
+          "waehrend": 7
         },
         {
           "text": "Pfanne (**24 cm**) auf **Stufe 5** erhitzen und dünn mit Butter ausstreichen.",
           "timer": null,
-          "waehrend": 9,
+          "waehrend": 7,
           "hinweis": "Butter reicht für 3 Pfannkuchen"
         },
         {
           "text": "Ein Drittel des Teigs eingießen und hauchdünn verschwenken.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": 7
         },
         {
           "text": "Je Seite **60–90 Sekunden** hellgolden backen.",
           "timer": 1,
-          "waehrend": 9
+          "waehrend": 7
         },
         {
           "text": "Zwei weitere Pfannkuchen ebenso backen.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": 7
         },
         {
           "text": "Auskühlen lassen, eng aufrollen und in **2 mm** feine Streifen schneiden.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": 7
         }
       ]
     },
@@ -371,27 +361,22 @@
         {
           "text": "Karotte, Sellerie und Lauch in **2 mm** große Würfel schneiden.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": 7
         },
         {
           "text": "**500 ml** Wasser mit **5 g** Salz auf **Stufe 9** aufkochen.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": 7
         },
         {
-          "text": "Karotte und Sellerie **2 Minuten** garen.",
+          "text": "Karotte und Sellerie **2 Minuten** garen, Lauch für die letzten **30 Sekunden** zugeben.",
           "timer": 2,
-          "waehrend": 9
-        },
-        {
-          "text": "Lauch für die letzten **30 Sekunden** zugeben.",
-          "timer": null,
-          "waehrend": 9
+          "waehrend": 7
         },
         {
           "text": "In ein Sieb gießen, eiskalt abschrecken und abtropfen lassen.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": 7
         }
       ]
     },
@@ -438,12 +423,7 @@
           "waehrend": null
         },
         {
-          "text": "Mit **10 ml** Sherry und zuerst **4 g** Salz abschmecken.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Dann grammweise bis höchstens **6 g** nachsalzen.",
+          "text": "Mit **10 ml** Sherry und **4 g** Salz abschmecken, dann grammweise bis höchstens **6 g** nachsalzen.",
           "timer": null,
           "waehrend": null
         },

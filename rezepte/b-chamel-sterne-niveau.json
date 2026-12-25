@@ -190,16 +190,10 @@
           "waehrend": null
         },
         {
-          "text": "**25 Minuten** auf **Stufe 2–3** leise simmern lassen.",
+          "text": "**25 Minuten** auf **Stufe 2–3** leise simmern, alle 2–3 Minuten Boden und Ecken rühren.",
           "timer": 25,
           "waehrend": null,
-          "hinweis": "Nimmt Löffel deckend, Strich bleibt"
-        },
-        {
-          "text": "Alle 2–3 Minuten mit dem Teigschaber Boden und Ecken rühren.",
-          "timer": null,
-          "waehrend": 11,
-          "hinweis": "Béchamel setzt schnell an"
+          "hinweis": "Setzt schnell an (Teigschaber). Fertig: nimmt Löffel deckend, Strich bleibt"
         },
         {
           "text": "Zwiebel entfernen und die Sauce durch ein feines Sieb passieren.",

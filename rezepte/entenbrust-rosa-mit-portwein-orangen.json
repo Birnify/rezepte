@@ -112,20 +112,10 @@
           "hinweis": "Kalte Pfanne, sonst bleibt Haut dick"
         },
         {
-          "text": "Fett **12–14 Minuten** auf **Stufe 4** auslassen, nicht bewegen.",
+          "text": "Fett **12–14 Minuten** auf **Stufe 4** auslassen, nicht bewegen; dabei zwei- bis dreimal in eine Schale abgießen.",
           "timer": 12,
           "waehrend": null,
-          "hinweis": "Leise brutzeln, nicht spritzen"
-        },
-        {
-          "text": "Dabei ausgetretenes Fett zwei- bis dreimal in eine Schale abgießen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Fertig: Fettschicht ca. **2 mm**, Haut tief goldbraun und fest.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Leise brutzeln, nicht spritzen. Fertig: Fett ca. 2 mm, Haut tief goldbraun und fest"
         },
         {
           "text": "Brüste wenden und die Fleischseite **1 Minute** auf **Stufe 6** anbraten.",
@@ -324,27 +314,22 @@
         {
           "text": "Restliches Fett (ca. **1 EL**) aus der Pfanne abgießen.",
           "timer": null,
-          "waehrend": 18
+          "waehrend": 16
         },
         {
           "text": "Bratensatz mit **2 EL** Wasser auf **Stufe 5** lösen und zum Jus geben.",
           "timer": null,
-          "waehrend": 18
+          "waehrend": 16
         },
         {
           "text": "Orangenschale zugeben und **2 Minuten** auf **Stufe 3** ziehen lassen.",
           "timer": 2,
-          "waehrend": 18
+          "waehrend": 16
         },
         {
-          "text": "Jus durch ein feines Sieb in einen kleinen Topf passieren.",
+          "text": "Jus durch ein feines Sieb in einen kleinen Topf passieren, Schalotten mit einem Löffel ausdrücken.",
           "timer": null,
-          "waehrend": 18
-        },
-        {
-          "text": "Die Schalotten dabei mit einem Löffel ausdrücken.",
-          "timer": null,
-          "waehrend": 18
+          "waehrend": 16
         },
         {
           "text": "Jus auf **Stufe 4** bis zum Aufwallen erhitzen, dann auf **Stufe 2**.",

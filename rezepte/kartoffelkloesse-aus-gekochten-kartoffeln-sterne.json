@@ -290,17 +290,7 @@
           "hinweis": "Ohne Risse"
         },
         {
-          "text": "Mit der Schaumkelle ins siedende Wasser gleiten lassen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Klöße einmal vorsichtig vom Boden lösen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Offen **18–20 Minuten** auf **Stufe 4** gar ziehen lassen.",
+          "text": "Mit der Schaumkelle ins siedende Wasser geben, vom Boden lösen, offen **18–20 Minuten** auf **Stufe 4** ziehen.",
           "timer": 18,
           "waehrend": null,
           "hinweis": "Steigen nach ca. 10 Min. auf. Nie kochen"
@@ -308,12 +298,12 @@
         {
           "text": "**25 g** Butter auf **Stufe 5** aufschäumen lassen.",
           "timer": null,
-          "waehrend": 21
+          "waehrend": 19
         },
         {
           "text": "Brösel **2–3 Minuten** rührend goldbraun rösten.",
           "timer": 2,
-          "waehrend": 21,
+          "waehrend": 19,
           "hinweis": "Die Butter riecht nussig"
         },
         {

@@ -117,16 +117,10 @@
           "hinweis": "kein trockenes Mehl mehr sichtbar"
         },
         {
-          "text": "**9 g** Salz einstreuen und **8–10 Minuten** langsam weiterkneten.",
+          "text": "**9 g** Salz einstreuen, **8–10 Minuten** langsam kneten, bis er sich hauchdünn ausziehen lässt.",
           "timer": 8,
           "waehrend": null,
-          "hinweis": "glatt, löst sich vom Kesselrand"
-        },
-        {
-          "text": "Fertig, wenn sich ein Stück hauchdünn ausziehen lässt, ohne zu reißen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Teigtemperatur 23–25 °C"
+          "hinweis": "Glatt, löst sich vom Kesselrand, reißt nicht. Teig 23–25 °C"
         },
         {
           "text": "Auf unbemehlter Fläche **15 Minuten** unter einer Schüssel entspannen lassen.",
@@ -316,12 +310,7 @@
           "text": "Den Gas-Pizzaofen **25–30 Minuten** auf höchster Flamme vorheizen.",
           "timer": 25,
           "waehrend": null,
-          "hinweis": "Stein in der Mitte 430–450 °C"
-        },
-        {
-          "text": "Gemessen wird die Steintemperatur, nicht die Luft im Ofen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Stein in der Mitte 430–450 °C, den Stein messen, nicht die Luft"
         },
         {
           "text": "Einen Teigling mit der Teigkarte aus der Box heben, ohne ihn zu quetschen.",
@@ -347,7 +336,8 @@
         {
           "text": "**80 g** Tomatensauce mit der Kelle spiralförmig bis an den Rand verstreichen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ab jetzt höchstens 1 Minute bis in den Ofen, sonst klebt der Teig"
         },
         {
           "text": "**4 Blätter** Basilikum und **100 g** Fior di latte verteilen.",
@@ -363,12 +353,7 @@
           "text": "Auf den leicht bestreuten Schieber ziehen, rund ziehen, kurz rütteln.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "bis die Pizza frei gleitet"
-        },
-        {
-          "text": "Vom Belegen bis zum Einschießen höchstens **1 Minute**, sonst klebt der Teig.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "bis die Pizza frei gleitet; höchstens 1 Minute seit dem Belegen"
         },
         {
           "text": "Flamme klein stellen und die Pizza mit kurzem Ruck auf den Stein schieben.",
@@ -376,26 +361,10 @@
           "waehrend": null
         },
         {
-          "text": "Nach **20–25 Sekunden** mit dem Schieber um ein Drittel drehen.",
+          "text": "Nach **20–25 Sekunden** mit dem Schieber um ein Drittel drehen, dann alle **15–20 Sekunden**; nach **60–90 Sekunden** herausnehmen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Rand an der Flamme fleckt dunkel"
-        },
-        {
-          "text": "Danach alle **15–20 Sekunden** weiterdrehen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Nach insgesamt **60–90 Sekunden** herausnehmen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Fertig: Rand hoch und dunkel gefleckt, Boden gleichmäßig braun gesprenkelt.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Käse geschmolzen, nicht gebräunt"
+          "hinweis": "Fertig: Rand hoch, dunkel gefleckt, Boden braun gesprenkelt, Käse nicht braun"
         },
         {
           "text": "Mit **1** frischen Basilikumblatt belegen und sofort servieren.",

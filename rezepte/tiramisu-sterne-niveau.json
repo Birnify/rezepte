@@ -106,15 +106,10 @@
       ],
       "schritte": [
         {
-          "text": "**150 ml** Espresso brühen und mit **20 ml** Marsala in eine flache Schale gießen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Die Espressomischung vollständig abkühlen lassen.",
+          "text": "**150 ml** Espresso brühen, mit **20 ml** Marsala in eine flache Schale gießen und vollständig abkühlen lassen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "ungesüßt und kalt verwenden"
+          "hinweis": "Nicht süßen, später kalt verwenden"
         },
         {
           "text": "Im Topf **3 cm** hoch Wasser auf **Stufe 9** aufkochen, dann auf **Stufe 4** leise simmern lassen.",
@@ -133,15 +128,10 @@
           "hinweis": "Schüssel darf das Wasser nicht berühren"
         },
         {
-          "text": "Die Eigelbmasse mit Handrührgerät oder Schneebesen **4–6 Minuten** auf **78 °C** aufschlagen.",
+          "text": "Mit Handrührer oder Schneebesen **4–6 Minuten** auf **78 °C** schlagen, bis ein breites Band fällt und die Spur **3 Sekunden** bleibt.",
           "timer": 4,
           "waehrend": null,
           "hinweis": "hell, dick, dreifaches Volumen"
-        },
-        {
-          "text": "Prüfen: Das Sabayon fällt als breites Band, die Spur bleibt **3 Sekunden** stehen.",
-          "timer": null,
-          "waehrend": null
         },
         {
           "text": "Die Schüssel sofort in ein kaltes Wasserbad stellen.",

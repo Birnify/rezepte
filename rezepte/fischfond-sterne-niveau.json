@@ -227,15 +227,10 @@
           "waehrend": null
         },
         {
-          "text": "**20 Minuten** offen auf **Stufe 2** ziehen lassen (ca. **85–90 °C**).",
+          "text": "**20 Minuten** offen auf **Stufe 2** ziehen lassen (ca. **85–90 °C**); zittert nichts, **Stufe 3**.",
           "timer": 20,
           "waehrend": null,
           "hinweis": "Nur leicht zittern, nie kochen"
-        },
-        {
-          "text": "Zittert der Fond gar nicht mehr, auf **Stufe 3** gehen.",
-          "timer": null,
-          "waehrend": null
         },
         {
           "text": "Den Topf vom Herd ziehen und **2 Scheiben** Zitrone einlegen.",
@@ -269,15 +264,10 @@
           "waehrend": null
         },
         {
-          "text": "Für Fumet auf **Stufe 6** offen auf **600 ml** einkochen (ca. **25 Minuten**).",
+          "text": "Für Fumet auf **Stufe 6** offen auf **600 ml** einkochen (ca. **25 Minuten**), nicht salzen.",
           "timer": 25,
           "waehrend": null,
           "hinweis": "Nur nach Wunsch"
-        },
-        {
-          "text": "Nicht salzen.",
-          "timer": null,
-          "waehrend": null
         }
       ]
     }

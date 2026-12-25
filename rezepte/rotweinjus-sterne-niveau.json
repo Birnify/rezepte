@@ -155,15 +155,10 @@
           "waehrend": null
         },
         {
-          "text": "**6–8 Minuten** auf **Stufe 7** auf ca. **3 EL** einkochen.",
+          "text": "**6–8 Minuten** auf **Stufe 7** auf ca. **3 EL** einkochen, nicht weiter.",
           "timer": 6,
           "waehrend": null,
-          "hinweis": "Sirup, träge Blasen, Schalotten glänzen"
-        },
-        {
-          "text": "Nicht weiter einkochen, sonst wird die Reduktion bitter.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Sirup, träge Blasen, Schalotten glänzen. Weiter eingekocht wird es bitter"
         },
         {
           "text": "Würfel-Variante: Demi-Glace und **80 ml** Wasser auf **Stufe 6** aufkochen.",
@@ -187,26 +182,16 @@
           "hinweis": "Dabei Schaum abheben"
         },
         {
-          "text": "Nappe-Probe: Jus muss den Löffelrücken dunkel glänzend überziehen.",
+          "text": "Nappe-Probe: Jus überzieht den Löffelrücken dunkel glänzend, ein Tropfen verläuft nicht wässrig.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Fingerstrich bleibt stehen"
+          "hinweis": "Fingerstrich bleibt stehen; Tropfen auf kaltem Teller prüfen"
         },
         {
-          "text": "Ein Tropfen auf kaltem Teller darf nicht wässrig verlaufen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Durch ein feines Sieb in einen kleinen Topf passieren.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Schalotten mit einer Kelle kräftig ausdrücken.",
+          "text": "Durch ein feines Sieb in einen kleinen Topf passieren, Schalotten kräftig ausdrücken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Es sollen ca. 100 ml sein"
+          "hinweis": "Mit einer Kelle. Es sollen ca. 100 ml sein"
         }
       ]
     },
@@ -247,26 +232,15 @@
       ],
       "schritte": [
         {
-          "text": "Jus auf **Stufe 4** erhitzen, bis er gerade aufwallt.",
+          "text": "Jus auf **Stufe 4** erhitzen, bis er gerade aufwallt, dann auf **Stufe 2** zurückschalten.",
           "timer": null,
           "waehrend": null
         },
         {
-          "text": "Auf **Stufe 2** zurückschalten.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "**20 g** eiskalte Butter würfelweise einschwenken.",
+          "text": "**20 g** eiskalte Butter würfelweise einschwenken, danach unter **80 °C** halten.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Bis der Jus spiegelnd glänzt"
-        },
-        {
-          "text": "Danach nicht mehr kochen, unter **80 °C** halten.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Sonst trennt sich die Butter"
+          "hinweis": "Bis der Jus spiegelt. Nicht mehr kochen, sonst trennt sich die Butter"
         },
         {
           "text": "Mit Sherryessig tropfenweise und mit Salz abschmecken.",

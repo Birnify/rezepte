@@ -120,12 +120,7 @@
           "text": "Fond-Weg: **300 ml** Fond **12–15 Minuten** auf **Stufe 7** auf 100 ml einkochen.",
           "timer": 12,
           "waehrend": null,
-          "hinweis": "Leicht sirupartig"
-        },
-        {
-          "text": "Demi-Glace-Weg: 2 Würfel auftauen oder gefroren verwenden.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Leicht sirupartig. Demi-Glace-Weg: 2 Würfel auftauen oder gefroren verwenden"
         },
         {
           "text": "**15 g** Butter in der Sauteuse auf **Stufe 5** aufschäumen lassen.",
@@ -222,14 +217,10 @@
           "hinweis": "Nur wenn sie vorbereitet wurde"
         },
         {
-          "text": "Sobald die Steaks ruhen: Bratfett bis auf einen Film abgießen.",
+          "text": "Sobald die Steaks ruhen: Bratfett bis auf einen Film abgießen, Knoblauch und Thymian entfernen.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Knoblauch und Thymian entfernen, Bratensatz in der Pfanne lassen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Bratensatz in der Pfanne lassen"
         },
         {
           "text": "Pfanne vom Feld ziehen, **40 ml** Cognac aus einem Glas zugießen.",

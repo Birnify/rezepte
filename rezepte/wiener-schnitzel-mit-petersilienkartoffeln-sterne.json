@@ -158,12 +158,7 @@
           "text": "Mit Plattiereisen oder Topfboden von innen nach außen auf **5 mm** klopfen.",
           "timer": null,
           "waehrend": 2,
-          "hinweis": "ca. 18 × 16 cm groß"
-        },
-        {
-          "text": "Ziehend drücken statt schlagen, damit keine Löcher entstehen.",
-          "timer": null,
-          "waehrend": 2
+          "hinweis": "Ziehend drücken statt schlagen, gegen Löcher. Ca. 18 × 16 cm groß"
         },
         {
           "text": "Sehnen am Rand einschneiden.",
@@ -256,16 +251,10 @@
           "waehrend": null
         },
         {
-          "text": "Butterschmalz in der Pfanne auf **Stufe 6** schmelzen und auf **170 °C** erhitzen.",
+          "text": "Butterschmalz in der Pfanne auf **Stufe 6** schmelzen, **1 cm** hoch, und auf **170 °C** erhitzen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Mit dem Thermometer messen"
-        },
-        {
-          "text": "Das Fett soll **1 cm** hoch stehen und die Pfanne höchstens halb füllen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Achtung: Fett nie allein lassen"
+          "hinweis": "Thermometer nutzen. Pfanne höchstens halb voll. Achtung: Fett nie allein lassen"
         },
         {
           "text": "Erst jetzt das erste Schnitzel beidseitig mit der Hälfte der **3 g** Salz würzen.",
@@ -295,15 +284,10 @@
           "waehrend": null
         },
         {
-          "text": "**1,5–2 Minuten** backen und die Pfanne ständig leicht rütteln.",
+          "text": "**1,5–2 Minuten** unter ständigem Rütteln backen, wenden, sobald die Unterseite goldgelb ist.",
           "timer": 1.5,
           "waehrend": null,
           "hinweis": "Fett schwappt in Wellen darüber"
-        },
-        {
-          "text": "Wenden, sobald die Unterseite goldgelb ist.",
-          "timer": null,
-          "waehrend": null
         },
         {
           "text": "Weitere **1,5–2 Minuten** unter Rütteln backen.",

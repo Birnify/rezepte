@@ -147,14 +147,10 @@
           "waehrend": null
         },
         {
-          "text": "Beize auf der Fleischseite verteilen und leicht andrücken.",
+          "text": "Beize auf der Fleischseite verteilen und leicht andrücken, an der dicksten Stelle etwas mehr.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "An der dicksten Stelle etwas mehr, eine Prise auch auf die Hautseite.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Eine Prise auch auf die Hautseite geben"
         },
         {
           "text": "Gehackten Dill auf die Fleischseite legen.",
@@ -167,15 +163,10 @@
           "waehrend": null
         },
         {
-          "text": "Flach in einer Schale **36 Stunden** bei **2–4 °C** beizen.",
+          "text": "Flach in einer Schale **36 Stunden** bei **2–4 °C** beizen, alle **12 Stunden** wenden.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Unterstes Kühlschrankfach"
-        },
-        {
-          "text": "Alle **12 Stunden** wenden und die Lake durch den Beutel einmassieren.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Unterstes Kühlschrankfach. Beim Wenden die Lake durch den Beutel einmassieren"
         },
         {
           "text": "Nach dem Beizen den Lachs aus dem Beutel nehmen.",
@@ -202,12 +193,7 @@
           "text": "**6–12 Stunden** offen im Kühlschrank trocknen lassen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Bis matt und leicht klebrig"
-        },
-        {
-          "text": "So verteilt sich das Salz, und der Lachs lässt sich hauchdünn schneiden.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Bis matt und leicht klebrig. So verteilt sich das Salz, er lässt sich hauchdünn schneiden"
         }
       ]
     },
@@ -272,12 +258,7 @@
           "waehrend": null
         },
         {
-          "text": "**60 g** Öl erst tropfenweise mit dem Schneebesen unterschlagen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Dann in dünnem Strahl einrühren, bis die Sauce dicklich glänzt.",
+          "text": "**60 g** Öl erst tropfenweise, dann in dünnem Strahl unterschlagen, bis die Sauce dicklich glänzt.",
           "timer": null,
           "waehrend": null
         },
@@ -344,15 +325,10 @@
           "hinweis": "Langes, sehr scharfes Messer"
         },
         {
-          "text": "**2–3 mm** dünne Scheiben bis auf die Haut schneiden und ablösen.",
+          "text": "**2–3 mm** dünne Scheiben bis auf die Haut schneiden und ablösen, Klinge öfter feucht abwischen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Graue Fettschicht bleibt an der Haut"
-        },
-        {
-          "text": "Die Klinge zwischendurch feucht abwischen.",
-          "timer": null,
-          "waehrend": null
         },
         {
           "text": "Brotscheiben mit der Butter dünn bestreichen.",

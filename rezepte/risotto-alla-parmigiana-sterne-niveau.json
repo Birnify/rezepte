@@ -152,15 +152,10 @@
           "waehrend": null
         },
         {
-          "text": "Reis **2 Minuten** auf **Stufe 6** unter ständigem Rühren rösten.",
+          "text": "Reis **2 Minuten** auf **Stufe 6** unter ständigem Rühren rösten, ohne zu bräunen.",
           "timer": 2,
           "waehrend": null,
           "hinweis": "Körner am Rand glasig, leises Knistern"
-        },
-        {
-          "text": "Der Reis darf dabei nicht bräunen.",
-          "timer": null,
-          "waehrend": null
         },
         {
           "text": "Mit **60 ml** Weißwein ablöschen.",
@@ -184,30 +179,15 @@
           "waehrend": null
         },
         {
-          "text": "Leise köcheln lassen und alle **30–60 Sekunden** rühren.",
+          "text": "Leise köcheln, alle **30–60 Sekunden** rühren. Bleibt der Boden sichtbar: ca. **80 ml** Fond zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
-          "text": "Bleibt der Boden kurz sichtbar, nächste Kelle (ca. **80 ml**) Fond zugeben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "So insgesamt **15–17 Minuten** ab dem ersten Fond garen.",
+          "text": "So insgesamt **15–17 Minuten** ab dem ersten Fond garen, ab **Minute 13** Körner probieren.",
           "timer": 15,
           "waehrend": null,
-          "hinweis": "insgesamt 500–600 ml Fond"
-        },
-        {
-          "text": "Ab **Minute 13** Körner probieren.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Beim letzten Fond etwas flüssiger lassen als das fertige Risotto.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "500–600 ml Fond gesamt; beim letzten etwas flüssiger lassen"
         },
         {
           "text": "Vom Herd ziehen, wenn das Korn außen weich ist, der Kern noch Biss hat.",
@@ -236,15 +216,10 @@
           "waehrend": null
         },
         {
-          "text": "Konsistenz prüfen: Beim Rütteln soll es in einer Welle fließen.",
+          "text": "Beim Rütteln soll es in einer Welle fließen; ist es zu fest, **1–2 EL** heißen Fond einrühren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "auf dem Teller läuft es langsam breit"
-        },
-        {
-          "text": "Ist es zu fest, **1–2 EL** heißen Fond einrühren.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Auf dem Teller läuft es langsam breit"
         },
         {
           "text": "Sofort auf vorgewärmten Tellern servieren.",

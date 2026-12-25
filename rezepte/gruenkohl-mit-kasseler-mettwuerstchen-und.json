@@ -190,15 +190,10 @@
           "waehrend": null
         },
         {
-          "text": "Kasseler ca. **20 Minuten** auf **Stufe 3** mitgaren.",
+          "text": "Kasseler ca. **20 Minuten** auf **Stufe 3** mitgaren, bei Bedarf noch etwas Brühe angießen.",
           "timer": 20,
           "waehrend": null,
-          "hinweis": "So bleibt es saftig"
-        },
-        {
-          "text": "Bei Bedarf noch etwas Brühe angießen, damit nichts anbrennt.",
-          "timer": null,
-          "waehrend": 8
+          "hinweis": "So bleibt es saftig, und nichts brennt an"
         },
         {
           "text": "Kartoffeln mit Schale in Salzwasser auf **Stufe 9** aufkochen.",

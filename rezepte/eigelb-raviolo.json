@@ -141,12 +141,7 @@
           "waehrend": null
         },
         {
-          "text": "Mit Port und Rotwein in zwei Portionen ablöschen und den Bratensatz lösen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Jeweils fast ganz einkochen lassen. Das dauert ca. **10 Minuten**.",
+          "text": "In zwei Portionen mit Port und Rotwein ablöschen, Bratensatz lösen, je fast ganz einkochen (ca. **10 Minuten**).",
           "timer": 10,
           "waehrend": null
         },
@@ -228,17 +223,13 @@
         {
           "text": "Mehl mit **1 Ei** und **1 Eigelb** etwa **8 Minuten** glatt und fest kneten.",
           "timer": 8,
-          "waehrend": 8
-        },
-        {
-          "text": "Ist der Teig zu trocken, **1 TL** Wasser zugeben.",
-          "timer": null,
-          "waehrend": 8
+          "waehrend": 7,
+          "hinweis": "Ist der Teig zu trocken, 1 TL Wasser zugeben"
         },
         {
           "text": "In Folie **60 Minuten** bei Zimmertemperatur ruhen lassen, über Nacht im Kühlschrank.",
           "timer": 60,
-          "waehrend": 8
+          "waehrend": 7
         }
       ]
     },
@@ -287,22 +278,22 @@
         {
           "text": "Ricotta im Passiertuch abtropfen lassen.",
           "timer": null,
-          "waehrend": 8
+          "waehrend": 7
         },
         {
           "text": "Mit Parmigiano Reggiano, Schnittlauch, dem Zitronenabrieb und wenig Muskat verrühren.",
           "timer": null,
-          "waehrend": 8
+          "waehrend": 7
         },
         {
           "text": "Erst probieren, dann höchstens **0,5 g** Salz zugeben, der Parmesan würzt schon kräftig.",
           "timer": null,
-          "waehrend": 8
+          "waehrend": 7
         },
         {
           "text": "In den Spritzbeutel füllen.",
           "timer": null,
-          "waehrend": 8
+          "waehrend": 7
         }
       ]
     },
@@ -352,32 +343,32 @@
         {
           "text": "**50 g** Butter auf **Stufe 5** bräunen, bis sie nussig duftet, und sofort umfüllen.",
           "timer": null,
-          "waehrend": 11
+          "waehrend": 10
         },
         {
           "text": "**350 g** Knollensellerie schälen und würfeln.",
           "timer": null,
-          "waehrend": 11
+          "waehrend": 10
         },
         {
           "text": "In Sahne, Milch und **3 g** Salz **25 Minuten** auf **Stufe 3** weich garen.",
           "timer": 25,
-          "waehrend": 11
+          "waehrend": 10
         },
         {
           "text": "Abgießen und die Flüssigkeit auffangen.",
           "timer": null,
-          "waehrend": 11
+          "waehrend": 10
         },
         {
           "text": "Mit der braunen Butter im Hochleistungsmixer sehr fein mixen.",
           "timer": null,
-          "waehrend": 11
+          "waehrend": 10
         },
         {
           "text": "So viel Garflüssigkeit zugeben, dass das Püree cremig fließt.",
           "timer": null,
-          "waehrend": 11
+          "waehrend": 10
         }
       ]
     },
@@ -405,12 +396,12 @@
         {
           "text": "**50 g** Knollensellerie in sehr feine Streifen schneiden.",
           "timer": null,
-          "waehrend": 35
+          "waehrend": null
         },
         {
           "text": "Mit **1 TL** Zitronensaft und **1 Prise** Salz mischen und **20 Minuten** ziehen lassen.",
           "timer": 20,
-          "waehrend": 35
+          "waehrend": null
         }
       ]
     },
@@ -559,22 +550,22 @@
         {
           "text": "Jus auf **Stufe 5** aufkochen und mit der Speisestärke, in etwas kaltem Wasser angerührt, leicht binden.",
           "timer": null,
-          "waehrend": 28
+          "waehrend": 26
         },
         {
           "text": "Vom Herd ziehen und **30 g** kalte Butter in Würfeln einschwenken.",
           "timer": null,
-          "waehrend": 28
+          "waehrend": 26
         },
         {
           "text": "Mit dem Balsamico tropfenweise abschmecken. Nicht mehr kochen.",
           "timer": null,
-          "waehrend": 28
+          "waehrend": 26
         },
         {
           "text": "Püree auf **Stufe 2** erwärmen.",
           "timer": null,
-          "waehrend": 28
+          "waehrend": 26
         },
         {
           "text": "Im größten Topf reichlich Wasser mit **10 g** Salz pro Liter aufkochen, dann auf **Stufe 3–4** nur sieden lassen.",
@@ -589,12 +580,12 @@
         {
           "text": "**20 g** Butter in einer breiten Pfanne auf **Stufe 4** aufschäumen.",
           "timer": null,
-          "waehrend": 41
+          "waehrend": 39
         },
         {
           "text": "Das Steinpilzpulver **30 Sekunden** darin ziehen lassen, dann **2 EL** Nudelwasser einschwenken.",
           "timer": 0.5,
-          "waehrend": 41
+          "waehrend": 39
         },
         {
           "text": "Die abgetropften Ravioli kurz hineinlegen und mit der Butter überglänzen.",

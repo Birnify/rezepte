@@ -201,12 +201,7 @@
           "waehrend": null
         },
         {
-          "text": "Tomaten, Steinpilze samt Einweichwasser und die restlichen **2 l** Wasser zugeben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Lorbeerblätter, **8** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
+          "text": "Tomaten, Steinpilze samt Einweichwasser, restliche **2 l** Wasser, Lorbeer, **8** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Höchstens Zwei-Drittel-Marke (4 l)"
@@ -229,20 +224,10 @@
           "hinweis": "Nicht abdampfen"
         },
         {
-          "text": "Sofort durch ein feines Sieb mit feuchtem Passiertuch gießen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "**10 Minuten** abtropfen lassen.",
+          "text": "Sofort durch ein feines Sieb mit feuchtem Passiertuch gießen, **10 Minuten** abtropfen lassen. Gemüse nicht im Fond stehen lassen.",
           "timer": 10,
           "waehrend": null,
-          "hinweis": "Nicht ausdrücken, sonst wird er trüb"
-        },
-        {
-          "text": "Das Gemüse nicht im Fond stehen lassen, sonst schmeckt er kohlig.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Nicht ausdrücken, sonst trüb; Gemüse im Fond macht ihn kohlig"
         },
         {
           "text": "Fettaugen mit der Fetttrennkanne abtrennen oder nach dem Kaltstellen abheben.",
@@ -253,12 +238,7 @@
           "text": "Für Saucen und Risotto auf **Stufe 6** offen auf **1,2 l** einkochen (ca. **40 Minuten**).",
           "timer": 40,
           "waehrend": null,
-          "hinweis": "Nur nach Wunsch, im breiten Topf"
-        },
-        {
-          "text": "Nicht salzen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Nur nach Wunsch, im breiten Topf. Nicht salzen"
         }
       ]
     }

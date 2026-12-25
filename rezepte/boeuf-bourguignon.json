@@ -201,30 +201,21 @@
           "hinweis": "Besser über Nacht offen im Kühlschrank"
         },
         {
-          "text": "**750 ml** Rotwein in einem breiten Topf auf **Stufe 8** aufkochen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "In **15–18 Minuten** auf **350 ml** einkochen und abmessen.",
+          "text": "**750 ml** Rotwein auf **Stufe 8** aufkochen, in **15–18 Minuten** auf **350 ml** einkochen, abmessen.",
           "timer": 15,
           "waehrend": null,
-          "hinweis": "Unreduziert schmeckt die Sauce spitz"
+          "hinweis": "Breiter Topf. Unreduziert schmeckt die Sauce spitz"
         },
         {
-          "text": "Speck in **6–8 Minuten** im kalten Bräter auf **Stufe 5** goldbraun auslassen.",
+          "text": "Speck in **6–8 Minuten** im kalten Bräter auf **Stufe 5** goldbraun auslassen, herausheben.",
           "timer": 6,
-          "waehrend": 3
-        },
-        {
-          "text": "Speck mit der Schaumkelle auf Küchenpapier heben, Fett im Bräter lassen.",
-          "timer": null,
-          "waehrend": 3
+          "waehrend": 2,
+          "hinweis": "Mit der Schaumkelle auf Küchenpapier, Fett im Bräter lassen"
         },
         {
           "text": "Gemüse grob schneiden.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": 2
         },
         {
           "text": "Fleisch nochmals trocken tupfen.",
@@ -232,15 +223,10 @@
           "waehrend": null
         },
         {
-          "text": "In drei Portionen je **6–7 Minuten** auf **Stufe 8** rundum dunkelbraun braten.",
+          "text": "In drei Portionen je **6–7 Minuten** auf **Stufe 8** rundum dunkelbraun braten, herausnehmen.",
           "timer": 6,
           "waehrend": null,
-          "hinweis": "Mit Abstand einlegen, sonst kocht es"
-        },
-        {
-          "text": "Wird der Bräter trocken, **1 EL** Öl zugeben. Fleisch herausnehmen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Mit Abstand, sonst kocht es. Bräter trocken? 1 EL Öl zugeben"
         },
         {
           "text": "Fett bis auf ca. **1 EL** abgießen.",
@@ -264,14 +250,10 @@
           "waehrend": null
         },
         {
-          "text": "Reduzierten Wein und **400 ml** Rinderfond angießen und aufkochen.",
+          "text": "Reduzierten Wein und **400 ml** Rinderfond angießen, aufkochen, Bratensatz vollständig lösen.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Bratensatz mit dem Holzspatel vollständig lösen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Mit dem Holzspatel"
         },
         {
           "text": "Alles in den Schnellkochtopf gießen.",
@@ -285,14 +267,10 @@
           "hinweis": "Topf ist etwa ein Drittel voll"
         },
         {
-          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "**45 Minuten** auf **Ring 2** halten, dafür auf **Stufe 5** zurückschalten.",
+          "text": "Deckel schließen, auf **Stufe 9** bis **Ring 2** ankochen, dann **45 Minuten** auf **Stufe 5** halten.",
           "timer": 45,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Dabei auf Ring 2 halten"
         },
         {
           "text": "Herd aus, Druck ca. **20 Minuten** von selbst abbauen lassen.",
@@ -407,27 +385,27 @@
         {
           "text": "Perlzwiebeln **1 Minute** in kochendes Wasser geben.",
           "timer": 1,
-          "waehrend": 19
+          "waehrend": 14
         },
         {
           "text": "Kalt abschrecken und schälen.",
           "timer": null,
-          "waehrend": 19
+          "waehrend": 14
         },
         {
           "text": "Mit Butter, Zucker, Salz und **100 ml** Wasser in einen kleinen Topf geben.",
           "timer": null,
-          "waehrend": 19
+          "waehrend": 14
         },
         {
           "text": "Zugedeckt **8 Minuten** auf **Stufe 4** garen.",
           "timer": 8,
-          "waehrend": 19
+          "waehrend": 14
         },
         {
           "text": "Offen **5–6 Minuten** auf **Stufe 6** einkochen und schwenken.",
           "timer": 5,
-          "waehrend": 19,
+          "waehrend": 14,
           "hinweis": "Fertig, wenn goldbraun glasiert"
         }
       ]
@@ -476,27 +454,27 @@
         {
           "text": "Champignons vierteln.",
           "timer": null,
-          "waehrend": 19
+          "waehrend": 14
         },
         {
           "text": "**1 EL** Öl in einer Edelstahlpfanne auf **Stufe 7** erhitzen.",
           "timer": null,
-          "waehrend": 19
+          "waehrend": 14
         },
         {
           "text": "Pilze in einer Lage **2 Minuten** unbewegt braten.",
           "timer": 2,
-          "waehrend": 19
+          "waehrend": 14
         },
         {
           "text": "**3 Minuten** unter Schwenken goldbraun braten.",
           "timer": 3,
-          "waehrend": 19
+          "waehrend": 14
         },
         {
           "text": "**15 g** Butter durchschwenken, erst jetzt salzen und beiseitestellen.",
           "timer": null,
-          "waehrend": 19
+          "waehrend": 14
         }
       ]
     },

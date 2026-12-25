@@ -156,16 +156,10 @@
           "waehrend": null
         },
         {
-          "text": "Kartoffeln zugeben und **8 Minuten** auf **Stufe 4** leise köcheln.",
+          "text": "Kartoffeln zugeben, **8 Minuten** auf **Stufe 4** leise köcheln, alle **1–2 Minuten** vom Boden lösen.",
           "timer": 8,
           "waehrend": null,
-          "hinweis": "Biegsam, aber noch nicht gar"
-        },
-        {
-          "text": "Dabei alle **1–2 Minuten** mit dem Teigschaber vom Boden lösen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Flüssigkeit wird leicht sämig"
+          "hinweis": "Teigschaber. Biegsam, noch nicht gar; Flüssigkeit wird leicht sämig"
         },
         {
           "text": "Knoblauch und Thymian herausnehmen und abschmecken.",
@@ -191,15 +185,10 @@
           "waehrend": null
         },
         {
-          "text": "Form auf ein Blech stellen und **45–50 Minuten** backen.",
+          "text": "Form auf ein Blech stellen und **45–50 Minuten** backen, bis ein Messer widerstandslos durchgleitet.",
           "timer": 45,
           "waehrend": null,
           "hinweis": "Goldbraun, Rand blubbert träge"
-        },
-        {
-          "text": "Ein Messer muss ohne Widerstand durch alle Schichten gleiten.",
-          "timer": null,
-          "waehrend": null
         },
         {
           "text": "Ist es noch blass, **2–3 Minuten** unter dem Grill bräunen.",

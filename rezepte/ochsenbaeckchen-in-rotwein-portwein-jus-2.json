@@ -150,19 +150,10 @@
           "hinweis": "Die Marinade schmeckt dann runder."
         },
         {
-          "text": "Bäckchen mit dem Honesuki von Silberhaut und dickem Außenfett befreien.",
+          "text": "Bäckchen mit dem Honesuki von Silberhaut und dickem Außenfett befreien, Abschnitte aufheben.",
           "timer": null,
-          "waehrend": 1
-        },
-        {
-          "text": "Die sehnige Mittelplatte bleibt dran, sie wird beim Schmoren gelatinös.",
-          "timer": null,
-          "waehrend": 1
-        },
-        {
-          "text": "Die Abschnitte aufheben, sie werden mit angebraten.",
-          "timer": null,
-          "waehrend": 1
+          "waehrend": 1,
+          "hinweis": "Sehnige Mittelplatte bleibt dran (wird gelatinös). Abschnitte werden angebraten"
         },
         {
           "text": "Zwiebeln, Karotten, Sellerie und Petersilienwurzel in ca. **2 cm** Würfel schneiden.",
@@ -297,14 +288,10 @@
           "waehrend": null
         },
         {
-          "text": "Bäckchen zu höchstens **4–5** je ca. **7 Minuten** rundum tiefbraun anbraten.",
+          "text": "Bäckchen zu höchstens **4–5** je ca. **7 Minuten** tiefbraun braten, Abschnitte mitbraten, alles herausnehmen.",
           "timer": 7,
-          "waehrend": null
-        },
-        {
-          "text": "Die Abschnitte mitbraten, dann alles herausnehmen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Rundum anbraten"
         },
         {
           "text": "Das Fett bis auf etwa **2 EL** abgießen.",
@@ -324,15 +311,10 @@
           "hinweis": "bis es rostbraun ist und süßlich riecht"
         },
         {
-          "text": "Die geklärte Marinade in drei Portionen auf **Stufe 8** zugießen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Jede Portion fast ganz einkochen, erst dann die nächste; insgesamt ca. **20 Minuten**.",
+          "text": "Geklärte Marinade in drei Portionen auf **Stufe 8** zugießen, je fast ganz einkochen (ca. **20 Minuten**).",
           "timer": 20,
           "waehrend": null,
-          "hinweis": "Gemüse glänzt; gibt der Jus Tiefe"
+          "hinweis": "Erst dann die nächste. Gemüse glänzt; gibt der Jus Tiefe"
         },
         {
           "text": "Bäckchen und Abschnitte zurück zum Gemüse geben.",
@@ -360,15 +342,10 @@
           "waehrend": null
         },
         {
-          "text": "Bäckchen wenden und noch **90 Minuten** weiterschmoren.",
+          "text": "Bäckchen wenden, noch **90 Minuten** schmoren, bis eine Rouladennadel widerstandslos hineingleitet.",
           "timer": 90,
-          "waehrend": null
-        },
-        {
-          "text": "Insgesamt **3,5–4,5 Stunden**, bis eine Rouladennadel widerstandslos hineingleitet.",
-          "timer": null,
           "waehrend": null,
-          "hinweis": "Fleisch soll noch nicht zerfallen"
+          "hinweis": "Insgesamt 3,5–4,5 Stunden. Fleisch soll noch nicht zerfallen"
         },
         {
           "text": "Aus dem Ofen nehmen, Deckel abnehmen und **1 Stunde** abkühlen lassen.",
@@ -422,14 +399,10 @@
           "waehrend": null
         },
         {
-          "text": "Den Sud leicht erwärmen, bis er flüssig ist, und durch ein feines Sieb gießen.",
+          "text": "Sud leicht erwärmen, durch ein feines Sieb gießen, das Gemüse nur leicht andrücken.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Das Gemüse nur leicht andrücken, nicht durchpressen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nicht durchpressen"
         },
         {
           "text": "Den Sud noch einmal durch das Passiertuch gießen.",
@@ -442,20 +415,10 @@
           "waehrend": null
         },
         {
-          "text": "Auf **Stufe 6** einkochen und laufend abschöpfen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Die Demi-Glace zugeben, falls du sie verwendest.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Ca. **45 Minuten** einkochen, bis die Sauce einen Löffelrücken überzieht.",
+          "text": "Auf **Stufe 6** ca. **45 Minuten** einkochen und laufend abschöpfen, ggf. Demi-Glace zugeben.",
           "timer": 45,
           "waehrend": null,
-          "hinweis": "ca. ein Viertel; erst jetzt abschmecken"
+          "hinweis": "Fertig: überzieht den Löffelrücken (ca. ein Viertel), erst dann abschmecken"
         }
       ]
     },
@@ -507,13 +470,13 @@
         {
           "text": "Die kalten Bäckchen mit dem Kiritsuke sauber zuschneiden.",
           "timer": null,
-          "waehrend": 42,
+          "waehrend": 34,
           "hinweis": "Kalt schneidet es sich am saubersten."
         },
         {
           "text": "Lose Fasern und Fett entfernen.",
           "timer": null,
-          "waehrend": 42
+          "waehrend": 34
         },
         {
           "text": "Die Bäckchen nebeneinander in Bräter oder Auflaufform legen.",
@@ -526,30 +489,25 @@
           "waehrend": null
         },
         {
-          "text": "Ca. **25 Minuten** bei **160 °C** Ober-/Unterhitze erwärmen.",
+          "text": "Ca. **25 Minuten** bei **160 °C** Ober-/Unterhitze erwärmen, alle **5 Minuten** mit Jus übergießen.",
           "timer": 25,
           "waehrend": null,
-          "hinweis": "Ziel: Kerntemperatur 65 °C"
-        },
-        {
-          "text": "Dabei alle **5 Minuten** mit Jus übergießen, bis die Bäckchen tief glänzen.",
-          "timer": null,
-          "waehrend": 47
+          "hinweis": "Ziel: Kerntemperatur 65 °C, die Bäckchen glänzen tief"
         },
         {
           "text": "Die restliche Jus kurz aufkochen und vom Herd nehmen.",
           "timer": null,
-          "waehrend": 47
+          "waehrend": 39
         },
         {
           "text": "**10 ml** Sherryessig zugeben.",
           "timer": null,
-          "waehrend": 47
+          "waehrend": 39
         },
         {
           "text": "**100 g** kalte Butter Würfel für Würfel einschwenken.",
           "timer": null,
-          "waehrend": 47,
+          "waehrend": 39,
           "hinweis": "Danach nicht mehr kochen lassen."
         },
         {

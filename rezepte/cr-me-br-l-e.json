@@ -160,15 +160,10 @@
           "waehrend": null
         },
         {
-          "text": "**30–40 Minuten** bei **130 °C** garen, bis der Kern **80 °C** hat.",
+          "text": "**30–40 Minuten** bei **130 °C** garen, bis der Kern **80 °C** hat und sie wie Pudding wackelt.",
           "timer": 30,
           "waehrend": null,
-          "hinweis": "ab 25 Minuten alle 5 Minuten prüfen"
-        },
-        {
-          "text": "Fertig: wackelt als Ganzes wie Pudding, keine flüssigen Wellen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Als Ganzes, ohne flüssige Wellen; ab 25 Min. alle 5 Min. prüfen"
         },
         {
           "text": "Förmchen sofort aus dem Wasserbad heben.",
@@ -230,12 +225,12 @@
         {
           "text": "Ofen **10 Minuten** mit Grill auf **250–275 °C** vorheizen.",
           "timer": 10,
-          "waehrend": 18
+          "waehrend": 17
         },
         {
           "text": "Rost weit oben, Oberfläche **5–7 cm** unter den Heizstäben.",
           "timer": null,
-          "waehrend": 18
+          "waehrend": 17
         },
         {
           "text": "Kondenswasser auf der Creme mit Küchenpapier vorsichtig abtupfen.",
@@ -253,20 +248,10 @@
           "waehrend": null
         },
         {
-          "text": "**2–4 Minuten** unter dem Grill karamellisieren, am Ofen bleiben.",
+          "text": "**2–4 Minuten** unter dem Grill karamellisieren, am Ofen bleiben, Form nach halber Zeit drehen.",
           "timer": 2,
-          "waehrend": null
-        },
-        {
-          "text": "Die Form nach der Hälfte der Zeit einmal drehen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Herausnehmen, sobald der Zucker geschmolzen und bernsteinfarben ist.",
-          "timer": null,
           "waehrend": null,
-          "hinweis": "dunkle Punkte gut, schwarz wird bitter"
+          "hinweis": "Raus, wenn Zucker geschmolzen, bernsteinfarben; dunkle Punkte gut, schwarz bitter"
         },
         {
           "text": "**2–3 Minuten** stehen lassen, bis das Karamell hart und glasig ist.",

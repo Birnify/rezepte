@@ -194,15 +194,10 @@
           "waehrend": null
         },
         {
-          "text": "Weitere **18–20 Minuten** rösten.",
+          "text": "Weitere **18–20 Minuten** rösten, nach **10 Minuten** einmal wenden.",
           "timer": 18,
           "waehrend": null,
           "hinweis": "Kanten dunkel, Möhren messerweich"
-        },
-        {
-          "text": "Nach **10 Minuten** einmal wenden.",
-          "timer": null,
-          "waehrend": 8
         },
         {
           "text": "**25 g** Butter in hellem Topf auf **Stufe 5** schmelzen.",

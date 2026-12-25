@@ -178,13 +178,8 @@
           "waehrend": null
         },
         {
-          "text": "Zugedeckt **20–25 Minuten** auf **Stufe 3** köcheln, ab und zu rühren.",
+          "text": "Zugedeckt **20–25 Minuten** auf **Stufe 3** köcheln, ab und zu rühren, restliche Brühe nach und nach zugeben.",
           "timer": 20,
-          "waehrend": null
-        },
-        {
-          "text": "Dabei die restliche Brühe nach und nach zugeben.",
-          "timer": null,
           "waehrend": null
         },
         {
@@ -196,12 +191,7 @@
           "text": "Süßkartoffel zugeben und ca. **15 Minuten** weiterkochen.",
           "timer": 15,
           "waehrend": null,
-          "hinweis": "Weich; Curry dick und cremig"
-        },
-        {
-          "text": "Ist es zu dick, etwas Wasser zugeben.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Weich; Curry dick und cremig. Zu dick? Etwas Wasser zugeben"
         },
         {
           "text": "Mit Salz, Pfeffer und Zitronen- oder Limettensaft abschmecken.",

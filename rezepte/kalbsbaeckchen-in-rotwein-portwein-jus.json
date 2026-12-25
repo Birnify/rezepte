@@ -207,20 +207,10 @@
       ],
       "schritte": [
         {
-          "text": "Bäckchen mit dem Honesuki parieren: außen Fett und Silberhaut entfernen.",
+          "text": "Bäckchen mit dem Honesuki parieren: außen Fett und Silberhaut, unten die zähe Haut (relativ viel) entfernen.",
           "timer": null,
           "waehrend": 1,
-          "hinweis": "Mit 15–20 % Verlust rechnen."
-        },
-        {
-          "text": "Auch die zähe Haut an der Unterseite entfernen, davon gibt es relativ viel.",
-          "timer": null,
-          "waehrend": 1
-        },
-        {
-          "text": "Die Abschnitte aufheben, sie werden mit angebraten.",
-          "timer": null,
-          "waehrend": 1
+          "hinweis": "Abschnitte aufheben, sie werden angebraten. Mit 15–20 % Verlust rechnen"
         },
         {
           "text": "Zwiebeln, Karotten, Sellerie und Petersilienwurzel in ca. **2 cm** Würfel schneiden.",
@@ -271,12 +261,7 @@
           "hinweis": "bis es rostbraun ist und süßlich riecht"
         },
         {
-          "text": "Den reduzierten Wein mit den Gewürzen in drei Portionen auf **Stufe 8** zugießen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Jede Portion fast ganz einkochen, erst dann die nächste; insgesamt ca. **15 Minuten**.",
+          "text": "Reduzierten Wein samt Gewürzen in drei Portionen auf **Stufe 8** zugießen, jede fast ganz einkochen, insgesamt ca. **15 Minuten**.",
           "timer": 15,
           "waehrend": null,
           "hinweis": "bis das Gemüse glänzend überzogen ist"
@@ -302,15 +287,10 @@
           "waehrend": null
         },
         {
-          "text": "Bäckchen wenden und noch **1 Stunde** schmoren, ab dann prüfen.",
+          "text": "Bäckchen wenden, noch **1 Stunde** schmoren, ab dann prüfen: insgesamt **2–3 Stunden**, bis eine Rouladennadel widerstandslos hineingleitet.",
           "timer": 60,
           "waehrend": null,
           "hinweis": "Kalb zerfällt schneller als Ochse."
-        },
-        {
-          "text": "Insgesamt **2–3 Stunden** schmoren, bis eine Rouladennadel widerstandslos hineingleitet.",
-          "timer": null,
-          "waehrend": null
         },
         {
           "text": "Bäckchen vorsichtig herausheben und nebeneinander in eine Auflaufform legen.",
@@ -360,12 +340,7 @@
       ],
       "schritte": [
         {
-          "text": "Den Sud durch ein feines Sieb gießen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Das Gemüse nur leicht andrücken, nicht durchpressen.",
+          "text": "Den Sud durch ein feines Sieb gießen, das Gemüse nur leicht andrücken, nicht durchpressen.",
           "timer": null,
           "waehrend": null
         },
@@ -445,18 +420,18 @@
         {
           "text": "Lose Fasern mit dem Kiritsuke entfernen.",
           "timer": null,
-          "waehrend": 31,
+          "waehrend": 26,
           "hinweis": "Große ganz lassen, kleine zu zweit."
         },
         {
           "text": "Den Saft aus der Form in die Jus geben.",
           "timer": null,
-          "waehrend": 31
+          "waehrend": 26
         },
         {
           "text": "Den Ofen auf **160 °C** Ober-/Unterhitze stellen.",
           "timer": null,
-          "waehrend": 31
+          "waehrend": 26
         },
         {
           "text": "Die Bäckchen in der Form mit etwa **einem Drittel** der Jus übergießen.",
@@ -464,30 +439,25 @@
           "waehrend": null
         },
         {
-          "text": "Ca. **15 Minuten** bei **160 °C** Ober-/Unterhitze erwärmen.",
+          "text": "Ca. **15 Minuten** bei **160 °C** Ober-/Unterhitze erwärmen, alle **5 Minuten** mit Jus übergießen, bis sie tief glänzen.",
           "timer": 15,
           "waehrend": null,
           "hinweis": "Ziel: Kerntemperatur 65 °C"
         },
         {
-          "text": "Dabei alle **5 Minuten** mit Jus übergießen, bis die Bäckchen tief glänzen.",
-          "timer": null,
-          "waehrend": 36
-        },
-        {
           "text": "Die restliche Jus kurz aufkochen und vom Herd nehmen.",
           "timer": null,
-          "waehrend": 36
+          "waehrend": 31
         },
         {
           "text": "**8 ml** Sherryessig zugeben.",
           "timer": null,
-          "waehrend": 36
+          "waehrend": 31
         },
         {
           "text": "**80 g** kalte Butter Würfel für Würfel einschwenken.",
           "timer": null,
-          "waehrend": 36,
+          "waehrend": 31,
           "hinweis": "Danach nicht mehr kochen lassen."
         },
         {

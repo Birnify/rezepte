@@ -106,21 +106,10 @@
           "hinweis": "Trocken und krümelig ist richtig"
         },
         {
-          "text": "Teig **10 Minuten** kräftig von Hand kneten.",
+          "text": "**10 Minuten** kneten: mit dem Ballen wegschieben, zurückfalten, um ein Viertel drehen, bis glatt und seidig matt.",
           "timer": 10,
           "waehrend": null,
-          "hinweis": "Kein Wasser in den ersten 3 Minuten"
-        },
-        {
-          "text": "Dabei mit dem Ballen wegschieben, zurückfalten, um ein Viertel drehen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Fertig: glatt, seidig matt, eine Delle federt langsam zurück.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Schnitt ohne Mehlnester und Blasen"
+          "hinweis": "Die ersten 3 Min. kein Wasser. Delle federt zurück, Schnitt ohne Nester und Blasen"
         },
         {
           "text": "In Folie **45 Minuten** bei Raumtemperatur ruhen lassen.",
@@ -187,26 +176,16 @@
           "waehrend": null
         },
         {
-          "text": "Durch die dickste Stufe drehen, dreifach falten, um ein Viertel drehen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Falten und walzen **5–6 Mal** wiederholen.",
+          "text": "Durch die dickste Stufe drehen, dreifach falten, um ein Viertel drehen; **5–6 Mal** wiederholen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Glatt, rechteckig, fast walzenbreit"
         },
         {
-          "text": "Ohne Falten Stufe für Stufe dünner walzen, keine überspringen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Bahn über den Handrücken führen, nur bei Kleben bestäuben.",
+          "text": "Ohne Falten Stufe für Stufe dünner walzen, keine überspringen. Über den Handrücken führen, nur bei Kleben bestäuben, ab 40 cm halbieren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Länger als 40 cm: halbieren"
+          "hinweis": "Ziel: Tagliatelle ca. 1 mm, Lasagne 0,7–1 mm, Spaghetti 1,5–2 mm"
         },
         {
           "text": "Tagliatelle bis zur vorletzten Stufe walzen (ca. **1 mm**).",
@@ -272,13 +251,8 @@
           "hinweis": "Biss, innen nicht mehr mehlig weiß"
         },
         {
-          "text": "Lasagneplatten nur **30 Sekunden** blanchieren.",
+          "text": "Lasagneplatten nur **30 Sekunden** blanchieren, kalt abschrecken und nebeneinander auf ein Tuch legen.",
           "timer": 0.5,
-          "waehrend": null
-        },
-        {
-          "text": "Platten kalt abschrecken und nebeneinander auf ein Tuch legen.",
-          "timer": null,
           "waehrend": null
         },
         {

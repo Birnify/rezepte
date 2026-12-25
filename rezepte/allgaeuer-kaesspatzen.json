@@ -116,14 +116,10 @@
           "waehrend": null
         },
         {
-          "text": "Von Hand oder mit dem Handrührgerät schlagen, bis der Teig Blasen schlägt.",
+          "text": "Schlagen, bis der Teig Blasen schlägt und schwer reißend vom Löffel fällt.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Der Teig soll schwer reißend vom Löffel fallen, sonst mit Wasser oder Mehl ausgleichen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Von Hand oder Handrührgerät; sonst mit Wasser oder Mehl ausgleichen"
         },
         {
           "text": "Den Teig kurz ruhen lassen.",
@@ -136,14 +132,10 @@
           "waehrend": null
         },
         {
-          "text": "Im großen Topf reichlich Wasser auf **Stufe 9** aufkochen und salzen.",
+          "text": "Reichlich Wasser auf **Stufe 9** aufkochen, salzen und auf **Stufe 3–4** simmern lassen.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Auf **Stufe 3–4** zurückschalten und simmern lassen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Im großen Topf"
         },
         {
           "text": "Emmentaler, Bergkäse und Romadur reiben und vermengen.",

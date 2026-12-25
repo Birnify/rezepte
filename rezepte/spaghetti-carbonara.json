@@ -115,22 +115,12 @@
           "hinweis": "sparsam, wenn am Teller nachgewürzt wird"
         },
         {
-          "text": "Die Spaghetti mit der Zange sofort in die Pfanne zum Speck heben.",
+          "text": "Spaghetti mit der Zange sofort zum Speck in die Pfanne heben, das Nudelwasser aufbewahren.",
           "timer": null,
           "waehrend": null
         },
         {
-          "text": "Das Nudelwasser aufbewahren.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Herd ausschalten und sofort die Ei-Pecorino-Mischung zur Pasta geben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "text": "Zügig rühren und **100–200 ml** Nudelwasser unterrühren.",
+          "text": "Herd aus, sofort Ei-Pecorino-Mischung zugeben und zügig mit **100–200 ml** Nudelwasser rühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "cremig, haftet an den Spaghetti"

@@ -132,15 +132,10 @@
           "waehrend": null
         },
         {
-          "text": "**25–30 Minuten** rösten, bis der Kürbis weich ist.",
+          "text": "**25–30 Minuten** rösten, nach **15 Minuten** wenden, bis der Kürbis weich ist.",
           "timer": 25,
           "waehrend": null,
           "hinweis": "Kanten dunkel, aber nicht schwarz"
-        },
-        {
-          "text": "Die Spalten nach **15 Minuten** wenden.",
-          "timer": null,
-          "waehrend": 3
         },
         {
           "text": "**10 g** der Butter auf **Stufe 4** aufschäumen lassen.",
@@ -164,19 +159,10 @@
           "waehrend": 3
         },
         {
-          "text": "**30 g** Butter im hellen Topf **4–5 Minuten** auf **Stufe 5** schwenken.",
+          "text": "**30 g** Butter im hellen Topf **4–5 Minuten** auf **Stufe 5** schwenken, sofort fein absieben.",
           "timer": 4,
-          "waehrend": 3
-        },
-        {
-          "text": "Fertig, wenn der Schaum fällt und die Molke nussbraun riecht.",
-          "timer": null,
-          "waehrend": 3
-        },
-        {
-          "text": "Die Beurre noisette sofort durch ein feines Sieb in ein Schälchen gießen.",
-          "timer": null,
-          "waehrend": 3
+          "waehrend": 3,
+          "hinweis": "Fertig: Schaum fällt, Molke riecht nussbraun. In ein Schälchen sieben"
         },
         {
           "text": "Kürbis und Gemüsefond zu den Schalotten geben, auf **Stufe 7** aufkochen.",
@@ -200,13 +186,8 @@
           "hinweis": "Achtung: Dampf muss entweichen"
         },
         {
-          "text": "Niedrig starten, dann **90 Sekunden** auf höchster Stufe seidig mixen.",
+          "text": "Niedrig starten, **90 Sekunden** auf höchster Stufe seidig mixen, in den letzten **10 Sekunden** **15 g** Beurre noisette zugeben.",
           "timer": 1.5,
-          "waehrend": null
-        },
-        {
-          "text": "In den letzten **10 Sekunden** **15 g** Beurre noisette einlaufen lassen.",
-          "timer": null,
           "waehrend": null
         },
         {
