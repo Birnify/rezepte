@@ -8,7 +8,7 @@ const HUELLE = 'rezepte-huelle-v15';
 const INHALT = 'rezepte-inhalt';
 const GEDULD = 3000;
 // DATEIEN:anfang (erzeugt von werkzeug/sw-liste.mjs, nicht von Hand ändern)
-const STAND = '9a4bc1ebd9b6';
+const STAND = 'c83fe06e6a9c';
 const DATEIEN = [
   './',
   'index.html',

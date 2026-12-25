@@ -41,7 +41,7 @@ window.addEventListener('resize', passeSchriftAn);
 /** Balken, Zähler, Name und Satz auf den Schritt `ziel` stellen, ohne neu zu zeichnen. */
 function zeigeSchritt(balken, heutige, ziel) {
   // Hinweis, Timerknopf und Restzeit gehören zum alten Schritt.
-  balken.parentElement.classList.add('vorschau');
+  balken.parentElement.classList.add('schrittvorschau');
   balken.firstElementChild.style.width = `${((ziel + 1) / heutige.length) * 100}%`;
   document.getElementById('kochzahl').textContent = `Schritt ${ziel + 1} von ${heutige.length}`;
   document.getElementById('kochname').textContent = heutige[ziel].b.name;

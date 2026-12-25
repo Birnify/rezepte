@@ -242,7 +242,7 @@ body[data-ansicht="vollbild"] .ansicht { padding-bottom: 0; }
 .kochmodus .restzeit { display: flex; justify-content: space-between; gap: 12px; margin-top: -8px; font-size: 17px; color: var(--neben); }
 .rueckzeile { flex: none; align-self: flex-start; min-height: 44px; margin-top: -8px; padding: 0 16px; border-radius: var(--radius); background: var(--flaeche); font-size: 17px; font-weight: 600; }
 .kochhinweis { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--linie, rgba(17,17,17,.08)); }
-.kochinhalt.vorschau :is(.kochhinweis, .timerknopf, .restzeit, .etikett) { visibility: hidden; }
+.kochinhalt.schrittvorschau :is(.kochhinweis, .timerknopf, .restzeit, .etikett) { visibility: hidden; }
 .satzflaeche { flex: 1; min-height: 0; overflow: hidden; }
 .satzflaeche.rollt { overflow-y: auto; }
 #satz { font-size: 34px; line-height: 1.2; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
