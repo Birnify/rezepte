@@ -180,7 +180,8 @@
           "timer": 30,
           "waehrend": null
         }
-      ]
+      ],
+      "arbeit": 30
     },
     {
       "id": "nudelteig",
@@ -231,7 +232,8 @@
           "timer": 60,
           "waehrend": 7
         }
-      ]
+      ],
+      "arbeit": 15
     },
     {
       "id": "fuellung",
@@ -295,7 +297,8 @@
           "timer": null,
           "waehrend": 7
         }
-      ]
+      ],
+      "arbeit": 10
     },
     {
       "id": "pueree",
@@ -370,7 +373,8 @@
           "timer": null,
           "waehrend": 10
         }
-      ]
+      ],
+      "arbeit": 15
     },
     {
       "id": "sellerie",
@@ -403,7 +407,8 @@
           "timer": 20,
           "waehrend": null
         }
-      ]
+      ],
+      "arbeit": 5
     },
     {
       "id": "pilze",
@@ -459,7 +464,8 @@
           "timer": null,
           "waehrend": null
         }
-      ]
+      ],
+      "arbeit": 10
     },
     {
       "id": "raviolo",
@@ -607,7 +613,8 @@
           "timer": null,
           "waehrend": null
         }
-      ]
+      ],
+      "arbeit": 35
     }
   ]
 }

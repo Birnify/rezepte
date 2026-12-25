@@ -116,7 +116,8 @@
           "timer": 240,
           "waehrend": null
         }
-      ]
+      ],
+      "arbeit": 10
     },
     {
       "id": "sirup",
@@ -185,7 +186,8 @@
           "timer": null,
           "waehrend": null
         }
-      ]
+      ],
+      "arbeit": 5
     },
     {
       "id": "broesel",
@@ -247,7 +249,8 @@
           "timer": 16,
           "waehrend": 6
         }
-      ]
+      ],
+      "arbeit": 5
     },
     {
       "id": "ananas",
@@ -297,7 +300,8 @@
           "timer": 4,
           "waehrend": null
         }
-      ]
+      ],
+      "arbeit": 10
     },
     {
       "id": "anrichten",
@@ -351,7 +355,8 @@
           "timer": null,
           "waehrend": null
         }
-      ]
+      ],
+      "arbeit": 10
     }
   ]
 }

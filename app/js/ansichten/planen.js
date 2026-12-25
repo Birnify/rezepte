@@ -3,8 +3,7 @@ import { esc, tagKurz, tagMinus, uhrMinus, mengeText, heute, alsDatum, wochentag
 import { z, speichern, einkaufStand } from '../zustand.js';
 import {
   rezept, baustein, planListe, planEintrag, terminFuer, termin, setzeTermin, setzeTag, ausDemPlan, zurueckInDenPlan, hakeAb,
-  erledigt, geplant, portionen, tagVon, vorschlagTag, einkaufsListe, gewaehlt, zukaufGewaehlt
-} from '../modell.js';
+  erledigt, geplant, portionen, tagVon, vorschlagTag, einkaufsListe, gewaehlt, zukaufGewaehlt, arbeitVon } from '../modell.js';
 import { punkt, foto, pfeil, band, reiter, zurueckKnopf, hakenZeile, hakenKnopf, hinweis, neuZeichnen } from '../ui.js';
 import { haken } from '../icons.js';
 
@@ -18,7 +17,7 @@ const posten = () => planListe().filter((e) => e.datum).flatMap((e) => {
   const r = rezept(e.rezept);
   return geplant(r).map((b) => ({ e, r, b, tag: tagVon(e, b), fertig: erledigt(r, b) }));
 });
-const arbeit = (liste) => liste.reduce((n, p) => n + (p.b.arbeit || 0), 0);
+const arbeit = (liste) => liste.reduce((n, p) => n + arbeitVon(p.b), 0);
 
 // ---------- Blatt von unten: „Essen am" und „… machen am" ----------
 
@@ -207,10 +206,10 @@ const tagGewaehlt = () => (gewaehlterTag > heute() ? gewaehlterTag : heute());
 
 function wochenLeiste(alle, datiert) {
   return `<div class="karte"><div class="woche">${vierzehnTage().map((iso) => {
-    const min = arbeit(alle.filter((p) => p.tag === iso && !p.fertig));
+    // Schwarzer Punkt: hier wird gegessen. Grauer Punkt: hier ist Vorbereitung offen.
     const zeichen = datiert.some((e) => e.datum === iso)
       ? '<i class="esstag"></i>'
-      : min ? `<i class="balken" style="width:${Math.min(32, Math.max(6, Math.round(min / 3)))}px"></i>` : '';
+      : alle.some((p) => p.tag === iso && !p.fertig) ? '<i class="esstag vorab"></i>' : '';
     return tagKnopf(iso, iso === tagGewaehlt(), 'tagAnsehen', `<span class="zeichen">${zeichen}</span>`);
   }).join('')}</div></div>`;
 }
@@ -223,9 +222,9 @@ function tagesKarte(alle) {
     ...alle.filter((p) => p.tag === tag)
   ];
   const min = arbeit(liste.filter((p) => !p.fertig));
-  return `<div class="karte"><div class="kartenkopf"><h2>${istHeute ? 'Heute' : tagKurz(tag)}</h2>${min ? `<span class="neben">ca. ${min} Min. Arbeit</span>` : ''}</div>
+  return `<div class="karte"><div class="kartenkopf"><h2>${istHeute ? 'Heute' : tagKurz(tag)}</h2>${min ? `<span class="neben">gesamt ca. ${min} Min.</span>` : ''}</div>
     ${liste.length ? liste.map(({ r, b, alt, fertig }) => `<div class="zeile gross-zeile">
-      <a class="zeile-ziel" href="#/rezept/${esc(r.id)}/${esc(b.id)}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${alt ? 'überfällig · ' : ''}${esc(kurz(r))}${b.arbeit ? ` · ${b.arbeit} Min.` : ''}</small></span></a>
+      <a class="zeile-ziel" href="#/rezept/${esc(r.id)}/${esc(b.id)}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${alt ? 'überfällig · ' : ''}${esc(kurz(r))}</small></span><span class="neben minuten">${arbeitVon(b)} Min.</span></a>
       ${hakenKnopf({ aktion: 'fertig', key: `${r.id}/${b.id}`, an: fertig, label: `${b.name} fertig` })}</div>`).join('') : '<div class="zeile neben">Nichts zu tun.</div>'}
   </div>`;
 }
@@ -324,7 +323,7 @@ export const gericht = {
         <div class="karte">${liste.map((b) => {
     const tage = b.vorab?.tage || 0;
     return `<div class="zeile gross-zeile">
-          <a class="zeile-ziel" href="#/rezept/${esc(r.id)}/${esc(b.id)}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${tage ? haelt(tage) : 'frisch'}${b.arbeit ? ` · ${b.arbeit} Min.` : ''}</small></span></a>
+          <a class="zeile-ziel" href="#/rezept/${esc(r.id)}/${esc(b.id)}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${tage ? haelt(tage) : 'frisch'} · ${arbeitVon(b)} Min.</small></span></a>
           ${t ? `<button type="button" class="rund klein" data-aktion="tagBlatt" data-key="${esc(b.id)}" aria-label="${esc(b.name)}: Tag ändern, jetzt ${tagKurz(tagVon(t, b))}">${wochentag(tagVon(t, b))}</button>` : ''}
           ${hakenKnopf({ aktion: 'fertig', key: b.id, an: erledigt(r, b), label: `${b.name} fertig` })}</div>`;
   }).join('')}</div>

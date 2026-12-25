@@ -97,7 +97,8 @@
           "timer": null,
           "waehrend": null
         }
-      ]
+      ],
+      "arbeit": 10
     },
     {
       "id": "espuma",
@@ -186,7 +187,8 @@
           "timer": 120,
           "waehrend": null
         }
-      ]
+      ],
+      "arbeit": 15
     },
     {
       "id": "eingelegt",
@@ -247,7 +249,8 @@
           "timer": 60,
           "waehrend": 3
         }
-      ]
+      ],
+      "arbeit": 5
     },
     {
       "id": "dilloel",
@@ -296,7 +299,8 @@
           "timer": 30,
           "waehrend": 3
         }
-      ]
+      ],
+      "arbeit": 10
     },
     {
       "id": "lack",
@@ -330,7 +334,8 @@
           "waehrend": 3,
           "hinweis": "Gegen Ende auf Stufe 3 gehen, der Lack brennt schnell an"
         }
-      ]
+      ],
+      "arbeit": 5
     },
     {
       "id": "crunch",
@@ -369,7 +374,8 @@
           "timer": 8,
           "waehrend": 3
         }
-      ]
+      ],
+      "arbeit": 5
     },
     {
       "id": "anrichten",
@@ -427,7 +433,8 @@
           "timer": null,
           "waehrend": null
         }
-      ]
+      ],
+      "arbeit": 10
     }
   ]
 }

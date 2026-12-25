@@ -134,8 +134,9 @@ summary ~ .zeile { border-top: 1px solid var(--linie); }
 .tag[aria-pressed="true"], .tagreihe .tag[aria-pressed="true"] { background: var(--schrift); color: #FFFFFF; }
 .tag:focus-visible { outline-offset: -4px; outline-color: #8A8A85; }
 .zeichen { height: 8px; display: flex; align-items: center; }
-.balken { height: 4px; border-radius: 2px; background: currentColor; opacity: .55; }
 .esstag { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.esstag.vorab { opacity: .35; }
+.minuten { flex: none; font-size: 14px; white-space: nowrap; }
 .abschnitt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 4px 0; }
 .zeile-ziel { flex: 1; min-width: 0; min-height: 52px; align-self: stretch; display: flex; align-items: center; gap: 14px; }
 .haken-knopf { flex: none; position: relative; width: 44px; height: 44px; margin-right: -8px; display: flex; align-items: center; justify-content: center; cursor: pointer; }

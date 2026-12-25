@@ -142,6 +142,9 @@ export function setzeTag(r, b, datum) {
 
 export const hakeAb = (r, bid, an) => { (z.erledigt[r.id] ||= {})[bid] = an; };
 
+/** Arbeitsminuten eines Bausteins; fehlt die Angabe, grob aus der Zahl der Handgriffe geschätzt. */
+export const arbeitVon = (b) => b.arbeit || Math.max(5, Math.round((b.schritte.filter((x) => !x.timer).length * 2) / 5) * 5);
+
 /**
  * Geschätzte Restzeit in Minuten ab Schritt i (einschließlich). Schritte mit Timer zählen ihre Timerdauer,
  * Schritte während eines Timers nichts, alle anderen ihren Anteil an der Arbeitszeit des Bausteins.
@@ -152,7 +155,7 @@ export function restzeit(schritte, i) {
     if (s.timer) summe += s.timer;
     else if (s.waehrend == null) {
       const ohne = s.b.schritte.filter((x) => !x.timer && x.waehrend == null).length || 1;
-      summe += s.b.arbeit ? Math.min(10, Math.max(1, s.b.arbeit / ohne)) : 2;
+      summe += Math.min(10, Math.max(1, arbeitVon(s.b) / ohne));
     }
   }
   return summe;
