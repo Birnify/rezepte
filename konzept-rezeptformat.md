@@ -47,10 +47,11 @@ Die App skaliert weder Schritttext noch Gefäße. Bei anderer Portionszahl zeigt
 |---|---|---|
 | Ein Schritt = ein Arbeitsgang, Infinitiv am Ende, höchstens zwei Verben | „Tomatenmark zugeben und **2 Minuten** mitrösten." | Rösten samt Tomatenmark in einem Schritt |
 | Reihenfolge Menge – Zutat – Dauer – Stufe | „… **30 Minuten** auf **Stufe 8** rösten." | „auf Stufe 8 30 Minuten rösten" |
-| Ziel ≤ 60 Zeichen (aus 2 m lesbar), Maximum 110; bei „Danach", „Dabei", „Erst", zweitem Satz oder dritter Kommagruppe teilen | „Mehl, **1 Ei** und **1 Eigelb** **8 Minuten** fest kneten." | der Püree-Schritt mit über 300 Zeichen |
+| Ziel ≤ 90 Zeichen, Maximum 160; geteilt wird nur bei einer neuen Handlung, nie zwischen Handlung und dem, was man dafür wissen muss | „Mehl, **1 Ei** und **1 Eigelb** **8 Minuten** fest kneten." | der Püree-Schritt mit über 300 Zeichen |
 | Höchstens 3 fette Stellen: Menge, Zeit, Stufe, Temperatur | „**50 g** Butter auf **Stufe 5** nussig bräunen." | jede Zahl und jede Zutat fett |
 | Menge nur, wenn die Zutat geteilt ist oder das Timing davon abhängt | „**30 g** kalte Butter einschwenken." | sämtliche Füllungszutaten mit Menge |
 | Jeder Hitzeschritt nennt ein Fertig-Zeichen (Farbe, Geruch, Konsistenz, Kerntemperatur) | „bis der Kern **92 °C** hat" | „75 Minuten backen." |
+| Eine Karte enthält alles, was man wissen muss, bevor man handelt: Warnung, Zielzustand, „dabei …", „nicht …", was aufgehoben wird. Das steht im Satz oder im `hinweis` desselben Schritts, nie erst im nächsten | „Bäckchen parieren." mit Hinweis „Abschnitte aufheben, sie kommen in die Sauce" | „Bäckchen parieren." und danach eigener Schritt „Abschnitte nicht wegwerfen." |
 | Sicherheit steht am betroffenen Schritt | „Achtung: Eigelb bleibt roh" | nur in den Notizen |
 
 **Timer:** höchstens einer je Schritt, Wert = Zeit im Text, nur für Warten von 1 bis 120 Minuten; bei Bereichen der untere Wert, Sekunden als Dezimalminute (2 Min. 45 = `2.75`). Längeres Kühlen gehört in `vorab` und `hinweis`. „Je Seite 2 Minuten" bekommt `timer: 2`, nicht 4.
@@ -74,7 +75,7 @@ Die App skaliert weder Schritttext noch Gefäße. Bei anderer Portionszahl zeigt
 |---|---|---|
 | Zutat `vorbereitung` („sehr fein gerieben", „Abrieb und Saft") | Einkauf fasst sauber zusammen, Mise en place bleibt vollständig | zweite Zeile in Baustein und Bereitstellen |
 | Zutat `skalierung`: `"fest"` oder `"ganz"` (ohne: proportional) | keine halben Eier oder Schoten | wirkt auf Zutaten und Einkauf |
-| Schritt `hinweis` ≤ 40 Zeichen | Sinneszeichen oder „Achtung: …", ohne den Satz zu verlängern | klein unter dem Kochsatz |
+| Schritt `hinweis` ≤ 90 Zeichen | Sinneszeichen, Warnung oder was aufgehoben wird, ohne den Satz zu verlängern | unter dem Kochsatz |
 | Baustein `arbeit` (Minuten) | Arbeitslast je Tag berechenbar (im Konzept §17 gefordert, im Format bisher ohne Feld) | Plan: „ca. 80 Min. Arbeit" |
 | Baustein `geraete` | nur die Geräte der heutigen Sitzung | Bereitstellen |
 
@@ -90,7 +91,7 @@ Die App skaliert weder Schritttext noch Gefäße. Bei anderer Portionszahl zeigt
 - [ ] Nur erlaubte Einheiten, `menge` Zahl oder `null` (A)
 - [ ] Gleiche Ware: gleicher Name, Einheit, Vorrat-Kennzeichen (A)
 - [ ] `skalierung` bei Lorbeer, Schoten, Eiern, Kapseln geprüft
-- [ ] Schritte ≤ 110 Zeichen (A: Warnung ab 111, Fehler ab 121), möglichst ≤ 60
+- [ ] Schritte ≤ 160 Zeichen (A: Warnung ab 161), möglichst ≤ 90; kein Schritt, der nur den vorigen ergänzt
 - [ ] Höchstens 3 fette Stellen; Dauer vor Stufe (A)
 - [ ] `timer` passt zur Zeit im Text, ≤ 120; `waehrend` zeigt zurück auf einen Timer-Schritt (A)
 - [ ] Jeder Hitzeschritt hat ein Fertig-Zeichen; Rohei, Kerntemperatur, Druck am Schritt

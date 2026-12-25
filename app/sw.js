@@ -1,7 +1,7 @@
 // App-Hülle: aus dem Zwischenspeicher, im Hintergrund erneuern.
 // daten.json und Bilder: Netz zuerst, sonst Zwischenspeicher.
-const HUELLE = 'rezepte-huelle-v5';
-const INHALT = 'rezepte-inhalt-v5';
+const HUELLE = 'rezepte-huelle-v6';
+const INHALT = 'rezepte-inhalt-v6';
 const DATEIEN = [
   './', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest',
   'js/helfer.js', 'js/icons.js', 'js/zustand.js', 'js/modell.js', 'js/ui.js', 'js/timer.js',

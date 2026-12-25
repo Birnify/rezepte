@@ -3,7 +3,7 @@ import { esc, fett, mengeText, zutatMenge, minutenText } from '../helfer.js';
 import { kreuz, liste as listeSymbol, uhr } from '../icons.js';
 import { z, speichern } from '../zustand.js';
 import { rezept, faellig, faktor, erledigt, geplant, terminFuer, tagVon, tageText, kochSchritte, restzeit } from '../modell.js';
-import { punkt, band, hakenZeile, zutatZeile, mengenHinweis } from '../ui.js';
+import { punkt, band, hakenZeile, zutatZeile, mengenHinweis, neuZeichnen } from '../ui.js';
 import * as timer from '../timer.js';
 
 // Eine Größe für alle Schritte; nur wenn der Text nicht passt, eine Stufe kleiner.
@@ -88,6 +88,38 @@ export function passeSchriftAn() {
   flaeche.classList.add('rollt');
 }
 
+/** Fortschrittsbalken ziehen: zeigt beim Ziehen den Schritt unter dem Finger, beim Loslassen wird dorthin gesprungen. */
+function balkenZiehen(heutige, s) {
+  const balken = document.getElementById('fortschritt');
+  if (!balken) return;
+  const n = heutige.length;
+  let ziel = null;
+  const zeige = (e) => {
+    const r = balken.getBoundingClientRect();
+    ziel = Math.min(n - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * n)));
+    balken.firstElementChild.style.width = `${((ziel + 1) / n) * 100}%`;
+    document.getElementById('kochzahl').textContent = `Schritt ${ziel + 1} von ${n}`;
+    document.getElementById('kochname').textContent = heutige[ziel].b.name;
+    document.getElementById('satz').innerHTML = fett(heutige[ziel].text);
+    passeSchriftAn();
+  };
+  const springe = () => {
+    if (ziel == null) return;
+    s.i = ziel; ziel = null; zutatenOffen = false;
+    speichern(); neuZeichnen();
+  };
+  balken.addEventListener('pointerdown', (e) => { balken.setPointerCapture(e.pointerId); balken.classList.add('zieht'); zeige(e); });
+  balken.addEventListener('pointermove', (e) => { if (ziel != null) zeige(e); });
+  balken.addEventListener('pointerup', springe);
+  balken.addEventListener('pointercancel', springe);
+  balken.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!d) return;
+    ziel = Math.min(n - 1, Math.max(0, s.i + d));
+    springe();
+  });
+}
+
 export const kochen = {
   zeichne(id) {
     const r = rezept(id);
@@ -117,8 +149,8 @@ export const kochen = {
       html: `<div class="kochmodus">
         <div class="kochkopf">${schliessen(r)}<button type="button" class="rund" data-aktion="zutaten" aria-label="Zutaten für ${esc(b.name)}" aria-expanded="${zutatenOffen}">${listeSymbol}</button></div>
         <div class="kochinhalt">
-          <div class="titelzeile">${punkt(b, 56)}<div class="spalte"><b class="kochname">${esc(b.name)}</b><span>Schritt ${s.i + 1} von ${n}</span></div></div>
-          <div class="fortschritt" role="img" aria-label="Fortschritt: ${s.i + 1} von ${n}"><div style="width:${Math.round(((s.i + 1) / n) * 100)}%"></div></div>
+          <div class="titelzeile">${punkt(b, 56)}<div class="spalte"><b class="kochname" id="kochname">${esc(b.name)}</b><span id="kochzahl">Schritt ${s.i + 1} von ${n}</span></div></div>
+          <div class="fortschritt" id="fortschritt" role="slider" tabindex="0" aria-label="Schritt" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${s.i + 1}"><div style="width:${Math.round(((s.i + 1) / n) * 100)}%"></div></div>
           <p class="restzeit"><span>noch ca. ${restText}</span><span>fertig gegen ${fertigUm}</span></p>
           ${bezug ? `<p class="etikett">solange: ${esc(bezug.b.name)}</p>` : ''}
           ${mengenHinweis(r, f)}
@@ -149,7 +181,7 @@ export const kochen = {
           s.i += 1; speichern(); return true;
         }
       },
-      danach: () => { passeSchriftAn(); document.fonts?.ready.then(passeSchriftAn); }
+      danach: () => { passeSchriftAn(); document.fonts?.ready.then(passeSchriftAn); balkenZiehen(heutige, s); }
     };
   },
   verlassen() {
