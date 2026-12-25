@@ -4,7 +4,6 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (z) => ({ '&': '&a
 export const fett = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
 const TAGE = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];
-export const TAGE_LANG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 const zwei = (n) => String(n).padStart(2, '0');
 
 export const isoTag = (d) => `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}`;
@@ -12,6 +11,7 @@ export const heute = () => isoTag(new Date());
 export const alsDatum = (iso) => { const [j, m, t] = iso.split('-').map(Number); return new Date(j, m - 1, t); };
 export const tagMinus = (iso, n) => { const d = alsDatum(iso); d.setDate(d.getDate() - n); return isoTag(d); };
 export const tagKurz = (iso) => { const d = alsDatum(iso); return `${TAGE[d.getDay()]}, ${d.getDate()}.${d.getMonth() + 1}.`; };
+export const wochentag = (iso) => TAGE[alsDatum(iso).getDay()].slice(0, 2);
 export const uhrMinus = (zeit, minuten) => {
   const [h, m] = zeit.split(':').map(Number);
   const x = (((h * 60 + m - minuten) % 1440) + 1440) % 1440;

@@ -2,11 +2,12 @@
 import { esc, fett, mengeText, zutatMenge, minutenText } from '../helfer.js';
 import { kreuz, liste as listeSymbol, uhr } from '../icons.js';
 import { z, speichern } from '../zustand.js';
-import { rezept, faellig, faktor, erledigt, geplant, terminFuer, tagVon, tageText, kochSchritte } from '../modell.js';
+import { rezept, faellig, faktor, erledigt, geplant, terminFuer, tagVon, tageText, kochSchritte, restzeit } from '../modell.js';
 import { punkt, band, hakenZeile, zutatZeile, mengenHinweis } from '../ui.js';
 import * as timer from '../timer.js';
 
-const STUFEN = [56, 48, 40, 34, 30];
+// Eine Größe für alle Schritte; nur wenn der Text nicht passt, eine Stufe kleiner.
+const STUFEN = [34, 30];
 const schliessen = (r) => `<a class="rund" href="#/rezept/${esc(r.id)}" aria-label="Schließen">${kreuz}</a>`;
 
 export const bereit = {
@@ -72,16 +73,13 @@ async function wachhalten() {
 }
 document.addEventListener('visibilitychange', () => { if (wach) wachhalten(); });
 
-/** Größte Stufe, bei der der Satz ohne Überlauf passt. */
+/** Erste Stufe, bei der der Satz ohne Überlauf passt. */
 export function passeSchriftAn() {
   const flaeche = document.getElementById('satzflaeche');
   const satz = document.getElementById('satz');
   if (!flaeche) return;
   flaeche.classList.remove('rollt');
-  // Das längste Wort muss ungetrennt in die Zeile passen (Zeichenbreite vorsichtig 0,62 der Schriftgröße).
-  const laengstes = Math.max(...satz.textContent.split(/\s+/).map((w) => w.length));
   for (const px of STUFEN) {
-    if (px !== STUFEN.at(-1) && laengstes * px * 0.62 > satz.clientWidth) continue;
     satz.style.fontSize = `${px}px`;
     const zuBreit = satz.scrollWidth > satz.clientWidth + 1
       || [...satz.querySelectorAll('strong')].some((s) => s.offsetWidth > satz.clientWidth);
@@ -111,12 +109,17 @@ export const kochen = {
       : null;
     const laeuft = timer.laeuft(r.id, schritt.nr);
     const letzter = s.i === n - 1;
+    // Richtwert: auf 5 Minuten gerundet, dazu die Uhrzeit, zu der alles fertig wäre.
+    const rest = Math.max(5, Math.round(restzeit(heutige, s.i) / 5) * 5);
+    const restText = rest < 60 ? `${rest} Min.` : `${Math.floor(rest / 60)} Std.${rest % 60 ? ` ${rest % 60} Min.` : ''}`;
+    const fertigUm = new Date(Date.now() + rest * 60000).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
     return {
       html: `<div class="kochmodus">
         <div class="kochkopf">${schliessen(r)}<button type="button" class="rund" data-aktion="zutaten" aria-label="Zutaten für ${esc(b.name)}" aria-expanded="${zutatenOffen}">${listeSymbol}</button></div>
         <div class="kochinhalt">
           <div class="titelzeile">${punkt(b, 56)}<div class="spalte"><b class="kochname">${esc(b.name)}</b><span>Schritt ${s.i + 1} von ${n}</span></div></div>
           <div class="fortschritt" role="img" aria-label="Fortschritt: ${s.i + 1} von ${n}"><div style="width:${Math.round(((s.i + 1) / n) * 100)}%"></div></div>
+          <p class="restzeit"><span>noch ca. ${restText}</span><span>fertig gegen ${fertigUm}</span></p>
           ${bezug ? `<p class="etikett">solange: ${esc(bezug.b.name)}</p>` : ''}
           ${mengenHinweis(r, f)}
           <div id="satzflaeche" class="satzflaeche"><p id="satz" lang="de">${fett(schritt.text)}</p>${schritt.hinweis ? `<p class="kochhinweis" lang="de">${esc(schritt.hinweis)}</p>` : ''}</div>

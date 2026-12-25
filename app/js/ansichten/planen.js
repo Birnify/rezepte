@@ -1,74 +1,360 @@
-// Plan und Einkauf
-import { esc, dauer, tagKurz, tagMinus, uhrMinus, mengeText, heute, TAGE_LANG, alsDatum } from '../helfer.js';
-import { pfeilRechts } from '../icons.js';
+// Plan, Gericht im Plan und Einkauf
+import { esc, tagKurz, tagMinus, uhrMinus, mengeText, heute, alsDatum, wochentag } from '../helfer.js';
 import { z, speichern, einkaufStand } from '../zustand.js';
-import { daten, rezept, baustein, termin, setzeTermin, erledigt, geplant, portionen, tagVon, einkaufsListe, gewaehlt, zukaufGewaehlt } from '../modell.js';
-import { punkt, band, reiter, zurueckKnopf, hakenZeile, hinweis, pfeil } from '../ui.js';
+import {
+  rezept, baustein, planListe, planEintrag, terminFuer, termin, setzeTermin, setzeTag, ausDemPlan, zurueckInDenPlan, hakeAb,
+  erledigt, geplant, portionen, tagVon, vorschlagTag, einkaufsListe, gewaehlt, zukaufGewaehlt
+} from '../modell.js';
+import { punkt, foto, pfeil, band, reiter, zurueckKnopf, hakenZeile, hakenKnopf, hinweis, neuZeichnen } from '../ui.js';
+import { haken } from '../icons.js';
 
-let terminOffen = false;
-let vorratOffen = false;
+const kurz = (r) => r.kurztitel || r.titel;
+const gerichte = (n) => (n === 1 ? '1 Gericht' : `${n} Gerichte`);
+const tagPlus = (iso, n) => tagMinus(iso, -n);
+const vierzehnTage = () => Array.from({ length: 14 }, (_, i) => tagPlus(heute(), i));
+
+/** Alle geplanten Bausteine aller Gerichte mit Termin, je mit ihrem Tag. */
+const posten = () => planListe().filter((e) => e.datum).flatMap((e) => {
+  const r = rezept(e.rezept);
+  return geplant(r).map((b) => ({ e, r, b, tag: tagVon(e, b), fertig: erledigt(r, b) }));
+});
+const arbeit = (liste) => liste.reduce((n, p) => n + (p.b.arbeit || 0), 0);
+
+// ---------- Blatt von unten: „Essen am" und „… machen am" ----------
+
+let blatt = null;
+const rollstand = { woche: 0, reihe: 0, bogen: 0 };
+
+/** Vor dem Neuzeichnen die Wischpositionen merken (das alte DOM steht noch). */
+function merkeRollstand() {
+  const woche = document.querySelector('.woche');
+  const reihe = document.querySelector('.tagreihe');
+  const bogen = document.querySelector('.bogen');
+  if (woche) rollstand.woche = woche.scrollLeft;
+  if (reihe) rollstand.reihe = reihe.scrollLeft;
+  if (bogen) rollstand.bogen = bogen.scrollTop;
+}
+function stelleRollstandHer() {
+  for (const [name, klasse, seite] of [['woche', '.woche', 'scrollLeft'], ['reihe', '.tagreihe', 'scrollLeft'], ['bogen', '.bogen', 'scrollTop']]) {
+    const el = document.querySelector(klasse);
+    if (el) el[seite] = rollstand[name];
+  }
+}
+
+function oeffneTermin(ids, mitListe, vorgabe) {
+  const e = mitListe ? null : planEintrag(rezept(ids[0]));
+  blatt = {
+    art: 'termin', ids, mitListe, an: new Set(ids),
+    datum: e?.datum >= heute() ? e.datum : vorgabe,
+    zeit: e?.zeit || '19:00',
+    entfernbar: !!e?.datum
+  };
+  rollstand.reihe = 0;
+  rollstand.bogen = 0;
+}
+
+const tagKnopf = (iso, an, aktion, inhalt = '') => `<button type="button" class="tag" data-aktion="${aktion}" data-key="${iso}" aria-pressed="${an}" aria-label="${tagKurz(iso)}">
+  <span class="klein">${wochentag(iso)}</span><b>${alsDatum(iso).getDate()}</b>${inhalt}</button>`;
+
+const bogen = (name, inhalt) => `<div class="abdeckung" data-aktion="blattZu"></div>
+  <div class="bogen" role="dialog" aria-modal="true" aria-label="${esc(name)}"><span class="griff" aria-hidden="true"></span>${inhalt}</div>`;
+
+function vorbereitungsSatz() {
+  const tage = new Set();
+  for (const id of blatt.an) {
+    for (const b of geplant(rezept(id))) {
+      const tag = tagMinus(blatt.datum, b.vorab?.tage || 0);
+      if (tag !== blatt.datum && tag >= heute()) tage.add(tag);
+    }
+  }
+  if (!tage.size) return '';
+  const namen = [...tage].sort().map(tagKurz);
+  const text = namen.length === 1 ? namen[0] : `${namen.slice(0, -1).join(', ')} und ${namen.at(-1)}`;
+  return `<p class="neben">Die Vorbereitung verteilt sich als Vorschlag auf ${text} Jeden Teil kannst du danach verschieben.</p>`;
+}
+
+function terminBlatt() {
+  return bogen('Essen am', `<h2>Essen am</h2>
+    <div class="tagreihe">${vierzehnTage().map((iso) => tagKnopf(iso, iso === blatt.datum, 'blattDatum')).join('')}</div>
+    <label class="karte zeile uhrzeit"><span class="zeile-text">Uhrzeit</span><input type="time" data-eingabe="zeit" value="${esc(blatt.zeit)}"></label>
+    ${blatt.mitListe ? `<div class="karte">${blatt.ids.map((id) => hakenZeile({ aktion: 'blattGericht', key: id, an: blatt.an.has(id), name: kurz(rezept(id)) })).join('')}</div>` : ''}
+    ${vorbereitungsSatz()}
+    <button type="button" class="gross-knopf" data-aktion="einplanen">Einplanen</button>
+    ${blatt.entfernbar ? '<button type="button" class="text-knopf" data-aktion="terminWeg">Termin entfernen</button>' : ''}`);
+}
+
+const lagerort = (l) => (l === 'Kühlschrank' || l === 'Tiefkühler' ? ` im ${l}` : l ? ` · ${l}` : '');
+const haelt = (n) => `hält ${n === 1 ? '1 Tag' : `${n} Tage`}`;
+
+function tagBlatt(r, b) {
+  const t = terminFuer(r);
+  const n = b.vorab?.tage || 0;
+  const frueh = tagMinus(t.datum, n);
+  const tage = [];
+  // Liegt das Essen schon zurück, bleibt nur der Esstag wählbar.
+  const ab = frueh > heute() ? frueh : heute();
+  for (let iso = ab < t.datum ? ab : t.datum; iso <= t.datum; iso = tagPlus(iso, 1)) tage.push(iso);
+  const davor = tagMinus(frueh, 1);
+  const andere = posten().filter((p) => !p.fertig && !(p.r.id === r.id && p.b.id === b.id));
+  const unter = (iso) => {
+    const min = arbeit(andere.filter((p) => p.tag === iso));
+    const amTag = r.zeiten?.amTag ? `, vor ${uhrMinus(t.zeit, r.zeiten.amTag)}` : '';
+    return [
+      iso === vorschlagTag(t, b) ? 'Vorschlag' : '',
+      iso === t.datum ? `am Esstag${amTag}` : min ? `dort schon ${min} Min. geplant` : ''
+    ].filter(Boolean).join(' · ');
+  };
+  const titel = `${b.name} machen am`;
+  return bogen(titel, `<div class="titelzeile">${punkt(b)}<div class="spalte"><h2>${esc(titel)}</h2><small>${n ? `${haelt(n)}${esc(lagerort(b.vorab?.lagerung))}` : 'frisch'}</small></div></div>
+    <div class="karte">
+      ${davor >= heute() && davor < t.datum ? `<button type="button" class="zeile gross-zeile tagzeile" disabled><span class="zeile-text"><span>${tagKurz(davor)}</span><small>zu früh, ${n ? `hält nur ${n === 1 ? '1 Tag' : `${n} Tage`}` : 'muss frisch sein'}</small></span></button>` : ''}
+      ${tage.map((iso) => {
+    const an = iso === tagVon(t, b);
+    return `<button type="button" class="zeile gross-zeile tagzeile" data-aktion="tagWahl" data-key="${iso}" aria-pressed="${an}">
+        <span class="zeile-text"><span>${tagKurz(iso)}</span>${unter(iso) ? `<small>${esc(unter(iso))}</small>` : ''}</span>
+        ${an ? `<span class="box an" aria-hidden="true">${haken}</span>` : ''}</button>`;
+  }).join('')}
+    </div>`);
+}
+
+const blattAktionen = {
+  blattZu: () => { blatt = null; return true; },
+  blattDatum: (el) => { blatt.datum = el.dataset.key; return true; },
+  blattGericht: (el) => { if (el.checked) blatt.an.add(el.dataset.key); else blatt.an.delete(el.dataset.key); return true; },
+  einplanen: () => {
+    if (!blatt.an.size) { hinweis('Nichts ausgewählt.'); return false; }
+    setzeTermin([...blatt.an], blatt.datum, blatt.zeit || '19:00');
+    blatt = null;
+    speichern();
+    return true;
+  },
+  terminWeg: () => {
+    setzeTermin(blatt.ids, null);
+    blatt = null;
+    speichern();
+    return true;
+  }
+};
+const blattEingaben = { zeit: (el) => { if (blatt) blatt.zeit = el.value; } };
+
+// ---------- Aus dem Plan nehmen ----------
+
+function entfernen(rid) {
+  const weg = ausDemPlan(rid);
+  if (!weg) return;
+  speichern();
+  hinweis('Aus dem Plan genommen', {
+    knopf: 'Rückgängig',
+    dauer: 5000,
+    tun: () => { zurueckInDenPlan(weg); speichern(); neuZeichnen(); }
+  });
+}
+
+/** Zeile nach links wegwischen; senkrechtes Scrollen bleibt beim Browser (touch-action: pan-y). */
+function wischbar(huelle) {
+  const zeile = huelle.querySelector('.wisch-zeile');
+  let start = null;
+  let quer = false;
+  let gewischt = false;
+  const zurueck = () => {
+    start = null;
+    quer = false;
+    zeile.classList.remove('zieht');
+    zeile.style.transform = '';
+    // Die rote Fläche bleibt, bis die Zeile wieder an ihrem Platz ist.
+    setTimeout(() => { if (!quer) huelle.classList.remove('offen'); }, 200);
+  };
+  huelle.addEventListener('pointerdown', (e) => {
+    gewischt = false;
+    start = e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY } : null;
+  });
+  huelle.addEventListener('pointermove', (e) => {
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    if (!quer) {
+      const dy = e.clientY - start.y;
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      gewischt = true;
+      if (Math.abs(dy) >= Math.abs(dx)) { start = null; return; }
+      quer = true;
+      huelle.setPointerCapture(e.pointerId);
+      huelle.classList.add('offen');
+      zeile.classList.add('zieht');
+    }
+    zeile.style.transform = `translateX(${Math.min(0, dx)}px)`;
+  });
+  huelle.addEventListener('pointerup', (e) => {
+    if (!quer || start.x - e.clientX <= huelle.offsetWidth / 3) return zurueck();
+    start = null;
+    zeile.classList.remove('zieht');
+    zeile.style.transform = 'translateX(-100%)';
+    const fertig = () => { entfernen(huelle.dataset.wisch); neuZeichnen(); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) fertig();
+    else setTimeout(fertig, 200);
+  });
+  huelle.addEventListener('pointercancel', zurueck);
+  // Nach einem Wisch darf der Klick nicht zur Seite des Gerichts führen.
+  huelle.addEventListener('click', (e) => {
+    if (gewischt) e.preventDefault();
+    gewischt = false;
+  });
+}
+
+// ---------- Plan-Seite ----------
+
+let gewaehlterTag = null;
+const tagGewaehlt = () => (gewaehlterTag > heute() ? gewaehlterTag : heute());
+
+function wochenLeiste(alle, datiert) {
+  return `<div class="karte"><div class="woche">${vierzehnTage().map((iso) => {
+    const min = arbeit(alle.filter((p) => p.tag === iso && !p.fertig));
+    const zeichen = datiert.some((e) => e.datum === iso)
+      ? '<i class="esstag"></i>'
+      : min ? `<i class="balken" style="width:${Math.min(32, Math.max(6, Math.round(min / 3)))}px"></i>` : '';
+    return tagKnopf(iso, iso === tagGewaehlt(), 'tagAnsehen', `<span class="zeichen">${zeichen}</span>`);
+  }).join('')}</div></div>`;
+}
+
+function tagesKarte(alle) {
+  const tag = tagGewaehlt();
+  const istHeute = tag === heute();
+  const liste = [
+    ...(istHeute ? alle.filter((p) => p.tag < tag && !p.fertig).sort((a, b) => a.tag.localeCompare(b.tag)).map((p) => ({ ...p, alt: true })) : []),
+    ...alle.filter((p) => p.tag === tag)
+  ];
+  const min = arbeit(liste.filter((p) => !p.fertig));
+  return `<div class="karte"><div class="kartenkopf"><h2>${istHeute ? 'Heute' : tagKurz(tag)}</h2>${min ? `<span class="neben">ca. ${min} Min. Arbeit</span>` : ''}</div>
+    ${liste.length ? liste.map(({ r, b, alt, fertig }) => `<div class="zeile gross-zeile">
+      <a class="zeile-ziel" href="#/rezept/${esc(r.id)}/${esc(b.id)}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${alt ? 'überfällig · ' : ''}${esc(kurz(r))}${b.arbeit ? ` · ${b.arbeit} Min.` : ''}</small></span></a>
+      ${hakenKnopf({ aktion: 'fertig', key: `${r.id}/${b.id}`, an: fertig, label: `${b.name} fertig` })}</div>`).join('') : '<div class="zeile neben">Nichts zu tun.</div>'}
+  </div>`;
+}
+
+/** Was bei einem Gericht als Nächstes dran ist. */
+function naechstes(e, r) {
+  const alle = geplant(r);
+  const offen = alle.filter((b) => !erledigt(r, b));
+  if (!offen.length) return 'alles erledigt';
+  if (alle.every((b) => tagVon(e, b) === e.datum)) return 'alles am Tag';
+  const tag = offen.map((b) => tagVon(e, b)).sort()[0];
+  const wann = tag < heute() ? 'überfällig' : tag === heute() ? 'heute' : tag === tagPlus(heute(), 1) ? 'morgen' : tagKurz(tag);
+  return `${wann}: ${offen.filter((b) => tagVon(e, b) === tag).map((b) => b.name).join(', ')}`;
+}
+
+function gerichtZeile(e) {
+  const r = rezept(e.rezept);
+  const alle = geplant(r);
+  return `<div class="wisch" data-wisch="${esc(r.id)}"><span class="wisch-flaeche" aria-hidden="true">Entfernen</span>
+    <a class="zeile gross-zeile wisch-zeile" href="#/plan/${esc(r.id)}" draggable="false">
+      ${foto(r, 'zeilenbild', 'width="48" height="48" draggable="false"')}
+      <span class="zeile-text"><b class="kurz">${esc(kurz(r))}</b><small class="kurz">${e.datum ? esc(naechstes(e, r)) : 'Termin setzen'}</small></span>
+      ${e.datum ? `<small>${alle.filter((b) => erledigt(r, b)).length} von ${alle.length}</small>` : ''}
+      ${pfeil}</a></div>`;
+}
 
 export const plan = {
   zeichne() {
-    const t = termin();
-    const r = t && rezept(t.rezept);
-    // Das Rezept kommt von der Rezeptseite („Planen"), nicht aus einer Auswahlliste.
-    const wahl = rezept(z.planRezept) || r;
-    const offen = terminOffen || !t || (wahl && wahl !== r);
-    const formular = !wahl ? `<div class="karte termin-formular"><p class="leer">Öffne ein Rezept und tippe unten auf „Planen".</p><a class="zeile" href="#/">Zu den Rezepten</a></div>` : `<div class="karte termin-formular">
-      <label><span>Rezept</span><b>${esc(wahl.kurztitel || wahl.titel)}</b><input type="hidden" name="rezept" value="${esc(wahl.id)}"></label>
-      <label><span>Datum</span><input type="date" data-wahl="termin" name="datum" value="${wahl === r ? t?.datum || '' : ''}" min="${heute()}"></label>
-      <label><span>Uhrzeit</span><input type="time" data-wahl="termin" name="zeit" value="${t?.zeit || '19:00'}"></label>
-    </div>`;
-
-    let tage = '';
-    if (r) {
-      const gruppen = new Map();
-      for (const b of geplant(r)) {
-        const tag = tagVon(t, b);
-        if (!gruppen.has(tag)) gruppen.set(tag, []);
-        gruppen.get(tag).push(b);
-      }
-      tage = [...gruppen.keys()].sort().map((tag) => {
-        const arbeit = gruppen.get(tag).reduce((n, b) => n + (b.arbeit || 0), 0);
-        // Am Essenstag zählt die Startzeit (wie im Entwurf), sonst die Arbeitsminuten.
-        const rechts = tag === t.datum && r.zeiten?.amTag ? `um ${uhrMinus(t.zeit, r.zeiten.amTag)} anfangen` : arbeit ? `ca. ${arbeit} Min. Arbeit` : '';
-        return `<div class="karte"><div class="kartenkopf"><h2>${tagKurz(tag)}</h2><span class="neben">${rechts}</span></div>
-          ${gruppen.get(tag).map((b) => hakenZeile({
-    aktion: 'fertig', key: b.id, an: erledigt(r, b), name: b.name,
-    unter: b.vorab?.hinweis || b.vorab?.lagerung || b.vorab?.text, vor: punkt(b), klasse: 'haken-rechts gross-zeile', label: `${b.name} fertig`
-  })).join('')}</div>`;
-      }).join('');
-    }
+    merkeRollstand();
+    const liste = planListe();
+    const datiert = liste.filter((e) => e.datum).sort((a, b) => `${a.datum} ${a.zeit}`.localeCompare(`${b.datum} ${b.zeit}`));
+    const offen = liste.filter((e) => !e.datum);
+    const alle = posten();
+    const inhalt = !liste.length
+      ? `<div class="karte"><p class="leer">Noch nichts geplant. Öffne ein Rezept und tippe auf „Planen".</p><a class="zeile" href="#/"><span class="zeile-text">Zu den Rezepten</span>${pfeil}</a></div>`
+      : `${wochenLeiste(alle, datiert)}
+        ${tagesKarte(alle)}
+        ${[...new Set(datiert.map((e) => e.datum))].map((datum) => {
+    const amTag = datiert.filter((e) => e.datum === datum);
+    return `<div class="abschnitt"><h2>${tagKurz(datum)}</h2><span class="neben">Essen um ${esc(amTag[0].zeit)}</span></div>
+          <div class="karte">${amTag.map(gerichtZeile).join('')}</div>`;
+  }).join('')}
+        ${offen.length ? `<div class="abschnitt"><h2>Noch ohne Termin</h2><span class="neben">${gerichte(offen.length)}</span></div>
+          <div class="karte">${offen.map(gerichtZeile).join('')}</div>
+          <button type="button" class="gross-knopf" data-aktion="terminAlle">Termin setzen</button>
+          ${datiert.length ? '' : '<p class="neben">Ohne Termin bleiben die Gerichte hier liegen, bis du sie einplanst oder herausnimmst.</p>'}` : ''}`;
 
     return {
       html: `<div class="seite">
-        <div class="kopftext"><h1>Plan</h1><p class="neben">${r ? `${esc(r.kurztitel || r.titel)} · ${portionen(r)} Portionen` : 'Wann wird gegessen?'}</p></div>
-        <button type="button" class="termin-knopf" data-aktion="terminAuf" aria-expanded="${offen}"><span>Essen am</span><b>${t ? `${tagKurz(t.datum)} · ${t.zeit}` : 'wählen'}</b><span class="pfeil">${pfeilRechts}</span></button>
-        ${offen ? formular : ''}
-        ${tage}
+        <div class="planskopf"><h1>Plan</h1><a class="pille" href="#/">+ Rezept</a></div>
+        ${inhalt}
       </div>`,
       leiste: reiter('plan'),
+      blatt: blatt?.art === 'termin' ? terminBlatt() : '',
       aktionen: {
-        terminAuf: () => { terminOffen = !offen; return true; },
-        fertig: (el) => { (z.erledigt[r.id] ||= {})[el.dataset.key] = el.checked; speichern(); return true; }
-      },
-      wahlen: {
-        termin: () => {
-          const wert = (n) => document.querySelector(`.termin-formular [name="${n}"]`).value;
-          const datum = wert('datum');
-          // Formular offen halten, damit Rezept und Uhrzeit noch geändert werden können
-          terminOffen = true;
-          setzeTermin(datum ? { rezept: wert('rezept'), datum, zeit: wert('zeit') || '19:00' } : null);
-          if (datum) z.planRezept = null;
+        ...blattAktionen,
+        tagAnsehen: (el) => { gewaehlterTag = el.dataset.key; return true; },
+        terminAlle: () => { oeffneTermin(offen.map((e) => e.rezept), true, tagGewaehlt()); return true; },
+        fertig: (el) => {
+          const [rid, bid] = el.dataset.key.split('/');
+          hakeAb(rezept(rid), bid, el.checked);
           speichern();
           return true;
         }
+      },
+      danach: () => {
+        stelleRollstandHer();
+        document.querySelectorAll('.wisch').forEach(wischbar);
       }
     };
   },
-  verlassen: () => { terminOffen = false; }
+  eingaben: blattEingaben,
+  verlassen: () => { blatt = null; }
 };
+
+// ---------- Ein Gericht im Plan ----------
+
+export const gericht = {
+  zeichne(id) {
+    merkeRollstand();
+    const r = rezept(id);
+    const t = terminFuer(r);
+    const n = portionen(r);
+    const liste = [...geplant(r)].sort(t
+      ? (a, b) => tagVon(t, a).localeCompare(tagVon(t, b))
+      : (a, b) => (b.vorab?.tage || 0) - (a.vorab?.tage || 0));
+    const offenerBaustein = blatt?.art === 'tag' && t ? baustein(r, blatt.baustein) : null;
+
+    return {
+      html: `<div class="kopfzeile">${zurueckKnopf('#/plan', 'Zurück zum Plan')}<b>Plan</b></div>
+      <div class="seite eng">
+        <a class="karte zeile gross-zeile" href="#/rezept/${esc(r.id)}">
+          ${foto(r, 'zeilenbild', 'width="48" height="48"')}
+          <span class="zeile-text"><b>${esc(kurz(r))}</b><small>${t ? `${tagKurz(t.datum)} · ${esc(t.zeit)} · ${n === 1 ? '1 Portion' : `${n} Portionen`}` : 'Noch ohne Termin'}</small></span>
+          ${pfeil}</a>
+        <div class="karte">${liste.map((b) => {
+    const tage = b.vorab?.tage || 0;
+    return `<div class="zeile gross-zeile">
+          <a class="zeile-ziel" href="#/rezept/${esc(r.id)}/${esc(b.id)}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${tage ? haelt(tage) : 'frisch'}${b.arbeit ? ` · ${b.arbeit} Min.` : ''}</small></span></a>
+          ${t ? `<button type="button" class="rund klein" data-aktion="tagBlatt" data-key="${esc(b.id)}" aria-label="${esc(b.name)}: Tag ändern, jetzt ${tagKurz(tagVon(t, b))}">${wochentag(tagVon(t, b))}</button>` : ''}
+          ${hakenKnopf({ aktion: 'fertig', key: b.id, an: erledigt(r, b), label: `${b.name} fertig` })}</div>`;
+  }).join('')}</div>
+        <button type="button" class="text-knopf" data-aktion="herausnehmen">Aus dem Plan nehmen</button>
+      </div>`,
+      leiste: band([
+        { text: 'Einkauf', symbol: 'einkauf', href: '#/einkauf', aktion: 'einkaufFuer' },
+        { text: 'Termin', symbol: 'plan', aktion: 'terminBlatt' },
+        { text: 'Kochen', symbol: 'kochen', href: `#/bereit/${r.id}`, haupt: true }
+      ]),
+      blatt: offenerBaustein ? tagBlatt(r, offenerBaustein) : blatt?.art === 'termin' ? terminBlatt() : '',
+      aktionen: {
+        ...blattAktionen,
+        einkaufFuer: () => { z.einkaufRezept = r.id; speichern(); },
+        terminBlatt: () => { oeffneTermin([r.id], false, heute()); return true; },
+        tagBlatt: (el) => { blatt = { art: 'tag', baustein: el.dataset.key }; rollstand.bogen = 0; return true; },
+        tagWahl: (el) => { setzeTag(r, baustein(r, blatt.baustein), el.dataset.key); blatt = null; speichern(); return true; },
+        fertig: (el) => { hakeAb(r, el.dataset.key, el.checked); speichern(); return true; },
+        herausnehmen: () => { entfernen(r.id); location.hash = '#/plan'; }
+      },
+      danach: stelleRollstandHer
+    };
+  },
+  eingaben: blattEingaben,
+  verlassen: () => { blatt = null; }
+};
+
+// ---------- Einkauf ----------
+
+let vorratOffen = false;
 
 const einkaufRezept = () => rezept(z.einkaufRezept) || (termin() && rezept(termin().rezept));
 
@@ -90,7 +376,7 @@ export const einkauf = {
         leiste: reiter('einkauf')
       };
     }
-    const t = termin()?.rezept === r.id ? termin() : null;
+    const t = terminFuer(r);
     const { kaufen, vorrat } = einkaufsListe(r);
     const anzahl = kaufen.filter((x) => gewaehlt(r.id, x.key, false)).length;
     const zeile = (x, ausVorrat) => hakenZeile({

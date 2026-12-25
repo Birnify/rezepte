@@ -1,9 +1,9 @@
-import { daten, rezept, baustein } from './js/modell.js';
+import { daten, rezept, baustein, planEintrag } from './js/modell.js';
 import { z, speichern } from './js/zustand.js';
 import { ersatz, hinweis } from './js/ui.js';
 import * as timer from './js/timer.js';
 import { uebersicht, rezeptSeite, bausteinSeite } from './js/ansichten/rezepte.js';
-import { plan, einkauf } from './js/ansichten/planen.js';
+import { plan, gericht, einkauf } from './js/ansichten/planen.js';
 import { bereit, kochen, springeZu, passeSchriftAn } from './js/ansichten/kochen.js';
 
 const el = (id) => document.getElementById(id);
@@ -13,7 +13,7 @@ let bild = null;
 
 function finde(hash) {
   const [a, b, c] = hash.replace(/^#\/?/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
-  if (a === 'plan') return [plan, []];
+  if (a === 'plan') return rezept(b) && planEintrag(rezept(b)) ? [gericht, [b]] : [plan, []];
   if (a === 'einkauf') return [einkauf, []];
   if (a === 'rezept' && rezept(b)) {
     return c && baustein(rezept(b), c) ? [bausteinSeite, [b, c]] : [rezeptSeite, [b]];
@@ -80,7 +80,7 @@ document.addEventListener('error', (e) => {
 }, true);
 window.addEventListener('resize', passeSchriftAn);
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') document.querySelector('.zutatenblatt [data-aktion="zutaten"]')?.click();
+  if (e.key === 'Escape') document.querySelector('.abdeckung')?.click();
 });
 
 async function start() {
@@ -94,6 +94,7 @@ async function start() {
     return;
   }
   window.addEventListener('hashchange', zeichne);
+  window.addEventListener('neuzeichnen', zeichne);
   zeichne();
   timer.takt(() => { if (ansicht === kochen) zeichne(); });
 }

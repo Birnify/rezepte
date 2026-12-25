@@ -121,18 +121,55 @@ summary ~ .zeile { border-top: 1px solid var(--linie); }
 .nr { flex: none; min-width: 20px; color: var(--neben); }
 
 /* Plan */
-.termin-knopf { min-height: 52px; border-radius: var(--radius); background: #FFFFFF; padding: 0 16px; display: flex; align-items: center; gap: 12px; text-align: left; }
-.termin-knopf > span:first-child { flex: 1; }
-.termin-knopf[aria-expanded="true"] .pfeil { transform: rotate(90deg); }
-.termin-formular label { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 4px 16px; }
-.termin-formular label + label { border-top: 1px solid var(--linie); }
-.termin-formular input, .termin-formular select { min-height: 44px; min-width: 0; max-width: 70%; border: 0; border-radius: 16px; background: var(--flaeche); padding: 0 12px; }
+.planskopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pille { min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--flaeche); display: flex; align-items: center; font-weight: 600; }
+.woche, .tagreihe { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.woche::-webkit-scrollbar, .tagreihe::-webkit-scrollbar { display: none; }
+.woche { margin: 6px; }
+.tagreihe { gap: 4px; }
+/* sieben Tage sichtbar, der Rest zum Wischen */
+.tag { flex: 0 0 calc((100% - 12px) / 7); min-height: 72px; padding: 8px 0; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.tagreihe .tag { flex-basis: calc((100% - 24px) / 7); min-height: 64px; background: #FFFFFF; }
+.tag .klein { color: inherit; }
+.tag[aria-pressed="true"], .tagreihe .tag[aria-pressed="true"] { background: var(--schrift); color: #FFFFFF; }
+.tag:focus-visible { outline-offset: -4px; outline-color: #8A8A85; }
+.zeichen { height: 8px; display: flex; align-items: center; }
+.balken { height: 4px; border-radius: 2px; background: currentColor; opacity: .55; }
+.esstag { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.abschnitt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 4px 0; }
+.zeile-ziel { flex: 1; min-width: 0; min-height: 52px; align-self: stretch; display: flex; align-items: center; gap: 14px; }
+.haken-knopf { flex: none; position: relative; width: 44px; height: 44px; margin-right: -8px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.rund.klein { font-size: 14px; font-weight: 600; }
+.zeilenbild { flex: none; width: 48px; height: 48px; border-radius: 14px; object-fit: cover; }
+.wisch { position: relative; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.wisch + .wisch { border-top: 1px solid var(--linie); }
+.wisch-flaeche { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 16px; background: #B3261E; color: #FFFFFF; font-weight: 600; visibility: hidden; }
+.wisch.offen .wisch-flaeche { visibility: visible; }
+.wisch-zeile { background: #FFFFFF; touch-action: pan-y; transition: transform .2s; }
+.wisch-zeile.zieht { transition: none; }
+.wisch-zeile:focus-visible { outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .wisch-zeile { transition: none; } }
+.gross-knopf { flex: none; width: 100%; min-height: 52px; border-radius: 26px; background: var(--flaeche); font-weight: 600; }
+.text-knopf { flex: none; align-self: center; min-height: 44px; padding: 0 16px; text-decoration: underline; }
+
+/* Blatt von unten */
+.bogen { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 480px; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 12px 16px var(--unten); background: var(--grund); border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -8px 32px rgba(0,0,0,.18); }
+.bogen > * { flex: none; }
+.griff { align-self: center; width: 36px; height: 5px; border-radius: 3px; background: rgba(17,17,17,.2); }
+.uhrzeit input { min-height: 44px; border: 0; border-radius: 16px; background: var(--flaeche); padding: 0 12px; font-weight: 600; }
+.tagzeile { width: 100%; text-align: left; }
+.tagzeile[aria-pressed="true"] .zeile-text > span { font-weight: 600; }
+.tagzeile:disabled { color: var(--neben); cursor: default; }
+.tagzeile:focus-visible { outline-offset: -4px; }
+.box.an { border: 0; background: var(--schrift); }
+.box.an svg { visibility: visible; }
 
 /* Menüband */
 .band, .timerleiste { position: fixed; left: 0; right: 0; margin: 0 auto; width: calc(min(100%, 480px) - 24px); }
 .band { bottom: var(--unten); z-index: 3; padding: 6px; border-radius: 32px; display: flex; gap: 4px; background: rgba(250,250,247,.75); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,.6); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
-.band-knopf { flex: 1; min-height: 52px; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 400; }
+.band-knopf { position: relative; flex: 1; min-height: 52px; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 400; }
 .band-knopf.haupt { font-weight: 600; background: var(--flaeche); }
+.anzahl { position: absolute; top: 3px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--schrift); color: #FFFFFF; font-size: 14px; font-weight: 600; line-height: 18px; text-align: center; }
 
 /* Timer */
 .timerleiste { bottom: calc(var(--unten) + 76px); z-index: 2; display: flex; flex-direction: column; gap: 8px; }
@@ -152,10 +189,11 @@ body[data-ansicht="kochen"] .ansicht { padding-bottom: 0; }
 .fortschritt div { height: 4px; border-radius: 2px; background: var(--schrift); }
 .etikett { align-self: flex-start; padding: 6px 14px; border-radius: var(--radius); background: var(--flaeche); color: var(--neben); }
 .kochmodus, .kochmodus .neben { font-size: 20px; }
+.kochmodus .restzeit { display: flex; justify-content: space-between; gap: 12px; margin-top: -8px; font-size: 17px; color: var(--neben); }
 .kochhinweis { margin-top: 16px; color: var(--neben); }
 .satzflaeche { flex: 1; min-height: 0; overflow: hidden; }
 .satzflaeche.rollt { overflow-y: auto; }
-#satz { font-size: 48px; line-height: 1.15; hyphens: auto; -webkit-hyphens: auto; text-wrap: balance; overflow-wrap: break-word; }
+#satz { font-size: 34px; line-height: 1.2; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
 #satz strong { white-space: nowrap; }
 .timerknopf { flex: none; align-self: center; min-height: 52px; padding: 0 24px; border-radius: 26px; background: rgba(17,17,17,.08); font-weight: 600; display: flex; align-items: center; gap: 10px; }
 .abdeckung { position: fixed; inset: 0; z-index: 4; background: rgba(17,17,17,.4); }
@@ -164,3 +202,5 @@ body[data-ansicht="kochen"] .ansicht { padding-bottom: 0; }
 
 .hinweis { position: fixed; z-index: 6; left: 16px; right: 16px; top: calc(16px + var(--oben)); margin: 0 auto; max-width: 448px; padding: 14px 16px; border-radius: var(--radius); background: var(--schrift); color: #FFFFFF; }
 [hidden] { display: none !important; }
+.hinweis.unten { top: auto; bottom: calc(var(--unten) + 76px + var(--timer-h)); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; padding-bottom: 4px; }
+.hinweis.unten a, .hinweis.unten button { flex: none; min-height: 44px; padding: 0; display: inline-flex; align-items: center; color: #FFFFFF; font-weight: 600; text-decoration: underline; }

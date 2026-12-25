@@ -1,5 +1,6 @@
 import { esc, mengeText, zutatMenge } from './helfer.js';
 import { bandSymbol, haken, pfeilLinks, pfeilRechts } from './icons.js';
+import { planListe } from './modell.js';
 
 /** Foto mit Farbring; ohne Foto Kreis in der Farbe mit Anfangsbuchstabe. */
 export function punkt(b, groesse = 48, ring = 'ring') {
@@ -26,9 +27,9 @@ export const pfeil = `<span class="pfeil">${pfeilRechts}</span>`;
 export const zurueckKnopf = (ziel, text = 'Zurück', klasse = '') =>
   `<a class="rund ${klasse}" href="${ziel}" aria-label="${text}">${pfeilLinks}</a>`;
 
-function eintrag({ text, symbol, href, aktion, haupt, extern }) {
+function eintrag({ text, symbol, href, aktion, haupt, extern, zusatz = '' }) {
   const klasse = `band-knopf${haupt ? ' haupt' : ''}`;
-  const inhalt = `${bandSymbol(symbol, haupt)}${text}`;
+  const inhalt = `${bandSymbol(symbol, haupt)}${text}${zusatz}`;
   if (href) {
     const ziel = extern ? ' target="_blank" rel="noopener"' : '';
     return `<a class="${klasse}" href="${esc(href)}"${ziel}${aktion ? ` data-aktion="${aktion}"` : ''}>${inhalt}</a>`;
@@ -38,18 +39,25 @@ function eintrag({ text, symbol, href, aktion, haupt, extern }) {
 
 export const band = (eintraege) => `<div class="band">${eintraege.map(eintrag).join('')}</div>`;
 
-export const reiter = (aktiv) => `<nav class="band" aria-label="Hauptbereiche">${[
-  ['rezepte', 'Rezepte', '#/'], ['plan', 'Plan', '#/plan'], ['einkauf', 'Einkauf', '#/einkauf']
-].map(([s, text, href]) => `<a class="band-knopf${s === aktiv ? ' haupt' : ''}"${s === aktiv ? ' aria-current="page"' : ''} href="${href}"${s === 'einkauf' ? ' data-aktion="einkaufGeplant"' : ''}>${bandSymbol(s, s === aktiv)}${text}</a>`).join('')}</nav>`;
+export function reiter(aktiv) {
+  const n = planListe().length;
+  return `<nav class="band" aria-label="Hauptbereiche">${[
+    ['rezepte', 'Rezepte', '#/'], ['plan', 'Plan', '#/plan'], ['einkauf', 'Einkauf', '#/einkauf']
+  ].map(([s, text, href]) => `<a class="band-knopf${s === aktiv ? ' haupt' : ''}"${s === aktiv ? ' aria-current="page"' : ''} href="${href}"${s === 'einkauf' ? ' data-aktion="einkaufGeplant"' : ''}>${bandSymbol(s, s === aktiv)}${text}${s === 'plan' && n ? `<span class="anzahl" aria-label="${n === 1 ? '1 Gericht' : `${n} Gerichte`} im Plan">${n}</span>` : ''}</a>`).join('')}</nav>`;
+}
+
+/** Kästchen rechts in Zeilen, die selbst woandershin führen. */
+export const hakenKnopf = ({ aktion, key, an, label }) => `<label class="haken-knopf">
+  <input type="checkbox" class="cb" data-aktion="${aktion}" data-key="${esc(key)}"${an ? ' checked' : ''} aria-label="${esc(label)}">
+  <span class="box" aria-hidden="true">${haken}</span></label>`;
 
 /** Zeile mit Häkchen. */
-export function hakenZeile({ aktion, key, an, name, unter, rechts, vor = '', klasse = '', label }) {
-  return `<label class="zeile ${klasse}">${vor}
-    <input type="checkbox" class="cb" data-aktion="${aktion}" data-key="${esc(key)}"${an ? ' checked' : ''}${label ? ` aria-label="${esc(label)}"` : ''}>
-    ${klasse.includes('haken-rechts') ? '' : `<span class="box" aria-hidden="true">${haken}</span>`}
+export function hakenZeile({ aktion, key, an, name, unter, rechts }) {
+  return `<label class="zeile">
+    <input type="checkbox" class="cb" data-aktion="${aktion}" data-key="${esc(key)}"${an ? ' checked' : ''}>
+    <span class="box" aria-hidden="true">${haken}</span>
     <span class="zeile-text"><span>${esc(name)}</span>${unter ? `<small>${esc(unter)}</small>` : ''}</span>
-    ${rechts ? `<span class="menge">${esc(rechts)}</span>` : ''}
-    ${klasse.includes('haken-rechts') ? `<span class="box" aria-hidden="true">${haken}</span>` : ''}</label>`;
+    ${rechts ? `<span class="menge">${esc(rechts)}</span>` : ''}</label>`;
 }
 
 export const zutatZeile = (x, faktor) =>
@@ -63,10 +71,22 @@ export function mengenHinweis(r, faktor, klasse = 'neben') {
 }
 
 let uhr;
-export function hinweis(text) {
+/** Kurze Meldung; mit Knopf oder Verweis steht sie über dem Menüband. */
+export function hinweis(text, { knopf, href, tun, dauer = 3000 } = {}) {
   const el = document.getElementById('hinweis');
   el.textContent = text;
+  el.classList.toggle('unten', !!knopf);
+  if (knopf) {
+    const k = document.createElement(href ? 'a' : 'button');
+    if (href) k.href = href; else k.type = 'button';
+    k.textContent = knopf;
+    k.addEventListener('click', () => { el.hidden = true; tun?.(); });
+    el.append(k);
+  }
   el.hidden = false;
   clearTimeout(uhr);
-  uhr = setTimeout(() => { el.hidden = true; }, 3000);
+  uhr = setTimeout(() => { el.hidden = true; }, dauer);
 }
+
+/** Nach Änderungen außerhalb einer Ansichts-Aktion (Wischen, Rückgängig). */
+export const neuZeichnen = () => window.dispatchEvent(new Event('neuzeichnen'));

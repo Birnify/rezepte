@@ -2,8 +2,8 @@
 import { esc, fett, dauer, tagKurz, heute } from '../helfer.js';
 import { lupe, bandSymbol } from '../icons.js';
 import { z, speichern } from '../zustand.js';
-import { daten, rezept, baustein, termin, erledigt, portionen, faktor, faellig, tagVon, tageText } from '../modell.js';
-import { punkt, foto, pfeil, band, reiter, zurueckKnopf, zutatZeile, mengenHinweis } from '../ui.js';
+import { daten, rezept, baustein, termin, planEintrag, planListe, inDenPlan, erledigt, portionen, faktor, faellig, tagVon, tageText } from '../modell.js';
+import { punkt, foto, pfeil, band, reiter, zurueckKnopf, zutatZeile, mengenHinweis, hinweis } from '../ui.js';
 
 const KATEGORIEN = ['Vorspeise', 'Hauptspeise', 'Dessert', 'Backen', 'Beilage', 'Soßen', 'Fonds'];
 let suche = '';
@@ -85,12 +85,20 @@ export const uebersicht = {
 
 const kochBand = (r) => band([
   { text: 'Einkauf', symbol: 'einkauf', href: '#/einkauf', aktion: 'einkaufFuer' },
-  { text: 'Planen', symbol: 'plan', href: '#/plan', aktion: 'planFuer' },
+  planEintrag(r)
+    ? { text: 'Im Plan', symbol: 'plan', href: `#/plan/${r.id}` }
+    : { text: 'Planen', symbol: 'plan', aktion: 'planFuer' },
   { text: 'Kochen', symbol: 'kochen', href: `#/bereit/${r.id}`, haupt: true }
 ]);
 const bandAktionen = (r) => ({
   einkaufFuer: () => { z.einkaufRezept = r.id; speichern(); },
-  planFuer: () => { z.planRezept = r.id; speichern(); }
+  planFuer: () => {
+    inDenPlan(r.id);
+    speichern();
+    const n = planListe().length;
+    hinweis(`Im Plan · ${anzahl(n, 'Gericht', 'Gerichte')}`, { knopf: 'Zum Plan', href: '#/plan', dauer: 5000 });
+    return true;
+  }
 });
 
 function vorabGruppen(r) {
