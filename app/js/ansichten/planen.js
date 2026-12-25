@@ -356,8 +356,9 @@ export const gericht = {
 
 let vorratOffen = false;
 
-/** Ein einzelnes Rezept (aus Rezept oder Gericht geöffnet) oder alle Gerichte im Plan (Reiter „Einkauf"). */
-const einkaufRezepte = () => (rezept(z.einkaufRezept) ? [rezept(z.einkaufRezept)] : planListe().map((e) => rezept(e.rezept)));
+/** Im Einkauf vorausgewählt: Gerichte, die in den nächsten 7 Tagen gegessen werden; ein Antippen gilt, bis das Gericht den Plan verlässt. */
+const imEinkauf = (e) => e.einkauf ?? (!!e.datum && e.datum >= heute() && e.datum <= tagMinus(heute(), -7));
+const nachDatum = (a, b) => `${a.datum || '9'} ${a.zeit}`.localeCompare(`${b.datum || '9'} ${b.zeit}`);
 
 const herkunft = (zeile) => (zeile.teile.length < 2 ? '' : zeile.teile
   .map((x) => `${x.menge != null ? `${mengeText(x.menge, x.einheit)} ` : ''}${x.woher}`).join(', '));
@@ -381,14 +382,30 @@ let bringOffen = false;
 
 export const einkauf = {
   zeichne() {
-    const rs = einkaufRezepte();
+    // Ein einzelnes Rezept (aus Rezept oder Gericht geöffnet) oder die gewählten Gerichte aus dem Plan (Reiter „Einkauf").
+    const fest = rezept(z.einkaufRezept);
+    const eintraege = fest ? [] : [...planListe()].sort(nachDatum);
+    const rs = fest ? [fest] : eintraege.filter(imEinkauf).map((e) => rezept(e.rezept));
+    const wahl = eintraege.length > 1 ? `<div class="chips umbruch" role="group" aria-label="Gerichte in der Liste">${eintraege.map((e) => {
+      const r = rezept(e.rezept);
+      return `<button type="button" class="chip" data-aktion="gerichtWahl" data-key="${esc(r.id)}" aria-pressed="${imEinkauf(e)}">${esc(kurz(r))}${e.datum ? ` · ${wochentag(e.datum)} ${alsDatum(e.datum).getDate()}.` : ''}</button>`;
+    }).join('')}</div>` : '';
+    const gerichtWahl = (el) => { const e = z.plan.find((x) => x.rezept === el.dataset.key); e.einkauf = !imEinkauf(e); speichern(); return true; };
+    if (!rs.length && eintraege.length) {
+      return {
+        html: `<div class="seite"><div class="titelzeile">${zurueckKnopf('#/plan')}<div class="kopftext"><h1>Einkauf</h1><p class="neben">Kein Gericht gewählt</p></div></div>${wahl}
+          <p class="neben">Vorausgewählt sind Gerichte der nächsten 7 Tage. Tippe oben an, wofür du einkaufen willst.</p></div>`,
+        leiste: reiter('einkauf'),
+        aktionen: { gerichtWahl }
+      };
+    }
     if (!rs.length) {
       return {
         html: `<div class="seite"><h1>Einkauf</h1><p>Noch nichts geplant.</p><p><a class="textlink" href="#/">Rezept öffnen und „Planen" tippen</a></p></div>`,
         leiste: reiter('einkauf')
       };
     }
-    const einzeln = rs.length === 1 ? rs[0] : null;
+    const einzeln = fest || (eintraege.length === 1 ? rs[0] : null);
     // Die Auswahl gilt je Liste: für ein Rezept allein oder für den ganzen Plan.
     const stand = einzeln ? einzeln.id : '*';
     const { kaufen, vorrat } = einkaufsListe(rs);
@@ -404,12 +421,13 @@ export const einkauf = {
     const t = einzeln && terminFuer(einzeln);
     const unter = einzeln
       ? `${esc(kurz(einzeln))} · ${portionen(einzeln)} Portionen${t ? ` · für ${tagKurz(t.datum)}` : ''}`
-      : `${gerichte(rs.length)} aus dem Plan${erster ? ` · gebraucht ab ${tagKurz(erster)}` : ''}`;
+      : `${rs.length} von ${gerichte(eintraege.length)}${erster ? ` · gebraucht ab ${tagKurz(erster)}` : ''}`;
     const zurueck = z.einkaufRezept ? (planEintrag(einzeln) ? `#/plan/${esc(einzeln.id)}` : `#/rezept/${esc(einzeln.id)}`) : '#/plan';
 
     return {
       html: `<div class="seite">
         <div class="titelzeile">${zurueckKnopf(zurueck)}<div class="kopftext"><h1>Einkauf</h1><p class="neben">${unter}</p></div></div>
+        ${wahl}
         ${zukaufbar.map(({ r, b }) => `<div class="karte innen"><div class="titelzeile">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${einzeln ? 'eigenes Grundrezept vorhanden' : esc(kurz(r))}</small></span></div>
           <div class="umschalter">${[[false, 'Selbst machen'], [true, 'Zukaufen']].map(([w, text]) => `<button type="button" data-aktion="zukauf" data-key="${esc(r.id)}/${esc(b.id)}" data-wert="${w}" aria-pressed="${zukaufGewaehlt(r, b) === w}">${text}</button>`).join('')}</div></div>`).join('')}
         <div class="karte"><div class="kartenkopf"><h2>Zu kaufen</h2><span class="neben">${anzahl} von ${kaufen.length} ausgewählt</span></div>${kaufen.map((x) => zeile(x, false)).join('')}</div>
@@ -425,6 +443,7 @@ export const einkauf = {
       blatt: bringOffen && !einzeln ? bogen('An Bring übergeben', `<h2>An Bring übergeben</h2><p class="neben">Bring übernimmt ein Gericht nach dem anderen.</p>
         <div class="karte">${rs.map((r) => `<a class="zeile gross-zeile" href="${esc(bringLink(r))}" target="_blank" rel="noopener">${foto(r, 'zeilenbild', 'width="48" height="48"')}<span class="zeile-text"><b>${esc(kurz(r))}</b><small>${portionen(r)} Portionen</small></span>${pfeil}</a>`).join('')}</div>`) : '',
       aktionen: {
+        gerichtWahl,
         zukauf: (el) => { const [rid, bid] = el.dataset.key.split('/'); einkaufStand(rid).zukauf[bid] = el.dataset.wert === 'true'; speichern(); return true; },
         vorrat: () => { vorratOffen = !vorratOffen; return true; },
         waehlen: (el) => { einkaufStand(stand).auswahl[el.dataset.key.slice(2)] = el.checked; speichern(); return true; },

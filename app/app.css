@@ -83,6 +83,9 @@ summary ~ .zeile { border-top: 1px solid var(--linie); }
 .suchfeld:focus-within { outline: 2px solid var(--schrift); }
 .chips { display: flex; gap: 8px; overflow-x: auto; margin-right: -16px; padding-right: 16px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
+/* Gerichtsauswahl im Einkauf: alle sichtbar, mehrzeilig */
+.chips.umbruch { flex-wrap: wrap; overflow: visible; margin-right: 0; padding-right: 0; }
+.chips.umbruch .chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chip { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #FFFFFF; }
 .chip[aria-pressed="true"] { font-weight: 600; background: var(--schrift); color: #FFFFFF; }
 .chip:focus-visible { outline-offset: -4px; outline-color: #8A8A85; }

@@ -1,6 +1,6 @@
 // Alles: Netz zuerst, ohne Netz aus dem Zwischenspeicher.
-const HUELLE = 'rezepte-huelle-v8';
-const INHALT = 'rezepte-inhalt-v8';
+const HUELLE = 'rezepte-huelle-v9';
+const INHALT = 'rezepte-inhalt-v9';
 const DATEIEN = [
   './', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest',
   'js/helfer.js', 'js/icons.js', 'js/zustand.js', 'js/modell.js', 'js/ui.js', 'js/timer.js',
