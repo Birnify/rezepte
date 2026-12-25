@@ -1,0 +1,62 @@
+# Aufbau der App
+
+Statische Web-App aus ES-Modulen, ohne Framework und ohne Pakete. `app.js` enthält nur den Start.
+
+```
+app.js            Daten laden, Routen und Dienste an den Kern hängen, Service Worker
+js/routen.js      Tabelle: Adresse → Ansicht (einzige Liste aller Ansichten)
+js/helfer.js      Text, Datum, Mengen
+js/kern/          zustand (Speicher, Migration), router, buehne (zeichnen, Ereignisse), blatt
+js/modell/        rezepte, einkauf, plan, kochen: reine Fachlogik
+js/dienste/       timer, bring, picnic: Außenwelt
+js/ui/            icons, bausteine, leisten, hinweis, rollstand, wischen, karussell
+js/ansichten/     je Seite eine Datei; teile/ enthält, was mehrere Seiten teilen oder eine Seite auslagert
+test/             node --test app/test/ (je Modell-Datei und für den Zustand eine Datei)
+```
+
+## Abhängigkeitsrichtung
+
+`ansichten → ui / dienste / modell → kern / helfer`, nie nach oben.
+
+- `modell/` fasst weder Seite noch Fenster noch Browserspeicher an. Reihenfolge darin: `rezepte ← einkauf ← plan ← kochen`.
+- `ui/` kennt kein Modell; Zahlen und Daten werden übergeben.
+- `kern/` kennt keine Ansicht und keinen Dienst. Was er von ihnen braucht, wird bei ihm angemeldet.
+- Den Browserspeicher liest und schreibt nur `kern/zustand.js`.
+
+## Lebenslauf eines Tipps
+
+1. Ein Element trägt `data-aktion="name"` (und oft `data-key`).
+2. `kern/buehne.js` fängt `click` (bei Kästchen `change`) und sucht die Aktion: zuerst im globalen Register,
+   dann in `ansicht.aktionen`, dann in den `aktionen`, die das letzte `zeichne()` geliefert hat.
+3. Die Aktion ändert den Zustand `z` über eine Modell-Funktion und ruft `speichern()`.
+4. Liefert sie `true`, zeichnet die Bühne neu: `zeichne()` → `{ html, leiste, blatt, aktionen, danach }`.
+   Ein Verweis (`href`) ändert nur den Hash; der Router wählt die Ansicht, die Bühne zeichnet.
+
+Texteingaben laufen über `data-eingabe` und `ansicht.eingaben` und zeichnen nicht neu.
+Außerhalb einer Aktion (Wischen, Ziehen, Rückgängig) ruft man `neuZeichnen()`.
+
+## Neue Ansicht
+
+1. `js/ansichten/name.js`: `export const name = { zeichne(...werte) { return { html, leiste, aktionen }; }, verlassen() {} }`.
+   Optional `vollbild: true` (Kochmodus-Layout) und `takt: true` (im Sekundentakt neu zeichnen).
+2. In `js/routen.js` eintragen; die Funktion liefert `[ansicht, werte]` oder `null` (dann die Übersicht).
+3. Flüchtigen Ansichtszustand in `verlassen` zurücksetzen.
+4. Datei in `sw.js` (`DATEIEN`) ergänzen und die Cache-Namen hochzählen.
+
+## Neue Aktion
+
+- Nur in einer Seite: Eintrag in `aktionen`, im HTML `data-aktion`. `true` zurückgeben, wenn neu gezeichnet werden soll.
+- In jeder Seite (Leiste, Timer-Kapsel): `registriereAktion('name', (ziel) => …)` aus `kern/buehne.js`, auf Modulebene.
+
+## Neues Feld im Zustand
+
+1. In `LEER` in `kern/zustand.js` mit Grundwert ergänzen; alte Stände bekommen ihn automatisch.
+2. Ändert sich die Bedeutung eines alten Felds, in `uebernehmen()` umwandeln und in `test/zustand.test.mjs` prüfen.
+3. Lesen und ändern über eine Funktion im Modell, nicht quer aus den Ansichten.
+
+## Neuer Dienst
+
+1. `js/dienste/name.js` darf Modell, `ui/`, `kern/` und `helfer.js` importieren, keine Ansicht.
+2. Braucht er eine Aktion in jeder Seite, meldet er sie mit `registriereAktion` an.
+   Braucht er einen Lauf nach jedem Zeichnen, hängt `app.js` ihn mit `nachDemZeichnen` ein.
+3. Datei in `sw.js` ergänzen und die Cache-Namen hochzählen.

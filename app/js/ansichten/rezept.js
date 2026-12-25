@@ -1,0 +1,75 @@
+// Ein Rezept: Kopfbild, Zeiten, Vorabgruppen, Bausteine, Notizen.
+import { esc, dauer, anzahl, kurz } from '../helfer.js';
+import { rezept, erledigt, tageText } from '../modell/rezepte.js';
+import { punkt, foto, pfeil } from '../ui/bausteine.js';
+import { zurueckKnopf } from '../ui/leisten.js';
+import { kochBand, bandAktionen } from './teile/rezeptleiste.js';
+
+const ZEITEN = [['arbeit', 'Arbeit'], ['gesamt', 'gesamt'], ['amTag', 'am Tag selbst']];
+
+const zeiten = (r) =>
+  `<div class="zeiten">${ZEITEN.map(([k, t]) => `<div><b>${dauer(r.zeiten?.[k])}</b><small>${t}</small></div>`).join('')}</div>`;
+
+/** Ein Feld je Vorlauf, das früheste zuerst. */
+function vorabGruppen(r) {
+  const tage = [...new Set(r.bausteine.map((b) => b.vorab?.tage || 0))].sort((a, b) => b - a);
+  return `<div class="gruppen">${tage.map((n) => vorabGruppe(r, n)).join('')}</div>`;
+}
+
+function vorabGruppe(r, n) {
+  const liste = r.bausteine.filter((b) => (b.vorab?.tage || 0) === n);
+  const label = `${tageText(n)}: ${esc(liste.map((b) => b.name).join(', '))}`;
+  return `<a class="gruppe" href="#/rezept/${esc(r.id)}/${esc(liste[0].id)}" aria-label="${label}">
+      <span class="klein">${tageText(n)}</span><span class="haufen">${liste.map((b) => punkt(b, 32, 'weiss')).join('')}</span></a>`;
+}
+
+const marke = (b) => (b.merkmale?.includes('einfrierbar')
+  ? 'einfrierbar'
+  : b.zukaufen || b.merkmale?.includes('grundrezept') ? 'Grundrezept' : '');
+
+function bausteinZeile(r, b) {
+  const fertig = erledigt(r, b);
+  const umfang = `${anzahl(b.zutaten.length, 'Zutat', 'Zutaten')} · ${anzahl(b.schritte.length, 'Schritt', 'Schritte')}`;
+  return `<a class="zeile bausteinzeile${fertig ? ' erledigt' : ''}" href="#/rezept/${esc(r.id)}/${esc(b.id)}">
+          ${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${umfang}${fertig ? ' · fertig' : ''}</small></span>
+          <small>${marke(b)}</small>${pfeil}</a>`;
+}
+
+/** Internetadressen werden zum Verweis mit dem Seitennamen. */
+function quelle(text) {
+  if (!text) return '';
+  if (!/^https?:\/\//i.test(text)) return `<p class="neben">Quelle: ${esc(text)}</p>`;
+  let name = text;
+  try { name = new URL(text).hostname.replace(/^www\./, ''); } catch { /* ganze Adresse zeigen */ }
+  return `<p class="neben">Quelle: <a class="textlink" href="${esc(text)}" target="_blank" rel="noopener">${esc(name)}</a></p>`;
+}
+
+function notizen(r) {
+  if (!r.notizen?.length) return '';
+  const zeilen = r.notizen.map((n) => `<p class="zeile notiz">${esc(n)}</p>`).join('');
+  return `<details class="karte"><summary class="zeile aufklappen"><b class="zeile-text">Notizen</b>${pfeil}</summary>${zeilen}</details>`;
+}
+
+function kopf(r) {
+  const merkmale = r.merkmale?.length ? `<small>${esc(r.merkmale.join(' · '))}</small>` : '';
+  return `<div class="kopftext"><h1>${esc(kurz(r))}</h1><p class="neben">${esc(r.untertitel)}</p>${merkmale}</div>`;
+}
+
+export const rezeptSeite = {
+  zeichne(id) {
+    const r = rezept(id);
+    return {
+      html: `<div class="kopfbild">${foto(r, 'kopf')}${zurueckKnopf('#/', 'Zurück zur Übersicht', 'glas schwebt')}</div>
+      <div class="blattseite">
+        ${kopf(r)}
+        ${zeiten(r)}
+        ${vorabGruppen(r)}
+        <div class="karte">${r.bausteine.map((b) => bausteinZeile(r, b)).join('')}</div>
+        ${notizen(r)}
+        ${quelle(r.quelle)}
+      </div>`,
+      leiste: kochBand(r),
+      aktionen: bandAktionen(r)
+    };
+  }
+};

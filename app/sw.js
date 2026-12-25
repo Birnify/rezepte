@@ -1,20 +1,32 @@
 // Alles: Netz zuerst, ohne Netz aus dem Zwischenspeicher.
-const HUELLE = 'rezepte-huelle-v10';
-const INHALT = 'rezepte-inhalt-v10';
+const HUELLE = 'rezepte-huelle-v11';
+const INHALT = 'rezepte-inhalt-v11';
 const DATEIEN = [
   './', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest',
-  'js/helfer.js', 'js/icons.js', 'js/zustand.js', 'js/modell.js', 'js/ui.js', 'js/timer.js',
-  'js/ansichten/rezepte.js', 'js/ansichten/planen.js', 'js/ansichten/kochen.js',
+  'js/helfer.js', 'js/routen.js',
+  'js/ansichten/baustein.js', 'js/ansichten/bereit.js', 'js/ansichten/einkauf.js', 'js/ansichten/gericht.js',
+  'js/ansichten/kochen.js', 'js/ansichten/plan.js', 'js/ansichten/rezept.js', 'js/ansichten/uebersicht.js',
+  'js/ansichten/teile/entfernen.js', 'js/ansichten/teile/kochanzeige.js', 'js/ansichten/teile/rezeptleiste.js',
+  'js/ansichten/teile/schliessen.js', 'js/ansichten/teile/tagblatt.js', 'js/ansichten/teile/terminblatt.js',
+  'js/dienste/bring.js', 'js/dienste/picnic.js', 'js/dienste/timer.js',
+  'js/kern/blatt.js', 'js/kern/buehne.js', 'js/kern/router.js', 'js/kern/zustand.js',
+  'js/modell/einkauf.js', 'js/modell/kochen.js', 'js/modell/plan.js', 'js/modell/rezepte.js',
+  'js/ui/bausteine.js', 'js/ui/hinweis.js', 'js/ui/icons.js', 'js/ui/karussell.js', 'js/ui/leisten.js', 'js/ui/rollstand.js',
+  'js/ui/wischen.js',
   'icons/symbol-180.png', 'icons/symbol-512.png'
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(HUELLE).then((c) => c.addAll(DATEIEN.map((d) => new Request(d, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(HUELLE)
+    .then((c) => c.addAll(DATEIEN.map((d) => new Request(d, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((namen) => Promise.all(namen.filter((n) => n.startsWith('rezepte-') && n !== HUELLE && n !== INHALT).map((n) => caches.delete(n))))
+    .then((namen) => Promise.all(namen
+      .filter((n) => n.startsWith('rezepte-') && n !== HUELLE && n !== INHALT)
+      .map((n) => caches.delete(n))))
     .then(() => self.clients.claim()));
 });
 

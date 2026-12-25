@@ -73,7 +73,7 @@ mkdirSync(dist, { recursive: true });
 
 for (const ordner of ['app', 'bilder']) {
   const quelle = join(WURZEL, ordner);
-  if (existsSync(quelle)) cpSync(quelle, ordner === 'app' ? dist : join(dist, ordner), { recursive: true, filter: (q) => !/[\\/]app[\\/]test([\\/]|$)/.test(q) });
+  if (existsSync(quelle)) cpSync(quelle, ordner === 'app' ? dist : join(dist, ordner), { recursive: true, filter: (q) => !/[\\/]app[\\/](test([\\/]|$)|ARCHITEKTUR\.md$)/.test(q) });
   else console.warn(`Hinweis: ${ordner}/ fehlt, wird übersprungen.`);
 }
 

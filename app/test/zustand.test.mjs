@@ -1,0 +1,23 @@
+// Gespeicherter Stand und seine Migration.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import './umgebung.mjs';
+
+const { ausText, z } = await import('../js/kern/zustand.js');
+
+test('leerer oder unlesbarer Speicher ergibt den leeren Stand', () => {
+  for (const text of [null, '', 'kein json']) assert.deepEqual(ausText(text).plan, []);
+  assert.deepEqual(Object.keys(z), ['portionen', 'plan', 'erledigt', 'einkauf', 'einkaufRezept', 'bereit', 'kochen', 'timer']);
+});
+
+test('Migration: Termin und Vorauswahl werden Plan-Einträge, ohne Doppelte', () => {
+  const stand = ausText(JSON.stringify({ termin: { rezept: 'a', datum: '2099-01-02' }, planRezept: 'a' }));
+  assert.deepEqual(stand.plan, [{ rezept: 'a', datum: '2099-01-02', zeit: '19:00', tage: {} }]);
+  assert.ok(!('termin' in stand) && !('planRezept' in stand));
+});
+
+test('neue Felder werden ergänzt, vorhandene bleiben', () => {
+  const stand = ausText(JSON.stringify({ portionen: { a: 4 } }));
+  assert.equal(stand.portionen.a, 4);
+  assert.deepEqual(stand.timer, []);
+});

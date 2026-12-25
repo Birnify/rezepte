@@ -1,5 +1,6 @@
 const svg = (w, h, box, inhalt, strich = 2, farbe = 'currentColor') =>
-  `<svg aria-hidden="true" width="${w}" height="${h}" viewBox="${box}" fill="none" stroke="${farbe}" stroke-width="${strich}" stroke-linecap="round" stroke-linejoin="round">${inhalt}</svg>`;
+  `<svg aria-hidden="true" width="${w}" height="${h}" viewBox="${box}" fill="none" stroke="${farbe}" `
+  + `stroke-width="${strich}" stroke-linecap="round" stroke-linejoin="round">${inhalt}</svg>`;
 
 const BAND = {
   rezepte: '<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h6"/>',

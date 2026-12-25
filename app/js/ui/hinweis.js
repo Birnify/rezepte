@@ -1,0 +1,18 @@
+let uhr;
+
+/** Kurze Meldung; mit Knopf oder Verweis steht sie über dem Menüband. */
+export function hinweis(text, { knopf, href, tun, dauer = 3000 } = {}) {
+  const el = document.getElementById('hinweis');
+  el.textContent = text;
+  el.classList.toggle('unten', !!knopf);
+  if (knopf) {
+    const k = document.createElement(href ? 'a' : 'button');
+    if (href) k.href = href; else k.type = 'button';
+    k.textContent = knopf;
+    k.addEventListener('click', () => { el.hidden = true; tun?.(); });
+    el.append(k);
+  }
+  el.hidden = false;
+  clearTimeout(uhr);
+  uhr = setTimeout(() => { el.hidden = true; }, dauer);
+}

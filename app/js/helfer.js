@@ -1,4 +1,5 @@
-export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (z) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z]));
+const HTML_ZEICHEN = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (z) => HTML_ZEICHEN[z]);
 
 /** **…** wird halbfett und nicht umbrochen. */
 export const fett = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -12,6 +13,9 @@ export const alsDatum = (iso) => { const [j, m, t] = iso.split('-').map(Number);
 export const tagMinus = (iso, n) => { const d = alsDatum(iso); d.setDate(d.getDate() - n); return isoTag(d); };
 export const tagKurz = (iso) => { const d = alsDatum(iso); return `${TAGE[d.getDay()]}, ${d.getDate()}.${d.getMonth() + 1}.`; };
 export const wochentag = (iso) => TAGE[alsDatum(iso).getDay()].slice(0, 2);
+export const tagPlus = (iso, n) => tagMinus(iso, -n);
+/** Heute und die 13 Tage danach. */
+export const vierzehnTage = () => Array.from({ length: 14 }, (_, i) => tagPlus(heute(), i));
 export const uhrMinus = (zeit, minuten) => {
   const [h, m] = zeit.split(':').map(Number);
   const x = (((h * 60 + m - minuten) % 1440) + 1440) % 1440;
@@ -61,3 +65,9 @@ export function mengeText(menge, einheit) {
   if (m >= 1000 && e === 'ml') { m /= 1000; e = 'l'; }
   return e ? `${zahl(m)} ${e}` : zahl(m);
 }
+
+/** „1 Gericht" / „3 Gerichte" */
+export const anzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
+
+/** Name eines Rezepts, wie er in Listen steht. */
+export const kurz = (r) => r.kurztitel || r.titel;
