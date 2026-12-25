@@ -99,5 +99,10 @@ async function start() {
   timer.takt(() => { if (ansicht === kochen) zeichne(); });
 }
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  // Übernimmt eine neue Fassung die Seite, einmal neu laden, damit nichts Altes weiterläuft.
+  const hatte = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hatte) location.reload(); }, { once: true });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 start();

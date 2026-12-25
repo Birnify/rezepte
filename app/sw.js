@@ -1,7 +1,6 @@
-// App-Hülle: aus dem Zwischenspeicher, im Hintergrund erneuern.
-// daten.json und Bilder: Netz zuerst, sonst Zwischenspeicher.
-const HUELLE = 'rezepte-huelle-v6';
-const INHALT = 'rezepte-inhalt-v6';
+// Alles: Netz zuerst, ohne Netz aus dem Zwischenspeicher.
+const HUELLE = 'rezepte-huelle-v7';
+const INHALT = 'rezepte-inhalt-v7';
 const DATEIEN = [
   './', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest',
   'js/helfer.js', 'js/icons.js', 'js/zustand.js', 'js/modell.js', 'js/ui.js', 'js/timer.js',
@@ -10,7 +9,7 @@ const DATEIEN = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(HUELLE).then((c) => c.addAll(DATEIEN)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(HUELLE).then((c) => c.addAll(DATEIEN.map((d) => new Request(d, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -19,31 +18,18 @@ self.addEventListener('activate', (e) => {
     .then(() => self.clients.claim()));
 });
 
-async function netzZuerst(anfrage) {
-  const speicher = await caches.open(INHALT);
+/** Netz zuerst (immer frisch nachgefragt), ohne Netz aus dem Zwischenspeicher. So ist die App nie halb alt, halb neu. */
+async function netzZuerst(anfrage, name, frisch = true) {
+  const speicher = await caches.open(name);
   try {
-    const antwort = await fetch(anfrage);
+    const antwort = await (frisch ? fetch(anfrage.url, { cache: 'no-cache' }) : fetch(anfrage));
     if (antwort.ok) speicher.put(anfrage, antwort.clone());
     return antwort;
   } catch (fehler) {
-    const alt = await speicher.match(anfrage);
+    const alt = await speicher.match(anfrage, { ignoreSearch: true });
     if (alt) return alt;
     throw fehler;
   }
-}
-
-async function huelle(ereignis) {
-  const speicher = await caches.open(HUELLE);
-  const treffer = await speicher.match(ereignis.request, { ignoreSearch: true });
-  const netz = fetch(ereignis.request).then((antwort) => {
-    if (antwort.ok) speicher.put(ereignis.request, antwort.clone());
-    return antwort;
-  });
-  if (treffer) {
-    ereignis.waitUntil(netz.catch(() => {}));
-    return treffer;
-  }
-  return netz;
 }
 
 self.addEventListener('fetch', (e) => {
@@ -51,6 +37,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(anfrage.url);
   if (anfrage.method !== 'GET' || url.origin !== self.location.origin) return;
   const pfad = url.pathname.slice(new URL(self.registration.scope).pathname.length);
-  if (pfad === 'daten.json' || pfad.startsWith('bilder/')) e.respondWith(netzZuerst(anfrage));
-  else if (DATEIEN.includes(pfad || './')) e.respondWith(huelle(e));
+  if (pfad === 'daten.json') e.respondWith(netzZuerst(anfrage, INHALT));
+  else if (pfad.startsWith('bilder/')) e.respondWith(netzZuerst(anfrage, INHALT, false));
+  else if (DATEIEN.includes(pfad || './')) e.respondWith(netzZuerst(anfrage, HUELLE));
 });
