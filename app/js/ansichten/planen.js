@@ -386,15 +386,18 @@ export const einkauf = {
     const fest = rezept(z.einkaufRezept);
     const eintraege = fest ? [] : [...planListe()].sort(nachDatum);
     const rs = fest ? [fest] : eintraege.filter(imEinkauf).map((e) => rezept(e.rezept));
-    const wahl = eintraege.length > 1 ? `<div class="chips umbruch" role="group" aria-label="Gerichte in der Liste">${eintraege.map((e) => {
+    const wahl = eintraege.length > 1 ? `<div class="karte" role="group" aria-label="Gerichte in der Liste">${eintraege.map((e) => {
       const r = rezept(e.rezept);
-      return `<button type="button" class="chip" data-aktion="gerichtWahl" data-key="${esc(r.id)}" aria-pressed="${imEinkauf(e)}">${esc(kurz(r))}${e.datum ? ` · ${wochentag(e.datum)} ${alsDatum(e.datum).getDate()}.` : ''}</button>`;
+      return `<label class="zeile gross-zeile">${foto(r, 'zeilenbild', 'width="48" height="48"')}
+        <span class="zeile-text"><b>${esc(kurz(r))}</b><small>${e.datum ? `${tagKurz(e.datum)} · ` : 'ohne Termin · '}${portionen(r)} Portionen</small></span>
+        <input type="checkbox" class="cb" data-aktion="gerichtWahl" data-key="${esc(r.id)}"${imEinkauf(e) ? ' checked' : ''}>
+        <span class="box" aria-hidden="true">${haken}</span></label>`;
     }).join('')}</div>` : '';
-    const gerichtWahl = (el) => { const e = z.plan.find((x) => x.rezept === el.dataset.key); e.einkauf = !imEinkauf(e); speichern(); return true; };
+    const gerichtWahl = (el) => { z.plan.find((x) => x.rezept === el.dataset.key).einkauf = el.checked; speichern(); return true; };
     if (!rs.length && eintraege.length) {
       return {
         html: `<div class="seite"><div class="titelzeile">${zurueckKnopf('#/plan')}<div class="kopftext"><h1>Einkauf</h1><p class="neben">Kein Gericht gewählt</p></div></div>${wahl}
-          <p class="neben">Vorausgewählt sind Gerichte der nächsten 7 Tage. Tippe oben an, wofür du einkaufen willst.</p></div>`,
+          <p class="neben">Vorausgewählt sind Gerichte der nächsten 7 Tage. Hake oben an, wofür du einkaufen willst.</p></div>`,
         leiste: reiter('einkauf'),
         aktionen: { gerichtWahl }
       };
