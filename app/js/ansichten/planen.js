@@ -2,7 +2,7 @@
 import { esc, tagKurz, tagMinus, uhrMinus, mengeText, heute, alsDatum, wochentag } from '../helfer.js';
 import { z, speichern, einkaufStand } from '../zustand.js';
 import {
-  rezept, baustein, planListe, planEintrag, terminFuer, termin, setzeTermin, setzeTag, ausDemPlan, zurueckInDenPlan, hakeAb,
+  rezept, baustein, planListe, planEintrag, terminFuer, setzeTermin, setzeTag, ausDemPlan, zurueckInDenPlan, hakeAb,
   erledigt, geplant, portionen, tagVon, vorschlagTag, einkaufsListe, gewaehlt, zukaufGewaehlt, arbeitVon } from '../modell.js';
 import { punkt, foto, pfeil, band, reiter, zurueckKnopf, hakenZeile, hakenKnopf, hinweis, neuZeichnen } from '../ui.js';
 import { haken } from '../icons.js';
@@ -262,6 +262,7 @@ export const plan = {
       ? `<div class="karte"><p class="leer">Noch nichts geplant. Öffne ein Rezept und tippe auf „Planen".</p><a class="zeile" href="#/"><span class="zeile-text">Zu den Rezepten</span>${pfeil}</a></div>`
       : `${wochenLeiste(alle, datiert)}
         ${tagesKarte(alle)}
+        <a class="karte zeile einkauf-alles" href="#/einkauf" data-aktion="einkaufGeplant"><span class="zeile-text"><b>Einkauf für alles</b><small>${gerichte(liste.length)}</small></span>${pfeil}</a>
         ${[...new Set(datiert.map((e) => e.datum))].map((datum) => {
     const amTag = datiert.filter((e) => e.datum === datum);
     return `<div class="abschnitt"><h2>${tagKurz(datum)}</h2><span class="neben">Essen um ${esc(amTag[0].zeit)}</span></div>
@@ -355,67 +356,89 @@ export const gericht = {
 
 let vorratOffen = false;
 
-const einkaufRezept = () => rezept(z.einkaufRezept) || (termin() && rezept(termin().rezept));
+/** Ein einzelnes Rezept (aus Rezept oder Gericht geöffnet) oder alle Gerichte im Plan (Reiter „Einkauf"). */
+const einkaufRezepte = () => (rezept(z.einkaufRezept) ? [rezept(z.einkaufRezept)] : planListe().map((e) => rezept(e.rezept)));
 
 const herkunft = (zeile) => (zeile.teile.length < 2 ? '' : zeile.teile
   .map((x) => `${x.menge != null ? `${mengeText(x.menge, x.einheit)} ` : ''}${x.woher}`).join(', '));
 
-function picnicText(r, zeilen) {
-  const n = portionen(r);
-  return [`Picnic-Warenkorb für ${r.kurztitel || r.titel}, ${n === 1 ? '1 Portion' : `${n} Portionen`}:`,
+function picnicText(rs, zeilen) {
+  const kopf = rs.map((r) => { const n = portionen(r); return `${kurz(r)} (${n === 1 ? '1 Portion' : `${n} Portionen`})`; }).join(', ');
+  return [`Picnic-Warenkorb für ${kopf}:`,
     ...zeilen.map((x) => `- ${[x.menge != null ? mengeText(x.menge, x.einheit) : '', x.name].filter(Boolean).join(' ')}`)].join('\n');
 }
 
+function bringLink(r) {
+  const bring = new URL('https://api.getbring.com/rest/bringrecipes/deeplink');
+  bring.searchParams.set('url', new URL(`r/${r.id}/`, location.href.split('#')[0]).href);
+  bring.searchParams.set('source', 'web');
+  bring.searchParams.set('baseQuantity', r.portionen);
+  bring.searchParams.set('requestedQuantity', portionen(r));
+  return bring.href;
+}
+
+let bringOffen = false;
+
 export const einkauf = {
   zeichne() {
-    const r = einkaufRezept();
-    if (!r) {
+    const rs = einkaufRezepte();
+    if (!rs.length) {
       return {
-        html: `<div class="seite"><h1>Einkauf</h1><p>Noch nichts geplant.</p><p><a class="textlink" href="#/plan">Im Plan Essenstermin wählen</a></p></div>`,
+        html: `<div class="seite"><h1>Einkauf</h1><p>Noch nichts geplant.</p><p><a class="textlink" href="#/">Rezept öffnen und „Planen" tippen</a></p></div>`,
         leiste: reiter('einkauf')
       };
     }
-    const t = terminFuer(r);
-    const { kaufen, vorrat } = einkaufsListe(r);
-    const anzahl = kaufen.filter((x) => gewaehlt(r.id, x.key, false)).length;
+    const einzeln = rs.length === 1 ? rs[0] : null;
+    // Die Auswahl gilt je Liste: für ein Rezept allein oder für den ganzen Plan.
+    const stand = einzeln ? einzeln.id : '*';
+    const { kaufen, vorrat } = einkaufsListe(rs);
+    const anzahl = kaufen.filter((x) => gewaehlt(stand, x.key, false)).length;
     const zeile = (x, ausVorrat) => hakenZeile({
-      aktion: 'waehlen', key: `${ausVorrat ? 'v' : 'k'}:${x.key}`, an: gewaehlt(r.id, x.key, ausVorrat),
+      aktion: 'waehlen', key: `${ausVorrat ? 'v' : 'k'}:${x.key}`, an: gewaehlt(stand, x.key, ausVorrat),
       name: x.name, unter: herkunft(x), rechts: mengeText(x.menge, x.einheit)
     });
-    const zukaufbar = r.bausteine.filter((b) => b.zukaufen && !erledigt(r, b));
-    const ausgewaehlt = () => [...kaufen.filter((x) => gewaehlt(r.id, x.key, false)), ...vorrat.filter((x) => gewaehlt(r.id, x.key, true))];
-    const bring = new URL('https://api.getbring.com/rest/bringrecipes/deeplink');
-    bring.searchParams.set('url', new URL(`r/${r.id}/`, location.href.split('#')[0]).href);
-    bring.searchParams.set('source', 'web');
-    bring.searchParams.set('baseQuantity', r.portionen);
-    bring.searchParams.set('requestedQuantity', portionen(r));
-    const zurueck = z.einkaufRezept ? `#/rezept/${esc(r.id)}` : '#/';
+    const zukaufbar = rs.flatMap((r) => r.bausteine.filter((b) => b.zukaufen && !erledigt(r, b)).map((b) => ({ r, b })));
+    const ausgewaehlt = () => [...kaufen.filter((x) => gewaehlt(stand, x.key, false)), ...vorrat.filter((x) => gewaehlt(stand, x.key, true))];
+    // Eingekauft sein muss vor dem ersten Tag, an dem etwas vorbereitet wird.
+    const erster = rs.flatMap((r) => { const t = terminFuer(r); return t ? geplant(r).filter((b) => !erledigt(r, b)).map((b) => tagVon(t, b)) : []; }).sort()[0];
+    const t = einzeln && terminFuer(einzeln);
+    const unter = einzeln
+      ? `${esc(kurz(einzeln))} · ${portionen(einzeln)} Portionen${t ? ` · für ${tagKurz(t.datum)}` : ''}`
+      : `${gerichte(rs.length)} aus dem Plan${erster ? ` · gebraucht ab ${tagKurz(erster)}` : ''}`;
+    const zurueck = z.einkaufRezept ? (planEintrag(einzeln) ? `#/plan/${esc(einzeln.id)}` : `#/rezept/${esc(einzeln.id)}`) : '#/plan';
 
     return {
       html: `<div class="seite">
-        <div class="titelzeile">${zurueckKnopf(zurueck)}<div class="kopftext"><h1>Einkauf</h1><p class="neben">${esc(r.kurztitel || r.titel)} · ${portionen(r)} Portionen${t ? ` · für ${tagKurz(t.datum)}` : ''}</p></div></div>
-        ${zukaufbar.map((b) => `<div class="karte innen"><div class="titelzeile">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>eigenes Grundrezept vorhanden</small></span></div>
-          <div class="umschalter">${[[false, 'Selbst machen'], [true, 'Zukaufen']].map(([w, text]) => `<button type="button" data-aktion="zukauf" data-key="${esc(b.id)}" data-wert="${w}" aria-pressed="${zukaufGewaehlt(r, b) === w}">${text}</button>`).join('')}</div></div>`).join('')}
+        <div class="titelzeile">${zurueckKnopf(zurueck)}<div class="kopftext"><h1>Einkauf</h1><p class="neben">${unter}</p></div></div>
+        ${zukaufbar.map(({ r, b }) => `<div class="karte innen"><div class="titelzeile">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${einzeln ? 'eigenes Grundrezept vorhanden' : esc(kurz(r))}</small></span></div>
+          <div class="umschalter">${[[false, 'Selbst machen'], [true, 'Zukaufen']].map(([w, text]) => `<button type="button" data-aktion="zukauf" data-key="${esc(r.id)}/${esc(b.id)}" data-wert="${w}" aria-pressed="${zukaufGewaehlt(r, b) === w}">${text}</button>`).join('')}</div></div>`).join('')}
         <div class="karte"><div class="kartenkopf"><h2>Zu kaufen</h2><span class="neben">${anzahl} von ${kaufen.length} ausgewählt</span></div>${kaufen.map((x) => zeile(x, false)).join('')}</div>
         ${vorrat.length ? `<div class="karte"><button type="button" class="zeile aufklappen" data-aktion="vorrat" aria-expanded="${vorratOffen}"><span class="zeile-text"><b>Aus dem Vorrat</b><small class="kurz">${esc([...new Set(vorrat.map((x) => x.name.split(',')[0]))].join(', '))}</small></span>${pfeil}</button>${vorratOffen ? vorrat.map((x) => zeile(x, true)).join('') : ''}</div>` : ''}
       </div>`,
       leiste: band([
-        { text: 'An Bring', symbol: 'bring', href: bring.href, extern: true },
+        einzeln
+          ? { text: 'An Bring', symbol: 'bring', href: bringLink(einzeln), extern: true }
+          : { text: 'An Bring', symbol: 'bring', aktion: 'bringWahl' },
         { text: 'An Picnic', symbol: 'picnic', aktion: 'picnic', haupt: true }
       ]),
+      // Bring übernimmt je Aufruf genau ein Rezept, deshalb bei mehreren Gerichten eine kurze Auswahl.
+      blatt: bringOffen && !einzeln ? bogen('An Bring übergeben', `<h2>An Bring übergeben</h2><p class="neben">Bring übernimmt ein Gericht nach dem anderen.</p>
+        <div class="karte">${rs.map((r) => `<a class="zeile gross-zeile" href="${esc(bringLink(r))}" target="_blank" rel="noopener">${foto(r, 'zeilenbild', 'width="48" height="48"')}<span class="zeile-text"><b>${esc(kurz(r))}</b><small>${portionen(r)} Portionen</small></span>${pfeil}</a>`).join('')}</div>`) : '',
       aktionen: {
-        zukauf: (el) => { einkaufStand(r.id).zukauf[el.dataset.key] = el.dataset.wert === 'true'; speichern(); return true; },
+        zukauf: (el) => { const [rid, bid] = el.dataset.key.split('/'); einkaufStand(rid).zukauf[bid] = el.dataset.wert === 'true'; speichern(); return true; },
         vorrat: () => { vorratOffen = !vorratOffen; return true; },
-        waehlen: (el) => { einkaufStand(r.id).auswahl[el.dataset.key.slice(2)] = el.checked; speichern(); return true; },
+        waehlen: (el) => { einkaufStand(stand).auswahl[el.dataset.key.slice(2)] = el.checked; speichern(); return true; },
+        bringWahl: () => { bringOffen = true; return true; },
+        blattZu: () => { bringOffen = false; return true; },
         picnic: async () => {
           const zeilen = ausgewaehlt();
           if (!zeilen.length) return hinweis('Nichts ausgewählt.');
-          await teilen(picnicText(r, zeilen));
+          await teilen(picnicText(rs, zeilen));
         }
       }
     };
   },
-  verlassen: () => { vorratOffen = false; }
+  verlassen: () => { vorratOffen = false; bringOffen = false; }
 };
 
 async function teilen(text) {

@@ -53,12 +53,13 @@ export function istVorrat(zutat) {
   return daten.vorrat.some((v) => { const x = v.toLowerCase(); return x === n || x === n.split(',')[0]; });
 }
 
-/** Einkaufszeilen: gleiche Zutaten zusammengefasst, erledigte Bausteine ausgenommen. */
-export function einkaufsListe(r) {
-  const f = faktor(r);
+/** Einkaufszeilen für ein oder mehrere Rezepte: gleiche Zutaten zusammengefasst, erledigte Bausteine ausgenommen. */
+export function einkaufsListe(rezepte) {
+  const liste = [].concat(rezepte);
+  const mehrere = liste.length > 1;
   const kaufen = new Map();
   const vorrat = new Map();
-  const nimm = (ziel, zutat, woher) => {
+  const nimm = (ziel, zutat, woher, f) => {
     let menge = zutatMenge(zutat, f);
     let einheit = zutat.einheit || '';
     if (menge != null && einheit === 'kg') { menge *= 1000; einheit = 'g'; }
@@ -67,12 +68,19 @@ export function einkaufsListe(r) {
     let zeile = ziel.get(key);
     if (!zeile) ziel.set(key, (zeile = { key, name: zutat.name, einheit, menge: null, teile: [] }));
     if (menge != null) zeile.menge = Math.round(((zeile.menge || 0) + menge) * 100) / 100;
-    zeile.teile.push({ menge, einheit, woher });
+    // Bei mehreren Gerichten steht je Gericht eine Herkunft, sonst je Baustein.
+    const teil = zeile.teile.find((x) => x.woher === woher);
+    if (teil && teil.menge != null && menge != null) teil.menge = Math.round((teil.menge + menge) * 100) / 100;
+    else if (!teil) zeile.teile.push({ menge, einheit, woher });
   };
-  for (const b of r.bausteine) {
-    if (erledigt(r, b)) continue;
-    if (zukaufGewaehlt(r, b)) { nimm(kaufen, b.zukaufen, b.name); continue; }
-    for (const zutat of b.zutaten) nimm(istVorrat(zutat) ? vorrat : kaufen, zutat, b.name);
+  for (const r of liste) {
+    const f = faktor(r);
+    for (const b of r.bausteine) {
+      const woher = mehrere ? (r.kurztitel || r.titel) : b.name;
+      if (erledigt(r, b)) continue;
+      if (zukaufGewaehlt(r, b)) { nimm(kaufen, b.zukaufen, woher, f); continue; }
+      for (const zutat of b.zutaten) nimm(istVorrat(zutat) ? vorrat : kaufen, zutat, woher, f);
+    }
   }
   return { kaufen: [...kaufen.values()], vorrat: [...vorrat.values()] };
 }
