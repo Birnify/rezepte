@@ -38,3 +38,43 @@ test('einkaufsListe für ein Gericht nennt den Baustein; Erledigtes und Selbstge
   z.portionen.B = 4;
   assert.equal(e.einkaufsListe(b).kaufen[0].menge, 600);
 });
+
+test('Vorrat nur beim vollen Namen', () => {
+  assert.ok(e.istVorrat(zutat(1, 'g', 'salz')));
+  assert.ok(!e.istVorrat(zutat(1, 'g', 'Salz, grob')));
+  assert.ok(e.istVorrat(zutat(1, 'g', 'Salz, grob', { vorrat: true })));
+});
+
+test('Einheiten werden zusammengezählt und passend gebeugt', () => {
+  const r = rezept('E', [{ id: 'x', name: 'X', zutaten: [
+    zutat(1, 'Zehe', 'Knoblauch'), zutat(2, 'Zehen', 'Knoblauch'),
+    zutat(0.5, 'Zweige', 'Rosmarin'), zutat(0.5, 'Zweig', 'Rosmarin'),
+    zutat(2, 'Stk.', 'Anis'), zutat(1, 'Stück', 'Anis'), zutat(1, 'Blatt', 'Gelatine'), zutat(2, 'Blatt', 'Gelatine'),
+    zutat(1, 'Prisen', 'Zimt'), zutat(2, 'Dose', 'Tomaten')
+  ] }]);
+  assert.deepEqual(e.einkaufsListe(r).kaufen.map((x) => [x.menge, x.einheit]),
+    [[3, 'Zehen'], [1, 'Zweig'], [3, 'Stück'], [3, 'Blätter'], [1, 'Prise'], [2, 'Dosen']]);
+});
+
+test('Zukaufen ist voreingestellt, für Liste und Plan gleich', async () => {
+  const { geplant } = await import('../js/modell/plan.js');
+  const r = rezept('F', [b.bausteine[1], b.bausteine[0]]);
+  assert.ok(e.wirdGekauft(r, r.bausteine[0]));
+  assert.ok(!e.wirdGekauft(r, r.bausteine[1]));
+  assert.deepEqual(geplant(r).map((x) => x.id), ['eins']);
+  z.einkauf.F = { zukauf: { fond: false }, auswahl: {} };
+  assert.deepEqual(geplant(r).map((x) => x.id), ['fond', 'eins']);
+});
+
+test('Einkauf-Vorauswahl: die nächsten 7 Tage, sonst das nächste Gericht; Antippen gilt', async () => {
+  const { heute, tagPlus, tagMinus } = await import('../js/helfer.js');
+  const eintrag = (name, inTagen, mehr) => ({ rezept: name, datum: inTagen == null ? null : tagPlus(heute(), inTagen), zeit: '19:00', ...mehr });
+  const wahl = (...liste) => e.einkaufsWahl(liste).map((x) => x.rezept);
+  assert.deepEqual(wahl(eintrag('bald', 3), eintrag('spaet', 20), eintrag('offen', null)), ['bald']);
+  assert.deepEqual(wahl(eintrag('spaeter', 30), eintrag('frueher', 9), eintrag('offen', null)), ['frueher']);
+  assert.deepEqual(wahl(eintrag('erstes', null), eintrag('zweites', null)), ['erstes']);
+  assert.deepEqual(wahl({ rezept: 'alt', datum: tagMinus(heute(), 2), zeit: '19:00' }, eintrag('offen', null)), ['offen']);
+  assert.deepEqual(wahl(eintrag('einzig', null)), ['einzig']);
+  assert.deepEqual(wahl(eintrag('einzig', null, { einkauf: false })), []);
+  assert.deepEqual(wahl(eintrag('bald', 1), eintrag('dazu', 40, { einkauf: true })), ['bald', 'dazu']);
+});

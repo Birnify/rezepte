@@ -16,7 +16,7 @@ function einplanKnopf(r) {
   return {
     text: termin ? tagKnapp(datum) : 'Geplant',
     label: termin ? `Geplant für ${tagKurz(datum)}, Termin ändern` : 'Geplant, Termin setzen',
-    symbol: 'fertig',
+    symbol: 'geplant',
     aktion: 'geplant'
   };
 }

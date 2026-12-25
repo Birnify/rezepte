@@ -1,5 +1,5 @@
 // Zeichnet Ansicht und Blatt und verteilt Ereignisse auf Aktionen, Wahlen und Eingaben.
-import { finde, erfasse, ersetze, zurueck } from './router.js';
+import { finde, erfasse, berichtige, ersetze, zurueck } from './router.js';
 import { schliesseBlatt, verwerfeBlatt, verlaufGeaendert, schliesseMitEscape } from './blatt.js';
 
 const el = (id) => document.getElementById(id);
@@ -9,6 +9,8 @@ const rollstaende = new Map(); // Stelle im Verlauf → { hash, y }
 let gezeigt = null; // der gezeichnete Verlaufseintrag: { i, hash }
 let ansicht = null;
 let bild = null;
+let ausloeser = null; // der letzte Tipp außerhalb eines Blatts: { aktion, key }
+let blattDa = false;
 
 /** Aktion, die in jeder Ansicht gilt. Liefert sie true, wird neu gezeichnet. */
 export const registriereAktion = (name, tun) => { globaleAktionen.set(name, tun); };
@@ -25,18 +27,30 @@ function rollziel(ort, gewechselt) {
 }
 
 /** Damit der Tastaturfokus das Neuzeichnen derselben Seite übersteht. */
-function stelleFokusHer({ aktion, key }) {
+function stelleFokusHer({ aktion, key, id }) {
   const schluessel = key ? `[data-key="${CSS.escape(key)}"]` : '';
-  document.querySelector(`[data-aktion="${aktion}"]${schluessel}`)?.focus({ preventScroll: true });
+  const ziel = id ? el(id) : aktion && document.querySelector(`[data-aktion="${aktion}"]${schluessel}`);
+  ziel?.focus({ preventScroll: true });
+}
+
+/** Ein neues Blatt bekommt den Fokus; schließt es, geht er an den Auslöser zurück. */
+function fuehreFokus(fokus, gewechselt) {
+  const dialog = el('blatt').querySelector('[role="dialog"]');
+  if (fokus && !(dialog && !blattDa)) stelleFokusHer(fokus);
+  if (dialog && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
+  if (!dialog && blattDa && !gewechselt && ausloeser) stelleFokusHer(ausloeser);
+  blattDa = !!dialog;
 }
 
 function zeichne() {
+  const [neu, werte, statt] = finde(location.hash);
+  if (statt) berichtige(statt);
   const ort = erfasse();
-  const [neu, werte] = finde(location.hash);
   const gewechselt = gezeigt?.i !== ort.i || gezeigt.hash !== ort.hash;
   const rolle = rollziel(ort, gewechselt);
   if (gewechselt && gezeigt) verwerfeBlatt();
-  const fokus = !gewechselt && document.activeElement?.dataset;
+  const aktiv = !gewechselt && document.activeElement;
+  const fokus = aktiv && { aktion: aktiv.dataset.aktion, key: aktiv.dataset.key, id: aktiv.id };
   if (ansicht && ansicht !== neu) ansicht.verlassen?.();
   ansicht = neu;
   gezeigt = ort;
@@ -48,7 +62,7 @@ function zeichne() {
   nachlaeufer.forEach((tun) => tun(bild));
   window.scrollTo(0, rolle);
   bild.danach?.();
-  if (fokus?.aktion) stelleFokusHer(fokus);
+  fuehreFokus(fokus, gewechselt);
 }
 
 /** Nach Änderungen außerhalb einer Ansichts-Aktion (Wischen, Rückgängig). */
@@ -66,6 +80,7 @@ registriereAktion('herkunft', (ziel, ereignis) => {
 
 async function ausfuehren(ziel, ereignis) {
   const name = ziel.dataset.aktion;
+  if (!el('blatt').contains(ziel)) ausloeser = { aktion: name, key: ziel.dataset.key };
   const tun = globaleAktionen.get(name) || ansicht.aktionen?.[name] || bild.aktionen?.[name];
   if (tun && (await tun(ziel, ereignis)) === true) zeichne();
 }

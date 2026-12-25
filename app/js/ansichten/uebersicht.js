@@ -16,7 +16,7 @@ function heroZeile(r) {
   if (termin()?.rezept !== r.id) return r.untertitel || '';
   const dran = faelligHeute(r);
   if (!dran.length) return r.untertitel || '';
-  return dran.length === 1 ? `Heute dran: ${dran[0].name} vorbereiten` : `Heute dran: ${dran.length} Bausteine`;
+  return dran.length === 1 ? `Heute dran: ${dran[0].name} vorbereiten` : `Heute dran: ${dran.length} Teile`;
 }
 
 const zahlen = new Map();
@@ -74,6 +74,7 @@ export const uebersicht = {
     leiste: { reiter: true },
     danach: karussellStarten
   }),
+  zuruecksetzen: () => { suche = ''; kategorie = null; },
   aktionen: {
     kategorie: (el) => { kategorie = el.dataset.key || null; return true; }
   },

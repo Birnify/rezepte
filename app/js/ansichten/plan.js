@@ -5,8 +5,8 @@ import { neuZeichnen } from '../kern/buehne.js';
 import { esc, tagKurz, heute, vierzehnTage, anzahl, kurz } from '../helfer.js';
 import { rezept, erledigt, hakeAb, arbeitVon } from '../modell/rezepte.js';
 import { planListe, nachDatum, posten, arbeit, postenAmTag, geplant, naechstes } from '../modell/plan.js';
-import { punkt, foto, pfeil, hakenKnopf, tagKnopf } from '../ui/bausteine.js';
-import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
+import { punkt, foto, pfeil, hakenKnopf, tagKnopf, LEERER_PLAN } from '../ui/bausteine.js';
+import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import { wischbar } from '../ui/wischen.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
 import { entfernen } from './teile/entfernen.js';
@@ -33,7 +33,7 @@ function postenZeile({ r, b, alt, fertig }) {
   return `<div class="zeile gross-zeile">
       <a class="zeile-ziel" href="#/rezept/${esc(r.id)}/${esc(b.id)}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>`
     + `<small>${unter}</small></span><span class="neben minuten">${arbeitVon(b)} Min.</span></a>
-      ${hakenKnopf({ aktion: 'fertig', key: `${r.id}/${b.id}`, an: fertig, label: `${b.name} fertig` })}</div>`;
+      ${hakenKnopf({ aktion: 'fertig', key: `${r.id}/${b.id}`, an: fertig, label: `${b.name} erledigt` })}</div>`;
 }
 
 function tagesKarte(alle) {
@@ -50,7 +50,7 @@ function gerichtZeile(e) {
   const r = rezept(e.rezept);
   const alle = geplant(r);
   const stand = e.datum ? `<small>${alle.filter((b) => erledigt(r, b)).length} von ${alle.length}</small>` : '';
-  return `<div class="wisch" data-wisch="${esc(r.id)}"><span class="wisch-flaeche" aria-hidden="true">Entfernen</span>
+  return `<div class="wisch" data-wisch="${esc(r.id)}"><span class="wisch-flaeche" aria-hidden="true">Aus dem Plan</span>
     <a class="zeile gross-zeile wisch-zeile" href="#/plan/${esc(r.id)}" draggable="false">
       ${foto(r, 'zeilenbild', 'width="48" height="48" draggable="false"')}
       <span class="zeile-text"><b class="kurz">${esc(kurz(r))}</b><small class="kurz">${e.datum ? esc(naechstes(e, r)) : 'Termin setzen'}</small></span>
@@ -59,7 +59,7 @@ function gerichtZeile(e) {
 }
 
 const leererPlan = () => `<div class="karte">`
-  + `<p class="leer">Noch nichts geplant. Öffne ein Rezept und tippe auf „Einplanen".</p>`
+  + `<p class="leer">${LEERER_PLAN}</p>`
   + `<a class="zeile" href="#/"><span class="zeile-text">Zu den Rezepten</span>${pfeil}</a></div>`;
 
 function terminAbschnitt(datum, datiert) {
@@ -70,7 +70,7 @@ function terminAbschnitt(datum, datiert) {
 
 function ohneTermin(offen, hatDatierte) {
   if (!offen.length) return '';
-  const erklaerung = '<p class="neben">Ohne Termin bleiben die Gerichte hier liegen, bis du sie einplanst oder herausnimmst.</p>';
+  const erklaerung = '<p class="neben">Ohne Termin bleiben die Gerichte hier liegen, bis du einen Termin setzt oder sie aus dem Plan nimmst.</p>';
   return `<div class="abschnitt"><h2>Noch ohne Termin</h2><span class="neben">${gerichte(offen.length)}</span></div>
           <div class="karte">${offen.map(gerichtZeile).join('')}</div>
           <button type="button" class="gross-knopf" data-aktion="terminAlle">Termin setzen</button>
@@ -104,7 +104,7 @@ export const plan = {
     const offen = liste.filter((e) => !e.datum);
     return {
       html: `<div class="seite">
-        <div class="planskopf"><h1>Plan</h1><a class="pille" href="#/">Rezept hinzufügen</a></div>
+        <div class="planskopf"><h1>Plan</h1>${liste.length ? '<a class="pille" href="#/">Rezept hinzufügen</a>' : ''}</div>
         ${seitenInhalt(liste, datiert, offen)}
       </div>`,
       leiste: { reiter: true },
@@ -123,5 +123,11 @@ export const plan = {
       danach: nachZeichnen
     };
   },
-  eingaben: blattEingaben
+  eingaben: blattEingaben,
+  zuruecksetzen() {
+    gewaehlterTag = null;
+    const woche = document.querySelector('.woche');
+    if (woche) woche.scrollLeft = 0;
+    vergissRollstand('woche');
+  }
 };

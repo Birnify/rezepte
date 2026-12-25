@@ -2,14 +2,14 @@
 import { speichern } from '../kern/zustand.js';
 import { offenesBlatt, oeffneBlatt } from '../kern/blatt.js';
 import { neuZeichnen } from '../kern/buehne.js';
-import { ersetze, zurueck } from '../kern/router.js';
+import { ersetze, zurueck, verlasse } from '../kern/router.js';
 import { esc, fett, minutenText, dauer, anzahl, kurz } from '../helfer.js';
 import { rezept, faktor } from '../modell/rezepte.js';
 import { kochAuswahl, kochStand, listenText, blaettere, zurGemerktenStelle, fertigGekocht, restzeit } from '../modell/kochen.js';
 import * as timer from '../dienste/timer.js';
 import { kreuz, liste as listeSymbol, uhr } from '../ui/icons.js';
-import { punkt, zutatZeile, mengenHinweis } from '../ui/bausteine.js';
-import { schliessen, elternSeite } from './teile/schliessen.js';
+import { punkt, zutatZeile, mengenHinweis, bogen } from '../ui/bausteine.js';
+import { schliessen, zumStart, elternSeite } from './teile/schliessen.js';
 import { nichtsZuTun } from './teile/erledigt.js';
 import { hinweis } from '../ui/hinweis.js';
 import { wachhalten, wachBeenden, passeSchriftAn, balkenZiehen } from './teile/kochanzeige.js';
@@ -20,8 +20,8 @@ const nichtsOffen = (r, naechster) => ({
   html: `<div class="kochkopf">${schliessen(elternSeite(r, []))}</div><div class="seite">${nichtsZuTun(r, naechster)}</div>`
 });
 
-function kochKopf(eltern, b) {
-  return `<div class="kochkopf">${schliessen(eltern)}<button type="button" class="rund" data-aktion="zutaten" `
+function kochKopf(kreuzKnopf, b) {
+  return `<div class="kochkopf">${kreuzKnopf}<button type="button" class="rund" data-aktion="zutaten" `
     + `aria-label="Zutaten für ${esc(b.name)}" aria-expanded="${zutatenOffen()}">${listeSymbol}</button></div>`;
 }
 
@@ -30,7 +30,7 @@ function rueckZeile(rid, merke) {
   if (!merke) return '';
   const fremd = merke.rid !== rid && rezept(merke.rid);
   const wohin = `${fremd ? `${esc(kurz(fremd))}, ` : ''}Schritt ${merke.i + 1}`;
-  return `<button type="button" class="rueckzeile" data-aktion="zurStelle">Zurück zu ${wohin}</button>`;
+  return `<button type="button" class="rueckzeile" data-aktion="zurStelle">Wieder zu ${wohin}</button>`;
 }
 
 function fortschritt(i, n) {
@@ -66,21 +66,18 @@ function timerKnopf(schritt, laeuft) {
 
 function zutatenBlatt(b, f) {
   if (!zutatenOffen()) return '';
-  return `<div class="abdeckung" data-aktion="blattZu"></div>
-        <div class="zutatenblatt" role="dialog" aria-label="Zutaten für ${esc(b.name)}">
-          <div class="kartenkopf"><h2>${esc(b.name)}</h2>`
+  return bogen(`Zutaten für ${b.name}`, `<div class="kartenkopf"><h2>${esc(b.name)}</h2>`
     + `<button type="button" class="rund" data-aktion="blattZu" aria-label="Zutaten schließen">${kreuz}</button></div>
-          ${b.zutaten.map((x) => zutatZeile(x, f)).join('')}
-        </div>`;
+          ${b.zutaten.map((x) => zutatZeile(x, f)).join('')}`, 'zutatenblatt');
 }
 
-function seite(r, eltern, heutige, s) {
+function seite(r, kreuzKnopf, heutige, s) {
   const { i } = s;
   const schritt = heutige[i];
   const b = schritt.b;
   const n = heutige.length;
   return `<div class="kochmodus">
-        ${kochKopf(eltern, b)}
+        ${kochKopf(kreuzKnopf, b)}
         <div class="kochinhalt">
           <div class="titelzeile">${punkt(b, 56)}<div class="spalte"><b class="kochname" id="kochname">${esc(b.name)}</b>`
     + `<span id="kochzahl">Schritt ${i + 1} von ${n}</span></div></div>
@@ -103,18 +100,19 @@ const leiste = (erster, letzter) => ({
   ]
 });
 
-/** Abschluss: abhaken, zurück zur Herkunft, mit „Rückgängig". */
-function fertig(r, bausteine, eltern) {
+/** Abschluss: abhaken, zurück zum Startort, mit „Rückgängig". */
+function fertig(r, bausteine, eltern, von) {
   const abschluss = fertigGekocht(r, bausteine);
   speichern();
-  if (abschluss.anzahl) {
-    hinweis(`${anzahl(abschluss.anzahl, 'Teil', 'Teile')} erledigt`, {
+  if (abschluss.anzahl || abschluss.ausDemPlan) {
+    const text = abschluss.ausDemPlan ? 'Gekocht · aus dem Plan genommen' : `${anzahl(abschluss.anzahl, 'Teil', 'Teile')} erledigt`;
+    hinweis(text, {
       knopf: 'Rückgängig',
       dauer: 5000,
       tun: () => { abschluss.rueckgaengig(); speichern(); neuZeichnen(); }
     });
   }
-  zurueck(eltern);
+  if (von) verlasse(von); else zurueck(eltern);
 }
 
 function aktionen({ r, bausteine, eltern, heutige, s }) {
@@ -128,7 +126,7 @@ function aktionen({ r, bausteine, eltern, heutige, s }) {
     },
     voriger: () => { blaettere(s, Math.max(0, s.i - 1)); return true; },
     weiter: () => {
-      if (s.i === heutige.length - 1) { fertig(r, bausteine, eltern); return false; }
+      if (s.i === heutige.length - 1) { fertig(r, bausteine, eltern, s.von); return false; }
       blaettere(s, s.i + 1);
       return true;
     },
@@ -147,7 +145,7 @@ function nachZeichnen(heutige, s) {
   balkenZiehen(heutige, () => s.i, (i) => {
     blaettere(s, i);
     neuZeichnen();
-  });
+  }, neuZeichnen);
 }
 
 export const kochen = {
@@ -162,9 +160,9 @@ export const kochen = {
     if (!heutige.length) return nichtsOffen(r, naechster);
     // Die Bausteine gehören in die Adresse: Tageswechsel oder Abhaken ändern dann nicht, was gekocht wird.
     if (!genannt) return { html: '', danach: () => ersetze(`#/kochen/${r.id}/${listenText(bausteine)}`) };
-    const eltern = elternSeite(r, bausteine);
+    const eltern = s.von || elternSeite(r, bausteine);
     return {
-      html: seite(r, eltern, heutige, s),
+      html: seite(r, s.von ? zumStart(s.von) : schliessen(eltern), heutige, s),
       leiste: leiste(s.i === 0, s.i === heutige.length - 1),
       blatt: zutatenBlatt(heutige[s.i].b, faktor(r)),
       aktionen: aktionen({ r, bausteine, eltern, heutige, s }),

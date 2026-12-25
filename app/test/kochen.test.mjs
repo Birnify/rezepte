@@ -12,6 +12,8 @@ test('restzeit: Timer zählen ihre Dauer, Schritte während eines Timers nichts,
   assert.equal(k.restzeit(schritte, 0), 6 + 30 + 6);
   assert.equal(k.restzeit(schritte, 2), 6);
   assert.equal(k.restzeit(schritte, 4), 0);
+  const mitTimer = { arbeit: 5, schritte: [] };
+  assert.equal(k.restzeit([{ b: mitTimer, timer: 20 }, { b: mitTimer, timer: 15, waehrend: 0 }], 0), 20, 'nebenher zählt nie');
   const lang = { arbeit: 90, schritte: [{}] };
   assert.equal(k.restzeit([{ b: lang }], 0), 10, 'höchstens 10 Minuten je Schritt');
 });
@@ -106,4 +108,52 @@ test('Sprung zum Timer eines anderen Kochens führt auch dorthin zurück', () =>
   const stand = k.kochStand(b, k.kochAuswahl(b, ziel.liste).bausteine).s;
   assert.equal(stand.i, 1);
   assert.deepEqual(k.zurGemerktenStelle(stand), { ...offen, i: 5 });
+});
+
+test('Fertig mit allem erledigt nimmt das Gericht aus dem Plan; Rückgängig stellt alles her', () => {
+  const r = vorbereitet('ganz', 0);
+  hakeAb(r, 'jus', true);
+  const rest = k.kochAuswahl(r, 'teig,teller').bausteine;
+  k.blaettere(k.kochStand(r, rest).s, 2);
+  z.bereit.ganz = { 'teig:0': true };
+  const eintrag = plan.planEintrag(r);
+  const abschluss = k.fertigGekocht(r, rest);
+  assert.ok(abschluss.ausDemPlan);
+  assert.equal(plan.planEintrag(r), null);
+  assert.equal(z.kochen.ganz, undefined);
+  assert.equal(z.bereit.ganz, undefined);
+  abschluss.rueckgaengig();
+  assert.equal(plan.planEintrag(r), eintrag);
+  assert.deepEqual(z.erledigt.ganz, { jus: true, teig: false, teller: false });
+  assert.equal(z.kochen.ganz['teig,teller'].i, 2);
+  assert.deepEqual(z.bereit.ganz, { 'teig:0': true });
+});
+
+test('Fertig mit offenen Teilen: Gericht bleibt, Bereitstellen wird geleert', () => {
+  const r = vorbereitet('teils', 0);
+  z.bereit.teils = { 'jus:0': true };
+  assert.ok(!k.fertigGekocht(r, k.kochAuswahl(r, 'jus').bausteine).ausDemPlan);
+  assert.ok(plan.planEintrag(r));
+  assert.equal(z.bereit.teils, undefined);
+});
+
+test('Startort: gemerkt beim Beginn, bleibt beim Blättern und Timersprung; Kochseiten zählen nicht', () => {
+  const r = vorbereitet('ort', 0);
+  k.merkeStartort(r, r.bausteine, '#/plan');
+  assert.equal(k.laufendesKochen()?.r.id === 'ort', false, 'noch nichts begonnen');
+  const { s } = k.kochStand(r, r.bausteine);
+  k.blaettere(s, 2);
+  k.springeZuTimer({ rezept: 'ort', baustein: 'jus', nr: 0, liste: 'jus,teig,teller' }, null);
+  k.merkeStartort(r, r.bausteine, '#/kochen/x/jus');
+  k.merkeStartort(r, r.bausteine, null);
+  assert.equal(s.von, '#/plan');
+  k.merkeStartort(r, r.bausteine, '');
+  assert.equal(s.von, '#/', 'neu von der Übersicht begonnen');
+});
+
+test('Timer ohne Rezept oder Teil werden aussortiert', () => {
+  vorbereitet('da', null);
+  z.timer = [{ id: 'a', rezept: 'da', baustein: 'jus' }, { id: 'b', rezept: 'weg', baustein: 'jus' }, { id: 'c', rezept: 'da', baustein: 'weg' }];
+  k.raeumeTimer();
+  assert.deepEqual(z.timer.map((t) => t.id), ['a']);
 });

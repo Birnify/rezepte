@@ -28,14 +28,26 @@ export const teile = (hash) => hash.replace(/^#\/?/, '').split('/').map(entschlu
 const ORTE = { '': 'rezepte', plan: 'plan', einkauf: 'einkauf' };
 
 /** Der Bereich einer Seite; `vorher` ist der Bereich, aus dem man kommt (nach Neuladen ohne Merker: keiner). */
-export const bereichVon = (hash, vorher) => ORTE[teile(hash)[0]] || vorher || 'rezepte';
+export function bereichVon(hash, vorher) {
+  const [erster, zweiter] = teile(hash);
+  // „Kaufen" (#/einkauf/<id>) ist eine Handlung und wechselt den Bereich nicht.
+  const ort = erster === 'einkauf' && zweiter ? null : ORTE[erster];
+  return ort || vorher || 'rezepte';
+}
 
 /** Der Bereich der gezeigten Seite. */
 export const bereich = () => history.state?.bereich || bereichVon(location.hash);
 
+/** [ansicht, werte, statt?]: `statt` ist die Adresse der gezeigten Seite, wenn die verlangte es nicht (mehr) gibt. */
 export function finde(hash) {
   const [bereich, ...rest] = teile(hash);
-  return routen.get(bereich)?.(rest) || standard;
+  return routen.get(bereich)?.(rest) || (teile(hash).join('/') ? [...standard, '#/'] : standard);
+}
+
+/** Die Adresse stillschweigend berichtigen, ohne neu zu zeichnen. */
+export function berichtige(hash) {
+  const stand = history.state;
+  history.replaceState(stand && { ...stand, bereich: bereichVon(hash, stand.bereich) }, '', hash);
 }
 
 /** Wie die Seite hinter der Adresse heißt (`titel` der Ansicht). */

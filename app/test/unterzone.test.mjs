@@ -13,7 +13,9 @@ test('Bereich: Hauptansichten setzen ihn, Rezept und Kochen behalten ihn', () =>
   assert.equal(bereichVon('', 'einkauf'), 'rezepte');
   assert.equal(bereichVon('#/plan', 'rezepte'), 'plan');
   assert.equal(bereichVon('#/plan/huhn', 'rezepte'), 'plan');
-  assert.equal(bereichVon('#/einkauf/huhn', 'plan'), 'einkauf');
+  assert.equal(bereichVon('#/einkauf', 'plan'), 'einkauf');
+  assert.equal(bereichVon('#/einkauf/huhn', 'plan'), 'plan', '„Kaufen" wechselt den Bereich nicht');
+  assert.equal(bereichVon('#/einkauf/huhn', 'rezepte'), 'rezepte');
   for (const hash of ['#/rezept/huhn', '#/rezept/huhn/jus', '#/bereit/huhn', '#/kochen/huhn/jus']) {
     assert.equal(bereichVon(hash, 'plan'), 'plan', hash);
     assert.equal(bereichVon(hash, undefined), 'rezepte', `${hash} nach Neuladen ohne Merker`);

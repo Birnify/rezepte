@@ -1,4 +1,4 @@
-// Blatt „Essen am": Datum und Uhrzeit für ein oder mehrere Gerichte.
+// Blatt „Termin": Datum und Uhrzeit für ein oder mehrere Gerichte.
 import { speichern } from '../../kern/zustand.js';
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../../kern/blatt.js';
 import { esc, tagKurz, heute, vierzehnTage, kurz } from '../../helfer.js';
@@ -39,7 +39,7 @@ function gerichtListe(blatt) {
 export function terminBlatt() {
   const blatt = offenesBlatt();
   const tage = vierzehnTage().map((iso) => tagKnopf(iso, iso === blatt.datum, 'blattDatum'));
-  return bogen('Essen am', `<h2>Essen am</h2>
+  return bogen('Termin', `<h2>Termin</h2>
     <div class="tagreihe">${tage.join('')}</div>
     <label class="karte zeile uhrzeit"><span class="zeile-text">Uhrzeit</span><input type="time" data-eingabe="zeit" value="${esc(blatt.zeit)}"></label>
     ${blatt.mitListe ? gerichtListe(blatt) : ''}

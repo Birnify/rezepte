@@ -21,13 +21,21 @@ export function uebernehmen(stand) {
   return stand;
 }
 
-/** Gespeicherten Text in einen vollständigen Stand verwandeln; Unlesbares ergibt den leeren Stand. */
-export function ausText(text) {
+/** Gespeicherten Text in einen vollständigen Stand verwandeln; Unlesbares geht an `beiDefekt` und ergibt den leeren Stand. */
+export function ausText(text, beiDefekt) {
   try {
-    return uebernehmen({ ...structuredClone(LEER), ...JSON.parse(text || '{}') });
+    const stand = { ...structuredClone(LEER), ...JSON.parse(text || '{}') };
+    if (!Array.isArray(stand.plan) || !Array.isArray(stand.timer)) throw new Error('unlesbar');
+    return uebernehmen(stand);
   } catch {
+    if (text) beiDefekt?.(text);
     return structuredClone(LEER);
   }
+}
+
+/** Den Rohtext aufheben, bevor mit leerem Stand weitergearbeitet (und darüber gespeichert) wird. */
+function sichereDefekt(text) {
+  try { localStorage.setItem(`${SCHLUESSEL}.defekt`, text); } catch { /* ohne Speicher */ }
 }
 
 /** Ohne Speicher (privater Modus, Node) beginnt die App leer. */
@@ -35,7 +43,7 @@ function gespeichert() {
   try { return localStorage.getItem(SCHLUESSEL); } catch { return null; }
 }
 
-export const z = ausText(gespeichert());
+export const z = ausText(gespeichert(), sichereDefekt);
 
 export function speichern() {
   try { localStorage.setItem(SCHLUESSEL, JSON.stringify(z)); } catch { /* privater Modus: nur im Speicher */ }

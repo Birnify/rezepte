@@ -35,4 +35,5 @@ test('portionenText: Einzahl und Mehrzahl', async () => {
   const { portionenText } = await import('../js/helfer.js');
   assert.equal(portionenText(1), '1 Portion');
   assert.equal(portionenText(4), '4 Portionen');
+  assert.equal(portionenText(0.5), '0,5 Portionen');
 });

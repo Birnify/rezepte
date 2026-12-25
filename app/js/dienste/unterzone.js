@@ -2,7 +2,7 @@
 // hier kommen Bereich, Zahl im Plan und das laufende Kochen dazu.
 import { speichern } from '../kern/zustand.js';
 import { registriereAktion, neuZeichnen } from '../kern/buehne.js';
-import { bereich, teile } from '../kern/router.js';
+import { bereich, teile, finde } from '../kern/router.js';
 import { kurz } from '../helfer.js';
 import { planListe } from '../modell/plan.js';
 import { laufendesKochen, verwerfeKochen } from '../modell/kochen.js';
@@ -24,10 +24,14 @@ export function zeichnen({ leiste }) {
   document.getElementById('weiterkochen').innerHTML = leiste?.reiter ? weiterkochen() : '';
 }
 
-// Ein Reiter führt zur Hauptansicht; steht man schon dort, rollt er nach oben.
+// Ein Reiter führt zur Hauptansicht. Der aktive setzt sie zurück; steht man schon dort, ohne neuen Verlaufseintrag.
 registriereAktion('bereich', (ziel, ereignis) => {
-  if (teile(location.hash).join('/') !== teile(ziel.getAttribute('href')).join('/')) return;
+  const href = ziel.getAttribute('href');
+  const aktiv = ziel.getAttribute('aria-current') === 'page';
+  if (aktiv) finde(href)[0].zuruecksetzen?.();
+  if (teile(location.hash).join('/') !== teile(href).join('/')) return;
   ereignis.preventDefault();
+  if (aktiv) neuZeichnen();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 

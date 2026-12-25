@@ -10,6 +10,15 @@ test('leerer oder unlesbarer Speicher ergibt den leeren Stand', () => {
   assert.deepEqual(Object.keys(z), ['portionen', 'plan', 'erledigt', 'einkauf', 'bereit', 'kochen', 'timer']);
 });
 
+test('Unlesbares geht zum Sichern, Lesbares und Leeres nicht', () => {
+  const gesichert = [];
+  const sichere = (t) => gesichert.push(t);
+  for (const text of [null, '', '{}', '{"plan":[]}']) ausText(text, sichere);
+  assert.deepEqual(gesichert, []);
+  for (const text of ['kaputt', '{"plan":7}']) assert.deepEqual(ausText(text, sichere).plan, []);
+  assert.deepEqual(gesichert, ['kaputt', '{"plan":7}']);
+});
+
 test('Migration: Termin und Vorauswahl werden Plan-Einträge, ohne Doppelte', () => {
   const stand = ausText(JSON.stringify({ termin: { rezept: 'a', datum: '2099-01-02' }, planRezept: 'a' }));
   assert.deepEqual(stand.plan, [{ rezept: 'a', datum: '2099-01-02', zeit: '19:00', tage: {} }]);

@@ -168,6 +168,7 @@ a.gross-knopf { display: flex; align-items: center; justify-content: center; }
 /* Blatt von unten */
 .bogen { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 480px; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 12px 16px var(--unten); background: var(--grund); border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -8px 32px rgba(0,0,0,.18); }
 .bogen > * { flex: none; }
+[role="dialog"]:focus, [role="dialog"]:focus-visible { outline: none; }
 .griff { align-self: center; width: 36px; height: 5px; border-radius: 3px; background: rgba(17,17,17,.2); }
 .uhrzeit input { min-height: 44px; border: 0; border-radius: 16px; background: var(--flaeche); padding: 0 12px; font-weight: 600; }
 .tagzeile { width: 100%; text-align: left; }
@@ -241,6 +242,7 @@ body[data-ansicht="kochen"] .ansicht { padding-bottom: 0; }
 .kochmodus .restzeit { display: flex; justify-content: space-between; gap: 12px; margin-top: -8px; font-size: 17px; color: var(--neben); }
 .rueckzeile { flex: none; align-self: flex-start; min-height: 44px; margin-top: -8px; padding: 0 16px; border-radius: var(--radius); background: var(--flaeche); font-size: 17px; font-weight: 600; }
 .kochhinweis { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--linie, rgba(17,17,17,.08)); }
+.kochinhalt.vorschau :is(.kochhinweis, .timerknopf, .restzeit, .etikett) { visibility: hidden; }
 .satzflaeche { flex: 1; min-height: 0; overflow: hidden; }
 .satzflaeche.rollt { overflow-y: auto; }
 #satz { font-size: 34px; line-height: 1.2; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }

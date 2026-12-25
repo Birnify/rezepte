@@ -71,7 +71,7 @@ export function mengeText(menge, einheit) {
 /** „1 Gericht" / „3 Gerichte" */
 export const anzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
-export const portionenText = (n) => anzahl(n, 'Portion', 'Portionen');
+export const portionenText = (n) => `${zahl(n)} ${n === 1 ? 'Portion' : 'Portionen'}`;
 
 /** Name eines Rezepts, wie er in Listen steht. */
 export const kurz = (r) => r.kurztitel || r.titel;

@@ -72,15 +72,46 @@ test('tagVon mit und ohne Verschiebung', () => {
   assert.deepEqual(t.tage, {}, 'zurück auf den Vorschlag speichert nichts');
 });
 
-test('Verschiebungen verfallen nur bei neuem Datum', () => {
+test('Termin ändern behält Häkchen; nur Tage nach dem neuen Esstag verfallen', () => {
   m.setzeTag(a, jus, '2099-03-08');
   r.hakeAb(a, 'teig', true);
   m.setzeTermin(['a'], '2099-03-10', '18:00');
   assert.deepEqual(m.terminFuer(a).tage, { jus: '2099-03-08' });
   m.setzeTermin(['a'], '2099-03-12', '18:00');
+  assert.deepEqual(m.terminFuer(a).tage, { jus: '2099-03-08' }, 'liegt noch vor dem Essen');
+  assert.equal(m.tagVon(m.terminFuer(a), teig), '2099-03-11', 'Vorschlag neu berechnet');
+  m.setzeTermin(['a'], '2099-03-05', '18:00');
   assert.deepEqual(m.terminFuer(a).tage, {});
-  assert.equal(m.tagVon(m.terminFuer(a), jus), '2099-03-09');
-  assert.equal(z.erledigt.a.teig, true, 'Abgehaktes bleibt beim Verschieben eines kommenden Essens');
+  assert.equal(z.erledigt.a.teig, true);
+  m.setzeTermin(['a'], null);
+  assert.equal(z.erledigt.a.teig, true, 'auch beim Entfernen des Termins');
+  m.setzeTermin(['a'], tagMinus(heute(), 3), '18:00');
+  m.setzeTermin(['a'], '2099-03-12', '18:00');
+  assert.equal(z.erledigt.a.teig, true, 'auch nach einem vergangenen Termin');
+});
+
+test('Sammelliste: die Auswahl beginnt neu, wenn ein Gericht kommt, geht oder neu beginnt', () => {
+  const sammel = () => (z.einkauf['*'] ||= { zukauf: {}, auswahl: {} });
+  const merke = () => { sammel().auswahl = { 'mehl|g': false }; };
+  merke();
+  m.inDenPlan('d');
+  assert.deepEqual(sammel().auswahl, { 'mehl|g': false }, 'war schon im Plan');
+  const weg = m.ausDemPlan('d');
+  assert.deepEqual(sammel().auswahl, {});
+  merke();
+  m.inDenPlan('d');
+  assert.deepEqual(sammel().auswahl, {});
+  m.zurueckInDenPlan(weg);
+  assert.deepEqual(sammel().auswahl, { 'mehl|g': false }, 'Rückgängig stellt die Auswahl vor dem Herausnehmen her');
+});
+
+test('Einplanen lässt ein laufendes Kochen stehen', () => {
+  m.ausDemPlan('d');
+  z.kochen.d = { jus: { i: 2, um: 1 }, teig: { i: 0 } };
+  z.bereit.d = { 'jus:0': true };
+  m.inDenPlan('d');
+  assert.deepEqual(z.kochen.d, { jus: { i: 2, um: 1 } });
+  assert.equal(z.bereit.d, undefined);
 });
 
 test('vorschlagTag: so früh wie haltbar, nie vor dem Tag der Terminwahl, nie nach dem Esstag', () => {

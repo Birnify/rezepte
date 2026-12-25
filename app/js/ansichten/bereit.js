@@ -1,9 +1,10 @@
 // Bereitstellen: alle Zutaten der Bausteine, die gleich gekocht werden, zum Abhaken.
 import { z, speichern } from '../kern/zustand.js';
+import { woher } from '../kern/router.js';
 import { esc, mengeText, zutatMenge, tagKurz, heute } from '../helfer.js';
 import { rezept, faktor, erledigt, tageText } from '../modell/rezepte.js';
 import { terminFuer, tagVon } from '../modell/plan.js';
-import { kochAuswahl, listenText, bereitSchluessel, geraeteFuer } from '../modell/kochen.js';
+import { kochAuswahl, listenText, bereitSchluessel, geraeteFuer, merkeStartort } from '../modell/kochen.js';
 import { punkt, hakenZeile } from '../ui/bausteine.js';
 import { schliessen, elternSeite } from './teile/schliessen.js';
 import { nichtsZuTun } from './teile/erledigt.js';
@@ -29,7 +30,7 @@ function stand(r, { bausteine, genannt }, haken) {
   const zeilen = bereitSchluessel(bausteine);
   const fertig = zeilen.filter((k) => haken[k]).length;
   const tage = [...new Set(bausteine.map((b) => b.vorab?.tage || 0))];
-  const wann = tage.length === 1 ? tageText(tage[0]) : `${bausteine.length} Bausteine`;
+  const wann = tage.length === 1 ? tageText(tage[0]) : `${bausteine.length} Teile`;
   return `<p class="neben">${fuerWann(r, bausteine, genannt)}${wann} · ${fertig} von ${zeilen.length} bereit</p>`;
 }
 
@@ -37,7 +38,7 @@ function stand(r, { bausteine, genannt }, haken) {
 function schonFertig(r) {
   const namen = r.bausteine.filter((b) => erledigt(r, b))
     .map((b) => (b.vorab?.lagerung ? `${b.name} (${b.vorab.lagerung})` : b.name));
-  return namen.length ? `<p>Fertig: ${esc(namen.join(', '))}</p>` : '';
+  return namen.length ? `<p>Erledigt: ${esc(namen.join(', '))}</p>` : '';
 }
 
 function inhalt(r, auswahl, haken) {
@@ -64,6 +65,7 @@ export const bereit = {
     const r = rezept(id);
     const auswahl = kochAuswahl(r, liste);
     const { bausteine, genannt } = auswahl;
+    if (bausteine.length) merkeStartort(r, bausteine, woher());
     const haken = (z.bereit[r.id] ||= {});
     const eltern = elternSeite(r, genannt ? bausteine : []);
     const titel = genannt && bausteine.length === 1 ? bausteine[0].name : 'Bereitstellen';

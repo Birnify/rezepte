@@ -33,7 +33,7 @@ function bausteinZeile(r, t, b) {
           <a class="zeile-ziel" href="#/rezept/${esc(r.id)}/${esc(b.id)}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>`
     + `<small>${tage ? haelt(tage) : 'frisch'} · ${arbeitVon(b)} Min.</small></span></a>
           ${t ? tagWahlKnopf(t, b) : ''}
-          ${hakenKnopf({ aktion: 'fertig', key: b.id, an: erledigt(r, b), label: `${b.name} fertig` })}</div>`;
+          ${hakenKnopf({ aktion: 'fertig', key: b.id, an: erledigt(r, b), label: `${b.name} erledigt` })}</div>`;
 }
 
 /** Nach Tag; ohne Termin die am längsten haltbaren zuerst. */
@@ -67,7 +67,7 @@ const aktionen = (r) => ({
     return true;
   },
   fertig: (el) => { hakeAb(r, el.dataset.key, el.checked); speichern(); return true; },
-  // Aus dem Blatt oder von der Seite; erst wenn das Blatt aus dem Verlauf ist, die Seite verlassen.
+  // Aus dem Termin-Blatt; erst wenn das Blatt aus dem Verlauf ist, die Seite verlassen.
   herausnehmen: () => { schliesseBlatt(() => { entfernen(r.id); verlasse('#/plan'); }); }
 });
 
@@ -83,7 +83,6 @@ export const gericht = {
         <h1>${esc(kurz(r))}</h1>
         ${kopfKarte(r, t)}
         <div class="karte">${sortiert(r, t).map((b) => bausteinZeile(r, t, b)).join('')}</div>
-        <button type="button" class="text-knopf" data-aktion="herausnehmen">Aus dem Plan nehmen</button>
       </div>`,
       leiste: { reiter: true, aktionen: aktionsreihe(r) },
       blatt: blattHtml(r, t),

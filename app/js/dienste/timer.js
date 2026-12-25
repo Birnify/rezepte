@@ -3,7 +3,7 @@ import { z, speichern } from '../kern/zustand.js';
 import { registriereAktion, neuZeichnen } from '../kern/buehne.js';
 import { gehe, ersetze, teile } from '../kern/router.js';
 import { rezept, baustein } from '../modell/rezepte.js';
-import { springeZuTimer } from '../modell/kochen.js';
+import { springeZuTimer, raeumeTimer } from '../modell/kochen.js';
 import { esc } from '../helfer.js';
 import { punkt } from '../ui/bausteine.js';
 import { hinweis } from '../ui/hinweis.js';
@@ -94,6 +94,7 @@ export function zeichnen() {
 
 export function takt(beiAenderung) {
   geaendert = beiAenderung;
+  raeumeTimer();
   const abgelaufen = () => z.timer.filter((t) => t.ende <= Date.now()).length;
   let zuletzt = abgelaufen();
   setInterval(() => {

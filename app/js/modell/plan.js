@@ -1,5 +1,5 @@
 // Der Plan: welche Gerichte, wann gegessen und an welchem Tag welcher Baustein gemacht wird.
-import { z } from '../kern/zustand.js';
+import { z, einkaufStand } from '../kern/zustand.js';
 import { heute, tagMinus, tagPlus, tagKurz } from '../helfer.js';
 import { rezept, erledigt, arbeitVon } from './rezepte.js';
 import { wirdGekauft } from './einkauf.js';
@@ -24,12 +24,20 @@ export const tagVon = (t, b) => t.tage?.[b.id] || vorschlagTag(t, b);
 /** Bausteine, die selbst gemacht werden. */
 export const geplant = (r) => r.bausteine.filter((b) => !wirdGekauft(r, b));
 
-/** Ein neuer Durchgang: abgehakte Bausteine, Bereitstellen, Kochstand und Einkaufsauswahl beginnen von vorn. */
+/** Die Zutaten-Auswahl der Sammelliste gilt nur, solange dieselben Gerichte im Plan sind. */
+function vergissSammelAuswahl() {
+  if (z.einkauf['*']) z.einkauf['*'].auswahl = {};
+}
+
+/** Ein neuer Durchgang: Häkchen, Bereitstellen und Einkaufsauswahl beginnen von vorn; ein laufendes Kochen bleibt. */
 function neuBeginnen(rid) {
   delete z.erledigt[rid];
   delete z.bereit[rid];
-  delete z.kochen[rid];
+  const laufend = Object.entries(z.kochen[rid] || {}).filter(([, s]) => s.um && s.i > 0);
+  if (laufend.length) z.kochen[rid] = Object.fromEntries(laufend);
+  else delete z.kochen[rid];
   if (z.einkauf[rid]) z.einkauf[rid].auswahl = {};
+  vergissSammelAuswahl();
 }
 
 /** Rezept ohne Termin in den Plan legen; ist es schon drin, bleibt alles wie es ist. */
@@ -59,21 +67,29 @@ export function ausDemPlan(rid) {
   const [eintrag] = z.plan.splice(stelle, 1);
   const stand = z.erledigt[rid];
   delete z.erledigt[rid];
-  return { eintrag, stelle, stand };
+  const sammel = z.einkauf['*']?.auswahl;
+  vergissSammelAuswahl();
+  return { eintrag, stelle, stand, sammel };
 }
 
-export function zurueckInDenPlan({ eintrag, stelle, stand }) {
+export function zurueckInDenPlan({ eintrag, stelle, stand, sammel }) {
   z.plan = z.plan.filter((e) => e.rezept !== eintrag.rezept);
   z.plan.splice(stelle, 0, eintrag);
   if (stand) z.erledigt[eintrag.rezept] = stand;
+  if (sammel) einkaufStand('*').auswahl = sammel;
 }
 
-/** Essenstermin setzen (datum null: entfernen). Bei neuem Datum verfallen verschobene Tage. */
+/**
+ * Essenstermin setzen (datum null: entfernen). Häkchen bleiben. Bei neuem Datum werden die Vorschläge neu berechnet;
+ * von Hand gelegte Tage, die danach lägen, verfallen.
+ */
 export function setzeTermin(ids, datum, zeit) {
   for (const rid of ids) {
     const e = inDenPlan(rid);
-    if (e.datum && e.datum < heute() && e.datum !== datum) neuBeginnen(rid);
-    if (e.datum !== datum) { e.tage = {}; e.ab = heute(); }
+    if (e.datum !== datum) {
+      e.ab = heute();
+      if (datum) e.tage = Object.fromEntries(Object.entries(e.tage || {}).filter(([, tag]) => tag <= datum));
+    }
     e.datum = datum;
     if (zeit) e.zeit = zeit;
   }

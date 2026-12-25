@@ -3,24 +3,37 @@ import { einkaufStand } from '../kern/zustand.js';
 import { heute, tagPlus, zutatMenge, kurz } from '../helfer.js';
 import { daten, faktor, erledigt } from './rezepte.js';
 
-/** Anzeige im Einkauf: Zukaufen ist die Voreinstellung. */
-export const zukaufGewaehlt = (r, b) => !!b.zukaufen && (einkaufStand(r.id).zukauf[b.id] ?? true);
-/** Aus Plan und Kochen fällt ein Baustein erst, wenn Zukaufen ausdrücklich angetippt wurde (Entwurf zeigt ihn sonst). */
-export const wirdGekauft = (r, b) => !!b.zukaufen && einkaufStand(r.id).zukauf[b.id] === true;
+/**
+ * Wird dieser Teil gekauft statt selbst gemacht? Voreinstellung: zukaufen, wenn der Baustein `zukaufen` hat.
+ * Liste, Plan, Bereitstellen und Kochen fragen alle hier.
+ */
+export const wirdGekauft = (r, b) => !!b.zukaufen && (einkaufStand(r.id).zukauf[b.id] ?? true);
 
 export function istVorrat(zutat) {
   if (zutat.vorrat) return true;
+  // Nur der volle Name: „Zucker, braun" ist nicht „Zucker".
   const n = zutat.name.toLowerCase();
-  return daten.vorrat.some((v) => { const x = v.toLowerCase(); return x === n || x === n.split(',')[0]; });
+  return daten.vorrat.some((v) => v.toLowerCase() === n);
 }
 
 const runde = (x) => Math.round(x * 100) / 100;
 const GRUNDEINHEIT = { kg: 'g', l: 'ml' };
 
+/** Schreibweisen je Einheit: zuerst Einzahl, dann Mehrzahl, dann weitere. */
+const EINHEITEN = [
+  ['Zehe', 'Zehen'], ['Zweig', 'Zweige'], ['Stück', 'Stück', 'Stk.', 'Stk'], ['Blatt', 'Blätter'], ['Bund', 'Bund', 'Bd.'],
+  ['Prise', 'Prisen'], ['Scheibe', 'Scheiben'], ['Dose', 'Dosen'], ['Päckchen', 'Päckchen', 'Pck.', 'Pkg.'],
+  ['Glas', 'Gläser'], ['Stange', 'Stangen'], ['Knolle', 'Knollen'], ['Becher', 'Becher'], ['Tasse', 'Tassen']
+];
+/** Jede Schreibweise wird zur Einzahl, damit sich gleiche Einheiten zusammenzählen. */
+const einzahl = (einheit) => EINHEITEN.find((w) => w.some((x) => x.toLowerCase() === einheit.toLowerCase()))?.[0] ?? einheit;
+/** Passend zur Menge: „1 Zehe", „3 Zehen". */
+const gebeugt = (menge, einheit) => (menge > 1 && EINHEITEN.find(([x]) => x === einheit)?.[1]) || einheit;
+
 /** Menge einer Zutat mit Faktor; kg und l werden zu g und ml, damit sich alles addieren lässt. */
 function grundMenge(zutat, f) {
   const menge = zutatMenge(zutat, f);
-  const einheit = zutat.einheit || '';
+  const einheit = einzahl(zutat.einheit || '');
   if (menge == null || !Object.hasOwn(GRUNDEINHEIT, einheit)) return { menge, einheit };
   return { menge: menge * 1000, einheit: GRUNDEINHEIT[einheit] };
 }
@@ -49,10 +62,12 @@ export function einkaufsListe(rezepte) {
       // Bei mehreren Gerichten steht je Gericht eine Herkunft, sonst je Baustein.
       const woher = mehrere ? kurz(r) : b.name;
       if (erledigt(r, b)) continue;
-      if (zukaufGewaehlt(r, b)) { nimm(kaufen, b.zukaufen, woher, f); continue; }
+      if (wirdGekauft(r, b)) { nimm(kaufen, b.zukaufen, woher, f); continue; }
       for (const zutat of b.zutaten) nimm(istVorrat(zutat) ? vorrat : kaufen, zutat, woher, f);
     }
   }
+  const beuge = (x) => { x.einheit = gebeugt(x.menge, x.einheit); };
+  for (const zeile of [...kaufen.values(), ...vorrat.values()]) [zeile, ...zeile.teile].forEach(beuge);
   return { kaufen: [...kaufen.values()], vorrat: [...vorrat.values()] };
 }
 
@@ -65,5 +80,21 @@ export const ausgewaehlt = (stand, { kaufen, vorrat }) => [
   ...vorrat.filter((x) => gewaehlt(stand, x.key, true))
 ];
 
-/** Im Einkauf vorausgewählt: Gerichte der nächsten 7 Tage; ein Antippen gilt, bis das Gericht den Plan verlässt. */
-export const imEinkauf = (e) => e.einkauf ?? (!!e.datum && e.datum >= heute() && e.datum <= tagPlus(heute(), 7));
+const wannText = (e) => `${e.datum} ${e.zeit}`;
+
+/** Vorauswahl: Esstermin in den nächsten 7 Tagen; liegt dort nichts, das zeitlich nächste Gericht. */
+function vorauswahl(eintraege) {
+  const kommend = eintraege.filter((e) => e.datum >= heute()).sort((a, b) => wannText(a).localeCompare(wannText(b)));
+  const bald = kommend.filter((e) => e.datum <= tagPlus(heute(), 7));
+  if (bald.length) return bald;
+  // Sonst das nächste; ohne kommenden Termin das erste undatierte, zur Not das zuletzt vergangene.
+  const naechstes = kommend[0] || eintraege.find((e) => !e.datum)
+    || [...eintraege].sort((a, b) => wannText(b).localeCompare(wannText(a)))[0];
+  return naechstes ? [naechstes] : [];
+}
+
+/** Die Plan-Einträge, für die eingekauft wird; ein Antippen gilt, bis das Gericht den Plan verlässt. */
+export function einkaufsWahl(eintraege) {
+  const vorab = vorauswahl(eintraege);
+  return eintraege.filter((e) => e.einkauf ?? vorab.includes(e));
+}

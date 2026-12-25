@@ -33,7 +33,7 @@ function bausteinZeile(r, b) {
   const fertig = erledigt(r, b);
   const umfang = `${anzahl(b.zutaten.length, 'Zutat', 'Zutaten')} · ${anzahl(b.schritte.length, 'Schritt', 'Schritte')}`;
   return `<a class="zeile bausteinzeile${fertig ? ' erledigt' : ''}" href="#/rezept/${esc(r.id)}/${esc(b.id)}">
-          ${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${umfang}${fertig ? ' · fertig' : ''}</small></span>
+          ${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b><small>${umfang}${fertig ? ' · erledigt' : ''}</small></span>
           <small>${marke(b)}</small>${pfeil}</a>`;
 }
 

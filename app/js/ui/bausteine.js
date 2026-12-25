@@ -76,6 +76,9 @@ export function tagKnopf(iso, an, aktion, inhalt = '') {
 }
 
 /** Blatt von unten; ein Tipp daneben löst die Aktion `blattZu` aus. */
-export const bogen = (name, inhalt) => `<div class="abdeckung" data-aktion="blattZu"></div>
-  <div class="bogen" role="dialog" aria-modal="true" aria-label="${esc(name)}">`
-  + `<span class="griff" aria-hidden="true"></span>${inhalt}</div>`;
+export const bogen = (name, inhalt, klasse = 'bogen') => `<div class="abdeckung" data-aktion="blattZu"></div>
+  <div class="${klasse}" role="dialog" aria-modal="true" aria-label="${esc(name)}" tabindex="-1">`
+  + `${klasse === 'bogen' ? '<span class="griff" aria-hidden="true"></span>' : ''}${inhalt}</div>`;
+
+/** Derselbe Hinweis in Plan und Einkauf. */
+export const LEERER_PLAN = 'Noch nichts geplant. Öffne ein Rezept und tippe auf „Einplanen".';

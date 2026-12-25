@@ -1,6 +1,8 @@
 // Alles: Netz zuerst, ohne Netz aus dem Zwischenspeicher.
-const HUELLE = 'rezepte-huelle-v13';
-const INHALT = 'rezepte-inhalt-v13';
+// Die Hülle ist je Fassung neu; Daten und Bilder behalten ihren Speicher.
+const HUELLE = 'rezepte-huelle-v14';
+const INHALT = 'rezepte-inhalt';
+const GEDULD = 3000;
 const DATEIEN = [
   './', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest',
   'js/helfer.js', 'js/routen.js',
@@ -17,9 +19,12 @@ const DATEIEN = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(HUELLE)
-    .then((c) => c.addAll(DATEIEN.map((d) => new Request(d, { cache: 'reload' }))))
-    .then(() => self.skipWaiting()));
+  const frisch = (d) => new Request(d, { cache: 'reload' });
+  e.waitUntil(Promise.all([
+    caches.open(HUELLE).then((c) => c.addAll(DATEIEN.map(frisch))),
+    // Damit die App schon nach dem ersten Besuch ohne Netz läuft.
+    caches.open(INHALT).then((c) => c.add(frisch('daten.json')))
+  ]).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -30,18 +35,23 @@ self.addEventListener('activate', (e) => {
     .then(() => self.clients.claim()));
 });
 
-/** Netz zuerst (immer frisch nachgefragt), ohne Netz aus dem Zwischenspeicher. So ist die App nie halb alt, halb neu. */
-async function netzZuerst(anfrage, name, frisch = true) {
-  const speicher = await caches.open(name);
-  try {
-    const antwort = await (frisch ? fetch(anfrage.url, { cache: 'no-cache' }) : fetch(anfrage));
-    if (antwort.ok) speicher.put(anfrage, antwort.clone());
+/**
+ * Netz zuerst (immer frisch nachgefragt). Ohne Netz, oder wenn es länger als GEDULD dauert, aus dem Zwischenspeicher;
+ * die späte Antwort füllt ihn trotzdem.
+ */
+function netzZuerst(ereignis, name, frisch = true) {
+  const anfrage = ereignis.request;
+  const speicher = caches.open(name);
+  const netz = (frisch ? fetch(anfrage.url, { cache: 'no-cache' }) : fetch(anfrage)).then(async (antwort) => {
+    if (antwort.ok) await (await speicher).put(anfrage, antwort.clone()).catch(() => {});
     return antwort;
-  } catch (fehler) {
-    const alt = await speicher.match(anfrage, { ignoreSearch: true });
-    if (alt) return alt;
-    throw fehler;
-  }
+  });
+  ereignis.waitUntil(netz.catch(() => {}));
+  return speicher.then((c) => c.match(anfrage, { ignoreSearch: true })).then((alt) => {
+    if (!alt) return netz;
+    const spaet = new Promise((fertig) => setTimeout(fertig, GEDULD, alt));
+    return Promise.race([netz.catch(() => alt), spaet]);
+  });
 }
 
 self.addEventListener('fetch', (e) => {
@@ -49,7 +59,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(anfrage.url);
   if (anfrage.method !== 'GET' || url.origin !== self.location.origin) return;
   const pfad = url.pathname.slice(new URL(self.registration.scope).pathname.length);
-  if (pfad === 'daten.json') e.respondWith(netzZuerst(anfrage, INHALT));
-  else if (pfad.startsWith('bilder/')) e.respondWith(netzZuerst(anfrage, INHALT, false));
-  else if (DATEIEN.includes(pfad || './')) e.respondWith(netzZuerst(anfrage, HUELLE));
+  if (pfad === 'daten.json') e.respondWith(netzZuerst(e, INHALT));
+  else if (pfad.startsWith('bilder/')) e.respondWith(netzZuerst(e, INHALT, false));
+  else if (DATEIEN.includes(pfad || './')) e.respondWith(netzZuerst(e, HUELLE));
 });

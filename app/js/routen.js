@@ -16,11 +16,18 @@ const mitRezept = (ansicht) => ([rid, liste]) => (rezept(rid) ? [ansicht, [rid, 
 export const tabelle = {
   standard: [uebersicht, []],
   routen: new Map([
-    ['plan', ([rid]) => (rezept(rid) && planEintrag(rezept(rid)) ? [gericht, [rid]] : [plan, []])],
-    ['einkauf', ([rid]) => [einkauf, rezept(rid) ? [rid] : []]],
+    ['plan', ([rid]) => {
+      if (rezept(rid) && planEintrag(rezept(rid))) return [gericht, [rid]];
+      return rid ? [plan, [], '#/plan'] : [plan, []];
+    }],
+    ['einkauf', ([rid]) => {
+      if (rezept(rid)) return [einkauf, [rid]];
+      return rid ? [einkauf, [], '#/einkauf'] : [einkauf, []];
+    }],
     ['rezept', ([rid, bid]) => {
       if (!rezept(rid)) return null;
-      return bid && baustein(rezept(rid), bid) ? [bausteinSeite, [rid, bid]] : [rezeptSeite, [rid]];
+      if (bid && baustein(rezept(rid), bid)) return [bausteinSeite, [rid, bid]];
+      return bid ? [rezeptSeite, [rid], `#/rezept/${rid}`] : [rezeptSeite, [rid]];
     }],
     ['bereit', mitRezept(bereit)],
     ['kochen', mitRezept(kochen)]

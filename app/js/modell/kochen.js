@@ -1,11 +1,12 @@
 // Bereitstellen und Kochen: was gekocht wird, Schrittfolge, Kochstand, Restzeit, Abschluss.
 //
-// Kochstand: z.kochen[rezept][liste] = { i, um?, merke? }. `um` ist der Zeitpunkt des letzten Blätterns. `liste` sind die IDs der gekochten Bausteine („jus,teig"),
+// Kochstand: z.kochen[rezept][liste] = { i, um?, merke?, von? }. `um` ist der Zeitpunkt des letzten Blätterns, `von` die
+// Adresse, von der aus das Kochen begonnen wurde. `liste` sind die IDs der gekochten Bausteine („jus,teig"),
 // `i` der Schritt darin, `merke` = { rid, liste, i } die Stelle, von der ein Sprung zum Timer weggeführt hat.
 import { z, speichern } from '../kern/zustand.js';
 import { heute } from '../helfer.js';
-import { rezept, erledigt, hakeAb, arbeitVon } from './rezepte.js';
-import { planEintrag, geplant, terminFuer, tagVon } from './plan.js';
+import { rezept, baustein, erledigt, hakeAb, arbeitVon } from './rezepte.js';
+import { planEintrag, geplant, terminFuer, tagVon, ausDemPlan, zurueckInDenPlan } from './plan.js';
 
 const offene = (r) => geplant(r).filter((b) => !erledigt(r, b));
 /** Die Bausteine einer Liste in der Reihenfolge des Rezepts. */
@@ -67,6 +68,14 @@ export function kochStand(r, bausteine) {
   const s = ((z.kochen[r.id] ||= {})[listenText(bausteine)] ||= { i: 0 });
   s.i = Math.min(s.i, Math.max(0, heutige.length - 1));
   return { alle, heutige, s };
+}
+
+/** Den Startort festhalten: Kreuz und „Fertig" führen dorthin zurück. Kochseiten selbst sind kein Startort. */
+export function merkeStartort(r, bausteine, von) {
+  if (von == null || /^#\/(kochen|bereit)\//.test(von)) return;
+  const s = ((z.kochen[r.id] ||= {})[listenText(bausteine)] ||= { i: 0 });
+  s.von = von || '#/';
+  speichern();
 }
 
 /** Selbst geblättert: die gemerkte Stelle verfällt. */
@@ -146,34 +155,59 @@ export function verwerfeKochen(rid, liste) {
   return () => { (z.kochen[rid] ||= {})[liste] = stand; };
 }
 
+/** Timer, deren Rezept oder Baustein es nicht mehr gibt, aussortieren. */
+export function raeumeTimer() {
+  const da = z.timer.filter((t) => baustein(rezept(t.rezept), t.baustein));
+  if (da.length === z.timer.length) return;
+  z.timer = da;
+  speichern();
+}
+
 /**
- * „Fertig": Kochstand leeren und, wenn das Gericht im Plan ist, die gekochten Bausteine abhaken.
- * Liefert die Zahl der neu abgehakten und wie man es zurücknimmt.
+ * „Fertig": Kochstand und Bereitstellen leeren und, wenn das Gericht im Plan ist, die gekochten Bausteine abhaken.
+ * Ist damit alles erledigt, verlässt das Gericht den Plan. Liefert die Zahl der neu abgehakten, ob es den Plan
+ * verlassen hat und wie man alles zurücknimmt.
  */
 export function fertigGekocht(r, bausteine) {
   const liste = listenText(bausteine);
   const stand = z.kochen[r.id]?.[liste];
   if (stand) delete z.kochen[r.id][liste];
-  const neu = planEintrag(r) ? bausteine.filter((b) => !erledigt(r, b)) : [];
+  const bereit = z.bereit[r.id];
+  delete z.bereit[r.id];
+  const imPlan = !!planEintrag(r);
+  const neu = imPlan ? bausteine.filter((b) => !erledigt(r, b)) : [];
   neu.forEach((b) => hakeAb(r, b.id, true));
+  const teile = imPlan ? geplant(r) : [];
+  let weg = null;
+  let andere = null;
+  if (teile.length && teile.every((b) => erledigt(r, b))) {
+    andere = z.kochen[r.id];
+    delete z.kochen[r.id];
+    weg = ausDemPlan(r.id);
+  }
   return {
     anzahl: neu.length,
+    ausDemPlan: !!weg,
     rueckgaengig() {
+      if (weg) zurueckInDenPlan(weg);
+      if (andere) z.kochen[r.id] = andere;
       neu.forEach((b) => hakeAb(r, b.id, false));
       if (stand) (z.kochen[r.id] ||= {})[liste] = stand;
+      if (bereit) z.bereit[r.id] = bereit;
     }
   };
 }
 
 /**
- * Geschätzte Restzeit in Minuten ab Schritt i (einschließlich). Schritte mit Timer zählen ihre Timerdauer,
- * Schritte während eines Timers nichts, alle anderen ihren Anteil an der Arbeitszeit des Bausteins.
+ * Geschätzte Restzeit in Minuten ab Schritt i (einschließlich). Schritte während eines Timers zählen nichts (auch mit
+ * eigenem Timer), Schritte mit Timer ihre Timerdauer, alle anderen ihren Anteil an der Arbeitszeit des Bausteins.
  */
 export function restzeit(schritte, i) {
   let summe = 0;
   for (const s of schritte.slice(i)) {
+    if (s.waehrend != null) continue;
     if (s.timer) summe += s.timer;
-    else if (s.waehrend == null) {
+    else {
       const ohne = s.b.schritte.filter((x) => !x.timer && x.waehrend == null).length || 1;
       summe += Math.min(10, Math.max(1, arbeitVon(s.b) / ohne));
     }

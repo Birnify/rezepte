@@ -4,10 +4,10 @@ import { offenesBlatt, oeffneBlatt } from '../kern/blatt.js';
 import { esc, tagKurz, mengeText, anzahl as mitZahl, portionenText, kurz } from '../helfer.js';
 import { rezept, erledigt, portionen } from '../modell/rezepte.js';
 import { planListe, planEintrag, terminFuer, nachDatum, geplant, tagVon } from '../modell/plan.js';
-import { einkaufsListe, gewaehlt, ausgewaehlt, imEinkauf, zukaufGewaehlt } from '../modell/einkauf.js';
+import { einkaufsListe, gewaehlt, ausgewaehlt, einkaufsWahl, wirdGekauft } from '../modell/einkauf.js';
 import { bringLink } from '../dienste/bring.js';
 import { picnicText, teilen } from '../dienste/picnic.js';
-import { punkt, foto, pfeil, hakenZeile, fotoHakenZeile, bogen } from '../ui/bausteine.js';
+import { punkt, foto, pfeil, hakenZeile, fotoHakenZeile, bogen, LEERER_PLAN } from '../ui/bausteine.js';
 import { zurueckZeile } from '../ui/leisten.js';
 import { hinweis } from '../ui/hinweis.js';
 
@@ -20,13 +20,14 @@ const gerichtWahl = (el) => {
   return true;
 };
 
-/** Häkchenliste der Gerichte; erst ab zwei Gerichten im Plan. */
+/** Häkchenliste der Gerichte, sobald eines im Plan ist (bei „Kaufen" für ein Rezept: keine). */
 function gerichtListe(eintraege) {
-  if (eintraege.length <= 1) return '';
+  if (!eintraege.length) return '';
+  const wahl = einkaufsWahl(eintraege);
   const zeilen = eintraege.map((e) => {
     const r = rezept(e.rezept);
     const unter = `${e.datum ? `${tagKurz(e.datum)} · ` : 'ohne Termin · '}${portionenText(portionen(r))}`;
-    return fotoHakenZeile({ aktion: 'gerichtWahl', key: r.id, an: imEinkauf(e), r, name: kurz(r), unter });
+    return fotoHakenZeile({ aktion: 'gerichtWahl', key: r.id, an: wahl.includes(e), r, name: kurz(r), unter });
   });
   return `<div class="karte" role="group" aria-label="Gerichte in der Liste">${zeilen.join('')}</div>`;
 }
@@ -35,21 +36,21 @@ const nichtsGewaehlt = (eintraege) => ({
   html: `<div class="seite"><div class="kopftext"><h1>Einkauf</h1><p class="neben">Kein Gericht gewählt</p></div>`
     + `${gerichtListe(eintraege)}
           <p class="neben">Vorausgewählt sind Gerichte der nächsten 7 Tage. Hake oben an, wofür du einkaufen willst.</p></div>`,
-  leiste: leiste(null, true),
+  leiste: leiste(true),
   aktionen: { gerichtWahl }
 });
 
 const nichtsGeplant = () => ({
-  html: `<div class="seite"><h1>Einkauf</h1><p>Noch nichts geplant.</p>`
-    + `<p><a class="textlink" href="#/">Rezept öffnen und „Einplanen" tippen</a></p></div>`,
-  leiste: leiste(null, true)
+  html: `<div class="seite"><h1>Einkauf</h1><p>${LEERER_PLAN}</p>`
+    + `<p><a class="textlink" href="#/">Zu den Rezepten</a></p></div>`,
+  leiste: leiste(true)
 });
 
 /** „Selbst machen oder Zukaufen" für einen Baustein. */
 function zukaufKarte(r, b, einzeln) {
   const knoepfe = [[false, 'Selbst machen'], [true, 'Zukaufen']].map(([w, text]) =>
     `<button type="button" data-aktion="zukauf" data-key="${esc(r.id)}/${esc(b.id)}" data-wert="${w}" `
-    + `aria-pressed="${zukaufGewaehlt(r, b) === w}">${text}</button>`);
+    + `aria-pressed="${wirdGekauft(r, b) === w}">${text}</button>`);
   const herkunft = einzeln ? 'eigenes Grundrezept vorhanden' : esc(kurz(r));
   return `<div class="karte innen"><div class="titelzeile">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>`
     + `<small>${herkunft}</small></span></div>
@@ -94,8 +95,7 @@ function unterTitel(einzeln, rs, eintraege) {
     const t = terminFuer(r);
     return t ? geplant(r).filter((b) => !erledigt(r, b)).map((b) => tagVon(t, b)) : [];
   }).sort()[0];
-  const name = eintraege.length === 1 ? ` · ${esc(kurz(rs[0]))}` : '';
-  return `${rs.length} von ${mitZahl(eintraege.length, 'Gericht', 'Gerichten')}${name}${erster ? ` · gebraucht ab ${tagKurz(erster)}` : ''}`;
+  return `${rs.length} von ${mitZahl(eintraege.length, 'Gericht', 'Gerichten')}${erster ? ` · gebraucht ab ${tagKurz(erster)}` : ''}`;
 }
 
 /** Elternseite, falls die App auf dieser Seite begonnen hat. */
@@ -107,24 +107,23 @@ const rueckfall = (fest) => {
 const BRING_SATZ = 'Bring übernimmt das ganze Rezept, nicht deine Auswahl.';
 
 /** Immer dieselben zwei Aktionen; ohne gewähltes Gericht ausgegraut. */
-function leiste(einzeln, aus = false) {
-  const bring = einzeln ? { href: bringLink(einzeln), extern: true } : { aktion: 'bringWahl' };
+function leiste(aus = false) {
   return {
     reiter: true,
     aktionen: [
-      { text: 'An Bring', symbol: 'bring', ...bring, aus },
+      { text: 'An Bring', symbol: 'bring', aktion: 'bringWahl', aus },
       { text: 'An Picnic', symbol: 'picnic', aktion: 'picnic', haupt: true, aus }
     ]
   };
 }
 
-/** Bring übernimmt je Aufruf genau ein Rezept, deshalb bei mehreren Gerichten eine kurze Auswahl. */
+/** Immer dieses Blatt: Der Satz steht vor der Übergabe, und Bring übernimmt je Aufruf genau ein Rezept. */
 function bringBlatt(rs) {
   const zeilen = rs.map((r) => `<a class="zeile gross-zeile" href="${esc(bringLink(r))}" target="_blank" rel="noopener">`
     + `${foto(r, 'zeilenbild', 'width="48" height="48"')}<span class="zeile-text"><b>${esc(kurz(r))}</b>`
     + `<small>${portionenText(portionen(r))}</small></span>${pfeil}</a>`);
   return bogen('An Bring übergeben', `<h2>An Bring übergeben</h2><p class="bring-satz">${BRING_SATZ}</p>
-        <p class="neben">Bring übernimmt ein Gericht nach dem anderen.</p>
+        ${rs.length > 1 ? '<p class="neben">Bring übernimmt ein Gericht nach dem anderen.</p>' : ''}
         <div class="karte">${zeilen.join('')}</div>`);
 }
 
@@ -148,8 +147,6 @@ const aktionen = (rs, stand, liste) => ({
 
 function listenSeite(fest, rs, eintraege) {
   const einzeln = fest || (eintraege.length === 1 ? rs[0] : null);
-  // Führt „An Bring" direkt hinaus, steht der Satz vorher auf der Seite; sonst im Blatt.
-  const bringSatz = einzeln ? `<p class="bring-satz">${BRING_SATZ}</p>` : '';
   // Die Auswahl gilt je Liste: für ein Rezept allein oder für den ganzen Plan.
   const stand = einzeln ? einzeln.id : '*';
   const liste = einkaufsListe(rs);
@@ -158,14 +155,13 @@ function listenSeite(fest, rs, eintraege) {
     html: `${fest ? zurueckZeile(rueckfall(fest)) : ''}<div class="seite${fest ? ' eng' : ''}">
         <div class="kopftext"><h1>${fest ? `Einkauf für ${esc(kurz(fest))}` : 'Einkauf'}</h1>`
       + `<p class="neben">${unterTitel(fest, rs, eintraege)}</p></div>
-        ${bringSatz}
         ${gerichtListe(eintraege)}
         ${zukaufKarten(rs, einzeln)}
         ${kaufKarte(stand, liste.kaufen)}
         ${vorratKarte(stand, liste.vorrat)}
       </div>`,
-    leiste: leiste(einzeln),
-    blatt: offenesBlatt()?.art === 'bring' && !einzeln ? bringBlatt(rs) : '',
+    leiste: leiste(),
+    blatt: offenesBlatt()?.art === 'bring' ? bringBlatt(rs) : '',
     aktionen: aktionen(rs, stand, liste)
   };
 }
@@ -176,9 +172,10 @@ export const einkauf = {
     // #/einkauf/<id>: nur dieses Rezept. #/einkauf: die gewählten Gerichte aus dem Plan.
     const fest = rezept(rid);
     const eintraege = fest ? [] : [...planListe()].sort(nachDatum);
-    const rs = fest ? [fest] : eintraege.filter(imEinkauf).map((e) => rezept(e.rezept));
+    const rs = fest ? [fest] : einkaufsWahl(eintraege).map((e) => rezept(e.rezept));
     if (rs.length) return listenSeite(fest, rs, eintraege);
     return eintraege.length ? nichtsGewaehlt(eintraege) : nichtsGeplant();
   },
-  verlassen: () => { vorratOffen = false; }
+  verlassen: () => { vorratOffen = false; },
+  zuruecksetzen: () => { vorratOffen = false; }
 };

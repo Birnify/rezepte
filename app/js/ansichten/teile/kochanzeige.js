@@ -40,6 +40,8 @@ window.addEventListener('resize', passeSchriftAn);
 
 /** Balken, Zähler, Name und Satz auf den Schritt `ziel` stellen, ohne neu zu zeichnen. */
 function zeigeSchritt(balken, heutige, ziel) {
+  // Hinweis, Timerknopf und Restzeit gehören zum alten Schritt.
+  balken.parentElement.classList.add('vorschau');
   balken.firstElementChild.style.width = `${((ziel + 1) / heutige.length) * 100}%`;
   document.getElementById('kochzahl').textContent = `Schritt ${ziel + 1} von ${heutige.length}`;
   document.getElementById('kochname').textContent = heutige[ziel].b.name;
@@ -47,8 +49,11 @@ function zeigeSchritt(balken, heutige, ziel) {
   passeSchriftAn();
 }
 
-/** Fortschrittsbalken ziehen: zeigt beim Ziehen den Schritt unter dem Finger, beim Loslassen wird dorthin gesprungen. */
-export function balkenZiehen(heutige, aktuell, beiSprung) {
+/**
+ * Fortschrittsbalken ziehen: zeigt beim Ziehen den Schritt unter dem Finger, beim Loslassen wird dorthin gesprungen.
+ * Bricht das System die Berührung ab, bleibt man stehen (`beiAbbruch` zeichnet die Seite wieder her).
+ */
+export function balkenZiehen(heutige, aktuell, beiSprung, beiAbbruch) {
   const balken = document.getElementById('fortschritt');
   if (!balken) return;
   const n = heutige.length;
@@ -68,7 +73,11 @@ export function balkenZiehen(heutige, aktuell, beiSprung) {
   balken.addEventListener('pointerdown', (e) => { balken.setPointerCapture(e.pointerId); balken.classList.add('zieht'); zeige(e); });
   balken.addEventListener('pointermove', (e) => { if (ziel != null) zeige(e); });
   balken.addEventListener('pointerup', springe);
-  balken.addEventListener('pointercancel', springe);
+  balken.addEventListener('pointercancel', () => {
+    if (ziel == null) return;
+    ziel = null;
+    beiAbbruch();
+  });
   balken.addEventListener('keydown', (e) => {
     const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (!d) return;

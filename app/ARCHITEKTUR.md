@@ -50,8 +50,8 @@ leiste: { reiter: true, aktionen: [{ text: 'Kaufen', symbol: 'kaufen', href }, {
 - `art: 'schritte'`: alle gleich breit und höher (Kochmodus).
 
 `dienste/unterzone.js` ergänzt Bereich, Zahl im Plan und laufendes Kochen, `ui/leisten.js` setzt das HTML.
-Den Bereich merkt der Router je Verlaufseintrag (`bereichVon`): `#/`, `#/plan…`, `#/einkauf…` setzen ihn,
-alle anderen Seiten behalten den, aus dem man kommt. Wie hoch die Zone ist, rechnet `app.css` selbst
+Den Bereich merkt der Router je Verlaufseintrag (`bereichVon`): `#/`, `#/plan…`, `#/einkauf` setzen ihn,
+alle anderen Seiten (auch `#/einkauf/<rezept>`) behalten den, aus dem man kommt. Wie hoch die Zone ist, rechnet `app.css` selbst
 (`--unten-zone`, über `:has`); Seite, Kochmodus und Hinweis richten sich danach.
 
 ## Adressen
@@ -68,11 +68,17 @@ alle anderen Seiten behalten den, aus dem man kommt. Wie hoch die Zone ist, rech
 - `<a data-ersetzen>` oder `ersetze()` tauscht die Seite ohne neuen Eintrag (Bereitstellen → Kochmodus).
   `verlasse()` für Seiten, die sich erledigt haben.
 
+## Startort des Kochens
+
+Bereitstellen merkt sich im Kochstand, von welcher Adresse es kam (`merkeStartort`); Kreuz und „Fertig" führen dorthin
+(`verlasse`), auch wenn man über „Weiterkochen" oder eine Timer-Kapsel hereinkam. Ohne Startort gilt die Elternseite.
+
 ## Blätter
 
 Nur über `kern/blatt.js`: `oeffneBlatt()` legt einen Verlaufseintrag mit gleicher Adresse an, Zurück-Wischen
 schließt das Blatt. Abdeckung und Kreuz tragen `data-aktion="blattZu"` (gilt überall), `schliesseBlatt()` nimmt
 den Eintrag wieder weg. Beim Seitenwechsel verwirft die Bühne das Blatt selbst.
+Jedes Blatt entsteht mit `bogen()` (`role="dialog"`); die Bühne setzt den Fokus hinein und gibt ihn danach zurück.
 
 ## Rollstand
 
@@ -83,7 +89,8 @@ Die Bühne merkt je Verlaufseintrag die Rollposition: Zurückkehren stellt sie h
 
 1. `js/ansichten/name.js`: `export const name = { titel(...werte), zeichne(...werte) { return { html, leiste, aktionen }; }, verlassen() {} }`.
    Optional `vollbild: true` (Kochmodus-Layout) und `takt: true` (im Sekundentakt neu zeichnen).
-2. In `js/routen.js` eintragen; die Funktion liefert `[ansicht, werte]` oder `null` (dann die Übersicht).
+2. In `js/routen.js` eintragen; die Funktion liefert `[ansicht, werte]` oder `null` (dann die Übersicht). Ein dritter Eintrag ist die Adresse,
+   auf die berichtigt wird, wenn die verlangte Seite es nicht gibt.
 3. Flüchtigen Ansichtszustand in `verlassen` zurücksetzen (Blätter nicht, das tut die Bühne).
 4. Datei in `sw.js` (`DATEIEN`) ergänzen und die Cache-Namen hochzählen.
 
