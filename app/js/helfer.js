@@ -13,6 +13,8 @@ export const alsDatum = (iso) => { const [j, m, t] = iso.split('-').map(Number);
 export const tagMinus = (iso, n) => { const d = alsDatum(iso); d.setDate(d.getDate() - n); return isoTag(d); };
 export const tagKurz = (iso) => { const d = alsDatum(iso); return `${TAGE[d.getDay()]}, ${d.getDate()}.${d.getMonth() + 1}.`; };
 export const wochentag = (iso) => TAGE[alsDatum(iso).getDay()].slice(0, 2);
+/** „Sa 27." für enge Knöpfe. */
+export const tagKnapp = (iso) => `${wochentag(iso)} ${alsDatum(iso).getDate()}.`;
 export const tagPlus = (iso, n) => tagMinus(iso, -n);
 /** Heute und die 13 Tage danach. */
 export const vierzehnTage = () => Array.from({ length: 14 }, (_, i) => tagPlus(heute(), i));

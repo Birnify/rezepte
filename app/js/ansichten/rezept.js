@@ -3,7 +3,9 @@ import { esc, dauer, anzahl, kurz } from '../helfer.js';
 import { rezept, erledigt, tageText } from '../modell/rezepte.js';
 import { punkt, foto, pfeil } from '../ui/bausteine.js';
 import { zurueckKnopf } from '../ui/leisten.js';
-import { kochBand, bandAktionen } from './teile/rezeptleiste.js';
+import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
+import { rezeptAktionsreihe, rezeptAktionen, rezeptBlatt } from './teile/rezeptleiste.js';
+import { blattEingaben } from './teile/terminblatt.js';
 
 const ZEITEN = [['arbeit', 'Arbeit'], ['gesamt', 'gesamt'], ['amTag', 'am Tag selbst']];
 
@@ -58,6 +60,7 @@ function kopf(r) {
 export const rezeptSeite = {
   titel: (id) => kurz(rezept(id)),
   zeichne(id) {
+    merkeRollstand();
     const r = rezept(id);
     return {
       html: `<div class="kopfbild">${foto(r, 'kopf')}${zurueckKnopf('#/', 'glas schwebt')}</div>
@@ -69,8 +72,11 @@ export const rezeptSeite = {
         ${notizen(r)}
         ${quelle(r.quelle)}
       </div>`,
-      leiste: kochBand(r),
-      aktionen: bandAktionen(r)
+      leiste: { reiter: true, aktionen: rezeptAktionsreihe(r) },
+      blatt: rezeptBlatt(),
+      aktionen: rezeptAktionen(r),
+      danach: stelleRollstandHer
     };
-  }
+  },
+  eingaben: blattEingaben
 };

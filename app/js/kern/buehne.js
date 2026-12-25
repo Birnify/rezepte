@@ -1,4 +1,4 @@
-// Zeichnet Ansicht, Leiste und Blatt und verteilt Ereignisse auf Aktionen, Wahlen und Eingaben.
+// Zeichnet Ansicht und Blatt und verteilt Ereignisse auf Aktionen, Wahlen und Eingaben.
 import { finde, erfasse, ersetze, zurueck } from './router.js';
 import { schliesseBlatt, verwerfeBlatt, verlaufGeaendert, schliesseMitEscape } from './blatt.js';
 
@@ -12,7 +12,7 @@ let bild = null;
 
 /** Aktion, die in jeder Ansicht gilt. Liefert sie true, wird neu gezeichnet. */
 export const registriereAktion = (name, tun) => { globaleAktionen.set(name, tun); };
-/** Läuft nach jedem Zeichnen, noch vor dem danach() der Ansicht. */
+/** Läuft nach jedem Zeichnen mit dem, was die Ansicht geliefert hat, noch vor Rollstand und danach(). */
 export const nachDemZeichnen = (tun) => { nachlaeufer.push(tun); };
 
 /** Neue Seite oben; eine Seite, zu der man zurückkehrt, an der alten Stelle. */
@@ -43,10 +43,10 @@ function zeichne() {
   bild = neu.zeichne(...werte);
   document.body.dataset.ansicht = neu.vollbild ? 'kochen' : 'seite';
   el('ansicht').innerHTML = bild.html;
-  el('leiste').innerHTML = bild.leiste || '';
   el('blatt').innerHTML = bild.blatt || '';
+  // Erst die untere Zone, dann rollen: sie bestimmt, wie weit die Seite reicht.
+  nachlaeufer.forEach((tun) => tun(bild));
   window.scrollTo(0, rolle);
-  nachlaeufer.forEach((tun) => tun());
   bild.danach?.();
   if (fokus?.aktion) stelleFokusHer(fokus);
 }

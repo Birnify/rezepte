@@ -6,7 +6,7 @@ import { esc, tagKurz, heute, wochentag, portionenText, kurz } from '../helfer.j
 import { rezept, baustein, erledigt, hakeAb, portionen, arbeitVon } from '../modell/rezepte.js';
 import { terminFuer, geplant, tagVon, setzeTag } from '../modell/plan.js';
 import { punkt, foto, pfeil, hakenKnopf } from '../ui/bausteine.js';
-import { band, zurueckKnopf, herkunftName } from '../ui/leisten.js';
+import { zurueckZeile } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
 import { tagBlatt, haelt } from './teile/tagblatt.js';
@@ -16,7 +16,7 @@ function kopfKarte(r, t) {
   const wann = t ? `${tagKurz(t.datum)} · ${esc(t.zeit)} · ${portionenText(portionen(r))}` : 'Noch ohne Termin';
   return `<a class="karte zeile gross-zeile" href="#/rezept/${esc(r.id)}">
           ${foto(r, 'zeilenbild', 'width="48" height="48"')}
-          <span class="zeile-text"><b>${esc(kurz(r))}</b><small>${wann}</small></span>
+          <span class="zeile-text"><b>Rezept ansehen</b><small>${wann}</small></span>
           ${pfeil}</a>`;
 }
 
@@ -43,11 +43,11 @@ function sortiert(r, t) {
     : (a, b) => (b.vorab?.tage || 0) - (a.vorab?.tage || 0));
 }
 
-const leiste = (r) => band([
-  { text: 'Einkauf', symbol: 'einkauf', href: `#/einkauf/${r.id}` },
-  { text: 'Termin', symbol: 'plan', aktion: 'terminBlatt' },
+const aktionsreihe = (r) => [
+  { text: 'Kaufen', symbol: 'kaufen', href: `#/einkauf/${r.id}` },
+  { text: 'Termin', symbol: 'termin', aktion: 'terminBlatt' },
   { text: 'Kochen', symbol: 'kochen', href: `#/bereit/${r.id}`, haupt: true }
-]);
+];
 
 function blattHtml(r, t) {
   const blatt = offenesBlatt();
@@ -67,7 +67,8 @@ const aktionen = (r) => ({
     return true;
   },
   fertig: (el) => { hakeAb(r, el.dataset.key, el.checked); speichern(); return true; },
-  herausnehmen: () => { entfernen(r.id); verlasse('#/plan'); }
+  // Aus dem Blatt oder von der Seite; erst wenn das Blatt aus dem Verlauf ist, die Seite verlassen.
+  herausnehmen: () => { schliesseBlatt(() => { entfernen(r.id); verlasse('#/plan'); }); }
 });
 
 export const gericht = {
@@ -77,13 +78,14 @@ export const gericht = {
     const r = rezept(id);
     const t = terminFuer(r);
     return {
-      html: `<div class="kopfzeile">${zurueckKnopf('#/plan')}<b>${esc(herkunftName('#/plan'))}</b></div>
+      html: `${zurueckZeile('#/plan')}
       <div class="seite eng">
+        <h1>${esc(kurz(r))}</h1>
         ${kopfKarte(r, t)}
         <div class="karte">${sortiert(r, t).map((b) => bausteinZeile(r, t, b)).join('')}</div>
         <button type="button" class="text-knopf" data-aktion="herausnehmen">Aus dem Plan nehmen</button>
       </div>`,
-      leiste: leiste(r),
+      leiste: { reiter: true, aktionen: aktionsreihe(r) },
       blatt: blattHtml(r, t),
       aktionen: aktionen(r),
       danach: stelleRollstandHer

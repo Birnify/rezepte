@@ -8,13 +8,12 @@ import { einkaufsListe, gewaehlt, ausgewaehlt, imEinkauf, zukaufGewaehlt } from 
 import { bringLink } from '../dienste/bring.js';
 import { picnicText, teilen } from '../dienste/picnic.js';
 import { punkt, foto, pfeil, hakenZeile, fotoHakenZeile, bogen } from '../ui/bausteine.js';
-import { band, reiter, zurueckKnopf } from '../ui/leisten.js';
+import { zurueckZeile } from '../ui/leisten.js';
 import { hinweis } from '../ui/hinweis.js';
 
 let vorratOffen = false;
 
 const gerichte = (n) => mitZahl(n, 'Gericht', 'Gerichte');
-const reiterLeiste = () => reiter('einkauf', planListe().length);
 const gerichtWahl = (el) => {
   z.plan.find((x) => x.rezept === el.dataset.key).einkauf = el.checked;
   speichern();
@@ -33,17 +32,17 @@ function gerichtListe(eintraege) {
 }
 
 const nichtsGewaehlt = (eintraege) => ({
-  html: `<div class="seite"><div class="titelzeile">${zurueckKnopf('#/plan')}`
-    + `<div class="kopftext"><h1>Einkauf</h1><p class="neben">Kein Gericht gewählt</p></div></div>${gerichtListe(eintraege)}
+  html: `<div class="seite"><div class="kopftext"><h1>Einkauf</h1><p class="neben">Kein Gericht gewählt</p></div>`
+    + `${gerichtListe(eintraege)}
           <p class="neben">Vorausgewählt sind Gerichte der nächsten 7 Tage. Hake oben an, wofür du einkaufen willst.</p></div>`,
-  leiste: reiterLeiste(),
+  leiste: leiste(null, true),
   aktionen: { gerichtWahl }
 });
 
 const nichtsGeplant = () => ({
   html: `<div class="seite"><h1>Einkauf</h1><p>Noch nichts geplant.</p>`
-    + `<p><a class="textlink" href="#/">Rezept öffnen und „Planen" tippen</a></p></div>`,
-  leiste: reiterLeiste()
+    + `<p><a class="textlink" href="#/">Rezept öffnen und „Einplanen" tippen</a></p></div>`,
+  leiste: leiste(null, true)
 });
 
 /** „Selbst machen oder Zukaufen" für einen Baustein. */
@@ -88,7 +87,7 @@ function vorratKarte(stand, vorrat) {
 function unterTitel(einzeln, rs, eintraege) {
   if (einzeln) {
     const t = terminFuer(einzeln);
-    return `nur für ${esc(kurz(einzeln))} · ${portionenText(portionen(einzeln))}${t ? ` · für ${tagKurz(t.datum)}` : ''}`;
+    return `${portionenText(portionen(einzeln))}${t ? ` · für ${tagKurz(t.datum)}` : ''}`;
   }
   // Eingekauft sein muss vor dem ersten Tag, an dem etwas vorbereitet wird.
   const erster = rs.flatMap((r) => {
@@ -107,12 +106,17 @@ const rueckfall = (fest) => {
 
 const BRING_SATZ = 'Bring übernimmt das ganze Rezept, nicht deine Auswahl.';
 
-const leiste = (einzeln) => band([
-  einzeln
-    ? { text: 'An Bring', symbol: 'bring', href: bringLink(einzeln), extern: true }
-    : { text: 'An Bring', symbol: 'bring', aktion: 'bringWahl' },
-  { text: 'An Picnic', symbol: 'picnic', aktion: 'picnic', haupt: true }
-]);
+/** Immer dieselben zwei Aktionen; ohne gewähltes Gericht ausgegraut. */
+function leiste(einzeln, aus = false) {
+  const bring = einzeln ? { href: bringLink(einzeln), extern: true } : { aktion: 'bringWahl' };
+  return {
+    reiter: true,
+    aktionen: [
+      { text: 'An Bring', symbol: 'bring', ...bring, aus },
+      { text: 'An Picnic', symbol: 'picnic', aktion: 'picnic', haupt: true, aus }
+    ]
+  };
+}
 
 /** Bring übernimmt je Aufruf genau ein Rezept, deshalb bei mehreren Gerichten eine kurze Auswahl. */
 function bringBlatt(rs) {
@@ -150,9 +154,10 @@ function listenSeite(fest, rs, eintraege) {
   const stand = einzeln ? einzeln.id : '*';
   const liste = einkaufsListe(rs);
   return {
-    html: `<div class="seite">
-        <div class="titelzeile">${zurueckKnopf(rueckfall(fest))}<div class="kopftext"><h1>Einkauf</h1>`
-      + `<p class="neben">${unterTitel(fest, rs, eintraege)}</p></div></div>
+    // Nur die Liste für ein einzelnes Rezept ist eine Unterseite mit Zurück.
+    html: `${fest ? zurueckZeile(rueckfall(fest)) : ''}<div class="seite${fest ? ' eng' : ''}">
+        <div class="kopftext"><h1>${fest ? `Einkauf für ${esc(kurz(fest))}` : 'Einkauf'}</h1>`
+      + `<p class="neben">${unterTitel(fest, rs, eintraege)}</p></div>
         ${bringSatz}
         ${gerichtListe(eintraege)}
         ${zukaufKarten(rs, einzeln)}

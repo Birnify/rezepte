@@ -42,6 +42,16 @@ export function inDenPlan(rid) {
   return e;
 }
 
+/** Was der Knopf „Einplanen" zeigt: noch frei, im Plan ohne Termin oder mit Termin. */
+export function einplanStand(rid) {
+  const e = z.plan.find((x) => x.rezept === rid);
+  if (!e) return { art: 'frei' };
+  return e.datum ? { art: 'termin', datum: e.datum } : { art: 'geplant' };
+}
+
+/** Gegen den ungewollten Doppeltipp: kurz nach dem Ablegen löst derselbe Knopf nichts aus. */
+export const zuSchnell = (abgelegtUm, jetzt = Date.now()) => jetzt - abgelegtUm < 600;
+
 /** Aus dem Plan nehmen. Liefert, was zum Rückgängigmachen nötig ist. */
 export function ausDemPlan(rid) {
   const stelle = z.plan.findIndex((e) => e.rezept === rid);

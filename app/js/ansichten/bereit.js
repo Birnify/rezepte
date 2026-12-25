@@ -5,7 +5,6 @@ import { rezept, faktor, erledigt, tageText } from '../modell/rezepte.js';
 import { terminFuer, tagVon } from '../modell/plan.js';
 import { kochAuswahl, listenText, bereitSchluessel, geraeteFuer } from '../modell/kochen.js';
 import { punkt, hakenZeile } from '../ui/bausteine.js';
-import { band } from '../ui/leisten.js';
 import { schliessen, elternSeite } from './teile/schliessen.js';
 import { nichtsZuTun } from './teile/erledigt.js';
 
@@ -52,11 +51,11 @@ function inhalt(r, auswahl, haken) {
         ${geraete.length ? `<p><b>Geräte:</b> ${esc(geraete.join(', '))}</p>` : ''}`;
 }
 
-function leiste(r, bausteine, eltern) {
-  const zurueck = { text: 'Zurück', symbol: 'zurueck', href: eltern, aktion: 'herkunft' };
-  // Der Kochmodus nimmt den Platz von Bereitstellen ein: beides zusammen ist ein Schritt zurück.
-  const kochen = { text: 'Kochen', symbol: 'kochen', href: `#/kochen/${r.id}/${listenText(bausteine)}`, ersetzen: true, haupt: true };
-  return band(bausteine.length ? [zurueck, kochen] : [zurueck]);
+/** Der Kochmodus nimmt den Platz von Bereitstellen ein: beides zusammen ist ein Schritt zurück. */
+function leiste(r, bausteine) {
+  if (!bausteine.length) return null;
+  const href = `#/kochen/${r.id}/${listenText(bausteine)}`;
+  return { aktionen: [{ text: 'Los geht\'s', symbol: 'kochen', href, ersetzen: true, haupt: true }] };
 }
 
 export const bereit = {
@@ -73,7 +72,7 @@ export const bereit = {
       <div class="seite eng">
         ${inhalt(r, auswahl, haken)}
       </div>`,
-      leiste: leiste(r, bausteine, eltern),
+      leiste: leiste(r, bausteine),
       aktionen: {
         bereit: (el) => { haken[el.dataset.key] = el.checked; speichern(); return true; }
       }

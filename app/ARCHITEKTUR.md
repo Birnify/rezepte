@@ -8,7 +8,7 @@ js/routen.js      Tabelle: Adresse → Ansicht (einzige Liste aller Ansichten)
 js/helfer.js      Text, Datum, Mengen
 js/kern/          zustand (Speicher, Migration), router (Adressen, Zurück), buehne (zeichnen, Ereignisse, Rollstand), blatt
 js/modell/        rezepte, einkauf, plan, kochen: reine Fachlogik
-js/dienste/       timer, bring, picnic: Außenwelt
+js/dienste/       timer, bring, picnic: Außenwelt; unterzone: die Leisten jeder Seite
 js/ui/            icons, bausteine, leisten, hinweis, rollstand, wischen, karussell
 js/ansichten/     je Seite eine Datei; teile/ enthält, was mehrere Seiten teilen oder eine Seite auslagert
 test/             node --test app/test/ (je Modell-Datei und für den Zustand eine Datei)
@@ -34,6 +34,25 @@ test/             node --test app/test/ (je Modell-Datei und für den Zustand ei
 
 Texteingaben laufen über `data-eingabe` und `ansicht.eingaben` und zeichnen nicht neu.
 Außerhalb einer Aktion (Wischen, Ziehen, Rückgängig) ruft man `neuZeichnen()`.
+
+## Untere Zone
+
+Von unten nach oben: **Reiter** (Orte), **Aktionsreihe** (Handlungen), **Kapseln** (Timer, „Weiterkochen", eine Zeile).
+Eine Ansicht baut davon kein HTML, sondern beschreibt in `leiste`, was sie braucht (`null`: nichts):
+
+```js
+leiste: { reiter: true, aktionen: [{ text: 'Kaufen', symbol: 'kaufen', href }, { text: 'Kochen', symbol: 'kochen', href, haupt: true }] }
+```
+
+- `reiter`: Hauptbereiche zeigen; dann auch „Weiterkochen". Fehlt in Bereitstellen und Kochmodus.
+- `aktionen`: Felder `text, symbol, href | aktion, haupt, kurz, label, aus, extern, ersetzen`. Höchstens eine `haupt`
+  (rechts, dunkel), davor höchstens zwei Nebenaktionen. Symbole stehen in `ui/icons.js` (`AKTIONEN`, nie ein Reiter-Symbol).
+- `art: 'schritte'`: alle gleich breit und höher (Kochmodus).
+
+`dienste/unterzone.js` ergänzt Bereich, Zahl im Plan und laufendes Kochen, `ui/leisten.js` setzt das HTML.
+Den Bereich merkt der Router je Verlaufseintrag (`bereichVon`): `#/`, `#/plan…`, `#/einkauf…` setzen ihn,
+alle anderen Seiten behalten den, aus dem man kommt. Wie hoch die Zone ist, rechnet `app.css` selbst
+(`--unten-zone`, über `:has`); Seite, Kochmodus und Hinweis richten sich danach.
 
 ## Adressen
 

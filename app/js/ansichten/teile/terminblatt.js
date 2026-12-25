@@ -7,6 +7,7 @@ import { planEintrag, setzeTermin, vorbereitungsTage } from '../../modell/plan.j
 import { tagKnopf, hakenZeile, bogen } from '../../ui/bausteine.js';
 import { vergissRollstand } from '../../ui/rollstand.js';
 import { hinweis } from '../../ui/hinweis.js';
+import { entfernen } from './entfernen.js';
 
 /** mitListe: die Gerichte lassen sich im Blatt einzeln abwählen. */
 export function oeffneTermin(ids, mitListe, vorgabe) {
@@ -15,7 +16,8 @@ export function oeffneTermin(ids, mitListe, vorgabe) {
     art: 'termin', ids, mitListe, an: new Set(ids),
     datum: e?.datum >= heute() ? e.datum : vorgabe,
     zeit: e?.zeit || '19:00',
-    entfernbar: !!e?.datum
+    entfernbar: !!e?.datum,
+    imPlan: !!e
   });
   vergissRollstand('reihe', 'bogen');
 }
@@ -42,8 +44,9 @@ export function terminBlatt() {
     <label class="karte zeile uhrzeit"><span class="zeile-text">Uhrzeit</span><input type="time" data-eingabe="zeit" value="${esc(blatt.zeit)}"></label>
     ${blatt.mitListe ? gerichtListe(blatt) : ''}
     ${vorbereitungsSatz(blatt)}
-    <button type="button" class="gross-knopf" data-aktion="einplanen">Einplanen</button>
-    ${blatt.entfernbar ? '<button type="button" class="text-knopf" data-aktion="terminWeg">Termin entfernen</button>' : ''}`);
+    <button type="button" class="gross-knopf" data-aktion="einplanen">Termin setzen</button>
+    ${blatt.entfernbar ? '<button type="button" class="text-knopf" data-aktion="terminWeg">Termin entfernen</button>' : ''}
+    ${blatt.imPlan ? '<button type="button" class="text-knopf" data-aktion="herausnehmen">Aus dem Plan nehmen</button>' : ''}`);
 }
 
 export const blattAktionen = {
@@ -65,6 +68,12 @@ export const blattAktionen = {
     setzeTermin(offenesBlatt().ids, null);
     schliesseBlatt();
     speichern();
+    return true;
+  },
+  herausnehmen: () => {
+    const [rid] = offenesBlatt().ids;
+    schliesseBlatt();
+    entfernen(rid);
     return true;
   }
 };

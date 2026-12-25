@@ -1,6 +1,6 @@
 let uhr;
 
-/** Kurze Meldung; mit Knopf oder Verweis steht sie über dem Menüband. */
+/** Kurze Meldung; mit Knopf oder Verweis bleibt sie mit ihm bedienbar. */
 export function hinweis(text, { knopf, href, tun, dauer = 3000 } = {}) {
   const el = document.getElementById('hinweis');
   el.textContent = text;

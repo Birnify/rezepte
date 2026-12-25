@@ -1,11 +1,10 @@
 // Übersicht: Suche, Kategorien, Karussell und alle Rezepte.
 import { esc, dauer, tagKurz, kurz } from '../helfer.js';
 import { daten, passt } from '../modell/rezepte.js';
-import { planListe, termin } from '../modell/plan.js';
+import { termin } from '../modell/plan.js';
 import { faelligHeute } from '../modell/kochen.js';
 import { lupe } from '../ui/icons.js';
 import { foto, pfeil } from '../ui/bausteine.js';
-import { reiter } from '../ui/leisten.js';
 import { karussellStarten } from '../ui/karussell.js';
 
 const KATEGORIEN = ['Vorspeise', 'Hauptspeise', 'Dessert', 'Backen', 'Beilage', 'Soßen', 'Fonds'];
@@ -72,7 +71,7 @@ export const uebersicht = {
       <div class="chips">${[null, ...KATEGORIEN].map(chip).join('')}</div>
       <div id="treffer" class="stapel">${treffer()}</div>
     </div>`,
-    leiste: reiter('rezepte', planListe().length),
+    leiste: { reiter: true },
     danach: karussellStarten
   }),
   aktionen: {

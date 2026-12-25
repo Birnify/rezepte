@@ -4,10 +4,12 @@ import { richteRoutenEin } from './js/kern/router.js';
 import { verteileEreignisse, starteBuehne, nachDemZeichnen, takten } from './js/kern/buehne.js';
 import { ersetzeFehlendesFoto } from './js/ui/bausteine.js';
 import * as timer from './js/dienste/timer.js';
+import * as unterzone from './js/dienste/unterzone.js';
 import { tabelle } from './js/routen.js';
 
 richteRoutenEin(tabelle);
 verteileEreignisse();
+nachDemZeichnen(unterzone.zeichnen);
 nachDemZeichnen(timer.zeichnen);
 // Fehlende Fotos ersetzen
 document.addEventListener('error', ersetzeFehlendesFoto, true);

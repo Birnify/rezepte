@@ -3,8 +3,10 @@ import { speichern } from '../kern/zustand.js';
 import { esc, fett, portionenText } from '../helfer.js';
 import { rezept, baustein, portionen, faktor, naechstePortionen, setzePortionen } from '../modell/rezepte.js';
 import { punkt, zutatZeile, mengenHinweis } from '../ui/bausteine.js';
-import { zurueckKnopf, herkunftName } from '../ui/leisten.js';
-import { kochBand, bandAktionen } from './teile/rezeptleiste.js';
+import { zurueckZeile } from '../ui/leisten.js';
+import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
+import { rezeptAktionsreihe, rezeptAktionen, rezeptBlatt } from './teile/rezeptleiste.js';
+import { blattEingaben } from './teile/terminblatt.js';
 
 // Bleibt beim Wechsel zwischen den Bausteinen eines Rezepts stehen, nicht darüber hinaus.
 let reiterBaustein = 'zutaten';
@@ -32,13 +34,13 @@ function inhalt(r, b) {
 export const bausteinSeite = {
   titel: (rid, bid) => baustein(rezept(rid), bid).name,
   zeichne(rid, bid) {
+    merkeRollstand();
     const r = rezept(rid);
     const b = baustein(r, bid);
     if (reiterRezept !== rid) { reiterRezept = rid; reiterBaustein = 'zutaten'; }
-    const eltern = `#/rezept/${r.id}`;
     const unter = [b.vorab?.text, b.vorab?.lagerung, ...(b.merkmale || [])].filter(Boolean).join(' · ');
     return {
-      html: `<div class="kopfzeile">${zurueckKnopf(eltern)}<b>${esc(herkunftName(eltern))}</b></div>
+      html: `${zurueckZeile(`#/rezept/${r.id}`)}
       <div class="seite eng">
         <div class="titelzeile">${punkt(b, 56)}<div><h1>${esc(b.name)}</h1><span class="neben">${esc(unter)}</span></div></div>
         ${umschalter(b)}
@@ -47,9 +49,11 @@ export const bausteinSeite = {
           ${inhalt(r, b)}
         </div>
       </div>`,
-      leiste: kochBand(r, b.id),
+      leiste: { reiter: true, aktionen: rezeptAktionsreihe(r, b.id) },
+      blatt: rezeptBlatt(),
+      danach: stelleRollstandHer,
       aktionen: {
-        ...bandAktionen(r),
+        ...rezeptAktionen(r),
         reiter: (el) => { reiterBaustein = el.dataset.key; return true; },
         portion: (el) => {
           setzePortionen(r, naechstePortionen(r, Number(el.dataset.key)));
@@ -58,5 +62,6 @@ export const bausteinSeite = {
         }
       }
     };
-  }
+  },
+  eingaben: blattEingaben
 };

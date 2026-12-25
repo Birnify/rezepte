@@ -1,6 +1,6 @@
 // Bereitstellen und Kochen: was gekocht wird, Schrittfolge, Kochstand, Restzeit, Abschluss.
 //
-// Kochstand: z.kochen[rezept][liste] = { i, merke? }. `liste` sind die IDs der gekochten Bausteine („jus,teig"),
+// Kochstand: z.kochen[rezept][liste] = { i, um?, merke? }. `um` ist der Zeitpunkt des letzten Blätterns. `liste` sind die IDs der gekochten Bausteine („jus,teig"),
 // `i` der Schritt darin, `merke` = { rid, liste, i } die Stelle, von der ein Sprung zum Timer weggeführt hat.
 import { z, speichern } from '../kern/zustand.js';
 import { heute } from '../helfer.js';
@@ -72,6 +72,7 @@ export function kochStand(r, bausteine) {
 /** Selbst geblättert: die gemerkte Stelle verfällt. */
 export function blaettere(s, i) {
   s.i = i;
+  s.um = Date.now();
   delete s.merke;
   speichern();
 }
@@ -102,6 +103,7 @@ export function springeZuTimer(timer, offen) {
   else if (!s.merke && vorher != null && vorher !== i) s.merke = { rid: r.id, liste, i: vorher };
   if (s.merke?.rid === r.id && s.merke.liste === liste && s.merke.i === i) delete s.merke;
   s.i = i;
+  s.um = Date.now();
   speichern();
   return { rid: r.id, liste };
 }
@@ -111,9 +113,37 @@ export function zurGemerktenStelle(s) {
   const merke = s.merke;
   if (!merke) return null;
   delete s.merke;
-  ((z.kochen[merke.rid] ||= {})[merke.liste] ||= { i: 0 }).i = merke.i;
+  Object.assign(((z.kochen[merke.rid] ||= {})[merke.liste] ||= {}), { i: merke.i, um: Date.now() });
   speichern();
   return merke;
+}
+
+/**
+ * Das zuletzt geblätterte, noch nicht beendete Kochen ({ r, liste, i }), sonst null. Beendet ist es nach „Fertig"
+ * (Stand weg) oder wenn alle Teile abgehakt sind; auf Schritt 1 ist noch nichts begonnen.
+ */
+export function laufendesKochen() {
+  let beste = null;
+  for (const [rid, listen] of Object.entries(z.kochen)) {
+    const r = rezept(rid);
+    if (!r) continue;
+    for (const [liste, s] of Object.entries(listen)) {
+      if (!s.um || !(s.i > 0) || (beste && s.um < beste.um)) continue;
+      const bausteine = ausListe(r, liste);
+      if (bausteine.every((b) => erledigt(r, b))) continue;
+      const schritte = kochSchritte(r, bausteine).heutige.length;
+      if (schritte) beste = { r, liste, i: Math.min(s.i, schritte - 1), um: s.um };
+    }
+  }
+  return beste;
+}
+
+/** Ein begonnenes Kochen wegwerfen. Liefert, wie man es zurückholt, oder null. */
+export function verwerfeKochen(rid, liste) {
+  const stand = z.kochen[rid]?.[liste];
+  if (!stand) return null;
+  delete z.kochen[rid][liste];
+  return () => { (z.kochen[rid] ||= {})[liste] = stand; };
 }
 
 /**

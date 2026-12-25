@@ -6,7 +6,6 @@ import { esc, tagKurz, heute, vierzehnTage, anzahl, kurz } from '../helfer.js';
 import { rezept, erledigt, hakeAb, arbeitVon } from '../modell/rezepte.js';
 import { planListe, nachDatum, posten, arbeit, postenAmTag, geplant, naechstes } from '../modell/plan.js';
 import { punkt, foto, pfeil, hakenKnopf, tagKnopf } from '../ui/bausteine.js';
-import { reiter } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
 import { wischbar } from '../ui/wischen.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
@@ -60,11 +59,8 @@ function gerichtZeile(e) {
 }
 
 const leererPlan = () => `<div class="karte">`
-  + `<p class="leer">Noch nichts geplant. Öffne ein Rezept und tippe auf „Planen".</p>`
+  + `<p class="leer">Noch nichts geplant. Öffne ein Rezept und tippe auf „Einplanen".</p>`
   + `<a class="zeile" href="#/"><span class="zeile-text">Zu den Rezepten</span>${pfeil}</a></div>`;
-
-const zumEinkauf = (n) => `<a class="karte zeile einkauf-alles" href="#/einkauf">`
-  + `<span class="zeile-text"><b>Zum Einkauf</b><small>${gerichte(n)} im Plan</small></span>${pfeil}</a>`;
 
 function terminAbschnitt(datum, datiert) {
   const amTag = datiert.filter((e) => e.datum === datum);
@@ -87,7 +83,6 @@ function seitenInhalt(liste, datiert, offen) {
   const tage = [...new Set(datiert.map((e) => e.datum))];
   return `${wochenLeiste(alle, datiert)}
         ${tagesKarte(alle)}
-        ${zumEinkauf(liste.length)}
         ${tage.map((datum) => terminAbschnitt(datum, datiert)).join('')}
         ${ohneTermin(offen, !!datiert.length)}`;
 }
@@ -109,10 +104,10 @@ export const plan = {
     const offen = liste.filter((e) => !e.datum);
     return {
       html: `<div class="seite">
-        <div class="planskopf"><h1>Plan</h1><a class="pille" href="#/">+ Rezept</a></div>
+        <div class="planskopf"><h1>Plan</h1><a class="pille" href="#/">Rezept hinzufügen</a></div>
         ${seitenInhalt(liste, datiert, offen)}
       </div>`,
-      leiste: reiter('plan', liste.length),
+      leiste: { reiter: true },
       blatt: offenesBlatt()?.art === 'termin' ? terminBlatt() : '',
       aktionen: {
         ...blattAktionen,

@@ -1,42 +1,66 @@
-// Die Leisten unten (Aktionsreihe, Reiter) und der Zurück-Knopf.
+// Die untere Zone (Aktionsreihe, Reiter, Kapsel „Weiterkochen") und die Zurück-Knöpfe.
 import { esc, anzahl } from '../helfer.js';
 import { nameVon, woher } from '../kern/router.js';
-import { bandSymbol, pfeilLinks } from './icons.js';
+import { reiterSymbol, aktionsSymbol, pfeilLinks, kreuz } from './icons.js';
 
 /** Wie die Seite heißt, zu der „Zurück" führt. */
 export const herkunftName = (rueckfall) => nameVon(woher() ?? rueckfall);
 
-/** Zurück zur Herkunft; `rueckfall` ist die Elternseite, falls die App hier begonnen hat. */
-export const zurueckKnopf = (rueckfall, klasse = '') => `<a class="rund ${klasse}" href="${esc(rueckfall)}" data-aktion="herkunft" `
-  + `aria-label="Zurück: ${esc(herkunftName(rueckfall))}">${pfeilLinks}</a>`;
+const herkunftVerweis = (rueckfall, klasse, inhalt) => `<a class="${klasse}" href="${esc(rueckfall)}" data-aktion="herkunft" `
+  + `aria-label="Zurück: ${esc(herkunftName(rueckfall))}">${inhalt}</a>`;
 
-function eintrag({ text, symbol, href, aktion, haupt, extern, ersetzen, aus, zusatz = '' }) {
-  const klasse = `band-knopf${haupt ? ' haupt' : ''}`;
-  const inhalt = `${bandSymbol(symbol, haupt)}${text}${zusatz}`;
-  if (href) {
+/** Nur der Pfeil, für Flächen über Fotos. `rueckfall` ist die Elternseite, falls die App hier begonnen hat. */
+export const zurueckKnopf = (rueckfall, klasse = '') => herkunftVerweis(rueckfall, `rund ${klasse}`, pfeilLinks);
+
+/** Kopfzeile mit Pfeil und Zielname. */
+export const zurueckZeile = (rueckfall) => `<div class="kopfzeile">`
+  + `${herkunftVerweis(rueckfall, 'zurueck', `${pfeilLinks}<span>${esc(herkunftName(rueckfall))}</span>`)}</div>`;
+
+/**
+ * Eine Aktion: { text, symbol, href | aktion, haupt, kurz, label, aus, extern, ersetzen }.
+ * `kurz` steht statt `text`, wenn der Platz nicht reicht.
+ */
+function aktionsKnopf({ text, kurz, label, symbol, href, aktion, haupt, extern, ersetzen, aus }) {
+  const klasse = `aktion${haupt ? ' haupt' : ''}${kurz ? ' lang-oder-kurz' : ''}`;
+  const wort = kurz ? `<span class="wort-lang">${esc(text)}</span><span class="wort-kurz">${esc(kurz)}</span>` : `<span>${esc(text)}</span>`;
+  const name = label ? ` aria-label="${esc(label)}"` : '';
+  const inhalt = `${aktionsSymbol(symbol, haupt)}${wort}`;
+  const tun = aktion ? ` data-aktion="${aktion}"` : '';
+  if (href && !aus) {
     const ziel = `${extern ? ' target="_blank" rel="noopener"' : ''}${ersetzen ? ' data-ersetzen' : ''}`;
-    return `<a class="${klasse}" href="${esc(href)}"${ziel}${aktion ? ` data-aktion="${aktion}"` : ''}>${inhalt}</a>`;
+    return `<a class="${klasse}" href="${esc(href)}"${ziel}${tun}${name}>${inhalt}</a>`;
   }
-  return `<button type="button" class="${klasse}" data-aktion="${aktion}"${aus ? ' disabled' : ''}>${inhalt}</button>`;
+  return `<button type="button" class="${klasse}"${tun}${name}${aus ? ' disabled' : ''}>${inhalt}</button>`;
 }
 
-export const band = (eintraege) => `<div class="band">${eintraege.map(eintrag).join('')}</div>`;
-
 const BEREICHE = [
-  { symbol: 'rezepte', text: 'Rezepte', href: '#/' },
-  { symbol: 'plan', text: 'Plan', href: '#/plan' },
-  { symbol: 'einkauf', text: 'Einkauf', href: '#/einkauf' }
+  { id: 'rezepte', text: 'Rezepte', href: '#/' },
+  { id: 'plan', text: 'Plan', href: '#/plan' },
+  { id: 'einkauf', text: 'Einkauf', href: '#/einkauf' }
 ];
 
 const planMarke = (n) => `<span class="anzahl" aria-label="${anzahl(n, 'Gericht', 'Gerichte')} im Plan">${n}</span>`;
 
-function reiterKnopf({ symbol, text, href }, aktiv, imPlan) {
-  const an = symbol === aktiv;
-  const hier = an ? ' aria-current="page"' : '';
-  const marke = symbol === 'plan' && imPlan ? planMarke(imPlan) : '';
-  return `<a class="band-knopf${an ? ' haupt' : ''}"${hier} href="${href}">${bandSymbol(symbol, an)}${text}${marke}</a>`;
+function reiterKnopf({ id, text, href }, { aktiv, imPlan }) {
+  const an = id === aktiv;
+  const marke = id === 'plan' && imPlan ? planMarke(imPlan) : '';
+  return `<a class="reiter-knopf"${an ? ' aria-current="page"' : ''} href="${href}" data-aktion="bereich">`
+    + `${reiterSymbol(id, an)}<span>${text}</span>${marke}</a>`;
 }
 
-/** Reiter der Hauptbereiche; imPlan ist die Zahl der Gerichte im Plan. */
-export const reiter = (aktiv, imPlan) =>
-  `<nav class="band" aria-label="Hauptbereiche">${BEREICHE.map((b) => reiterKnopf(b, aktiv, imPlan)).join('')}</nav>`;
+/**
+ * Aktionsreihe über den Reitern. `reiter` ({ aktiv, imPlan }) fehlt im Kochablauf;
+ * `art` 'schritte' macht alle Knöpfe gleich breit und höher.
+ */
+export function untereLeiste({ aktionen = [], reiter, art = '' }) {
+  const reihe = aktionen.length ? `<div class="aktionen ${art}">${aktionen.map(aktionsKnopf).join('')}</div>` : '';
+  const orte = reiter
+    ? `<nav class="reiter" aria-label="Hauptbereiche">${BEREICHE.map((b) => reiterKnopf(b, reiter)).join('')}</nav>`
+    : '';
+  return reihe + orte;
+}
+
+/** Schmale Kapsel zum laufenden Kochen; das Kreuz verwirft es. */
+export const weiterKapsel = ({ titel, schritt, href, key }) => `<div class="weiterkapsel">`
+  + `<a href="${esc(href)}"><span class="weiter-wort">Weiterkochen ·</span><span class="weiter-titel">${esc(titel)}</span><span>· Schritt ${schritt}</span></a>`
+  + `<button type="button" data-aktion="weiterWeg" data-key="${esc(key)}" aria-label="Weiterkochen verwerfen">${kreuz}</button></div>`;

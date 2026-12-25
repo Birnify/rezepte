@@ -85,7 +85,6 @@ export function zeichnen() {
   if (schluessel !== gezeigt) {
     gezeigt = schluessel;
     leiste.innerHTML = liste.map(kapsel).join('');
-    document.documentElement.style.setProperty('--timer-h', `${liste.length * 60}px`);
   }
   for (const el of leiste.querySelectorAll('[data-zeit]')) {
     const t = liste.find((x) => x.id === el.dataset.zeit);

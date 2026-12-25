@@ -2,6 +2,7 @@
 // Ein offenes Blatt ist ein eigener Verlaufseintrag (gleiche Adresse): Zurück-Wischen schließt es.
 let offen = null;
 let ruecknahme = false; // unser eigenes history.back() ist noch unterwegs
+let nachRuecknahme = null;
 
 export const offenesBlatt = () => offen;
 
@@ -13,13 +14,14 @@ export function oeffneBlatt(blatt) {
 }
 
 /** Schließen per Kreuz, Abdeckung, Escape oder nach einer Wahl: der Verlaufseintrag geht mit. */
-export function schliesseBlatt() {
-  if (!offen) return;
+export function schliesseBlatt(danach) {
+  const war = offen;
   offen = null;
-  if (history.state?.blatt && !ruecknahme) {
+  if (war && history.state?.blatt && !ruecknahme) {
     ruecknahme = true;
+    nachRuecknahme = danach;
     history.back();
-  }
+  } else danach?.(); // `danach` erst, wenn der Verlauf wieder auf der Seite steht
 }
 
 /** Beim Seitenwechsel: das Blatt verschwindet, der Verlauf ist schon woanders. */
@@ -30,6 +32,9 @@ export function verlaufGeaendert() {
   if (ruecknahme) {
     ruecknahme = false;
     if (offen && !history.state?.blatt) markiere();
+    const danach = nachRuecknahme;
+    nachRuecknahme = null;
+    danach?.();
     return false;
   }
   if (history.state?.blatt) {

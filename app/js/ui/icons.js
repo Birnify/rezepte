@@ -2,10 +2,16 @@ const svg = (w, h, box, inhalt, strich = 2, farbe = 'currentColor') =>
   `<svg aria-hidden="true" width="${w}" height="${h}" viewBox="${box}" fill="none" stroke="${farbe}" `
   + `stroke-width="${strich}" stroke-linecap="round" stroke-linejoin="round">${inhalt}</svg>`;
 
-const BAND = {
+// Reiter sind Orte, Aktionen Handlungen: Kein Symbol kommt in beiden vor.
+const REITER = {
   rezepte: '<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h6"/>',
   plan: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
-  einkauf: '<path d="M4 5h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',
+  einkauf: '<path d="M4 5h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>'
+};
+const AKTIONEN = {
+  kaufen: '<path d="M5 8h14l-1 11a2 2 0 01-2 1.8H8a2 2 0 01-2-1.8z"/><path d="M9 8V6.5a3 3 0 016 0V8M12 11.5v5M9.5 14h5"/>',
+  einplanen: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M12 12.5v5M9.5 15h5"/>',
+  termin: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   kochen: '<path d="M5 11h14v5a4 4 0 01-4 4H9a4 4 0 01-4-4z"/><path d="M3 11h18M9 7c0-1.5 1.5-1.5 1.5-3M13.5 7c0-1.5 1.5-1.5 1.5-3"/>',
   bring: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
   picnic: '<path d="M5 9h14l-1.5 10a2 2 0 01-2 1.7h-7a2 2 0 01-2-1.7z"/><path d="M9 9l3-5 3 5"/>',
@@ -14,7 +20,8 @@ const BAND = {
   fertig: '<path d="M5 12l5 5 9-10"/>'
 };
 
-export const bandSymbol = (name, haupt) => svg(24, 24, '0 0 24 24', BAND[name], haupt ? 2.2 : 1.8);
+export const reiterSymbol = (name, aktiv) => svg(24, 24, '0 0 24 24', REITER[name], aktiv ? 2.4 : 1.8);
+export const aktionsSymbol = (name, haupt) => svg(20, 20, '0 0 24 24', AKTIONEN[name], haupt ? 2.2 : 1.8);
 export const lupe = svg(18, 18, '0 0 18 18', '<circle cx="8" cy="8" r="6"/><path d="M13 13l4 4"/>', 2);
 export const pfeilRechts = svg(10, 16, '0 0 10 16', '<path d="M2 2l6 6-6 6"/>', 2);
 export const pfeilLinks = svg(10, 16, '0 0 10 16', '<path d="M8 2L2 8l6 6"/>', 2.2);

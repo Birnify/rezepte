@@ -9,7 +9,6 @@ import { kochAuswahl, kochStand, listenText, blaettere, zurGemerktenStelle, fert
 import * as timer from '../dienste/timer.js';
 import { kreuz, liste as listeSymbol, uhr } from '../ui/icons.js';
 import { punkt, zutatZeile, mengenHinweis } from '../ui/bausteine.js';
-import { band } from '../ui/leisten.js';
 import { schliessen, elternSeite } from './teile/schliessen.js';
 import { nichtsZuTun } from './teile/erledigt.js';
 import { hinweis } from '../ui/hinweis.js';
@@ -18,8 +17,7 @@ import { wachhalten, wachBeenden, passeSchriftAn, balkenZiehen } from './teile/k
 const zutatenOffen = () => offenesBlatt()?.art === 'zutaten';
 
 const nichtsOffen = (r, naechster) => ({
-  html: `<div class="kochkopf">${schliessen(elternSeite(r, []))}</div><div class="seite">${nichtsZuTun(r, naechster)}</div>`,
-  leiste: band([{ text: 'Zurück', symbol: 'zurueck', href: elternSeite(r, []), aktion: 'herkunft' }])
+  html: `<div class="kochkopf">${schliessen(elternSeite(r, []))}</div><div class="seite">${nichtsZuTun(r, naechster)}</div>`
 });
 
 function kochKopf(eltern, b) {
@@ -97,10 +95,13 @@ function seite(r, eltern, heutige, s) {
       </div>`;
 }
 
-const leiste = (erster, letzter) => band([
-  { text: 'Zurück', symbol: 'zurueck', aktion: 'voriger', aus: erster },
-  { text: letzter ? 'Fertig' : 'Weiter', symbol: letzter ? 'fertig' : 'weiter', aktion: 'weiter', haupt: true }
-]);
+const leiste = (erster, letzter) => ({
+  art: 'schritte',
+  aktionen: [
+    { text: 'Zurück', symbol: 'zurueck', aktion: 'voriger', aus: erster },
+    { text: letzter ? 'Fertig' : 'Weiter', symbol: letzter ? 'fertig' : 'weiter', aktion: 'weiter', haupt: true }
+  ]
+});
 
 /** Abschluss: abhaken, zurück zur Herkunft, mit „Rückgängig". */
 function fertig(r, bausteine, eltern) {
