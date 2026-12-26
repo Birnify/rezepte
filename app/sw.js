@@ -4,11 +4,11 @@
 // für alle Dateien dieser Seite. So mischt die Zeitgrenze nie alte und neue Fassung. Ihr Speicher wird nur beim
 // Installieren gefüllt, alle Dateien in einem Zug; er enthält deshalb immer genau eine Fassung.
 // Daten und Bilder: je Anfrage Netz zuerst mit Zeitgrenze, eigener Speicher.
-const HUELLE = 'rezepte-huelle-v15';
+const HUELLE = 'rezepte-huelle-v16';
 const INHALT = 'rezepte-inhalt';
 const GEDULD = 3000;
 // DATEIEN:anfang (erzeugt von werkzeug/sw-liste.mjs, nicht von Hand ändern)
-const STAND = 'cbbcaa4cdf86';
+const STAND = '4af3533a0aea';
 const DATEIEN = [
   './',
   'index.html',
@@ -27,13 +27,16 @@ const DATEIEN = [
   'js/ansichten/teile/erledigt.js',
   'js/ansichten/teile/kochablage.js',
   'js/ansichten/teile/kochanzeige.js',
+  'js/ansichten/teile/kochblatt.js',
   'js/ansichten/teile/kochtafel.js',
   'js/ansichten/teile/kochteile.js',
+  'js/ansichten/teile/kochtelefon.js',
   'js/ansichten/teile/rezeptleiste.js',
   'js/ansichten/teile/schliessen.js',
   'js/ansichten/teile/tagblatt.js',
   'js/ansichten/teile/terminblatt.js',
   'js/ansichten/teile/timer.js',
+  'js/ansichten/teile/tippsperre.js',
   'js/ansichten/teile/weiterkochen.js',
   'js/ansichten/uebersicht.js',
   'js/dienste/bring.js',
@@ -51,6 +54,7 @@ const DATEIEN = [
   'js/modell/einkauf.js',
   'js/modell/einkaufsauftrag.js',
   'js/modell/kochen.js',
+  'js/modell/kochfolge.js',
   'js/modell/plan.js',
   'js/modell/rangfolge.js',
   'js/modell/rezepte.js',

@@ -140,11 +140,13 @@
         {
           "text": "**640 g** Knochen und **550 g** Flügel mit Öl auf dem Blech **20 Minuten** rösten.",
           "timer": 20,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Zwiebel, Karotten und Sellerie zugeben, weitere **30 Minuten** rösten.",
           "timer": 30,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Tiefbraun, aber nicht verbrannt"
         },
@@ -161,12 +163,14 @@
         {
           "text": "Tomatenmark unterrühren und **3–5 Minuten** rösten.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Dunkelrot, riecht leicht säuerlich"
         },
         {
           "text": "Mit **300 ml** Rotwein ablöschen, in ca. **10 Minuten** fast ganz einkochen.",
           "timer": 10,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -182,12 +186,14 @@
         {
           "text": "Aufkochen und **10–15 Minuten** gründlich abschäumen.",
           "timer": 10,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Nie sprudelnd kochen"
         },
         {
           "text": "Bei ca. **90 °C** **2–3 Stunden** ziehen lassen, regelmäßig abschäumen und entfetten.",
           "timer": 120,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Nur leises Blubbern"
         },
@@ -200,13 +206,16 @@
         {
           "text": "Im breiten Topf auf **Stufe 3–4** in ca. **80 Minuten** auf **600 ml** einkochen.",
           "timer": 80,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Überzieht den Löffel (nappiert)"
         },
         {
           "text": "Abkühlen lassen und über Nacht kalt stellen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 480,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Sauce geliert ist und obenauf festes Fett liegt"
         },
         {
           "text": "Das feste Fett abheben.",
@@ -214,8 +223,9 @@
           "waehrend": null
         },
         {
-          "text": "In Silikonformen à **60 ml** füllen und durchfrieren.",
-          "timer": null,
+          "text": "In Silikonformen à **60 ml** füllen und ca. **4 Stunden** durchfrieren.",
+          "timer": 240,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Ergibt ca. 10 Portionen"
         },
@@ -240,6 +250,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": [
+        "demi"
+      ],
       "geraete": [],
       "zutaten": [
         {

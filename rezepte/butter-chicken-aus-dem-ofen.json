@@ -112,6 +112,7 @@
         {
           "text": "Mindestens **1 Stunde** durchziehen lassen.",
           "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Besser über Nacht im Kühlschrank"
         }
@@ -207,6 +208,7 @@
         {
           "text": "Zugedeckt **20 Minuten** auf **Stufe 3** köcheln, ab und zu rühren.",
           "timer": 20,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -217,6 +219,7 @@
         {
           "text": "Weitere **3 Minuten** köcheln.",
           "timer": 3,
+          "frei": false,
           "waehrend": null
         }
       ]
@@ -235,6 +238,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": [
+        "marinade",
+        "sauce"
+      ],
       "zutaten": [
         {
           "menge": null,
@@ -252,6 +259,7 @@
         {
           "text": "Fleisch in einer Auflaufform **25 Minuten** garen.",
           "timer": 25,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Ziel: 65 °C Kerntemperatur"
         },
@@ -263,6 +271,7 @@
         {
           "text": "**2 Minuten** in der Sauce mitköcheln lassen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {

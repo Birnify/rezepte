@@ -122,8 +122,9 @@
           "hinweis": "Von Hand oder Handrührgerät; sonst mit Wasser oder Mehl ausgleichen"
         },
         {
-          "text": "Den Teig kurz ruhen lassen.",
-          "timer": null,
+          "text": "Den Teig ca. **10 Minuten** ruhen lassen.",
+          "timer": 10,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -151,6 +152,7 @@
         {
           "text": "Schwimmen die Spätzle oben, noch **30 Sekunden** ziehen lassen.",
           "timer": 0.5,
+          "frei": false,
           "waehrend": null
         },
         {

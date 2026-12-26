@@ -59,6 +59,9 @@ export function minutenText(min) {
   return s % 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : `${s / 60}`;
 }
 
+/** Dauer eines Timers: „45 Min.", ganze Stunden ab zwei als „36 Std." */
+export const timerDauer = (min) => (min >= 120 && min % 60 === 0 ? dauer(min) : `${minutenText(min)} Min.`);
+
 export function mengeText(menge, einheit) {
   if (menge == null) return einheit || '';
   let m = menge;

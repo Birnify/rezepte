@@ -1,6 +1,7 @@
 // Alles am Kochmodus, was das Gerät und das fertige DOM betrifft: Bildschirm wach, Schriftgröße, Fortschrittsbalken.
 import { fett } from '../../helfer.js';
-import { waehleRang, waehleTelefon, schrittAmGriff, SATZSTUFEN } from '../../modell/rangfolge.js';
+import { punkt } from '../../ui/bausteine.js';
+import { waehleRang, waehleQuer, waehleTelefon, schrittAmGriff, ENGSTUFEN } from '../../modell/rangfolge.js';
 
 let sperre = null;
 let wach = false;
@@ -48,11 +49,13 @@ window.addEventListener('resize', passeSchriftAn);
 /** Nur die ersten `n` Zutaten des Schritts zeigen, den Rest in der letzten Zeile nennen. */
 function zeigeZutaten(tafel, n) {
   const zeilen = [...tafel.querySelectorAll('.schrittzutat')];
-  zeilen.forEach((z, k) => {
-    z.hidden = k >= n;
-    z.classList.toggle('allein', k === n - 1 && n % 2 === 1);
-  });
   const weitere = document.getElementById('weitere');
+  // In der Pause gibt es keine Zeile, die Ausgelassenes nennen könnte.
+  const sichtbar = weitere ? n : zeilen.length;
+  zeilen.forEach((z, k) => {
+    z.hidden = k >= sichtbar;
+    z.classList.toggle('allein', k === sichtbar - 1 && sichtbar % 2 === 1);
+  });
   if (!weitere) return;
   weitere.hidden = n >= zeilen.length;
   weitere.textContent = `+${zeilen.length - n} weitere`;
@@ -65,6 +68,8 @@ function passeTafelAn(tafel, flaeche, satz) {
   const zutaten = tafel.querySelectorAll('.schrittzutat').length;
   const quer = tafel.classList.contains('quer');
   ablage.classList.remove('rollt');
+  // Beim Ziehen am Balken bleibt der Aufbau stehen, sonst spränge der Griff.
+  const stufen = tafel.classList.contains('schrittvorschau') ? [Number(tafel.dataset.eng) || 0] : ENGSTUFEN;
   const setze = (wahl) => {
     if (wahl.satz) satz.style.fontSize = `${wahl.satz}px`;
     tafel.dataset.weg = wahl.weg;
@@ -77,9 +82,15 @@ function passeTafelAn(tafel, flaeche, satz) {
   };
   if (quer) {
     if (!waehle({ saetze: [null], zutaten }, () => ablage.scrollHeight <= ablage.clientHeight + 1)) ablage.classList.add('rollt');
-    const px = SATZSTUFEN.find((stufe) => { satz.style.fontSize = `${stufe}px`; return passtSatz(flaeche, satz); });
-    if (!px) flaeche.classList.add('rollt');
-  } else if (!waehle({ zutaten }, () => passtSatz(flaeche, satz))) flaeche.classList.add('rollt');
+    const wahl = waehleQuer((w) => {
+      satz.style.fontSize = `${w.satz}px`;
+      tafel.dataset.eng = w.eng;
+      return passtSatz(flaeche, satz);
+    }, stufen);
+    if (!wahl.passt) flaeche.classList.add('rollt');
+  } else if (!stufen.some((eng) => { tafel.dataset.eng = eng; return waehle({ zutaten }, () => passtSatz(flaeche, satz)); })) {
+    flaeche.classList.add('rollt');
+  }
   legeBlatt(tafel, ablage);
 }
 
@@ -98,15 +109,18 @@ function legeBlatt(tafel, ablage) {
   blatt.style.width = `${rand.width}px`;
 }
 
-/** Balken, Zähler, Name und Satz auf den Schritt `ziel` stellen, ohne neu zu zeichnen. */
-function zeigeSchritt(balken, heutige, ziel, text) {
-  // Hinweis, Timerknopf, Restzeit und Ablage gehören zum alten Schritt.
+/** Balken, Zähler, Foto, Name und Satz auf den Schritt `ziel` stellen, ohne neu zu zeichnen. */
+function zeigeSchritt(balken, folge, ziel, text) {
+  // Hinweis, Wechselblock, Timerknopf, Restzeit und Ablage gehören zum alten Schritt.
   balken.parentElement.classList.add('schrittvorschau');
   balken.closest('.kochtafel')?.classList.add('schrittvorschau');
-  balken.firstElementChild.style.width = `${((ziel + 1) / heutige.length) * 100}%`;
-  document.getElementById('kochzahl').textContent = `Schritt ${ziel + 1} von ${heutige.length}`;
-  document.getElementById('kochname').textContent = heutige[ziel].b.name;
-  document.getElementById('satz').innerHTML = fett(text(heutige[ziel]));
+  balken.firstElementChild.style.width = `${((ziel + 1) / folge.length) * 100}%`;
+  document.getElementById('kochzahl').textContent = `Schritt ${ziel + 1} von ${folge.length}`;
+  const name = document.getElementById('kochname');
+  const { b } = folge[ziel];
+  if (name.textContent !== b.name) name.parentElement.previousElementSibling.outerHTML = punkt(b, 56);
+  name.textContent = b.name;
+  document.getElementById('satz').innerHTML = fett(text(folge[ziel]));
   passeSchriftAn();
 }
 
@@ -114,15 +128,15 @@ function zeigeSchritt(balken, heutige, ziel, text) {
 const GRIFFZONE = 28;
 
 /**
- * Fortschrittsbalken ziehen: zeigt beim Ziehen den Schritt unter dem Finger, beim Loslassen wird dorthin gesprungen.
+ * Fortschrittsbalken ziehen: zeigt beim Ziehen den Schritt unter dem Finger, beim Loslassen wird er angesehen.
  * Am Tablet zählt nur Ziehen am Griff, damit ein Wischer mit dem Tuch nichts verstellt.
  * Bricht das System die Berührung ab, bleibt man stehen (`beiAbbruch` zeichnet die Seite wieder her).
- * `text(schritt)` liefert den Satz mit umgerechneten Mengen.
+ * `folge`: die Schritte in der Reihenfolge des Balkens; `text(eintrag)` liefert den Satz mit umgerechneten Mengen.
  */
-export function balkenZiehen(heutige, { aktuell, text, beiSprung, beiAbbruch }) {
+export function balkenZiehen(folge, { aktuell, text, beiSprung, beiAbbruch }) {
   const balken = document.getElementById('fortschritt');
   if (!balken) return;
-  const n = heutige.length;
+  const n = folge.length;
   const nurGriff = !!balken.closest('.kochtafel');
   const begrenzt = (i) => Math.min(n - 1, Math.max(0, i));
   let ziel = null;
@@ -133,7 +147,7 @@ export function balkenZiehen(heutige, { aktuell, text, beiSprung, beiAbbruch }) 
       : begrenzt(Math.floor(((e.clientX - r.left) / r.width) * n));
     if (nurGriff && neu === ziel) return;
     ziel = neu;
-    zeigeSchritt(balken, heutige, ziel, text);
+    zeigeSchritt(balken, folge, ziel, text);
   };
   const springe = () => {
     if (ziel == null) return;

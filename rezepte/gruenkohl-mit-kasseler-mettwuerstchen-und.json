@@ -122,16 +122,21 @@
         {
           "text": "Zugedeckt gut **45 Minuten** auf **Stufe 3** garen.",
           "timer": 45,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Kohl weich und dunkelgrün ist"
         },
         {
           "text": "Würste dazugeben, bei Bedarf Brühe nachgießen und **30 Minuten** weitergaren.",
           "timer": 30,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Kohl zart und die Würste durch und durch heiß sind"
         },
         {
           "text": "Vom Herd nehmen und am besten über Nacht ziehen lassen.",
-          "timer": null,
+          "timer": 480,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Mindestens einige Stunden"
         }
@@ -151,6 +156,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 25,
+      "braucht": [
+        "gruenkohl"
+      ],
       "zutaten": [
         {
           "menge": 2,
@@ -192,6 +200,7 @@
         {
           "text": "Kasseler ca. **20 Minuten** auf **Stufe 3** mitgaren, bei Bedarf noch etwas Brühe angießen.",
           "timer": 20,
+          "frei": true,
           "waehrend": null,
           "hinweis": "So bleibt es saftig, und nichts brennt an"
         },
@@ -203,7 +212,9 @@
         {
           "text": "Kartoffeln in ca. **20 Minuten** auf **Stufe 5** gar kochen.",
           "timer": 20,
-          "waehrend": 8
+          "frei": true,
+          "waehrend": 8,
+          "hinweis": "Fertig, wenn ein Messer leicht in die Kartoffeln gleitet"
         },
         {
           "text": "Kartoffeln abgießen, in der Butter schwenken und würzen.",

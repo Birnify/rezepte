@@ -71,6 +71,7 @@
         {
           "text": "In Olivenöl **20–30 Minuten** auf **Stufe 5** rundherum braten und schmoren.",
           "timer": 20,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Überall weich und zusammengefallen"
         }
@@ -158,6 +159,7 @@
         {
           "text": "Lammhack und **1 Prise** Zimt zugeben und **5 Minuten** auf **Stufe 6** braten.",
           "timer": 5,
+          "frei": false,
           "waehrend": 2
         },
         {
@@ -244,6 +246,7 @@
         {
           "text": "Tomate einritzen und etwa **1 Minute** überbrühen.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -259,6 +262,7 @@
         {
           "text": "Tomatenmark zugeben und etwa **1 Minute** mitrösten.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -269,6 +273,7 @@
         {
           "text": "Zugedeckt **10–15 Minuten** auf **Stufe 3** köcheln, regelmäßig umrühren.",
           "timer": 10,
+          "frei": false,
           "waehrend": null
         }
       ]
@@ -416,6 +421,13 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 7,
+      "braucht": [
+        "auberginen",
+        "fuellung",
+        "tomatensauce",
+        "joghurtdip",
+        "brotchips"
+      ],
       "zutaten": [
         {
           "menge": 25,

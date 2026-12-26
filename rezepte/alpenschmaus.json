@@ -119,14 +119,18 @@
           "waehrend": null
         },
         {
-          "text": "Im Ofen kurz überbacken, bis der Käse zerlaufen ist.",
-          "timer": null,
-          "waehrend": null
+          "text": "Im Ofen ca. **5 Minuten** überbacken, bis der Käse zerlaufen ist.",
+          "timer": 5,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Käse ganz geschmolzen ist und Blasen wirft"
         },
         {
-          "text": "Speckscheiben darauflegen und noch einmal kurz in den Ofen geben.",
-          "timer": null,
-          "waehrend": null
+          "text": "Speckscheiben darauflegen und noch einmal ca. **3 Minuten** in den Ofen geben.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Speck glasig ist und an den Rändern knusprig wird"
         },
         {
           "text": "Schnittlauch in Röllchen schneiden und über die Gnocchi streuen.",

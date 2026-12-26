@@ -106,12 +106,14 @@
         {
           "text": "Mit Öl und Salz im Hochleistungsmixer **2 Minuten** auf höchster Stufe mixen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Bis tiefgrün und handwarm"
         },
         {
           "text": "Öl in ein Sieb mit Passiertuch gießen und **15 Minuten** von selbst durchlaufen lassen.",
           "timer": 15,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nicht ausdrücken, sonst trüb"
         }
@@ -172,6 +174,7 @@
         {
           "text": "Burrata **45 Minuten** vor dem Servieren in der Lake aus dem Kühlschrank holen.",
           "timer": 45,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Raumtemperatur, kalt fehlt Geschmack"
         },
@@ -198,7 +201,9 @@
         {
           "text": "**20 Minuten** bei Raumtemperatur ziehen lassen.",
           "timer": 20,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Tomaten glänzen und Saft auf der Platte steht"
         },
         {
           "text": "Ausgetretenen Saft in eine Schüssel gießen, es sollen ca. **2 EL** sein.",
@@ -258,6 +263,7 @@
         {
           "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 6** goldbraun rösten.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -281,6 +287,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 8,
+      "braucht": [
+        "basilikumoel",
+        "tomaten",
+        "roestbrot"
+      ],
       "geraete": [],
       "zutaten": [
         {

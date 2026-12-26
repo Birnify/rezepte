@@ -106,6 +106,7 @@
         {
           "text": "Ricotta **2 Stunden** im Sieb abtropfen lassen.",
           "timer": 120,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Ergibt ca. 220 g"
         },
@@ -199,12 +200,14 @@
         {
           "text": "**10 Minuten** kräftig von Hand kneten.",
           "timer": 10,
+          "frei": false,
           "waehrend": 0,
           "hinweis": "Glatt, seidig, sattgelb, federt zurück"
         },
         {
           "text": "Straff in Folie **60 Minuten** bei Raumtemperatur ruhen lassen.",
           "timer": 60,
+          "frei": true,
           "waehrend": 0,
           "hinweis": "Weicher als Ganzei-Teig"
         }
@@ -224,6 +227,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 60,
+      "braucht": ["fuellung", "teig"],
       "geraete": [
         "Nudelmaschine",
         "Teigrad",
@@ -374,6 +378,7 @@
         {
           "text": "**60 g** Butter **4–5 Minuten** auf **Stufe 5** bräunen, bis das Knistern vorbei und der Satz nussbraun ist.",
           "timer": 4,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Helle, weite Pfanne. Schaum feinporig, Duft nach Röstnüssen"
         },
@@ -390,6 +395,7 @@
         {
           "text": "**3 Minuten** garen, bis sie oben schwimmen.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Rand mit leichtem Biss"
         },
@@ -411,6 +417,7 @@
         {
           "text": "**30 Sekunden** vorsichtig schwenken, bis sie glänzen.",
           "timer": 0.5,
+          "frei": false,
           "waehrend": null
         },
         {

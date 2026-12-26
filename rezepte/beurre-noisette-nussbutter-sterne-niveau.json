@@ -100,17 +100,20 @@
         {
           "text": "**200 g** Butterwürfel **2–3 Minuten** auf **Stufe 5** schmelzen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Auf **Stufe 5** **3–4 Minuten** weiterkochen, alle **30 Sekunden** am Boden entlang rühren, damit das Milcheiweiß nicht ansetzt.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "schäumt grob, knistert laut (100–105 °C)"
         },
         {
           "text": "Wird das Knistern leiser, ständig rühren und am Topf bleiben: noch **2–3 Minuten**, bis es still und das Fett bernsteinfarben klar ist.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Feiner Schaum steigt, Hitze klettert; nussbraun, duftet; 145–150 °C"
         },
@@ -128,6 +131,7 @@
         {
           "text": "Zum Servieren in der Schüssel **5 Minuten** auf ca. **80 °C** abkühlen.",
           "timer": 5,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Achtung: heißer spritzt sie heftig"
         },
@@ -140,7 +144,9 @@
         {
           "text": "Die übrige Nussbutter **20 Minuten** abkühlen lassen.",
           "timer": 20,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn sie nur noch lauwarm, aber noch flüssig ist"
         },
         {
           "text": "In ein sauberes Schraubglas füllen und kalt stellen.",

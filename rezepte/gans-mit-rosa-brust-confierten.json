@@ -147,7 +147,8 @@
         },
         {
           "text": "Offen auf einem Gitter **24–48 Stunden** in den Kühlschrank stellen.",
-          "timer": null,
+          "timer": 1440,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Würzt tief ein und trocknet die Haut"
         }
@@ -167,6 +168,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 35,
+      "braucht": [
+        "poekeln"
+      ],
       "zutaten": [
         {
           "menge": 2,
@@ -212,6 +216,7 @@
         {
           "text": "Karkasse, Flügel und Hals **45 Minuten** bei **220 °C** Ober-/Unterhitze rösten.",
           "timer": 45,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Tiefbraun"
         },
@@ -223,17 +228,17 @@
         {
           "text": "Zwiebeln, Karotten und Sellerie in etwas Gänsefett kräftig anrösten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": 11
         },
         {
           "text": "Tomatenmark kurz mitrösten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": 11
         },
         {
           "text": "Mit Rotwein und Portwein in mehreren Schritten ablöschen und sirupartig einkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": 11
         },
         {
           "text": "Knochen und **1 l** ungesalzenen Geflügelfond dazugeben.",
@@ -242,7 +247,8 @@
         },
         {
           "text": "Etwa **3 Stunden** knapp unter dem Siedepunkt ziehen lassen.",
-          "timer": null,
+          "timer": 180,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Darf nicht sprudeln"
         },
@@ -272,6 +278,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": [
+        "poekeln"
+      ],
       "zutaten": [
         {
           "menge": 4,
@@ -310,7 +319,8 @@
         },
         {
           "text": "Bei **90 °C** Ober-/Unterhitze **3–4 Stunden** garen.",
-          "timer": null,
+          "timer": 180,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Fleisch löst sich leicht vom Knochen"
         }
@@ -330,6 +340,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "braucht": [
+        "poekeln",
+        "jus",
+        "keulen"
+      ],
       "zutaten": [
         {
           "menge": 40,
@@ -352,17 +367,20 @@
         {
           "text": "Etwa **10 Minuten** auf **Stufe 5** Fett auslassen, bis die Haut goldbraun ist.",
           "timer": 10,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Im Ofen bei **80 °C** Ober-/Unterhitze bis **56 °C** Kerntemperatur garen.",
           "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Dauert etwa 60–90 Minuten"
         },
         {
           "text": "Krone **15 Minuten** ruhen lassen.",
           "timer": 15,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -373,6 +391,7 @@
         {
           "text": "Keulen (Haut oben) und Krone **6–10 Minuten** knusprig grillen.",
           "timer": 6,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Brust im Kern 58–60 °C"
         },

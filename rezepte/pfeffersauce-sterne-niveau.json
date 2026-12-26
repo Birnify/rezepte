@@ -113,12 +113,14 @@
         {
           "text": "Pfeffer in trockener Pfanne **1 Minute** auf **Stufe 5** rösten.",
           "timer": 1,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Bis er duftet, dann beiseite"
         },
         {
           "text": "Fond-Weg: **300 ml** Fond **12–15 Minuten** auf **Stufe 7** auf 100 ml einkochen.",
           "timer": 12,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Leicht sirupartig. Demi-Glace-Weg: 2 Würfel auftauen oder gefroren verwenden"
         },
@@ -130,6 +132,7 @@
         {
           "text": "Schalotte darin **2 Minuten** glasig anschwitzen, ohne Farbe.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -145,6 +148,7 @@
         {
           "text": "Sahne einrühren, **4–5 Minuten** auf **Stufe 5** offen einkochen.",
           "timer": 4,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Fingerstrich auf dem Löffel bleibt"
         },
@@ -169,6 +173,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": ["basis"],
       "geraete": [
         "Steakpfanne"
       ],
@@ -213,6 +218,7 @@
         {
           "text": "Gekühlte Basis **3 Minuten** auf **Stufe 4** erwärmen.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Nur wenn sie vorbereitet wurde"
         },
@@ -231,12 +237,14 @@
         {
           "text": "Auf **Stufe 7** ca. **1 Minute** fast ganz einkochen.",
           "timer": 1,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Bratensatz hat sich gelöst"
         },
         {
           "text": "Auf **Stufe 5** die Basis in die Pfanne geben und **1 Minute** aufkochen.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {

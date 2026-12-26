@@ -101,6 +101,7 @@
         {
           "text": "In etwa **20 Minuten** auf **Stufe 6** um etwa die Hälfte einkochen.",
           "timer": 20,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Der scharfe Alkohol verkocht."
         }
@@ -122,6 +123,9 @@
       ],
       "zukaufen": null,
       "arbeit": 70,
+      "braucht": [
+        "reduktion"
+      ],
       "geraete": [
         "Bräter",
         "Honesuki",
@@ -235,6 +239,7 @@
         {
           "text": "Bäckchen portionsweise je ca. **5 Minuten** rundum kräftig braun anbraten.",
           "timer": 5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Die Pfanne nur locker belegen."
         },
@@ -251,18 +256,21 @@
         {
           "text": "Gemüse und Knoblauch ca. **10 Minuten** auf **Stufe 7** kräftig rösten.",
           "timer": 10,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis die Kanten dunkel karamellisiert"
         },
         {
           "text": "Tomatenmark ca. **3 Minuten** auf **Stufe 6** unter Rühren rösten.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis es rostbraun ist und süßlich riecht"
         },
         {
           "text": "Reduzierten Wein samt Gewürzen in drei Portionen auf **Stufe 8** zugießen, jede fast ganz einkochen, insgesamt ca. **15 Minuten**.",
           "timer": 15,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis das Gemüse glänzend überzogen ist"
         },
@@ -284,11 +292,13 @@
         {
           "text": "Die Bäckchen **1 Stunde** bei **150 °C** Ober-/Unterhitze schmoren.",
           "timer": 60,
+          "frei": true,
           "waehrend": null
         },
         {
           "text": "Bäckchen wenden, noch **1 Stunde** schmoren, ab dann prüfen: insgesamt **2–3 Stunden**, bis eine Rouladennadel widerstandslos hineingleitet.",
           "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Kalb zerfällt schneller als Ochse."
         },
@@ -326,6 +336,9 @@
       ],
       "zukaufen": null,
       "arbeit": 20,
+      "braucht": [
+        "schmorfleisch"
+      ],
       "geraete": [
         "Passiertuch",
         "Fetttrennkanne"
@@ -367,6 +380,7 @@
         {
           "text": "Ca. **40 Minuten** einkochen, bis die Sauce einen Löffelrücken überzieht.",
           "timer": 40,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Erst jetzt abschmecken."
         }
@@ -386,6 +400,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "braucht": [
+        "reduktion",
+        "schmorfleisch",
+        "jus"
+      ],
       "geraete": [
         "Kiritsuke"
       ],
@@ -441,6 +460,7 @@
         {
           "text": "Ca. **15 Minuten** bei **160 °C** Ober-/Unterhitze erwärmen, alle **5 Minuten** mit Jus übergießen, bis sie tief glänzen.",
           "timer": 15,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Ziel: Kerntemperatur 65 °C"
         },

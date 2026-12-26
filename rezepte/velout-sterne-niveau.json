@@ -129,12 +129,14 @@
         {
           "text": "**3 Minuten** unter ständigem Rühren mit dem Schneebesen anschwitzen.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Schäumt feinblasig, bleibt hell; sandig, duftet nach Butterkeks; keine Farbe"
         },
         {
           "text": "Topf vom Herd ziehen und **1 Minute** abkühlen lassen.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -161,6 +163,7 @@
         {
           "text": "**40 Minuten** offen auf **Stufe 3** leise simmern, alle **5 Minuten** am Boden rühren, Schaum und Haut vom Rand abheben.",
           "timer": 40,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Bis ca. 500 ml übrig sind, kein Mehlgeschmack mehr"
         },

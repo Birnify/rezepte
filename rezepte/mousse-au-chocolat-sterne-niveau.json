@@ -139,11 +139,13 @@
         {
           "text": "**3–4 Minuten** darüber aufschlagen, bis **78 °C** und dickschaumig.",
           "timer": 3,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Vom Wasserbad nehmen, **3–4 Minuten** mit dem Handrührer kalt schlagen: hell, dick, fällt im Band, ca. **28–30 °C**.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "höchste Geschwindigkeit"
         },
@@ -185,8 +187,10 @@
         },
         {
           "text": "Mindestens **6 Stunden**, am besten über Nacht, kalt stellen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 360,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Mousse fest ist und beim Rütteln nicht wabbelt"
         }
       ]
     },
@@ -204,6 +208,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": ["mousse"],
       "geraete": [],
       "zutaten": [],
       "schritte": [

@@ -133,16 +133,19 @@
         {
           "text": "Mit **30 ml** Öl im Bräter auf **Stufe 8** in zwei Portionen **30 Minuten** kräftig dunkelbraun rösten.",
           "timer": 30,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Tomatenmark zugeben und **2 Minuten** mitrösten.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "In zwei Portionen mit Port und Rotwein ablöschen, Bratensatz lösen, je fast ganz einkochen (ca. **10 Minuten**).",
           "timer": 10,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -163,12 +166,15 @@
         {
           "text": "Auf **Ring 2** bringen und **35 Minuten** auf **Stufe 5** halten.",
           "timer": 35,
+          "frei": true,
           "waehrend": null
         },
         {
-          "text": "Danach den Druck natürlich abbauen lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Danach den Druck ca. **15 Minuten** natürlich abbauen lassen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Druckanzeiger ganz abgesunken ist"
         },
         {
           "text": "Fond durch Sieb und Passiertuch geben und das Gemüse gut ausdrücken.",
@@ -178,6 +184,7 @@
         {
           "text": "Auf **Stufe 7** in ca. **30 Minuten** auf ca. **120 ml** einkochen. Erst danach salzen.",
           "timer": 30,
+          "frei": false,
           "waehrend": null
         }
       ],
@@ -224,12 +231,14 @@
         {
           "text": "Mehl mit **1 Ei** und **1 Eigelb** etwa **8 Minuten** glatt und fest kneten.",
           "timer": 8,
+          "frei": false,
           "waehrend": 7,
           "hinweis": "Ist der Teig zu trocken, 1 TL Wasser zugeben"
         },
         {
           "text": "In Folie **60 Minuten** bei Zimmertemperatur ruhen lassen, über Nacht im Kühlschrank.",
           "timer": 60,
+          "frei": true,
           "waehrend": 7
         }
       ],
@@ -278,9 +287,11 @@
       ],
       "schritte": [
         {
-          "text": "Ricotta im Passiertuch abtropfen lassen.",
-          "timer": null,
-          "waehrend": 7
+          "text": "Ricotta ca. **20 Minuten** im Passiertuch abtropfen lassen.",
+          "timer": 20,
+          "frei": true,
+          "waehrend": 7,
+          "hinweis": "Fertig, wenn er fest wirkt und kaum noch Molke abgibt"
         },
         {
           "text": "Mit Parmigiano Reggiano, Schnittlauch, dem Zitronenabrieb und wenig Muskat verrühren.",
@@ -356,7 +367,9 @@
         {
           "text": "In Sahne, Milch und **3 g** Salz **25 Minuten** auf **Stufe 3** weich garen.",
           "timer": 25,
-          "waehrend": 10
+          "frei": true,
+          "waehrend": 10,
+          "hinweis": "Fertig, wenn der Sellerie weich ist."
         },
         {
           "text": "Abgießen und die Flüssigkeit auffangen.",
@@ -405,7 +418,9 @@
         {
           "text": "Mit **1 TL** Zitronensaft und **1 Prise** Salz mischen und **20 Minuten** ziehen lassen.",
           "timer": 20,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Streifen weich und biegsam sind"
         }
       ],
       "arbeit": 5
@@ -457,6 +472,7 @@
         {
           "text": "In **15 ml** Öl mit Abstand je Seite **4 Minuten** auf **Stufe 7** goldbraun braten, bei Bedarf in zwei Pfannen.",
           "timer": 4,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -581,6 +597,7 @@
         {
           "text": "Ravioli mit dem Schaumlöffel nacheinander einlegen und **2 Minuten 45 Sekunden** garen. Der Kern bleibt flüssig.",
           "timer": 2.75,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -591,6 +608,7 @@
         {
           "text": "Das Steinpilzpulver **30 Sekunden** darin ziehen lassen, dann **2 EL** Nudelwasser einschwenken.",
           "timer": 0.5,
+          "frei": false,
           "waehrend": 39
         },
         {
@@ -614,7 +632,15 @@
           "waehrend": null
         }
       ],
-      "arbeit": 35
+      "arbeit": 35,
+      "braucht": [
+        "jus",
+        "nudelteig",
+        "fuellung",
+        "pueree",
+        "sellerie",
+        "pilze"
+      ]
     }
   ]
 }

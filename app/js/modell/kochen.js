@@ -1,12 +1,13 @@
-// Was gekocht wird, Schrittfolge, Kochstand, Restzeit.
+// Was gekocht wird, die Schritte dazu und der gespeicherte Kochstand. Die Reihenfolge bestimmt kochfolge.js.
 //
 // Kochstand: z.kochen[rezept][liste] = { i, um?, merke?, von? }. `um` ist der Zeitpunkt des letzten Blätterns, `von` die
 // Adresse, von der aus das Kochen begonnen wurde. `liste` sind die IDs der gekochten Bausteine („jus,teig"),
-// `i` der Schritt darin, `merke` = { rid, liste, i } die Stelle, von der ein Sprung zum Timer weggeführt hat.
-import { heute } from '../helfer.js';
+// `i` die Zahl der erledigten Schritte, `merke` = { rid, liste, i } die Stelle, von der ein Sprung zum Timer weggeführt hat.
+// Die Felder der Kochfolge beschreibt kochfolge.js.
+import { heute, isoTag, tagPlus, tagKurz, wochentag } from '../helfer.js';
 import { adresse, istKochablauf } from '../adressen.js';
 import { z, speichern } from './stand.js';
-import { rezept, erledigt, arbeitVon, faktor } from './rezepte.js';
+import { rezept, erledigt, faktor } from './rezepte.js';
 import { satzUmgerechnet } from './schrittzutaten.js';
 import { geplant, terminFuer, tagVon, termin } from './plan.js';
 
@@ -43,26 +44,27 @@ function naechsterTag(r) {
 }
 
 /**
- * Ein begonnenes Kochen, das alles heute Fällige enthält und noch Offenes hat. So geht die Stelle nicht verloren,
- * wenn unterwegs ein Teil abgehakt wird. Ist heute nichts mehr fällig, wird nichts Altes als „heute" ausgegeben.
+ * Die Teile des zuletzt begonnenen Kochens dieses Gerichts, das noch Offenes hat, sonst null. Es gilt, was der Koch
+ * gewählt hat, auch wenn der Plan für heute anderes vorsieht: Sonst ginge die Stelle verloren.
  */
-function begonnen(r, faellig) {
-  if (!faellig.length) return null;
-  for (const [liste, s] of Object.entries(z.kochen[r.id] || {})) {
-    const bausteine = ausListe(r, liste);
-    const ids = new Set(bausteine.map((b) => b.id));
-    if (s.i > 0 && faellig.every((b) => ids.has(b.id)) && bausteine.some((b) => !erledigt(r, b))) return bausteine;
-  }
-  return null;
+function begonnen(r) {
+  const [letztes] = Object.entries(z.kochen[r.id] || {})
+    .filter(([liste, s]) => s.i > 0 && !s.nurTimer && ausListe(r, liste).some((b) => !erledigt(r, b)))
+    .sort(([, a], [, b]) => (b.um ?? 0) - (a.um ?? 0));
+  return letztes ? ausListe(r, letztes[0]) : null;
 }
 
-/** Was gekocht wird: die genannte Liste (auch Abgehaktes), sonst das begonnene Kochen oder das heute Fällige. */
+/**
+ * Was gekocht wird: die genannte Liste (auch Abgehaktes), sonst das begonnene Kochen oder das heute Fällige.
+ * `ausgesucht`: Die Teile hat der Koch selbst bestimmt (genannt oder schon begonnen), nicht der Plan.
+ */
 export function kochAuswahl(r, liste) {
   const genannt = liste ? ausListe(r, liste) : [];
-  if (genannt.length) return { bausteine: genannt, genannt: true, naechster: null };
+  if (genannt.length) return { bausteine: genannt, genannt: true, ausgesucht: true, naechster: null };
   const faellig = faelligHeute(r);
-  const bausteine = begonnen(r, faellig) || faellig;
-  return { bausteine, genannt: false, naechster: bausteine.length ? null : naechsterTag(r) };
+  const laufend = begonnen(r);
+  const bausteine = laufend || faellig;
+  return { bausteine, genannt: false, ausgesucht: !!laufend, naechster: bausteine.length ? null : naechsterTag(r) };
 }
 
 /** Die Schritte der gewählten Bausteine; `nr` ist die laufende Nummer im ganzen Rezept. */
@@ -79,27 +81,13 @@ export const schrittText = (r, schritt) => satzUmgerechnet(schritt.text, schritt
 /** Zum Ändern: der gespeicherte Eintrag dieses Kochens, wird bei Bedarf angelegt. */
 export const standEintrag = (rid, liste) => ((z.kochen[rid] ||= {})[liste] ||= { i: 0 });
 
-/** Zum Lesen: { heutige, s }; `s` ist eine Abschrift des Stands mit gültigem `i`. Legt nichts an. */
-export function kochStand(r, bausteine) {
-  const heutige = kochSchritte(r, bausteine);
-  const stand = z.kochen[r.id]?.[listenText(bausteine)];
-  const i = Math.min(stand?.i || 0, Math.max(0, heutige.length - 1));
-  return { heutige, s: { ...stand, i } };
-}
-
 /** Den Startort festhalten: Kreuz und „Fertig" führen dorthin zurück. Kochseiten selbst sind kein Startort. */
 export function merkeStartort(r, bausteine, von) {
+  const liste = listenText(bausteine);
+  // Nur zum Ansehen eines Timers angelegt: Wer neu beginnt, beginnt von vorn.
+  if (z.kochen[r.id]?.[liste]?.nurTimer) { delete z.kochen[r.id][liste]; speichern(); }
   if (von == null || istKochablauf(von)) return;
-  standEintrag(r.id, listenText(bausteine)).von = von || adresse.rezepte();
-  speichern();
-}
-
-/** Selbst geblättert: die gemerkte Stelle verfällt. */
-export function blaettere(r, bausteine, i) {
-  const s = standEintrag(r.id, listenText(bausteine));
-  s.i = i;
-  s.um = Date.now();
-  delete s.merke;
+  standEintrag(r.id, liste).von = von || adresse.rezepte();
   speichern();
 }
 
@@ -109,7 +97,8 @@ export function zurGemerktenStelle(r, bausteine) {
   const merke = s.merke;
   if (!merke) return null;
   delete s.merke;
-  Object.assign(standEintrag(merke.rid, merke.liste), { i: merke.i, um: Date.now() });
+  // Die verlassene Kochfolge kennt ihre Stelle selbst.
+  standEintrag(merke.rid, merke.liste).um = Date.now();
   speichern();
   return merke;
 }
@@ -146,25 +135,22 @@ export function verwerfeKochen(rid, liste) {
   };
 }
 
-/**
- * Geschätzte Restzeit in Minuten ab Schritt i (einschließlich). Schritte während eines Timers zählen nichts (auch mit
- * eigenem Timer), Schritte mit Timer ihre Timerdauer, alle anderen ihren Anteil an der Arbeitszeit des Bausteins.
- */
-export function restzeit(schritte, i) {
-  let summe = 0;
-  for (const s of schritte.slice(i)) {
-    if (s.waehrend != null) continue;
-    if (s.timer) summe += s.timer;
-    else {
-      const ohne = s.b.schritte.filter((x) => !x.timer && x.waehrend == null).length || 1;
-      summe += Math.min(10, Math.max(1, arbeitVon(s.b) / ohne));
-    }
-  }
-  return summe;
+/** „gegen 18:40", an einem anderen Tag „morgen gegen 9:10", „Sa. gegen 18:00" oder „Sa., 9.1. gegen 18:00". */
+export function gegenText(um, jetzt = Date.now()) {
+  const tag = isoTag(new Date(um));
+  const jetztTag = isoTag(new Date(jetzt));
+  const uhr = `gegen ${new Date(um).toLocaleTimeString('de-DE', { hour: 'numeric', minute: '2-digit' })}`;
+  if (tag === jetztTag) return uhr;
+  if (tag === tagPlus(jetztTag, 1)) return `morgen ${uhr}`;
+  return `${tag < tagPlus(jetztTag, 7) ? `${wochentag(tag)}.` : tagKurz(tag)} ${uhr}`;
 }
 
-/** Richtwert für die Anzeige: auf 5 Minuten gerundet, dazu der Zeitpunkt, zu dem alles fertig wäre. */
-export function restSchaetzung(schritte, i, jetzt = Date.now()) {
-  const minuten = Math.max(5, Math.round(restzeit(schritte, i) / 5) * 5);
-  return { minuten, fertigUm: new Date(jetzt + minuten * 60000) };
+/**
+ * Richtwert für die Anzeige: auf 5 Minuten gerundet, ab 10 Stunden auf volle Stunden, dazu der Zeitpunkt, zu dem alles
+ * fertig wäre, und dessen Text.
+ */
+export function gerundeteRestzeit(genau, jetzt = Date.now()) {
+  const minuten = Math.max(5, Math.round(genau / 5) * 5);
+  const fertigUm = new Date(jetzt + minuten * 60000);
+  return { minuten: minuten < 600 ? minuten : Math.round(minuten / 60) * 60, fertigUm, gegen: gegenText(fertigUm, jetzt) };
 }

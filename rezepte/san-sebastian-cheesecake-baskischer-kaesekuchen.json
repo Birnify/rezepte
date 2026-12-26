@@ -110,6 +110,7 @@
         {
           "text": "Ofen auf **200 °C** Ober-/Unterhitze mindestens **20 Minuten** vorheizen.",
           "timer": 20,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -142,28 +143,32 @@
         {
           "text": "Füllung in die Form gießen und mit der Winkelpalette glatt streichen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": 2
         },
         {
           "text": "Die Form einige Male auf die Arbeitsfläche klopfen, um Luftblasen zu entfernen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": 2
         },
         {
           "text": "**40 Minuten** (bis 45) backen, die Ofentür nicht öffnen.",
           "timer": 40,
+          "frei": true,
           "waehrend": null,
           "hinweis": "goldbraun, Rand fest, Mitte wackelt"
         },
         {
           "text": "Ist er zu hell, **1–2 Minuten** mit Grill nachbräunen und gut beobachten.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "In der Form auf einem Gitter ca. **4 Stunden** auf Raumtemperatur abkühlen lassen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 240,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn Form und Boden nicht mehr warm sind."
         }
       ]
     },
@@ -181,6 +186,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": ["kuchen"],
       "geraete": [],
       "zutaten": [],
       "schritte": [

@@ -134,6 +134,7 @@
         {
           "text": "**25–30 Minuten** rösten, nach **15 Minuten** wenden, bis der Kürbis weich ist.",
           "timer": 25,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Kanten dunkel, aber nicht schwarz"
         },
@@ -145,6 +146,7 @@
         {
           "text": "Schalotten und Ingwer **5 Minuten** glasig und weich schwitzen.",
           "timer": 5,
+          "frei": false,
           "waehrend": 3,
           "hinweis": "Ohne Farbe"
         },
@@ -156,11 +158,13 @@
         {
           "text": "**2 Minuten** auf **Stufe 6** fast vollständig einkochen.",
           "timer": 2,
+          "frei": false,
           "waehrend": 3
         },
         {
           "text": "**30 g** Butter im hellen Topf **4–5 Minuten** auf **Stufe 5** schwenken, sofort fein absieben.",
           "timer": 4,
+          "frei": false,
           "waehrend": 3,
           "hinweis": "Fertig: Schaum fällt, Molke riecht nussbraun. In ein Schälchen sieben"
         },
@@ -172,7 +176,9 @@
         {
           "text": "**10 Minuten** auf **Stufe 3** zugedeckt köcheln lassen.",
           "timer": 10,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Kürbis beim Andrücken zerfällt"
         },
         {
           "text": "Sahne einrühren.",
@@ -188,6 +194,7 @@
         {
           "text": "Niedrig starten, **90 Sekunden** auf höchster Stufe seidig mixen, in den letzten **10 Sekunden** **15 g** Beurre noisette zugeben.",
           "timer": 1.5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -217,6 +224,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 8,
+      "braucht": [
+        "suppe"
+      ],
       "geraete": [],
       "zutaten": [
         {
@@ -257,6 +267,7 @@
         {
           "text": "Kürbiskerne ohne Fett **3–4 Minuten** auf **Stufe 5** rösten.",
           "timer": 3,
+          "frei": false,
           "waehrend": 3,
           "hinweis": "Bis sie sich aufblähen und knacken"
         },

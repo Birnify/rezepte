@@ -187,6 +187,7 @@
         {
           "text": "**8 Minuten** unter Rühren anschwitzen.",
           "timer": 8,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Das Gemüse darf keine Farbe nehmen"
         },
@@ -198,6 +199,7 @@
         {
           "text": "In etwa **2 Minuten** fast vollständig einkochen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -209,23 +211,27 @@
         {
           "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen (ca. **10 Minuten**).",
           "timer": 10,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Achtung: Topf steht unter Druck"
         },
         {
           "text": "Auf **Stufe 5** zurückschalten und **15 Minuten** auf **Ring 2** halten.",
           "timer": 15,
+          "frei": true,
           "waehrend": null
         },
         {
           "text": "Herd ausschalten und den Druck in etwa **15 Minuten** von selbst abbauen lassen.",
           "timer": 15,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nicht abdampfen"
         },
         {
           "text": "Sofort durch ein feines Sieb mit feuchtem Passiertuch gießen, **10 Minuten** abtropfen lassen. Gemüse nicht im Fond stehen lassen.",
           "timer": 10,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nicht ausdrücken, sonst trüb; Gemüse im Fond macht ihn kohlig"
         },
@@ -237,6 +243,7 @@
         {
           "text": "Für Saucen und Risotto auf **Stufe 6** offen auf **1,2 l** einkochen (ca. **40 Minuten**).",
           "timer": 40,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Nur nach Wunsch, im breiten Topf. Nicht salzen"
         }

@@ -104,6 +104,7 @@
         {
           "text": "Zur Kugel formen und in Folie mindestens **30 Minuten** kalt stellen.",
           "timer": 30,
+          "frei": true,
           "waehrend": null
         }
       ]
@@ -171,9 +172,11 @@
       ],
       "schritte": [
         {
-          "text": "Die Butter auf **Stufe 3** zerlassen und abkühlen lassen.",
-          "timer": null,
-          "waehrend": 2
+          "text": "Die Butter auf **Stufe 3** zerlassen und ca. **15 Minuten** abkühlen lassen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": 2,
+          "hinweis": "Fertig, wenn die Butter noch flüssig, aber nur noch lauwarm ist."
         },
         {
           "text": "Quark, Zucker, Vanillezucker, Vanillemark, Eier und Puddingpulver in eine Schüssel geben.",
@@ -201,6 +204,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "braucht": ["teig", "fuellung"],
       "geraete": [
         "Springform 26 cm",
         "Nudelholz",
@@ -239,7 +243,9 @@
         {
           "text": "Im unteren Ofendrittel auf dem Rost ca. **60 Minuten** bei **180 °C** backen.",
           "timer": 60,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Füllung am Rand fest ist und die Mitte nur leicht wackelt."
         },
         {
           "text": "Den Kuchen in der Form auf einem Kuchengitter erkalten lassen.",

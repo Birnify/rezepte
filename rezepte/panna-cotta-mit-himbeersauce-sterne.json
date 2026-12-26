@@ -113,7 +113,9 @@
         {
           "text": "Gelatine **5–10 Minuten** in reichlich eiskaltem Wasser einweichen.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Blätter ganz weich und biegsam sind"
         },
         {
           "text": "**2** Förmchen (je **150–180 ml**) hauchdünn mit Öl auspinseln.",
@@ -123,23 +125,24 @@
         {
           "text": "Vanilleschote längs aufschlitzen und das Mark auskratzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": 1
         },
         {
           "text": "Sahne, Milch, Zucker, Mark, Schote und Salz in einen kleinen Topf geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": 1
         },
         {
           "text": "Unter Rühren auf **Stufe 5** auf **80 °C** erhitzen, bis der Zucker gelöst ist.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": 1,
           "hinweis": "dauert 4–5 Minuten, nicht kochen"
         },
         {
           "text": "Vom Herd nehmen und zugedeckt **10 Minuten** ziehen lassen.",
           "timer": 10,
-          "waehrend": null
+          "frei": true,
+          "waehrend": 1
         },
         {
           "text": "Schote herausnehmen und die Gelatine gut ausdrücken.",
@@ -159,6 +162,7 @@
         {
           "text": "Im Eiswasserbad langsam rühren, in **5–8 Minuten** auf **25–30 °C** kühlen.",
           "timer": 5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "leicht angedickt, Mark bleibt schweben"
         },
@@ -169,8 +173,10 @@
         },
         {
           "text": "Abdecken und mindestens **6 Stunden**, am besten über Nacht, kalt stellen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 360,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn sie fest ist und beim Rütteln nur sanft zittert"
         }
       ]
     },
@@ -220,6 +226,7 @@
         {
           "text": "**3 Minuten** auf **Stufe 5** erhitzen, bis die Beeren zerfallen.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Zucker ist gelöst"
         },
@@ -234,9 +241,11 @@
           "waehrend": null
         },
         {
-          "text": "Kalt stellen. Es sollen ca. **110 ml** sein.",
-          "timer": null,
-          "waehrend": null
+          "text": "Ca. **1 Stunde** kalt stellen. Es sollen ca. **110 ml** sein.",
+          "timer": 60,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Sauce gut durchgekühlt ist"
         }
       ]
     },
@@ -254,6 +263,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": ["panna-cotta", "sauce"],
       "geraete": [],
       "zutaten": [
         {

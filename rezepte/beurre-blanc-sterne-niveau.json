@@ -111,12 +111,14 @@
         {
           "text": "**6–8 Minuten** auf **Stufe 6** auf ca. **2 EL** einkochen, nicht trocken, ohne Farbe.",
           "timer": 6,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Löffelspur läuft nur langsam zu"
         },
         {
           "text": "Auf **Stufe 2** zurückschalten, **1 Minute** abkühlen, bis sie nicht mehr kocht.",
           "timer": 1,
+          "frei": false,
           "waehrend": null,
           "hinweis": "ca. 70 °C"
         },

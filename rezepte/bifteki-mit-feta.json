@@ -154,6 +154,7 @@
         {
           "text": "In Öl rundherum **10–12 Minuten** auf **Stufe 6** durchbraten.",
           "timer": 10,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Fertig bei 70 °C Kerntemperatur"
         }

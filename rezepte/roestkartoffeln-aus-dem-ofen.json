@@ -103,8 +103,10 @@
           "waehrend": null
         },
         {
-          "text": "Etwa **30 Minuten** backen, bis die Kartoffeln knusprig sind.",
+          "text": "Etwa **30 Minuten** backen.",
+          "hinweis": "Fertig, wenn die Kartoffeln knusprig sind.",
           "timer": 30,
+          "frei": true,
           "waehrend": null
         }
       ]

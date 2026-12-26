@@ -2,9 +2,10 @@
 const STELLEN = {
   woche: ['.woche', 'scrollLeft'],
   reihe: ['.tagreihe', 'scrollLeft'],
-  bogen: ['.bogen', 'scrollTop']
+  bogen: ['.bogen', 'scrollTop'],
+  kochblatt: ['.kochblattliste', 'scrollTop']
 };
-const stand = { woche: 0, reihe: 0, bogen: 0 };
+const stand = { woche: 0, reihe: 0, bogen: 0, kochblatt: 0 };
 
 /** Vor dem Neuzeichnen aufrufen, solange das alte DOM noch steht. */
 export function merkeRollstand() {

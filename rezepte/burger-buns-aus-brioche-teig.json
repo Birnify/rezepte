@@ -141,6 +141,7 @@
         {
           "text": "Unter Rühren **2 Minuten** auf **Stufe 4** bis **65 °C** erhitzen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis Pudding, Schneebesen zieht Spuren"
         },
@@ -150,9 +151,11 @@
           "waehrend": null
         },
         {
-          "text": "Das Kochstück auf unter **30 °C** abkühlen lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Das Kochstück ca. **30 Minuten** auf unter **30 °C** abkühlen lassen.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn es sich höchstens handwarm anfühlt"
         },
         {
           "text": "Kochstück, **255 g** Mehl, **60 ml** kalte Milch, Ei, Hefe, Zucker und Salz in die Schüssel geben.",
@@ -162,11 +165,13 @@
         {
           "text": "Mit dem Knethaken **5 Minuten** auf niedrigster Stufe mischen.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "**6 Minuten** auf zweiter Stufe kneten, bis sich der Teig vom Schüsselrand löst.",
           "timer": 6,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -177,6 +182,7 @@
         {
           "text": "Weitere **6 Minuten** (bis 8) auf zweiter Stufe kneten.",
           "timer": 6,
+          "frei": false,
           "waehrend": null,
           "hinweis": "glatt, glänzend, elastisch; 24–26 °C"
         },
@@ -189,6 +195,7 @@
         {
           "text": "Reißt der Teig, **2 Minuten** weiterkneten und erneut prüfen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -199,6 +206,7 @@
         {
           "text": "**60 Minuten** (bis 75) bei **24–26 °C** gehen lassen, bis er knapp verdoppelt ist.",
           "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Stockgare"
         }
@@ -218,6 +226,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "braucht": [
+        "teig"
+      ],
       "geraete": [
         "Backblech",
         "Backpapier",
@@ -278,6 +289,7 @@
         {
           "text": "**45 Minuten** (bis 60) bei Raumtemperatur gehen lassen.",
           "timer": 45,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Delle geht nur langsam zurück"
         },
@@ -294,7 +306,9 @@
         {
           "text": "Teiglinge dünn mit der Eistreiche bepinseln und **5 Minuten** antrocknen lassen.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Oberfläche nicht mehr nass ist"
         },
         {
           "text": "Ein zweites Mal bepinseln und mit **10 g** Sesam bestreuen.",
@@ -304,6 +318,7 @@
         {
           "text": "**14 Minuten** (bis 16) bei **190 °C** backen, bis die Buns tief goldbraun sind.",
           "timer": 14,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Kern 94–96 °C"
         },

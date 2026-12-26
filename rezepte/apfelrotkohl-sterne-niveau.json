@@ -120,6 +120,7 @@
         {
           "text": "**2 Minuten** kräftig mit den Händen durchkneten.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "glänzt und zieht Saft"
         },
@@ -135,8 +136,10 @@
         },
         {
           "text": "Fest andrücken, abdecken und **12–24 Stunden** im Kühlschrank marinieren.",
-          "timer": null,
-          "waehrend": null
+          "timer": 720,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Kohl deutlich mürbe und durchgehend violettrot ist"
         }
       ]
     },
@@ -156,6 +159,9 @@
       ],
       "zukaufen": null,
       "arbeit": 35,
+      "braucht": [
+        "marinade"
+      ],
       "geraete": [
         "Bräter",
         "Passiertuch",
@@ -253,11 +259,13 @@
         {
           "text": "Zwiebel **5 Minuten** auf **Stufe 5** glasig schwitzen, ohne Farbe.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Abgetropften Kohl **5 Minuten** auf **Stufe 6** rühren, bis er zusammenfällt.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -268,12 +276,14 @@
         {
           "text": "Zugedeckt **75 Minuten** auf **Stufe 3** leise schmoren, alle **20 Minuten** umrühren.",
           "timer": 75,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Weich, leichter Biss. Ohne Flüssigkeit am Boden 2–3 EL Wasser zugeben"
         },
         {
           "text": "Probieren, Deckel abnehmen und **10 Minuten** (bis 15) auf **Stufe 5** einkochen.",
           "timer": 10,
+          "frei": false,
           "waehrend": null,
           "hinweis": "sirupartig, kaum Saft am Boden"
         },

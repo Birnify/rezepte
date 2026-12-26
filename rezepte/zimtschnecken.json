@@ -100,12 +100,15 @@
         {
           "text": "Lauwarme Milch zugeben und **5 Minuten** glatt kneten (Knethaken oder Spiralkneter).",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Zugedeckt **45 Minuten** ruhen lassen.",
           "timer": 45,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn sich das Teigvolumen etwa verdoppelt hat."
         }
       ]
     },
@@ -123,6 +126,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "braucht": [
+        "teig"
+      ],
       "geraete": [
         "Auflaufform Ø 30 cm",
         "Nudelholz",
@@ -197,7 +203,9 @@
         {
           "text": "Zugedeckt **30 Minuten** ruhen lassen.",
           "timer": 30,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Schnecken sichtbar aufgegangen und aneinandergerückt sind."
         }
       ]
     },
@@ -215,6 +223,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": [
+        "teig",
+        "fuellung"
+      ],
       "geraete": [
         "Auflaufform Ø 30 cm"
       ],
@@ -247,12 +259,16 @@
         {
           "text": "Die Zimtschnecken ca. **25 Minuten** backen.",
           "timer": 25,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Schnecken goldbraun sind."
         },
         {
-          "text": "Etwas auskühlen lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Ca. **15 Minuten** etwas auskühlen lassen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Schnecken nur noch lauwarm sind."
         },
         {
           "text": "Für die Glasur Frischkäse, weiche Butter und Puderzucker aufschlagen.",

@@ -84,13 +84,13 @@ Kleiner als 20 px ist nichts. Nach ISO 9241-303 sind 34 px aus 100 cm das Minimu
 **Rechte Spalte (440 px, bei kleinen Tablets 400 px): die Ablage.** Die Reihenfolge ist fest und folgt der Dringlichkeit.
 
 1. **Timer**, ganz oben und nie wegrollbar.
-   - **Abgelaufen** steht zuoberst: dunkle Fläche, oben Name in 28 px und rechts das Wort „abgelaufen", darunter die Zeit seit Ablauf („+1:12") in 44 px und rechts „Aus" (72 px), dazu der Ton wie heute. So passt die Karte auch in die schmale Ablage (400 px) und bei langen Zeiten. Die Fläche neben „Aus" springt zum Schritt. Das Wort „Fertig" bleibt dem Knopf am Ende vorbehalten.
+   - **Abgelaufen** steht zuoberst: dunkle Fläche, oben Name in 28 px und rechts das Wort „abgelaufen", darunter die Zeit seit Ablauf („+1:12") in 44 px und rechts „Ton aus" (72 px), dazu der Ton wie heute. So passt die Karte auch in die schmale Ablage (400 px) und bei langen Zeiten. Die Fläche neben „Ton aus" springt zum Schritt. Das Wort „Fertig" bleibt dem Knopf am Ende vorbehalten.
    - **Der Timer dieses Schritts** hat darunter einen festen Platz von 88 px Höhe. Erst steht dort „Timer n Min. starten". Nach dem Tipp wird daraus an derselben Stelle und in derselben Höhe die Zeile „Dieser Schritt" mit Restzeit in 44 px und dem Knopf „Beenden" (mit „Rückgängig"). Nichts rutscht unter den Finger.
    - **Die übrigen Timer** stehen darunter, nach Restzeit sortiert, der kürzeste zuerst. Jede Zeile: Foto mit Farbring, voller Name des Teils (zweizeilig, nie abgeschnitten), Restzeit in 44 px; darunter der Satz des zugehörigen Schritts in einer Zeile. Dort steht auch die Temperatur („Sellerie bei 180 °C Umluft backen"), ohne neues Datenfeld. Timer eines anderen Gerichts nennen dort das Gericht.
    - **Eingeklappt:** Wird es eng, bleibt von den übrigen Timern eine Zeile: der dringendste mit Name und Zeit, dahinter „+n ›". Die ganze Zeile ist ein Ziel: Ein Tipp öffnet ein Blatt mit allen Timern (Zeit in 44 px); zu einem Schritt springt man erst aus dem Blatt. Es beginnt unter den abgelaufenen Timern, verdeckt sie nie und schließt sich beim Blättern, über ✕ und sofort, wenn ein Timer abläuft.
    - Ein Tipp auf eine ausgeklappte Timerzeile springt zum Schritt.
    - Der Block trägt keine Überschrift; die Zeitanzeigen erklären sich selbst.
-   - **Tippsperre:** Nach Start, „Aus", „Beenden" und jedem Umsortieren nimmt der ganze Timer-Block eine Sekunde lang keine Tipps an, auch nicht „Beenden", „Aus" und Start. Ein Doppeltipp mit nasser Hand trifft so kein anderes Ziel.
+   - **Tippsperre:** Nach Start, „Ton aus", „Beenden" und jedem Umsortieren nimmt der ganze Timer-Block eine Sekunde lang keine Tipps an, auch nicht „Beenden", „Ton aus" und Start. Ein Doppeltipp mit nasser Hand trifft so kein anderes Ziel.
    - Läuft kein Timer und hat der Schritt keinen, entfällt der Block.
 2. **Dieser Schritt:** nur die Zutaten, die im Satz vorkommen, in 28 px, schwarz.
    - Nennt der Satz eine Menge, gilt diese („20 g Butter", auch wenn die Liste 30 g führt). Nennt er keine, steht die Menge aus der Zutatenliste da. Nennt er nur einen Teil ohne Zahl („die übrige Butter", „die Hälfte der Pinienkerne"), steht statt der Gesamtmenge „Rest" oder „die Hälfte" da.
@@ -113,7 +113,7 @@ Die Ansichten 1g (quer), 1h (kleines Tablet quer, 1133 × 700) und 2c (hoch) zei
 
 Dieselben Blöcke in derselben Reihenfolge untereinander: Karte, Timer, Zutaten des Schritts. Der Satz hat Vorrang; die Blöcke darunter sind flach gebaut:
 
-- Ein abgelaufener Timer steht in voller Breite in einer Zeile (Name, „abgelaufen +1:12", „Aus").
+- Ein abgelaufener Timer steht in voller Breite in einer Zeile (Name, „abgelaufen +1:12", „Ton aus").
 - Der Timer dieses Schritts hat darunter immer eine eigene Zeile in voller Breite, vor dem Start („Timer n Min. starten") wie danach (Restzeit und „Beenden"). Nichts rutscht.
 - Die übrigen Timer stehen darunter nebeneinander; wird es nach der Rangfolge eng, klappen sie zu einer Zeile ein.
 - Die Zutaten des Schritts stehen in zwei Spalten, rechts daneben das Feld „Alle n ›".

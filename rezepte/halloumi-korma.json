@@ -194,7 +194,9 @@
         {
           "text": "**10–30 Minuten** einweichen.",
           "timer": 10,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn sich die Kerne leicht zerdrücken lassen"
         },
         {
           "text": "Halloumi und **35 g** Cashewkerne auf **Stufe 6** rundum goldbraun braten.",
@@ -210,12 +212,12 @@
         {
           "text": "Die Zwiebeln in der Pfanne auf **Stufe 4–5** dünsten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": 3
         },
         {
           "text": "Paprika und Zucchini auf **Stufe 6** braten, bis das Gemüse gar ist.",
           "timer": null,
-          "waehrend": null
+          "waehrend": 3
         },
         {
           "text": "Eingeweichte Cashewkerne abgießen.",
@@ -264,6 +266,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": [
+        "reis",
+        "korma"
+      ],
       "zutaten": [
         {
           "menge": null,

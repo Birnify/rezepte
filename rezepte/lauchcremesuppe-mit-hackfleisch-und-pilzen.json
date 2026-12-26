@@ -129,7 +129,9 @@
         {
           "text": "**5–10 Minuten** auf **Stufe 3–4** köcheln lassen.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Käse ganz geschmolzen und die Suppe sämig ist"
         },
         {
           "text": "Mit Muskat, Salz, Pfeffer und nach Geschmack etwas Zucker abschmecken.",

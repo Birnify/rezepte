@@ -128,6 +128,7 @@
         {
           "text": "**10 Minuten** ziehen lassen.",
           "timer": 10,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nimmt Schärfe, löst das Salz"
         },
@@ -200,12 +201,15 @@
         {
           "text": "Blätter **1 Minute** in kaltem Wasser vorsichtig bewegen.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "**5 Minuten** liegen lassen, damit der Sand zu Boden sinkt.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn sich der Sand am Boden abgesetzt hat"
         },
         {
           "text": "Mit den Händen herausheben, nicht abgießen.",
@@ -240,6 +244,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": [
+        "dressing",
+        "salat"
+      ],
       "geraete": [],
       "zutaten": [
         {

@@ -104,6 +104,7 @@
         {
           "text": "Vom Kochfeld ziehen und **10 Minuten** ziehen lassen.",
           "timer": 10,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -114,13 +115,14 @@
         {
           "text": "**25 g** Mehl einrühren und **3 Minuten** unter Rühren hell anschwitzen.",
           "timer": 3,
+          "frei": false,
           "waehrend": 1,
           "hinweis": "feinblasig, riecht nach Butterkeks"
         },
         {
           "text": "Die Mehlschwitze vom Kochfeld ziehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": 1
         },
         {
           "text": "Lorbeerblatt entfernen, ein Drittel der heißen Milch zugießen und sofort glatt rühren.",
@@ -140,6 +142,7 @@
         {
           "text": "**20 Minuten** auf **Stufe 2–3** leise simmern, alle 2–3 Minuten am Boden rühren.",
           "timer": 20,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -183,6 +186,7 @@
         {
           "text": "Das Ragù **5 Minuten** auf **Stufe 4** erwärmen, bis es streichfähig ist.",
           "timer": 5,
+          "frei": false,
           "waehrend": 8,
           "hinweis": "Ist es sehr fest, 2–3 EL Wasser einrühren"
         }
@@ -285,6 +289,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "braucht": [
+        "bechamel",
+        "ragu",
+        "pasta"
+      ],
       "geraete": [
         "Auflaufform",
         "Palette",
@@ -356,6 +365,7 @@
         {
           "text": "**30–35 Minuten** auf der mittleren Schiene backen, bis die Mitte mindestens **75 °C** Kerntemperatur hat.",
           "timer": 30,
+          "frei": true,
           "waehrend": null,
           "hinweis": "blubbert am Rand, goldbraun gefleckt"
         },
@@ -367,6 +377,7 @@
         {
           "text": "Vor dem Anschneiden **15 Minuten** bei Raumtemperatur ruhen lassen.",
           "timer": 15,
+          "frei": true,
           "waehrend": null,
           "hinweis": "damit die Schichten stehen bleiben"
         },

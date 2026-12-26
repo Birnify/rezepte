@@ -108,12 +108,14 @@
         {
           "text": "**10 Minuten** kneten: mit dem Ballen wegschieben, zurückfalten, um ein Viertel drehen, bis glatt und seidig matt.",
           "timer": 10,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Die ersten 3 Min. kein Wasser. Delle federt zurück, Schnitt ohne Nester und Blasen"
         },
         {
           "text": "In Folie **45 Minuten** bei Raumtemperatur ruhen lassen.",
           "timer": 45,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Mindestens 30 Min., höchstens 2 Std."
         }
@@ -133,6 +135,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 40,
+      "braucht": [
+        "teig"
+      ],
       "geraete": [
         "Nudelmaschine",
         "größter Topf"
@@ -162,6 +167,7 @@
         {
           "text": "Gekühlten Teig **30 Minuten** vor dem Walzen herausnehmen.",
           "timer": 30,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Nur, wenn er vom Vortag ist"
         },
@@ -211,6 +217,7 @@
         {
           "text": "Auf bestäubtem Tuch **10–15 Minuten** antrocknen, einmal wenden.",
           "timer": 10,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Lederartig trocken, noch biegsam"
         },
@@ -247,12 +254,14 @@
         {
           "text": "Tagliatelle **90–120 Sekunden** garen, Spaghetti **2–3 Minuten**.",
           "timer": 1.5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Biss, innen nicht mehr mehlig weiß"
         },
         {
           "text": "Lasagneplatten nur **30 Sekunden** blanchieren, kalt abschrecken und nebeneinander auf ein Tuch legen.",
           "timer": 0.5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -263,6 +272,7 @@
         {
           "text": "Mit **2–3 EL** Nudelwasser **30–60 Sekunden** auf **Stufe 5** schwenken.",
           "timer": 0.5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Sauce haftet cremig an der Pasta"
         },

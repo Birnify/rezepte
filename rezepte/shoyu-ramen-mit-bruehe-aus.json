@@ -125,6 +125,7 @@
         {
           "text": "Auf **Stufe 9** aufkochen und **3 Minuten** kochen.",
           "timer": 3,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -162,6 +163,7 @@
         {
           "text": "Offen auf **Stufe 8** aufkochen und **5 Minuten** Schaum abschöpfen.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -172,12 +174,14 @@
         {
           "text": "**50 Minuten** auf **Stufe 5** auf Ring 2 halten.",
           "timer": 50,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Achtung: Druck"
         },
         {
           "text": "Herd aus und den Druck in ca. **25 Minuten** von selbst abbauen lassen.",
           "timer": 25,
+          "frei": true,
           "waehrend": null,
           "hinweis": "nicht abdampfen, sonst trüb"
         },
@@ -194,7 +198,9 @@
         {
           "text": "Portionsweise in die Fetttrennkanne füllen, **5 Minuten** absetzen lassen.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn das Fett als klare Schicht oben steht."
         },
         {
           "text": "Fettfrei abgießen, Fett auffangen und **40 g** abwiegen.",
@@ -257,6 +263,7 @@
         {
           "text": "Sake und Mirin auf **Stufe 7** aufkochen und **1 Minute** kochen.",
           "timer": 1,
+          "frei": false,
           "waehrend": 10
         },
         {
@@ -267,6 +274,7 @@
         {
           "text": "**10 Minuten** auf **Stufe 2** ziehen lassen, ca. **80 °C**.",
           "timer": 10,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Achtung: nicht kochen"
         },
@@ -290,6 +298,9 @@
         "hinweis": "im Sud, mind. 4 Std., einmal wenden"
       },
       "arbeit": 35,
+      "braucht": [
+        "bruehe"
+      ],
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
@@ -343,6 +354,7 @@
         {
           "text": "Die Rolle **10 Minuten** auf **Stufe 4** köcheln, alle 2 Minuten wenden.",
           "timer": 10,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis rundum dunkel glasiert"
         },
@@ -354,6 +366,7 @@
         {
           "text": "In **20–30 Minuten** auf unter **30 °C** abkühlen, zweimal wenden.",
           "timer": 20,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -369,12 +382,15 @@
         {
           "text": "Genau **6,5 Minuten** auf **Stufe 7** kochen.",
           "timer": 6.5,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Sofort in Eiswasser legen und mindestens **5 Minuten** darin lassen.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Eier durch und durch kalt sind."
         },
         {
           "text": "Die Eier erst direkt vor dem Einlegen unter Wasser vorsichtig schälen.",
@@ -393,8 +409,10 @@
         },
         {
           "text": "Mindestens **4 Stunden**, besser über Nacht, ziehen lassen und einmal wenden.",
-          "timer": null,
-          "waehrend": null
+          "timer": 240,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn Rolle und Eier außen gleichmäßig braun durchgefärbt sind."
         }
       ]
     },
@@ -410,6 +428,9 @@
         "hinweis": null
       },
       "arbeit": 15,
+      "braucht": [
+        "bruehe"
+      ],
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
@@ -451,6 +472,7 @@
         {
           "text": "**8–10 Minuten** auf **Stufe 3** erhitzen, bis alles goldbraun ist.",
           "timer": 8,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -472,6 +494,12 @@
         "hinweis": null
       },
       "arbeit": 40,
+      "braucht": [
+        "bruehe",
+        "tare",
+        "chashu",
+        "aromaoel"
+      ],
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
@@ -528,6 +556,7 @@
         {
           "text": "Scheiben mit **1 TL** Öl je Seite **30–40 Sekunden** auf **Stufe 6** anrösten.",
           "timer": 0.5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis die Ränder bräunen"
         },
@@ -539,6 +568,7 @@
         {
           "text": "Die Nudeln nach Packungsangabe garen, meist **1,5–2 Minuten**.",
           "timer": 1.5,
+          "frei": false,
           "waehrend": null
         },
         {

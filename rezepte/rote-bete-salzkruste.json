@@ -83,14 +83,18 @@
           "waehrend": null
         },
         {
-          "text": "**75 Minuten** backen, bis der Kern **92–95 °C** hat (Fühler durch die Kruste stecken).",
+          "text": "**75 Minuten** backen.",
+          "hinweis": "Fertig bei 92–95 °C im Kern (Fühler durch die Kruste stecken).",
           "timer": 75,
+          "frei": true,
           "waehrend": null
         },
         {
           "text": "Kruste aufklopfen und die Bete **10 Minuten** abkühlen lassen.",
           "timer": 10,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn man die Bete gut anfassen kann und sich die Schale löst."
         },
         {
           "text": "Salz abbürsten, Bete schälen und in dicke Segmente schneiden.",
@@ -165,12 +169,15 @@
         {
           "text": "Zugedeckt **20 Minuten** ziehen lassen.",
           "timer": 20,
+          "frei": true,
           "waehrend": 3
         },
         {
-          "text": "Danach durch ein feines Sieb geben, gut ausdrücken und kalt stellen.",
-          "timer": null,
-          "waehrend": 3
+          "text": "Danach durch ein feines Sieb geben, gut ausdrücken und ca. **30 Minuten** kalt stellen.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": 3,
+          "hinweis": "Fertig, wenn die Sahne durch und durch kalt ist."
         },
         {
           "text": "Die kalte Meerrettichsahne mit Frischkäse, Crème fraîche, Zitronensaft und **1 g** Salz glatt rühren.",
@@ -185,7 +192,9 @@
         {
           "text": "Den Siphon liegend **2 Stunden** kalt stellen.",
           "timer": 120,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn sich der Siphon überall gleichmäßig eiskalt anfühlt."
         }
       ],
       "arbeit": 15
@@ -247,7 +256,9 @@
         {
           "text": "**60 Minuten** ziehen lassen.",
           "timer": 60,
-          "waehrend": 3
+          "frei": true,
+          "waehrend": 3,
+          "hinweis": "Fertig, wenn die Scheiben biegsam sind, süß-sauer schmecken und noch Biss haben."
         }
       ],
       "arbeit": 5
@@ -292,12 +303,15 @@
         {
           "text": "Mit dem Öl **2 Minuten** im Hochleistungsmixer mixen.",
           "timer": 2,
+          "frei": false,
           "waehrend": 3
         },
         {
           "text": "**30 Minuten** durch das Passiertuch ablaufen lassen, nicht drücken.",
           "timer": 30,
-          "waehrend": 3
+          "frei": true,
+          "waehrend": 3,
+          "hinweis": "Fertig, wenn kaum noch Öl aus dem Tuch nachtropft."
         }
       ],
       "arbeit": 10
@@ -331,6 +345,7 @@
         {
           "text": "Rote-Bete-Saft und Balsamico auf **Stufe 6** in ca. **15 Minuten** auf ca. **40 ml** sirupartig einkochen.",
           "timer": 15,
+          "frei": false,
           "waehrend": 3,
           "hinweis": "Gegen Ende auf Stufe 3 gehen, der Lack brennt schnell an"
         }
@@ -372,6 +387,7 @@
         {
           "text": "In der Butter **8 Minuten** auf **Stufe 5** knusprig rösten und auf Küchenpapier auskühlen lassen.",
           "timer": 8,
+          "frei": false,
           "waehrend": 3
         }
       ],
@@ -406,6 +422,7 @@
         {
           "text": "Bete in einer breiten Pfanne im Lack **4 Minuten** auf **Stufe 3** glasieren, bis sie lauwarm ist.",
           "timer": 4,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -434,7 +451,8 @@
           "waehrend": null
         }
       ],
-      "arbeit": 10
+      "arbeit": 10,
+      "braucht": ["salzbete", "espuma", "eingelegt", "dilloel", "lack", "crunch"]
     }
   ]
 }

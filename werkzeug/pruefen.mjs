@@ -29,6 +29,38 @@ function pruefeName(name, wo, fehler) {
   else if (!/^\p{Lu}/u.test(name)) fehler.push(`${wo}: Zutatenname „${name}" muss groß beginnen.`);
 }
 
+// „braucht": IDs anderer Teile desselben Rezepts, ohne Kreis.
+function pruefeBraucht(bausteine, datei, fehler) {
+  const teile = new Map(bausteine.filter(istObjekt).map((b) => [b.id, b]));
+  const gebraucht = (id) => {
+    const liste = teile.get(id)?.braucht;
+    return Array.isArray(liste) ? liste.filter((z) => z !== id && teile.has(z)) : [];
+  };
+  for (const [id, b] of teile) {
+    if (b.braucht === undefined) continue;
+    const wo = `${datei}, Baustein „${id}"`;
+    if (!istTextliste(b.braucht)) {
+      fehler.push(`${wo}: „braucht" muss eine Liste von Baustein-IDs sein.`);
+      continue;
+    }
+    for (const z of b.braucht) {
+      if (z === id || !teile.has(z)) fehler.push(`${wo}: „braucht" nennt „${z}", keinen anderen Baustein des Rezepts.`);
+    }
+    const offen = gebraucht(id);
+    const gesehen = new Set();
+    while (offen.length) {
+      const z = offen.pop();
+      if (z === id) {
+        fehler.push(`${wo}: „braucht" bildet einen Kreis.`);
+        break;
+      }
+      if (gesehen.has(z)) continue;
+      gesehen.add(z);
+      offen.push(...gebraucht(z));
+    }
+  }
+}
+
 function pruefeRezept(r, datei, fehler, warnungen) {
   const f = (text) => fehler.push(`${datei}: ${text}`);
   if (!istObjekt(r)) return f('Die Datei muss genau ein Rezept-Objekt enthalten.');
@@ -106,12 +138,18 @@ function pruefeRezept(r, datei, fehler, warnungen) {
       const laenge = s.text.replaceAll('**', '').length;
       if (laenge > 160) warnungen.push(`${swo}: ${laenge} Zeichen, besser teilen.`);
       if (s.timer !== null && !(istZahl(s.timer) && s.timer > 0)) fehler.push(`${swo}: „timer" muss Minuten größer 0 oder null sein.`);
+      const hatTimer = istZahl(s.timer) && s.timer > 0;
+      if (s.frei !== undefined && typeof s.frei !== 'boolean') fehler.push(`${swo}: „frei" muss true oder false sein.`);
+      if (s.frei !== undefined && !hatTimer) fehler.push(`${swo}: „frei" steht nur an Schritten mit Timer.`);
+      if (s.frei === undefined && hatTimer) fehler.push(`${swo}: Timer ohne „frei".`);
+      if (s.frei === true && !istText(s.hinweis)) warnungen.push(`${swo}: „frei" ohne Fertig-Zeichen im „hinweis".`);
       if (s.waehrend !== null && !(Number.isInteger(s.waehrend) && s.waehrend >= 0
         && s.waehrend < anzahlSchritte && s.waehrend !== eigener)) {
         fehler.push(`${swo}: „waehrend" verweist auf keinen anderen Schritt (0 bis ${anzahlSchritte - 1}).`);
       }
     });
   });
+  pruefeBraucht(r.bausteine, datei, fehler);
 }
 
 function liesJson(pfad, name, fehler) {

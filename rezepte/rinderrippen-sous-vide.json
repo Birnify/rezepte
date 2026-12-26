@@ -97,7 +97,8 @@
         },
         {
           "text": "Abgedeckt **18–24 Stunden** garen.",
-          "timer": null,
+          "timer": 1080,
+          "frei": true,
           "waehrend": null,
           "hinweis": "höchstens 36 Stunden"
         }
@@ -115,6 +116,7 @@
         "hinweis": null
       },
       "arbeit": 15,
+      "braucht": ["rippen"],
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
@@ -162,8 +164,10 @@
           "waehrend": null
         },
         {
-          "text": "**30 Minuten** in Kühlschrank oder Gefrierfach stellen, bis das Fett fest wird.",
+          "text": "**30 Minuten** in Kühlschrank oder Gefrierfach stellen.",
+          "hinweis": "Fertig, wenn das Fett fest ist.",
           "timer": 30,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -184,6 +188,7 @@
         {
           "text": "**5 Minuten** auf **Stufe 5** köcheln, bis die Glasur einen Löffelrücken überzieht.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -205,6 +210,7 @@
         "hinweis": null
       },
       "arbeit": 15,
+      "braucht": ["rippen", "glasur"],
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
@@ -235,6 +241,7 @@
         {
           "text": "Die Rippen **2–3 Minuten** je Seite grillen, bis sie leicht verkohlen; beim Wenden weitere Glasur auftragen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {

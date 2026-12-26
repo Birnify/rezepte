@@ -101,6 +101,7 @@
         {
           "text": "Köpfe und Schalen in **2 EL** Olivenöl **5 Minuten** auf **Stufe 8** rösten.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -111,7 +112,9 @@
         {
           "text": "**30 Minuten** auf **Stufe 3** sanft köcheln.",
           "timer": 30,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Sud orangerot ist und kräftig nach Garnele duftet"
         },
         {
           "text": "Fond durch ein feines Sieb passieren, dabei die Köpfe gut ausdrücken.",
@@ -121,6 +124,7 @@
         {
           "text": "In etwa **20 Minuten** auf **Stufe 6–7** auf ca. **150 ml** einkochen.",
           "timer": 20,
+          "frei": false,
           "waehrend": null
         }
       ]
@@ -190,6 +194,7 @@
         {
           "text": "Im Ofen **40–45 Minuten** bei **150 °C** Ober-/Unterhitze schmoren.",
           "timer": 40,
+          "frei": true,
           "waehrend": 5,
           "hinweis": "Weich, aber noch in Form"
         }
@@ -209,6 +214,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": [
+        "fond"
+      ],
       "zutaten": [
         {
           "menge": 1,
@@ -243,11 +251,13 @@
         {
           "text": "In **8–10 Minuten** auf **Stufe 6–7** auf **ein Drittel** einkochen.",
           "timer": 8,
+          "frei": false,
           "waehrend": 7
         },
         {
           "text": "Den reduzierten Fond dazugeben und **2 Minuten** kochen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         }
       ]
@@ -266,6 +276,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "braucht": [
+        "fond",
+        "tomaten",
+        "weinbasis"
+      ],
       "zutaten": [
         {
           "menge": 60,

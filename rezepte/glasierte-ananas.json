@@ -104,6 +104,7 @@
         {
           "text": "Durch ein Sieb auf die Schokolade gießen und **1 Minute** stehen lassen.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -114,7 +115,9 @@
         {
           "text": "Folie direkt auf die Oberfläche legen und die Creme **4 Stunden** durchkühlen, am besten über Nacht.",
           "timer": 240,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Creme fest ist und sich zur Nocke formen lässt"
         }
       ],
       "arbeit": 10
@@ -169,11 +172,13 @@
         {
           "text": "Mit **30 g** Zucker und der Vanilleschote auf **Stufe 6** in ca. **12 Minuten** auf ca. **80 ml** einkochen.",
           "timer": 12,
+          "frei": false,
           "waehrend": 6
         },
         {
           "text": "Sirup vom Herd nehmen, die Hälfte des Kardamoms einrühren und **5 Minuten** ziehen lassen.",
           "timer": 5,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -247,6 +252,7 @@
         {
           "text": "**16 Minuten** backen, nach der Hälfte einmal wenden. Die Brösel werden erst beim Auskühlen knusprig.",
           "timer": 16,
+          "frei": false,
           "waehrend": 6
         }
       ],
@@ -287,6 +293,7 @@
         {
           "text": "Ananas mit Abstand ohne Fett auf **Stufe 7** goldbraun braten, je Seite ca. **2 Minuten**, insgesamt **8 Minuten**.",
           "timer": 8,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Große beschichtete Pfanne; rundum kräftig bräunen"
         },
@@ -298,10 +305,14 @@
         {
           "text": "Ananas **3–4 Minuten** ständig übergießen, bis sie glänzt und der Sirup leicht dickt.",
           "timer": 4,
+          "frei": false,
           "waehrend": null
         }
       ],
-      "arbeit": 10
+      "arbeit": 10,
+      "braucht": [
+        "sirup"
+      ]
     },
     {
       "id": "anrichten",
@@ -356,7 +367,13 @@
           "waehrend": null
         }
       ],
-      "arbeit": 10
+      "arbeit": 10,
+      "braucht": [
+        "creme",
+        "sirup",
+        "broesel",
+        "ananas"
+      ]
     }
   ]
 }

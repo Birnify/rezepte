@@ -144,6 +144,7 @@
         {
           "text": "Vom Herd nehmen und zugedeckt **15 Minuten** ziehen lassen.",
           "timer": 15,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -154,6 +155,7 @@
         {
           "text": "**30 g** Mehl einrühren und unter Rühren **3 Minuten** anschwitzen.",
           "timer": 3,
+          "frei": false,
           "waehrend": 2,
           "hinweis": "Weiß, sandig, riecht nach Butterkeks"
         },
@@ -192,6 +194,7 @@
         {
           "text": "**25 Minuten** auf **Stufe 2–3** leise simmern, alle 2–3 Minuten Boden und Ecken rühren.",
           "timer": 25,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Setzt schnell an (Teigschaber). Fertig: nimmt Löffel deckend, Strich bleibt"
         },

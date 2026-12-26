@@ -126,6 +126,7 @@
         {
           "text": "Abgedeckt mindestens **30 Minuten** im Kühlschrank ziehen lassen.",
           "timer": 30,
+          "frei": true,
           "waehrend": null
         }
       ]

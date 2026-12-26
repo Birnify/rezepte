@@ -4,16 +4,18 @@ import { z, speichern } from './stand.js';
 import { erledigt, hakeAb } from './rezepte.js';
 import { planEintrag, geplant, ausDemPlan, zurueckInDenPlan } from './plan.js';
 import { listenText } from './kochen.js';
+import { beendeGekochteTimer } from './timer.js';
 
 /**
- * Kochstand und Bereitstellen leeren und, wenn das Gericht im Plan ist, die gekochten Bausteine abhaken.
+ * Kochstand und Bereitstellen leeren, erledigte Timer beenden und, wenn das Gericht im Plan ist, die gekochten Bausteine abhaken.
  * Ist damit alles erledigt, verlässt das Gericht den Plan. Liefert die Zahl der neu abgehakten, ob es den Plan
  * verlassen hat und wie man alles zurücknimmt.
  */
-export function fertigGekocht(r, bausteine) {
+export function fertigGekocht(r, bausteine, jetzt = Date.now()) {
   const liste = listenText(bausteine);
   const stand = z.kochen[r.id]?.[liste];
   if (stand) delete z.kochen[r.id][liste];
+  const timerZurueck = beendeGekochteTimer(r, bausteine, jetzt);
   const bereit = z.bereit[r.id];
   delete z.bereit[r.id];
   const imPlan = !!planEintrag(r);
@@ -36,6 +38,7 @@ export function fertigGekocht(r, bausteine) {
       if (andere) z.kochen[r.id] = andere;
       neu.forEach((b) => hakeAb(r, b.id, false));
       if (stand) (z.kochen[r.id] ||= {})[liste] = stand;
+      timerZurueck();
       if (bereit) z.bereit[r.id] = bereit;
       speichern();
     }

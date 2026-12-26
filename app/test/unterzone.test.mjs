@@ -14,6 +14,8 @@ richteRoutenEin(tabelle);
 daten.rezepte.push(probeRezept('huhn'));
 const plan = await import('../js/modell/plan.js');
 const k = await import('../js/modell/kochen.js');
+const folge = await import('../js/modell/kochfolge.js');
+const blaettern = (r, bausteine, n) => { for (let i = 0; i < n; i++) folge.weiter(r, bausteine); };
 const { fertigGekocht } = await import('../js/modell/abschluss.js');
 
 test('Bereich: Hauptansichten setzen ihn, Rezept und Kochen behalten ihn', () => {
@@ -53,12 +55,13 @@ test('Einplanen-Knopf: frei, geplant, Termin; Doppeltipp wird geschluckt', () =>
 test('laufendes Kochen: erst nach dem Blättern, das neueste, nicht wenn beendet oder verworfen', async () => {
   const a = neu('lauf-a');
   const b = neu('lauf-b');
-    assert.equal(k.laufendesKochen(), null, 'nur geöffnet');
-  k.blaettere(a, a.bausteine, 3);
+  folge.beginneFolge(a, a.bausteine);
+  assert.equal(k.laufendesKochen(), null, 'nur geöffnet');
+  blaettern(a, a.bausteine, 3);
   assert.equal(k.laufendesKochen().r.id, 'lauf-a');
   assert.equal(k.laufendesKochen().i, 3);
   await new Promise((fertig) => setTimeout(fertig, 5));
-  k.blaettere(b, [b.bausteine[0]], 1);
+  blaettern(b, [b.bausteine[0]], 1);
   assert.equal(k.laufendesKochen().liste, 'jus');
   hakeAb(b, 'jus', true);
   assert.equal(k.laufendesKochen().r.id, 'lauf-a', 'alles abgehakt zählt nicht');

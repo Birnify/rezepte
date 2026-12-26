@@ -149,11 +149,13 @@
         {
           "text": "Schalotte **3 Minuten** glasig schwitzen, ohne Farbe.",
           "timer": 3,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Reis **2 Minuten** auf **Stufe 6** unter ständigem Rühren rösten, ohne zu bräunen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Körner am Rand glasig, leises Knistern"
         },
@@ -165,6 +167,7 @@
         {
           "text": "Unter Rühren in etwa **1 Minute** vollständig verkochen lassen.",
           "timer": 1,
+          "frei": false,
           "waehrend": null,
           "hinweis": "kein Alkoholgeruch mehr"
         },
@@ -186,6 +189,7 @@
         {
           "text": "So insgesamt **15–17 Minuten** ab dem ersten Fond garen, ab **Minute 13** Körner probieren.",
           "timer": 15,
+          "frei": false,
           "waehrend": null,
           "hinweis": "500–600 ml Fond gesamt; beim letzten etwas flüssiger lassen"
         },
@@ -198,6 +202,7 @@
         {
           "text": "**1 Minute** zugedeckt ruhen lassen.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -208,6 +213,7 @@
         {
           "text": "**1 Minute** kräftig einrühren und den Topf rütteln, bis es cremig glänzt.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {

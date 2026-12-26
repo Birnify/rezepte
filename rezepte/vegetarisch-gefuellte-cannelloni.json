@@ -107,7 +107,9 @@
         {
           "text": "Die Sauce **10 Minuten** auf **Stufe 3** köcheln lassen.",
           "timer": 10,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Sauce leicht eingedickt ist."
         },
         {
           "text": "Mit Salz, Pfeffer und Chili oder Cayennepfeffer abschmecken.",
@@ -201,6 +203,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "braucht": [
+        "sauce",
+        "fuellung"
+      ],
       "zutaten": [
         {
           "menge": 125,
@@ -244,11 +250,14 @@
         {
           "text": "**30 Minuten** bei **200 °C** auf mittlerer Schiene überbacken.",
           "timer": 30,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Sauce am Rand blubbert und ein Messer leicht durch die Nudeln geht."
         },
         {
           "text": "Zum Schluss **1–2 Minuten** unter dem Grill bräunen.",
           "timer": 1,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis goldbraun"
         }

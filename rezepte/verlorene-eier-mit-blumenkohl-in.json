@@ -93,6 +93,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "braucht": [
+        "blumenkohl"
+      ],
       "zutaten": [
         {
           "menge": 25,
@@ -199,6 +202,7 @@
         {
           "text": "Deckel auflegen, je nach Eigröße **10–15 Minuten** auf **Stufe 2** ziehen lassen.",
           "timer": 10,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis die Eier gestockt sind"
         }

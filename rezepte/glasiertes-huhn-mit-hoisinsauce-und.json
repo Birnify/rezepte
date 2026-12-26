@@ -103,6 +103,7 @@
         {
           "text": "Mindestens **15 Minuten** marinieren.",
           "timer": 15,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -126,6 +127,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "braucht": [
+        "marinade"
+      ],
       "zutaten": [
         {
           "menge": 2,
@@ -186,6 +190,7 @@
         {
           "text": "Sobald es raucht, Fleisch unter ständigem Rühren etwa **1 Minute** braten.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {

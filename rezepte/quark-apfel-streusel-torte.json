@@ -116,6 +116,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": ["streusel"],
       "geraete": [
         "Handrührgerät"
       ],
@@ -187,6 +188,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "braucht": ["streusel", "fuellung"],
       "geraete": [
         "Springform"
       ],
@@ -212,12 +214,16 @@
         {
           "text": "Im vorgeheizten Ofen **50 Minuten** (bis 60) bei **180 °C** backen.",
           "timer": 50,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Streusel goldbraun sind und die Mitte kaum wackelt"
         },
         {
           "text": "Den Kuchen mindestens **30 Minuten** in der Form auskühlen lassen.",
           "timer": 30,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Form nur noch lauwarm ist"
         }
       ]
     }

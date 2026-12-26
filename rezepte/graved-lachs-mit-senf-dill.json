@@ -164,7 +164,8 @@
         },
         {
           "text": "Flach in einer Schale **36 Stunden** bei **2–4 °C** beizen, alle **12 Stunden** wenden.",
-          "timer": null,
+          "timer": 2160,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Unterstes Kühlschrankfach. Beim Wenden die Lake durch den Beutel einmassieren"
         },
@@ -191,7 +192,8 @@
         },
         {
           "text": "**6–12 Stunden** offen im Kühlschrank trocknen lassen.",
-          "timer": null,
+          "timer": 360,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Bis matt und leicht klebrig. So verteilt sich das Salz, er lässt sich hauchdünn schneiden"
         }
@@ -265,6 +267,7 @@
         {
           "text": "Dillspitzen unterrühren und **30 Minuten** kalt stellen.",
           "timer": 30,
+          "frei": true,
           "waehrend": null
         }
       ]
@@ -283,6 +286,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "braucht": [
+        "beizlachs",
+        "sauce"
+      ],
       "geraete": [
         "langes scharfes Messer"
       ],
@@ -338,6 +345,7 @@
         {
           "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 5** knusprig rösten.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {

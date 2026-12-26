@@ -66,9 +66,11 @@
           "waehrend": null
         },
         {
-          "text": "Etwa **25 Minuten** rösten, bis die Schale dunkel und die Äpfel weich sind.",
+          "text": "Etwa **25 Minuten** rösten.",
           "timer": 25,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Bis die Schale dunkel und die Äpfel weich sind"
         },
         {
           "text": "Die noch warmen Äpfel, nach Wunsch mit Vanillemark, im Mixer vollständig glatt pürieren.",

@@ -160,6 +160,7 @@
         {
           "text": "Den Bacon ca. **6 Minuten** langsam knusprig auslassen.",
           "timer": 6,
+          "frei": false,
           "waehrend": null,
           "hinweis": "nicht verbrennen lassen"
         },
@@ -171,6 +172,7 @@
         {
           "text": "Auf **Stufe 8** Hack in zwei Portionen anbraten: flach drücken, **3–4 Minuten** nicht bewegen.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Bis eine braune Kruste entsteht; insgesamt ca. 8 Minuten"
         },
@@ -187,17 +189,20 @@
         {
           "text": "Ca. **10 Minuten** garen, bis alles weich und leicht goldig ist.",
           "timer": 10,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Sellerie soll wirklich weich sein"
         },
         {
           "text": "Den Knoblauch zugeben und **1 Minute** mitrühren.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Tomatenmark **2–3 Minuten** unter Rühren rösten.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "dunkelrot, setzt am Boden leicht an"
         },
@@ -210,6 +215,7 @@
         {
           "text": "In ca. **4 Minuten** fast vollständig einkochen.",
           "timer": 4,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -225,6 +231,7 @@
         {
           "text": "Ca. **8 Minuten** köcheln, bis das Fleisch die Milch fast ganz aufgenommen hat.",
           "timer": 8,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -245,12 +252,14 @@
         {
           "text": "Auf **Stufe 2–3** zurückschalten und **35 Minuten** unter Druck garen.",
           "timer": 35,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Ring 2 halten"
         },
         {
           "text": "Herd ausschalten und den Druck **10 Minuten** von selbst abbauen lassen.",
           "timer": 10,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -266,6 +275,7 @@
         {
           "text": "Offen ca. **20 Minuten** auf **Stufe 3–4** einkochen, in den letzten **5 Minuten** **2 EL** Madeira zugeben.",
           "timer": 20,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Gelegentlich rühren, bis die Sauce dick ist und glänzt"
         }
@@ -283,6 +293,7 @@
         "hinweis": null
       },
       "arbeit": 10,
+      "braucht": ["ragu"],
       "merkmale": [],
       "zukaufen": null,
       "zutaten": [

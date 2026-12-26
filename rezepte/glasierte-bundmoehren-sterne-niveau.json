@@ -152,12 +152,14 @@
         {
           "text": "Deckel direkt auflegen und etwa **11 Minuten** garen.",
           "timer": 11,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Messer dringt leicht ein, noch Biss"
         },
         {
           "text": "Deckel abnehmen, auf **Stufe 6** in etwa **4 Minuten** unter Schwenken sirupartig einkochen.",
           "timer": 4,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Rundum glänzend, nicht braun"
         },

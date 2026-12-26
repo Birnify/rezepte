@@ -1,4 +1,4 @@
-// Die untere Zone jeder Seite: Die Ansicht sagt in `leiste`, was sie braucht ({ reiter, aktionen, art }),
+// Die untere Zone jeder Seite: Die Ansicht sagt in `leiste`, was sie braucht ({ reiter, aktionen }),
 // hier kommen die Reiter, der aktive Bereich und die Kapsel „Weiterkochen" dazu.
 import { registriereAktion, neuZeichnen } from '../kern/buehne.js';
 import { bereiche, aktiverBereich } from '../kern/router.js';

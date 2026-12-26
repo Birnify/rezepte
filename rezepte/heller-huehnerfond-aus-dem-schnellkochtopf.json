@@ -144,6 +144,7 @@
         {
           "text": "Auf **Stufe 9** aufkochen und **2 Minuten** sprudelnd kochen lassen (Blanchieren).",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -169,6 +170,7 @@
         {
           "text": "Offen auf **Stufe 6** in **20–25 Minuten** langsam zum Simmern bringen, Schaum abschöpfen.",
           "timer": 20,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -201,11 +203,13 @@
         {
           "text": "Auf **Stufe 5** zurückschalten und **60 Minuten** auf **Ring 2** halten.",
           "timer": 60,
+          "frei": true,
           "waehrend": null
         },
         {
           "text": "Herd ausschalten und den Druck in etwa **20 Minuten** von selbst abbauen lassen.",
           "timer": 20,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nicht abdampfen, sonst wird er trüb"
         },
@@ -233,6 +237,7 @@
         {
           "text": "**5–10 Minuten** absetzen lassen und fettfrei abgießen.",
           "timer": 5,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Oder kalt: Fettschicht abheben"
         },
@@ -244,6 +249,7 @@
         {
           "text": "Für Saucen entfetteten Fond auf **Stufe 6** offen auf **1 l** einkochen (ca. **40 Minuten**), abschäumen.",
           "timer": 40,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Nur nach Wunsch, im breiten Topf. Nicht salzen"
         }

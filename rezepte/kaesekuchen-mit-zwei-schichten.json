@@ -87,9 +87,11 @@
           "waehrend": null
         },
         {
-          "text": "Den Teig kurz in den Kühlschrank stellen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Den Teig kurz, ca. **20 Minuten**, in den Kühlschrank stellen.",
+          "timer": 20,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Teig kühl und spürbar fester ist"
         },
         {
           "text": "Backofen auf **175 °C** Ober-/Unterhitze vorheizen.",
@@ -112,6 +114,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "braucht": [
+        "muerbeteig"
+      ],
       "geraete": [
         "Handrührgerät",
         "Springform 28 cm"
@@ -195,6 +200,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "braucht": [
+        "muerbeteig",
+        "quarkmasse"
+      ],
       "geraete": [
         "Handrührgerät"
       ],
@@ -223,7 +232,9 @@
         {
           "text": "Im vorgeheizten Ofen **45 Minuten** bei **175 °C** backen.",
           "timer": 45,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Rand fest ist und die Mitte nur leicht wackelt"
         },
         {
           "text": "Eiweiße mit **1 Prise** Salz und **3 EL** Zucker steif schlagen.",
@@ -239,7 +250,9 @@
         {
           "text": "Die Creme auf den Kuchen geben und weitere **15 Minuten** backen.",
           "timer": 15,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Creme gestockt und hellgolden ist"
         },
         {
           "text": "Bei leicht geöffneter Ofentür langsam auskühlen lassen.",

@@ -29,6 +29,23 @@ export function waehleRang({ saetze = SATZSTUFEN, zutaten }, passt) {
 }
 
 /**
+ * Wie eng Kopf, Abstände und Knöpfe am Tablet stehen, wenn der Satz auch in der kleinsten Stufe nicht passt:
+ * 1 kleinere Abstände und flachere Knöpfe, 2 auch ohne Restzeit, 3 auch ohne
+ * Wechselblock (der Teil steht im Kopf). Satz und Hinweis werden nie abgeschnitten.
+ */
+export const ENGSTUFEN = [0, 1, 2, 3];
+
+/**
+ * Quer hat der Satz seine eigene Spalte: Erst wird er kleiner, dann rückt alles andere zusammen. `stufen`: die erlaubten
+ * Engstufen. Liefert { satz, eng, passt }.
+ */
+export function waehleQuer(passt, stufen = ENGSTUFEN) {
+  const wege = [...SATZSTUFEN.map((satz) => ({ satz, eng: stufen[0] })), ...stufen.slice(1).map((eng) => ({ satz: SATZSTUFEN.at(-1), eng }))];
+  const wahl = wege.find((w) => passt(w));
+  return { ...(wahl || wege.at(-1)), passt: !!wahl };
+}
+
+/**
  * Dasselbe am Telefon, in dieser Reihenfolge: { satz, zu }; `zu`: die Zutaten des Schritts als eine Zeile.
  * Zugeklappt darf der Satz wieder die Grundgröße haben, 30 px bleibt die Ausnahme.
  */

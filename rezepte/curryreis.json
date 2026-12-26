@@ -93,7 +93,9 @@
         {
           "text": "Gemüsebrühe zugießen und zugedeckt **15–20 Minuten** auf **Stufe 3** garen.",
           "timer": 15,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Reis gar und die Brühe aufgesogen ist"
         },
         {
           "text": "Bei Bedarf mit Salz abschmecken.",

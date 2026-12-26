@@ -124,6 +124,7 @@
         {
           "text": "Alle Zutaten **1 Stunde** vorher aus dem Kühlschrank nehmen.",
           "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Ei, Senf, Öl gleich warm, ca. 20 °C"
         },
@@ -196,6 +197,7 @@
         {
           "text": "Vor dem Servieren **30 Minuten** durchziehen lassen.",
           "timer": 30,
+          "frei": true,
           "waehrend": null
         }
       ]

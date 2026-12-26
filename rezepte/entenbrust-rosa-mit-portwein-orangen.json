@@ -66,6 +66,7 @@
         {
           "text": "Entenbrüste **30 Minuten** vor dem Braten aus dem Kühlschrank nehmen.",
           "timer": 30,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -114,12 +115,14 @@
         {
           "text": "Fett **12–14 Minuten** auf **Stufe 4** auslassen, nicht bewegen; dabei zwei- bis dreimal in eine Schale abgießen.",
           "timer": 12,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Leise brutzeln, nicht spritzen. Fertig: Fett ca. 2 mm, Haut tief goldbraun und fest"
         },
         {
           "text": "Brüste wenden und die Fleischseite **1 Minute** auf **Stufe 6** anbraten.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -145,12 +148,14 @@
         {
           "text": "**8–12 Minuten** garen, bis die Kerntemperatur **53 °C** erreicht ist.",
           "timer": 8,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Medium: 57 °C. Über 62 °C wird grau"
         },
         {
           "text": "Herausnehmen und **8 Minuten** offen, Haut oben, ruhen lassen.",
           "timer": 8,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nicht abdecken. Endwert 57–58 °C"
         }
@@ -222,6 +227,7 @@
         {
           "text": "Schalotte darin **3 Minuten** weich schwitzen.",
           "timer": 3,
+          "frei": false,
           "waehrend": 9
         },
         {
@@ -237,6 +243,7 @@
         {
           "text": "In **5–6 Minuten** auf ca. **2 EL** sirupartig auf **Stufe 7** einkochen.",
           "timer": 5,
+          "frei": false,
           "waehrend": 9
         },
         {
@@ -247,6 +254,7 @@
         {
           "text": "In **10–12 Minuten** auf ca. **80 ml** auf **Stufe 7** einkochen.",
           "timer": 10,
+          "frei": false,
           "waehrend": 9,
           "hinweis": "Dabei Schaum abheben"
         }
@@ -266,6 +274,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": [
+        "ente",
+        "jus"
+      ],
       "zutaten": [
         {
           "menge": 2,
@@ -324,6 +336,7 @@
         {
           "text": "Orangenschale zugeben und **2 Minuten** auf **Stufe 3** ziehen lassen.",
           "timer": 2,
+          "frei": false,
           "waehrend": 16
         },
         {

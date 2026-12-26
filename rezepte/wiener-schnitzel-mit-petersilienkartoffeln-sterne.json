@@ -87,12 +87,14 @@
         {
           "text": "Kartoffeln **18–22 Minuten** auf **Stufe 5** kochen.",
           "timer": 18,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Messer gleitet ohne Widerstand hinein"
         },
         {
           "text": "Abgießen und **2 Minuten** ausdampfen lassen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -197,6 +199,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "braucht": [
+        "kartoffeln",
+        "vorbereiten"
+      ],
       "zutaten": [
         {
           "menge": 20,
@@ -243,6 +249,7 @@
         {
           "text": "Kartoffeln **2 Minuten** darin schwenken, bis sie heiß und glänzend sind.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -286,12 +293,14 @@
         {
           "text": "**1,5–2 Minuten** unter ständigem Rütteln backen, wenden, sobald die Unterseite goldgelb ist.",
           "timer": 1.5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Fett schwappt in Wellen darüber"
         },
         {
           "text": "Weitere **1,5–2 Minuten** unter Rütteln backen.",
           "timer": 1.5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "rundherum goldbraun"
         },

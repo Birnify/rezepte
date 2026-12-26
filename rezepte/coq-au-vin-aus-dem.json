@@ -178,6 +178,7 @@
         {
           "text": "Mindestens **30 Minuten** bei Raumtemperatur liegen lassen.",
           "timer": 30,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Besser über Nacht offen im Kühlschrank"
         },
@@ -189,6 +190,7 @@
         {
           "text": "In **10–12 Minuten** auf **200 ml** einkochen und abmessen.",
           "timer": 10,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Alkohol muss vorher heraus"
         },
@@ -200,6 +202,7 @@
         {
           "text": "Speck in **6–8 Minuten** im kalten Bräter auf **Stufe 5** goldbraun auslassen.",
           "timer": 6,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -215,12 +218,14 @@
         {
           "text": "Hautseite unten **5–6 Minuten** auf **Stufe 7** tief goldbraun braten.",
           "timer": 5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Kräftig braten: gibt Röstaromen"
         },
         {
           "text": "Wenden, **2 Minuten** weiterbraten und herausnehmen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -231,11 +236,13 @@
         {
           "text": "Zwiebel und Karotte **4 Minuten** auf **Stufe 5** anrösten.",
           "timer": 4,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Knoblauch und Tomatenmark **1–2 Minuten** mitrösten.",
           "timer": 1,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Bis das Mark dunkelrot ist"
         },
@@ -272,12 +279,14 @@
         {
           "text": "**12 Minuten** auf **Ring 2** halten, dafür auf **Stufe 5** zurückschalten.",
           "timer": 12,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Keulen über 350 g: 14 Minuten"
         },
         {
           "text": "Herd aus, Druck ca. **10 Minuten** von selbst abbauen lassen.",
           "timer": 10,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Länger garen macht faserig"
         },
@@ -299,7 +308,9 @@
         {
           "text": "**5 Minuten** absetzen lassen und fettfrei in eine breite Sauteuse gießen.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn das Fett als klare Schicht oben steht"
         },
         {
           "text": "**8 g** weiche Butter und **6 g** Mehl mit der Gabel glatt verkneten.",
@@ -310,6 +321,7 @@
         {
           "text": "Sauce in **8–10 Minuten** auf ca. **250 ml** auf **Stufe 8** einkochen.",
           "timer": 8,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -320,6 +332,7 @@
         {
           "text": "**3 Minuten** leise köcheln, bis die Sauce einen Löffelrücken überzieht.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Darf nicht mehr nach Mehl schmecken"
         },
@@ -380,6 +393,7 @@
         {
           "text": "Perlzwiebeln **1 Minute** in kochendes Wasser geben.",
           "timer": 1,
+          "frei": false,
           "waehrend": 3
         },
         {
@@ -396,11 +410,14 @@
         {
           "text": "Zugedeckt **8 Minuten** auf **Stufe 4** garen.",
           "timer": 8,
-          "waehrend": 19
+          "frei": true,
+          "waehrend": 19,
+          "hinweis": "Fertig, wenn ein Messer leicht in die Zwiebeln gleitet"
         },
         {
           "text": "Offen **4–5 Minuten** auf **Stufe 6** einkochen und schwenken.",
           "timer": 4,
+          "frei": false,
           "waehrend": 19,
           "hinweis": "Fertig, wenn goldbraun glasiert"
         }
@@ -460,11 +477,13 @@
         {
           "text": "Pilze in einer Lage **2 Minuten** unbewegt braten.",
           "timer": 2,
+          "frei": false,
           "waehrend": 19
         },
         {
           "text": "**2–3 Minuten** unter Schwenken goldbraun braten.",
           "timer": 2,
+          "frei": false,
           "waehrend": 19
         },
         {
@@ -488,6 +507,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": [
+        "schmorhuhn",
+        "perlzwiebeln",
+        "champignons"
+      ],
       "zutaten": [
         {
           "menge": 1,
@@ -505,6 +529,7 @@
         {
           "text": "**5 Minuten** auf **Stufe 3** erwärmen, dabei mehrmals übergießen.",
           "timer": 5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Vom Vortag: 10 Minuten aufwärmen"
         },

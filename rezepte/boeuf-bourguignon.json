@@ -197,18 +197,21 @@
         {
           "text": "Mindestens **1 Stunde** bei Raumtemperatur liegen lassen.",
           "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Besser über Nacht offen im Kühlschrank"
         },
         {
           "text": "**750 ml** Rotwein auf **Stufe 8** aufkochen, in **15–18 Minuten** auf **350 ml** einkochen, abmessen.",
           "timer": 15,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Breiter Topf. Unreduziert schmeckt die Sauce spitz"
         },
         {
           "text": "Speck in **6–8 Minuten** im kalten Bräter auf **Stufe 5** goldbraun auslassen, herausheben.",
           "timer": 6,
+          "frei": false,
           "waehrend": 2,
           "hinweis": "Mit der Schaumkelle auf Küchenpapier, Fett im Bräter lassen"
         },
@@ -225,6 +228,7 @@
         {
           "text": "In drei Portionen je **6–7 Minuten** auf **Stufe 8** rundum dunkelbraun braten, herausnehmen.",
           "timer": 6,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Mit Abstand, sonst kocht es. Bräter trocken? 1 EL Öl zugeben"
         },
@@ -236,11 +240,13 @@
         {
           "text": "Zwiebeln, Karotten und Sellerie **5 Minuten** auf **Stufe 6** anrösten.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Knoblauch und Tomatenmark **2 Minuten** mitrösten.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Bis das Mark dunkelrot ansetzt"
         },
@@ -269,12 +275,14 @@
         {
           "text": "Deckel schließen, auf **Stufe 9** bis **Ring 2** ankochen, dann **45 Minuten** auf **Stufe 5** halten.",
           "timer": 45,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Dabei auf Ring 2 halten"
         },
         {
           "text": "Herd aus, Druck ca. **20 Minuten** von selbst abbauen lassen.",
           "timer": 20,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nicht abdampfen, sonst wird es trocken"
         },
@@ -303,7 +311,9 @@
         {
           "text": "**5 Minuten** absetzen lassen und fettfrei in einen breiten Topf gießen.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn das Fett als klare Schicht oben steht"
         },
         {
           "text": "**15 g** weiche Butter und **12 g** Mehl mit der Gabel glatt verkneten.",
@@ -314,6 +324,7 @@
         {
           "text": "Sauce in **12–15 Minuten** auf ca. **500 ml** auf **Stufe 8** einkochen.",
           "timer": 12,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Dabei den Schaum abheben"
         },
@@ -325,6 +336,7 @@
         {
           "text": "**3 Minuten** leise köcheln, bis die Sauce einen Löffelrücken überzieht.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Dünn: einkochen. Dick: 3–4 EL Fond"
         },
@@ -385,6 +397,7 @@
         {
           "text": "Perlzwiebeln **1 Minute** in kochendes Wasser geben.",
           "timer": 1,
+          "frei": false,
           "waehrend": 14
         },
         {
@@ -400,11 +413,14 @@
         {
           "text": "Zugedeckt **8 Minuten** auf **Stufe 4** garen.",
           "timer": 8,
-          "waehrend": 14
+          "frei": true,
+          "waehrend": 14,
+          "hinweis": "Fertig, wenn ein Messer leicht in die Zwiebeln gleitet"
         },
         {
           "text": "Offen **5–6 Minuten** auf **Stufe 6** einkochen und schwenken.",
           "timer": 5,
+          "frei": false,
           "waehrend": 14,
           "hinweis": "Fertig, wenn goldbraun glasiert"
         }
@@ -464,11 +480,13 @@
         {
           "text": "Pilze in einer Lage **2 Minuten** unbewegt braten.",
           "timer": 2,
+          "frei": false,
           "waehrend": 14
         },
         {
           "text": "**3 Minuten** unter Schwenken goldbraun braten.",
           "timer": 3,
+          "frei": false,
           "waehrend": 14
         },
         {
@@ -492,6 +510,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": [
+        "schmorfleisch",
+        "perlzwiebeln",
+        "champignons"
+      ],
       "zutaten": [
         {
           "menge": 2,
@@ -509,6 +532,7 @@
         {
           "text": "**8–10 Minuten** auf **Stufe 3** erwärmen, nicht mehr kochen.",
           "timer": 8,
+          "frei": false,
           "waehrend": null
         },
         {

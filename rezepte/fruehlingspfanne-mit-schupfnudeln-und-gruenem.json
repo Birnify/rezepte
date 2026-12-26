@@ -127,6 +127,7 @@
         {
           "text": "Schalotte, Schupfnudeln und Spargel **5–10 Minuten** in der Butter schwenken.",
           "timer": 5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Bis der Spargel etwas weicher ist"
         },

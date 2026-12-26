@@ -87,6 +87,7 @@
         {
           "text": "Auf einem Teller **20 Minuten** in den Tiefkühler legen.",
           "timer": 20,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Außen fest, aber nicht gefroren"
         },
@@ -281,6 +282,7 @@
         {
           "text": "Brot je Seite **2 Minuten** goldbraun und knusprig rösten.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -304,6 +306,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 8,
+      "braucht": ["fleisch", "wuerze", "roestbrot"],
       "geraete": [],
       "zutaten": [
         {

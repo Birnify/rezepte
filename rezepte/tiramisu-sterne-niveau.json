@@ -130,6 +130,7 @@
         {
           "text": "Mit Handrührer oder Schneebesen **4–6 Minuten** auf **78 °C** schlagen, bis ein breites Band fällt und die Spur **3 Sekunden** bleibt.",
           "timer": 4,
+          "frei": false,
           "waehrend": null,
           "hinweis": "hell, dick, dreifaches Volumen"
         },
@@ -141,6 +142,7 @@
         {
           "text": "Das Sabayon **3–4 Minuten** weiterschlagen, bis es unter **25 °C** hat.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Warm verflüssigt es die Mascarpone"
         },
@@ -198,8 +200,10 @@
         },
         {
           "text": "Die Form abdecken und mindestens **6 Stunden**, am besten **12–24 Stunden**, kalt stellen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 360,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Creme fest ist und beim Rütteln nicht mehr wackelt."
         }
       ]
     },
@@ -217,6 +221,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": [
+        "creme"
+      ],
       "zutaten": [
         {
           "menge": 10,

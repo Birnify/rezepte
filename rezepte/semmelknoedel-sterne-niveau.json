@@ -137,6 +137,7 @@
         {
           "text": "Die **50 g** Würfel darin **3–4 Minuten** rundum goldbraun rösten.",
           "timer": 3,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -152,6 +153,7 @@
         {
           "text": "Zwiebel darin **4–5 Minuten** glasig und weich dünsten, ohne Farbe.",
           "timer": 4,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -179,7 +181,9 @@
         {
           "text": "Masse leicht andrücken und abgedeckt **30 Minuten** durchziehen lassen.",
           "timer": 30,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Masse feucht ist und keine Milch am Schüsselboden steht."
         },
         {
           "text": "Fertig: feucht, hält beim Drücken, keine Milch am Schüsselboden.",
@@ -205,11 +209,13 @@
         {
           "text": "Probeknödel **5 Minuten** im siedenden Wasser garen.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Franst er aus: **1–2 EL** Brösel untermischen, **5 Minuten** quellen lassen.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -235,6 +241,7 @@
         {
           "text": "Knödel ins Wasser geben, offen **18–20 Minuten** auf **Stufe 4** ziehen, nach halber Zeit wenden.",
           "timer": 18,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Sinken erst ab, steigen dann auf. Vorsichtig wenden"
         },

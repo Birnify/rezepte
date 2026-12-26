@@ -1,15 +1,44 @@
-// Bereitstellen: alle Zutaten der Bausteine, die gleich gekocht werden, zum Abhaken.
-import { woher } from '../kern/router.js';
+// Bereitstellen: die Teile wählen, die jetzt gekocht werden, und ihre Zutaten abhaken.
+import { woher, ersetze } from '../kern/router.js';
 import { adresse } from '../adressen.js';
-import { esc, kurz, mengeText, zutatMenge, tagKurz } from '../helfer.js';
-import { rezept, faktor, tageText, arbeitVon } from '../modell/rezepte.js';
+import { esc, kurz, dauer, mengeText, zutatMenge, tagKurz, tagPlus, heute } from '../helfer.js';
+import { rezept, faktor, arbeitVon } from '../modell/rezepte.js';
 import { kochAuswahl, listenText, merkeStartort } from '../modell/kochen.js';
+import { folgeDauer } from '../modell/kochfolge.js';
 import {
-  bereitHaken, setzeBereit, bereitStand, bereitZaehler, geraeteFuer, geraetSchluessel, portionenHinweis, schonErledigt
+  bereitHaken, setzeBereit, bereitStand, bereitZaehler, fuerWann, teileZurWahl, geraeteFuer, geraetSchluessel, portionenHinweis, schonErledigt
 } from '../modell/bereit.js';
-import { punkt, hakenZeile } from '../ui/bausteine.js';
+import { punkt, hakenZeile, teilHakenZeile } from '../ui/bausteine.js';
+import { restAngabe } from './teile/kochteile.js';
 import { schliessen, elternSeite } from './teile/schliessen.js';
 import { nichtsZuTun } from './teile/erledigt.js';
+
+let gewaehlt = null; // IDs der gewählten Teile; null: die Vorauswahl gilt
+let von = null; // von wo aus Bereitstellen geöffnet wurde
+
+const istGewaehlt = (teil) => (gewaehlt ? gewaehlt.has(teil.b.id) : teil.vorgewaehlt);
+
+function unterzeile({ b, erledigt, tag }) {
+  if (erledigt) return `erledigt${b.vorab?.lagerung ? ` · ${b.vorab.lagerung}` : ''}`;
+  if (tag) return `${tag === tagPlus(heute(), 1) ? 'morgen' : tagKurz(tag)} geplant`;
+  return `${arbeitVon(b)} Min. Arbeit`;
+}
+
+const abschnitt = (titel, rechts, klasse = '') => `<div class="abschnitt bereitabschnitt ${klasse}"><h2>${titel}</h2><span>${rechts}</span></div>`;
+
+/** Wie lange die Folge der gewählten Teile dauert; bei einem einzigen Teil wechselt nichts. */
+function dauerZeile(r, bausteine) {
+  const rest = folgeDauer(r, bausteine);
+  if (!rest) return '';
+  const wie = bausteine.length > 1 ? 'Im Wechsel ca.' : 'Ca.';
+  return `<p class="folgedauer"><b>${wie} ${dauer(rest.minuten)}</b><span>${restAngabe(rest).fertig}</span></p>`;
+}
+
+function teileWahl(r, teile, bausteine) {
+  const zeilen = teile.map((t) => teilHakenZeile({ aktion: 'teil', key: t.b.id, an: istGewaehlt(t), b: t.b, unter: unterzeile(t) }));
+  return `<div class="bereitteile">${abschnitt('Teile', `${bausteine.length} gewählt`)}
+        <div class="karte">${zeilen.join('')}</div>${dauerZeile(r, bausteine)}</div>`;
+}
 
 function bausteinKarte(b, haken, f) {
   const zeilen = b.zutaten.map((x, i) => hakenZeile({
@@ -34,11 +63,14 @@ function geraeteTeile(geraete, haken) {
   };
 }
 
-function stand(r, auswahl) {
-  const { fuer, vorlauf, fertig, gesamt } = bereitStand(r, auswahl);
-  const tag = fuer === 'heute' ? 'Heute: ' : fuer ? `Für ${tagKurz(fuer)}: ` : '';
-  const wann = vorlauf != null ? tageText(vorlauf) : `${auswahl.bausteine.length} Teile`;
-  return `<p class="neben nur-telefon">${tag}${wann} · ${fertig} von ${gesamt} bereit</p>`;
+function zutatenTeil(r, bausteine) {
+  if (!bausteine.length) return '';
+  const haken = bereitHaken(r);
+  const geraete = geraeteTeile(geraeteFuer(r, bausteine), haken);
+  const { fertig, gesamt } = bereitStand(r, bausteine);
+  return `<div class="bereitzutaten">${abschnitt('Zutaten', `${fertig} von ${gesamt} bereit`, 'nur-telefon')}
+        <div class="bereitgruppen">${bausteine.map((b) => bausteinKarte(b, haken, faktor(r))).join('')}${geraete.gruppe}</div>
+        ${geraete.satz}</div>`;
 }
 
 function schonFertig(r) {
@@ -46,63 +78,52 @@ function schonFertig(r) {
   return namen.length ? `<p>Erledigt: ${esc(namen.join(', '))}</p>` : '';
 }
 
-function inhalt(r, auswahl) {
-  const { bausteine } = auswahl;
-  if (!bausteine.length) return `${nichtsZuTun(r, auswahl.naechster)}${schonFertig(r)}`;
-  const f = faktor(r);
-  const haken = bereitHaken(r);
-  const geraete = geraeteTeile(geraeteFuer(r, bausteine), haken);
-  return `${stand(r, auswahl)}
-        ${schonFertig(r)}
-        <div class="bereitgruppen">${bausteine.map((b) => bausteinKarte(b, haken, f)).join('')}${geraete.gruppe}</div>
-        ${geraete.satz}`;
-}
-
-/** Kopf: am Telefon der Titel, am Tablet dazu Gericht und Zähler. Die Portionszeile steht überall. */
-function kopf(r, auswahl, titel, eltern) {
-  const { bausteine } = auswahl;
-  const { fuer } = bereitStand(r, auswahl);
-  // Den Plantag nennt am Telefon die Standzeile; am Tablet gibt es sie nicht.
-  const fuerTag = bausteine.length && fuer && fuer !== 'heute' ? ` · für ${tagKurz(fuer)}` : '';
+/** Kopf: Gericht und Tag unter dem Titel, am Tablet dazu der Zähler. */
+function kopf(r, fuer, bausteine, eltern) {
+  const tag = fuer === 'heute' ? ' · heute' : fuer ? ` · für ${tagKurz(fuer)}` : '';
   const portionen = portionenHinweis(r);
-  const ueberschrift = titel === 'Bereitstellen' ? titel
-    : `<span class="nur-telefon">${esc(titel)}</span><span class="nur-tablet">Bereitstellen</span>`;
   const { fertig, gesamt } = bereitZaehler(r, bausteine);
   return `<div class="titelzeile oben bereitkopf">${schliessen(eltern)}
-        <div class="bereittitel"><h1>${ueberschrift}</h1>
-          <p class="bereitrezept nur-tablet">${esc(kurz(r))}${fuerTag}</p>
+        <div class="bereittitel"><h1>Bereitstellen</h1>
+          <p class="neben bereitrezept">${esc(kurz(r))}${tag}</p>
           ${portionen ? `<p class="neben bereitportionen">${portionen}</p>` : ''}</div>
         ${bausteine.length ? `<span class="bereitzaehler nur-tablet">${fertig} von ${gesamt}</span>` : ''}</div>`;
 }
 
 /** Der Kochmodus nimmt den Platz von Bereitstellen ein: beides zusammen ist ein Schritt zurück. */
-function leiste(r, bausteine) {
-  if (!bausteine.length) return null;
-  const href = adresse.kochen(r.id, listenText(bausteine));
-  return { aktionen: [{ text: 'Los geht\'s', symbol: 'kochen', href, ersetzen: true, haupt: true }] };
+function losGehts(r, bausteine) {
+  merkeStartort(r, bausteine, von);
+  ersetze(adresse.kochen(r.id, listenText(bausteine)));
+  return false;
 }
 
 export const bereit = {
   titel: () => 'Bereitstellen',
-  betreten(id, liste) {
-    const r = rezept(id);
-    const { bausteine } = kochAuswahl(r, liste);
-    if (bausteine.length) merkeStartort(r, bausteine, woher());
+  betreten() {
+    gewaehlt = null;
+    von = woher();
   },
   zeichne(id, liste) {
     const r = rezept(id);
     const auswahl = kochAuswahl(r, liste);
-    const { bausteine, genannt } = auswahl;
-    const eltern = elternSeite(r, genannt ? bausteine : []);
-    const titel = genannt && bausteine.length === 1 ? bausteine[0].name : 'Bereitstellen';
+    const eltern = elternSeite(r, auswahl.genannt ? auswahl.bausteine : []);
+    // Nichts vorgesehen: das sagen und den nächsten Tag anbieten.
+    const nichts = !auswahl.bausteine.length;
+    const teile = nichts ? [] : teileZurWahl(r, auswahl);
+    const bausteine = teile.filter(istGewaehlt).map((t) => t.b);
+    const inhalt = nichts ? `${nichtsZuTun(r, auswahl.naechster)}${schonFertig(r)}` : teileWahl(r, teile, bausteine) + zutatenTeil(r, bausteine);
     return {
-      html: `${kopf(r, auswahl, titel, eltern)}
-      <div class="seite eng bereitseite">
-        ${inhalt(r, auswahl)}
-      </div>`,
-      leiste: leiste(r, bausteine),
+      html: `${kopf(r, nichts ? null : fuerWann(r, auswahl), bausteine, eltern)}
+      <div class="seite eng bereitseite${nichts ? '' : ' zweispaltig'}">${inhalt}</div>`,
+      leiste: nichts ? null : { aktionen: [{ text: 'Los geht\'s', symbol: 'kochen', aktion: 'losGehts', aus: !bausteine.length, haupt: true }] },
       aktionen: {
-        bereit: (el) => { setzeBereit(r, el.dataset.key, el.checked); return true; }
+        bereit: (el) => { setzeBereit(r, el.dataset.key, el.checked); return true; },
+        teil: (el) => {
+          gewaehlt = new Set(bausteine.map((b) => b.id));
+          if (el.checked) gewaehlt.add(el.dataset.key); else gewaehlt.delete(el.dataset.key);
+          return true;
+        },
+        losGehts: () => losGehts(r, bausteine)
       }
     };
   }

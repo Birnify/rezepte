@@ -115,6 +115,7 @@
         {
           "text": "Zwiebeln, Champignons, Paprika ca. **8 Minuten** braten und leicht bräunen lassen.",
           "timer": 8,
+          "frei": false,
           "waehrend": null,
           "hinweis": "gelegentlich umrühren"
         },
@@ -126,6 +127,7 @@
         {
           "text": "Knoblauch, Salz und Pfeffer zum Gemüse geben und **30 Sekunden** mitbraten.",
           "timer": 0.5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -136,6 +138,7 @@
         {
           "text": "Steakscheiben auf die freie Fläche geben, höchstens **2 Minuten** braten, dann alles vermischen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {

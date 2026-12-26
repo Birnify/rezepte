@@ -164,6 +164,7 @@
         {
           "text": "**15–20 Minuten** auf **Stufe 3** köcheln lassen.",
           "timer": 15,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Bis die Sauce sämig ist"
         },

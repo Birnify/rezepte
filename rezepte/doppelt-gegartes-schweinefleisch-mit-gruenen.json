@@ -97,9 +97,11 @@
           "waehrend": null
         },
         {
-          "text": "In ein Sieb gießen, gut abtropfen und auskühlen lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "In ein Sieb gießen, ca. **20 Minuten** gut abtropfen und auskühlen lassen.",
+          "timer": 20,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn nichts mehr tropft und das Fleisch abgekühlt ist"
         },
         {
           "text": "Chili in Scheiben schneiden, Ingwer und Knoblauch fein würfeln.",
@@ -114,6 +116,7 @@
         {
           "text": "Fleisch mindestens **2 Stunden** im Kühlschrank marinieren, wenden.",
           "timer": 120,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Am besten über Nacht"
         }
@@ -151,13 +154,16 @@
         {
           "text": "Bohnen in Salzwasser ca. **10 Minuten** kochen.",
           "timer": 10,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Fast gar, aber noch bissfest"
         },
         {
-          "text": "Kalt abschrecken und in einem Sieb abtropfen lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Kalt abschrecken und ca. **5 Minuten** in einem Sieb abtropfen lassen.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn keine Tropfen mehr fallen"
         }
       ]
     },
@@ -175,6 +181,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "braucht": [
+        "fleisch",
+        "bohnen"
+      ],
       "zutaten": [
         {
           "menge": null,
@@ -213,7 +223,9 @@
         {
           "text": "Ca. **1 Stunde** vorher das Fleisch im Sieb abtropfen lassen, die Marinade in einer Schüssel auffangen.",
           "timer": 60,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn keine Marinade mehr vom Fleisch tropft"
         },
         {
           "text": "Öl im Wok oder in einer großen Pfanne auf **Stufe 8** erhitzen.",

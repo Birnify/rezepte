@@ -158,6 +158,7 @@
         {
           "text": "**30 Minuten** rösten und nach **15 Minuten** einmal wenden.",
           "timer": 30,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -178,6 +179,7 @@
         {
           "text": "Weitere **15 Minuten** rösten.",
           "timer": 15,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Alles tiefbraun, aber nirgends schwarz"
         },
@@ -199,12 +201,14 @@
         {
           "text": "**2–3 Minuten** auf **Stufe 6** rösten.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "dunkelrot und setzt am Boden an"
         },
         {
           "text": "Mit **150 ml** Weißwein in zwei Portionen ablöschen, jedes Mal fast ganz einkochen (zusammen ca. **5 Minuten**).",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -231,6 +235,7 @@
         {
           "text": "**5 Minuten** Schaum und Fett abschöpfen.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -246,12 +251,14 @@
         {
           "text": "Deckel schließen, auf **Stufe 9** bis **Ring 2** ankochen, dann **2 Stunden** auf **Stufe 5** halten.",
           "timer": 120,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Dabei auf Ring 2 halten. Achtung: Topf steht unter Druck"
         },
         {
           "text": "Herd ausschalten und den Druck in etwa **25 Minuten** von selbst abbauen lassen.",
           "timer": 25,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nicht abdampfen"
         },
@@ -266,8 +273,9 @@
           "waehrend": null
         },
         {
-          "text": "Den Fond mit einer Kelle durch das Tuch schöpfen und ablaufen lassen.",
-          "timer": null,
+          "text": "Den Fond mit einer Kelle durch das Tuch schöpfen und ca. **10 Minuten** ablaufen lassen.",
+          "timer": 10,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nicht ausdrücken, sonst wird er trüb"
         },
@@ -279,6 +287,7 @@
         {
           "text": "**5–10 Minuten** absetzen lassen und fettfrei abgießen.",
           "timer": 5,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Oder kalt: Fettschicht abheben"
         },
@@ -295,6 +304,7 @@
         {
           "text": "Für Kalbsjus im breiten Topf auf **Stufe 6** offen auf **500 ml** einkochen (ca. **60 Minuten**).",
           "timer": 60,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Nur bei Bedarf. Dabei abschäumen, nicht salzen"
         }

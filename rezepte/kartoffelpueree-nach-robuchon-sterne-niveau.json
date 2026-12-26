@@ -122,6 +122,7 @@
         {
           "text": "**25–30 Minuten** auf **Stufe 4** leise kochen.",
           "timer": 25,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Kartoffel rutscht vom Messer"
         },
@@ -138,6 +139,7 @@
         {
           "text": "Abgießen und **2 Minuten** im Sieb ausdampfen lassen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -149,6 +151,7 @@
         {
           "text": "**3–4 Minuten** auf **Stufe 4** kräftig mit dem Holzlöffel trockenrühren.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Kein Dampf, heller Film am Boden"
         },
@@ -183,6 +186,7 @@
         {
           "text": "**1 Minute** auf **Stufe 2** kräftig mit dem Schneebesen aufschlagen.",
           "timer": 1,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Glänzt seidig"
         },

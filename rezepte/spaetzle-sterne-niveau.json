@@ -138,6 +138,7 @@
         {
           "text": "Den Teig **4–5 Minuten** kräftig schlagen und dabei Luft unterziehen.",
           "timer": 4,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Fertig: glänzt, wirft große Blasen, reißt zäh in langen Zungen ab"
         },
@@ -149,6 +150,7 @@
         {
           "text": "Den Teig abgedeckt **15 Minuten** ruhen lassen.",
           "timer": 15,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -223,6 +225,7 @@
         {
           "text": "Spätzle **2 Minuten** schwenken, bis sie heiß sind und glänzen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {

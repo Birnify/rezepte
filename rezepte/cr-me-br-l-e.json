@@ -106,6 +106,7 @@
         {
           "text": "Vom Herd nehmen und zugedeckt **15 Minuten** ziehen lassen.",
           "timer": 15,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -126,7 +127,7 @@
         {
           "text": "**3 Eigelb** mit **35 g** Zucker nur glatt verrühren.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": 2,
           "hinweis": "nicht schaumig schlagen"
         },
         {
@@ -147,7 +148,9 @@
         {
           "text": "**5 Minuten** stehen lassen, dann Schaum und Bläschen abnehmen.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn Schaum und Bläschen oben gesammelt sind"
         },
         {
           "text": "Masse gleichmäßig in die Förmchen gießen (je ca. **165 g**).",
@@ -162,6 +165,7 @@
         {
           "text": "**30–40 Minuten** bei **130 °C** garen, bis der Kern **80 °C** hat und sie wie Pudding wackelt.",
           "timer": 30,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Als Ganzes, ohne flüssige Wellen; ab 25 Min. alle 5 Min. prüfen"
         },
@@ -173,11 +177,14 @@
         {
           "text": "**30 Minuten** bei Raumtemperatur abkühlen lassen.",
           "timer": 30,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Förmchen nur noch lauwarm sind"
         },
         {
           "text": "Mit Frischhaltefolie abdecken und mindestens **6 Stunden** kalt stellen.",
-          "timer": null,
+          "timer": 360,
+          "frei": true,
           "waehrend": null,
           "hinweis": "am besten über Nacht"
         }
@@ -197,6 +204,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": [
+        "creme"
+      ],
       "geraete": [
         "Auflaufform",
         "feines Sieb"
@@ -220,11 +230,14 @@
         {
           "text": "Die Förmchen **20 Minuten** in den Tiefkühler stellen.",
           "timer": 20,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Creme oben eiskalt und fest, aber nicht gefroren ist"
         },
         {
           "text": "Ofen **10 Minuten** mit Grill auf **250–275 °C** vorheizen.",
           "timer": 10,
+          "frei": false,
           "waehrend": 17
         },
         {
@@ -250,12 +263,14 @@
         {
           "text": "**2–4 Minuten** unter dem Grill karamellisieren, am Ofen bleiben, Form nach halber Zeit drehen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Raus, wenn Zucker geschmolzen, bernsteinfarben; dunkle Punkte gut, schwarz bitter"
         },
         {
           "text": "**2–3 Minuten** stehen lassen, bis das Karamell hart und glasig ist.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {

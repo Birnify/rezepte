@@ -173,6 +173,7 @@
         {
           "text": "Offen in etwa **20 Minuten** auf **Stufe 5–6** langsam aufkochen.",
           "timer": 20,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -194,11 +195,13 @@
         {
           "text": "Deckel schließen, auf **Ring 2** bringen und **50 Minuten** auf **Stufe 5** halten.",
           "timer": 50,
+          "frei": true,
           "waehrend": null
         },
         {
           "text": "Herd ausschalten, Druck in etwa **15 Minuten** von selbst abbauen lassen.",
           "timer": 15,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nicht schnell ablassen: wird sonst trüb"
         },
@@ -215,7 +218,9 @@
         {
           "text": "**5–10 Minuten** absetzen lassen.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn das Fett als klare Schicht oben steht"
         },
         {
           "text": "Über den Bodenauslass abgießen, bis das Fett kurz vor dem Ausguss ist.",
@@ -225,6 +230,7 @@
         {
           "text": "Fond in etwa **20 Minuten** auf ca. **600 ml** einkochen.",
           "timer": 20,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -248,6 +254,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": [
+        "fond"
+      ],
       "geraete": [
         "Kernthermometer"
       ],
@@ -261,12 +270,14 @@
         {
           "text": "Das Keulenfleisch einlegen und **25 Minuten** ziehen lassen.",
           "timer": 25,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nach 10 Minuten kommt eine Brust dazu"
         },
         {
           "text": "Nach **10 Minuten** eine Brust dazugeben und bis **65 °C** Kern pochieren.",
           "timer": 10,
+          "frei": false,
           "waehrend": 22,
           "hinweis": "Brust braucht ca. 12–15 Minuten"
         },
@@ -313,11 +324,14 @@
         {
           "text": "Basmatireis waschen und nach Packungsangabe etwa **20 Minuten** garen.",
           "timer": 20,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Körner gar sind und kein Wasser mehr steht"
         },
         {
-          "text": "Danach zugedeckt ruhen lassen.",
-          "timer": null,
+          "text": "Danach ca. **5 Minuten** zugedeckt ruhen lassen.",
+          "timer": 5,
+          "frei": true,
           "waehrend": null
         }
       ]
@@ -336,6 +350,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": [
+        "fond"
+      ],
       "zutaten": [
         {
           "menge": null,
@@ -357,9 +374,11 @@
           "waehrend": null
         },
         {
-          "text": "Etwa **18 Minuten** goldbraun und knusprig backen.",
+          "text": "Etwa **18 Minuten** backen.",
           "timer": 18,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Goldbraun und knusprig"
         },
         {
           "text": "Auf Küchenpapier abtropfen lassen und leicht salzen.",
@@ -382,6 +401,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "braucht": [
+        "fond"
+      ],
       "zutaten": [
         {
           "menge": 150,
@@ -421,6 +443,7 @@
         {
           "text": "Zugedeckt **10–12 Minuten** weich garen.",
           "timer": 10,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Messer sticht leicht ein"
         },
@@ -450,6 +473,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "braucht": [
+        "fond",
+        "huhn",
+        "garnitur"
+      ],
       "zutaten": [
         {
           "menge": 20,
@@ -531,6 +559,7 @@
         {
           "text": "Mit **25 g** Mehl bestäuben und **2 Minuten** ohne Farbe mitschwitzen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -546,6 +575,7 @@
         {
           "text": "**20 Minuten** leise köcheln und abschöpfen.",
           "timer": 20,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -556,6 +586,7 @@
         {
           "text": "In etwa **8 Minuten** einkochen, bis die Sauce den Löffelrücken überzieht.",
           "timer": 8,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -610,6 +641,14 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": [
+        "fond",
+        "huhn",
+        "reis",
+        "hautchips",
+        "garnitur",
+        "sauce"
+      ],
       "zutaten": [
         {
           "menge": 1,
@@ -627,6 +666,7 @@
         {
           "text": "Mit Pilzen und Schalotten **3–5 Minuten** auf **Stufe 2** in der Sauce erwärmen.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Nicht kochen"
         },

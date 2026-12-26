@@ -158,6 +158,7 @@
         {
           "text": "Kartoffeln zugeben, **8 Minuten** auf **Stufe 4** leise köcheln, alle **1–2 Minuten** vom Boden lösen.",
           "timer": 8,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Teigschaber. Biegsam, noch nicht gar; Flüssigkeit wird leicht sämig"
         },
@@ -187,12 +188,14 @@
         {
           "text": "Form auf ein Blech stellen und **45–50 Minuten** backen, bis ein Messer widerstandslos durchgleitet.",
           "timer": 45,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Goldbraun, Rand blubbert träge"
         },
         {
           "text": "Ist es noch blass, **2–3 Minuten** unter dem Grill bräunen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Dabei stehen bleiben"
         }
@@ -212,6 +215,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": [
+        "gratin"
+      ],
       "geraete": [
         "Dessertring",
         "Palette"
@@ -221,12 +227,14 @@
         {
           "text": "Gratin vom Vortag bei **150 °C** Ober-/Unterhitze **20–25 Minuten** wärmen.",
           "timer": 20,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Frisch gebacken: Schritt entfällt"
         },
         {
           "text": "Gratin **10 Minuten** ruhen lassen.",
           "timer": 10,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Sahne zieht an, gut portionierbar"
         },

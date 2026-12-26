@@ -88,6 +88,7 @@
         {
           "text": "**20 Minuten** mit der Haut nach oben offen in den Kühlschrank legen.",
           "timer": 20,
+          "frei": true,
           "waehrend": null
         }
       ]
@@ -156,11 +157,14 @@
         {
           "text": "Zugedeckt **6 Minuten** auf **Stufe 4** dünsten.",
           "timer": 6,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Lauch fast weich und noch leuchtend grün ist"
         },
         {
           "text": "Offen **3–4 Minuten** auf **Stufe 6** zu einer glänzenden Glasur einkochen.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "weich, aber noch leuchtend grün"
         },
@@ -249,6 +253,7 @@
         {
           "text": "Schalotte, Wein und Essig in kleiner Sauteuse **5–6 Minuten** auf **Stufe 6** einkochen.",
           "timer": 5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis ca. 1,5 EL Sirup bleiben"
         },
@@ -294,6 +299,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "braucht": [
+        "lachs",
+        "lauch",
+        "beurre-blanc"
+      ],
       "geraete": [
         "beschichtete Pfanne",
         "Palette"
@@ -322,6 +332,7 @@
         {
           "text": "Das Öl in der beschichteten Pfanne **2 Minuten** auf **Stufe 5** erhitzen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -333,6 +344,7 @@
         {
           "text": "**6–7 Minuten** auf **Stufe 5** nur auf der Haut braten, nicht bewegen, bis sie von unten zu etwa zwei Dritteln hell und undurchsichtig sind.",
           "timer": 6,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Haut goldbraun und hart"
         },
@@ -350,6 +362,7 @@
         {
           "text": "Den Lauch bei Bedarf **1 Minute** auf **Stufe 4** erwärmen.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {

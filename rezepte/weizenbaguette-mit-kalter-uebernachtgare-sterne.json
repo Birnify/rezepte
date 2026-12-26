@@ -108,6 +108,7 @@
         {
           "text": "Abdecken und **30 Minuten** (bis 45) ruhen lassen.",
           "timer": 30,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Autolyse"
         },
@@ -119,11 +120,13 @@
         {
           "text": "Mit dem Knethaken **4 Minuten** auf niedrigster Stufe kneten.",
           "timer": 4,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "**2 Minuten** auf zweiter Stufe kneten, bis sich der Teig zu lösen beginnt.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "glatt, 23–25 °C"
         },
@@ -135,12 +138,14 @@
         {
           "text": "**90 Minuten** bei Raumtemperatur gehen lassen; nach **30, 60 und 90 Minuten** jede der vier Seiten nass hochziehen und über die Mitte legen.",
           "timer": 90,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Dehnen und falten"
         },
         {
           "text": "Wanne dicht verschließen und **12–18 Stunden** in den Kühlschrank stellen.",
-          "timer": null,
+          "timer": 720,
+          "frei": true,
           "waehrend": null,
           "hinweis": "um die Hälfte größer, große Blasen"
         }
@@ -162,6 +167,9 @@
       ],
       "zukaufen": null,
       "arbeit": 30,
+      "braucht": [
+        "teig"
+      ],
       "geraete": [
         "Teigkarte",
         "Leinentuch",
@@ -200,6 +208,7 @@
         {
           "text": "Mit Schluss unten abgedeckt **25 Minuten** (bis 30) ruhen lassen.",
           "timer": 25,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -210,6 +219,7 @@
         {
           "text": "Ofen mindestens **40 Minuten** auf **250 °C** Ober-/Unterhitze vorheizen.",
           "timer": 40,
+          "frei": false,
           "waehrend": 10
         },
         {
@@ -256,6 +266,7 @@
         {
           "text": "Abgedeckt **35 Minuten** (bis 45) bei Raumtemperatur gehen lassen.",
           "timer": 35,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Delle geht langsam, nicht ganz zurück"
         },
@@ -284,7 +295,9 @@
         {
           "text": "**10 Minuten** bei **250 °C** Ober-/Unterhitze backen.",
           "timer": 10,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Einschnitte aufgesprungen sind und die Kruste Farbe annimmt."
         },
         {
           "text": "Tür einmal weit öffnen, Dampf ablassen und die Wasserform herausnehmen.",
@@ -294,12 +307,14 @@
         {
           "text": "Auf **230 °C** senken und **12 Minuten** (bis 15) weiterbacken.",
           "timer": 12,
+          "frei": true,
           "waehrend": null,
           "hinweis": "goldbraun bis kastanienbraun, hohl"
         },
         {
           "text": "Auf einem Gitter mindestens **30 Minuten** auskühlen lassen.",
           "timer": 30,
+          "frei": true,
           "waehrend": null,
           "hinweis": "die Kruste knistert hörbar"
         }

@@ -107,9 +107,11 @@
           "waehrend": null
         },
         {
-          "text": "Das Brötchen in Wasser einweichen und gut ausdrücken.",
-          "timer": null,
-          "waehrend": null
+          "text": "Das Brötchen ca. **10 Minuten** in Wasser einweichen und gut ausdrücken.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn es durch und durch weich ist – dann gut ausdrücken"
         },
         {
           "text": "Hack, Ei, halbe Zwiebel, Knoblauch und Brötchen gut vermischen.",
@@ -162,6 +164,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "braucht": [
+        "baellchen"
+      ],
       "zutaten": [
         {
           "menge": 0.5,
@@ -241,7 +246,9 @@
         {
           "text": "**5 Minuten** auf **Stufe 3** köcheln lassen.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Sauce sämig ist und nicht mehr mehlig schmeckt"
         },
         {
           "text": "Zum Schluss das Basilikum unterrühren.",
@@ -264,6 +271,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": [
+        "baellchen",
+        "sauce"
+      ],
       "zutaten": [
         {
           "menge": 25,
@@ -286,7 +297,9 @@
         {
           "text": "**20 Minuten** auf der mittleren Schiene im Ofen schmoren.",
           "timer": 20,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Sauce am Rand blubbert"
         },
         {
           "text": "Herausnehmen und die Sahne unterrühren.",
@@ -296,7 +309,9 @@
         {
           "text": "Weitere **10 Minuten** in den Ofen geben.",
           "timer": 10,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Bällchen innen nicht mehr rosa sind"
         }
       ]
     }

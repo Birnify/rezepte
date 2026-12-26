@@ -140,6 +140,7 @@
         {
           "text": "Pfefferkörner trocken in der Pfanne **1:30 Minuten** auf **Stufe 5** rösten.",
           "timer": 1.5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis sie duften"
         },
@@ -162,6 +163,7 @@
         {
           "text": "Ca. **12 Minuten** auf **Stufe 4** auslassen, gelegentlich wenden.",
           "timer": 12,
+          "frei": false,
           "waehrend": null,
           "hinweis": "goldbraun, außen knusprig"
         },
@@ -193,6 +195,7 @@
         {
           "text": "Pasta ins sprudelnde Wasser geben, **2 Minuten** kürzer als auf der Packung kochen.",
           "timer": 9,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Richtwert ca. 9 Minuten"
         },
@@ -215,12 +218,14 @@
         {
           "text": "**1–2 Minuten** auf **Stufe 6** schwenken, bis das Wasser fast eingekocht ist.",
           "timer": 1,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Pasta al dente, Fett glänzt"
         },
         {
           "text": "Pfanne vom Herd nehmen und **30 Sekunden** abkühlen lassen.",
           "timer": 0.5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -236,6 +241,7 @@
         {
           "text": "Ca. **2 Minuten** ununterbrochen kräftig schwenken, bis die Sauce cremig haftet; mit Thermometer **62–65 °C** ist perfekt.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Achtung: ab ca. 70 °C stockt das Ei. Zu dick: löffelweise Nudelwasser zugeben"
         },

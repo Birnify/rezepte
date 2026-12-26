@@ -150,8 +150,10 @@
         },
         {
           "text": "Die Rouladen **10 Stunden** sous-vide garen, bis sie butterzart sind.",
-          "timer": null,
-          "waehrend": null
+          "timer": 600,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn eine Gabel leicht eindringt und das Fleisch mürbe nachgibt."
         }
       ]
     },
@@ -167,6 +169,7 @@
         "hinweis": null
       },
       "arbeit": 20,
+      "braucht": ["rouladen"],
       "merkmale": [],
       "zukaufen": null,
       "zutaten": [

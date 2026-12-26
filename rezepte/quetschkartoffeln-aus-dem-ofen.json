@@ -96,6 +96,7 @@
         {
           "text": "Auf **Stufe 5** etwa **15–20 Minuten** bissfest kochen.",
           "timer": 15,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Je nach Größe"
         },
@@ -133,6 +134,7 @@
         {
           "text": "Auf der zweiten Schiene von oben **20–25 Minuten** backen.",
           "timer": 20,
+          "frei": true,
           "waehrend": null,
           "hinweis": "200 °C Ober-/Unterhitze"
         }

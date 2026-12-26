@@ -146,6 +146,7 @@
         {
           "text": "In etwa **20 Minuten** auf **Stufe 6** um etwa ein Drittel einkochen.",
           "timer": 20,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Die Marinade schmeckt dann runder."
         },
@@ -161,9 +162,11 @@
           "waehrend": 1
         },
         {
-          "text": "Die Reduktion vollständig abkühlen lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Die Reduktion ca. **90 Minuten** vollständig abkühlen lassen.",
+          "timer": 90,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn ganz kalt; im kalten Wasserbad geht es schneller"
         },
         {
           "text": "Fleisch, Abschnitte, Gemüse, Kräuter und Orangenschale in Schüssel oder Beutel geben.",
@@ -178,8 +181,10 @@
         },
         {
           "text": "**24 Stunden** kalt stellen und einmal wenden.",
-          "timer": null,
-          "waehrend": null
+          "timer": 1440,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn das Fleisch außen tief weinrot gefärbt ist"
         }
       ]
     },
@@ -199,6 +204,7 @@
       ],
       "zukaufen": null,
       "arbeit": 75,
+      "braucht": ["marinade"],
       "geraete": [
         "Bräter",
         "Ofenthermometer",
@@ -270,7 +276,9 @@
         {
           "text": "Ca. **10 Minuten** auf **Stufe 5** köcheln.",
           "timer": 10,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn das Eiweiß in Flocken ausgefällt ist"
         },
         {
           "text": "Ausgeflocktes Eiweiß abschöpfen und alles durch das Passiertuch gießen.",
@@ -290,6 +298,7 @@
         {
           "text": "Bäckchen zu höchstens **4–5** je ca. **7 Minuten** tiefbraun braten, Abschnitte mitbraten, alles herausnehmen.",
           "timer": 7,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Rundum anbraten"
         },
@@ -301,18 +310,21 @@
         {
           "text": "Gemüse und Knoblauch ca. **11 Minuten** auf **Stufe 7** kräftig rösten.",
           "timer": 11,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis die Kanten dunkel karamellisiert"
         },
         {
           "text": "Tomatenmark ca. **3 Minuten** auf **Stufe 6** unter Rühren rösten.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis es rostbraun ist und süßlich riecht"
         },
         {
           "text": "Geklärte Marinade in drei Portionen auf **Stufe 8** zugießen, je fast ganz einkochen (ca. **20 Minuten**).",
           "timer": 20,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Erst dann die nächste. Gemüse glänzt; gibt der Jus Tiefe"
         },
@@ -339,22 +351,27 @@
         {
           "text": "Die Bäckchen **2 Stunden** bei **140 °C** Ober-/Unterhitze schmoren.",
           "timer": 120,
+          "frei": true,
           "waehrend": null
         },
         {
           "text": "Bäckchen wenden, noch **90 Minuten** schmoren, bis eine Rouladennadel widerstandslos hineingleitet.",
           "timer": 90,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Insgesamt 3,5–4,5 Stunden. Fleisch soll noch nicht zerfallen"
         },
         {
           "text": "Aus dem Ofen nehmen, Deckel abnehmen und **1 Stunde** abkühlen lassen.",
           "timer": 60,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Bräter nur noch lauwarm ist"
         },
         {
           "text": "Abgedeckt über Nacht kalt stellen.",
-          "timer": null,
+          "timer": 480,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Die Bäckchen ziehen wieder Saft."
         }
@@ -376,6 +393,7 @@
       ],
       "zukaufen": null,
       "arbeit": 20,
+      "braucht": ["schmorfleisch"],
       "geraete": [
         "Passiertuch"
       ],
@@ -417,6 +435,7 @@
         {
           "text": "Auf **Stufe 6** ca. **45 Minuten** einkochen und laufend abschöpfen, ggf. Demi-Glace zugeben.",
           "timer": 45,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Fertig: überzieht den Löffelrücken (ca. ein Viertel), erst dann abschmecken"
         }
@@ -436,6 +455,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 40,
+      "braucht": ["marinade", "schmorfleisch", "jus"],
       "geraete": [
         "Kiritsuke"
       ],
@@ -491,6 +511,7 @@
         {
           "text": "Ca. **25 Minuten** bei **160 °C** Ober-/Unterhitze erwärmen, alle **5 Minuten** mit Jus übergießen.",
           "timer": 25,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Ziel: Kerntemperatur 65 °C, die Bäckchen glänzen tief"
         },

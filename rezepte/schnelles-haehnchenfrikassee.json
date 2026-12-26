@@ -126,6 +126,7 @@
         {
           "text": "Zugedeckt ca. **8–10 Minuten** auf **Stufe 3** fertig garen.",
           "timer": 8,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Kerntemperatur 65 °C"
         },

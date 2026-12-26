@@ -154,6 +154,7 @@
         {
           "text": "Ei, Eigelb, Zucker und Salz **3 Minuten** auf höchster Stufe aufschlagen.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "hell, dickcremig, fällt im Band"
         },
@@ -168,9 +169,11 @@
           "waehrend": null
         },
         {
-          "text": "**20 Minuten** kalt stellen, bis die Masse dick wie Pudding ist.",
+          "text": "**20 Minuten** kalt stellen.",
           "timer": 20,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "bis die Masse dick wie Pudding ist"
         },
         {
           "text": "In die Ringe füllen (je ca. **115 g**, 2,5–3 cm hoch) und glatt streichen.",
@@ -179,7 +182,8 @@
         },
         {
           "text": "Mindestens **1 Stunde** in den Kühlschrank oder **3 Stunden** tiefkühlen.",
-          "timer": null,
+          "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "gefroren in Folie: 4 Wochen haltbar"
         }
@@ -199,6 +203,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": [
+        "fondants"
+      ],
       "geraete": [
         "Palette"
       ],
@@ -207,6 +214,7 @@
         {
           "text": "Ofen mit Blech in der Mitte auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": 20,
+          "frei": true,
           "waehrend": null,
           "hinweis": "mindestens 20 Minuten"
         },
@@ -223,12 +231,14 @@
         {
           "text": "Gekühlt **10 Minuten** bei **200 °C** backen (gefroren **14 Minuten**), bis matt mit feinen Rissen, Rand ca. 1 cm fest und vom Ring gelöst.",
           "timer": 10,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Ofentür zu. Mitte gibt noch deutlich nach; glänzt sie feucht: 1 Minute länger"
         },
         {
           "text": "Herausnehmen und genau **1 Minute** stehen lassen.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         },
         {

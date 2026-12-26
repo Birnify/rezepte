@@ -101,6 +101,7 @@
         {
           "text": "Auberginen **5 Minuten** unter Rühren braten.",
           "timer": 5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis gebräunt und Öl aufgesogen"
         },
@@ -122,6 +123,7 @@
         {
           "text": "Auberginen zurückgeben und **3 Minuten** auf **Stufe 3** köcheln.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis die Sauce aufgenommen ist"
         }
@@ -141,6 +143,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": [
+        "auberginen"
+      ],
       "zutaten": [],
       "schritte": [
         {

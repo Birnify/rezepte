@@ -107,8 +107,10 @@
         },
         {
           "text": "Über Nacht im Kühlschrank durchziehen lassen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 480,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Gewürze feucht am Fleisch haften und sich Flüssigkeit gesammelt hat."
         }
       ]
     },
@@ -173,7 +175,8 @@
         },
         {
           "text": "Ebenfalls über Nacht im Kühlschrank ziehen lassen.",
-          "timer": null,
+          "timer": 480,
+          "frei": true,
           "waehrend": null
         }
       ]
@@ -190,6 +193,10 @@
         "hinweis": "3,5 Std. im Ofen"
       },
       "arbeit": 15,
+      "braucht": [
+        "rippchen",
+        "sauce"
+      ],
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
@@ -235,12 +242,15 @@
         },
         {
           "text": "**2 Stunden 30 Minuten** bei **100 °C** Ober-/Unterhitze garen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 150,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn das Fleisch durchgegart ist, aber noch fest am Knochen sitzt."
         },
         {
           "text": "Auf **120–150 °C** Ober-/Unterhitze erhöhen und **1 Stunde** weitergaren.",
           "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Knochen sichtbar, Fleisch löst sich"
         }
@@ -258,6 +268,11 @@
         "hinweis": null
       },
       "arbeit": 20,
+      "braucht": [
+        "rippchen",
+        "sauce",
+        "garen"
+      ],
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
@@ -266,9 +281,11 @@
       "zutaten": [],
       "schritte": [
         {
-          "text": "Den Bratschlauch aus dem Ofen nehmen und etwas abkühlen lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Den Bratschlauch aus dem Ofen nehmen und ca. **10 Minuten** etwas abkühlen lassen.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Schlauch zusammengefallen ist und kaum noch dampft."
         },
         {
           "text": "Aufschneiden und die Sauce in einem Topf auffangen.",
@@ -284,6 +301,7 @@
         {
           "text": "Die Sauce auf **Stufe 8** unter häufigem Rühren sirupartig einkochen.",
           "timer": 5,
+          "frei": false,
           "waehrend": null,
           "hinweis": "ca. 5–8 Minuten"
         },

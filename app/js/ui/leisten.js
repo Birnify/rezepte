@@ -21,14 +21,15 @@ export const teilenKnopf = (name, klasse = '') => `<button type="button" class="
   + `aria-label="${esc(name)} teilen">${teilenSymbol}</button>`;
 
 /**
- * Eine Aktion: { text, symbol, href | aktion, haupt, kurz, label, aus, extern, ersetzen }.
- * `kurz` steht statt `text`, wenn der Platz nicht reicht.
+ * Eine Aktion: { text, symbol?, symbolRechts?, href | aktion, haupt, kurz, label, aus, extern, ersetzen }.
+ * `kurz` steht statt `text`, wenn der Platz nicht reicht; `symbolRechts`: das Symbol steht hinter dem Text.
  */
-function aktionsKnopf({ text, kurz, label, symbol, href, aktion, haupt, extern, ersetzen, aus }) {
+function aktionsKnopf({ text, kurz, label, symbol, symbolRechts, href, aktion, haupt, extern, ersetzen, aus }) {
   const klasse = `aktion${haupt ? ' haupt' : ''}${kurz ? ' lang-oder-kurz' : ''}`;
   const wort = kurz ? `<span class="wort-lang">${esc(text)}</span><span class="wort-kurz">${esc(kurz)}</span>` : `<span>${esc(text)}</span>`;
   const name = label ? ` aria-label="${esc(label)}"` : '';
-  const inhalt = `${aktionsSymbol(symbol, haupt)}${wort}`;
+  const bild = symbol ? aktionsSymbol(symbol, haupt) : '';
+  const inhalt = symbolRechts ? `${wort}${bild}` : `${bild}${wort}`;
   const tun = aktion ? ` data-aktion="${aktion}"` : '';
   if (href && !aus) {
     const ziel = `${extern ? ' target="_blank" rel="noopener"' : ''}${ersetzen ? ' data-ersetzen' : ''}`;
@@ -46,12 +47,12 @@ function reiterKnopf({ id, name, symbol, adresse, marke }, aktiv) {
     + `${reiterSymbol(symbol, an)}<span>${name}</span>${marke?.zahl ? markeHtml(marke) : ''}</a>`;
 }
 
-/**
- * Aktionsreihe über den Reitern. `reiter` ({ aktiv, orte }) fehlt im Kochablauf;
- * `art` 'schritte' macht alle Knöpfe gleich breit und höher.
- */
-export function untereLeiste({ aktionen = [], reiter, art = '' }) {
-  const reihe = aktionen.length ? `<div class="aktionen ${art}">${aktionen.map(aktionsKnopf).join('')}</div>` : '';
+/** Die Aktionsreihe; `art` 'schritte' macht alle Knöpfe gleich breit und höher. */
+export const aktionsReihe = (aktionen, art = '') => `<div class="aktionen ${art}">${aktionen.map(aktionsKnopf).join('')}</div>`;
+
+/** Aktionsreihe über den Reitern. `reiter` ({ aktiv, orte }) fehlt im Kochablauf. */
+export function untereLeiste({ aktionen = [], reiter }) {
+  const reihe = aktionen.length ? aktionsReihe(aktionen) : '';
   const orte = reiter
     ? `<nav class="reiter" aria-label="Hauptbereiche">${reiter.orte.map((o) => reiterKnopf(o, reiter.aktiv)).join('')}</nav>`
     : '';
@@ -59,6 +60,6 @@ export function untereLeiste({ aktionen = [], reiter, art = '' }) {
 }
 
 /** Schmale Kapsel zum laufenden Kochen; das Kreuz verwirft es. */
-export const weiterKapsel = ({ titel, schritt, href, key }) => `<div class="weiterkapsel">`
-  + `<a href="${esc(href)}"><span class="weiter-wort">Weiterkochen ·</span><span class="weiter-titel">${esc(titel)}</span><span>· Schritt ${schritt}</span></a>`
+export const weiterKapsel = ({ titel, stelle, href, key }) => `<div class="weiterkapsel">`
+  + `<a href="${esc(href)}"><span class="weiter-wort">Weiterkochen ·</span><span class="weiter-titel">${esc(titel)}</span><span>· ${esc(stelle)}</span></a>`
   + `<button type="button" data-aktion="weiterWeg" data-key="${esc(key)}" aria-label="Weiterkochen verwerfen">${kreuz}</button></div>`;

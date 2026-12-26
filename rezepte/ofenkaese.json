@@ -103,7 +103,9 @@
         {
           "text": "Camembert auf Backpapier auf das Blech setzen und **10 Minuten** backen.",
           "timer": 10,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Käse weich nachgibt, aber die Form hält"
         },
         {
           "text": "Herausnehmen, den Käse kreuzweise einritzen und die Seiten umklappen.",
@@ -118,7 +120,9 @@
         {
           "text": "Weitere **5 Minuten** backen.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Käse innen cremig-flüssig ist"
         },
         {
           "text": "Ofenkäse mit Feigen und Nüssen garnieren.",

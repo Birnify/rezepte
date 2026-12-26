@@ -107,6 +107,7 @@
         {
           "text": "In etwa **25 Minuten** auf **Stufe 6** um etwa die Hälfte einkochen.",
           "timer": 25,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Der scharfe Alkohol verkocht."
         }
@@ -128,6 +129,7 @@
       ],
       "zukaufen": null,
       "arbeit": 80,
+      "braucht": ["reduktion"],
       "geraete": [
         "Bräter",
         "Honesuki",
@@ -240,6 +242,7 @@
         {
           "text": "Bäckchen zu höchstens **4–5** je ca. **7 Minuten** rundum tiefbraun anbraten.",
           "timer": 7,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -255,18 +258,21 @@
         {
           "text": "Gemüse und Knoblauch ca. **11 Minuten** auf **Stufe 7** kräftig rösten.",
           "timer": 11,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis die Kanten dunkel karamellisiert"
         },
         {
           "text": "Tomatenmark ca. **3 Minuten** auf **Stufe 6** unter Rühren rösten.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis es rostbraun ist und süßlich riecht"
         },
         {
           "text": "Reduzierten Wein samt Gewürzen in drei Portionen auf **Stufe 8** zugießen, insgesamt ca. **20 Minuten**.",
           "timer": 20,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Jede fast ganz einkochen, dann die nächste; bis das Gemüse glänzt"
         },
@@ -293,11 +299,13 @@
         {
           "text": "Die Bäckchen **2 Stunden** bei **150 °C** Ober-/Unterhitze schmoren.",
           "timer": 120,
+          "frei": true,
           "waehrend": null
         },
         {
           "text": "Bäckchen wenden, noch **1 Stunde** schmoren, ab dann prüfen; insgesamt **3–4 Stunden**.",
           "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Fertig: Rouladennadel gleitet widerstandslos, Fleisch zerfällt noch nicht"
         },
@@ -335,6 +343,7 @@
       ],
       "zukaufen": null,
       "arbeit": 20,
+      "braucht": ["schmorfleisch"],
       "geraete": [
         "Passiertuch",
         "Fetttrennkanne"
@@ -377,6 +386,7 @@
         {
           "text": "Ca. **45 Minuten** einkochen, bis die Sauce einen Löffelrücken überzieht.",
           "timer": 45,
+          "frei": false,
           "waehrend": null,
           "hinweis": "ca. ein Viertel; erst jetzt abschmecken"
         }
@@ -396,6 +406,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "braucht": ["reduktion", "schmorfleisch", "jus"],
       "geraete": [
         "Kiritsuke"
       ],
@@ -450,6 +461,7 @@
         {
           "text": "Ca. **15 Minuten** bei **160 °C** Ober-/Unterhitze erwärmen, alle **5 Minuten** mit Jus übergießen.",
           "timer": 15,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Ziel: Kerntemperatur 65 °C; bis die Bäckchen tief glänzen"
         },

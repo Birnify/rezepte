@@ -109,12 +109,16 @@
         {
           "text": "Im Ofen **15 Minuten** braten.",
           "timer": 15,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die obere Seite leicht gebräunt ist"
         },
         {
           "text": "Schenkel wenden, wieder mit Öl bepinseln und **15 Minuten** braten.",
           "timer": 15,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die jetzt obere Seite leicht gebräunt ist"
         },
         {
           "text": "Noch einmal wenden und nach Geschmack mit Paprikapulver nachwürzen.",
@@ -124,6 +128,7 @@
         {
           "text": "Weitere **15 Minuten** braten, ab und zu mit Öl aus der Form bepinseln.",
           "timer": 15,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Gar bei 80 °C Kerntemperatur"
         }

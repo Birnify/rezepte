@@ -71,6 +71,7 @@
         {
           "text": "Zugedeckt **60–90 Minuten** auf **Stufe 3** köcheln, bis es weich ist.",
           "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Bei Bedarf später ca. 35 ml kochendes Wasser zugeben"
         }
@@ -124,6 +125,7 @@
         {
           "text": "**10 Minuten** in Salzwasser legen, damit die Bitterstoffe austreten.",
           "timer": 10,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -144,7 +146,9 @@
         {
           "text": "Im Ofen ca. **30 Minuten** garen.",
           "timer": 30,
-          "waehrend": 2
+          "frei": true,
+          "waehrend": 2,
+          "hinweis": "Fertig, wenn die Stücke weich und leicht gebräunt sind"
         }
       ]
     },
@@ -162,6 +166,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "braucht": [
+        "fleisch"
+      ],
       "zutaten": [
         {
           "menge": 1,
@@ -320,6 +327,12 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": [
+        "fleisch",
+        "auberginen",
+        "pfanne",
+        "sauce"
+      ],
       "zutaten": [
         {
           "menge": 1,
@@ -352,7 +365,9 @@
         {
           "text": "Weitere **30 Minuten** bei **200 °C** Ober-/Unterhitze garen.",
           "timer": 30,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Sauce blubbert und die Tomatenscheiben weich sind"
         }
       ]
     }

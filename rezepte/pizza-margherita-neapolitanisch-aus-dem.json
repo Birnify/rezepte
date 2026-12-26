@@ -113,18 +113,21 @@
         {
           "text": "**325 g** Mehl zugeben und **3 Minuten** auf der langsamen Stufe mischen.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "kein trockenes Mehl mehr sichtbar"
         },
         {
           "text": "**9 g** Salz einstreuen, **8–10 Minuten** langsam kneten, bis er sich hauchdünn ausziehen lässt.",
           "timer": 8,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Glatt, löst sich vom Kesselrand, reißt nicht. Teig 23–25 °C"
         },
         {
           "text": "Auf unbemehlter Fläche **15 Minuten** unter einer Schüssel entspannen lassen.",
           "timer": 15,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -135,12 +138,16 @@
         {
           "text": "Mit Deckel **2 Stunden** bei Raumtemperatur (20–22 °C) angehen lassen.",
           "timer": 120,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn leicht aufgegangen, aber noch nicht verdoppelt"
         },
         {
           "text": "Die geschlossene Box **24–48 Stunden** bei **4–6 °C** in den Kühlschrank stellen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 1440,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn sichtbar gewachsen und mit einigen Bläschen"
         }
       ]
     },
@@ -158,6 +165,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": ["teig"],
       "geraete": [
         "Teigbox"
       ],
@@ -192,7 +200,8 @@
         },
         {
           "text": "**4–5 Stunden** bei Raumtemperatur reifen lassen.",
-          "timer": null,
+          "timer": 240,
+          "frei": true,
           "waehrend": null,
           "hinweis": "verdoppelt, weich wie ein Ohrläppchen"
         },
@@ -240,9 +249,11 @@
       ],
       "schritte": [
         {
-          "text": "Die Tomaten in ein Sieb gießen und abtropfen lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Die Tomaten in ein Sieb gießen und ca. **10 Minuten** abtropfen lassen.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn kaum noch Saft abläuft"
         },
         {
           "text": "**180 g** Tomatenfleisch abwiegen und harte Stielansätze entfernen.",
@@ -262,7 +273,9 @@
         {
           "text": "Mindestens **1 Stunde** im Sieb im Kühlschrank abtropfen lassen.",
           "timer": 60,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn kaum noch Molke abläuft und die Streifen trocken sind"
         }
       ]
     },
@@ -280,6 +293,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "braucht": ["teig", "teiglinge", "belag"],
       "geraete": [
         "Gas-Pizzaofen",
         "Infrarot-Thermometer",
@@ -309,6 +323,7 @@
         {
           "text": "Den Gas-Pizzaofen **25–30 Minuten** auf höchster Flamme vorheizen.",
           "timer": 25,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Stein in der Mitte 430–450 °C, den Stein messen, nicht die Luft"
         },
@@ -373,7 +388,9 @@
         },
         {
           "text": "Flamme wieder voll aufdrehen, den Stein **3–4 Minuten** auf **430 °C** nachheizen.",
+          "hinweis": "Der Stein hat wieder 430 °C.",
           "timer": 3,
+          "frei": true,
           "waehrend": null
         },
         {

@@ -4,12 +4,12 @@ import { gehe, ersetze } from '../../kern/router.js';
 import { adresse, lies, istKochablauf } from '../../adressen.js';
 import { rezept, baustein } from '../../modell/rezepte.js';
 import * as timer from '../../modell/timer.js';
+import { zeigeTimer } from '../../modell/kochfolge.js';
 import { ton, tonFreigeben } from '../../dienste/ton.js';
 import { timerKapsel } from '../../ui/timerkapsel.js';
 import { hinweis } from '../../ui/hinweis.js';
 
 let letzterTon = 0;
-let geaendert = () => {};
 let abgelaufen = () => {};
 let gezeigt = '';
 
@@ -27,40 +27,27 @@ export function zeichneKapseln() {
     const t = liste.find((x) => x.id === el.dataset.zeit);
     if (t) el.textContent = um(t) ? 'fertig' : timer.uhrText(timer.restSekunden(t));
   }
-  // Ablage am Tablet
+  // Kochmodus: Zeiten je Timer (`data-rest`) und Uhren bis zu einem Zeitpunkt (`data-bis`)
   for (const el of document.querySelectorAll('[data-rest]')) {
     const t = timer.findeTimer(el.dataset.rest);
     if (t) el.textContent = timer.ablageZeit(t);
+  }
+  for (const el of document.querySelectorAll('[data-bis]')) {
+    el.textContent = timer.uhrText(timer.restSekunden({ ende: Number(el.dataset.bis) }));
   }
 }
 
 /** Was geschieht, sobald ein Timer abläuft, noch vor dem Neuzeichnen. */
 export const beiAblauf = (tun) => { abgelaufen = tun; };
 
-/** Aus einer Berührung heraus aufrufen, damit der Ton später spielen darf. */
-export function starten(r, schritt, liste) {
-  tonFreigeben();
-  timer.starteTimer(r, schritt, liste);
-  zeichneKapseln();
-}
-
-/** Liefert, wie man den Timer zurückholt. */
-export function beenden(id) {
-  const zurueck = timer.beendeTimer(id);
-  zeichneKapseln();
-  geaendert();
-  return zurueck;
-}
-
 export function takt(beiAenderung) {
-  geaendert = beiAenderung;
   timer.raeumeTimer();
-  let zuletzt = timer.anzahlAbgelaufen();
+  let zuletzt = timer.abgelaufeneIds();
   setInterval(() => {
     zeichneKapseln();
-    const jetzt = timer.anzahlAbgelaufen();
-    if (jetzt > zuletzt) { zuletzt = jetzt; abgelaufen(); geaendert(); }
-    zuletzt = jetzt;
+    const vorher = zuletzt;
+    zuletzt = timer.abgelaufeneIds();
+    if (zuletzt.some((id) => !vorher.includes(id))) { abgelaufen(); beiAenderung(); }
     if (timer.klingelt() && Date.now() - letzterTon > 1900) { letzterTon = Date.now(); ton(); }
   }, 500);
   document.addEventListener('pointerdown', () => { if (timer.hatTimer()) tonFreigeben(); });
@@ -73,11 +60,10 @@ function offenesKochen() {
   return seite === 'kochen' && rid && rest ? { rid, liste: rest } : null;
 }
 
-/** Zum Schritt eines Timers springen, auch in ein anderes Kochen. */
+/** Zum Schritt eines laufenden Timers oder zum Teil eines abgelaufenen, auch in ein anderes Kochen. */
 export function springe(id) {
-  const t = timer.findeTimer(id);
-  if (!t) return;
-  const wohin = timer.springeZuTimer(t, offenesKochen());
+  if (!timer.findeTimer(id)) return;
+  const wohin = zeigeTimer(id, offenesKochen());
   if (!wohin) return hinweis('Den Schritt gibt es nicht mehr.');
   const hin = adresse.kochen(wohin.rid, wohin.liste);
   if (location.hash === hin) neuZeichnen();
@@ -86,9 +72,5 @@ export function springe(id) {
   else gehe(hin);
 }
 
-/** Tipp auf eine Kapsel: abgelaufen beenden, sonst zum Schritt springen. */
-registriereAktion('kapsel', (ziel) => {
-  const t = timer.findeTimer(ziel.dataset.key);
-  if (!t) return;
-  if (timer.abgelaufen(t)) beenden(t.id); else springe(t.id);
-});
+/** Tipp auf eine Kapsel. Beendet wird ein Timer nur im Kochmodus, damit kein wartender Teil verloren geht. */
+registriereAktion('kapsel', (ziel) => { springe(ziel.dataset.key); });

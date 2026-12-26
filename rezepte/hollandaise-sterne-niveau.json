@@ -131,6 +131,7 @@
         {
           "text": "**6–8 Minuten** leise köcheln, bis das Knistern nachlässt.",
           "timer": 6,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Molke liegt unten, Fett ist goldklar"
         },
@@ -148,6 +149,7 @@
         {
           "text": "Schalotte, Pfeffer, Wein, Essig und Wasser in **4–5 Minuten** auf **Stufe 6** einkochen.",
           "timer": 4,
+          "frei": false,
           "waehrend": 1,
           "hinweis": "Auf 2 EL (30 ml) einkochen"
         },
@@ -159,6 +161,7 @@
         {
           "text": "Reduktion **2 Minuten** abkühlen lassen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -175,6 +178,7 @@
         {
           "text": "Im Wasserbad **3–4 Minuten** in Achten auf **65–70 °C** schlagen: hell, dickschaumig, dreifach, Band bleibt **2–3 Sekunden**, Besenspur zeigt Boden.",
           "timer": 3,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Nie über 75 °C, sonst stockt es. Wird der Rand zu heiß: abheben, weiterschlagen"
         },

@@ -113,7 +113,9 @@
         {
           "text": "Süßkartoffeln darin **20 Minuten** auf **Stufe 5** gar kochen.",
           "timer": 20,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn ein Messer leicht in die Süßkartoffeln gleitet."
         },
         {
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
@@ -164,6 +166,7 @@
         {
           "text": "**30 Minuten** bei **200 °C** Ober-/Unterhitze backen.",
           "timer": 30,
+          "frei": true,
           "waehrend": null,
           "hinweis": "bis der Käse goldbraun ist"
         }

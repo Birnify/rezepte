@@ -121,12 +121,15 @@
         {
           "text": "Mit dem Knethaken ca. **5 Minuten** zu einem glatten Teig kneten.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Mindestens **30 Minuten** an einem warmen Ort gehen lassen.",
           "timer": 30,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Teig deutlich aufgegangen, fast verdoppelt ist"
         },
         {
           "text": "Teig auf bemehlter Fläche mit den Händen durchkneten und gut **1 cm** dick ausrollen.",
@@ -141,7 +144,9 @@
         {
           "text": "Die Teigstücke erneut ca. **30 Minuten** gehen lassen.",
           "timer": 30,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Ringe sichtbar aufgegangen und luftig sind"
         }
       ]
     },
@@ -159,6 +164,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 35,
+      "braucht": [
+        "teig"
+      ],
       "geraete": [
         "Topf zum Frittieren",
         "Schaumkelle",
@@ -201,6 +209,7 @@
         {
           "text": "Die Donuts im heißen Öl je Seite **2 Minuten** ausbacken.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {

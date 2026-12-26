@@ -163,6 +163,7 @@
         {
           "text": "Wacholder, Piment und Pfeffer **2 Minuten** auf **Stufe 5** trocken rösten.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis sie duften"
         },
@@ -185,6 +186,7 @@
         {
           "text": "Trocken tupfen und **30 Minuten** Zimmertemperatur annehmen lassen.",
           "timer": 30,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -210,18 +212,21 @@
         {
           "text": "**20 Minuten** unter gelegentlichem Rühren schmoren.",
           "timer": 20,
+          "frei": false,
           "waehrend": null,
           "hinweis": "goldbraun; bei Ansatz Wasser zugeben"
         },
         {
           "text": "Knoblauch und Tomatenmark **2 Minuten** unter Rühren mitrösten.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "bis das Mark dunkler wird"
         },
         {
           "text": "Vom Herd nehmen, beide Paprikapulver einrühren, nach **30 Sekunden** mit einem Drittel Rotwein ablöschen.",
           "timer": 0.5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -233,6 +238,7 @@
         {
           "text": "Mit dem 2. und 3. Drittel Wein wiederholen, insgesamt ca. **8 Minuten**.",
           "timer": 8,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Bratensatz immer lösen"
         },
@@ -260,12 +266,14 @@
         {
           "text": "Deckel schließen, auf **Ring 2** bringen und **30 Minuten** auf **Stufe 5** garen.",
           "timer": 30,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Achtung: Topf steht unter Druck"
         },
         {
           "text": "Herd aus und den Druck **15 Minuten** von selbst abbauen lassen.",
           "timer": 15,
+          "frei": true,
           "waehrend": null,
           "hinweis": "so bleibt das Fleisch saftiger"
         },
@@ -291,9 +299,11 @@
           "waehrend": null
         },
         {
-          "text": "In die Fetttrennkanne gießen, absetzen lassen und das Fett abtrennen.",
-          "timer": null,
-          "waehrend": null
+          "text": "In die Fetttrennkanne gießen, ca. **5 Minuten** absetzen lassen und das Fett abtrennen.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn das Fett als Schicht oben steht."
         }
       ]
     },
@@ -368,7 +378,9 @@
         {
           "text": "Zugedeckt **10–12 Minuten** weich garen.",
           "timer": 10,
-          "waehrend": 18
+          "frei": true,
+          "waehrend": 18,
+          "hinweis": "bis die Schalotten weich sind"
         },
         {
           "text": "Dann offen glänzend glasieren.",
@@ -384,6 +396,7 @@
         {
           "text": "Mit **10 g** Butter **2–3 Minuten** braten, ohne zu rühren, dann fertig braten.",
           "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Erst am Ende salzen, beiseitestellen. Pilze sollen gebräunt sein"
         }
@@ -403,6 +416,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 25,
+      "braucht": [
+        "gulasch",
+        "garnitur"
+      ],
       "zutaten": [
         {
           "menge": 10,
@@ -473,6 +490,7 @@
         {
           "text": "Das Fleisch **5 Minuten** in der Sauce erwärmen.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -489,6 +507,7 @@
         {
           "text": "Etwa **6 Minuten** unter gelegentlichem Wenden braten.",
           "timer": 6,
+          "frei": false,
           "waehrend": null,
           "hinweis": "heiß und stellenweise goldbraun"
         },

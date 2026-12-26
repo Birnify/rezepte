@@ -121,6 +121,7 @@
         {
           "text": "Zugedeckt mindestens **2 Stunden** marinieren.",
           "timer": 120,
+          "frei": true,
           "waehrend": null
         }
       ]
@@ -291,6 +292,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "braucht": [
+        "fleisch",
+        "tomatensauce",
+        "kaesesauce"
+      ],
       "geraete": [
         "Edelstahlpfanne",
         "Auflaufform"
@@ -332,9 +338,11 @@
           "waehrend": null
         },
         {
-          "text": "Im Ofen in **6–8 Minuten** knusprig goldgelb rösten.",
+          "text": "Im Ofen in **6–8 Minuten** rösten.",
           "timer": 6,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Knusprig goldgelb"
         },
         {
           "text": "Fleisch mit Gemüse in der Edelstahlpfanne auf **Stufe 7–8** kurz anbraten.",
@@ -354,7 +362,9 @@
         {
           "text": "Ca. **15 Minuten** bei **200 °C** Ober-/Unterhitze backen.",
           "timer": 15,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Sauce am Rand blubbert und leicht bräunt"
         },
         {
           "text": "Sofort servieren, mit schwarzen Oliven und Petersilie garniert.",

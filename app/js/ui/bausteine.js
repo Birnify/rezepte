@@ -57,6 +57,14 @@ export function fotoHakenZeile({ aktion, key, an, r, name, unter }) {
         <span class="box" aria-hidden="true">${haken}</span></label>`;
 }
 
+/** Ein Teil zum Wählen: Foto mit Farbring und runder Haken rechts. `b`: { name, farbe, bild }. */
+export function teilHakenZeile({ aktion, key, an, b, unter }) {
+  return `<label class="zeile gross-zeile teilzeile">${punkt(b)}
+        <span class="zeile-text"><b>${esc(b.name)}</b><small>${esc(unter)}</small></span>
+        ${kaestchen(aktion, key, an)}
+        <span class="box kreis" aria-hidden="true">${haken}</span></label>`;
+}
+
 export function zutatZeile(x, faktor) {
   const vorbereitung = x.vorbereitung ? `<small>${esc(x.vorbereitung)}</small>` : '';
   return `<div class="zeile"><span class="zeile-text"><span>${esc(x.name)}</span>${vorbereitung}</span>`

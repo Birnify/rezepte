@@ -93,12 +93,14 @@
         {
           "text": "**25–30 Minuten** auf **Stufe 4** leise kochen.",
           "timer": 25,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Messer gleitet ohne Widerstand hinein"
         },
         {
           "text": "Abgießen und **2 Minuten** ausdampfen lassen.",
           "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -109,6 +111,7 @@
         {
           "text": "Ausbreiten, mindestens **1 Stunde** offen kalt und trocken werden.",
           "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Besser über Nacht im Kühlschrank"
         }
@@ -152,12 +155,15 @@
         {
           "text": "Brotwürfel **4–5 Minuten** wendend goldbraun und knusprig rösten.",
           "timer": 4,
+          "frei": false,
           "waehrend": 5
         },
         {
-          "text": "Auf Küchenpapier abkühlen lassen.",
-          "timer": null,
-          "waehrend": 5
+          "text": "Auf Küchenpapier ca. **5 Minuten** abkühlen lassen.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": 5,
+          "hinweis": "Fertig, wenn die Würfel nicht mehr warm sind"
         }
       ]
     },
@@ -175,6 +181,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "braucht": [
+        "masse",
+        "kern"
+      ],
       "geraete": [
         "breiter Topf",
         "Schaumkelle",
@@ -265,7 +275,9 @@
         {
           "text": "Walnussgroßen Probekloß rollen und **5 Minuten** sieden lassen.",
           "timer": 5,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn er oben schwimmt und glatt zusammenhält"
         },
         {
           "text": "Zerfällt er, **10 g** Stärke unterkneten und erneut prüfen.",
@@ -292,6 +304,7 @@
         {
           "text": "Mit der Schaumkelle ins siedende Wasser geben, vom Boden lösen, offen **18–20 Minuten** auf **Stufe 4** ziehen.",
           "timer": 18,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Steigen nach ca. 10 Min. auf. Nie kochen"
         },
@@ -303,6 +316,7 @@
         {
           "text": "Brösel **2–3 Minuten** rührend goldbraun rösten.",
           "timer": 2,
+          "frei": false,
           "waehrend": 19,
           "hinweis": "Die Butter riecht nussig"
         },

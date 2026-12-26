@@ -87,7 +87,8 @@
         },
         {
           "text": "Offen auf einem Gitter **12–24 Stunden** in den Kühlschrank stellen.",
-          "timer": null,
+          "timer": 720,
+          "frei": true,
           "waehrend": null
         }
       ]
@@ -104,6 +105,7 @@
         "hinweis": null
       },
       "arbeit": 15,
+      "braucht": ["salzen"],
       "merkmale": [],
       "zukaufen": null,
       "zutaten": [
@@ -200,6 +202,7 @@
         "hinweis": "ca. 9 Std. am Grill"
       },
       "arbeit": 40,
+      "braucht": ["salzen", "rub"],
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
@@ -261,7 +264,9 @@
         },
         {
           "text": "Brenner voll aufdrehen, Deckel zu, bis die Chips nach ca. **10 Minuten** rauchen.",
+          "hinweis": "Fertig, wenn die Chips rauchen.",
           "timer": 10,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -287,6 +292,7 @@
         {
           "text": "Deckel schließen und **1 Stunde** bei **110–120 °C** nicht öffnen.",
           "timer": 60,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -297,6 +303,7 @@
         {
           "text": "Den Deckel weitere **2 Stunden** geschlossen lassen.",
           "timer": 120,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -311,7 +318,8 @@
         },
         {
           "text": "Bei **65–75 °C** Kern steht die Temperatur **1–2 Stunden**. Brenner nicht hochdrehen.",
-          "timer": null,
+          "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Plateauphase: abwarten"
         },
@@ -343,7 +351,8 @@
         },
         {
           "text": "Garraum auf **125–130 °C** anheben und ca. **3–4 Stunden** bis **92–95 °C** Kern garen.",
-          "timer": null,
+          "timer": 180,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Fühler gleitet wie in weiche Butter"
         }
@@ -361,6 +370,7 @@
         "hinweis": null
       },
       "arbeit": 15,
+      "braucht": ["rub"],
       "merkmale": [],
       "zukaufen": null,
       "zutaten": [
@@ -420,6 +430,7 @@
         {
           "text": "**10 Minuten** auf **Stufe 3** köcheln lassen, bis ca. **200 ml** übrig sind.",
           "timer": 10,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -441,6 +452,7 @@
         "hinweis": null
       },
       "arbeit": 20,
+      "braucht": ["salzen", "rub", "grillen", "sauce"],
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
@@ -457,6 +469,7 @@
         {
           "text": "In Kühlbox oder Bräter mit Deckel mindestens **1 Stunde**, höchstens **3 Stunden** ruhen.",
           "timer": 60,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Saft verteilt sich, Bindegewebe geliert"
         },

@@ -125,12 +125,15 @@
         {
           "text": "**3–4 Minuten** auf **Stufe 6** rühren, bis klar und gerade aufgekocht.",
           "timer": 3,
+          "frei": false,
           "waehrend": null
         },
         {
-          "text": "Vom Herd nehmen und auf Raumtemperatur abkühlen lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Vom Herd nehmen und ca. **30 Minuten** auf Raumtemperatur abkühlen lassen.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Topf außen nicht mehr warm ist."
         },
         {
           "text": "Sirup mit dem Püree, **15 g** Zitronensaft und Salz verrühren.",
@@ -155,8 +158,10 @@
         },
         {
           "text": "Mindestens **6 Stunden**, am besten über Nacht, bei **−18 °C** durchfrieren.",
-          "timer": null,
-          "waehrend": null
+          "timer": 360,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Platte durchgehend hart gefroren ist."
         },
         {
           "text": "Einen flachen Behälter mit Deckel (ca. **1 l**) in den Tiefkühler stellen.",
@@ -179,6 +184,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": [
+        "masse"
+      ],
       "geraete": [
         "Thermomix"
       ],
@@ -203,6 +211,7 @@
         {
           "text": "**30–60 Minuten** nachfrieren, bis es sich abstechen lässt.",
           "timer": 30,
+          "frei": true,
           "waehrend": null,
           "hinweis": "für Kugeln oder Nocken"
         }

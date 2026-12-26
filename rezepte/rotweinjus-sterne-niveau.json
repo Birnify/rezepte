@@ -142,6 +142,7 @@
         {
           "text": "Schalotten mit Zucker **5–6 Minuten** weich und goldbraun schwitzen.",
           "timer": 5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -157,6 +158,7 @@
         {
           "text": "**6–8 Minuten** auf **Stufe 7** auf ca. **3 EL** einkochen, nicht weiter.",
           "timer": 6,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Sirup, träge Blasen, Schalotten glänzen. Weiter eingekocht wird es bitter"
         },
@@ -168,6 +170,7 @@
         {
           "text": "Würfel-Variante: in **6–8 Minuten** auf ca. **100 ml** einkochen.",
           "timer": 6,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -178,6 +181,7 @@
         {
           "text": "Fond-Variante: **15–20 Minuten** auf **Stufe 7** auf ca. **100 ml** einkochen.",
           "timer": 15,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Dabei Schaum abheben"
         },
@@ -209,6 +213,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": ["jus"],
       "geraete": [],
       "zutaten": [
         {

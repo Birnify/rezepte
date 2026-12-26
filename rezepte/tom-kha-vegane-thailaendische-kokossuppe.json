@@ -146,7 +146,9 @@
         {
           "text": "Alles **10 Minuten** auf **Stufe 3** köcheln lassen.",
           "timer": 10,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn die Pilze weich sind und die Suppe kräftig duftet."
         },
         {
           "text": "Den Topf vom Herd nehmen und den Limettensaft einrühren.",

@@ -93,12 +93,15 @@
         {
           "text": "Fleisch hineingeben und **60 Minuten** ziehen lassen.",
           "timer": 60,
+          "frei": true,
           "waehrend": null
         },
         {
-          "text": "Fleisch abtropfen lassen, die Marinade aufbewahren.",
-          "timer": null,
-          "waehrend": null
+          "text": "Fleisch ca. **5 Minuten** abtropfen lassen, die Marinade aufbewahren.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn keine Marinade mehr abtropft"
         },
         {
           "text": "**4 EL** Olivenöl in einer Pfanne auf **Stufe 8** erhitzen.",
@@ -108,11 +111,13 @@
         {
           "text": "Fleisch **3–4 Minuten** unter ständigem Rühren braten.",
           "timer": 3,
+          "frei": false,
           "waehrend": null
         },
         {
           "text": "Restliche Marinade zugeben und noch **1 Minute** schmoren.",
           "timer": 1,
+          "frei": false,
           "waehrend": null
         }
       ]

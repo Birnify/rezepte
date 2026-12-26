@@ -54,7 +54,9 @@ Die App skaliert weder Schritttext noch Gefäße. Bei anderer Portionszahl zeigt
 | Eine Karte enthält alles, was man wissen muss, bevor man handelt: Warnung, Zielzustand, „dabei …", „nicht …", was aufgehoben wird. Das steht im Satz oder im `hinweis` desselben Schritts, nie erst im nächsten | „Bäckchen parieren." mit Hinweis „Abschnitte aufheben, sie kommen in die Sauce" | „Bäckchen parieren." und danach eigener Schritt „Abschnitte nicht wegwerfen." |
 | Sicherheit steht am betroffenen Schritt | „Achtung: Eigelb bleibt roh" | nur in den Notizen |
 
-**Timer:** höchstens einer je Schritt, Wert = Zeit im Text, nur für Warten von 1 bis 120 Minuten; bei Bereichen der untere Wert, Sekunden als Dezimalminute (2 Min. 45 = `2.75`). Längeres Kühlen gehört in `vorab` und `hinweis`. „Je Seite 2 Minuten" bekommt `timer: 2`, nicht 4.
+**Timer:** höchstens einer je Schritt, Wert = Zeit im Text; jede Wartezeit mit genannter Dauer bekommt einen Timer mit `frei: true`, auch über Stunden und Tage; Dauer = kleinste genannte Zeit („12–18 Stunden" = 720, „über Nacht" = 480). Keine Timer für Höchstangaben und Aufbewahrungshinweise. Sekunden als Dezimalminute (2 Min. 45 = `2.75`). Längeres Kühlen steht zusätzlich in `vorab` und `hinweis`. „Je Seite 2 Minuten" bekommt `timer: 2`, nicht 4.
+
+**Hände frei:** Jeder Schritt mit Timer hat `frei` (A). `true`: die Hände sind frei, der Teil wartet (Ofen, ruhen, ziehen, gehen, kalt stellen, zugedeckt leise garen ohne Rühren). `false`: dabeibleiben (rühren, braten, rösten, einkochen) und alles unter 3 Minuten; im Zweifel `false`. Die Dauer allein entscheidet nicht. Das Fertig-Zeichen eines `frei`-Timers steht im `hinweis` desselben Schritts; reine Ruhe-, Kühl- und Ziehzeiten brauchen keines.
 
 **Parallel:** `waehrend` zeigt auf einen früheren Schritt mit Timer. Der Satz beginnt nicht mit „(Während …)"; die App setzt das Etikett („solange die Jus gart") und nur, wenn beide in derselben Sitzung offen sind. Der Schritt muss auch allein verständlich sein. Gut: „Ricotta im Passiertuch abtropfen lassen." Schlecht: „Inzwischen die zweite Hälfte ebenso."
 
@@ -78,6 +80,8 @@ Die App skaliert weder Schritttext noch Gefäße. Bei anderer Portionszahl zeigt
 | Schritt `hinweis` ≤ 90 Zeichen | Sinneszeichen, Warnung oder was aufgehoben wird, ohne den Satz zu verlängern | unter dem Kochsatz |
 | Baustein `arbeit` (Minuten) | Arbeitslast je Tag berechenbar (im Konzept §17 gefordert, im Format bisher ohne Feld) | Plan: „ca. 80 Min. Arbeit" |
 | Baustein `geraete` | nur die Geräte der heutigen Sitzung | Bereitstellen |
+| Schritt `frei` (Pflicht bei Timer) | Wartezeit lässt sich mit anderen Teilen füllen | Kochfolge |
+| Baustein `braucht` (IDs anderer Teile, ohne Kreis) | Anrichten und Füllen kommen erst, wenn diese Teile fertig sind | Kochfolge, Bereitstellen |
 
 ## 7. Prüfliste für den Autor
 
@@ -93,7 +97,10 @@ Die App skaliert weder Schritttext noch Gefäße. Bei anderer Portionszahl zeigt
 - [ ] `skalierung` bei Lorbeer, Schoten, Eiern, Kapseln geprüft
 - [ ] Schritte ≤ 160 Zeichen (A: Warnung ab 161), möglichst ≤ 90; kein Schritt, der nur den vorigen ergänzt
 - [ ] Höchstens 3 fette Stellen; Dauer vor Stufe (A)
-- [ ] `timer` passt zur Zeit im Text, ≤ 120; `waehrend` zeigt zurück auf einen Timer-Schritt (A)
+- [ ] `timer` passt zur Zeit im Text (keine Obergrenze); `waehrend` zeigt zurück auf einen Timer-Schritt (A)
+- [ ] Jeder Timer hat `frei`; `frei: true` mit Fertig-Zeichen im `hinweis`, außer bei reinen Ruhezeiten (A: Warnung)
+- [ ] Jede Wartezeit vor dem nächsten Schritt hat einen Timer
+- [ ] `braucht` nennt nur andere Teile des Rezepts, ohne Kreis (A)
 - [ ] Jeder Hitzeschritt hat ein Fertig-Zeichen; Rohei, Kerntemperatur, Druck am Schritt
 - [ ] Mengen im Text passen zur Zutatenliste
 - [ ] Gegen die Vorlage gelesen: nichts verloren, nichts erfunden
