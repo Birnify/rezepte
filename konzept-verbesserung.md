@@ -984,3 +984,23 @@ In Runde 3 geprüft.
 - **Gestaltung:** 1 bis 3 → 3.5 · 4 → 1.1 · 5 → 3.8 · 6 → 3.7 · 7 → 9.2 · 8 → 6.4 · 9, 10 → 20 · 11 → 13, 15.
 - **Barrierefreiheit:** 1 → 1.3 · 2 → 1.4 · 3 → 12.1 · 4 → 3.1, 3.5, 12.2 · 5 → 3.4, 3.7 · 6 → 7.1, 9.2, 9.3 · 7 → 3.5. Abgelehnt: die Probe fallen zu lassen, sobald Satz oder Hinweis rollen (auf kleinen Fenstern unvermeidbar, sicher durch „Rest lesen"); Maßprobe bei 135 % (Systemschrift gestrichen, 22).
 - **Technik:** 1, 2 → 11.1, 11.2 · 3 → 5.4 · 4 → 2.5 · 5 → 2 · 6 → 2.2, 2.3 · 7 → 10.2 · 8 → 3.2 · 9 → 1.2 · 10 bis 12 → 20 · 13 → 5.2 · 14 → 10.1 · 15 → 7.2. Nicht übernommen: Wachhalten nach dem Ablauf auf 30 Minuten begrenzen (widerspricht „läuten, bis quittiert").
+
+---
+
+## 24. Nachtrag aus den Entwürfen E1 (27.12.2026)
+
+Die Entwürfe E1 liegen auf der Zeichenfläche, Seite „Verbesserung" (A1–A60, B1–B41). Sören hat sechs offene Punkte entschieden; wo sie von einem Abschnitt oben abweichen, gilt dieser Nachtrag.
+
+1. „Rückgängig" im Kochmodus liegt im Wechselblock, nicht in der Timerzeile (zu 1.1/1.2; Ansichten A21, A22, A60).
+2. Die Meldung steht im Kochmodus am iPhone am oberen Rand zwischen Kreuz und Blatt-Knopf, sodass beide frei bleiben (zu 3.7; A47).
+3. Am kleinen Tablet darf „Noch nicht fertig · 5 Min. länger" bei Platzmangel in die rechte Spalte; die linke Spalte rollt weiterhin nie (zu 1.4 und `konzept-tablet.md`; A39).
+4. Läuft ein Kochvorgang ohne Timer, zeigt die Kochzeile rechts die Kapsel „Läuft gerade" (zu 3.5; B7, Fassung A).
+5. Im Blatt „Läuft gerade" stehen die Timer zuerst, dann die Kochvorgänge, dann Liegengebliebenes (ändert 3.6; B16).
+6. Ist ein Timer quittiert und läuft ein anderer, steht der nächste laufende mit Zeit als Kapsel daneben (ändert 1.1 „+n laufen"; A15).
+
+In den Bauplan mitzunehmen, weil die Entwürfe es gezeigt haben:
+- Die Maßprobe der Kochkarte (1.2) läuft vor Stufe 5 mit dem gezeichneten Aufbau neu: Zwei volle Karten waren dort 19 und 24 px zu hoch, obwohl die frühere Messung für die installierte App keinen Fall ergab.
+- Die Lagerzeile der Gans (5.5) ist mit rund 70 Zeichen länger als die Grenze von 60; Text kürzen oder Grenze anheben (Stufe 7a).
+- Fertig-Zeichen am Tablet: Bei 87 Zeichen auf jeder Karte passen 4 von 213 Rückkehrkarten nicht; Höchstlänge für `fertig` festlegen oder „Rest lesen" auch am Tablet (Stufe 7a).
+- Knopftexte wie „3 Std. 30 Min. starten" und „Wieder zu Schritt 13" brauchen eine Kurzform oder zwei Zeilen (Stufe 5).
+- Noch zu zeichnen vor Stufe 4a: Sicherung unlesbar oder aus neuerem Format; vor 4b: Link unlesbar; vor Stufe 1: Erstbesuch ohne Netz.
