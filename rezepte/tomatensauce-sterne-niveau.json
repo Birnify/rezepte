@@ -195,7 +195,7 @@
           "id": "s09",
           "text": "**90 Minuten** halb zugedeckt auf **Stufe 3** nur einzeln blubbern lassen (spritzt es: **Stufe 2**), alle **15 Minuten** am Boden rühren.",
           "timer": 90,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Sie schmeckt dann rund, nicht spitz-sauer.",
           "fertig": "ein Drittel verkocht ist und am Rand der dunkelroten, sämigen Sauce oranges Öl steht"

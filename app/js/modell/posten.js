@@ -1,8 +1,11 @@
 // Aus einer Zutat wird ein Posten zum Kaufen (konzept-verbesserung.md 7.4): welche Ware, in welcher Einheit, wie viel.
-// Rein, ohne Stand. Die Tabelle steht in daten/umrechnung.json: { Name: { gramm?, einheit?, kauf? } }
+// Rein, ohne Stand. Die Tabelle steht in daten/umrechnung.json: { Name: { gramm?, einheit?, kauf?, teilVon?, ohneMenge? } }
 //   gramm    Gewicht je Stück, Zehe, Zweig …; `ml` ist die Dichte und gilt auch für EL und TL
 //   einheit  worin die Ware gekauft wird
-//   kauf     die Ware, wenn man sie anders kauft, als das Rezept sie nennt („Eigelb" → „Ei", „Butter, kalt" → „Butter")
+//   kauf     die Ware, wenn man sie anders kauft, als das Rezept sie nennt („Butter, kalt" → „Butter")
+//   teilVon  wie `kauf`, aber nur ein Teil der Ware: Verschiedene Teile stecken in demselben Stück. 4 Eigelb und 3 Eiweiß sind 4 Eier,
+//            4 Eigelb und 3 Eier sind 7. Welcher Teil es ist, sagt das Hauptwort: „Eigelb, Größe L" ist auch Eigelb.
+//   ohneMenge  [Einheiten], in denen es zu wenig ist, um eine Kaufmenge zu nennen: „8 Pfefferkörner" → „Pfefferkörner"
 import { zutatMenge } from '../helfer.js';
 import { beugeName } from './beugung.js';
 import { daten } from './rezepte.js';
@@ -55,7 +58,9 @@ let gemerkt = {};
 function verzeichnis() {
   const { rezepte, umrechnung } = daten;
   if (gemerkt.rezepte === rezepte && gemerkt.umrechnung === umrechnung) return gemerkt;
-  const tabelle = new Map(Object.entries(umrechnung).map(([name, x]) => [warenwort(name), { name, ...x }]));
+  const tabelle = new Map(Object.entries(umrechnung).map(([name, { teilVon, ...x }]) => [
+    warenwort(name), { name, ...x, ...(teilVon && { kauf: teilVon, teil: warenwort(name.split(',')[0]) }) }
+  ]));
   const genannt = new Map();
   for (const r of rezepte) for (const b of r.bausteine) for (const zutat of [...b.zutaten, b.zukaufen].filter(Boolean)) {
     const wort = warenwort(tabelle.get(warenwort(zutat.name))?.kauf ?? zutat.name);
@@ -87,9 +92,9 @@ function umgerechnet(menge, von, nach, quelle, ziel) {
 }
 
 /**
- * Eine Menge unter einem Rezeptnamen als Posten zum Kaufen: { key, name, einheit, menge, anders }. `menge` null: ohne Zahl; auch eine
- * Prise, wo die Ware sonst gewogen oder gezählt wird. `anders`: Die Zahl ist umgerechnet. Was sich nicht umrechnen lässt, behält
- * seine Einheit und wird eine eigene Zeile.
+ * Eine Menge unter einem Rezeptnamen als Posten zum Kaufen: { key, name, einheit, menge, anders, teil? }. `menge` null: ohne Zahl; auch
+ * eine Prise, wo die Ware sonst gewogen oder gezählt wird, und was die Tabelle `ohneMenge` nennt. `anders`: Die Zahl ist umgerechnet. `teil`: welcher Teil der Ware, siehe `teilVon`;
+ * zusammengezählt wird mit `addiere`. Was sich nicht umrechnen lässt, behält seine Einheit und wird eine eigene Zeile.
  */
 export function alsKauf(name, menge, einheit) {
   const { tabelle, einheiten } = verzeichnis();
@@ -97,16 +102,32 @@ export function alsKauf(name, menge, einheit) {
   const ziel = tabelle.get(warenwort(ware));
   const tafel = ziel?.einheit === 'Stück' ? '' : ziel?.einheit;
   const nach = tafel ?? einheiten.get(warenwort(ware)) ?? (ziel?.gramm ? 'g' : einheit);
-  const posten = (e, m, anders = false) => ({ key: postenVon(ware, e), name: ware, einheit: e, menge: m, anders });
-  if (menge == null) return posten(nach, null);
-  if (einheit === 'Prise' && nach !== 'Prise') return posten(nach, null);
-  const neu = umgerechnet(menge, einheit, nach, tabelle.get(warenwort(name)), ziel);
+  const quelle = tabelle.get(warenwort(name));
+  const posten = (e, m, anders = false) => ({ key: postenVon(ware, e), name: ware, einheit: e, menge: m, anders, ...(quelle?.teil && { teil: quelle.teil }) });
+  if (menge == null || (einheit === 'Prise' && nach !== 'Prise') || quelle?.ohneMenge?.includes(einheit || 'Stück')) return posten(nach, null);
+  const neu = umgerechnet(menge, einheit, nach, quelle, ziel);
   return neu === undefined ? posten(einheit, menge) : posten(nach, neu, neu !== menge);
 }
 /** Eine Zutat des Rezepts als Posten, umgerechnet auf die Portionen. */
 export function kaufPosten(zutat, f) {
   const { menge, einheit } = grundMenge(zutat, f);
   return alsKauf(zutat.name, menge, einheit);
+}
+/**
+ * Zählt einen Posten zu `summe` { menge, geteilt? } dazu. Von den Teilen einer Ware zählt nur der, von dem am meisten gebraucht wird;
+ * `geteilt` hält fest, wie viel von welchem.
+ */
+export function addiere(summe, { menge, teil }) {
+  if (menge == null) return summe;
+  let mehr = menge;
+  if (teil) {
+    const geteilt = (summe.geteilt ??= {});
+    const bisher = Math.max(0, ...Object.values(geteilt));
+    geteilt[teil] = (geteilt[teil] ?? 0) + menge;
+    mehr = Math.max(bisher, geteilt[teil]) - bisher;
+  }
+  summe.menge = (summe.menge ?? 0) + mehr;
+  return summe;
 }
 /** Eine gespeicherte Menge unter ihrem Schlüssel nach der heutigen Tabelle: { key, menge }. */
 export function heutigerPosten(key, menge) {
@@ -118,15 +139,25 @@ export function heutigerPosten(key, menge) {
 
 /** Ab wann fehlt etwas: Ein Zehntel Zitrone oder ein halbes Gramm ist kein Einkauf. */
 export const fehlt = (menge, einheit) => menge > (GEZAEHLT.has(einheit) ? REICHT : 0.05);
-/** Was man kauft, um `menge` zu haben: Gezähltes nur ganz. */
-export const ganze = (menge, einheit) => (GEZAEHLT.has(einheit) ? Math.max(1, Math.ceil(menge - REICHT)) : menge);
+/** Gramm und Milliliter glatt, nie weniger als gebraucht: bis 10 auf 1, bis 100 auf 5, darüber auf 10; 125 und 375 g sind schon glatt. */
+function glatt(menge) {
+  const m = runde(menge, 3);
+  if (m > 100 && m % 25 === 0) return m;
+  const schritt = m < 10 ? 1 : m <= 100 ? 5 : 10;
+  return Math.max(1, Math.ceil(m / schritt) * schritt);
+}
+/** Was man kauft, um `menge` zu haben: Gezähltes nur ganz, Gewogenes glatt. */
+export function ganze(menge, einheit) {
+  if (GEZAEHLT.has(einheit)) return Math.max(1, Math.ceil(menge - REICHT));
+  return einheit === 'g' || einheit === 'ml' ? glatt(menge) : menge;
+}
 
 /** Menge und Einheit, wie sie in der Liste stehen: { menge, einheit }. `genau`: Teilmenge, die nicht aufgerundet wird. */
 export function angabe(menge, einheit, { genau = false, anders = false } = {}) {
   if (menge == null) return { menge, einheit: '' }; // „Pfeffer", nicht „Pfeffer TL"
   let m = genau ? menge : ganze(menge, einheit);
   if (anders && (einheit === 'g' || einheit === 'ml')) m = Math.max(0.1, runde(m, m >= 10 ? 0 : 1));
-  else if (anders && einheit === 'TL') m = Math.max(0.25, Math.round(m * 4) / 4);
+  else if (anders && einheit === 'TL') m = Math.max(0.25, (genau ? Math.round(m * 4) : Math.ceil(runde(m * 4, 3))) / 4);
   else m = runde(m, anders ? 1 : 2);
   if (einheit === 'TL' && m >= 3 && Number.isInteger((m / 3) * 2)) return { menge: m / 3, einheit: 'EL' };
   return { menge: m, einheit: gebeugt(m, einheit) };

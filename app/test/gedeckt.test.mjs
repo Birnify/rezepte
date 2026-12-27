@@ -27,7 +27,10 @@ function gericht(id, teile, dazu = {}) {
 const TABELLE = {
   Zwiebeln: { gramm: { Stück: 80 }, einheit: 'g' },
   Ei: { gramm: { Stück: 50 }, einheit: 'Stück' },
-  Eigelb: { gramm: { Stück: 18 }, kauf: 'Ei' },
+  Eigelb: { gramm: { Stück: 18 }, teilVon: 'Ei' },
+  'Eigelb, Größe L': { gramm: { Stück: 20 }, teilVon: 'Ei' },
+  Eiweiß: { gramm: { Stück: 32 }, teilVon: 'Ei' },
+  Pfefferkörner: { gramm: { Stück: 0.05 }, einheit: 'g', ohneMenge: ['Stück'] },
   Butter: { gramm: { ml: 0.95 }, einheit: 'g' },
   'Butter, kalt': { kauf: 'Butter' },
   Petersilie: { gramm: { Bund: 40 }, einheit: 'Bund' }
@@ -49,7 +52,7 @@ test('Kaufeinheit: Stück und Gramm werden eine Zeile, Eigelb zu Eiern, Löffel 
   lade(gericht('a', { x: [[2, null, 'Zwiebeln'], [36, 'g', 'Eigelb'], [1, 'EL', 'Butter, kalt'], [10, 'g', 'Petersilie']] }),
     gericht('b', { x: [[100, 'g', 'Zwiebel'], [1, null, 'Ei'], [50, 'g', 'Butter']] }));
   const { kaufen } = einkaufsListe(daten.rezepte);
-  assert.deepEqual(kaufen.map((x) => [x.menge, x.einheit, x.name]), [[260, 'g', 'Zwiebeln'], [3, '', 'Eier'], [64, 'g', 'Butter'], [1, 'Bund', 'Petersilie']]);
+  assert.deepEqual(kaufen.map((x) => [x.menge, x.einheit, x.name]), [[260, 'g', 'Zwiebeln'], [3, '', 'Eier'], [65, 'g', 'Butter'], [1, 'Bund', 'Petersilie']]);
   assert.deepEqual(kaufen[0].teile.map((x) => [x.menge, x.woher]), [[160, 'a'], [100, 'b']]);
 });
 
@@ -59,12 +62,45 @@ test('was sich nicht umrechnen lässt, bleibt eine eigene Zeile; ohne Menge schl
   assert.deepEqual(kaufPosten({ name: 'Zwiebeln', menge: 1, einheit: 'Prise' }, 1).menge, null);
 });
 
-test('angabe: Gezähltes aufgerundet, Umgerechnetes ganz, drei Teelöffel als Esslöffel', () => {
+test('angabe: Gezähltes aufgerundet, Gewogenes glatt, drei Teelöffel als Esslöffel', () => {
   assert.deepEqual(angabe(2.1, ''), { menge: 2, einheit: '' });
   assert.deepEqual(angabe(2.4, 'Zehe'), { menge: 3, einheit: 'Zehen' });
-  assert.deepEqual(angabe(14.25, 'g', { anders: true }), { menge: 14, einheit: 'g' });
+  assert.deepEqual(angabe(14.25, 'g', { anders: true }), { menge: 15, einheit: 'g' });
   assert.deepEqual(angabe(4.5, 'TL', { anders: true }), { menge: 1.5, einheit: 'EL' });
   assert.deepEqual(angabe(null, 'g'), { menge: null, einheit: '' });
+});
+
+test('Eigelb und Eiweiß stecken im selben Ei: ganze Eier plus das Größere von beiden, über Teile und Gerichte', () => {
+  lade(gericht('a', { creme: [[72, 'g', 'Eigelb'], [20, 'g', 'Eigelb, Größe L']], baiser: [[96, 'g', 'Eiweiß']] }), gericht('b', { x: [[100, 'g', 'Ei'], [2, null, 'Eiweiß']] }));
+  const eier = (...ids) => einkaufsListe(ids.map(rezept)).kaufen[0].menge;
+  assert.deepEqual([eier('a'), eier('b'), eier('a', 'b')], [5, 4, 7]);
+  assert.deepEqual(einkaufsListe([rezept('b')]).kaufen[0].teile.map((x) => x.menge), [4], 'auch die Herkunft zählt kein Ei doppelt');
+});
+
+test('Eigelb verkocht, das Eiweiß steht noch aus: Die Eier bleiben gedeckt', () => {
+  lade(gericht('a', { creme: [[4, null, 'Eigelb']], baiser: [[3, null, 'Eiweiß']], x: [[1, 'g', 'Salz']] }));
+  plan.inDenPlan('a');
+  g.setzeImWagen('*', 'ei|', true);
+  hakeAb(rezept('a'), 'creme', true);
+  assert.deepEqual([gedeckt()['ei|'], offen('ei|')], [{ wagen: 3 }, 0]);
+  hakeAb(rezept('a'), 'creme', false);
+  assert.deepEqual([gedeckt()['ei|'], offen('ei|')], [{ wagen: 4 }, 0]);
+  hakeAb(rezept('a'), 'creme', true);
+  hakeAb(rezept('a'), 'baiser', true);
+  assert.equal(gedeckt()['ei|'], undefined);
+});
+
+test('Körner und Prisen aus dem Vorrat stehen ohne Menge; was abgewogen gebraucht wird, behält sie', () => {
+  lade(gericht('a', { x: [[8, null, 'Pfefferkörner'], [1, 'Prise', 'Muskat', true], [1, 'Prise', 'Zimt']] }), gericht('b', { x: [[4, 'g', 'Pfefferkörner']] }));
+  const { kaufen, vorrat } = einkaufsListe(rezept('a'));
+  assert.deepEqual([...kaufen, ...vorrat].map((x) => [x.menge, x.einheit, x.name]), [[null, '', 'Pfefferkörner'], [1, 'Prise', 'Zimt'], [null, '', 'Muskat']]);
+  assert.deepEqual(einkaufsListe(daten.rezepte).kaufen[0].menge, 4);
+});
+
+test('Kaufmengen sind glatt und nie kleiner als der Bedarf', () => {
+  const kauf = (m, e = 'g') => angabe(m, e, { anders: true }).menge;
+  assert.deepEqual([0.2, 1, 4.1, 10, 14.25, 64, 100, 101, 125, 264, 375, 1037].map((m) => kauf(m)), [1, 1, 5, 10, 15, 65, 100, 110, 125, 270, 375, 1040]);
+  assert.deepEqual([kauf(20.0000001), kauf(33, 'ml'), angabe(18, 'g').menge, kauf(1.1, 'TL')], [20, 35, 20, 1.25]);
 });
 
 // ---------- Was da ist ----------
@@ -226,6 +262,55 @@ test('schon gemachte Teile ziehen beim Umwandeln nichts ab', () => {
   assert.deepEqual(gedeckt(), { 'zwiebeln|g': { habe: 60 } });
 });
 
+test('Haken aus „Kaufen <geplantes Gericht>" gelten im Plan für die Menge dieses Gerichts und überstehen Ansehen und Handeln', () => {
+  lade(gericht('a', { x: [[100, 'g', 'Zwiebeln'], [2, null, 'Aubergine'], [10, 'g', 'Salz', true], [1, 'Bund', 'Dill']] }),
+    gericht('b', { x: [[50, 'g', 'Zwiebeln'], [5, 'g', 'Salz', true]] }));
+  z.plan = ['a', 'b'].map((rid) => ({ rezept: rid, datum: null, tage: {} }));
+  z.einkauf = { a: { zukauf: {}, auswahl: { 'zwiebeln|g': false, 'aubergine|': false, 'salz|g': true, 'dill|bund': true } }, '*': { zukauf: {}, auswahl: { 'dill|bund': false } } };
+  const stand = () => ['zwiebeln|g', 'aubergine|', 'salz|g', 'dill|bund'].map((key) => offen(key));
+  assert.deepEqual(stand(), [50, 0, 10, 0], 'vor der ersten Handlung');
+  plan.waehleFuerEinkauf('b', true);
+  plan.waehleFuerEinkauf('b', true);
+  assert.deepEqual(stand(), [50, 0, 10, 0], 'nach der ersten Handlung');
+  assert.deepEqual(z.einkauf.a, { zukauf: {}, auswahl: {} });
+});
+
+test('eigener Haken gilt auch, wenn für das Gericht gerade nicht eingekauft wird', () => {
+  lade(gericht('a', { x: [[100, 'g', 'Zwiebeln']] }), gericht('b', { x: [[50, 'g', 'Zwiebeln']] }));
+  z.plan = [{ rezept: 'a', datum: tagPlus(heute(), 20), zeit: '19:00', tage: {} }, { rezept: 'b', datum: null, tage: {} }];
+  z.einkauf = { a: { zukauf: {}, auswahl: { 'zwiebeln|g': false } } };
+  g.ordneEinkauf();
+  assert.deepEqual(gedeckt(), { 'zwiebeln|g': { habe: 100 } });
+});
+
+test('„Kaufen", dann „Einplanen": Abgewähltes bleibt „habe ich", nur für die Menge dieses Rezepts', () => {
+  lade(gericht('a', { x: [[100, 'g', 'Zwiebeln'], [10, 'g', 'Salz', true], [null, null, 'Kresse']] }), gericht('b', { x: [[50, 'g', 'Zwiebeln'], [5, 'g', 'Salz', true]] }));
+  plan.inDenPlan('b');
+  g.setzeAuswahl('a', 'zwiebeln|g', false);
+  g.setzeAuswahl('a', 'salz|g', true);
+  g.setzeImWagen('a', 'kresse|', true);
+  plan.inDenPlan('a');
+  assert.deepEqual([offen('zwiebeln|g'), offen('salz|g'), zeile('kresse|').zustand], [50, 10, 'wagen']);
+  assert.deepEqual(z.einkauf.a, { zukauf: {}, auswahl: {} });
+  g.ordneEinkauf();
+  assert.deepEqual(gedeckt()['zwiebeln|g'], { habe: 100 }, 'nur einmal übernommen');
+});
+
+test('zwei Gerichte zugleich eingeplant: Jedes bringt seinen Stand mit', () => {
+  lade(gericht('a', { x: [[10, 'g', 'Salz', true]] }), gericht('b', { x: [[5, 'g', 'Salz', true]] }));
+  g.setzeAuswahl('a', 'salz|g', true);
+  g.setzeAuswahl('b', 'salz|g', true);
+  plan.setzeTermin(['a', 'b'], heute(), '19:00');
+  assert.equal(offen('salz|g'), 15);
+});
+
+test('eine verfallene eigene Liste geht nicht in den Plan über', () => {
+  lade(gericht('a', { x: [[100, 'g', 'Zwiebeln']] }));
+  z.einkauf = { a: { zukauf: {}, auswahl: {}, gedeckt: { 'zwiebel|g': { habe: 100 } }, um: Date.now() - 8 * TAG } };
+  plan.inDenPlan('a');
+  assert.equal(offen('zwiebeln|g'), 100);
+});
+
 test('die Prüfung lässt die neuen Felder durch und verwirft Unsinn darin', () => {
   const leer = { portionen: {}, plan: [], erledigt: {}, bereit: {}, kochen: {}, timer: [], sterne: {} };
   const pruefe = (einkauf) => { const x = bereinigt({ ...leer, einkauf }); return (x.stand ?? x).einkauf; };
@@ -255,4 +340,31 @@ test('alle Rezepte zusammen: je Ware genau eine Zeile, jede in einer Abteilung',
   const waren = [...kaufen, ...vorrat].map((x) => x.key.slice(0, x.key.lastIndexOf('|')));
   assert.deepEqual(waren.filter((x, i) => waren.indexOf(x) !== i), []);
   assert.equal(g.nachAbteilung([...kaufen, ...vorrat]).flatMap((a) => a.zeilen).length, waren.length);
+});
+
+test('Eier aller Rezepte: ganze Eier plus das Größere aus Eigelb und Eiweiß', () => {
+  const lies = (pfad) => JSON.parse(readFileSync(new URL(`../../${pfad}`, import.meta.url), 'utf8'));
+  const ordner = fileURLToPath(new URL('../../rezepte/', import.meta.url));
+  const rezepte = readdirSync(ordner).filter((x) => x.endsWith('.json')).map((x) => lies(`rezepte/${x}`));
+  Object.assign(daten, { rezepte, vorrat: lies('daten/vorrat.json'), umrechnung: lies('daten/umrechnung.json') });
+  const GRAMM = { Ei: 50, Eier: 50, Vollei: 50, Eigelb: 18, 'Eigelb, Größe L': 20, Eiweiß: 32 };
+  let gezaehlt = 0;
+  for (const r of rezepte) {
+    const summe = { ganz: 0, Eigelb: 0, Eiweiß: 0 };
+    const frisch = { ganz: 0, Eigelb: 0, Eiweiß: 0 };
+    for (const x of r.bausteine.filter((b) => !b.zukaufen).flatMap((b) => b.zutaten)) {
+      const [kopf, ...rest] = x.name.split(', ');
+      if (!/^(Ei|Eier|Vollei|Eigelb|Eiweiß)$/.test(kopf)) continue;
+      const stueck = x.einheit === 'g' ? x.menge / (GRAMM[x.name] ?? GRAMM[kopf]) : x.menge;
+      (rest[0] === 'sehr frisch' ? frisch : summe)[/^Eig|^Eiw/.test(kopf) ? kopf : 'ganz'] += stueck;
+    }
+    const zeilen = Object.values(einkaufsListe(r)).flat();
+    for (const [key, s] of [['ei|', summe], ['ei, sehr frisch|', frisch]]) {
+      const soll = s.ganz + Math.max(s.Eigelb, s.Eiweiß);
+      const ist = zeilen.find((x) => x.key === key);
+      assert.equal(ist?.menge, soll ? Math.max(1, Math.ceil(soll - 0.15)) : undefined, `${r.id} ${key}`);
+      if (soll) gezaehlt += 1;
+    }
+  }
+  assert.ok(gezaehlt > 20);
 });

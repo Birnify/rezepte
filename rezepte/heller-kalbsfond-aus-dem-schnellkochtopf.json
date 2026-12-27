@@ -9,7 +9,7 @@
   ],
   "portionen": 1.9,
   "zeiten": {
-    "arbeit": 45,
+    "arbeit": 55,
     "gesamt": 230,
     "amTag": 230
   },
@@ -57,7 +57,7 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 45,
+      "arbeit": 55,
       "zutaten": [
         {
           "menge": 1.2,
@@ -284,7 +284,7 @@
           "id": "s23",
           "text": "Für Saucen den entfetteten Fond auf **Stufe 6** offen auf **{1} l** einkochen (ca. **40 Minuten**).",
           "timer": 40,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nur nach Wunsch, im breiten Topf. Abschäumen, nicht salzen"
         }

@@ -9,7 +9,7 @@
   ],
   "portionen": 4,
   "zeiten": {
-    "arbeit": 20,
+    "arbeit": 45,
     "gesamt": 60,
     "amTag": 60
   },
@@ -56,7 +56,7 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 20,
+      "arbeit": 45,
       "geraete": [
         "Topf mit schwerem Boden",
         "Schneebesen",

@@ -154,10 +154,13 @@ Die Zeit ist `zeiten.amTag`. Merkmale filtern über `r.merkmale`; Regeln und Wor
 ## Einkauf
 
 - **Kaufeinheit** (`modell/posten.js`, rein): Aus einer Zutat wird ein Posten `name|einheit` in der Einheit, in der man die Ware kauft
-  („36 g Eigelb" → 2 Eier). Regeln und Gewichte stehen in `daten/umrechnung.json`. Gerundet wird nur für die Anzeige (`angabe`).
+  („36 g Eigelb" → 2 Eier). Regeln und Gewichte stehen in `daten/umrechnung.json`. Gerechnet wird genau; was man kauft, rundet `ganze`
+  (Gezähltes ganz, g und ml glatt nach oben). Mengen einer Ware nur mit `addiere` zusammenzählen: Eigelb und Eiweiß (`teilVon`) stecken im
+  selben Ei, es zählt das Größere von beiden.
 - **Bedarf** (`modell/einkauf.js`): `bedarfVon(rezepte)` zählt genau; `einkaufsListe` macht daraus Zeilen ohne Stand.
 - **Was schon da ist** (`modell/gedeckt.js`): „habe ich" und „im Wagen" als Mengen je Posten; offen ist der Rest. Alle Gerichte im Plan
   teilen sich die Liste `*`, auch „Kaufen <Gericht>" zeigt sie. Nur ein Rezept außerhalb des Plans hat eine eigene, sie verfällt nach 7 Tagen.
+  Kommt es in den Plan, geht ihr Stand für seine Menge in `*` über (`uebernimm`).
   Die Ansicht liest `einkaufsBild(liste)`, geändert wird mit `setzeAuswahl` und `setzeImWagen`; `offeneZeilen` geht an die Dienste.
 - **Zwei Ansichten** (`ansichten/einkauf.js`): „Bestellen" und „Im Laden" (`teile/ladenliste.js`, Regeln in `modell/laden.js`). Ein Tipp im Laden
   ändert den Stand sofort; die Zeile rückt 1 s nach dem letzten Tipp. Bis dahin merkt sich `halt` ihren Platz (flüchtig). Nach dem Rücken ruhen

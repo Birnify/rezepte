@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { pruefe, pruefeRezept, reineWartezeit, WURZEL } from '../../werkzeug/pruefen.mjs';
+import { nenntEndmenge, pruefe, pruefeRezept, reineWartezeit, WURZEL } from '../../werkzeug/pruefen.mjs';
 import { vergibIds, TABELLE, ZAEHLER } from '../../werkzeug/schritt-ids.mjs';
 
 const NAME = 'eigelb-raviolo.json';
@@ -144,6 +144,12 @@ test('Jeder Eintrag der eingefrorenen Tabelle nennt einen Schritt, den es gibt o
     assert.equal(new Set(liste).size, liste.length, d);
     assert.ok(liste.every((x) => /^[a-z0-9-]+\/s\d{2,}$/.test(x)), d);
   }
+});
+
+test('Einkochen auf eine genannte Menge braucht kein eigenes Fertig-Zeichen, Einkochen nach Zeit schon', () => {
+  assert.ok(nenntEndmenge('Auf **Stufe 7** in ca. **30 Minuten** auf ca. **{120} ml** einkochen.'));
+  assert.ok(!nenntEndmenge('Auf **Stufe 7** ca. **30 Minuten** einkochen.'));
+  assert.ok(!nenntEndmenge('**120 ml** Wein zugeben und **30 Minuten** einkochen.'));
 });
 
 test('„frei" ohne Fertig-Zeichen: nur wo es etwas zu prüfen gibt', () => {

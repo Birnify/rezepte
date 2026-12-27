@@ -36,6 +36,8 @@ export function reineWartezeit(text) {
   // „auf Stufe 4 ziehen" ist Garen. Eine Stufe gehört nur zum Druckhalten („auf Ring 2") und zum Aufkochen.
   return !/stufe\s*\d/i.test(text) || /ring \d|aufkochen|zum kochen bringen/i.test(text);
 }
+/** Einkochen auf eine genannte Menge („auf ca. **{120} ml** einkochen"): Die Menge ist das Fertig-Zeichen. */
+export const nenntEndmenge = (text) => /auf (ca\. )?\*\*\{?=?\d[\d.,]*\}? (ml|l)\*\* einkochen/i.test(text);
 
 function pruefeBild(pfad, wo, fehler) {
   if (pfad === null) return;
@@ -191,7 +193,7 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
       if (s.frei !== undefined && typeof s.frei !== 'boolean') fehler.push(`${swo}: „frei" muss true oder false sein.`);
       if (s.frei !== undefined && !hatTimer) fehler.push(`${swo}: „frei" steht nur an Schritten mit Timer.`);
       if (s.frei === undefined && hatTimer) fehler.push(`${swo}: Timer ohne „frei".`);
-      if (s.frei === true && !istText(s.hinweis) && !istText(s.fertig) && !reineWartezeit(s.text)) warnungen.push(`${swo}: „frei" ohne Fertig-Zeichen in „fertig".`);
+      if (s.frei === true && !istText(s.hinweis) && !istText(s.fertig) && !reineWartezeit(s.text) && !nenntEndmenge(s.text)) warnungen.push(`${swo}: „frei" ohne Fertig-Zeichen in „fertig".`);
       if (s.waehrend !== null) {
         const ziel = typeof s.waehrend === 'string' ? fruehere.get(s.waehrend) : undefined;
         if (!ziel) fehler.push(`${swo}: „waehrend" muss null sein oder einen früheren Schritt als „teil/schritt" nennen.`);

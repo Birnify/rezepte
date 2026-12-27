@@ -4,7 +4,7 @@ import { z, speichern } from './stand.js';
 import { beugeName } from './beugung.js';
 import { daten, faktor, erledigt } from './rezepte.js';
 import { wartet } from './lebenslauf.js';
-import { angabe, gebeugt, grundMenge, kaufPosten, postenVon, runde } from './posten.js';
+import { addiere, angabe, gebeugt, grundMenge, kaufPosten, postenVon, runde } from './posten.js';
 
 // Einkaufsentscheidungen je Liste (Rezept-ID oder '*' für den ganzen Plan). Lesen legt nichts an.
 export const eintragFuer = (rid) => (z.einkauf[rid] ||= { zukauf: {}, auswahl: {} });
@@ -32,14 +32,15 @@ export function istVorrat(zutat) {
 }
 
 /** Einen Posten in seine Zeile zählen und festhalten, woher er kommt. */
-function zaehle(zeilen, { key, name, einheit, menge, anders = false }, woher) {
+function zaehle(zeilen, posten, woher) {
+  const { key, name, einheit, anders = false } = posten;
   let zeile = zeilen.get(key);
   if (!zeile) zeilen.set(key, (zeile = { key, name, einheit, menge: null, anders: false, teile: [] }));
   zeile.anders ||= anders;
-  if (menge != null) zeile.menge = (zeile.menge || 0) + menge;
-  const teil = zeile.teile.find((x) => x.woher === woher);
-  if (!teil) zeile.teile.push({ menge, einheit, woher });
-  else if (menge != null) teil.menge = (teil.menge || 0) + menge;
+  addiere(zeile, posten);
+  let herkunft = zeile.teile.find((x) => x.woher === woher);
+  if (!herkunft) zeile.teile.push((herkunft = { menge: null, einheit, woher }));
+  addiere(herkunft, posten);
   return zeile;
 }
 /** So, wie das Rezept sie nennt. */
@@ -80,17 +81,23 @@ function beugeZeile(zeile) {
 export function teilPosten(r, b) {
   const f = faktor(r);
   if (wirdGekauft(r, b)) return [{ ...kaufPosten(b.zukaufen, f), zutat: b.zukaufen, vorrat: false }];
-  return b.zutaten.map((zutat) => ({ ...kaufPosten(zutat, f), zutat, vorrat: istVorrat(zutat) }));
+  return b.zutaten.map((zutat) => {
+    const posten = kaufPosten(zutat, f);
+    const vorrat = istVorrat(zutat);
+    // „Muskat", nicht „1 Prise Muskat": Nachzusehen ist nur, ob er da ist.
+    return { ...posten, ...(vorrat && posten.einheit === 'Prise' && { menge: null }), zutat, vorrat };
+  });
 }
 
 /**
  * Der genaue Bedarf dieser Rezepte ohne gemachte Teile: Schlüssel → { key, name, einheit, menge, anders, vorrat, teile }. Mengen sind
- * nicht gerundet. `vorrat`: Niemand braucht die Ware als etwas, das man eigens kauft.
+ * nicht gerundet. `vorrat`: Niemand braucht die Ware als etwas, das man eigens kauft. `trotzdem`: gemachte Teile, die mitzählen
+ * ('rezept/teil').
  */
-export function bedarfVon(rezepte) {
+export function bedarfVon(rezepte, trotzdem = new Set()) {
   const zeilen = new Map();
   for (const r of rezepte) for (const b of r.bausteine) {
-    if (schonGemacht(r, b)) continue;
+    if (schonGemacht(r, b) && !trotzdem.has(`${r.id}/${b.id}`)) continue;
     for (const posten of teilPosten(r, b)) {
       // Bei mehreren Gerichten steht je Gericht eine Herkunft, sonst je Baustein.
       const zeile = zaehle(zeilen, posten, rezepte.length > 1 ? kurz(r) : b.name);

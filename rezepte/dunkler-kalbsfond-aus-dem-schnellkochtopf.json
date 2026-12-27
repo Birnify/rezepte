@@ -351,7 +351,7 @@
           "id": "s29",
           "text": "Für Kalbsjus im breiten Topf auf **Stufe 6** offen auf **{500} ml** einkochen (ca. **60 Minuten**).",
           "timer": 60,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nur bei Bedarf. Dabei abschäumen, nicht salzen",
           "fertig": "der Jus den Löffelrücken überzieht"

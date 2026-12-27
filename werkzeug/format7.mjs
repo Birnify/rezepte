@@ -374,15 +374,19 @@ export function pruefeUmrechnung(umrechnung) {
   return Object.entries(umrechnung).flatMap(([name, x]) => {
     const falsch = [];
     if (!/^\p{Lu}/u.test(name)) falsch.push(`„${name}" muss groß beginnen`);
-    if (!istObjekt(x) || (x.gramm === undefined ? !x.kauf : !istObjekt(x.gramm) || !Object.keys(x.gramm).length)) return [...falsch, `„${name}" braucht „kauf" oder „gramm" mit mindestens einer Einheit`];
-    for (const k of Object.keys(x)) if (!['gramm', 'einheit', 'kauf'].includes(k)) falsch.push(`„${name}": Feld „${k}" ist unbekannt`);
+    if (!istObjekt(x) || (x.gramm === undefined ? !(x.kauf || x.teilVon) : !istObjekt(x.gramm) || !Object.keys(x.gramm).length)) return [...falsch, `„${name}" braucht „kauf", „teilVon" oder „gramm" mit mindestens einer Einheit`];
+    for (const k of Object.keys(x)) if (!['gramm', 'einheit', 'kauf', 'teilVon', 'ohneMenge'].includes(k)) falsch.push(`„${name}": Feld „${k}" ist unbekannt`);
     for (const [e, g] of Object.entries(x.gramm ?? {})) {
       if (!einheiten.includes(e)) falsch.push(`„${name}": Einheit „${e}" ist unbekannt (erlaubt: ${einheiten.join(', ')})`);
       if (!(typeof g === 'number' && Number.isFinite(g) && g > 0)) falsch.push(`„${name}": Gramm je ${e} muss eine Zahl größer 0 sein`);
     }
     if (x.einheit !== undefined && !(x.einheit === 'g' || x.gramm?.[x.einheit] || (x.gramm?.ml && ['EL', 'TL'].includes(x.einheit)))) falsch.push(`„${name}": für die Einheit „${x.einheit}" fehlt das Gewicht`);
-    if (x.kauf !== undefined && (x.einheit !== undefined || umrechnung[x.kauf]?.kauf)) falsch.push(`„${name}": „kauf" steht ohne „einheit" und nennt die Ware selbst, nicht noch einen Umweg`);
-    if (x.kauf !== undefined && !(istText(x.kauf) && /^\p{Lu}/u.test(x.kauf))) falsch.push(`„${name}": „kauf" nennt die Ware, die man kauft, groß geschrieben`);
+    if (x.kauf !== undefined && x.teilVon !== undefined) falsch.push(`„${name}": entweder „kauf" oder „teilVon"`);
+    for (const k of ['kauf', 'teilVon'].filter((f) => x[f] !== undefined)) {
+      if (x.einheit !== undefined || umrechnung[x[k]]?.kauf || umrechnung[x[k]]?.teilVon) falsch.push(`„${name}": „${k}" steht ohne „einheit" und nennt die Ware selbst, nicht noch einen Umweg`);
+      if (!(istText(x[k]) && /^\p{Lu}/u.test(x[k]))) falsch.push(`„${name}": „${k}" nennt die Ware, die man kauft, groß geschrieben`);
+    }
+    if (x.ohneMenge !== undefined && !(Array.isArray(x.ohneMenge) && x.ohneMenge.length && x.ohneMenge.every((e) => einheiten.includes(e)))) falsch.push(`„${name}": „ohneMenge" ist eine Liste von Einheiten`);
     return falsch;
   });
 }

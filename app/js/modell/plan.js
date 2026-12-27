@@ -55,7 +55,7 @@ export const tagVon = (t, b) => t.tage?.[b.id] || vorschlagTag(t, b);
 /** Bausteine, die selbst gemacht werden. */
 export const geplant = (r) => r.bausteine.filter((b) => !wirdGekauft(r, b));
 
-/** Ein neuer Durchgang: Häkchen, Bereitstellen und Einkaufsauswahl beginnen von vorn; ein laufendes Kochen bleibt. */
+/** Ein neuer Durchgang: Häkchen und Bereitstellen beginnen von vorn; ein laufendes Kochen bleibt, ebenso, was in „Kaufen" abgewählt ist. */
 function neuBeginnen(rid) {
   delete z.erledigt[rid];
   delete z.bereit[rid];
@@ -64,7 +64,6 @@ function neuBeginnen(rid) {
     if (rezept(rid)) setzeTeile(id, rezept(rid), []);
     if (!rezept(rid) || !s.teile.length) delete z.kochen[id];
   }
-  leereAuswahl(rid);
 }
 
 function eintragOderNeu(rid) {

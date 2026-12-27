@@ -481,7 +481,7 @@
           "id": "s06",
           "text": "Auf **Stufe 6** ca. **45 Minuten** einkochen und laufend abschöpfen, ggf. Demi-Glace zugeben.",
           "timer": 45,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Erst dann abschmecken.",
           "fertig": "die Jus den Löffelrücken überzieht (auf ca. ein Viertel eingekocht)"

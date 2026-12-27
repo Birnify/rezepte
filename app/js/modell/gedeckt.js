@@ -10,14 +10,15 @@
 //   auswahl  { Schlüssel: true | false }   Eingang: Haken einer Fassung vor Stufe 11, auch aus einer Sicherung, einem Link oder einem
 //            alten Fenster. `ordneEinkauf` macht daraus Gedecktes und leert ihn. Das Feld muss bleiben, alte Fassungen verlangen es.
 // Ein Gericht im Plan hat keine eigene Liste: „Kaufen <Gericht>" zeigt den Stand des Plans, beschränkt auf seine Zutaten; braucht ein
-// anderes Gericht dieselbe Ware, steht die Menge für beide da. So heißt ein Haken dort dasselbe wie in der ganzen Liste.
+// anderes Gericht dieselbe Ware, steht die Menge für beide da. So heißt ein Haken dort dasselbe wie in der ganzen Liste. Kommt ein
+// Rezept in den Plan, geht der Stand seiner eigenen Liste in den des Plans über, auch Haken einer alten Fassung, aber nur für seine Menge.
 //
 // Geändert wird Gedecktes nur von `setzeAuswahl`, `setzeImWagen` und `ordneEinkauf`; das läuft vor jedem Speichern, also in der
 // Handlung, die den Bedarf ändert. Lesen rechnet dasselbe aus, ohne etwas zu ändern.
 import { z, speichern, vorJedemSpeichern } from './stand.js';
 import { daten, rezept } from './rezepte.js';
 import { beugeName } from './beugung.js';
-import { alsPosten, angabe, fehlt, ganze, grundMenge, heutigerPosten, postenVon, runde } from './posten.js';
+import { addiere, alsPosten, angabe, fehlt, ganze, grundMenge, heutigerPosten, postenVon, runde } from './posten.js';
 import { alsZeile, bedarfVon, eintragFuer, einkaufsWahl, schonGemacht, teilPosten, wirdEingekauft } from './einkauf.js';
 
 export const PLAN_LISTE = '*';
@@ -36,22 +37,18 @@ const rezepteVon = (ort) => (ort === PLAN_LISTE ? eintraege().map((e) => rezept(
 
 // ---------- Ordnen: den gespeicherten Stand an den heutigen Bedarf anpassen ----------
 
-/** Was der Teil braucht, zusammengezählt je Posten: [[key, menge]]. */
-function teilBedarf(r, b) {
-  const mengen = new Map();
-  for (const { key, menge } of teilPosten(r, b)) mengen.set(key, menge == null ? mengen.get(key) ?? null : (mengen.get(key) ?? 0) + menge);
-  return [...mengen];
-}
-
-/** Der Teil ist gemacht: Das Gedeckte sinkt um genau seine Menge. Liefert, was er genommen hat. */
-function verbrauche(gedeckt, r, b) {
+/**
+ * Der Teil ist gemacht: Das Gedeckte sinkt um so viel, wie der Bedarf ohne ihn sinkt (`vorher`, `nachher`). Das ist seine Menge, nur bei
+ * Eigelb und Eiweiß weniger, wenn ein anderer Teil den Rest des Eis noch braucht. Liefert, was er genommen hat.
+ */
+function verbrauche(gedeckt, keys, vorher, nachher) {
   const genommen = {};
-  for (const [key, menge] of teilBedarf(r, b)) {
+  for (const key of keys) {
     const s = gedeckt[key];
     if (!s) continue;
     const nahm = {};
     if (s.will) nahm.will = true;
-    let rest = menge ?? 0;
+    let rest = runde(zahl(vorher.get(key)?.menge) - zahl(nachher.get(key)?.menge), 6);
     for (const feld of FELDER) {
       // Ohne Menge heißt es nur ja oder nein; ob die Zeile noch gebraucht wird, entscheidet der Bedarf.
       if (s[feld] === true) { nahm[feld] = true; continue; }
@@ -74,32 +71,46 @@ function gibZurueck(gedeckt, genommen) {
   }
 }
 
-/** Haken einer alten Fassung: Ein Schlüssel nannte den Namen im Rezept und dessen Einheit. */
-function ausHaken(gedeckt, haken, rezepte, zaehlt) {
+/** Haken unter ihrem heutigen Schlüssel. */
+function nachPosten(haken) {
   const alt = {};
-  for (const [key, an] of Object.entries(haken)) if (alsPosten(key) === key || !Object.hasOwn(haken, alsPosten(key))) alt[alsPosten(key)] = an;
+  for (const [key, an] of Object.entries(haken ?? {})) if (alsPosten(key) === key || !Object.hasOwn(haken, alsPosten(key))) alt[alsPosten(key)] = an;
+  return alt;
+}
+/**
+ * Haken einer alten Fassung: Ein Schlüssel nannte den Namen im Rezept und dessen Einheit. `eigene`: { Rezept: Haken } aus „Kaufen
+ * <Gericht>"; sie gelten nur für die Mengen dieses Rezepts, und nur, wo sie von der Voreinstellung abweichen, dann aber immer.
+ */
+function ausHaken(gedeckt, haken, eigene, rezepte, zaehlt) {
+  const alt = nachPosten(haken);
+  const seine = Object.fromEntries(Object.entries(eigene).map(([rid, x]) => [rid, nachPosten(x)]));
   const zeilen = new Map(); // Posten → was die alten Zeilen dazu sagten
   for (const r of rezepte) for (const b of r.bausteine) {
     if (schonGemacht(r, b)) continue;
-    for (const { key, menge, zutat, vorrat } of teilPosten(r, b)) {
-      if (!zeilen.has(key)) zeilen.set(key, { vorrat: true, ja: false, nein: false, da: 0, daOhneZahl: false, uebrig: 0 });
+    for (const posten of teilPosten(r, b)) {
+      const { key, menge, zutat, vorrat } = posten;
+      if (!zeilen.has(key)) zeilen.set(key, { vorrat: true, ja: false, nein: false, daOhneZahl: false, alle: { menge: 0 }, ohneDa: { menge: 0 }, nurJa: { menge: 0 } });
       const zeile = zeilen.get(key);
       const name = daten.alteNamen[`${r.id}/${b.id}`]?.[zutat.name] ?? zutat.name;
-      const an = alt[postenVon(name, grundMenge(zutat, 1).einheit)];
+      const alterKey = postenVon(name, grundMenge(zutat, 1).einheit);
+      const eigen = seine[r.id]?.[alterKey] === vorrat;
+      const an = eigen ? vorrat : alt[alterKey];
       zeile.vorrat &&= vorrat;
       if (an === true) zeile.ja = true;
-      else {
-        if (an === false) zeile.nein = true;
-        if (zaehlt(r) && (an === false || vorrat)) zeile[an === false ? 'da' : 'uebrig'] += menge ?? 0;
-        if (zaehlt(r) && an === false && menge == null) zeile.daOhneZahl = true;
-      }
+      if (an === false) zeile.nein = true;
+      if (!zaehlt(r) && !eigen) continue;
+      addiere(zeile.alle, posten);
+      if (an !== false) addiere(zeile.ohneDa, posten);
+      else if (menge == null) zeile.daOhneZahl = true;
+      if (an === true) addiere(zeile.nurJa, posten);
     }
   }
-  for (const [key, { vorrat, ja, nein, da, daOhneZahl, uebrig }] of zeilen) {
+  for (const [key, { vorrat, ja, nein, daOhneZahl, alle, ohneDa, nurJa }] of zeilen) {
     if (!ja && !nein) continue;
     const s = gedeckt[key] ?? {};
+    const da = runde(alle.menge - ohneDa.menge, 3);
     // Eine Zeile aus dem Vorrat bleibt nur so weit auf der Liste, wie sie es war: Der Rest gilt als vorhanden.
-    if (vorrat) gedeckt[key] = ja ? { ...s, will: true, habe: da + uebrig } : {};
+    if (vorrat) gedeckt[key] = ja ? { ...s, will: true, habe: runde(alle.menge - nurJa.menge, 3) } : {};
     else if (nein) gedeckt[key] = { ...s, habe: Math.max(zahl(s.habe), da) || daOhneZahl };
     else delete s.habe;
   }
@@ -125,6 +136,27 @@ function begrenze(gedeckt, bedarf) {
   }
 }
 
+/**
+ * Das Rezept ist in den Plan gekommen: Was in seiner eigenen Liste da war, ist es auch dort, höchstens so viel, wie es selbst braucht.
+ * `bedarf`: der Gerichte, die schon übernommen sind, mit diesem.
+ */
+function uebernimm(gedeckt, bedarf, r, eigene) {
+  const seiner = bedarfVon([r]);
+  const seine = inHeutigenPosten(eigene, seiner);
+  begrenze(seine, seiner);
+  for (const [key, neu] of Object.entries(seine)) {
+    const zeile = bedarf.get(key);
+    const s = (gedeckt[key] ??= {});
+    // Nur dieses Gericht wollte es aus dem Vorrat auf der Liste: Was die anderen davon brauchen, ist daheim.
+    if (zeile.vorrat && !s.will && !s.wagen) s.habe = runde(zahl(zeile.menge) - zahl(seiner.get(key).menge), 3);
+    if (neu.will) s.will = true;
+    for (const feld of FELDER.filter((f) => neu[f])) {
+      if (neu[feld] !== true) s[feld] = runde(zahl(s[feld]) + neu[feld], 3);
+      else if (!s[feld]) s[feld] = true;
+    }
+  }
+}
+
 /** Ein gespeicherter Posten, der seither anders heißt oder in einer anderen Einheit gekauft wird, zieht um. */
 function inHeutigenPosten(gedeckt, bedarf) {
   const neu = {};
@@ -147,20 +179,42 @@ function geordnet(ort, jetzt) {
   const rezepte = rezepteVon(ort);
   // Eine alte Fassung führt den Plan bei einem einzigen Gericht unter dessen Namen.
   const haken = (ort === PLAN_LISTE && rezepte.length === 1 ? z.einkauf[rezepte[0].id] : e)?.auswahl;
-  if (leer(e?.gedeckt) && leer(e?.gekocht) && leer(haken)) return null;
-  if (ort !== PLAN_LISTE && leer(haken) && jetzt - (e.um ?? jetzt) > VERFALL) return null;
+  const verfallen = (x) => jetzt - (x?.um ?? jetzt) > VERFALL;
+  const eigene = ort === PLAN_LISTE ? rezepte.filter((r) => z.einkauf[r.id]) : [];
+  const eigeneHaken = rezepte.length > 1 ? Object.fromEntries(eigene.map((r) => [r.id, z.einkauf[r.id].auswahl]).filter(([, x]) => !leer(x))) : {};
+  const mitgebracht = eigene.filter((r) => !leer(z.einkauf[r.id].gedeckt) && !verfallen(z.einkauf[r.id]));
+  if (leer(e?.gedeckt) && leer(e?.gekocht) && leer(haken) && leer(eigeneHaken) && !mitgebracht.length) return null;
+  if (ort !== PLAN_LISTE && leer(haken) && verfallen(e)) return null;
 
   const bedarf = bedarfVon(rezepte);
   const gedeckt = inHeutigenPosten(e?.gedeckt, bedarf);
   const gekocht = {};
   const vorher = e?.gekocht;
+  const eben = new Set();
   for (const r of rezepte) for (const b of r.bausteine) {
     const teil = `${r.id}/${b.id}`;
     // Ohne `gekocht` beginnt die Liste erst: Was schon gemacht ist, stand nie darauf.
-    if (schonGemacht(r, b)) gekocht[teil] = vorher ? vorher[teil] ?? verbrauche(gedeckt, r, b) : {};
-    else if (vorher?.[teil]) gibZurueck(gedeckt, vorher[teil]);
+    if (schonGemacht(r, b)) {
+      gekocht[teil] = vorher?.[teil] ?? {};
+      if (vorher && !vorher[teil]) eben.add(teil);
+    } else if (vorher?.[teil]) gibZurueck(gedeckt, vorher[teil]);
   }
-  if (!leer(haken)) ausHaken(gedeckt, haken, rezepte, (r) => ort !== PLAN_LISTE || eintraege().some((x) => x.rezept === r.id && (wirdEingekauft(x) || x.einkauf !== undefined)));
+  if (eben.size) {
+    let mit = bedarfVon(rezepte, eben);
+    for (const r of rezepte) for (const b of r.bausteine) {
+      const teil = `${r.id}/${b.id}`;
+      if (!eben.delete(teil)) continue;
+      const ohne = bedarfVon(rezepte, eben);
+      gekocht[teil] = verbrauche(gedeckt, new Set(teilPosten(r, b).map((x) => x.key)), mit, ohne);
+      mit = ohne;
+    }
+  }
+  const drin = rezepte.filter((r) => !mitgebracht.includes(r));
+  for (const r of mitgebracht) {
+    drin.push(r);
+    uebernimm(gedeckt, bedarfVon(drin), r, z.einkauf[r.id].gedeckt);
+  }
+  if (!leer(haken) || !leer(eigeneHaken)) ausHaken(gedeckt, haken, eigeneHaken, rezepte, (r) => ort !== PLAN_LISTE || eintraege().some((x) => x.rezept === r.id && (wirdEingekauft(x) || x.einkauf !== undefined)));
   begrenze(gedeckt, bedarf);
   return leer(gedeckt) && Object.values(gekocht).every(leer) ? null : { gedeckt, gekocht };
 }
