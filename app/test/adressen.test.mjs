@@ -15,8 +15,8 @@ test('jede Adresse hat die gewohnte Form', () => {
   assert.equal(adresse.einkauf('huhn'), '#/einkauf/huhn');
   assert.equal(adresse.bereit('huhn'), '#/bereit/huhn');
   assert.equal(adresse.bereit('huhn', 'jus'), '#/bereit/huhn/jus');
-  assert.equal(adresse.kochen('huhn', 'jus,teig'), '#/kochen/huhn/jus,teig');
-  assert.equal(adresse.kochen('huhn', ['jus', 'teig']), '#/kochen/huhn/jus,teig');
+  assert.equal(adresse.bereit('huhn', ['jus', 'teig']), '#/bereit/huhn/jus,teig');
+  assert.equal(adresse.kochen('huhn~k3x1'), '#/kochen/huhn~k3x1');
   assert.equal(adresse.teilen('huhn'), 'r/huhn/');
   assert.equal(adresse.teilen('huhn', 'jus & co'), 'r/huhn/?teil=jus%20%26%20co');
 });
@@ -24,7 +24,7 @@ test('jede Adresse hat die gewohnte Form', () => {
 test('hin und zurück, auch mit Zeichen, die kodiert werden müssen', () => {
   const rid = 'soße & brot/1';
   assert.deepEqual(adressTeile(adresse.baustein(rid, '100%')), ['rezept', rid, '100%']);
-  assert.deepEqual(lies(adresse.kochen(rid, ['ä b', 'c'])), { seite: 'kochen', rid, rest: 'ä b,c' });
+  assert.deepEqual(lies(adresse.bereit(rid, ['ä b', 'c'])), { seite: 'bereit', rid, rest: 'ä b,c' });
   assert.deepEqual(adressTeile('#/rezept/%E0%A4'), ['rezept', '%E0%A4'], 'Unlesbares bleibt stehen');
 });
 

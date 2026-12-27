@@ -125,60 +125,71 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**50 g** der Brötchenwürfel abnehmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**15 g** Butter in einer Pfanne auf **Stufe 5** aufschäumen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Die **50 g** Würfel darin **3–4 Minuten** rundum goldbraun rösten.",
           "timer": 3,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit den übrigen **150 g** Würfeln in eine große Schüssel geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Restliche **20 g** Butter in derselben Pfanne auf **Stufe 4** schmelzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Zwiebel darin **4–5 Minuten** glasig und weich dünsten, ohne Farbe.",
           "timer": 4,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "**170 ml** Milch angießen und auf **Stufe 5** lauwarm werden lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "ca. 40 °C, dann vom Herd ziehen"
         },
         {
+          "id": "s08",
           "text": "Eier mit **4 g** Salz, Muskat und etwas weißem Pfeffer verquirlen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Zwiebelmilch, Eier und **10 g** Petersilie über die Brotwürfel geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Mit den Händen locker untermischen, bis alles gleichmäßig feucht ist.",
           "timer": null,
           "waehrend": null,
           "hinweis": "nicht kneten, Würfel erkennbar lassen"
         },
         {
+          "id": "s11",
           "text": "Masse leicht andrücken und abgedeckt **30 Minuten** durchziehen lassen.",
           "timer": 30,
           "frei": true,
@@ -186,59 +197,70 @@
           "hinweis": "Fertig, wenn die Masse feucht ist und keine Milch am Schüsselboden steht."
         },
         {
+          "id": "s12",
           "text": "Fertig: feucht, hält beim Drücken, keine Milch am Schüsselboden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "**3 l** Wasser im breiten Topf auf **Stufe 9** aufkochen.",
           "timer": null,
-          "waehrend": 10
+          "waehrend": "knoedel/s11"
         },
         {
+          "id": "s14",
           "text": "**30 g** Salz darin lösen, auf **Stufe 4** zurückschalten und nur sieden lassen.",
           "timer": null,
-          "waehrend": 10,
+          "waehrend": "knoedel/s11",
           "hinweis": "Nicht sprudeln: ca. 90–95 °C, einzelne Bläschen"
         },
         {
+          "id": "s15",
           "text": "Mit nassen Händen einen walnussgroßen Probeknödel formen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "Probeknödel **5 Minuten** im siedenden Wasser garen.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s17",
           "text": "Franst er aus: **1–2 EL** Brösel untermischen, **5 Minuten** quellen lassen.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "Ist er hart und kompakt, **1–2 EL** Milch untermischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s19",
           "text": "Die Masse in **4 Portionen** von je ca. **135 g** teilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s20",
           "text": "Mit nassen Händen Knödel formen und kräftig zusammendrücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s21",
           "text": "Zwischen den Handflächen rund drehen, bis keine Risse mehr bleiben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s22",
           "text": "Knödel ins Wasser geben, offen **18–20 Minuten** auf **Stufe 4** ziehen, nach halber Zeit wenden.",
           "timer": 18,
           "frei": false,
@@ -246,17 +268,20 @@
           "hinweis": "Sinken erst ab, steigen dann auf. Vorsichtig wenden"
         },
         {
+          "id": "s23",
           "text": "Gar: Sie drehen sich beim Anheben leicht, innen locker, nicht teigig.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Kerntemperatur ca. 85 °C"
         },
         {
+          "id": "s24",
           "text": "Mit der Schaumkelle herausheben und auf einem Tuch kurz abtropfen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s25",
           "text": "Sofort servieren.",
           "timer": null,
           "waehrend": null

@@ -146,37 +146,44 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ofen auf **220 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**1,2 kg** Kalbsknochen und **400 g** Kalbsfuß im Bräter mit **15 ml** Öl wenden und in einer Lage verteilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "**30 Minuten** rösten und nach **15 Minuten** einmal wenden.",
           "timer": 30,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Zwiebeln, **100 g** Karotten und **80 g** Knollensellerie grob würfeln.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": null
         },
         {
+          "id": "s05",
           "text": "**2 Zehen** Knoblauch andrücken und **2,2 l** kaltes Wasser abmessen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Zwiebeln, Karotten und Sellerie zu den Knochen geben und durchmischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Weitere **15 Minuten** rösten.",
           "timer": 15,
           "frei": false,
@@ -184,21 +191,25 @@
           "hinweis": "Alles tiefbraun, aber nirgends schwarz"
         },
         {
+          "id": "s08",
           "text": "Knochen und Kalbsfuß mit einer Zange in den Schnellkochtopf umfüllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Das Fett aus dem Bräter bis auf einen dünnen Film abgießen, das Gemüse bleibt im Bräter.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Den Bräter auf das Kochfeld stellen und **30 g** Tomatenmark unter das Gemüse rühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "**2–3 Minuten** auf **Stufe 6** rösten.",
           "timer": 2,
           "frei": false,
@@ -206,49 +217,58 @@
           "hinweis": "dunkelrot und setzt am Boden an"
         },
         {
+          "id": "s12",
           "text": "Mit **150 ml** Weißwein in zwei Portionen ablöschen, jedes Mal fast ganz einkochen (zusammen ca. **5 Minuten**).",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "**300 ml** vom Wasser angießen und den Bratensatz mit dem Holzspatel vollständig lösen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Alles in den Schnellkochtopf gießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Die restlichen **1,9 l** Wasser zugeben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Höchstens Zwei-Drittel-Marke (4 l)"
         },
         {
+          "id": "s16",
           "text": "Offen auf **Stufe 8** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s17",
           "text": "**5 Minuten** Schaum und Fett abschöpfen.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "Knoblauch, Lorbeerblatt und **8** schwarze Pfefferkörner zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s19",
           "text": "**4 Zweige** Thymian und **6** Petersilienstiele zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s20",
           "text": "Deckel schließen, auf **Stufe 9** bis **Ring 2** ankochen, dann **2 Stunden** auf **Stufe 5** halten.",
           "timer": 120,
           "frei": true,
@@ -256,6 +276,7 @@
           "hinweis": "Dabei auf Ring 2 halten. Achtung: Topf steht unter Druck"
         },
         {
+          "id": "s21",
           "text": "Herd ausschalten und den Druck in etwa **25 Minuten** von selbst abbauen lassen.",
           "timer": 25,
           "frei": true,
@@ -263,16 +284,19 @@
           "hinweis": "Nicht abdampfen"
         },
         {
+          "id": "s22",
           "text": "Ein feines Sieb mit einem feuchten Passiertuch auslegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s23",
           "text": "Die groben Knochen mit einer Schaumkelle herausheben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s24",
           "text": "Den Fond mit einer Kelle durch das Tuch schöpfen und ca. **10 Minuten** ablaufen lassen.",
           "timer": 10,
           "frei": true,
@@ -280,11 +304,13 @@
           "hinweis": "Nicht ausdrücken, sonst wird er trüb"
         },
         {
+          "id": "s25",
           "text": "Den Fond in Portionen in die Fetttrennkanne füllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s26",
           "text": "**5–10 Minuten** absetzen lassen und fettfrei abgießen.",
           "timer": 5,
           "frei": true,
@@ -292,16 +318,19 @@
           "hinweis": "Oder kalt: Fettschicht abheben"
         },
         {
+          "id": "s27",
           "text": "Alternativ im Eiswasserbad abkühlen, über Nacht kalt stellen und die feste Fettschicht abheben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s28",
           "text": "Die Menge messen: Für die Demi-Glace werden **2 l** gebraucht, sonst mit Wasser auffüllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s29",
           "text": "Für Kalbsjus im breiten Topf auf **Stufe 6** offen auf **500 ml** einkochen (ca. **60 Minuten**).",
           "timer": 60,
           "frei": false,

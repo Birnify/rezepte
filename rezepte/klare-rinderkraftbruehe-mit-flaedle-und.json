@@ -141,28 +141,33 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Hackfleisch, Karotten, Lauch, Sellerie und Tomaten im Topf mischen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Hoch und schmal, ca. 3 l"
         },
         {
+          "id": "s02",
           "text": "Eiweiß mit einer Gabel kurz anschlagen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit Eiswürfeln, Gewürzen und Petersilie gründlich unters Fleisch rühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**1 l** kalten Rinderfond angießen und alles gut verrühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Kalt, sonst gerinnt das Eiweiß zu früh"
         },
         {
+          "id": "s05",
           "text": "**15–20 Minuten** auf **Stufe 5** erhitzen, langsam rühren; ab ca. **65 °C** nicht mehr rühren.",
           "timer": 15,
           "frei": false,
@@ -170,16 +175,19 @@
           "hinweis": "Holzspatel über den Boden. Schluss, wenn graue Flocken aufsteigen"
         },
         {
+          "id": "s06",
           "text": "Weiter erhitzen, bis der Fleischkuchen schließt und Brühe durchbricht, sofort auf **Stufe 3**.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit der Kelle an der Durchbruchstelle ein Loch von ca. **4 cm** öffnen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "**45 Minuten** offen auf **Stufe 3** ziehen lassen, nicht rühren.",
           "timer": 45,
           "frei": true,
@@ -187,17 +195,20 @@
           "hinweis": "Nur leise wallen, nie sprudeln"
         },
         {
+          "id": "s09",
           "text": "Feines Sieb mit feuchtem Passiertuch auf einen sauberen Topf setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Brühe vorsichtig durch das Loch schöpfen und durchlaufen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht drücken; ca. 750 ml, glasklar"
         },
         {
+          "id": "s11",
           "text": "Fettaugen mit einem flach gezogenen Blatt Küchenpapier entfernen.",
           "timer": null,
           "waehrend": null
@@ -268,48 +279,56 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ei, Milch, Mehl, Salz und Muskat mit dem Schneebesen glatt rühren.",
           "timer": null,
-          "waehrend": 7
+          "waehrend": "bruehe/s08"
         },
         {
+          "id": "s02",
           "text": "**3 g** Schnittlauch unterrühren.",
           "timer": null,
-          "waehrend": 7
+          "waehrend": "bruehe/s08"
         },
         {
+          "id": "s03",
           "text": "Den Teig **20 Minuten** quellen lassen.",
           "timer": 20,
           "frei": true,
-          "waehrend": 7
+          "waehrend": "bruehe/s08"
         },
         {
+          "id": "s04",
           "text": "Pfanne (**24 cm**) auf **Stufe 5** erhitzen und dünn mit Butter ausstreichen.",
           "timer": null,
-          "waehrend": 7,
+          "waehrend": "bruehe/s08",
           "hinweis": "Butter reicht für 3 Pfannkuchen"
         },
         {
+          "id": "s05",
           "text": "Ein Drittel des Teigs eingießen und hauchdünn verschwenken.",
           "timer": null,
-          "waehrend": 7
+          "waehrend": "bruehe/s08"
         },
         {
+          "id": "s06",
           "text": "Je Seite **60–90 Sekunden** hellgolden backen.",
           "timer": 1,
           "frei": false,
-          "waehrend": 7
+          "waehrend": "bruehe/s08"
         },
         {
+          "id": "s07",
           "text": "Zwei weitere Pfannkuchen ebenso backen.",
           "timer": null,
-          "waehrend": 7
+          "waehrend": "bruehe/s08"
         },
         {
+          "id": "s08",
           "text": "Ca. **10 Minuten** auskühlen lassen, eng aufrollen und in **2 mm** feine Streifen schneiden.",
           "timer": 10,
           "frei": true,
-          "waehrend": 7,
+          "waehrend": "bruehe/s08",
           "hinweis": "Fertig, wenn kalt und nicht klebrig – dann aufrollen und schneiden"
         }
       ]
@@ -365,25 +384,29 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Karotte, Sellerie und Lauch in **2 mm** große Würfel schneiden.",
           "timer": null,
-          "waehrend": 7
+          "waehrend": "bruehe/s08"
         },
         {
+          "id": "s02",
           "text": "**500 ml** Wasser mit **5 g** Salz auf **Stufe 9** aufkochen.",
           "timer": null,
-          "waehrend": 7
+          "waehrend": "bruehe/s08"
         },
         {
+          "id": "s03",
           "text": "Karotte und Sellerie **2 Minuten** garen, Lauch für die letzten **30 Sekunden** zugeben.",
           "timer": 2,
           "frei": false,
-          "waehrend": 7
+          "waehrend": "bruehe/s08"
         },
         {
+          "id": "s04",
           "text": "In ein Sieb gießen, eiskalt abschrecken und abtropfen lassen.",
           "timer": null,
-          "waehrend": 7
+          "waehrend": "bruehe/s08"
         }
       ]
     },
@@ -430,32 +453,38 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Brühe auf **Stufe 6** bis kurz vor den Siedepunkt erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Mit **10 ml** Sherry und **4 g** Salz abschmecken, dann grammweise bis höchstens **6 g** nachsalzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Zwei tiefe Teller mit heißem Wasser vorwärmen und abtrocknen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Je die Hälfte der Gemüsewürfel in die Teller geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Je eine kleine Handvoll Flädle dazugeben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Zusammen ca. 1,5 Pfannkuchen"
         },
         {
+          "id": "s06",
           "text": "Je **200 ml** sehr heiße Brühe angießen und mit Schnittlauch bestreuen.",
           "timer": null,
           "waehrend": null

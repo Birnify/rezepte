@@ -127,86 +127,102 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Von **1 kg** Hühnerkarkassen Bürzel, Innereienreste und grobes Fett wegschneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Karkassen und **500 g** Flügel in den offenen Schnellkochtopf geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit kaltem Wasser knapp bedecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Auf **Stufe 9** aufkochen und **2 Minuten** sprudelnd kochen lassen (Blanchieren).",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Alles in ein Sieb abgießen und das Blanchierwasser wegschütten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Die Knochen unter kaltem Wasser abspülen, bis kein grauer Schaum mehr haftet.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Den Topf auswaschen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Knochen und Flügel zurück in den Topf geben und mit **2 l** kaltem Wasser auffüllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Offen auf **Stufe 6** in **20–25 Minuten** langsam zum Simmern bringen, Schaum abschöpfen.",
           "timer": 20,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Zwiebel und **100 g** Lauch vorbereiten.",
           "timer": null,
-          "waehrend": 8
+          "waehrend": null
         },
         {
+          "id": "s11",
           "text": "**80 g** Knollensellerie und **80 g** Champignons vorbereiten.",
           "timer": null,
-          "waehrend": 8
+          "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Gemüse, Lorbeerblatt, **6** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Füllstand prüfen, sonst etwas Wasser abnehmen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Höchstens Zwei-Drittel-Marke (4 l)"
         },
         {
+          "id": "s14",
           "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: Topf steht unter Druck"
         },
         {
+          "id": "s15",
           "text": "Auf **Stufe 5** zurückschalten und **60 Minuten** auf **Ring 2** halten.",
           "timer": 60,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "Herd ausschalten und den Druck in etwa **20 Minuten** von selbst abbauen lassen.",
           "timer": 20,
           "frei": true,
@@ -214,27 +230,32 @@
           "hinweis": "Nicht abdampfen, sonst wird er trüb"
         },
         {
+          "id": "s17",
           "text": "Ein feines Sieb mit einem feuchten Passiertuch auslegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "Die groben Knochen mit einer Schaumkelle herausheben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s19",
           "text": "Den Fond mit einer Kelle durch das Tuch schöpfen und ablaufen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht drücken und nicht ausdrücken"
         },
         {
+          "id": "s20",
           "text": "Den Fond in Portionen in die Fetttrennkanne füllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s21",
           "text": "**5–10 Minuten** absetzen lassen und fettfrei abgießen.",
           "timer": 5,
           "frei": true,
@@ -242,11 +263,13 @@
           "hinweis": "Oder kalt: Fettschicht abheben"
         },
         {
+          "id": "s22",
           "text": "Alternativ im Eiswasserbad abkühlen, über Nacht kalt stellen und die feste Fettschicht abheben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s23",
           "text": "Für Saucen entfetteten Fond auf **Stufe 6** offen auf **1 l** einkochen (ca. **40 Minuten**), abschäumen.",
           "timer": 40,
           "frei": false,

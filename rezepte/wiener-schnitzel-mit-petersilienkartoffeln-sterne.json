@@ -75,16 +75,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Kartoffeln waschen und mit Schale in **1 l** Wasser mit **10 g** Salz setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Das Kartoffelwasser auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Kartoffeln **18–22 Minuten** auf **Stufe 5** kochen.",
           "timer": 18,
           "frei": true,
@@ -92,12 +95,14 @@
           "hinweis": "Messer gleitet ohne Widerstand hinein"
         },
         {
+          "id": "s04",
           "text": "Abgießen und **2 Minuten** ausdampfen lassen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Die Kartoffeln pellen.",
           "timer": null,
           "waehrend": null
@@ -152,36 +157,42 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Schnitzel einzeln zwischen Folie oder in einen aufgeschnittenen Gefrierbeutel legen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "kartoffeln/s03"
         },
         {
+          "id": "s02",
           "text": "Mit Plattiereisen oder Topfboden von innen nach außen auf **5 mm** klopfen.",
           "timer": null,
-          "waehrend": 2,
+          "waehrend": "kartoffeln/s03",
           "hinweis": "Ziehend drücken statt schlagen, gegen Löcher. Ca. 18 × 16 cm groß"
         },
         {
+          "id": "s03",
           "text": "Sehnen am Rand einschneiden.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "kartoffeln/s03"
         },
         {
+          "id": "s04",
           "text": "Drei flache Teller mit Mehl, Eiern mit Sahne und Semmelbröseln füllen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "kartoffeln/s03"
         },
         {
+          "id": "s05",
           "text": "Eier mit Sahne nur mit der Gabel verschlagen, bis gerade gemischt.",
           "timer": null,
-          "waehrend": 2,
+          "waehrend": "kartoffeln/s03",
           "hinweis": "nicht schaumig"
         },
         {
+          "id": "s06",
           "text": "Ein Gitter mit Küchenpapier neben den Herd stellen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "kartoffeln/s03"
         }
       ]
     },
@@ -242,55 +253,65 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Butter im Kartoffeltopf auf **Stufe 4** aufschäumen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Kartoffeln **2 Minuten** darin schwenken, bis sie heiß und glänzend sind.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Petersilie unterheben, salzen und zugedeckt auf **Stufe 2** warm halten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Butterschmalz in der Pfanne auf **Stufe 6** schmelzen, **1 cm** hoch, und auf **170 °C** erhitzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Thermometer nutzen. Pfanne höchstens halb voll. Achtung: Fett nie allein lassen"
         },
         {
+          "id": "s05",
           "text": "Erst jetzt das erste Schnitzel beidseitig mit der Hälfte der **3 g** Salz würzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Das zweite bleibt noch unpaniert"
         },
         {
+          "id": "s06",
           "text": "In Mehl wenden und kräftig abklopfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Durch das Ei ziehen und abtropfen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "In die Brösel legen, bedecken und nur leicht abschütteln.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Brösel auf keinen Fall andrücken"
         },
         {
+          "id": "s09",
           "text": "Das Schnitzel sofort vom Körper weg in das heiße Fett gleiten lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "**1,5–2 Minuten** unter ständigem Rütteln backen, wenden, sobald die Unterseite goldgelb ist.",
           "timer": 1.5,
           "frei": false,
@@ -298,6 +319,7 @@
           "hinweis": "Fett schwappt in Wellen darüber"
         },
         {
+          "id": "s11",
           "text": "Weitere **1,5–2 Minuten** unter Rütteln backen.",
           "timer": 1.5,
           "frei": false,
@@ -305,22 +327,26 @@
           "hinweis": "rundherum goldbraun"
         },
         {
+          "id": "s12",
           "text": "Herausheben, abtropfen lassen und auf das Küchenpapier legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Wieder **170 °C** abwarten, das zweite Schnitzel mit dem übrigen Salz würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Genauso panieren, sofort einlegen und genauso backen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "goldbraun wie das erste"
         },
         {
+          "id": "s15",
           "text": "Mit Zitronenspalten und Kartoffeln sofort auf warmen Tellern servieren.",
           "timer": null,
           "waehrend": null

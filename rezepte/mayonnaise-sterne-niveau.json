@@ -122,6 +122,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Alle Zutaten **1 Stunde** vorher aus dem Kühlschrank nehmen.",
           "timer": 60,
           "frei": true,
@@ -129,72 +130,85 @@
           "hinweis": "Ei, Senf, Öl gleich warm, ca. 20 °C"
         },
         {
+          "id": "s02",
           "text": "Stabmixer: **3 g** Salz in **8 g** Zitronensaft und Essig im Becher lösen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Becher kaum breiter als der Mixfuß"
         },
         {
+          "id": "s03",
           "text": "Stabmixer: 1 ganzes Ei und Senf zugeben, Eigelb nicht verletzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Stabmixer: **180 g** Öl darübergießen und **30 Sekunden** stehen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Bis das Öl sich oben abgesetzt hat"
         },
         {
+          "id": "s05",
           "text": "Stabmixer bis zum Boden über das Eigelb setzen, höchste Stufe, **10–15 Sekunden** nicht bewegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Dann in ca. **15 Sekunden** hochziehen und kippen, bis alles Öl drin ist.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Von Hand: feuchtes Tuch unter eine runde Schüssel legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Von Hand: 2 Eigelb, Wasser, Senf, Salz, **4 g** Zitronensaft, Essig verrühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "30 Sekunden mit dem Schneebesen"
         },
         {
+          "id": "s09",
           "text": "Von Hand: **30 g** Öl tropfenweise einschlagen, bis die Masse andickt.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Von Hand: **150 g** Öl in bleistiftdünnem Strahl einschlagen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Dauert 5–6 Minuten"
         },
         {
+          "id": "s11",
           "text": "Von Hand: restliche **4 g** Zitronensaft unterrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Mit 1 Prise Cayenne und bei Bedarf Zitronensaft und Salz abschmecken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Dick, glänzend, steht am Löffel"
         },
         {
+          "id": "s13",
           "text": "In ein sauberes Schraubglas füllen und sofort kalt stellen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: rohes Ei, max. 4 °C"
         },
         {
+          "id": "s14",
           "text": "Vor dem Servieren **30 Minuten** durchziehen lassen.",
           "timer": 30,
           "frei": true,

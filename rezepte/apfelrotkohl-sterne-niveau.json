@@ -103,21 +103,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Äußere Blätter entfernen, Kohl vierteln und den Strunk keilförmig herausschneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**500 g** geputzten Kohl in **2 mm** feine Streifen hobeln oder schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Kohl mit **6 g** Salz und **15 g** Zucker bestreuen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**2 Minuten** kräftig mit den Händen durchkneten.",
           "timer": 2,
           "frei": false,
@@ -125,16 +129,19 @@
           "hinweis": "glänzt und zieht Saft"
         },
         {
+          "id": "s05",
           "text": "Apfel schälen und grob reiben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "**30 ml** Essig, Rotwein, Portwein und den Apfel untermischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Fest andrücken, abdecken und **12–24 Stunden** im Kühlschrank marinieren.",
           "timer": 720,
           "frei": true,
@@ -242,38 +249,45 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Lorbeer, Nelken, Wacholder und Zimtstange in ein Stück Passiertuch binden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Den Kohl in ein Sieb geben und die Marinade auffangen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Gänseschmalz im Bräter oder schweren Topf auf **Stufe 5** zerlassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Zwiebel **5 Minuten** auf **Stufe 5** glasig schwitzen, ohne Farbe.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Abgetropften Kohl **5 Minuten** auf **Stufe 6** rühren, bis er zusammenfällt.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Marinade, **100 ml** Fond und Gewürzsäckchen zugeben, auf **Stufe 7** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Zugedeckt **75 Minuten** auf **Stufe 3** leise schmoren, alle **20 Minuten** umrühren.",
           "timer": 75,
           "frei": false,
@@ -281,6 +295,7 @@
           "hinweis": "Weich, leichter Biss. Ohne Flüssigkeit am Boden 2–3 EL Wasser zugeben"
         },
         {
+          "id": "s08",
           "text": "Probieren, Deckel abnehmen und **10 Minuten** (bis 15) auf **Stufe 5** einkochen.",
           "timer": 10,
           "frei": false,
@@ -288,16 +303,19 @@
           "hinweis": "sirupartig, kaum Saft am Boden"
         },
         {
+          "id": "s09",
           "text": "Gewürzsäckchen entfernen. Gelee einrühren und schmelzen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Auf **Stufe 2** zurückschalten und **15 g** kalte Butter einschwenken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Mit **1 TL** Essig, Salz und Pfeffer deutlich süß-sauer abschmecken.",
           "timer": null,
           "waehrend": null,

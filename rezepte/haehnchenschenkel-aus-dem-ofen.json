@@ -72,41 +72,49 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Eine Auflaufform oder ein tiefes Backblech bereitstellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Schenkel waschen und mit Küchenpapier trocken tupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Kräftig salzen, pfeffern und mit dem Paprikapulver gut einreiben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Die Schenkel in die Form legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Das Kokosöl in einer kleinen Pfanne auf **Stufe 3** kurz schmelzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Die Oberseite der Schenkel mit etwas Öl bepinseln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Im Ofen **15 Minuten** braten.",
           "timer": 15,
           "frei": true,
@@ -114,6 +122,7 @@
           "hinweis": "Fertig, wenn die obere Seite leicht gebräunt ist"
         },
         {
+          "id": "s09",
           "text": "Schenkel wenden, wieder mit Öl bepinseln und **15 Minuten** braten.",
           "timer": 15,
           "frei": true,
@@ -121,11 +130,13 @@
           "hinweis": "Fertig, wenn die jetzt obere Seite leicht gebräunt ist"
         },
         {
+          "id": "s10",
           "text": "Noch einmal wenden und nach Geschmack mit Paprikapulver nachwürzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Weitere **15 Minuten** braten, ab und zu mit Öl aus der Form bepinseln.",
           "timer": 15,
           "frei": false,

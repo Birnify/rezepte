@@ -121,11 +121,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Schalotte, Essig und Salz im hohen Mixbecher verrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**10 Minuten** ziehen lassen.",
           "timer": 10,
           "frei": true,
@@ -133,28 +135,33 @@
           "hinweis": "Nimmt Schärfe, löst das Salz"
         },
         {
+          "id": "s03",
           "text": "Senf, Honig, Fond und Joghurt zur Schalotte geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Stabmixer auf den Becherboden setzen und beide Öle angießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "**20–30 Sekunden** mixen, dabei langsam hochziehen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Hell, cremig, überzieht den Löffel dünn"
         },
         {
+          "id": "s06",
           "text": "Mit weißem Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Pur zu kräftig, sauer, salzig: richtig"
         },
         {
+          "id": "s07",
           "text": "In ein Schraubglas füllen und kalt stellen.",
           "timer": null,
           "waehrend": null
@@ -188,23 +195,27 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Äußere und welke Blätter entfernen, Strunk herausschneiden.",
           "timer": null,
-          "waehrend": 1
+          "waehrend": "dressing/s02"
         },
         {
+          "id": "s02",
           "text": "Blätter ablösen, große mundgerecht zupfen, nicht schneiden.",
           "timer": null,
-          "waehrend": 1,
+          "waehrend": "dressing/s02",
           "hinweis": "Helle Herzblätter ganz lassen"
         },
         {
+          "id": "s03",
           "text": "Blätter **1 Minute** in kaltem Wasser vorsichtig bewegen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**5 Minuten** liegen lassen, damit der Sand zu Boden sinkt.",
           "timer": 5,
           "frei": true,
@@ -212,18 +223,21 @@
           "hinweis": "Fertig, wenn sich der Sand am Boden abgesetzt hat"
         },
         {
+          "id": "s05",
           "text": "Mit den Händen herausheben, nicht abgießen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Bei Sand am Boden: erneut waschen"
         },
         {
+          "id": "s06",
           "text": "In 2 Portionen ins Küchentuch schlagen und kräftig ausschwenken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Oder in die Salatschleuder"
         },
         {
+          "id": "s07",
           "text": "Vollständig trocken auf ein Tuch breiten, abdecken, kalt stellen.",
           "timer": null,
           "waehrend": null
@@ -265,27 +279,32 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Blätter in eine große, weite Schüssel geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**40 ml** Dressing am Schüsselrand angießen, nicht auf die Blätter.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit den Händen von unten locker durchheben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Dünn glänzend, keine Pfütze"
         },
         {
+          "id": "s04",
           "text": "Schnittlauch und Fleur de Sel aufstreuen, sofort servieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Locker und hoch mittig auf kalte Teller setzen, Herzblätter oben.",
           "timer": null,
           "waehrend": null,

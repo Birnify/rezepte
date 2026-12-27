@@ -134,11 +134,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Für das Kochstück **15 g** Mehl und **75 ml** Milch klümpchenfrei verrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Unter Rühren **2 Minuten** auf **Stufe 4** bis **65 °C** erhitzen.",
           "timer": 2,
           "frei": false,
@@ -146,11 +148,13 @@
           "hinweis": "bis Pudding, Schneebesen zieht Spuren"
         },
         {
+          "id": "s03",
           "text": "In ein Schälchen füllen und direkt auf der Oberfläche abdecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Das Kochstück ca. **30 Minuten** auf unter **30 °C** abkühlen lassen.",
           "timer": 30,
           "frei": true,
@@ -158,28 +162,33 @@
           "hinweis": "Fertig, wenn es sich höchstens handwarm anfühlt"
         },
         {
+          "id": "s05",
           "text": "Kochstück, **255 g** Mehl, **60 ml** kalte Milch, Ei, Hefe, Zucker und Salz in die Schüssel geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Mit dem Knethaken **5 Minuten** auf niedrigster Stufe mischen.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "**6 Minuten** auf zweiter Stufe kneten, bis sich der Teig vom Schüsselrand löst.",
           "timer": 6,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Butter in **4 Stücken** zugeben, jedes erst vollständig einkneten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Weitere **6 Minuten** (bis 8) auf zweiter Stufe kneten.",
           "timer": 6,
           "frei": false,
@@ -187,23 +196,27 @@
           "hinweis": "glatt, glänzend, elastisch; 24–26 °C"
         },
         {
+          "id": "s10",
           "text": "Fenstertest: ein walnussgroßes Stück mit bemehlten Fingern langsam dünn ziehen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "durchscheinende Haut, ohne zu reißen"
         },
         {
+          "id": "s11",
           "text": "Reißt der Teig, **2 Minuten** weiterkneten und erneut prüfen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Teig rund wirken, in die geölte Schüssel legen und abdecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "**60 Minuten** (bis 75) bei **24–26 °C** gehen lassen, bis er knapp verdoppelt ist.",
           "timer": 60,
           "frei": true,
@@ -266,27 +279,32 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Teig auf unbemehlter Fläche flach drücken und in **6 Stücke** à ca. **87 g** teilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Jedes Stück unter der hohlen Hand mit leichtem Druck rund schleifen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "straff und glatt, Schluss unten"
         },
         {
+          "id": "s03",
           "text": "Mit Schluss unten und **6 cm** Abstand auf das Blech mit Backpapier setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit der flachen Hand auf ca. **8 cm** Durchmesser drücken und locker abdecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "**45 Minuten** (bis 60) bei Raumtemperatur gehen lassen.",
           "timer": 45,
           "frei": true,
@@ -294,16 +312,19 @@
           "hinweis": "Delle geht nur langsam zurück"
         },
         {
+          "id": "s06",
           "text": "Ofen auf **190 °C** Ober-/Unterhitze vorheizen, Rost mittig.",
           "timer": null,
-          "waehrend": 17
+          "waehrend": "backen/s05"
         },
         {
+          "id": "s07",
           "text": "Eigelb mit **15 ml** Milch und **1 Prise** Salz verquirlen.",
           "timer": null,
-          "waehrend": 17
+          "waehrend": "backen/s05"
         },
         {
+          "id": "s08",
           "text": "Teiglinge dünn mit der Eistreiche bepinseln und **5 Minuten** antrocknen lassen.",
           "timer": 5,
           "frei": true,
@@ -311,11 +332,13 @@
           "hinweis": "Fertig, wenn die Oberfläche nicht mehr nass ist"
         },
         {
+          "id": "s09",
           "text": "Ein zweites Mal bepinseln und mit **10 g** Sesam bestreuen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "**14 Minuten** (bis 16) bei **190 °C** backen, bis die Buns tief goldbraun sind.",
           "timer": 14,
           "frei": true,
@@ -323,6 +346,7 @@
           "hinweis": "Kern 94–96 °C"
         },
         {
+          "id": "s11",
           "text": "Auf einem Gitter vollständig auskühlen lassen, erst dann aufschneiden.",
           "timer": null,
           "waehrend": null

@@ -1,9 +1,10 @@
 // Start: Daten laden, Kern mit Routen, unterer Zone, Timern und dem gespeicherten Stand verbinden.
 // `appStart` ist das Startskript in index.html: Es wacht über den Start und zeigt die Fehlerseiten.
-import { daten } from './js/modell/rezepte.js';
+import { uebernimmDaten } from './js/modell/rezepte.js';
 import { neuLesen, gesperrt, beschaedigt } from './js/modell/stand.js';
+import { wandleAltenStand, gleicheRezepteAb, kochstandMeldung } from './js/modell/umwandlung.js';
 import { richteRoutenEin } from './js/kern/router.js';
-import { richteEinstiegEin, schaueNach } from './js/kern/einstieg.js';
+import { richteEinstiegEin, schaueNach, sicher } from './js/kern/einstieg.js';
 import { verteileEreignisse, starteBuehne, nachDemZeichnen, neuZeichnen, takten } from './js/kern/buehne.js';
 import { wechsleBeimStart, beobachteFassung } from './js/dienste/fassung.js';
 import { ersetzeFehlendesFoto } from './js/ui/bausteine.js';
@@ -29,6 +30,8 @@ nachDemZeichnen(zeichneKapseln);
 nachDemZeichnen(() => {
   const wie = beschaedigt();
   if (wie) hinweis(`Der gespeicherte Stand war beschädigt${wie === 'aufgehoben' ? ' und wurde beiseitegelegt' : ''}.`, { dauer: 10000 });
+  const kochstand = kochstandMeldung();
+  if (kochstand) hinweis(kochstand, { dauer: 10000 });
 });
 // Fehlende Fotos ersetzen
 document.addEventListener('error', ersetzeFehlendesFoto, true);
@@ -36,8 +39,7 @@ document.addEventListener('error', ersetzeFehlendesFoto, true);
 async function ladeDaten() {
   const antwort = await fetch('daten.json', { cache: 'no-cache' });
   if (!antwort.ok) throw new Error(antwort.status);
-  const d = await antwort.json();
-  Object.assign(daten, { stand: d.stand, rezepte: d.rezepte || [], vorrat: d.vorrat || [] });
+  uebernimmDaten(await antwort.json());
 }
 
 function beobachteStand() {
@@ -56,6 +58,10 @@ async function starte() {
     appStart.gescheitert(true);
     return;
   }
+  // Erst jetzt: Ein Stand im alten Format braucht die Rezepte. Bis hierher hat ihn nichts angefasst.
+  wandleAltenStand();
+  if (!gesperrt()) sicher(gleicheRezepteAb, { still: true });
+  if (gesperrt()) { appStart.zeige('sperre'); return; }
   starteBuehne();
   takt(takten);
   beobachteStand(); // vor der Fassung: Ob ein Timer läuft, sagt der frische Stand

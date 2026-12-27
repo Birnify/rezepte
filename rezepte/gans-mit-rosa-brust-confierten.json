@@ -94,58 +94,69 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Von der Gans Keulen und Flügel abtrennen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Rückgrat mit der Geflügelschere heraustrennen, die Brust bleibt am Knochen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Das ist die „Krone“"
         },
         {
+          "id": "s03",
           "text": "Rückgrat, Flügel und Hals in Stücke hacken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Das lose Bauchfett abziehen und für später aufheben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Die Brusthaut rautenförmig einritzen, ohne ins Fleisch zu schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Krone und Keulen auf ein Gitter legen und mit kochendem Wasser übergießen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Haut zieht sich zusammen, wird knusprig"
         },
         {
+          "id": "s07",
           "text": "Krone und Keulen gründlich trocken tupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "**60 g** Meersalz, **15 g** Zucker, **1 TL** grob gemörserten Pfeffer mischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "**2 EL** Majoran, **1 TL** Beifuß und die Schale von **1 Bio-Orange** untermischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Krone und Keulen damit rundum einreiben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Offen auf einem Gitter **24–48 Stunden** in den Kühlschrank stellen.",
           "timer": 1440,
           "frei": true,
@@ -214,6 +225,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Karkasse, Flügel und Hals **45 Minuten** bei **220 °C** Ober-/Unterhitze rösten.",
           "timer": 45,
           "frei": true,
@@ -221,31 +233,37 @@
           "hinweis": "Tiefbraun"
         },
         {
+          "id": "s02",
           "text": "Parallel das Bauchfett langsam auslassen und durch ein Sieb gießen.",
           "timer": null,
-          "waehrend": 11
+          "waehrend": "jus/s01"
         },
         {
+          "id": "s03",
           "text": "Zwiebeln, Karotten und Sellerie in etwas Gänsefett kräftig anrösten.",
           "timer": null,
-          "waehrend": 11
+          "waehrend": "jus/s01"
         },
         {
+          "id": "s04",
           "text": "Tomatenmark kurz mitrösten.",
           "timer": null,
-          "waehrend": 11
+          "waehrend": "jus/s01"
         },
         {
+          "id": "s05",
           "text": "Mit Rotwein und Portwein in mehreren Schritten ablöschen und sirupartig einkochen.",
           "timer": null,
-          "waehrend": 11
+          "waehrend": "jus/s01"
         },
         {
+          "id": "s06",
           "text": "Knochen und **1 l** ungesalzenen Geflügelfond dazugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Etwa **3 Stunden** knapp unter dem Siedepunkt ziehen lassen.",
           "timer": 180,
           "frei": true,
@@ -253,11 +271,13 @@
           "hinweis": "Darf nicht sprudeln"
         },
         {
+          "id": "s08",
           "text": "Fett abschöpfen und alles durch ein feines Tuch passieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Jus auf etwa **250 ml** reduzieren.",
           "timer": null,
           "waehrend": null
@@ -303,21 +323,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Salz von den Keulen abwischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Keulen mit **4 Zehen** Knoblauch und **4 Zweigen** Thymian in einen Bräter legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit **500 g** Gänseschmalz und dem ausgelassenen Fett bedecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Bei **90 °C** Ober-/Unterhitze **3–4 Stunden** garen.",
           "timer": 180,
           "frei": true,
@@ -355,22 +379,26 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Würzung von der Krone abtupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Krone mit der Haut nach unten in eine kalte Pfanne legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Etwa **10 Minuten** auf **Stufe 5** Fett auslassen, bis die Haut goldbraun ist.",
           "timer": 10,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Im Ofen bei **80 °C** Ober-/Unterhitze bis **56 °C** Kerntemperatur garen.",
           "timer": 60,
           "frei": true,
@@ -378,17 +406,20 @@
           "hinweis": "Dauert etwa 60–90 Minuten"
         },
         {
+          "id": "s05",
           "text": "Krone **15 Minuten** ruhen lassen.",
           "timer": 15,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Den Ofen auf **250 °C** mit Grillfunktion stellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Keulen (Haut oben) und Krone **6–10 Minuten** knusprig grillen.",
           "timer": 6,
           "frei": false,
@@ -396,16 +427,19 @@
           "hinweis": "Brust im Kern 58–60 °C"
         },
         {
+          "id": "s08",
           "text": "Den Jus aufkochen und vom Herd nehmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "**40 g** kalte Butterwürfel einschwenken, nicht mehr kochen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Brust vom Knochen lösen, schräg tranchieren, mit Keulen und Jus servieren.",
           "timer": null,
           "waehrend": null

@@ -87,23 +87,27 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Milch mit der Butter auf **Stufe 3** erwärmen, bis die Butter zerlassen ist.",
           "timer": null,
           "waehrend": null,
           "hinweis": "nur lauwarm"
         },
         {
+          "id": "s02",
           "text": "Mehl, Zucker, Vanillinzucker und Salz mischen und die Hefe hineinbröckeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Lauwarme Milch zugeben und **5 Minuten** glatt kneten (Knethaken oder Spiralkneter).",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Zugedeckt **45 Minuten** ruhen lassen.",
           "timer": 45,
           "frei": true,
@@ -171,36 +175,43 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die runde Auflaufform mit Butter fetten.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "teig/s04"
         },
         {
+          "id": "s02",
           "text": "Die weiche Butter aufschlagen und Zucker und Zimt unterrühren.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "teig/s04"
         },
         {
+          "id": "s03",
           "text": "Teig auf leicht bemehlter Fläche durchkneten und zu ca. **40 × 30 cm** ausrollen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Zimtbutter dünn aufstreichen, dabei ca. **1 cm** Rand frei lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Von der langen Seite her aufrollen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Mit scharfem Messer in **10 Scheiben** schneiden und in die Form legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Zugedeckt **30 Minuten** ruhen lassen.",
           "timer": 30,
           "frei": true,
@@ -252,11 +263,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Backofen auf **180 °C** Ober-/Unterhitze (oder **160 °C** Umluft) vorheizen.",
           "timer": null,
-          "waehrend": 10
+          "waehrend": "fuellung/s07"
         },
         {
+          "id": "s02",
           "text": "Die Zimtschnecken ca. **25 Minuten** backen.",
           "timer": 25,
           "frei": true,
@@ -264,6 +277,7 @@
           "hinweis": "Fertig, wenn die Schnecken goldbraun sind."
         },
         {
+          "id": "s03",
           "text": "Ca. **15 Minuten** etwas auskühlen lassen.",
           "timer": 15,
           "frei": true,
@@ -271,11 +285,13 @@
           "hinweis": "Fertig, wenn die Schnecken nur noch lauwarm sind."
         },
         {
+          "id": "s04",
           "text": "Für die Glasur Frischkäse, weiche Butter und Puderzucker aufschlagen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Dünn auf die lauwarmen Zimtschnecken streichen.",
           "timer": null,
           "waehrend": null

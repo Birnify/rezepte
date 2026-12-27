@@ -82,21 +82,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Schweinebraten in ca. **4 mm** dünne Scheiben schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Wasser in einem Topf auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Fleisch hineingeben und alles einmal aufkochen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "In ein Sieb gießen, ca. **20 Minuten** gut abtropfen und auskühlen lassen.",
           "timer": 20,
           "frei": true,
@@ -104,16 +108,19 @@
           "hinweis": "Fertig, wenn nichts mehr tropft und das Fleisch abgekühlt ist"
         },
         {
+          "id": "s05",
           "text": "Chili in Scheiben schneiden, Ingwer und Knoblauch fein würfeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Mit Sherry, heller und dunkler Sojasauce in eine Schüssel geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Fleisch mindestens **2 Stunden** im Kühlschrank marinieren, wenden.",
           "timer": 120,
           "frei": true,
@@ -152,6 +159,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Bohnen in Salzwasser ca. **10 Minuten** kochen.",
           "timer": 10,
           "frei": false,
@@ -159,6 +167,7 @@
           "hinweis": "Fast gar, aber noch bissfest"
         },
         {
+          "id": "s02",
           "text": "Kalt abschrecken und ca. **5 Minuten** in einem Sieb abtropfen lassen.",
           "timer": 5,
           "frei": true,
@@ -221,6 +230,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ca. **1 Stunde** vorher das Fleisch im Sieb abtropfen lassen, die Marinade in einer Schüssel auffangen.",
           "timer": 60,
           "frei": true,
@@ -228,31 +238,37 @@
           "hinweis": "Fertig, wenn keine Marinade mehr vom Fleisch tropft"
         },
         {
+          "id": "s02",
           "text": "Öl im Wok oder in einer großen Pfanne auf **Stufe 8** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Das Fleisch darin pfannenrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Bohnen, Sojabohnen und Marinade zugeben, einmal aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Stärke mit etwas kaltem Wasser verrühren, zugeben, kurz aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Zum Schluss die Erdnüsse zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit schwarzem Pfeffer und bei Bedarf Sojasauce abschmecken.",
           "timer": null,
           "waehrend": null

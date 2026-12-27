@@ -89,36 +89,43 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Backofen auf **250 °C** Grillfunktion vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Appenzeller grob reiben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "**1 EL** Butter in der beschichteten Pfanne auf **Stufe 6** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Gnocchi darin goldbraun braten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Mit Salz, Pfeffer und Muskat würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "In einer flachen Auflaufform verteilen und den Käse darüberstreuen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Im Ofen ca. **5 Minuten** überbacken, bis der Käse zerlaufen ist.",
           "timer": 5,
           "frei": false,
@@ -126,6 +133,7 @@
           "hinweis": "Fertig, wenn der Käse ganz geschmolzen ist und Blasen wirft"
         },
         {
+          "id": "s08",
           "text": "Speckscheiben darauflegen und noch einmal ca. **3 Minuten** in den Ofen geben.",
           "timer": 3,
           "frei": false,
@@ -133,6 +141,7 @@
           "hinweis": "Fertig, wenn der Speck glasig ist und an den Rändern knusprig wird"
         },
         {
+          "id": "s09",
           "text": "Schnittlauch in Röllchen schneiden und über die Gnocchi streuen.",
           "timer": null,
           "waehrend": null

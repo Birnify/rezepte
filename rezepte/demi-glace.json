@@ -133,17 +133,20 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ofen auf **220 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**640 g** Knochen und **550 g** Flügel mit Öl auf dem Blech **20 Minuten** rösten.",
           "timer": 20,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Zwiebel, Karotten und Sellerie zugeben, weitere **30 Minuten** rösten.",
           "timer": 30,
           "frei": false,
@@ -151,16 +154,19 @@
           "hinweis": "Tiefbraun, aber nicht verbrannt"
         },
         {
+          "id": "s04",
           "text": "Knochen, Flügel und Gemüse in einen Topf mit mindestens **6 l** geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Das Fett vom Blech abgießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Tomatenmark unterrühren und **3–5 Minuten** rösten.",
           "timer": 3,
           "frei": false,
@@ -168,22 +174,26 @@
           "hinweis": "Dunkelrot, riecht leicht säuerlich"
         },
         {
+          "id": "s07",
           "text": "Mit **300 ml** Rotwein ablöschen, in ca. **10 Minuten** fast ganz einkochen.",
           "timer": 10,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Röstreste vom Blech mit einem Schuss Wein lösen und dazugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Kalbsfond, Thymian, Lorbeer und Pfefferkörner zugeben. Nicht salzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Aufkochen und **10–15 Minuten** gründlich abschäumen.",
           "timer": 10,
           "frei": false,
@@ -191,6 +201,7 @@
           "hinweis": "Nie sprudelnd kochen"
         },
         {
+          "id": "s11",
           "text": "Bei ca. **90 °C** **2–3 Stunden** ziehen lassen, regelmäßig abschäumen und entfetten.",
           "timer": 120,
           "frei": false,
@@ -198,12 +209,14 @@
           "hinweis": "Nur leises Blubbern"
         },
         {
+          "id": "s12",
           "text": "Durch ein feines Sieb mit Passiertuch gießen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Knochen nicht auspressen, sonst trüb"
         },
         {
+          "id": "s13",
           "text": "Im breiten Topf auf **Stufe 3–4** in ca. **80 Minuten** auf **600 ml** einkochen.",
           "timer": 80,
           "frei": false,
@@ -211,6 +224,7 @@
           "hinweis": "Überzieht den Löffel (nappiert)"
         },
         {
+          "id": "s14",
           "text": "Abkühlen lassen und über Nacht kalt stellen.",
           "timer": 480,
           "frei": true,
@@ -218,11 +232,13 @@
           "hinweis": "Fertig, wenn die Sauce geliert ist und obenauf festes Fett liegt"
         },
         {
+          "id": "s15",
           "text": "Das feste Fett abheben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "In Silikonformen à **60 ml** füllen und ca. **4 Stunden** durchfrieren.",
           "timer": 240,
           "frei": true,
@@ -230,6 +246,7 @@
           "hinweis": "Ergibt ca. 10 Portionen"
         },
         {
+          "id": "s17",
           "text": "Würfel in einen Gefrierbeutel umfüllen.",
           "timer": null,
           "waehrend": null
@@ -282,23 +299,27 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Pro Portion **1 Würfel** (60 ml) sanft erhitzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht sprudelnd kochen"
         },
         {
+          "id": "s02",
           "text": "**1 EL** Madeira oder Portwein separat auf die Hälfte einkochen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "1 EL entspricht hier 10 ml"
         },
         {
+          "id": "s03",
           "text": "Zur Sauce geben und mit wenigen Tropfen Sherryessig abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**1 TL** kalte Butter (5 g) einrühren, erst jetzt salzen.",
           "timer": null,
           "waehrend": null

@@ -1,19 +1,17 @@
-// Was gekocht wird, die Schritte dazu und der gespeicherte Kochstand. Die Reihenfolge bestimmt kochfolge.js.
-//
-// Kochstand: z.kochen[rezept][liste] = { i, um?, merke?, von? }. `um` ist der Zeitpunkt des letzten Blätterns, `von` die
-// Adresse, von der aus das Kochen begonnen wurde. `liste` sind die IDs der gekochten Bausteine („jus,teig"),
-// `i` die Zahl der erledigten Schritte, `merke` = { rid, liste, i } die Stelle, von der ein Sprung zum Timer weggeführt hat.
-// Die Felder der Kochfolge beschreibt kochfolge.js.
+// Was gekocht wird, die Schritte dazu, Beginn und Rückweg eines Kochvorgangs. Die Reihenfolge bestimmt kochfolge.js, dort
+// stehen auch die Felder des Vorgangs.
 import { heute, isoTag, tagPlus, tagKurz, wochentag } from '../helfer.js';
 import { adresse, istKochablauf } from '../adressen.js';
 import { z, speichern } from './stand.js';
-import { rezept, erledigt, faktor } from './rezepte.js';
+import { erledigt, faktor } from './rezepte.js';
+import { teilKey, schrittKey, vorgang, vorgaengeVon, vorgangFuer, neueKennung, leererVorgang, istBegonnen } from './vorgang.js';
+import { raeumeVorgaenger } from './timer.js';
 import { satzUmgerechnet } from './schrittzutaten.js';
 import { geplant, terminFuer, tagVon, termin } from './plan.js';
 
 const offene = (r) => geplant(r).filter((b) => !erledigt(r, b));
-/** Die Bausteine einer Liste in der Reihenfolge des Rezepts. */
-export const ausListe = (r, liste) => {
+/** Die Bausteine einer Liste („jus,teig", so in Adressen) in der Reihenfolge des Rezepts. */
+const ausListe = (r, liste) => {
   const ids = new Set(liste.split(','));
   return r.bausteine.filter((b) => ids.has(b.id));
 };
@@ -48,10 +46,8 @@ function naechsterTag(r) {
  * gewählt hat, auch wenn der Plan für heute anderes vorsieht: Sonst ginge die Stelle verloren.
  */
 function begonnen(r) {
-  const [letztes] = Object.entries(z.kochen[r.id] || {})
-    .filter(([liste, s]) => s.i > 0 && !s.nurTimer && ausListe(r, liste).some((b) => !erledigt(r, b)))
-    .sort(([, a], [, b]) => (b.um ?? 0) - (a.um ?? 0));
-  return letztes ? ausListe(r, letztes[0]) : null;
+  const letztes = vorgaengeVon(r).find(({ s, bausteine }) => istBegonnen(s) && !s.nurTimer && bausteine.some((b) => !erledigt(r, b)));
+  return letztes ? letztes.bausteine : null;
 }
 
 /**
@@ -67,9 +63,14 @@ export function kochAuswahl(r, liste) {
   return { bausteine, genannt: false, ausgesucht: !!laufend, naechster: bausteine.length ? null : naechsterTag(r) };
 }
 
-/** Die Schritte der gewählten Bausteine; `nr` ist die laufende Nummer im ganzen Rezept. */
+/**
+ * Die Schritte der gewählten Bausteine. `key` („rezept/teil/schritt") benennt einen Schritt, auch im gespeicherten Stand;
+ * `waehrend` nennt ebenso den Warteschritt, `teil` seinen Teil. `nr` ist nur die Reihenfolge im Rezept und wird nie gespeichert.
+ */
 export function kochSchritte(r, bausteine) {
-  const alle = r.bausteine.flatMap((b) => b.schritte.map((s) => ({ ...s, b })));
+  const alle = r.bausteine.flatMap((b) => b.schritte.map((s) => ({
+    ...s, b, teil: teilKey(r, b), key: schrittKey(r, b, s), waehrend: s.waehrend ? `${r.id}/${s.waehrend}` : null
+  })));
   alle.forEach((s, i) => { s.nr = i; });
   const ids = new Set(bausteine.map((b) => b.id));
   return alle.filter((s) => ids.has(s.b.id));
@@ -78,61 +79,54 @@ export function kochSchritte(r, bausteine) {
 /** Der Satz eines Schritts mit den Mengen für die eingestellten Portionen (fette Stellen in **…**). */
 export const schrittText = (r, schritt) => satzUmgerechnet(schritt.text, schritt.b, faktor(r), r.portionen);
 
-/** Zum Ändern: der gespeicherte Eintrag dieses Kochens, wird bei Bedarf angelegt. */
-export const standEintrag = (rid, liste) => ((z.kochen[rid] ||= {})[liste] ||= { i: 0 });
+/** Der Vorgang für diese Teile; gibt es noch keinen, beginnt einer. Liefert die Kennung. */
+export function oeffneVorgang(r, bausteine, jetzt = Date.now()) {
+  const da = vorgangFuer(r, bausteine);
+  if (da) return da;
+  raeumeVorgaenger(r, bausteine, jetzt);
+  const id = neueKennung(r.id, jetzt);
+  z.kochen[id] = leererVorgang(r, bausteine, jetzt);
+  speichern();
+  return id;
+}
 
 /** Den Startort festhalten: Kreuz und „Fertig" führen dorthin zurück. Kochseiten selbst sind kein Startort. */
 export function merkeStartort(r, bausteine, von) {
-  const liste = listenText(bausteine);
+  const alt = vorgangFuer(r, bausteine);
   // Nur zum Ansehen eines Timers angelegt: Wer neu beginnt, beginnt von vorn.
-  if (z.kochen[r.id]?.[liste]?.nurTimer) { delete z.kochen[r.id][liste]; speichern(); }
+  if (z.kochen[alt]?.nurTimer) { delete z.kochen[alt]; speichern(); }
   if (von == null || istKochablauf(von)) return;
-  standEintrag(r.id, liste).von = von || adresse.rezepte();
+  z.kochen[oeffneVorgang(r, bausteine)].von = von || adresse.rezepte();
   speichern();
 }
 
-/** Zurück an die gemerkte Stelle; liefert sie, damit die Seite dorthin wechseln kann. */
+/** Zurück an die gemerkte Stelle; liefert die Kennung ihres Vorgangs oder null, wenn es ihn nicht mehr gibt. */
 export function zurGemerktenStelle(r, bausteine) {
-  const s = standEintrag(r.id, listenText(bausteine));
-  const merke = s.merke;
+  const s = z.kochen[vorgangFuer(r, bausteine)];
+  const merke = s?.merke;
   if (!merke) return null;
   delete s.merke;
-  // Die verlassene Kochfolge kennt ihre Stelle selbst.
-  standEintrag(merke.rid, merke.liste).um = Date.now();
+  const da = !!vorgang(merke);
+  // Der verlassene Vorgang kennt seine Stelle selbst.
+  if (da) z.kochen[merke].um = Date.now();
   speichern();
-  return merke;
+  return da ? merke : null;
 }
 
 /**
- * Das zuletzt geblätterte, noch nicht beendete Kochen ({ r, liste, i }), sonst null. Beendet ist es nach „Fertig"
- * (Stand weg) oder wenn alle Teile abgehakt sind; auf Schritt 1 ist noch nichts begonnen.
+ * Das zuletzt geblätterte, noch nicht beendete Kochen ({ id, r, bausteine, i }), sonst null. Beendet ist es nach „Fertig"
+ * (Vorgang weg) oder wenn alle Teile abgehakt sind; auf Schritt 1 ist noch nichts begonnen.
  */
 export function laufendesKochen() {
   let beste = null;
-  for (const [rid, listen] of Object.entries(z.kochen)) {
-    const r = rezept(rid);
-    if (!r) continue;
-    for (const [liste, s] of Object.entries(listen)) {
-      if (!s.um || !(s.i > 0) || (beste && s.um < beste.um)) continue;
-      const bausteine = ausListe(r, liste);
-      if (bausteine.every((b) => erledigt(r, b))) continue;
-      const schritte = kochSchritte(r, bausteine).length;
-      if (schritte) beste = { r, liste, i: Math.min(s.i, schritte - 1), um: s.um };
-    }
+  for (const [id, s] of Object.entries(z.kochen)) {
+    if (!s.um || !istBegonnen(s) || (beste && s.um < beste.um)) continue;
+    const v = vorgang(id);
+    if (!v || v.bausteine.every((b) => erledigt(v.r, b))) continue;
+    const schritte = kochSchritte(v.r, v.bausteine).length;
+    if (schritte) beste = { ...v, i: Math.min(s.fertig.length, schritte - 1), um: s.um };
   }
   return beste;
-}
-
-/** Ein begonnenes Kochen wegwerfen. Liefert, wie man es zurückholt, oder null. */
-export function verwerfeKochen(rid, liste) {
-  const stand = z.kochen[rid]?.[liste];
-  if (!stand) return null;
-  delete z.kochen[rid][liste];
-  speichern();
-  return () => {
-    (z.kochen[rid] ||= {})[liste] = stand;
-    speichern();
-  };
 }
 
 /** „gegen 18:40", an einem anderen Tag „morgen gegen 9:10", „Sa. gegen 18:00" oder „Sa., 9.1. gegen 18:00". */

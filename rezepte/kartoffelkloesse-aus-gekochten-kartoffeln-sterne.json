@@ -81,16 +81,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Kartoffeln waschen, ungeschält mit kaltem Wasser bedecken, salzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "**25–30 Minuten** auf **Stufe 4** leise kochen.",
           "timer": 25,
           "frei": true,
@@ -98,17 +101,20 @@
           "hinweis": "Messer gleitet ohne Widerstand hinein"
         },
         {
+          "id": "s04",
           "text": "Abgießen und **2 Minuten** ausdampfen lassen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Heiß pellen und locker durch die Presse auf ein Blech drücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Ausbreiten, mindestens **1 Stunde** offen kalt und trocken werden.",
           "timer": 60,
           "frei": true,
@@ -148,21 +154,24 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**10 g** Butter auf **Stufe 5** aufschäumen lassen.",
           "timer": null,
-          "waehrend": 5
+          "waehrend": "masse/s06"
         },
         {
+          "id": "s02",
           "text": "Brotwürfel **4–5 Minuten** wendend goldbraun und knusprig rösten.",
           "timer": 4,
           "frei": false,
-          "waehrend": 5
+          "waehrend": "masse/s06"
         },
         {
+          "id": "s03",
           "text": "Auf Küchenpapier ca. **5 Minuten** abkühlen lassen.",
           "timer": 5,
           "frei": true,
-          "waehrend": 5,
+          "waehrend": "masse/s06",
           "hinweis": "Fertig, wenn die Würfel nicht mehr warm sind"
         }
       ]
@@ -245,34 +254,40 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Kalte Kartoffelmasse wiegen, es sollen ca. **430 g** sein.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Stärke: 20 % der Masse"
         },
         {
+          "id": "s02",
           "text": "Mit ca. **85 g** Stärke, Eigelb, **5 g** Salz und Muskat mischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "In höchstens **1 Minute** zu glattem, formbarem Teig verkneten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Länger: zäh und klebrig"
         },
         {
+          "id": "s04",
           "text": "**3 l** Wasser mit **30 g** Salz auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Auf **Stufe 4** zurückschalten, das Wasser soll nur sieden.",
           "timer": null,
           "waehrend": null,
           "hinweis": "ca. 90 °C, einzelne Bläschen"
         },
         {
+          "id": "s06",
           "text": "Walnussgroßen Probekloß rollen und **5 Minuten** sieden lassen.",
           "timer": 5,
           "frei": true,
@@ -280,28 +295,33 @@
           "hinweis": "Fertig, wenn er oben schwimmt und glatt zusammenhält"
         },
         {
+          "id": "s07",
           "text": "Zerfällt er, **10 g** Stärke unterkneten und erneut prüfen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Glatt und ganz ist richtig"
         },
         {
+          "id": "s08",
           "text": "Teig in **4 Stücke** zu je ca. **135 g** teilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Mit bestärkten Händen flach drücken, **8–10** Brotwürfel in die Mitte.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Teig darüber schließen und glatt und rund rollen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Ohne Risse"
         },
         {
+          "id": "s11",
           "text": "Mit der Schaumkelle ins siedende Wasser geben, vom Boden lösen, offen **18–20 Minuten** auf **Stufe 4** ziehen.",
           "timer": 18,
           "frei": true,
@@ -309,23 +329,27 @@
           "hinweis": "Steigen nach ca. 10 Min. auf. Nie kochen"
         },
         {
+          "id": "s12",
           "text": "**25 g** Butter auf **Stufe 5** aufschäumen lassen.",
           "timer": null,
-          "waehrend": 19
+          "waehrend": "kloesse/s11"
         },
         {
+          "id": "s13",
           "text": "Brösel **2–3 Minuten** rührend goldbraun rösten.",
           "timer": 2,
           "frei": false,
-          "waehrend": 19,
+          "waehrend": "kloesse/s11",
           "hinweis": "Die Butter riecht nussig"
         },
         {
+          "id": "s14",
           "text": "Klöße herausheben und kurz auf einem Tuch abtropfen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Mit den Butterbröseln überziehen und sofort servieren.",
           "timer": null,
           "waehrend": null

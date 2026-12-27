@@ -150,35 +150,41 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Leeres Blech in die Mitte, Ofen auf **200 °C** Umluft vorheizen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Ohne Backpapier"
         },
         {
+          "id": "s02",
           "text": "Das Blech mindestens **10 Minuten** mit aufheizen.",
           "timer": 10,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Gemüse zuschneiden und mit Küchenpapier gut trocken tupfen.",
           "timer": null,
-          "waehrend": 1
+          "waehrend": "gemuese/s02"
         },
         {
+          "id": "s04",
           "text": "Möhren, Pastinaken, Sellerie mit **15 ml** Öl und **3 g** Salz mischen.",
           "timer": null,
-          "waehrend": 1,
+          "waehrend": "gemuese/s02",
           "hinweis": "Alles dünn überzogen"
         },
         {
+          "id": "s05",
           "text": "Sofort einlagig auf das heiße Blech geben, es soll zischen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Stücke berühren sich nicht"
         },
         {
+          "id": "s06",
           "text": "**15 Minuten** rösten.",
           "timer": 15,
           "frei": true,
@@ -186,17 +192,20 @@
           "hinweis": "Fertig, wenn die Unterseiten goldbraun werden"
         },
         {
+          "id": "s07",
           "text": "Kürbis, Zwiebel, Knoblauch, Thymian in derselben Schüssel würzen.",
           "timer": null,
-          "waehrend": 5,
+          "waehrend": "gemuese/s06",
           "hinweis": "10 ml Öl und 2 g Salz"
         },
         {
+          "id": "s08",
           "text": "Gemüse wenden, zusammenschieben, Kürbismix einlagig daneben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Weitere **18–20 Minuten** rösten, nach **10 Minuten** einmal wenden.",
           "timer": 18,
           "frei": false,
@@ -204,40 +213,47 @@
           "hinweis": "Kanten dunkel, Möhren messerweich"
         },
         {
+          "id": "s10",
           "text": "**25 g** Butter in hellem Topf auf **Stufe 5** schmelzen.",
           "timer": null,
-          "waehrend": 8,
+          "waehrend": null,
           "hinweis": "In den letzten 5 Minuten"
         },
         {
+          "id": "s11",
           "text": "**3–4 Minuten** unter Schwenken bräunen.",
           "timer": 3,
           "frei": false,
-          "waehrend": 8,
+          "waehrend": null,
           "hinweis": "Molke goldbraun, duftet nussig"
         },
         {
+          "id": "s12",
           "text": "Vom Herd nehmen, Essig und Honig einrühren.",
           "timer": null,
-          "waehrend": 8,
+          "waehrend": null,
           "hinweis": "Achtung: Es spritzt"
         },
         {
+          "id": "s13",
           "text": "Gemüse in eine vorgewärmte Schüssel geben, Thymian entfernen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Knoblauch aus der Schale drücken und untermischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Nussbutter und Petersilie zugeben und alles durchschwenken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "Mit Fleur de Sel und Pfeffer abschmecken, sofort servieren.",
           "timer": null,
           "waehrend": null

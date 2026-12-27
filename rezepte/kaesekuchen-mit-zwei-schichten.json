@@ -82,11 +82,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Butter, Zucker, Mehl, Backpulver und Ei zu einem Mürbeteig kneten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Den Teig kurz, ca. **20 Minuten**, in den Kühlschrank stellen.",
           "timer": 20,
           "frei": true,
@@ -94,6 +96,7 @@
           "hinweis": "Fertig, wenn der Teig kühl und spürbar fester ist"
         },
         {
+          "id": "s03",
           "text": "Backofen auf **175 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
@@ -165,21 +168,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Quark, **150 g** Zucker, Eigelbe, Schmand, Öl, Milch und Puddingpulver gut verrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Ca. **150 ml** der Masse abnehmen und beiseitestellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Die Springform fetten und den Mürbeteig gleichmäßig auf Boden und Rand verteilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Die Quarkmasse auf den Teig geben.",
           "timer": null,
           "waehrend": null
@@ -230,6 +237,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Im vorgeheizten Ofen **45 Minuten** bei **175 °C** backen.",
           "timer": 45,
           "frei": true,
@@ -237,17 +245,20 @@
           "hinweis": "Fertig, wenn der Rand fest ist und die Mitte nur leicht wackelt"
         },
         {
+          "id": "s02",
           "text": "Eiweiße mit **1 Prise** Salz und **3 EL** Zucker steif schlagen.",
           "timer": null,
-          "waehrend": 7,
+          "waehrend": "backen/s01",
           "hinweis": "kurz vor Ende der Backzeit"
         },
         {
+          "id": "s03",
           "text": "Die beiseitegestellte Quarkmasse unterheben.",
           "timer": null,
-          "waehrend": 7
+          "waehrend": "backen/s01"
         },
         {
+          "id": "s04",
           "text": "Die Creme auf den Kuchen geben und weitere **15 Minuten** backen.",
           "timer": 15,
           "frei": true,
@@ -255,6 +266,7 @@
           "hinweis": "Fertig, wenn die Creme gestockt und hellgolden ist"
         },
         {
+          "id": "s05",
           "text": "Bei leicht geöffneter Ofentür langsam auskühlen lassen.",
           "timer": null,
           "waehrend": null,

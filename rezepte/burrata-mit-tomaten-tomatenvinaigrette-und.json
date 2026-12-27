@@ -89,21 +89,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**1 l** Wasser auf **Stufe 9** aufkochen, Eiswasser bereitstellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Basilikum **10 Sekunden** blanchieren und sofort ins Eiswasser geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Herausheben und in einem Tuch sehr kräftig trocken ausdrücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Öl und Salz im Hochleistungsmixer **2 Minuten** auf höchster Stufe mixen.",
           "timer": 2,
           "frei": false,
@@ -111,6 +115,7 @@
           "hinweis": "Bis tiefgrün und handwarm"
         },
         {
+          "id": "s05",
           "text": "Öl in ein Sieb mit Passiertuch gießen und **15 Minuten** von selbst durchlaufen lassen.",
           "timer": 15,
           "frei": true,
@@ -172,6 +177,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Burrata **45 Minuten** vor dem Servieren in der Lake aus dem Kühlschrank holen.",
           "timer": 45,
           "frei": false,
@@ -179,26 +185,31 @@
           "hinweis": "Raumtemperatur, kalt fehlt Geschmack"
         },
         {
+          "id": "s02",
           "text": "Große Tomaten in **1 cm** dicke Scheiben oder Spalten schneiden.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "basilikumoel/s05"
         },
         {
+          "id": "s03",
           "text": "Mittlere Tomaten vierteln, Kirschtomaten halbieren, Stielansatz entfernen.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "basilikumoel/s05"
         },
         {
+          "id": "s04",
           "text": "In einer Lage auf eine große Platte legen.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "basilikumoel/s05"
         },
         {
+          "id": "s05",
           "text": "Gleichmäßig mit **4 g** Meersalz und **1 Prise** Zucker bestreuen.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "basilikumoel/s05"
         },
         {
+          "id": "s06",
           "text": "**20 Minuten** bei Raumtemperatur ziehen lassen.",
           "timer": 20,
           "frei": true,
@@ -206,11 +217,13 @@
           "hinweis": "Fertig, wenn die Tomaten glänzen und Saft auf der Platte steht"
         },
         {
+          "id": "s07",
           "text": "Ausgetretenen Saft in eine Schüssel gießen, es sollen ca. **2 EL** sein.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Mit Sherryessig verrühren, Olivenöl mit einer Gabel unterschlagen und abschmecken.",
           "timer": null,
           "waehrend": null,
@@ -256,17 +269,20 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Brotscheiben beidseitig mit **10 g** Olivenöl bestreichen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 6** goldbraun rösten.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Eine Seite mit der Schnittfläche der Knoblauchzehe abreiben.",
           "timer": null,
           "waehrend": null
@@ -323,36 +339,43 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Tomaten locker, nach Farben gemischt, auf zwei flache Teller legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Mit der Tomatenvinaigrette beträufeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Burrata aus der Lake heben und auf Küchenpapier abtropfen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Je eine Burrata in die Mitte setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Burrata oben leicht einreißen, damit die Creme austritt.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Je **2 TL** Basilikumöl in Tropfen um die Tomaten und über die Burrata geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit Fleur de Sel, Pfeffer und Basilikum vollenden, Röstbrot dazu reichen.",
           "timer": null,
           "waehrend": null

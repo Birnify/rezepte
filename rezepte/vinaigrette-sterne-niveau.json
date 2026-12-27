@@ -115,45 +115,53 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Salz, Zucker, beide Essige und Wasser verrühren, bis keine Körnchen mehr am Boden liegen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Im hohen Becher. Salz löst sich nur in der Säure"
         },
         {
+          "id": "s02",
           "text": "Dijonsenf einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Neutrales Öl mit dem Stabmixer auf höchster Stufe dünn einlaufen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "ca. 20 Sek., bis hell und cremig"
         },
         {
+          "id": "s04",
           "text": "Olivenöl von Hand mit dem Schneebesen in dünnem Strahl einrühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Im Stabmixer würde es bitter"
         },
         {
+          "id": "s05",
           "text": "Mit weißem Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Probieren: sämig wie flüssige Sahne, pur deutlich salzig und sauer.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Am besten mit einem Salatblatt"
         },
         {
+          "id": "s07",
           "text": "In ein sauberes Schraubglas oder eine Flasche füllen und kalt stellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Vor jeder Verwendung **10 Sekunden** kräftig schütteln.",
           "timer": null,
           "waehrend": null

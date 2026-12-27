@@ -2,11 +2,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import './umgebung.mjs';
+import { mitIds } from './umgebung.mjs';
 
 const { daten } = await import('../js/modell/rezepte.js');
 const { z } = await import('../js/modell/stand.js');
 const kochen = await import('../js/modell/kochen.js');
+const { vorgangFuer, vorgang } = await import('../js/modell/vorgang.js');
 const { timerDauer } = await import('../js/helfer.js');
 const t = await import('../js/modell/timer.js');
 const f = await import('../js/modell/kochfolge.js');
@@ -19,14 +20,18 @@ const hand = {};
 const warte = (minuten, mehr) => ({ timer: minuten, frei: true, ...mehr });
 const dabei = (minuten, mehr) => ({ timer: minuten, frei: false, ...mehr });
 
-/** Rezept aus { teil: [schritte] }; der Satz eines Schritts ist „teil1", „teil2" … `arbeit`: 1 Minute je Schritt. */
+/**
+ * Rezept aus { teil: [schritte] }; der Satz eines Schritts ist „teil1", „teil2" … `arbeit`: 1 Minute je Schritt.
+ * `waehrend` ist hier kurz die Stelle im ganzen Rezept, ab 0.
+ */
 function kunst(id, teile, braucht = {}) {
+  const stellen = Object.entries(teile).flatMap(([name, schritte]) => mitIds(schritte).map((s) => `${name}/${s.id}`));
   const r = { id, titel: id, portionen: 2, bausteine: Object.entries(teile).map(([name, schritte]) => ({
     id: name, name: name.toUpperCase(), arbeit: 1, zutaten: [], braucht: braucht[name],
-    schritte: schritte.map((s, i) => ({ text: `${name}${i + 1}`, ...s }))
+    schritte: mitIds(schritte).map((s, i) => ({ text: `${name}${i + 1}`, ...s, waehrend: stellen[s.waehrend] ?? null }))
   })) };
   daten.rezepte = [...daten.rezepte.filter((x) => x.id !== id), r];
-  delete z.kochen[id];
+  z.kochen = Object.fromEntries(Object.entries(z.kochen).filter(([, s]) => s.anlass.rezept !== id));
   z.timer = [];
   const bausteine = r.bausteine;
   const bild = (m) => f.kochBild(r, bausteine, um(m));
@@ -35,7 +40,8 @@ function kunst(id, teile, braucht = {}) {
     karte: (m) => bild(m).karte?.schritt.text ?? 'pause',
     weiter: (m) => { f.weiter(r, bausteine, um(m)); return bild(m).karte?.schritt.text ?? 'pause'; },
     tu: (name, m, ...w) => f[name](r, bausteine, ...w, um(m)),
-    nr: (text) => kochen.kochSchritte(r, bausteine).find((s) => s.text === text).nr
+    key: (text) => kochen.kochSchritte(r, bausteine).find((s) => s.text === text).key,
+    get id() { return vorgangFuer(r, bausteine); }
   };
 }
 const folge = (bild) => bild.folge.map((e) => e.schritt.text).join(' ');
@@ -46,7 +52,7 @@ test('Ohne Wartezeiten bleibt alles in der Reihenfolge des Rezepts', () => {
   assert.equal(folge(k.bild(0)), 'a1 a2 a3 b1 b2');
   const gesehen = [k.karte(0)];
   for (let i = 0; i < 4; i++) {
-    if (k.karte(0) === 'a2') k.tu('starteSchrittTimer', 0, k.nr('a2'));
+    if (k.karte(0) === 'a2') k.tu('starteSchrittTimer', 0, k.key('a2'));
     gesehen.push(k.weiter(0));
   }
   assert.equal(gesehen.join(' '), 'a1 a2 a3 b1 b2', 'ein Dabeibleib-Timer hält nichts auf');
@@ -79,9 +85,9 @@ test('Regel 2 und 4: Warten heißt wechseln, Abgelaufenes geht vor, der laufende
   assert.equal(leisten.length, 0, 'auf der Rückkehrkarte steht der Timer nicht mehr');
   assert.equal(neben[0].text, 'Noch nicht fertig · 5 Min. länger');
   assert.ok(!t.klingelt(um(30.5)), 'das Läuten endet');
-  assert.ok(t.findeTimer('wechsel:0'), 'der Timer bleibt, bis der Schritt danach erledigt ist');
+  assert.ok(t.findeTimer('wechsel/a/s01'), 'der Timer bleibt, bis der Schritt danach erledigt ist');
   assert.equal(k.weiter(32), 'b3');
-  assert.equal(t.findeTimer('wechsel:0'), undefined);
+  assert.equal(t.findeTimer('wechsel/a/s01'), undefined);
 });
 
 test('Regel 3: Angefangenes zu Ende, auch nach einer Unterbrechung', () => {
@@ -102,7 +108,7 @@ test('Regel 4: von zwei abgelaufenen kommt der länger abgelaufene zuerst, die L
   k.weiter(0); k.weiter(0);
   assert.equal(k.karte(0), 'c1');
   assert.deepEqual(k.bild(12).leisten.map((x) => x.name), ['B', 'A']);
-  t.stelleStill('zwei:0');
+  t.stelleStill('zwei/a/s01');
   assert.deepEqual(k.bild(12).leisten.map((x) => x.tonAus), [true, false], '„Ton aus" lässt die Leiste stehen');
   k.tu('holeVor', 12, 'a');
   assert.equal(k.karte(12), 'a2');
@@ -155,10 +161,10 @@ test('waehrend: Schritte in der Wartezeit des eigenen Teils kommen gleich, erst 
   assert.equal(k.weiter(0), 'teig3', 'direkt nach dem Start, vor anderen Teilen');
   assert.equal(k.bild(0).karte.wechsel, null);
   assert.equal(k.weiter(0), 'teig4', 'von Regel 5 ausgenommen');
-  k.tu('starteSchrittTimer', 0, k.nr('teig4'));
+  k.tu('starteSchrittTimer', 0, k.key('teig4'));
   assert.equal(k.weiter(0), 'teig5', 'ein Dabeibleib-Timer hält nicht auf');
-  assert.ok(t.findeTimer('ruhe:1') && t.findeTimer('ruhe:3'), 'beide Timer laufen weiter');
-  assert.equal(k.bild(0).kapseln.find((x) => x.id === 'ruhe:3').zustand, '', 'wer dabeibleibt, wartet nicht');
+  assert.ok(t.findeTimer('ruhe/teig/s02') && t.findeTimer('ruhe/teig/s04'), 'beide Timer laufen weiter');
+  assert.equal(k.bild(0).kapseln.find((x) => x.id === 'ruhe/teig/s04').zustand, '', 'wer dabeibleibt, wartet nicht');
   assert.equal(k.weiter(1), 'sosse1');
   assert.equal(k.weiter(2), 'pause');
   assert.equal(k.bild(2).pause.weiterUm, um(25), 'nur die Ruhezeit zählt');
@@ -194,9 +200,9 @@ test('Rote Bete, zügig weiter: Kein Dabeibleib-Schritt beginnt, wenn eine fremd
       if (pause && !pause.bereit) { jetzt = pause.weiterUm; continue; }
       if (karte?.timer && !karte.timer.frei) {
         geprueft++;
-        const stoert = z.timer.filter((x) => x.ende > jetzt && x.ende < jetzt + karte.schritt.timer * MIN && x.nr !== karte.schritt.waehrend);
+        const stoert = z.timer.filter((x) => x.ende > jetzt && x.ende < jetzt + karte.schritt.timer * MIN && x.id !== karte.schritt.waehrend);
         assert.deepEqual(stoert.map((x) => x.id), [], `${karte.satz} bei ${jeSchritt} Min. je Schritt`);
-        f.starteSchrittTimer(r, r.bausteine, karte.nr, jetzt);
+        f.starteSchrittTimer(r, r.bausteine, karte.key, jetzt);
         jetzt += karte.schritt.timer * MIN;
       } else jetzt += jeSchritt * MIN;
       f.weiter(r, r.bausteine, jetzt);
@@ -211,7 +217,7 @@ test('waehrend: läuft die Zeit vorher ab, ist schon der gelegte Schritt die Rü
   k.weiter(1);
   assert.equal(k.bild(11).leisten.length, 1, 'die Karte bleibt, die Leiste erscheint');
   assert.equal(k.bild(11).karte.wechsel, null);
-  k.tu('timerBeenden', 5, 0);
+  k.tu('timerBeenden', 5, k.key('a1'));
   assert.equal(k.karte(5), 'a1', 'Warteschritt wieder offen, a2 bleibt erledigt');
   assert.equal(k.bild(5).erledigt, 1);
   assert.equal(k.weiter(5), 'a3');
@@ -225,7 +231,7 @@ test('„5 Min. länger" stellt den Timer neu, es geht anderswo weiter und läut
   assert.equal(k.weiter(10), 'a2');
   k.tu('laenger', 10);
   assert.equal(k.karte(10), 'b2');
-  assert.equal(t.findeTimer('laenger:0').ende, um(15));
+  assert.equal(t.findeTimer('laenger/a/s01').ende, um(15));
   assert.ok(t.klingelt(um(15)));
   assert.equal(k.tu('laenger', 10), false, 'nur auf der Rückkehrkarte');
 });
@@ -255,25 +261,25 @@ test('Pause: „Jetzt schon weiter" zeigt den Schritt, der Timer läuft, „Zur�
 test('Timer beenden: Warteschritt wieder offen; Rückgängig bringt die ursprüngliche Endzeit zurück', () => {
   const k = kunst('beenden', { a: [warte(45), hand], b: [hand, hand] });
   k.weiter(0);
-  assert.deepEqual(f.zeigeTimer('beenden:0', { rid: 'beenden', liste: 'a,b' }, um(1)), { rid: 'beenden', liste: 'a,b' });
+  assert.deepEqual(f.zeigeTimer('beenden/a/s01', k.id, um(1)), k.id);
   assert.equal(k.karte(1), 'a1');
   assert.equal(k.bild(1).neben[0].text, 'Timer beenden · läuft noch 44:00');
   assert.equal(k.bild(1).neben[0].bis, um(45));
   assert.deepEqual(k.bild(1).haupt, { art: 'wieder', text: 'Wieder zu Schritt 2', dunkel: false });
-  const vorher = structuredClone(z.kochen.beenden['a,b']);
-  k.tu('timerBeenden', 1, 0);
+  const vorher = structuredClone(z.kochen[k.id]);
+  k.tu('timerBeenden', 1, k.key('a1'));
   assert.equal(z.timer.length, 0);
   assert.equal(arten(k.bild(1)), 'zuruecknehmen');
   assert.equal(k.bild(1).nummer, 1);
   assert.equal(k.bild(1).haupt.text, 'Wieder zu Schritt 2', 'die angesehene Karte behält ihre Nummer');
   k.tu('timerZuruecknehmen', 3);
-  assert.equal(t.findeTimer('beenden:0').ende, um(45));
-  assert.deepEqual({ ...z.kochen.beenden['a,b'], um: 0 }, { ...vorher, um: 0 });
-  k.tu('timerBeenden', 4, 0);
+  assert.equal(t.findeTimer('beenden/a/s01').ende, um(45));
+  assert.deepEqual({ ...z.kochen[k.id], um: 0 }, { ...vorher, um: 0 });
+  k.tu('timerBeenden', 4, k.key('a1'));
   k.tu('zurAktuellen', 4);
   assert.equal(k.karte(4), 'b1');
   assert.equal(k.tu('timerZuruecknehmen', 4), false, 'nach dem Kartenwechsel vorbei');
-  k.tu('ansehen', 4, 0);
+  k.tu('ansehen', 4, k.key('a1'));
   assert.equal(arten(k.bild(4)), 'jetztMachen', 'angesehen: rechts bleibt „Wieder zu Schritt n"');
   k.tu('zurAktuellen', 4);
   k.weiter(4);
@@ -284,8 +290,8 @@ test('Timer beenden: Warteschritt wieder offen; Rückgängig bringt die ursprün
 test('Timer beenden aus der Pause: Der Warteschritt ist die aktuelle Karte', () => {
   const k = kunst('ausPause', { a: [warte(10), hand] });
   k.weiter(0);
-  k.tu('ansehen', 1, 0);
-  k.tu('timerBeenden', 1, 0);
+  k.tu('ansehen', 1, k.key('a1'));
+  k.tu('timerBeenden', 1, k.key('a1'));
   assert.equal(k.bild(1).haupt.art, 'starten');
   assert.equal(arten(k.bild(1)), 'zuruecknehmen');
   k.tu('timerZuruecknehmen', 2);
@@ -295,10 +301,10 @@ test('Timer beenden aus der Pause: Der Warteschritt ist die aktuelle Karte', () 
 test('„Diesen jetzt machen": frühere Schritte desselben Teils gelten danach als erledigt, andere nicht', () => {
   const k = kunst('jetzt', { a: [warte(45), hand, hand], b: [hand, hand] });
   k.weiter(0);
-  k.tu('ansehen', 1, k.nr('a3'));
+  k.tu('ansehen', 1, k.key('a3'));
   assert.equal(k.bild(1).erledigt, 1, 'Ansehen hakt nichts ab');
   assert.equal(arten(k.bild(1)), 'jetztMachen');
-  k.tu('jetztMachen', 1, k.nr('a3'));
+  k.tu('jetztMachen', 1, k.key('a3'));
   assert.equal(k.bild(1).nummer, 3);
   assert.equal(folge(k.bild(1)), 'a1 a2 a3 b1 b2');
   assert.equal(k.weiter(2), 'b1');
@@ -316,8 +322,8 @@ test('Zurück führt zur zuletzt gesehenen Karte, „Wieder zu Schritt n" verlie
   assert.equal(k.karte(0), 'a4');
   assert.deepEqual([zurueck(), zurueck(), zurueck()], ['a2', 'a3', 'a1']);
   assert.equal(k.bild(0).zurueck, false);
-  k.tu('ansehen', 0, k.nr('a4'));
-  k.tu('ansehen', 0, k.nr('a5'));
+  k.tu('ansehen', 0, k.key('a4'));
+  k.tu('ansehen', 0, k.key('a5'));
   assert.equal(zurueck(), 'a4');
   assert.equal(k.bild(0).aktuell, true);
 });
@@ -333,7 +339,7 @@ test('Am Ende laufende Wartezeiten: hell „Fertig", der Timer läuft weiter, Ab
   assert.deepEqual(k.bild(10).haupt, { art: 'fertig', text: 'Fertig', dunkel: false });
   const abschluss = fertigGekocht(k.r, k.bausteine, um(10));
   assert.equal(z.timer.length, 1);
-  assert.deepEqual(z.kochen.schluss, {});
+  assert.equal(k.id, null);
   abschluss.rueckgaengig();
   assert.equal(k.karte(10), 'pause');
   assert.equal(k.weiter(120), 'a2');
@@ -352,18 +358,15 @@ test('Restzeit: Wartezeiten überlappen, die Dauer der Folge ist nicht die Summe
   assert.equal(k.bild(30).rest.minuten, 30);
 });
 
-test('Alte Stände: Alles vor der Stelle ist erledigt, laufende Warteschritte zählen mit, nichts stürzt ab', () => {
+test('Unstimmige Stände: Was es nicht gibt, zählt nicht, und nichts stürzt ab', () => {
   const k = kunst('alt', { a: [warte(45), hand], b: [hand, warte(5)] });
-  z.kochen.alt = { 'a,b': { i: 2, um: 5, von: '#/plan' } };
-  assert.equal(k.karte(0), 'b1');
-  assert.equal(k.bild(0).von, '#/plan');
-  assert.equal(k.bild(0).zurueck, true);
-  const l = kunst('altTimer', { a: [hand], b: [warte(45), hand], c: [hand] });
-  t.starteTimer(l.r, kochen.kochSchritte(l.r, l.bausteine)[1], 'a,b,c', START);
-  z.kochen.altTimer = { 'a,b,c': { i: 1, um: 5 } };
-  assert.equal(l.karte(0), 'c1', 'der laufende Warteschritt ist übernommen');
-  for (const alt of [{ i: 99 }, {}, { i: 1, fertig: [77, 0], jetzt: 88, verlauf: [66, 0], ansicht: { karte: 55, ab: 9 } }, { fertig: [0, 1, 2, 3], jetzt: 'pause' }]) {
-    z.kochen.alt = { 'a,b': alt };
+  k.tu('beginneFolge', 0);
+  const { id } = k;
+  const leer = z.kochen[id];
+  const key = (n) => ['alt/a/s01', 'alt/a/s02', 'alt/b/s01', 'alt/b/s02'][n] ?? `alt/x/s${n}`;
+  for (const alt of [{ fertig: [] }, { fertig: [77, 0].map(key), jetzt: key(88), verlauf: [66, 0].map(key), ansicht: { karte: key(55), ab: 9 } },
+    { fertig: [0, 1, 2, 3].map(key), jetzt: 'pause' }]) {
+    z.kochen[id] = { ...leer, jetzt: undefined, ...alt };
     assert.equal(k.bild(0).folge.length, 4);
     f.weiter(k.r, k.bausteine, um(1));
     f.zurueckBlaettern(k.r, k.bausteine, um(1));
@@ -375,7 +378,7 @@ test('Alte Stände: Alles vor der Stelle ist erledigt, laufende Warteschritte z�
 test('Lesen legt nichts an; „Weiterkochen" nennt den Schritt', () => {
   const k = kunst('kapsel', { a: [hand, hand], b: [hand] });
   k.bild(0);
-  assert.equal(z.kochen.kapsel, undefined);
+  assert.equal(k.id, null);
   k.tu('beginneFolge', 0);
   assert.notEqual(kochen.laufendesKochen()?.r.id, 'kapsel');
   f.weiter(k.r, k.bausteine, Date.now() + 1e6);
@@ -387,19 +390,20 @@ test('Timer eines anderen Gerichts: hin, zurück an dieselbe Stelle; nach „Fer
   const zwei = kunst('zwei2', { x: [hand, hand, hand] });
   eins.weiter(0);
   zwei.weiter(0);
-  const offen = { rid: 'zwei2', liste: 'x' };
+  const offen = zwei.id;
   assert.equal(zwei.bild(0).kapseln[0].zustand, 'eins');
   assert.ok(zwei.bild(0).kapseln[0].fremd);
-  assert.deepEqual(f.zeigeTimer('eins:0', offen, um(1)), { rid: 'eins', liste: 'a,b' });
+  assert.deepEqual(f.zeigeTimer('eins/a/s01', offen, um(1)), eins.id);
   assert.equal(eins.karte(1), 'a1');
-  assert.deepEqual(eins.bild(1).merke, { ...offen, i: 1 });
-  assert.deepEqual(kochen.zurGemerktenStelle(eins.r, eins.bausteine), { ...offen, i: 1 });
+  assert.equal(eins.bild(1).merke, offen);
+  assert.equal(kochen.zurGemerktenStelle(eins.r, eins.bausteine), offen);
   assert.equal(zwei.karte(1), 'x2');
   assert.equal(zwei.bild(1).erledigt, 1);
-  f.zeigeTimer('eins:0', offen, um(31));
+  f.zeigeTimer('eins/a/s01', offen, um(31));
   assert.equal(eins.karte(31), 'a2');
-  delete z.kochen.eins;
-  assert.deepEqual(f.zeigeTimer('eins:0', null, um(1)), { rid: 'eins', liste: 'a' });
+  delete z.kochen[eins.id];
+  const allein = vorgang(f.zeigeTimer('eins/a/s01', null, um(1)));
+  assert.deepEqual([allein.r.id, allein.bausteine.map((b) => b.id)], ['eins', ['a']]);
   assert.equal(f.zeigeTimer('weg', null), null);
 });
 
@@ -425,22 +429,22 @@ test('Neuer Kochgang nach „Fertig": beginnt bei Schritt 1, der übrig gebliebe
   k.tu('beginneFolge', 5);
   assert.equal(k.karte(5), 'a1');
   assert.equal(k.bild(5).von, '#/plan');
-  assert.deepEqual(k.bild(5).kapseln.map((x) => [x.id, x.fremd]), [['neu:2', true]], 'nichts verschwindet still');
+  assert.deepEqual(k.bild(5).kapseln.map((x) => [x.id, x.fremd]), [['neu/a/s03', true]], 'nichts verschwindet still');
   // Bis zum selben Schritt zählt er nicht für die neue Folge; dort ersetzt ihn der neue Timer.
   k.weiter(5);
   assert.equal(k.weiter(5), 'a3');
   assert.deepEqual([k.bild(5).haupt.art, k.bild(5).karte.timer.zustand, k.bild(5).kapseln.length], ['starten', 'offen', 1]);
   assert.equal(k.weiter(6), 'b1');
-  assert.deepEqual(z.timer.map((x) => [x.id, x.ende, !!x.uebrig]), [['neu:2', um(126), false]]);
+  assert.deepEqual(z.timer.map((x) => [x.id, x.ende, x.vorgang]), [['neu/a/s03', um(126), k.id]]);
 });
 
 test('Übriger Timer im neuen Kochgang: Tipp zeigt den Schritt, nach dem Ablauf quittiert er; er endet beim Verlassen', () => {
   const k = kunst('alt', { a: [hand, warte(120)], b: [hand] });
-  const hier = { rid: 'alt', liste: 'a,b' };
   for (let i = 0; i < 3; i++) k.weiter(0);
   fertigGekocht(k.r, k.bausteine, um(1));
   k.tu('beginneFolge', 2);
-  assert.deepEqual(f.zeigeTimer('alt:1', hier, um(3)), hier);
+  const hier = k.id;
+  assert.deepEqual(f.zeigeTimer('alt/a/s02', hier, um(3)), hier);
   assert.deepEqual([k.karte(3), k.bild(3).aktuell, k.bild(3).erledigt, k.bild(3).kapseln.length], ['a2', false, 0, 1]);
   k.tu('zurAktuellen', 3);
   t.raeumeQuittierte(um(3));
@@ -448,7 +452,7 @@ test('Übriger Timer im neuen Kochgang: Tipp zeigt den Schritt, nach dem Ablauf 
   assert.deepEqual([k.karte(121), k.bild(121).leisten[0].tonAus], ['a1', true]);
   t.raeumeQuittierte(um(121));
   assert.equal(z.timer.length, 1, 'noch nicht bemerkt');
-  assert.deepEqual(f.zeigeTimer('alt:1', hier, um(121)), hier);
+  assert.deepEqual(f.zeigeTimer('alt/a/s02', hier, um(121)), hier);
   assert.deepEqual([k.bild(121).leisten.length, k.bild(121).leisten[0].tonAus, k.bild(121).erledigt], [1, false, 0]);
   t.raeumeQuittierte(um(121));
   assert.equal(z.timer.length, 0);
@@ -456,7 +460,7 @@ test('Übriger Timer im neuen Kochgang: Tipp zeigt den Schritt, nach dem Ablauf 
   // Ein quittierter Timer eines laufenden Kochens bleibt.
   const e = kunst('laufend', { a: [warte(10), hand], b: [hand] });
   e.weiter(0);
-  t.stelleStill('laufend:0');
+  t.stelleStill('laufend/a/s01');
   t.raeumeQuittierte(um(11));
   assert.equal(z.timer.length, 1);
 });
@@ -468,7 +472,7 @@ test('stelleText nennt die Karte wie der Kochmodus; Nachsehen lässt Balken und 
   k.weiter(0);
   k.weiter(0);
   assert.equal(text(0), 'Schritt 3');
-  k.tu('ansehen', 0, k.nr('a1'));
+  k.tu('ansehen', 0, k.key('a1'));
   assert.deepEqual([text(0), k.bild(0).zaehler], ['Schritt 1', 'Schritt 1 von 4']);
   k.tu('zurAktuellen', 0);
   k.weiter(0);
@@ -478,7 +482,7 @@ test('stelleText nennt die Karte wie der Kochmodus; Nachsehen lässt Balken und 
   const b = k.bild(10);
   assert.ok(b.karte.nachsehen);
   assert.deepEqual([text(10), b.zaehler, b.nummer], ['Nachsehen', 'Nachsehen · 4 von 4 erledigt', null]);
-  k.tu('ansehen', 10, k.nr('a1'));
+  k.tu('ansehen', 10, k.key('a1'));
   assert.deepEqual([k.bild(10).haupt.text, k.bild(10).zaehler], ['Wieder zum Nachsehen', 'Schritt 1 von 4']);
 });
 
@@ -486,8 +490,7 @@ test('Übriger Timer nach „Fertig": antippen zeigt ihn, neu bereitstellen begi
   const k = kunst('uebrig', { a: [hand, warte(120)], b: [hand] });
   for (let i = 0; i < 3; i++) k.weiter(0);
   fertigGekocht(k.r, k.bausteine, um(1));
-  const ziel = f.zeigeTimer('uebrig:1', null, um(5));
-  const teile = k.bausteine.filter((b) => ziel.liste.split(',').includes(b.id));
+  const teile = vorgang(f.zeigeTimer('uebrig/a/s02', null, um(5))).bausteine;
   assert.equal(f.kochBild(k.r, teile, um(5)).karte.schritt.text, 'a2');
   assert.equal(z.timer.length, 1, 'der Timer läuft weiter');
   kochen.merkeStartort(k.r, teile, null);
@@ -512,7 +515,7 @@ test('„Ton aus" lässt die Karte, wie sie ist; die Leiste bleibt ohne Knopf', 
   const k = kunst('ton', { a: [warte(10, { hinweis: 'Fest.' }), { waehrend: 0 }, hand] });
   k.weiter(0);
   const vorher = k.bild(11);
-  t.stelleStill('ton:0');
+  t.stelleStill('ton/a/s01');
   const nachher = k.bild(11);
   assert.deepEqual(nachher.karte, vorher.karte);
   assert.deepEqual(nachher.neben, vorher.neben);
@@ -548,9 +551,9 @@ test('Pause am Schluss: kein „Dann …", sondern was noch läuft', () => {
 test('Die Nummer einer angesehenen Karte bleibt, auch wenn ihr Timer endet', () => {
   const k = kunst('nummer', { a: [warte(45), hand], b: [hand, hand, hand, hand], c: [warte(60), hand] });
   for (let i = 0; i < 4; i++) k.weiter(0);
-  k.tu('ansehen', 1, k.nr('a1'));
+  k.tu('ansehen', 1, k.key('a1'));
   const vorher = k.bild(1).nummer;
-  k.tu('timerBeenden', 1, k.nr('a1'));
+  k.tu('timerBeenden', 1, k.key('a1'));
   assert.equal(k.bild(1).nummer, vorher);
   k.tu('timerZuruecknehmen', 2);
   assert.equal(k.bild(2).nummer, vorher);
@@ -614,7 +617,7 @@ function durchblaettern(r, bausteine, jeSchritt) {
   for (let n = 0; n < 2000; n++) {
     const b = f.kochBild(r, bausteine, jetzt);
     assert.equal(b.folge.length, b.gesamt, r.id);
-    assert.equal(new Set(b.folge.map((e) => e.nr)).size, b.gesamt, r.id);
+    assert.equal(new Set(b.folge.map((e) => e.key)).size, b.gesamt, r.id);
     if (b.art === 'pause' && !b.pause.bereit) { jetzt = b.pause.weiterUm; continue; }
     if (b.art === 'schritt' && !b.karte.nachsehen) erledigt.push(b.karte.schritt);
     if (b.haupt.art === 'fertig') return erledigt;
@@ -660,23 +663,23 @@ test('Beliebige Handlungen in beliebiger Folge: Der Stand bleibt schlüssig, und
     z.kochen = {};
     z.timer = [];
     const { bausteine } = r;
-    const nummern = kochen.kochSchritte(r, bausteine).map((s) => s.nr);
+    const nummern = kochen.kochSchritte(r, bausteine).map((s) => s.key);
     let jetzt = START;
     for (let n = 0; n < 60; n++) {
-      const nr = nummern[zufall(nummern.length)];
+      const key = nummern[zufall(nummern.length)];
       const timer = z.timer[zufall(z.timer.length || 1)];
       const was = zufall(12);
       if (was < 5) f.weiter(r, bausteine, jetzt);
       else if (was === 5) f.zurueckBlaettern(r, bausteine, jetzt);
-      else if (was === 6) f.ansehen(r, bausteine, nr, jetzt);
-      else if (was === 7) f.jetztMachen(r, bausteine, nr, jetzt);
+      else if (was === 6) f.ansehen(r, bausteine, key, jetzt);
+      else if (was === 7) f.jetztMachen(r, bausteine, key, jetzt);
       else if (was === 8) f.laenger(r, bausteine, jetzt);
-      else if (was === 9 && timer) f.timerBeenden(r, bausteine, timer.nr, jetzt);
+      else if (was === 9 && timer) f.timerBeenden(r, bausteine, timer.id, jetzt);
       else if (was === 10) f.timerZuruecknehmen(r, bausteine, jetzt) || f.schonWeiter(r, bausteine, jetzt) || f.zurAktuellen(r, bausteine, jetzt);
-      else if (timer) f.zeigeTimer(timer.id, { rid: r.id, liste: kochen.listenText(bausteine) }, jetzt);
+      else if (timer) f.zeigeTimer(timer.id, vorgangFuer(r, bausteine), jetzt);
       jetzt += zufall(12) * MIN;
       const b = f.kochBild(r, bausteine, jetzt);
-      assert.deepEqual(b.folge.map((e) => e.nr).sort((x, y) => x - y), nummern, r.id);
+      assert.deepEqual(b.folge.map((e) => e.key).sort(), [...nummern].sort(), r.id);
       assert.equal(new Set(z.timer.map((x) => x.id)).size, z.timer.length);
       assert.ok(b.karte || b.pause.dann || (b.pause.nurNochWarten && b.pause.ausserdem.length));
     }

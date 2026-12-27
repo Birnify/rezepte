@@ -82,28 +82,33 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Metallschüssel, feines Sieb und Passiertuch neben dem Herd bereitstellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Topf mit hellem Edelstahlboden wählen, damit der Bodensatz sichtbar ist.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Der Topf muss dreimal so hoch sein wie die flüssige Butter.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: schäumt stark auf"
         },
         {
+          "id": "s04",
           "text": "**200 g** Butterwürfel **2–3 Minuten** auf **Stufe 5** schmelzen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Auf **Stufe 5** **3–4 Minuten** weiterkochen, alle **30 Sekunden** am Boden entlang rühren, damit das Milcheiweiß nicht ansetzt.",
           "timer": 3,
           "frei": false,
@@ -111,6 +116,7 @@
           "hinweis": "schäumt grob, knistert laut (100–105 °C)"
         },
         {
+          "id": "s06",
           "text": "Wird das Knistern leiser, ständig rühren und am Topf bleiben: noch **2–3 Minuten**, bis es still und das Fett bernsteinfarben klar ist.",
           "timer": 2,
           "frei": false,
@@ -118,17 +124,20 @@
           "hinweis": "Feiner Schaum steigt, Hitze klettert; nussbraun, duftet; 145–150 °C"
         },
         {
+          "id": "s07",
           "text": "Sofort vom Herd nehmen und in die kalte Metallschüssel umgießen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Die Restwärme bräunt sonst weiter"
         },
         {
+          "id": "s08",
           "text": "Klar und haltbar: durch Sieb mit Passiertuch gießen. Mehr Aroma: Bodensatz mit dem Schneebesen lösen und mit umfüllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Zum Servieren in der Schüssel **5 Minuten** auf ca. **80 °C** abkühlen.",
           "timer": 5,
           "frei": true,
@@ -136,12 +145,14 @@
           "hinweis": "Achtung: heißer spritzt sie heftig"
         },
         {
+          "id": "s10",
           "text": "Je **40 g** Nussbutter **1 TL** Zitronensaft und **1 Prise** Salz einrühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "schäumt kurz auf"
         },
         {
+          "id": "s11",
           "text": "Die übrige Nussbutter **20 Minuten** abkühlen lassen.",
           "timer": 20,
           "frei": true,
@@ -149,6 +160,7 @@
           "hinweis": "Fertig, wenn sie nur noch lauwarm, aber noch flüssig ist"
         },
         {
+          "id": "s12",
           "text": "In ein sauberes Schraubglas füllen und kalt stellen.",
           "timer": null,
           "waehrend": null,

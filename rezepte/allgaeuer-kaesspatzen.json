@@ -100,72 +100,85 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Zwiebeln schälen und in dünne halbe Ringe schneiden oder hobeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "In einer Pfanne in reichlich Butter auf **Stufe 5** Farbe nehmen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nach Geschmack auch etwas dunkler"
         },
         {
+          "id": "s03",
           "text": "Mehl in eine Schüssel sieben. Eier, Mineralwasser und eine gute Prise Salz zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Schlagen, bis der Teig Blasen schlägt und schwer reißend vom Löffel fällt.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Von Hand oder Handrührgerät; sonst mit Wasser oder Mehl ausgleichen"
         },
         {
+          "id": "s05",
           "text": "Den Teig ca. **10 Minuten** ruhen lassen.",
           "timer": 10,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Den Backofen mit Auflaufform auf **80 °C** Ober-/Unterhitze vorwärmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Reichlich Wasser auf **Stufe 9** aufkochen, salzen und auf **Stufe 3–4** simmern lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Im großen Topf"
         },
         {
+          "id": "s08",
           "text": "Emmentaler, Bergkäse und Romadur reiben und vermengen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Teig portionsweise in den Spätzlehobel füllen und ins simmernde Wasser hobeln.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Dürfen nicht am Topfboden ansetzen"
         },
         {
+          "id": "s10",
           "text": "Schwimmen die Spätzle oben, noch **30 Sekunden** ziehen lassen.",
           "timer": 0.5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Mit dem Schaumlöffel abschöpfen und in die warme Auflaufform geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Eine Lage Käse darüberstreuen. Wiederholen, bis der Teig verbraucht ist.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Die gebräunten Zwiebeln auf den Kässpatzen verteilen und sofort servieren.",
           "timer": null,
           "waehrend": null

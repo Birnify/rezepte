@@ -98,32 +98,38 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Das Ei mit **50 g** Zucker und Margarine mit dem Handrührgerät glatt und schaumig rühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Vanillinzucker und Rum hinzufügen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mehl und Backpulver dazugeben und verrühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Der Teig wird etwas klebrig"
         },
         {
+          "id": "s04",
           "text": "Zuletzt nach und nach die Milch unterrühren, bis der Teig glatt und weich ist.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Das Waffeleisen aufheizen und bei Bedarf fetten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Den Teig portionsweise zu Waffeln backen und heiß servieren.",
           "timer": null,
           "waehrend": null

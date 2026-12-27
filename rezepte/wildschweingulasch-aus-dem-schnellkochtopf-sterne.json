@@ -161,6 +161,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Wacholder, Piment und Pfeffer **2 Minuten** auf **Stufe 5** trocken rösten.",
           "timer": 2,
           "frei": false,
@@ -168,48 +169,57 @@
           "hinweis": "bis sie duften"
         },
         {
+          "id": "s02",
           "text": "Sofort aus der Pfanne nehmen und im Mörser fein zerstoßen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Fleisch von Silberhaut und groben Sehnen befreien.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Feines Bindegewebe dranlassen"
         },
         {
+          "id": "s04",
           "text": "Zu große Stücke auf **3–4 cm** nachschneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Trocken tupfen und **30 Minuten** Zimmertemperatur annehmen lassen.",
           "timer": 30,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Bräter oder unbeschichtete Pfanne mit **1 EL** Schmalz auf **Stufe 8** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Fleisch in Portionen rundum kräftig braun anbraten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Herausnehmen, beiseitestellen und den Saft auffangen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Restliches Schmalz und Zwiebeln in dieselbe Pfanne auf **Stufe 5** geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "**20 Minuten** unter gelegentlichem Rühren schmoren.",
           "timer": 20,
           "frei": false,
@@ -217,6 +227,7 @@
           "hinweis": "goldbraun; bei Ansatz Wasser zugeben"
         },
         {
+          "id": "s11",
           "text": "Knoblauch und Tomatenmark **2 Minuten** unter Rühren mitrösten.",
           "timer": 2,
           "frei": false,
@@ -224,18 +235,21 @@
           "hinweis": "bis das Mark dunkler wird"
         },
         {
+          "id": "s12",
           "text": "Vom Herd nehmen, beide Paprikapulver einrühren, nach **30 Sekunden** mit einem Drittel Rotwein ablöschen.",
           "timer": 0.5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Auf **Stufe 6** zurückstellen und fast ganz einkochen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "bis es sirupartig glänzt"
         },
         {
+          "id": "s14",
           "text": "Mit dem 2. und 3. Drittel Wein wiederholen, insgesamt ca. **8 Minuten**.",
           "timer": 8,
           "frei": false,
@@ -243,27 +257,32 @@
           "hinweis": "Bratensatz immer lösen"
         },
         {
+          "id": "s15",
           "text": "Mit Wildfond ablöschen und den Bratensatz vollständig lösen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "Alles mit Fleisch und Saft in den sauberen Vitaquick geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s17",
           "text": "Demi-Glace, Lorbeer, Gewürze, Majoran, Orangenschale und Salz zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "Kurz erhitzen und rühren, bis die Demi-Glace geschmolzen ist.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nichts darf am Boden ansetzen"
         },
         {
+          "id": "s19",
           "text": "Deckel schließen, auf **Ring 2** bringen und **30 Minuten** auf **Stufe 5** garen.",
           "timer": 30,
           "frei": true,
@@ -271,6 +290,7 @@
           "hinweis": "Achtung: Topf steht unter Druck"
         },
         {
+          "id": "s20",
           "text": "Herd aus und den Druck **15 Minuten** von selbst abbauen lassen.",
           "timer": 15,
           "frei": true,
@@ -278,27 +298,32 @@
           "hinweis": "so bleibt das Fleisch saftiger"
         },
         {
+          "id": "s21",
           "text": "Ein Stück probieren: Es soll sich mit der Gabel leicht zerteilen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "sonst 5–10 Min. auf Ring 2 garen"
         },
         {
+          "id": "s22",
           "text": "Fleisch mit der Schaumkelle herausheben und abgedeckt beiseitestellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s23",
           "text": "Lorbeer und Orangenschale entfernen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s24",
           "text": "Sauce kurz mit dem Stabmixer pürieren und durch ein feines Sieb streichen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s25",
           "text": "In die Fetttrennkanne gießen, ca. **5 Minuten** absetzen lassen und das Fett abtrennen.",
           "timer": 5,
           "frei": true,
@@ -361,39 +386,46 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Pfanne ausspülen.",
           "timer": null,
-          "waehrend": 18
+          "waehrend": "gulasch/s19"
         },
         {
+          "id": "s02",
           "text": "Speck darin auf **Stufe 5** knusprig auslassen und herausnehmen.",
           "timer": null,
-          "waehrend": 18
+          "waehrend": "gulasch/s19"
         },
         {
+          "id": "s03",
           "text": "Schalotten mit **10 g** Butter, Zucker und 3 EL Wasser in einen kleinen Topf geben.",
           "timer": null,
-          "waehrend": 18
+          "waehrend": "gulasch/s19"
         },
         {
+          "id": "s04",
           "text": "Zugedeckt **10–12 Minuten** weich garen.",
           "timer": 10,
           "frei": true,
-          "waehrend": 18,
+          "waehrend": "gulasch/s19",
           "hinweis": "bis die Schalotten weich sind"
         },
         {
+          "id": "s05",
           "text": "Dann offen glänzend glasieren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "bis sie glänzen"
         },
         {
+          "id": "s06",
           "text": "Speckfett richtig heiß werden lassen, Champignons in einer Lage zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit **10 g** Butter **2–3 Minuten** braten, ohne zu rühren, dann fertig braten.",
           "timer": 2,
           "frei": false,
@@ -466,45 +498,53 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Sauce in einer breiten Pfanne offen auf **Stufe 5** einkochen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "bis sie den Löffelrücken überzieht"
         },
         {
+          "id": "s02",
           "text": "Auf **Stufe 2** stellen und die Schokolade einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit Rotweinessig und Salz abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**20 g** kalte Butter Stück für Stück einschwenken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Ab jetzt nicht mehr kochen"
         },
         {
+          "id": "s05",
           "text": "Das Fleisch **5 Minuten** in der Sauce erwärmen.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "**25 g** Butter in großer Pfanne auf **Stufe 6** aufschäumen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "bis sie nussig riecht, hellbraun"
         },
         {
+          "id": "s07",
           "text": "Spätzle dazugeben und mit einer Gabel auflockern.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Etwa **6 Minuten** unter gelegentlichem Wenden braten.",
           "timer": 6,
           "frei": false,
@@ -512,26 +552,31 @@
           "hinweis": "heiß und stellenweise goldbraun"
         },
         {
+          "id": "s09",
           "text": "Die Spätzle leicht salzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Die Garnitur kurz in der Pfanne erwärmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Gulasch in vorgewärmte tiefe Teller geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Schalotten, Champignons und Speck darauf verteilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Mit Petersilie bestreuen und die Spätzle daneben anrichten.",
           "timer": null,
           "waehrend": null

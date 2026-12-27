@@ -71,21 +71,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Filets mit der Pinzette auf Gräten prüfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Mit dem Messerrücken fest über die Haut streichen, um Wasser herauszudrücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Rundherum trocken tupfen und mit **3 g** Salz von allen Seiten salzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**20 Minuten** mit der Haut nach oben offen in den Kühlschrank legen.",
           "timer": 20,
           "frei": true,
@@ -135,26 +139,31 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Vom Lauch Wurzeln und dunkelgrüne Blätter abschneiden, es bleiben ca. **200 g**.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "lachs/s04"
         },
         {
+          "id": "s02",
           "text": "Das Weiße und Hellgrüne in **1 cm** breite Ringe schneiden.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "lachs/s04"
         },
         {
+          "id": "s03",
           "text": "Ringe im Sieb gründlich waschen und abtropfen lassen.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "lachs/s04"
         },
         {
+          "id": "s04",
           "text": "Lauch mit **15 g** Butter, **50 ml** Wasser und **2 g** Salz in einen kleinen Topf geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Zugedeckt **6 Minuten** auf **Stufe 4** dünsten.",
           "timer": 6,
           "frei": true,
@@ -162,6 +171,7 @@
           "hinweis": "Fertig, wenn der Lauch fast weich und noch leuchtend grün ist"
         },
         {
+          "id": "s06",
           "text": "Offen **3–4 Minuten** auf **Stufe 6** zu einer glänzenden Glasur einkochen.",
           "timer": 3,
           "frei": false,
@@ -169,6 +179,7 @@
           "hinweis": "weich, aber noch leuchtend grün"
         },
         {
+          "id": "s07",
           "text": "Den Lauch zugedeckt beiseitestellen.",
           "timer": null,
           "waehrend": null
@@ -241,16 +252,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Butterwürfel in den Kühlschrank stellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Die Schalotte sehr fein würfeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Schalotte, Wein und Essig in kleiner Sauteuse **5–6 Minuten** auf **Stufe 6** einkochen.",
           "timer": 5,
           "frei": false,
@@ -258,27 +272,32 @@
           "hinweis": "bis ca. 1,5 EL Sirup bleiben"
         },
         {
+          "id": "s04",
           "text": "Die Sauteuse vom Kochfeld ziehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Die Reduktion auf **Stufe 2** warm, aber nicht kochend erwärmen (ca. **60 °C**).",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Kalte Butter in 4–5 Portionen mit dem Schneebesen einmontieren; die Sauce bei **50–58 °C** halten, nie über **60 °C**.",
           "timer": null,
           "waehrend": null,
           "hinweis": "nächste, wenn die vorige fast weg ist"
         },
         {
+          "id": "s07",
           "text": "Mit Salz, weißem Pfeffer und wenigen Tropfen Zitronensaft abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Durch ein feines Sieb passieren und neben dem Kochfeld warm stellen.",
           "timer": null,
           "waehrend": null
@@ -325,23 +344,27 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Haut der Lachsfilets noch einmal gründlich trocken tupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Das Öl in der beschichteten Pfanne **2 Minuten** auf **Stufe 5** erhitzen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Filets mit der Haut nach unten einlegen, **20 Sekunden** mit der Palette andrücken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "damit sich die Haut nicht wölbt"
         },
         {
+          "id": "s04",
           "text": "**6–7 Minuten** auf **Stufe 5** nur auf der Haut braten, nicht bewegen, bis sie von unten zu etwa zwei Dritteln hell und undurchsichtig sind.",
           "timer": 6,
           "frei": false,
@@ -349,33 +372,39 @@
           "hinweis": "Haut goldbraun und hart"
         },
         {
+          "id": "s05",
           "text": "Filets wenden, Pfanne vom Kochfeld ziehen, **30–60 Sekunden** nachziehen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Kerntemperatur 46–48 °C"
         },
         {
+          "id": "s06",
           "text": "Die Filets sofort mit der Haut nach oben herausnehmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Den Lauch bei Bedarf **1 Minute** auf **Stufe 4** erwärmen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Den Schnittlauch in die Beurre blanc rühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Lauch mittig auf vorgewärmte Teller setzen, Lachs mit der Haut nach oben darauf.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Die Sauce um den Lauch gießen, nicht über die Haut.",
           "timer": null,
           "waehrend": null

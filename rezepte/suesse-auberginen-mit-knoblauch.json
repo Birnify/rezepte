@@ -84,21 +84,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Auberginen längs halbieren und in 3 cm breite Streifen schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Die Streifen in 3 cm lange Stücke schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "**3 EL** Öl im Wok auf **Stufe 8** erhitzen und durch behutsames Schwenken verteilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Auberginen **5 Minuten** unter Rühren braten.",
           "timer": 5,
           "frei": false,
@@ -106,21 +110,25 @@
           "hinweis": "bis gebräunt und Öl aufgesogen"
         },
         {
+          "id": "s05",
           "text": "Die Auberginen auf einen Teller geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "**0,5 EL** Öl im Wok erhitzen und den Knoblauch darin anbraten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Zucker, Sojasauce, Essig und Sherry zugeben und unter Rühren aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Auberginen zurückgeben und **3 Minuten** auf **Stufe 3** köcheln.",
           "timer": 3,
           "frei": false,
@@ -149,6 +157,7 @@
       "zutaten": [],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Auberginen bei Zimmertemperatur servieren.",
           "timer": null,
           "waehrend": null,

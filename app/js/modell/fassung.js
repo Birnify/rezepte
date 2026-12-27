@@ -1,5 +1,6 @@
 // Wann die App auf eine neue Fassung wechseln darf und wann sie nach einer fragt.
 import { z } from './stand.js';
+import { istBegonnen } from './vorgang.js';
 import { abgelaufen, klingelt } from './timer.js';
 
 const STUNDE = 3600000;
@@ -10,8 +11,7 @@ const LIEGEN_GEBLIEBEN = 24 * STUNDE;
 
 /** Was auf diesem Gerät gerade läuft; braucht keine Rezeptdaten und gilt deshalb schon vor dem Laden. */
 export const kochLage = (jetzt = Date.now()) => ({
-  kochvorgang: Object.values(z.kochen).some((listen) => Object.values(listen)
-    .some((s) => s.i > 0 && jetzt - (s.um ?? -Infinity) < LIEGEN_GEBLIEBEN)),
+  kochvorgang: Object.values(z.kochen).some((s) => istBegonnen(s) && jetzt - (s.um ?? -Infinity) < LIEGEN_GEBLIEBEN),
   timer: z.timer.some((t) => !abgelaufen(t, jetzt)) || klingelt(jetzt)
 });
 

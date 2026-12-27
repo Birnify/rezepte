@@ -110,16 +110,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Kartoffeln waschen, ungeschält mit kaltem Wasser bedecken, salzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "**25–30 Minuten** auf **Stufe 4** leise kochen.",
           "timer": 25,
           "frei": true,
@@ -127,28 +130,33 @@
           "hinweis": "Kartoffel rutscht vom Messer"
         },
         {
+          "id": "s04",
           "text": "Butter würfeln und zurück in den Kühlschrank stellen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "pueree/s03"
         },
         {
+          "id": "s05",
           "text": "Feines Sieb, Teigkarte und zweiten Topf bereitstellen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "pueree/s03"
         },
         {
+          "id": "s06",
           "text": "Abgießen und **2 Minuten** im Sieb ausdampfen lassen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Heiß pellen und sofort in einen breiten Topf pressen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Mit Küchentuch oder Gabel halten"
         },
         {
+          "id": "s08",
           "text": "**3–4 Minuten** auf **Stufe 4** kräftig mit dem Holzlöffel trockenrühren.",
           "timer": 3,
           "frei": false,
@@ -156,34 +164,40 @@
           "hinweis": "Kein Dampf, heller Film am Boden"
         },
         {
+          "id": "s09",
           "text": "Milch auf **Stufe 5** rührend bis kurz vors Kochen erhitzen.",
           "timer": null,
-          "waehrend": 7,
+          "waehrend": null,
           "hinweis": "Dann beiseitestellen"
         },
         {
+          "id": "s10",
           "text": "Auf **Stufe 2** zurückschalten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Kalte Butter in **5 Portionen** mit dem Holzlöffel kräftig einarbeiten; die nächste erst, wenn die vorige ganz aufgenommen ist.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Heiße Milch in dünnem Strahl einrühren, bis es cremig fällt.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Je nach Kartoffel 80–100 ml"
         },
         {
+          "id": "s13",
           "text": "Portionsweise mit der Teigkarte durch das feine Sieb streichen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht rühren, nur streichen"
         },
         {
+          "id": "s14",
           "text": "**1 Minute** auf **Stufe 2** kräftig mit dem Schneebesen aufschlagen.",
           "timer": 1,
           "frei": false,
@@ -191,6 +205,7 @@
           "hinweis": "Glänzt seidig"
         },
         {
+          "id": "s15",
           "text": "Mit Salz und Muskat abschmecken, sofort servieren.",
           "timer": null,
           "waehrend": null

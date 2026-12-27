@@ -33,10 +33,10 @@ test('kochLage liest den Stand ohne Rezeptdaten', () => {
   const jetzt = 1_000_000_000;
   const lage = (kochen, timer) => { Object.assign(z, { kochen, timer }); return kochLage(jetzt); };
   assert.deepEqual(lage({}, []), { kochvorgang: false, timer: false });
-  assert.equal(lage({ a: { jus: { i: 3, um: jetzt - 60 * MIN } } }, []).kochvorgang, true);
-  assert.equal(lage({ a: { jus: { i: 0, um: jetzt } } }, []).kochvorgang, false, 'auf Schritt 1 ist nichts begonnen');
-  assert.equal(lage({ a: { jus: { i: 3, um: jetzt - 25 * 60 * MIN } } }, []).kochvorgang, false, 'liegen geblieben');
-  assert.equal(lage({ a: { jus: { i: 3 } } }, []).kochvorgang, false, 'ganz alter Stand ohne Zeit');
+  assert.equal(lage({ a: { fertig: ['x'], um: jetzt - 60 * MIN } }, []).kochvorgang, true);
+  assert.equal(lage({ a: { fertig: [], um: jetzt } }, []).kochvorgang, false, 'auf Schritt 1 ist nichts begonnen');
+  assert.equal(lage({ a: { fertig: ['x'], um: jetzt - 25 * 60 * MIN } }, []).kochvorgang, false, 'liegen geblieben');
+  assert.equal(lage({ a: { fertig: ['x'] } }, []).kochvorgang, false, 'ohne Zeit');
   assert.equal(lage({}, [{ id: 'a:0', ende: jetzt + 1 }]).timer, true);
   assert.equal(lage({}, [{ id: 'a:0', ende: jetzt - 1000 }]).timer, true, 'läutet');
   assert.equal(lage({}, [{ id: 'a:0', ende: jetzt - 1000, still: true }]).timer, false, 'Ton aus');

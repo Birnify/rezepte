@@ -13,7 +13,7 @@ const schliesser = '<button type="button" class="rund" data-aktion="blattZu" ari
 function ablaufZeile(e, { text = e.satz, rechts = '', fest = false } = {}) {
   const inhalt = `${punkt(e.b, 36)}<span class="ablaufworte"><small>${esc(e.b.name)}</small><span class="zweizeilig" lang="de">${esc(text)}</span></span>${rechts}`;
   return fest ? `<div class="ablaufzeile">${inhalt}</div>`
-    : `<button type="button" class="ablaufzeile" data-aktion="schrittAnsehen" data-key="${e.nr}">${inhalt}${pfeil}</button>`;
+    : `<button type="button" class="ablaufzeile" data-aktion="schrittAnsehen" data-key="${esc(e.key)}">${inhalt}${pfeil}</button>`;
 }
 
 const gruppe = (titel, rechts, zeilen, klasse = '') => (zeilen.length ? `<div class="ablaufkopf"><h2>${titel}</h2><span>${rechts}</span></div>

@@ -66,36 +66,43 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Das Wasserbad im Thermomix auf **68 °C** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Bei Rippen am Stück die weiße Silberhaut auf der Knochenseite abziehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Die Rippen rundum mit dem Steakgewürz bestreuen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Ein ganzes Stück in **2–3** Abschnitte schneiden, damit es in die Beutel passt.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Die Rippen mit dem Vakuumierer vakuumieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Bei **68 °C** die Beutel vollständig untertauchen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Abgedeckt **18–24 Stunden** garen.",
           "timer": 1080,
           "frei": true,
@@ -154,16 +161,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Rippen aus dem Wasserbad nehmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**120 ml** Fleischsaft durch ein feines Sieb in einen kleinen Topf gießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "**30 Minuten** in Kühlschrank oder Gefrierfach stellen.",
           "hinweis": "Fertig, wenn das Fett fest ist.",
           "timer": 30,
@@ -171,27 +181,32 @@
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Das Fett mit einem Löffel abnehmen und wegwerfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Senf, Ahornsirup, Balsamico (falls verwendet) und Stärke gut einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Unter Rühren auf **Stufe 7** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "**5 Minuten** auf **Stufe 5** köcheln, bis die Glasur einen Löffelrücken überzieht.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Die Glasur abschmecken.",
           "timer": null,
           "waehrend": null
@@ -228,23 +243,27 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Den Gasgrill reinigen, den Rost ölen und auf hohe Hitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Die Rippen beidseitig mit Glasur bestreichen und leicht ölen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "damit sie nicht kleben"
         },
         {
+          "id": "s03",
           "text": "Die Rippen **2–3 Minuten** je Seite grillen, bis sie leicht verkohlen; beim Wenden weitere Glasur auftragen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "In Portionsstücke schneiden und servieren.",
           "timer": null,
           "waehrend": null

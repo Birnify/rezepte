@@ -100,26 +100,31 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Butterschmalz im Bräter auf **Stufe 6** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Zwiebelwürfel und Speckscheiben darin anbraten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Den Grünkohl zufügen und etwas angehen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit **100 ml** Brühe ablöschen, salzen, pfeffern, Muskat und Senf einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Zugedeckt gut **45 Minuten** auf **Stufe 3** garen.",
           "timer": 45,
           "frei": true,
@@ -127,6 +132,7 @@
           "hinweis": "Fertig, wenn der Kohl weich und dunkelgrün ist"
         },
         {
+          "id": "s06",
           "text": "Würste dazugeben, bei Bedarf Brühe nachgießen und **30 Minuten** weitergaren.",
           "timer": 30,
           "frei": true,
@@ -134,6 +140,7 @@
           "hinweis": "Fertig, wenn der Kohl zart und die Würste durch und durch heiß sind"
         },
         {
+          "id": "s07",
           "text": "Vom Herd nehmen und am besten über Nacht ziehen lassen.",
           "timer": 480,
           "frei": true,
@@ -193,11 +200,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Grünkohl auf **Stufe 5** wieder erhitzen und erst jetzt das Kasseler zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Kasseler ca. **20 Minuten** auf **Stufe 3** mitgaren, bei Bedarf noch etwas Brühe angießen.",
           "timer": 20,
           "frei": true,
@@ -205,43 +214,51 @@
           "hinweis": "So bleibt es saftig, und nichts brennt an"
         },
         {
+          "id": "s03",
           "text": "Kartoffeln mit Schale in Salzwasser auf **Stufe 9** aufkochen.",
           "timer": null,
-          "waehrend": 8
+          "waehrend": "anrichten/s02"
         },
         {
+          "id": "s04",
           "text": "Kartoffeln in ca. **20 Minuten** auf **Stufe 5** gar kochen.",
           "timer": 20,
           "frei": true,
-          "waehrend": 8,
+          "waehrend": "anrichten/s02",
           "hinweis": "Fertig, wenn ein Messer leicht in die Kartoffeln gleitet"
         },
         {
+          "id": "s05",
           "text": "Kartoffeln abgießen, in der Butter schwenken und würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Kasseler, Mettenden und Speck aus dem Bräter nehmen, abgedeckt beiseitestellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Den Grünkohl noch einmal abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Kartoffelmehl mit wenig kaltem Wasser glatt rühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Unter den Grünkohl rühren und kurz aufkochen, bis er bindet.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Grünkohl mit Kasseler, Mettenden, Speck und Kartoffeln auf Tellern anrichten.",
           "timer": null,
           "waehrend": null

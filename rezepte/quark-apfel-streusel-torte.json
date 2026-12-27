@@ -85,17 +85,20 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Backofen auf **180 °C** Ober-/Unterhitze vorheizen und die Springform fetten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Mehl, Zucker, Butter, Vanillezucker und Salz mit den Knethaken verarbeiten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "bei Bedarf mit der Hand nachkneten"
         },
         {
+          "id": "s03",
           "text": "Etwa **zwei Drittel** der Streusel in die Form geben und leicht andrücken.",
           "timer": null,
           "waehrend": null
@@ -163,11 +166,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Sahne, Quark, Zucker, Eier, Stärke, Vanillezucker und Zitronensaft glatt verrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Die Quarkmasse auf den Streuselboden geben.",
           "timer": null,
           "waehrend": null
@@ -202,16 +207,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Äpfel schälen und in Spalten schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Die Spalten auf der Quarkmasse verteilen und die restlichen Streusel darüberstreuen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Im vorgeheizten Ofen **50 Minuten** (bis 60) bei **180 °C** backen.",
           "timer": 50,
           "frei": true,
@@ -219,6 +227,7 @@
           "hinweis": "Fertig, wenn die Streusel goldbraun sind und die Mitte kaum wackelt"
         },
         {
+          "id": "s04",
           "text": "Den Kuchen mindestens **30 Minuten** in der Form auskühlen lassen.",
           "timer": 30,
           "frei": true,

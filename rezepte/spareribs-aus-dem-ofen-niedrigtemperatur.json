@@ -91,21 +91,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Spareribs in Stücke zu je **4–5** Rippchen teilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Alle Zutaten für die Gewürzmischung vermengen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Die Rippchen kräftig damit einmassieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Über Nacht im Kühlschrank durchziehen lassen.",
           "timer": 480,
           "frei": true,
@@ -169,11 +173,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Alle Zutaten für die Sauce vermengen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Ebenfalls über Nacht im Kühlschrank ziehen lassen.",
           "timer": 480,
           "frei": true,
@@ -206,41 +212,49 @@
       "zutaten": [],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Flüssigkeit, die sich bei den Rippchen gesammelt hat, zur Sauce gießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Die Sauce mit dem Stabmixer kräftig durchmixen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Den Backofen auf **100 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**1–2** Schlauchstücke in Blechlänge abschneiden, an einem Ende verknoten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Die Rippchen nebeneinander einfüllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Die Rippchen im Schlauch mit der Sauce begießen und den Schlauch zubinden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit der Naht nach oben aufs Blech legen und oben **1 cm** breit einschneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "**2 Stunden 30 Minuten** bei **100 °C** Ober-/Unterhitze garen.",
           "timer": 150,
           "frei": true,
@@ -248,6 +262,7 @@
           "hinweis": "Fertig, wenn das Fleisch durchgegart ist, aber noch fest am Knochen sitzt."
         },
         {
+          "id": "s09",
           "text": "Auf **120–150 °C** Ober-/Unterhitze erhöhen und **1 Stunde** weitergaren.",
           "timer": 60,
           "frei": true,
@@ -281,6 +296,7 @@
       "zutaten": [],
       "schritte": [
         {
+          "id": "s01",
           "text": "Den Bratschlauch aus dem Ofen nehmen und ca. **10 Minuten** etwas abkühlen lassen.",
           "timer": 10,
           "frei": true,
@@ -288,17 +304,20 @@
           "hinweis": "Fertig, wenn der Schlauch zusammengefallen ist und kaum noch dampft."
         },
         {
+          "id": "s02",
           "text": "Aufschneiden und die Sauce in einem Topf auffangen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Die Rippchen vorsichtig herausheben und beiseitestellen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: sie zerfallen leicht"
         },
         {
+          "id": "s04",
           "text": "Die Sauce auf **Stufe 8** unter häufigem Rühren sirupartig einkochen.",
           "timer": 5,
           "frei": false,
@@ -306,11 +325,13 @@
           "hinweis": "ca. 5–8 Minuten"
         },
         {
+          "id": "s05",
           "text": "Die Rippchen beidseitig mit Sauce bepinseln, aufs Backpapierblech legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Unter dem Backofengrill grillen, bis die Glasur dunkel ist.",
           "timer": null,
           "waehrend": null,

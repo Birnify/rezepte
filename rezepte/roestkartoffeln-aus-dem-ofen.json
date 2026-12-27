@@ -78,31 +78,37 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Ein Backblech mit Backpapier auslegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Kartoffeln schälen und in kleine Würfel schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Brühepulver, Rosmarin, Kräutern, Öl, Salz und Pfeffer vermengen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Auf dem Blech verteilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Etwa **30 Minuten** backen.",
           "hinweis": "Fertig, wenn die Kartoffeln knusprig sind.",
           "timer": 30,

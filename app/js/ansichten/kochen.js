@@ -4,7 +4,8 @@ import { neuZeichnen } from '../kern/buehne.js';
 import { ersetze, zurueck, verlasse, nameVon } from '../kern/router.js';
 import { adresse } from '../adressen.js';
 import { rezept } from '../modell/rezepte.js';
-import { kochAuswahl, listenText, schrittText, zurGemerktenStelle } from '../modell/kochen.js';
+import { kochAuswahl, oeffneVorgang, schrittText, zurGemerktenStelle } from '../modell/kochen.js';
+import { vorgang } from '../modell/vorgang.js';
 import * as folge from '../modell/kochfolge.js';
 import { stelleStill, raeumeQuittierte } from '../modell/timer.js';
 import { fertigGekocht, abschlussText } from '../modell/abschluss.js';
@@ -65,10 +66,10 @@ function aktionen({ r, bausteine, eltern, bild }) {
     }),
     kochNeben: wennFrei((ziel) => {
       const art = ziel.dataset.key;
-      return MIT_SCHRITT.includes(art) ? tue(NEBEN[art], bild.karte.nr) : tue(NEBEN[art]);
+      return MIT_SCHRITT.includes(art) ? tue(NEBEN[art], bild.karte.key) : tue(NEBEN[art]);
     }),
-    timerStart: wennFrei(() => { tonFreigeben(); return tue(folge.starteSchrittTimer, bild.karte.nr); }),
-    timerEnde: wennFrei(() => tue(folge.timerBeenden, bild.karte.nr)),
+    timerStart: wennFrei(() => { tonFreigeben(); return tue(folge.starteSchrittTimer, bild.karte.key); }),
+    timerEnde: wennFrei(() => tue(folge.timerBeenden, bild.karte.key)),
     tonAus: wennFrei((ziel) => { stelleStill(ziel.dataset.key); return true; }),
     timerSprung: wennFrei((ziel) => {
       const id = ziel.dataset.key;
@@ -83,13 +84,12 @@ function aktionen({ r, bausteine, eltern, bild }) {
       return oeffne({ art: 'folge', reiter });
     },
     schrittAnsehen: (ziel) => {
-      const nr = ziel.dataset.key;
-      return nr === 'pause' ? tue(folge.zurAktuellen) : tue(folge.ansehen, Number(nr));
+      const { key } = ziel.dataset;
+      return key === 'pause' ? tue(folge.zurAktuellen) : tue(folge.ansehen, key);
     },
     zurStelle: wennFrei(() => {
       const ziel = zurGemerktenStelle(r, bausteine);
-      const hier = ziel.rid === r.id && ziel.liste === listenText(bausteine);
-      schliesseBlatt(() => { if (hier) neuZeichnen(); else ersetze(adresse.kochen(ziel.rid, ziel.liste)); });
+      schliesseBlatt(() => { if (ziel) ersetze(adresse.kochen(ziel)); else neuZeichnen(); });
       return false;
     })
   };
@@ -104,7 +104,7 @@ function nachZeichnen(r, bausteine, bild) {
     text: ({ schritt }) => schrittText(r, schritt),
     beiSprung: (i) => {
       schliesseBlatt();
-      folge.ansehen(r, bausteine, bild.folge[i].nr);
+      folge.ansehen(r, bausteine, bild.folge[i].key);
       neuZeichnen();
     },
     beiAbbruch: neuZeichnen
@@ -131,24 +131,24 @@ export const kochen = {
   vollbild: true,
   takt: true,
   titel: () => 'Kochen',
-  betreten(id, liste) {
-    const r = rezept(id);
-    const { bausteine, genannt } = kochAuswahl(r, liste);
-    if (genannt) folge.beginneFolge(r, bausteine);
+  betreten(id) {
+    const v = vorgang(id);
+    if (v) folge.beginneFolge(v.r, v.bausteine);
     clearInterval(resttakt);
     resttakt = setInterval(frischeRest, 30000);
   },
-  zeichne(id, liste) {
+  /** `id`: der Vorgang. Bei Adressen von früher nennen `rid` und `liste`, was zu kochen ist; dann geht es zum Vorgang dafür. */
+  zeichne(id, rid, liste) {
     merkeRollstand();
-    const r = rezept(id);
-    const { bausteine, genannt, naechster } = kochAuswahl(r, liste);
+    const v = vorgang(id);
+    const r = v ? v.r : rezept(rid);
+    const { bausteine, naechster } = v || kochAuswahl(r, liste);
     const bild = folge.kochBild(r, bausteine);
-    offen = bild && { r, bausteine };
+    offen = v && bild && { r, bausteine };
     wachhalten();
     if (!bild) return nichtsOffen(r, naechster);
-    // Die Bausteine gehören in die Adresse: Tageswechsel oder Abhaken ändern dann nicht, was gekocht wird.
-    if (!genannt) return { html: '', danach: () => ersetze(adresse.kochen(r.id, listenText(bausteine))) };
-    merkeKennung(`${r.id}/${listenText(bausteine)}|${bild.kennung}`);
+    if (!v) return { html: '', danach: () => ersetze(adresse.kochen(oeffneVorgang(r, bausteine))) };
+    merkeKennung(`${id}|${bild.kennung}`);
     const eltern = bild.von || elternSeite(r, bausteine);
     const wo = lage();
     const telefon = wo === 'telefon';

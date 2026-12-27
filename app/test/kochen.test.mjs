@@ -1,12 +1,13 @@
 // Bereitstellen und Kochen.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { probeRezept } from './umgebung.mjs';
+import { probeRezept, mitIds } from './umgebung.mjs';
 
 const { daten, hakeAb } = await import('../js/modell/rezepte.js');
 const k = await import('../js/modell/kochen.js');
 
 const { z } = await import('../js/modell/stand.js');
+const v = await import('../js/modell/vorgang.js');
 const { fertigGekocht } = await import('../js/modell/abschluss.js');
 const t = await import('../js/modell/timer.js');
 const folge = await import('../js/modell/kochfolge.js');
@@ -16,7 +17,7 @@ const { heute, tagPlus } = await import('../js/helfer.js');
 /** Rezept mit je zwei Schritten; Essen in `inTagen` Tagen (null: nicht im Plan). */
 function vorbereitet(id, inTagen) {
   const r = probeRezept(id);
-  r.bausteine.forEach((b) => { b.schritte = [{ text: `${b.id} 1` }, { text: `${b.id} 2` }]; });
+  r.bausteine.forEach((b) => { b.schritte = mitIds([{ text: `${b.id} 1` }, { text: `${b.id} 2` }]); });
   daten.rezepte.push(r);
   if (inTagen != null) plan.setzeTermin([id], tagPlus(heute(), inTagen), '19:00');
   return r;
@@ -24,8 +25,8 @@ function vorbereitet(id, inTagen) {
 const ids = (bausteine) => bausteine.map((b) => b.id);
 /** So oft „Weiter". */
 const blaettern = (r, bausteine, n) => { for (let i = 0; i < n; i++) folge.weiter(r, bausteine); };
-/** Der gespeicherte Eintrag eines Kochens. */
-const gespeichert = (r, bausteine = r.bausteine) => k.standEintrag(r.id, k.listenText(bausteine));
+/** Der gespeicherte Vorgang; undefined, wenn es keinen gibt. */
+const gespeichert = (r, bausteine = r.bausteine) => z.kochen[v.vorgangFuer(r, bausteine)];
 
 test('Auswahl: genannter Baustein, sonst heute Fälliges, sonst alles bei nicht eingeplantem Gericht', () => {
   const frei = vorbereitet('frei', null);
@@ -82,14 +83,15 @@ test('Fertig hakt die gekochten Bausteine ab, leert den Stand; Rückgängig stel
   const r = vorbereitet('ab', 0);
   hakeAb(r, 'jus', true);
   const bausteine = k.kochAuswahl(r, 'jus,teig').bausteine;
-  gespeichert(r, bausteine).i = 2;
+  blaettern(r, bausteine, 2);
+  const vorher = structuredClone(gespeichert(r, bausteine));
   const abschluss = fertigGekocht(r, bausteine);
   assert.equal(abschluss.anzahl, 1, 'schon Abgehaktes zählt nicht');
   assert.deepEqual(z.erledigt.ab, { jus: true, teig: true });
-  assert.deepEqual(z.kochen.ab, {});
+  assert.equal(gespeichert(r, bausteine), undefined);
   abschluss.rueckgaengig();
   assert.deepEqual(z.erledigt.ab, { jus: true, teig: false });
-  assert.deepEqual(z.kochen.ab, { 'jus,teig': { i: 2 } });
+  assert.deepEqual(gespeichert(r, bausteine), vorher);
   const frei = vorbereitet('ohne', null);
   assert.equal(fertigGekocht(frei, frei.bausteine).anzahl, 0, 'nicht im Plan: nichts abhaken');
   assert.equal(z.erledigt.ohne, undefined);
@@ -105,12 +107,12 @@ test('Fertig mit allem erledigt nimmt das Gericht aus dem Plan; Rückgängig ste
   const abschluss = fertigGekocht(r, rest);
   assert.ok(abschluss.ausDemPlan);
   assert.equal(plan.planEintrag(r), null);
-  assert.equal(z.kochen.ganz, undefined);
+  assert.deepEqual(v.vorgaengeVon(r), []);
   assert.equal(z.bereit.ganz, undefined);
   abschluss.rueckgaengig();
   assert.equal(plan.planEintrag(r), eintrag);
   assert.deepEqual(z.erledigt.ganz, { jus: true, teig: false, teller: false });
-  assert.equal(z.kochen.ganz['teig,teller'].i, 2);
+  assert.equal(gespeichert(r, rest).fertig.length, 2);
   assert.deepEqual(z.bereit.ganz, { 'teig:0': true });
 });
 
@@ -127,19 +129,43 @@ test('Startort: gemerkt beim Beginn, bleibt beim Blättern und Timersprung; Koch
   k.merkeStartort(r, r.bausteine, '#/plan');
   assert.equal(k.laufendesKochen()?.r.id === 'ort', false, 'noch nichts begonnen');
   blaettern(r, r.bausteine, 2);
-  const s = gespeichert(r);
-  z.timer = [{ id: 'ort:0', rezept: 'ort', baustein: 'jus', nr: 0, liste: 'jus,teig,teller', ende: Date.now() + 60000 }];
-  folge.zeigeTimer('ort:0', null);
-  k.merkeStartort(r, r.bausteine, '#/kochen/x/jus');
+  z.timer = [{ id: 'ort/jus/s01', vorgang: v.vorgangFuer(r, r.bausteine), ende: Date.now() + 60000 }];
+  folge.zeigeTimer('ort/jus/s01', null);
+  k.merkeStartort(r, r.bausteine, '#/kochen/x~1');
   k.merkeStartort(r, r.bausteine, null);
-  assert.equal(s.von, '#/plan');
+  assert.equal(gespeichert(r).von, '#/plan');
   k.merkeStartort(r, r.bausteine, '');
-  assert.equal(s.von, '#/', 'neu von der Übersicht begonnen');
+  assert.equal(gespeichert(r).von, '#/', 'neu von der Übersicht begonnen');
 });
 
 test('Timer ohne Rezept oder Teil werden aussortiert', () => {
   vorbereitet('da', null);
-  z.timer = [{ id: 'a', rezept: 'da', baustein: 'jus' }, { id: 'b', rezept: 'weg', baustein: 'jus' }, { id: 'c', rezept: 'da', baustein: 'weg' }];
+  const ende = 1000; // abgelaufen
+  z.timer = ['da/jus/s01', 'weg/jus/s01', 'da/weg/s01'].map((id) => ({ id, vorgang: 'da~1', ende }));
   t.raeumeTimer();
-  assert.deepEqual(z.timer.map((t) => t.id), ['a']);
+  assert.deepEqual(z.timer.map((x) => x.id), ['da/jus/s01']);
+});
+
+test('Timer eines entfernten Teils läuft unter dem Namen des Gerichts weiter, bis er abgelaufen und angetippt ist', () => {
+  const r = vorbereitet('rest', null);
+  z.timer = [{ id: 'rest/weg/s01', vorgang: 'rest~1', ende: 5000, dauer: 1 }];
+  t.raeumeTimer(4000);
+  assert.deepEqual([t.timerListe().length, t.timerTeil(z.timer[0]).name], [1, 'rest']);
+  assert.equal(folge.kochBild(r, r.bausteine, 4000).kapseln[0].name, 'rest');
+  assert.equal(folge.zeigeTimer('rest/weg/s01', null, 4000), null);
+  assert.equal(z.timer.length, 1);
+  assert.equal(folge.zeigeTimer('rest/weg/s01', null, 6000), null);
+  assert.equal(z.timer.length, 0);
+});
+
+test('Kennungen sind einmalig, auch gegen Timer eines beendeten Vorgangs; vor dem ~ steht das Gericht', () => {
+  const r = vorbereitet('kennung', null);
+  const a = v.neueKennung('kennung', 1000);
+  z.timer = [{ id: 'kennung/jus/s01', vorgang: a, ende: 1 }];
+  const b = k.oeffneVorgang(r, r.bausteine, 1000);
+  assert.notEqual(a, b);
+  assert.equal(k.oeffneVorgang(r, r.bausteine, 2000), b, 'dieselben Teile, derselbe Vorgang');
+  assert.equal(v.gerichtAus(b), 'kennung');
+  assert.equal(z.kochen[b].begonnen, 1000);
+  assert.deepEqual([v.vorgang(b).r, v.vorgang(a), v.vorgang('toString'), v.vorgang(undefined)], [r, null, null, null]);
 });

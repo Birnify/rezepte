@@ -23,12 +23,13 @@ export const adresse = {
   gericht: (id) => seite('plan', id),
   einkauf: (id) => seite('einkauf', id),
   bereit: (id, teile) => mitListe(seite('bereit', id), teile),
-  kochen: (id, teile) => mitListe(seite('kochen', id), teile),
+  /** `vorgang`: die Kennung des Kochvorgangs. Adressen von früher („rezept/teile") führt `routen.js` ans Ziel. */
+  kochen: (vorgang) => seite('kochen', vorgang),
   /** Seite zum Weitergeben, relativ zur App: Sie trägt die Vorschau (Foto, Name) und leitet in die App weiter. */
   teilen: (id, teil) => `r/${encodeURIComponent(id)}/${teil ? `?teil=${encodeURIComponent(teil)}` : ''}`
 };
 
-/** { seite, rid, rest }; `rest` ist der Baustein oder die Bausteinliste. */
+/** { seite, rid, rest }; `rest` ist der Baustein oder die Bausteinliste. Im Kochmodus steht in `rid` der Vorgang. */
 export function lies(hash) {
   const [name, rid, rest] = adressTeile(hash);
   return { seite: name, rid, rest };

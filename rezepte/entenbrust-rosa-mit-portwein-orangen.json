@@ -64,55 +64,65 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Entenbrüste **30 Minuten** vor dem Braten aus dem Kühlschrank nehmen.",
           "timer": 30,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Silberhaut und Sehnen auf der Fleischseite abziehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Überstehende Hautränder bündig abschneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Die Haut mit Küchenpapier sehr gründlich trocken tupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Die Haut im Abstand von **5 mm** rautenförmig einschneiden.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht ins Fleisch, sonst läuft Saft aus"
         },
         {
+          "id": "s06",
           "text": "Beide Seiten mit **4,5 g** Salz würzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "1 Prozent des Fleischgewichts"
         },
         {
+          "id": "s07",
           "text": "Ofen auf **140 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Ein Gitter mit Blech darunter auf die mittlere Schiene setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Brüste mit der Haut nach unten in eine kalte Pfanne ohne Fett legen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Kalte Pfanne, sonst bleibt Haut dick"
         },
         {
+          "id": "s10",
           "text": "Fett **12–14 Minuten** auf **Stufe 4** auslassen, nicht bewegen; dabei zwei- bis dreimal in eine Schale abgießen.",
           "timer": 12,
           "frei": false,
@@ -120,32 +130,38 @@
           "hinweis": "Leise brutzeln, nicht spritzen. Fertig: Fett ca. 2 mm, Haut tief goldbraun und fest"
         },
         {
+          "id": "s11",
           "text": "Brüste wenden und die Fleischseite **1 Minute** auf **Stufe 6** anbraten.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Schnittkanten mit der Zange je **20 Sekunden** an den Boden drücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Herd aus, Fett bis auf ca. **1 EL** abgießen und aufheben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Mit der Haut nach oben auf das Gitter im Ofen legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Thermometer seitlich in die Mitte der dicksten Stelle stecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "**8–12 Minuten** garen, bis die Kerntemperatur **53 °C** erreicht ist.",
           "timer": 8,
           "frei": true,
@@ -153,6 +169,7 @@
           "hinweis": "Medium: 57 °C. Über 62 °C wird grau"
         },
         {
+          "id": "s17",
           "text": "Herausnehmen und **8 Minuten** offen, Haut oben, ruhen lassen.",
           "timer": 8,
           "frei": true,
@@ -220,42 +237,49 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**5 g** Butter in einer Sauteuse auf **Stufe 5** aufschäumen lassen.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Schalotte darin **3 Minuten** weich schwitzen.",
           "timer": 3,
           "frei": false,
-          "waehrend": 9
+          "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Thymian und Pfefferkörner zugeben.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit **60 ml** Portwein und **60 ml** Orangensaft ablöschen.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": null
         },
         {
+          "id": "s05",
           "text": "In **5–6 Minuten** auf ca. **2 EL** sirupartig auf **Stufe 7** einkochen.",
           "timer": 5,
           "frei": false,
-          "waehrend": 9
+          "waehrend": null
         },
         {
+          "id": "s06",
           "text": "**300 ml** Kalbsfond angießen.",
           "timer": null,
-          "waehrend": 9
+          "waehrend": null
         },
         {
+          "id": "s07",
           "text": "In **10–12 Minuten** auf ca. **80 ml** auf **Stufe 7** einkochen.",
           "timer": 10,
           "frei": false,
-          "waehrend": 9,
+          "waehrend": null,
           "hinweis": "Dabei Schaum abheben"
         }
       ]
@@ -324,70 +348,83 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Restliches Fett (ca. **1 EL**) aus der Pfanne abgießen.",
           "timer": null,
-          "waehrend": 16
+          "waehrend": "ente/s17"
         },
         {
+          "id": "s02",
           "text": "Bratensatz mit **2 EL** Wasser auf **Stufe 5** lösen und zum Jus geben.",
           "timer": null,
-          "waehrend": 16
+          "waehrend": "ente/s17"
         },
         {
+          "id": "s03",
           "text": "Orangenschale zugeben und **2 Minuten** auf **Stufe 3** ziehen lassen.",
           "timer": 2,
           "frei": false,
-          "waehrend": 16
+          "waehrend": "ente/s17"
         },
         {
+          "id": "s04",
           "text": "Jus durch ein feines Sieb in einen kleinen Topf passieren, Schalotten mit einem Löffel ausdrücken.",
           "timer": null,
-          "waehrend": 16
+          "waehrend": "ente/s17"
         },
         {
+          "id": "s05",
           "text": "Jus auf **Stufe 4** bis zum Aufwallen erhitzen, dann auf **Stufe 2**.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Den ausgetretenen Fleischsaft einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "**15 g** eiskalte Butter würfelweise einschwenken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Jus glänzt und überzieht den Löffel"
         },
         {
+          "id": "s08",
           "text": "Mit **0,5 TL** Sherryessig und Salz abschmecken, nicht mehr kochen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Dünn: vorher mehr. Dick: 1–2 EL Wasser"
         },
         {
+          "id": "s09",
           "text": "Brüste, Haut unten, quer zur Faser in **1 cm** Scheiben schneiden.",
           "timer": null,
           "waehrend": null,
           "hinweis": "So bricht die knusprige Haut nicht"
         },
         {
+          "id": "s10",
           "text": "Schnittflächen mit Meersalzflocken und Pfeffer würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Püree als Nocke links auf vorgewärmte Teller setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "**5–6** Scheiben Ente leicht gefächert, Haut oben, anlegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Jus als Spiegel daneben gießen, nicht über die Haut.",
           "timer": null,
           "waehrend": null

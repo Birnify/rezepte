@@ -126,42 +126,50 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Butter in der ungereinigten Steakpfanne auf **Stufe 5** zergehen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Zwiebelwürfel und Knoblauch zugeben und kurz anschwitzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Bis es duftet"
         },
         {
+          "id": "s03",
           "text": "Tomatenmark unterrühren und anrösten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mehl darüberstäuben und ebenfalls etwas anrösten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Unter Rühren mit dem Rotwein ablöschen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Mit dem Rinderfond aufgießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Rosmarin, Thymian, Lorbeerblatt und grüne Pfefferkörner zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "**15–20 Minuten** auf **Stufe 3** köcheln lassen.",
           "timer": 15,
           "frei": true,
@@ -169,16 +177,19 @@
           "hinweis": "Bis die Sauce sämig ist"
         },
         {
+          "id": "s09",
           "text": "Mit Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Rosmarin, Thymian und Lorbeerblatt entfernen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Zu den fertig gegarten Steaks servieren.",
           "timer": null,
           "waehrend": null

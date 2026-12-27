@@ -2,6 +2,7 @@
 import { adresse } from './adressen.js';
 import { gerichte } from './helfer.js';
 import { rezept, baustein } from './modell/rezepte.js';
+import { vorgang, gerichtAus } from './modell/vorgang.js';
 import { planListe, planEintrag } from './modell/plan.js';
 import { uebersicht } from './ansichten/uebersicht.js';
 import { rezeptSeite } from './ansichten/rezept.js';
@@ -28,6 +29,17 @@ export const bereiche = [
 // Zweiter Teil (wahlfrei): die Bausteine, die gekocht werden, als Liste „jus,teig".
 const mitRezept = (ansicht) => ([rid, liste]) => (rezept(rid) ? [ansicht, [rid, liste]] : null);
 
+/**
+ * Der Vorgang. Gibt es ihn nicht mehr, führt die Adresse zum Bereitstellen seines Gerichts: Sie allein beginnt kein neues
+ * Kochen. Eine Adresse von früher nennt statt der Kennung Rezept und Bausteinliste; die Ansicht findet den Vorgang dazu.
+ */
+function kochvorgang([kennung, liste]) {
+  if (vorgang(kennung)) return [kochen, [kennung]];
+  if (rezept(kennung)) return [kochen, [null, kennung, liste]];
+  const rid = gerichtAus(kennung);
+  return rezept(rid) ? [bereit, [rid], adresse.bereit(rid)] : null;
+}
+
 export const tabelle = {
   bereiche,
   standard: [uebersicht, []],
@@ -46,6 +58,6 @@ export const tabelle = {
       return bid ? [rezeptSeite, [rid], adresse.rezept(rid)] : [rezeptSeite, [rid]];
     }],
     ['bereit', mitRezept(bereit)],
-    ['kochen', mitRezept(kochen)]
+    ['kochen', kochvorgang]
   ])
 };

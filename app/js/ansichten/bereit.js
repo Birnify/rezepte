@@ -3,7 +3,7 @@ import { woher, ersetze } from '../kern/router.js';
 import { adresse } from '../adressen.js';
 import { esc, kurz, dauer, mengeText, zutatMenge, tagKurz, tagPlus, heute } from '../helfer.js';
 import { rezept, faktor, arbeitVon } from '../modell/rezepte.js';
-import { kochAuswahl, listenText, merkeStartort } from '../modell/kochen.js';
+import { kochAuswahl, oeffneVorgang, merkeStartort } from '../modell/kochen.js';
 import { folgeDauer } from '../modell/kochfolge.js';
 import {
   bereitHaken, setzeBereit, bereitStand, bereitZaehler, fuerWann, teileZurWahl, geraeteFuer, geraetSchluessel, portionenHinweis, schonErledigt
@@ -93,7 +93,7 @@ function kopf(r, fuer, bausteine, eltern) {
 /** Der Kochmodus nimmt den Platz von Bereitstellen ein: beides zusammen ist ein Schritt zurück. */
 function losGehts(r, bausteine) {
   merkeStartort(r, bausteine, von);
-  ersetze(adresse.kochen(r.id, listenText(bausteine)));
+  ersetze(adresse.kochen(oeffneVorgang(r, bausteine)));
   return false;
 }
 

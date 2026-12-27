@@ -11,6 +11,8 @@ const m = await import('../js/modell/plan.js');
 const { heute, tagMinus } = await import('../js/helfer.js');
 
 r.daten.rezepte = ['a', 'b', 'c', 'd'].map(probeRezept);
+r.daten.schrittnummern = { a: [] };
+(await import('../js/modell/umwandlung.js')).wandleAltenStand(); // wie beim Start der App
 const a = r.rezept('a');
 const [jus, teig] = a.bausteine;
 
@@ -107,10 +109,12 @@ test('Sammelliste: die Auswahl beginnt neu, wenn ein Gericht kommt, geht oder ne
 
 test('Einplanen lässt ein laufendes Kochen stehen', () => {
   m.ausDemPlan('d');
-  z.kochen.d = { jus: { i: 2, um: 1 }, teig: { i: 0 } };
+  const anlass = { art: 'gericht', rezept: 'd' };
+  const laufend = { anlass, teile: ['d/jus'], fertig: ['d/jus/s01'], um: 1 };
+  z.kochen = { 'd~1': laufend, 'd~2': { anlass, teile: ['d/teig'], fertig: [] } };
   z.bereit.d = { 'jus:0': true };
   m.inDenPlan('d');
-  assert.deepEqual(z.kochen.d, { jus: { i: 2, um: 1 } });
+  assert.deepEqual(z.kochen, { 'd~1': laufend });
   assert.equal(z.bereit.d, undefined);
 });
 

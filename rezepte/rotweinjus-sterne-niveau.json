@@ -135,27 +135,32 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**10 g** Butter in einer Sauteuse auf **Stufe 5** aufschäumen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Schalotten mit Zucker **5–6 Minuten** weich und goldbraun schwitzen.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Pfeffer, Thymian und Lorbeer zugeben, **30 Sekunden** mitschwitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Rotwein und Portwein ablöschen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "**6–8 Minuten** auf **Stufe 7** auf ca. **3 EL** einkochen, nicht weiter.",
           "timer": 6,
           "frei": false,
@@ -163,22 +168,26 @@
           "hinweis": "Sirup, träge Blasen, Schalotten glänzen. Weiter eingekocht wird es bitter"
         },
         {
+          "id": "s06",
           "text": "Würfel-Variante: Demi-Glace und **80 ml** Wasser auf **Stufe 6** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Würfel-Variante: in **6–8 Minuten** auf ca. **100 ml** einkochen.",
           "timer": 6,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Fond-Variante: stattdessen **400 ml** Kalbsfond zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Fond-Variante: **15–20 Minuten** auf **Stufe 7** auf ca. **100 ml** einkochen.",
           "timer": 15,
           "frei": false,
@@ -186,12 +195,14 @@
           "hinweis": "Dabei Schaum abheben"
         },
         {
+          "id": "s10",
           "text": "Nappe-Probe: Jus überzieht den Löffelrücken dunkel glänzend, ein Tropfen verläuft nicht wässrig.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Fingerstrich bleibt stehen; Tropfen auf kaltem Teller prüfen"
         },
         {
+          "id": "s11",
           "text": "Durch ein feines Sieb in einen kleinen Topf passieren, Schalotten kräftig ausdrücken.",
           "timer": null,
           "waehrend": null,
@@ -237,17 +248,20 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Jus auf **Stufe 4** erhitzen, bis er gerade aufwallt, dann auf **Stufe 2** zurückschalten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**20 g** eiskalte Butter würfelweise einschwenken, danach unter **80 °C** halten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Bis der Jus spiegelt. Nicht mehr kochen, sonst trennt sich die Butter"
         },
         {
+          "id": "s03",
           "text": "Mit Sherryessig tropfenweise und mit Salz abschmecken.",
           "timer": null,
           "waehrend": null,

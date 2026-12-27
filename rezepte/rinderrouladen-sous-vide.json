@@ -109,46 +109,55 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Rouladen mit Senf bestreichen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Je Roulade **1 Scheibe** Speck, **1** Gewürzgurke und Zwiebelringe auflegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Fest aufrollen und mit Zahnstochern fixieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Olivenöl in der Edelstahlpfanne auf **Stufe 8** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Die Rouladen von allen Seiten scharf anbraten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Mit Salz und Pfeffer würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit Lorbeerblatt und Wacholder in den Beutel legen und vakuumieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Das Wasserbad im Thermomix auf **68 °C** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Die Rouladen **10 Stunden** sous-vide garen, bis sie butterzart sind.",
           "timer": 600,
           "frei": true,
@@ -186,41 +195,49 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Rouladen aus dem Beutel nehmen und den Saft auffangen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Die Rouladen abgedeckt ruhen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Den Saft aus dem Beutel in eine Pfanne gießen und den Rotwein zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Auf **Stufe 6–7** einkochen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Die Rinderbrühe zugeben und alles zu einer Sauce reduzieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Die Rouladen kurz in der Sauce erwärmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Zahnstocher entfernen, Rouladen in Scheiben schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Mit der Sauce servieren.",
           "timer": null,
           "waehrend": null

@@ -137,21 +137,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Tomaten samt Saft in einer Schüssel mit der Hand grob zerdrücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Harte Stielansätze und Schalenreste entfernen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Olivenöl in einem breiten Topf auf **Stufe 4** erwärmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Schalotten, Karotte und Knoblauch **8–10 Minuten** glasig dünsten.",
           "timer": 8,
           "frei": false,
@@ -159,6 +163,7 @@
           "hinweis": "Ohne Farbe, riecht süß, brutzelt nicht"
         },
         {
+          "id": "s05",
           "text": "Tomatenmark einrühren und **2 Minuten** auf **Stufe 5** anrösten.",
           "timer": 2,
           "frei": false,
@@ -166,21 +171,25 @@
           "hinweis": "Etwas dunkler, setzt leicht an"
         },
         {
+          "id": "s06",
           "text": "Tomaten zugeben, Dosen mit **150 ml** Wasser ausspülen und angießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "**4 g** Salz, Zucker, Lorbeer und Thymian zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Auf **Stufe 6** einmal aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "**90 Minuten** halb zugedeckt auf **Stufe 3** nur einzeln blubbern lassen (spritzt es: **Stufe 2**), alle **15 Minuten** am Boden rühren.",
           "timer": 90,
           "frei": false,
@@ -188,23 +197,27 @@
           "hinweis": "Fertig: ⅓ weniger, sämig, dunkelrot, oranger Ölfilm am Rand; rund, nicht spitz-sauer"
         },
         {
+          "id": "s10",
           "text": "Vom Herd nehmen, Basilikum einlegen, **10 Minuten** zugedeckt ziehen.",
           "timer": 10,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Basilikum, Thymian, Lorbeer und Knoblauch herausnehmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Portionsweise durch ein feines Sieb streichen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nur Kerne und Fasern bleiben"
         },
         {
+          "id": "s13",
           "text": "Die Unterseite des Siebs abstreifen.",
           "timer": null,
           "waehrend": null
@@ -253,11 +266,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die passierte Sauce auf **Stufe 4** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Läuft sie dünn vom Löffel, **5–10 Minuten** offen einkochen.",
           "timer": 5,
           "frei": false,
@@ -265,11 +280,13 @@
           "hinweis": "Deckt den Löffel, kein Wasserrand"
         },
         {
+          "id": "s03",
           "text": "Vom Herd nehmen und die kalte Butter einrühren, bis sie glänzt.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null

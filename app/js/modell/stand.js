@@ -1,5 +1,12 @@
 // Der gespeicherte Stand: Grundwerte und die Umwandlung alter Stände.
 // `z` lesen und ändern nur die Module in modell/; alle anderen rufen deren Funktionen.
+//
+// Format 2 (konzept-verbesserung.md 2.5). Jede Stelle heißt „rezept/teil/schritt"; Schritte tragen feste IDs.
+//   kochen  { Vorgang: { anlass, teile, fertig, jetzt, …, von, begonnen, um } }   Felder: kochfolge.js
+//           anlass: { art: 'gericht', rezept }; vorgesehen, noch nicht erzeugt: { art: 'menue', datum, zeit }
+//   timer   [{ id: 'rezept/teil/schritt', vorgang, ende, dauer (Minuten), still? }]
+//           Gibt es den Vorgang nicht mehr, ist der Timer von einem beendeten Kochen übrig und gehört zu keinem.
+// Format 1 (Schrittnummern, Kochstand je Rezept und Teileliste) wandelt umwandlung.js um, sobald die Rezepte da sind.
 import { oeffneSpeicher } from '../kern/zustand.js';
 
 export const STANDARD_ZEIT = '19:00';
@@ -22,7 +29,7 @@ function ohneEinzelEinkauf(stand) {
   delete stand.einkaufRezept;
 }
 
-/** Der Kochstand hängt an der Liste der Bausteine. */
+/** Format 1: Der Kochstand hängt an der Liste der Bausteine. */
 function kochStandJeListe(stand) {
   for (const [rid, s] of Object.entries(stand.kochen)) {
     if (s?.schluessel != null) stand.kochen[rid] = { [s.schluessel]: { i: s.i } };
@@ -31,20 +38,54 @@ function kochStandJeListe(stand) {
 
 const istObjekt = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 
+const istTextliste = (x) => Array.isArray(x) && x.every((e) => typeof e === 'string');
+const istVorgang = (s) => istObjekt(s) && istObjekt(s.anlass) && istTextliste(s.teile) && istTextliste(s.fertig);
+const istTimer = (t) => istObjekt(t) && typeof t.id === 'string' && Number.isFinite(t.ende);
+const istFormat2 = (stand) => stand.format >= 2;
+/** In Format 2 heißt ein Timer „rezept/teil/schritt"; „huhn:7" hat eine alte Fassung hineingeschrieben. */
+const passtTimer = (stand) => (t) => istTimer(t) && (!istFormat2(stand) || t.id.split('/').length === 3);
+const passtKochen = (stand) => (x) => (istFormat2(stand) ? istVorgang(x) : istObjekt(x) && Object.values(x).every(istObjekt));
+
+/** Nur die Einträge behalten, die passen; liefert, ob welche weggefallen sind. */
+function behalte(stand, feld, passt) {
+  const alle = Object.entries(stand[feld]);
+  const gute = alle.filter(([, x]) => passt(x));
+  if (gute.length === alle.length) return false;
+  stand[feld] = Object.fromEntries(gute);
+  return true;
+}
+
 /**
- * Trägt der umgewandelte Stand, was die App beim Zeichnen voraussetzt? Nur das wird geprüft: Ein zu strenger Blick legte
- * einen brauchbaren Plan beiseite.
+ * Ein falsch gebauter Kochstand oder Timer kostet nur sich selbst, nie den Plan. Das kommt vor, wenn ein Fenster mit einer
+ * Fassung ohne Format-Sperre noch schreibt. Haken im Bereitstellen fallen ebenso weg, aber ohne Meldung.
  */
-const gueltig = (stand) => stand.plan.every((e) => istObjekt(e) && typeof e.rezept === 'string')
-  && stand.timer.every((t) => istObjekt(t) && typeof t.id === 'string' && Number.isFinite(t.ende))
-  && ['erledigt', 'einkauf', 'bereit', 'kochen'].every((feld) => Object.values(stand[feld]).every(istObjekt))
-  && Object.values(stand.kochen).every((listen) => Object.values(listen).every(istObjekt));
+function saeubere(stand) {
+  if (!istFormat2(stand)) {
+    // Format 1: Unter einem Rezept stehen mehrere Kochstände, nur der falsche geht.
+    for (const x of Object.values(stand.kochen).filter(istObjekt)) {
+      if (Object.values(x).some(istObjekt)) for (const liste of Object.keys(x)) if (!istObjekt(x[liste])) delete x[liste];
+    }
+  }
+  const vorher = stand.timer.length;
+  stand.timer = stand.timer.filter(passtTimer(stand));
+  behalte(stand, 'bereit', istObjekt);
+  return behalte(stand, 'kochen', passtKochen(stand)) || stand.timer.length < vorher;
+}
+
+/**
+ * Trägt der Stand, was die App beim Zeichnen voraussetzt? Nur das wird geprüft: Ein zu strenger Blick legte einen
+ * brauchbaren Plan beiseite.
+ */
+export const gueltig = (stand) => stand.plan.every((e) => istObjekt(e) && typeof e.rezept === 'string')
+  && ['erledigt', 'einkauf', 'bereit'].every((feld) => Object.values(stand[feld]).every(istObjekt))
+  && stand.timer.every(passtTimer(stand)) && Object.values(stand.kochen).every(passtKochen(stand));
 
 /**
  * Neue Umwandlungen hinten anhängen; jede muss auch auf neue Stände folgenlos anwendbar sein.
  * `format`: zählt hoch, sobald eine ältere Fassung der App den Stand nicht mehr richtig lesen könnte. Sie schreibt dann
- * nichts mehr und bittet um Neuladen. Stände ohne Nummer sind Format 1.
+ * nichts mehr und bittet um Neuladen. Stände ohne Nummer sind Format 1. Was dafür die Rezepte braucht, gehört nicht hierher,
+ * sondern nach umwandlung.js.
  */
-export const FORM = { format: 1, leer: LEER, schritte: [terminZuPlan, ohneEinzelEinkauf, kochStandJeListe], gueltig };
+export const FORM = { format: 2, leer: LEER, schritte: [terminZuPlan, ohneEinzelEinkauf, kochStandJeListe], gueltig, entbehrlich: ['kochen', 'timer', 'bereit'], saeubere };
 
-export const { z, speichern, neuLesen, gesperrt, beschaedigt } = oeffneSpeicher('rezepte.zustand', FORM);
+export const { z, speichern, neuLesen, wandleUm, gesperrt, beschaedigt, gesaeubert } = oeffneSpeicher('rezepte.zustand', FORM);

@@ -107,51 +107,61 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Zwiebel schälen und klein schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "In etwas Öl auf **Stufe 5** anschwitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Petersilie fein hacken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Feta in kleine Würfel schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Hackfleisch, Zwiebel, Petersilie und Gewürze in eine Schüssel geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Semmelbrösel, Ei und Zitronensaft zugeben und alles gut vermengen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Die Masse zu gleich großen, flachen Fladen formen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Mittig etwas Feta verteilen und mit dem Fleisch verschließen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Mit angefeuchteten Händen zu Rollen formen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "In Öl rundherum **10–12 Minuten** auf **Stufe 6** durchbraten.",
           "timer": 10,
           "frei": false,

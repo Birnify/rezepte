@@ -61,17 +61,20 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Gemüsebrühe auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Blumenkohl darin auf **Stufe 5** bissfest kochen, nach Belieben mit **1 Prise** Salz.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht zu lange, er gart noch nach"
         },
         {
+          "id": "s03",
           "text": "Abgießen und das Kochwasser auffangen.",
           "timer": null,
           "waehrend": null,
@@ -153,53 +156,63 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Butter in einer tiefen, weiten Pfanne auf **Stufe 5** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Mehl darüberstäuben und mit dem Schneebesen rührend hell anschwitzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Das Mehl soll hell bleiben"
         },
         {
+          "id": "s03",
           "text": "**300 ml** Kochwasser unter ständigem Rühren angießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Die Milch zufügen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Sauce auf **Stufe 3** unter Rühren einige Minuten köcheln.",
           "timer": null,
           "waehrend": null,
           "hinweis": "weiterrühren, damit nichts ansetzt"
         },
         {
+          "id": "s06",
           "text": "Bei Bedarf etwas Brühe oder Milch zufügen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Die Sauce mit Senf, Zucker, Essig, Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Blumenkohl hineingeben und dabei Platz für die Eier lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Eier aufschlagen und einzeln mit einer Kelle in die Sauce setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Deckel auflegen, je nach Eigröße **10–15 Minuten** auf **Stufe 2** ziehen lassen.",
           "timer": 10,
           "frei": false,

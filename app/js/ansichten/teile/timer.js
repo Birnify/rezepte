@@ -3,7 +3,7 @@ import { registriereAktion, neuZeichnen } from '../../kern/buehne.js';
 import { sicher } from '../../kern/einstieg.js';
 import { gehe, ersetze } from '../../kern/router.js';
 import { adresse, lies, istKochablauf } from '../../adressen.js';
-import { rezept, baustein } from '../../modell/rezepte.js';
+import { vorgang } from '../../modell/vorgang.js';
 import { gesperrt } from '../../modell/stand.js';
 import * as timer from '../../modell/timer.js';
 import { zeigeTimer } from '../../modell/kochfolge.js';
@@ -23,7 +23,7 @@ export function zeichneKapseln() {
   const schluessel = liste.map((t) => `${t.id}:${um(t)}`).join('|');
   if (schluessel !== gezeigt) {
     gezeigt = schluessel;
-    leiste.innerHTML = liste.map((t) => timerKapsel(t.id, baustein(rezept(t.rezept), t.baustein), um(t))).join('');
+    leiste.innerHTML = liste.map((t) => timerKapsel(t.id, timer.timerTeil(t), um(t))).join('');
   }
   for (const el of leiste.querySelectorAll('[data-zeit]')) {
     const t = liste.find((x) => x.id === el.dataset.zeit);
@@ -43,7 +43,7 @@ export function zeichneKapseln() {
 export const beiAblauf = (tun) => { abgelaufen = tun; };
 
 export function takt(beiAenderung) {
-  sicher(timer.raeumeTimer, { still: true });
+  sicher(() => timer.raeumeTimer(), { still: true });
   let zuletzt = timer.abgelaufeneIds();
   const uhr = setInterval(() => sicher(() => {
     // Unter der Seite „aktualisiert" ist „Ton aus" nicht zu erreichen: Nach dem Neuladen läutet der Timer weiter.
@@ -58,18 +58,21 @@ export function takt(beiAenderung) {
   zeichneKapseln();
 }
 
-/** Das gerade gezeigte Kochen, sonst null. */
-function offenesKochen() {
-  const { seite, rid, rest } = lies(location.hash);
-  return seite === 'kochen' && rid && rest ? { rid, liste: rest } : null;
+/** Der gerade gezeigte Kochvorgang, sonst null. */
+function offenerVorgang() {
+  const { seite, rid } = lies(location.hash);
+  return (seite === 'kochen' && vorgang(rid)?.id) || null;
 }
 
 /** Zum Schritt eines laufenden Timers oder zum Teil eines abgelaufenen, auch in ein anderes Kochen. */
 export function springe(id) {
   if (!timer.findeTimer(id)) return;
-  const wohin = zeigeTimer(id, offenesKochen());
-  if (!wohin) return hinweis('Den Schritt gibt es nicht mehr.');
-  const hin = adresse.kochen(wohin.rid, wohin.liste);
+  const wohin = zeigeTimer(id, offenerVorgang());
+  if (!wohin) {
+    neuZeichnen(); // ein abgelaufener ist damit beendet
+    return hinweis('Den Schritt gibt es nicht mehr.');
+  }
+  const hin = adresse.kochen(wohin);
   if (location.hash === hin) neuZeichnen();
   // Aus Kochen oder Bereitstellen ohne neuen Eintrag, damit ein Schritt zurück hinausführt.
   else if (istKochablauf(location.hash)) ersetze(hin);

@@ -59,16 +59,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Rindfleisch in kleine Stücke schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "In einem Topf in Olivenöl auf **Stufe 8** anbraten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Zugedeckt **60–90 Minuten** auf **Stufe 3** köcheln, bis es weich ist.",
           "timer": 60,
           "frei": true,
@@ -113,41 +116,48 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Aubergine streifenweise schälen, einen Teil der Schale stehen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "In kleine Stücke schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "**10 Minuten** in Salzwasser legen, damit die Bitterstoffe austreten.",
           "timer": 10,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "fleisch/s03"
         },
         {
+          "id": "s05",
           "text": "Aubergine aus dem Salzwasser in eine Auflaufform geben.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "fleisch/s03"
         },
         {
+          "id": "s06",
           "text": "Salzen und mit **1 EL** Öl beträufeln.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "fleisch/s03"
         },
         {
+          "id": "s07",
           "text": "Im Ofen ca. **30 Minuten** garen.",
           "timer": 30,
           "frei": true,
-          "waehrend": 2,
+          "waehrend": "fleisch/s03",
           "hinweis": "Fertig, wenn die Stücke weich und leicht gebräunt sind"
         }
       ]
@@ -216,26 +226,31 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Zwiebel und Knoblauch klein schneiden.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "fleisch/s03"
         },
         {
+          "id": "s02",
           "text": "Eine Hälfte der Peperoni klein schneiden, die andere in Scheiben zur Dekoration beiseitelegen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "fleisch/s03"
         },
         {
+          "id": "s03",
           "text": "Zwiebel, gehackte Peperoni, Knoblauch in Olivenöl auf **Stufe 6** anbraten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Salz, Pfeffer und Pul Biber abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Das weich gegarte Fleisch zugeben und kurz mitbraten.",
           "timer": null,
           "waehrend": null
@@ -297,16 +312,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Tomaten- und Paprikamark in Olivenöl auf **Stufe 5** anbraten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**70 ml** kochendes Wasser zugießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit Salz und Pfeffer abschmecken und aufkochen.",
           "timer": null,
           "waehrend": null
@@ -343,26 +361,31 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Tomate in Scheiben schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Auberginen aus dem Ofen nehmen und das Fleisch darauf verteilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Die Tomatensauce darübergießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Tomaten- und Peperonischeiben belegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Weitere **30 Minuten** bei **200 °C** Ober-/Unterhitze garen.",
           "timer": 30,
           "frei": true,

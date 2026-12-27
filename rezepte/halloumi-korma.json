@@ -58,11 +58,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Den Reis nach Packungsangabe zubereiten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Nach Wunsch etwas Curry- und Kurkumapulver ins Kochwasser geben.",
           "timer": null,
           "waehrend": null
@@ -187,11 +189,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Etwa **65 g** Cashewkerne mit kochendem Wasser übergießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**10–30 Minuten** einweichen.",
           "timer": 10,
           "frei": true,
@@ -199,52 +203,62 @@
           "hinweis": "Fertig, wenn sich die Kerne leicht zerdrücken lassen"
         },
         {
+          "id": "s03",
           "text": "Halloumi und **35 g** Cashewkerne auf **Stufe 6** rundum goldbraun braten.",
           "timer": null,
-          "waehrend": 3,
+          "waehrend": "korma/s02",
           "hinweis": "Beschichtete Pfanne"
         },
         {
+          "id": "s04",
           "text": "Aus der Pfanne nehmen und beiseitestellen.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "korma/s02"
         },
         {
+          "id": "s05",
           "text": "Die Zwiebeln in der Pfanne auf **Stufe 4–5** dünsten.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "korma/s02"
         },
         {
+          "id": "s06",
           "text": "Paprika und Zucchini auf **Stufe 6** braten, bis das Gemüse gar ist.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "korma/s02"
         },
         {
+          "id": "s07",
           "text": "Eingeweichte Cashewkerne abgießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Mit Ingwer in der Kokosmilch mit Stabmixer oder Hochleistungsmixer fein pürieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Hitze auf **Stufe 3** senken und die Cashew-Kokosmilch zum Gemüse geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Mit Salz, Pfeffer, Cayenne, Chiliflocken und Ras el Hanout würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Mit Curry, Kurkuma, Garam Masala, Tikka-Paste und Zitronensaft abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Zum Binden den Joghurt einrühren.",
           "timer": null,
           "waehrend": null,
@@ -286,21 +300,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Kurz vor dem Servieren Halloumi und gebratene Cashewkerne unterheben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Den Koriander hacken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Reis auf Tellern oder in Schüsseln anrichten und Sauce großzügig darübergeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Koriander und **1 Prise** Garam Masala bestreuen.",
           "timer": null,
           "waehrend": null

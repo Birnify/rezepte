@@ -98,11 +98,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Kartoffeln in der Schale auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Ca. **25 Minuten** auf **Stufe 5** kochen.",
           "timer": 25,
           "frei": true,
@@ -110,11 +112,13 @@
           "hinweis": "Fertig, wenn ein Messer ohne Widerstand hineingleitet"
         },
         {
+          "id": "s03",
           "text": "Abgießen und mindestens zweimal kalt abschrecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Ca. **1 Stunde** beiseitestellen.",
           "timer": 60,
           "frei": true,
@@ -122,31 +126,37 @@
           "hinweis": "Fertig, wenn die Kartoffeln nur noch lauwarm sind"
         },
         {
+          "id": "s05",
           "text": "Lauwarm pellen und in dünne Scheiben schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Leicht mit Salz und Pfeffer würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Fleischbrühe auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Senf, **2 TL** Rapsöl und Essig mit dem Schneebesen unterrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Die heiße Marinade über die Kartoffeln gießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Speck mit **2 TL** Rapsöl auf **Stufe 5** goldgelb auslassen, Schalotte die letzten **2 Minuten** glasig mitdünsten.",
           "timer": 2,
           "frei": false,
@@ -154,16 +164,19 @@
           "hinweis": "Speck und Schalotte nicht dunkel werden lassen"
         },
         {
+          "id": "s11",
           "text": "Speck und Schalotte zu den Kartoffeln geben und gut mischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Mit Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Ca. **2 Stunden** ziehen lassen, gelegentlich durchmischen.",
           "timer": 120,
           "frei": true,

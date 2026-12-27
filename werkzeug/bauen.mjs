@@ -104,6 +104,7 @@ writeFileSync(join(dist, 'daten.json'), JSON.stringify({
   stand: new Date().toISOString(),
   rezepte: aktive,
   vorrat: ergebnis.vorrat,
+  schrittnummern: ergebnis.schrittnummern,
 }));
 
 for (const r of aktive) {

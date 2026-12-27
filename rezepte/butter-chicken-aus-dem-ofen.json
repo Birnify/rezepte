@@ -95,21 +95,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ingwer und Knoblauch fein reiben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Mit Joghurt, Limettensaft, Salz und Gewürzen zur Marinade rühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Hähnchenstücke mit der Marinade mischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mindestens **1 Stunde** durchziehen lassen.",
           "timer": 60,
           "frei": true,
@@ -191,32 +195,38 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Zwiebel fein hacken, Ingwer und Knoblauch reiben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Zwiebel in **2 EL** Butter auf **Stufe 4–5** glasig anschwitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Tomaten, Zimt, Salz, Cayennepfeffer, Ingwer und Knoblauch zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Zugedeckt **20 Minuten** auf **Stufe 3** köcheln, ab und zu rühren.",
           "timer": 20,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Restliche **2 EL** Butter, Honig und Sahne einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Weitere **3 Minuten** köcheln.",
           "timer": 3,
           "frei": false,
@@ -252,11 +262,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Fleisch in einer Auflaufform **25 Minuten** garen.",
           "timer": 25,
           "frei": true,
@@ -264,17 +276,20 @@
           "hinweis": "Ziel: 65 °C Kerntemperatur"
         },
         {
+          "id": "s03",
           "text": "Fleisch aus der Marinade heben, in die Sauce geben und kurz umrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**2 Minuten** in der Sauce mitköcheln lassen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Nach Wunsch mit gehacktem Koriander bestreuen.",
           "timer": null,
           "waehrend": null

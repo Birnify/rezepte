@@ -104,6 +104,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ricotta **2 Stunden** im Sieb abtropfen lassen.",
           "timer": 120,
           "frei": true,
@@ -111,12 +112,14 @@
           "hinweis": "Ergibt ca. 220 g"
         },
         {
+          "id": "s02",
           "text": "Mit Parmesan, Zitronenschale, Salz, Muskat, Pfeffer glatt rühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Kräftig würzen, Löffel steht"
         },
         {
+          "id": "s03",
           "text": "In den Spritzbeutel füllen und kalt stellen.",
           "timer": null,
           "waehrend": null
@@ -172,43 +175,50 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Mehl häufen und eine Mulde hineindrücken.",
           "timer": null,
-          "waehrend": 0
+          "waehrend": "fuellung/s01"
         },
         {
+          "id": "s02",
           "text": "**1 Ei** und **3 Eigelb** verquirlen und auf **110 g** bringen.",
           "timer": null,
-          "waehrend": 0,
+          "waehrend": "fuellung/s01",
           "hinweis": "Fehlende Menge mit Wasser ergänzen"
         },
         {
+          "id": "s03",
           "text": "Ei und **5 ml** Olivenöl in die Mulde geben.",
           "timer": null,
-          "waehrend": 0
+          "waehrend": "fuellung/s01"
         },
         {
+          "id": "s04",
           "text": "Mit der Gabel von innen nach außen das Mehl einrühren.",
           "timer": null,
-          "waehrend": 0
+          "waehrend": "fuellung/s01"
         },
         {
+          "id": "s05",
           "text": "Alles mit der Teigkarte zu einem Kloß zusammenschieben.",
           "timer": null,
-          "waehrend": 0
+          "waehrend": "fuellung/s01"
         },
         {
+          "id": "s06",
           "text": "**10 Minuten** kräftig von Hand kneten.",
           "timer": 10,
           "frei": false,
-          "waehrend": 0,
+          "waehrend": "fuellung/s01",
           "hinweis": "Glatt, seidig, sattgelb, federt zurück"
         },
         {
+          "id": "s07",
           "text": "Straff in Folie **60 Minuten** bei Raumtemperatur ruhen lassen.",
           "timer": 60,
           "frei": true,
-          "waehrend": 0,
+          "waehrend": "fuellung/s01",
           "hinweis": "Weicher als Ganzei-Teig"
         }
       ]
@@ -295,87 +305,103 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Teig vierteln, drei Viertel wieder einwickeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Ein Viertel flach drücken und durch die dickste Stufe drehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Dreifach falten, um ein Viertel drehen, wieder durchdrehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**4–5 Mal** wiederholen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Glatt und fast walzenbreit"
         },
         {
+          "id": "s05",
           "text": "Ohne Falten bis zur letzten Stufe walzen (ca. **0,6–0,7 mm**), eine Bahn, sofort füllen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht antrocknen lassen. Hand scheint durch. Reißt: vorletzte"
         },
         {
+          "id": "s06",
           "text": "Bahn auf die leicht mit Semola bestäubte Fläche legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Auf die vordere Hälfte je **10 g** Füllung im Abstand von **6,5 cm**.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Mitte zu Mitte, etwa walnussgroß"
         },
         {
+          "id": "s08",
           "text": "Die freie Hälfte mit Pinsel oder Sprühstoß hauchdünn anfeuchten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Freie Hälfte locker über die Füllung klappen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Mit den Fingerkanten am Falz, dann dazwischen andrücken, Luft ausstreichen, Rand schließen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: Luftblasen lassen sie platzen"
         },
         {
+          "id": "s11",
           "text": "Mit dem Teigrad ca. **6 cm** große Ravioli schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Ränder nochmals andrücken, getrennt auf bestreutes Tuch legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Zwei weitere Viertel genauso verarbeiten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "ca. 26 Stück, bis Füllung aufgebraucht"
         },
         {
+          "id": "s14",
           "text": "**3 l** Wasser auf **Stufe 9** aufkochen und **30 g** Salz lösen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Auf **Stufe 5** zurückschalten, das Wasser wallt nur leise.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Sprudelt es, eine Stufe herunter"
         },
         {
+          "id": "s16",
           "text": "**60 g** Butter **4–5 Minuten** auf **Stufe 5** bräunen, bis das Knistern vorbei und der Satz nussbraun ist.",
           "timer": 4,
           "frei": false,
@@ -383,16 +409,19 @@
           "hinweis": "Helle, weite Pfanne. Schaum feinporig, Duft nach Röstnüssen"
         },
         {
+          "id": "s17",
           "text": "Salbei **20 Sekunden** knusprig werden lassen, Pfanne wegziehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "Ravioli ins leise wallende Wasser gleiten lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s19",
           "text": "**3 Minuten** garen, bis sie oben schwimmen.",
           "timer": 3,
           "frei": false,
@@ -400,32 +429,38 @@
           "hinweis": "Rand mit leichtem Biss"
         },
         {
+          "id": "s20",
           "text": "Pfanne auf **Stufe 4** stellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s21",
           "text": "**3 EL** Nudelwasser und **1 TL** Zitronensaft sämig einschwenken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s22",
           "text": "Ravioli mit der Schaumkelle in die Pfanne heben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s23",
           "text": "**30 Sekunden** vorsichtig schwenken, bis sie glänzen.",
           "timer": 0.5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s24",
           "text": "Mit Salz abschmecken und sofort anrichten, Salbeibutter darüber.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s25",
           "text": "Mit Parmesan, Zitronenschale und weißem Pfeffer vollenden.",
           "timer": null,
           "waehrend": null

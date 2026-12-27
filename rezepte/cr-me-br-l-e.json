@@ -93,59 +93,70 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Vanilleschote längs aufschlitzen und das Mark auskratzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Sahne, Mark, Schote, Salz im kleinen Topf auf **Stufe 5** auf **80 °C** erhitzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "dauert 4–5 Minuten, nicht kochen"
         },
         {
+          "id": "s03",
           "text": "Vom Herd nehmen und zugedeckt **15 Minuten** ziehen lassen.",
           "timer": 15,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Ofen auf **130 °C** Ober-/Unterhitze vorheizen, Rost mittig.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "creme/s03"
         },
         {
+          "id": "s05",
           "text": "**2** Förmchen (je **150–180 ml**, 2,5–3 cm hoch) in eine Auflaufform stellen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "creme/s03"
         },
         {
+          "id": "s06",
           "text": "Etwa **1 l** Wasser auf **Stufe 9** aufkochen und vom Herd nehmen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "creme/s03"
         },
         {
+          "id": "s07",
           "text": "**3 Eigelb** mit **35 g** Zucker nur glatt verrühren.",
           "timer": null,
-          "waehrend": 2,
+          "waehrend": "creme/s03",
           "hinweis": "nicht schaumig schlagen"
         },
         {
+          "id": "s08",
           "text": "Die Schote aus der Sahne nehmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Warme Sahne (**60–65 °C**) in dünnem Strahl unter Rühren zum Eigelb gießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Durch ein feines Sieb in einen Messbecher passieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "**5 Minuten** stehen lassen, dann Schaum und Bläschen abnehmen.",
           "timer": 5,
           "frei": true,
@@ -153,16 +164,19 @@
           "hinweis": "Fertig, wenn Schaum und Bläschen oben gesammelt sind"
         },
         {
+          "id": "s12",
           "text": "Masse gleichmäßig in die Förmchen gießen (je ca. **165 g**).",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Form auf den Rost stellen, heißes Wasser bis halbe Förmchenhöhe angießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "**30–40 Minuten** bei **130 °C** garen, bis der Kern **80 °C** hat und sie wie Pudding wackelt.",
           "timer": 30,
           "frei": true,
@@ -170,11 +184,13 @@
           "hinweis": "Als Ganzes, ohne flüssige Wellen; ab 25 Min. alle 5 Min. prüfen"
         },
         {
+          "id": "s15",
           "text": "Förmchen sofort aus dem Wasserbad heben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "**30 Minuten** bei Raumtemperatur abkühlen lassen.",
           "timer": 30,
           "frei": true,
@@ -182,6 +198,7 @@
           "hinweis": "Fertig, wenn die Förmchen nur noch lauwarm sind"
         },
         {
+          "id": "s17",
           "text": "Mit Frischhaltefolie abdecken und mindestens **6 Stunden** kalt stellen.",
           "timer": 360,
           "frei": true,
@@ -228,6 +245,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Förmchen **20 Minuten** in den Tiefkühler stellen.",
           "timer": 20,
           "frei": true,
@@ -235,32 +253,38 @@
           "hinweis": "Fertig, wenn die Creme oben eiskalt und fest, aber nicht gefroren ist"
         },
         {
+          "id": "s02",
           "text": "Ofen **10 Minuten** mit Grill auf **250–275 °C** vorheizen.",
           "timer": 10,
           "frei": false,
-          "waehrend": 17
+          "waehrend": "karamell/s01"
         },
         {
+          "id": "s03",
           "text": "Rost weit oben, Oberfläche **5–7 cm** unter den Heizstäben.",
           "timer": null,
-          "waehrend": 17
+          "waehrend": "karamell/s01"
         },
         {
+          "id": "s04",
           "text": "Kondenswasser auf der Creme mit Küchenpapier vorsichtig abtupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Je **8 g** Zucker dünn und lückenlos durch ein feines Sieb aufstreuen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Förmchen in die Auflaufform, mit Eiswürfeln und wenig Wasser umgeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "**2–4 Minuten** unter dem Grill karamellisieren, am Ofen bleiben, Form nach halber Zeit drehen.",
           "timer": 2,
           "frei": false,
@@ -268,12 +292,14 @@
           "hinweis": "Raus, wenn Zucker geschmolzen, bernsteinfarben; dunkle Punkte gut, schwarz bitter"
         },
         {
+          "id": "s08",
           "text": "**2–3 Minuten** stehen lassen, bis das Karamell hart und glasig ist.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Sofort servieren.",
           "timer": null,
           "waehrend": null

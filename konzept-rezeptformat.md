@@ -58,7 +58,9 @@ Die App skaliert weder Schritttext noch Gefäße. Bei anderer Portionszahl zeigt
 
 **Hände frei:** Jeder Schritt mit Timer hat `frei` (A). `true`: die Hände sind frei, der Teil wartet (Ofen, ruhen, ziehen, gehen, kalt stellen, zugedeckt leise garen ohne Rühren). `false`: dabeibleiben (rühren, braten, rösten, einkochen) und alles unter 3 Minuten; im Zweifel `false`. Die Dauer allein entscheidet nicht. Das Fertig-Zeichen eines `frei`-Timers steht im `hinweis` desselben Schritts; reine Ruhe-, Kühl- und Ziehzeiten brauchen keines.
 
-**Parallel:** `waehrend` zeigt auf einen früheren Schritt mit Timer. Der Satz beginnt nicht mit „(Während …)"; die App setzt das Etikett („solange die Jus gart") und nur, wenn beide in derselben Sitzung offen sind. Der Schritt muss auch allein verständlich sein. Gut: „Ricotta im Passiertuch abtropfen lassen." Schlecht: „Inzwischen die zweite Hälfte ebenso."
+**Kennung:** Jeder Schritt hat eine `id` (`s01`, `s02` …), eindeutig im Baustein. Sie wird nie geändert und nie wiederverwendet, auch nicht beim Umstellen, Teilen oder Löschen: Ein laufendes Kochen merkt sich seine Stelle damit. Neue Schritte ohne `id` anlegen; `node werkzeug/pruefen.mjs --ids` vergibt sie und führt in `daten/schritt-ids.json` Buch.
+
+**Parallel:** `waehrend` nennt einen früheren Schritt mit Timer und `frei: true` als `"baustein/schritt"` (`"jus/s04"`), sonst `null`. Der Satz beginnt nicht mit „(Während …)"; die App setzt das Etikett („solange die Jus gart") und nur, wenn beide in derselben Sitzung offen sind. Der Schritt muss auch allein verständlich sein. Gut: „Ricotta im Passiertuch abtropfen lassen." Schlecht: „Inzwischen die zweite Hälfte ebenso."
 
 ## 5. Kopfdaten
 
@@ -80,6 +82,7 @@ Die App skaliert weder Schritttext noch Gefäße. Bei anderer Portionszahl zeigt
 | Schritt `hinweis` ≤ 90 Zeichen | Sinneszeichen, Warnung oder was aufgehoben wird, ohne den Satz zu verlängern | unter dem Kochsatz |
 | Baustein `arbeit` (Minuten) | Arbeitslast je Tag berechenbar (im Konzept §17 gefordert, im Format bisher ohne Feld) | Plan: „ca. 80 Min. Arbeit" |
 | Baustein `geraete` | nur die Geräte der heutigen Sitzung | Bereitstellen |
+| Schritt `id` (Pflicht, vergibt `--ids`) | Kochstand, Timer und `waehrend` bleiben richtig, wenn sich das Rezept ändert | unsichtbar |
 | Schritt `frei` (Pflicht bei Timer) | Wartezeit lässt sich mit anderen Teilen füllen | Kochfolge |
 | Baustein `braucht` (IDs anderer Teile, ohne Kreis) | Anrichten und Füllen kommen erst, wenn diese Teile fertig sind | Kochfolge, Bereitstellen |
 
@@ -97,7 +100,8 @@ Die App skaliert weder Schritttext noch Gefäße. Bei anderer Portionszahl zeigt
 - [ ] `skalierung` bei Lorbeer, Schoten, Eiern, Kapseln geprüft
 - [ ] Schritte ≤ 160 Zeichen (A: Warnung ab 161), möglichst ≤ 90; kein Schritt, der nur den vorigen ergänzt
 - [ ] Höchstens 3 fette Stellen; Dauer vor Stufe (A)
-- [ ] `timer` passt zur Zeit im Text (keine Obergrenze); `waehrend` zeigt zurück auf einen Timer-Schritt (A)
+- [ ] `timer` passt zur Zeit im Text (keine Obergrenze); `waehrend` nennt einen früheren Schritt mit `frei: true` (A)
+- [ ] Neue Schritte haben eine `id` aus `--ids`, alte ihre behalten (A)
 - [ ] Jeder Timer hat `frei`; `frei: true` mit Fertig-Zeichen im `hinweis`, außer bei reinen Ruhezeiten (A: Warnung)
 - [ ] Jede Wartezeit vor dem nächsten Schritt hat einen Timer
 - [ ] `braucht` nennt nur andere Teile des Rezepts, ohne Kreis (A)

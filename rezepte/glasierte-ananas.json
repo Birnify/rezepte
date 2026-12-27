@@ -82,37 +82,44 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Schokolade fein hacken und in einen hohen Becher geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Sahne und Milch auf **Stufe 4** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Eigelb mit **15 g** Zucker verrühren und die heiße Sahnemilch unterrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Alles im Topf auf **Stufe 3** unter Rühren auf **82 °C** bringen, nicht kochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Durch ein Sieb auf die Schokolade gießen und **1 Minute** stehen lassen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Die Hälfte des Fleur de Sel zugeben und mit dem Stabmixer glatt mixen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Folie direkt auf die Oberfläche legen und die Creme **4 Stunden** durchkühlen, am besten über Nacht.",
           "timer": 240,
           "frei": true,
@@ -165,28 +172,33 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**3** Blutorangen auspressen und **180 ml** Saft abmessen.",
           "timer": null,
-          "waehrend": 6
+          "waehrend": "creme/s07"
         },
         {
+          "id": "s02",
           "text": "Mit **30 g** Zucker und der Vanilleschote auf **Stufe 6** in ca. **12 Minuten** auf ca. **80 ml** einkochen.",
           "timer": 12,
           "frei": false,
-          "waehrend": 6
+          "waehrend": "creme/s07"
         },
         {
+          "id": "s03",
           "text": "Sirup vom Herd nehmen, die Hälfte des Kardamoms einrühren und **5 Minuten** ziehen lassen.",
           "timer": 5,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Durch das Passiertuch geben und mit dem Zitronensaft abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Bei Bedarf den restlichen Kardamom zugeben. Er soll nur im Hintergrund schmecken.",
           "timer": null,
           "waehrend": null
@@ -240,20 +252,23 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ofen auf **160 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
-          "waehrend": 6
+          "waehrend": "creme/s07"
         },
         {
+          "id": "s02",
           "text": "Mehl, Backkakao, **25 g** Zucker, **30 g** kalte Butter und **1 Prise** Salz zu groben Streuseln reiben.",
           "timer": null,
-          "waehrend": 6
+          "waehrend": "creme/s07"
         },
         {
+          "id": "s03",
           "text": "**16 Minuten** backen, nach der Hälfte einmal wenden. Die Brösel werden erst beim Auskühlen knusprig.",
           "timer": 16,
           "frei": false,
-          "waehrend": 6
+          "waehrend": "creme/s07"
         }
       ],
       "arbeit": 5
@@ -286,11 +301,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ananas ohne Strunk in **4** gleichmäßige Riegel schneiden (ca. **2,5 cm** dick) und trocken tupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Ananas mit Abstand ohne Fett auf **Stufe 7** goldbraun braten, je Seite ca. **2 Minuten**, insgesamt **8 Minuten**.",
           "timer": 8,
           "frei": false,
@@ -298,11 +315,13 @@
           "hinweis": "Große beschichtete Pfanne; rundum kräftig bräunen"
         },
         {
+          "id": "s03",
           "text": "Auf **Stufe 4** gehen, **15 g** Butter und den Sirup zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Ananas **3–4 Minuten** ständig übergießen, bis sie glänzt und der Sirup leicht dickt.",
           "timer": 4,
           "frei": false,
@@ -347,21 +366,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die vierte Blutorange filetieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Brösel links der Mitte aufstreuen und **2** Ananasriegel pro Teller leicht versetzt daranlegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Creme als Nocke auf die Brösel setzen, nicht auf die heiße Frucht.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Filets anlegen, Sirup in Punkten aufsetzen, mit Kakaonibs und dem restlichen Fleur de Sel bestreuen.",
           "timer": null,
           "waehrend": null

@@ -124,34 +124,40 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**2** Ringe innen mit **10 g** Butter in senkrechten Strichen dick auspinseln.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Ringe 7–7,5 cm, mind. 4,5 cm hoch"
         },
         {
+          "id": "s02",
           "text": "Mit Kakao ausstäuben und drehen, bis die Wand lückenlos bedeckt ist.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Den Überschuss ausklopfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Jeden Ring auf Backpapier (ca. **12 cm**) auf einen flachen Teller setzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Teller muss in den Tiefkühler passen"
         },
         {
+          "id": "s05",
           "text": "Kuvertüre und **60 g** Butter auf **Stufe 3** schmelzen, glatt rühren, bei **45–50 °C** abnehmen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Metallschüssel über dem leicht simmernden Wasser"
         },
         {
+          "id": "s06",
           "text": "Ei, Eigelb, Zucker und Salz **3 Minuten** auf höchster Stufe aufschlagen.",
           "timer": 3,
           "frei": false,
@@ -159,16 +165,19 @@
           "hinweis": "hell, dickcremig, fällt im Band"
         },
         {
+          "id": "s07",
           "text": "Schokoladenbutter in zwei Portionen mit dem Teigschaber unterheben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Mehl darübersieben, nur unterheben, bis keine Mehlnester mehr sind.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "**20 Minuten** kalt stellen.",
           "timer": 20,
           "frei": true,
@@ -176,11 +185,13 @@
           "hinweis": "bis die Masse dick wie Pudding ist"
         },
         {
+          "id": "s10",
           "text": "In die Ringe füllen (je ca. **115 g**, 2,5–3 cm hoch) und glatt streichen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Mindestens **1 Stunde** in den Kühlschrank oder **3 Stunden** tiefkühlen.",
           "timer": 60,
           "frei": true,
@@ -212,6 +223,7 @@
       "zutaten": [],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ofen mit Blech in der Mitte auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": 20,
           "frei": true,
@@ -219,16 +231,19 @@
           "hinweis": "mindestens 20 Minuten"
         },
         {
+          "id": "s02",
           "text": "Die Dessertteller bereitstellen.",
           "timer": null,
-          "waehrend": 11
+          "waehrend": "backen/s01"
         },
         {
+          "id": "s03",
           "text": "Die Ringe mit dem Backpapier direkt auf das heiße Blech ziehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Gekühlt **10 Minuten** bei **200 °C** backen (gefroren **14 Minuten**), bis matt mit feinen Rissen, Rand ca. 1 cm fest und vom Ring gelöst.",
           "timer": 10,
           "frei": true,
@@ -236,23 +251,27 @@
           "hinweis": "Ofentür zu. Mitte gibt noch deutlich nach; glänzt sie feucht: 1 Minute länger"
         },
         {
+          "id": "s05",
           "text": "Herausnehmen und genau **1 Minute** stehen lassen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Mit einer Palette samt Ring auf den Teller heben und stürzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Unterseite liegt dann oben"
         },
         {
+          "id": "s07",
           "text": "Backpapier abziehen, Ring vorsichtig senkrecht abheben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Sofort servieren.",
           "timer": null,
           "waehrend": null

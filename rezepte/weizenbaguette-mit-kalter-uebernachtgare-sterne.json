@@ -101,11 +101,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**480 g** Mehl und **320 ml** Wasser mischen, bis kein trockenes Mehl mehr zu sehen ist.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Abdecken und **30 Minuten** (bis 45) ruhen lassen.",
           "timer": 30,
           "frei": true,
@@ -113,17 +115,20 @@
           "hinweis": "Autolyse"
         },
         {
+          "id": "s03",
           "text": "**2 g** Hefe in **15 ml** Wasser auflösen und mit **10 g** Salz auf den Teig geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit dem Knethaken **4 Minuten** auf niedrigster Stufe kneten.",
           "timer": 4,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "**2 Minuten** auf zweiter Stufe kneten, bis sich der Teig zu lösen beginnt.",
           "timer": 2,
           "frei": false,
@@ -131,11 +136,13 @@
           "hinweis": "glatt, 23–25 °C"
         },
         {
+          "id": "s06",
           "text": "Teig in die geölte, rechteckige Wanne legen und abdecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "**90 Minuten** bei Raumtemperatur gehen lassen; nach **30, 60 und 90 Minuten** jede der vier Seiten nass hochziehen und über die Mitte legen.",
           "timer": 90,
           "frei": false,
@@ -143,6 +150,7 @@
           "hinweis": "Dehnen und falten"
         },
         {
+          "id": "s08",
           "text": "Wanne dicht verschließen und **12–18 Stunden** in den Kühlschrank stellen.",
           "timer": 720,
           "frei": true,
@@ -196,74 +204,88 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Teig mit der Teigkarte auf die bemehlte Fläche gleiten lassen, ohne ihn zu entgasen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "In **3 Stücke** à ca. **275 g** teilen und locker zu kurzen Zylindern einrollen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit Schluss unten abgedeckt **25 Minuten** (bis 30) ruhen lassen.",
           "timer": 25,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Blech in die zweite Schiene von unten, Metallform oder zweites Blech auf den Ofenboden.",
           "timer": null,
-          "waehrend": 10
+          "waehrend": "backen/s03"
         },
         {
+          "id": "s05",
           "text": "Ofen mindestens **40 Minuten** auf **250 °C** Ober-/Unterhitze vorheizen.",
           "timer": 40,
           "frei": false,
-          "waehrend": 10
+          "waehrend": "backen/s03"
         },
         {
+          "id": "s06",
           "text": "Ein Leinen- oder Geschirrtuch kräftig bemehlen.",
           "timer": null,
-          "waehrend": 10
+          "waehrend": "backen/s03"
         },
         {
+          "id": "s07",
           "text": "Glatte Seite nach unten sanft zu ca. **20 × 12 cm** drücken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "große Blasen am Rand erhalten"
         },
         {
+          "id": "s08",
           "text": "Oberes Drittel zur Mitte falten und andrücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Um **180 °** drehen und wieder ein Drittel zur Mitte falten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Obere Kante zur unteren klappen und den Schluss mit dem Handballen fest verschließen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Von der Mitte nach außen auf **36–38 cm** rollen, Enden leicht spitz.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Mit Schluss oben ins bemehlte Tuch legen und eine Tuchfalte als Stütze hochziehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Die anderen beiden genauso formen und je durch eine Falte getrennt danebenlegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Abgedeckt **35 Minuten** (bis 45) bei Raumtemperatur gehen lassen.",
           "timer": 35,
           "frei": true,
@@ -271,28 +293,33 @@
           "hinweis": "Delle geht langsam, nicht ganz zurück"
         },
         {
+          "id": "s15",
           "text": "Baguettes einzeln mit Schluss unten auf Backpapier rollen, **5 cm** Abstand.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Papier auf Brett oder Blechrückseite"
         },
         {
+          "id": "s16",
           "text": "Jedes dreimal **5 mm** tief schräg einschneiden, Klinge ca. **30 °** flach.",
           "timer": null,
           "waehrend": null,
           "hinweis": "fast längs, ein Drittel überlappend"
         },
         {
+          "id": "s17",
           "text": "Das Backpapier mit den Baguettes zügig auf das heiße Blech ziehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "**80 ml** heißes Wasser in die Form am Boden gießen, Tür sofort schließen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s19",
           "text": "**10 Minuten** bei **250 °C** Ober-/Unterhitze backen.",
           "timer": 10,
           "frei": true,
@@ -300,11 +327,13 @@
           "hinweis": "Fertig, wenn die Einschnitte aufgesprungen sind und die Kruste Farbe annimmt."
         },
         {
+          "id": "s20",
           "text": "Tür einmal weit öffnen, Dampf ablassen und die Wasserform herausnehmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s21",
           "text": "Auf **230 °C** senken und **12 Minuten** (bis 15) weiterbacken.",
           "timer": 12,
           "frei": true,
@@ -312,6 +341,7 @@
           "hinweis": "goldbraun bis kastanienbraun, hohl"
         },
         {
+          "id": "s22",
           "text": "Auf einem Gitter mindestens **30 Minuten** auskühlen lassen.",
           "timer": 30,
           "frei": true,

@@ -92,16 +92,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Mehl, Kakao und Backpulver in einer Rührschüssel mischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Zucker, Vanillezucker, Ei und Butter zugeben und zu einem Teig verarbeiten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Zur Kugel formen und in Folie mindestens **30 Minuten** kalt stellen.",
           "timer": 30,
           "frei": true,
@@ -172,18 +175,21 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Butter auf **Stufe 3** zerlassen und ca. **15 Minuten** abkühlen lassen.",
           "timer": 15,
           "frei": true,
-          "waehrend": 2,
+          "waehrend": "teig/s03",
           "hinweis": "Fertig, wenn die Butter noch flüssig, aber nur noch lauwarm ist."
         },
         {
+          "id": "s02",
           "text": "Quark, Zucker, Vanillezucker, Vanillemark, Eier und Puddingpulver in eine Schüssel geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Zerlassene Butter zugeben und mit dem Schneebesen zu einer gebundenen Masse rühren.",
           "timer": null,
           "waehrend": null
@@ -221,26 +227,31 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Backofen auf **180 °C** Ober-/Unterhitze vorheizen und den Formboden fetten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Die **Hälfte** des Teigs ausrollen und die Form mit ca. **2 cm** Rand auskleiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Die Quarkfüllung in die Form geben und glatt streichen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Den restlichen Teig in kleine Stücke zupfen und auf der Füllung verteilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Im unteren Ofendrittel auf dem Rost ca. **60 Minuten** bei **180 °C** backen.",
           "timer": 60,
           "frei": true,
@@ -248,6 +259,7 @@
           "hinweis": "Fertig, wenn die Füllung am Rand fest ist und die Mitte nur leicht wackelt."
         },
         {
+          "id": "s06",
           "text": "Den Kuchen in der Form auf einem Kuchengitter erkalten lassen.",
           "timer": null,
           "waehrend": null

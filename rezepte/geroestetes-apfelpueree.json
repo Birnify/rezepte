@@ -1,19 +1,26 @@
 {
   "id": "geroestetes-apfelpueree",
-  "titel": "Geröstetes Apfelpüree",
+  "titel": "Geröstetes Apfelpüree (Sterne-Niveau)",
   "kurztitel": "Apfelpüree",
-  "untertitel": "Aus im Ofen gerösteten Granny Smith, seidig passiert",
+  "untertitel": "Aus gerösteten Granny Smith mit Nussbutter und Apfelsirup, seidig passiert",
   "kategorie": "Dessert",
-  "merkmale": [],
+  "merkmale": [
+    "einfrierbar"
+  ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 15,
-    "gesamt": 45,
-    "amTag": 45
+    "arbeit": 20,
+    "gesamt": 65,
+    "amTag": 65
   },
   "bild": "bilder/geroestetes-apfelpueree.jpg",
-  "quelle": "",
-  "notizen": [],
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt ca. 300 g.",
+    "Die Schnittfläche karamellisiert auf dem Blech, der eingekochte Saft bringt Apfelaroma zurück, Nussbutter und kalte Butter geben Tiefe und Glanz.",
+    "Herzhaft zu Ente, Schweinebauch oder Jakobsmuscheln: Vanille weglassen und nur 5 g Zucker nehmen.",
+    "Haltbarkeit: 3 Tage im Kühlschrank mit Folie direkt auf dem Püree, 3 Monate im Tiefkühler. Zum Servieren auf Stufe 2 unter Rühren erwärmen."
+  ],
   "geraete": [
     "Thermomix oder Hochleistungsmixer",
     "feines Sieb"
@@ -33,18 +40,46 @@
         "lagerung": null,
         "hinweis": null
       },
-      "merkmale": [],
+      "merkmale": [
+        "einfrierbar"
+      ],
       "zukaufen": null,
-      "arbeit": 15,
+      "arbeit": 20,
       "geraete": [
         "Thermomix oder Hochleistungsmixer",
         "feines Sieb"
       ],
       "zutaten": [
         {
-          "menge": 500,
+          "menge": 20,
           "einheit": "g",
-          "name": "Äpfel, Granny Smith"
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "zum Bräunen"
+        },
+        {
+          "menge": 600,
+          "einheit": "g",
+          "name": "Äpfel, Granny Smith",
+          "vorbereitung": "4 Stück, halbiert und entkernt, mit Schale"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Apfelsaft",
+          "vorbereitung": "naturtrüb"
         },
         {
           "menge": 0.5,
@@ -52,34 +87,98 @@
           "name": "Vanilleschote",
           "vorbereitung": "nach Wunsch, nur das Mark",
           "skalierung": "fest"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorrat": true,
+          "vorbereitung": "gewürfelt"
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Zitronensaft"
         }
       ],
       "schritte": [
         {
-          "text": "Backofen auf **180 °C** Ober-/Unterhitze vorheizen.",
+          "id": "s01",
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen und ein Blech mit Backpapier belegen.",
           "timer": null,
           "waehrend": null
         },
         {
-          "text": "Äpfel waschen und die Schale mit einer Gabel mehrmals einstechen.",
+          "id": "s02",
+          "text": "**20 g** Butter in einem kleinen Topf **3–4 Minuten** auf **Stufe 5** nussig bräunen.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn sie still wird, bernsteinfarben ist und nussig duftet"
+        },
+        {
+          "id": "s03",
+          "text": "Äpfel waschen, halbieren und das Kerngehäuse ausstechen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Die Schale bleibt dran"
+        },
+        {
+          "id": "s04",
+          "text": "Apfelhälften mit Nussbutter, **15 g** Zucker und 1 Prise Salz mischen und mit der Schnittfläche nach unten auf das Blech legen.",
           "timer": null,
           "waehrend": null
         },
         {
-          "text": "Etwa **25 Minuten** rösten.",
-          "timer": 25,
+          "id": "s05",
+          "text": "**35–40 Minuten** auf mittlerer Schiene rösten.",
+          "timer": 35,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Bis die Schale dunkel und die Äpfel weich sind"
+          "hinweis": "Fertig: Schnittfläche tiefbraun, Schale faltig, Messer gleitet ohne Widerstand"
         },
         {
-          "text": "Die noch warmen Äpfel, nach Wunsch mit Vanillemark, im Mixer vollständig glatt pürieren.",
+          "id": "s06",
+          "text": "**100 ml** Apfelsaft **8–10 Minuten** auf **Stufe 7** zu Sirup einkochen.",
+          "timer": 8,
+          "frei": false,
+          "waehrend": "pueree/s05",
+          "hinweis": "Fertig bei etwa 2 EL, die den Löffel überziehen"
+        },
+        {
+          "id": "s07",
+          "text": "Heiße Äpfel mit dem Bratensatz vom Papier, Sirup und nach Wunsch Vanillemark **2 Minuten** auf höchster Stufe glatt mixen.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Thermomix: Stufe 10"
+        },
+        {
+          "id": "s08",
+          "text": "**20 g** kalte Butter zugeben und **30 Sekunden** einmixen.",
+          "timer": 0.5,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn das Püree glänzt"
+        },
+        {
+          "id": "s09",
+          "text": "Mit **2 TL** Zitronensaft und Salz abschmecken und durch das feine Sieb streichen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Thermomix oder Hochleistungsmixer"
+          "hinweis": "Erst die Hälfte Zitronensaft zugeben, dann probieren"
         },
         {
-          "text": "Das Püree durch ein feines Sieb streichen, bis es seidig ist.",
+          "id": "s10",
+          "text": "Ist das Püree zu weich für eine Nocke, **3–5 Minuten** auf **Stufe 4** unter Rühren einkochen.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn ein Löffelstrich am Topfboden kurz stehen bleibt"
+        },
+        {
+          "id": "s11",
+          "text": "Folie direkt auf das Püree legen und warm servieren oder kalt stellen.",
           "timer": null,
           "waehrend": null
         }

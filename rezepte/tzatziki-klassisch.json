@@ -86,27 +86,32 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Quark und Joghurt verrühren und mit Salz und Pfeffer würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Gurke längs aufschneiden und das Innere mit einem Löffel entfernen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Das Innere wird nicht gebraucht"
         },
         {
+          "id": "s03",
           "text": "Gurke fein reiben und zum Quark geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Knoblauch pressen, zugeben und alles gut durchrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Nach Belieben wenige Tropfen bis **0,5 EL** Olivenöl unterrühren.",
           "timer": null,
           "waehrend": null

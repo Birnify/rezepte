@@ -101,16 +101,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Süßkartoffeln schälen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Salzwasser in einem Topf auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Süßkartoffeln darin **20 Minuten** auf **Stufe 5** gar kochen.",
           "timer": 20,
           "frei": true,
@@ -118,52 +121,62 @@
           "hinweis": "Fertig, wenn ein Messer leicht in die Süßkartoffeln gleitet."
         },
         {
+          "id": "s04",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "auflauf/s03"
         },
         {
+          "id": "s05",
           "text": "Hackfleisch in einer Pfanne auf **Stufe 7** krümelig braten.",
           "timer": null,
-          "waehrend": 2,
+          "waehrend": "auflauf/s03",
           "hinweis": "bis es krümelig und gebräunt ist"
         },
         {
+          "id": "s06",
           "text": "Zwiebel und Knoblauch dazugeben und kurz mitbraten.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "auflauf/s03"
         },
         {
+          "id": "s07",
           "text": "Tomatenmark und Oregano unterrühren, mit Salz und Pfeffer würzen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "auflauf/s03"
         },
         {
+          "id": "s08",
           "text": "Süßkartoffeln abgießen und in Scheiben schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Die Hälfte der Scheiben in eine Auflaufform legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Je die Hälfte Hackfleisch und Feta darübergeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Den Rest in derselben Reihenfolge darüberschichten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Sahne darübergießen und Mozzarella darüberstreuen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "**30 Minuten** bei **200 °C** Ober-/Unterhitze backen.",
           "timer": 30,
           "frei": true,

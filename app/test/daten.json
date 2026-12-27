@@ -132,21 +132,25 @@
           ],
           "schritte": [
             {
+              "id": "s01",
               "text": "Gemüse klein schneiden, mit **30 ml** Öl auf **Stufe 8** **30 Minuten** dunkelbraun rösten.",
               "timer": 30,
               "waehrend": null
             },
             {
+              "id": "s02",
               "text": "Mit Port und Rotwein ablöschen und fast ganz einkochen.",
               "timer": 10,
               "waehrend": null
             },
             {
+              "id": "s03",
               "text": "Alles mit Pilzen, Gewürzen und **1,2 l** Wasser in den Schnellkochtopf, **35 Minuten** auf **Stufe 5**.",
               "timer": 35,
               "waehrend": null
             },
             {
+              "id": "s04",
               "text": "Fond durch Sieb und Passiertuch geben, auf **Stufe 7** auf **120 ml** einkochen. Erst danach salzen.",
               "timer": 30,
               "waehrend": null
@@ -192,9 +196,10 @@
           ],
           "schritte": [
             {
+              "id": "s01",
               "text": "Mehl mit **1 Ei** und **1 Eigelb** etwa **8 Minuten** glatt und fest kneten.",
               "timer": 8,
-              "waehrend": 2
+              "waehrend": null
             }
           ]
         },
@@ -247,9 +252,10 @@
           ],
           "schritte": [
             {
+              "id": "s01",
               "text": "Ricotta abtropfen lassen, mit Parmesan, Schnittlauch, Zitrone und Muskat verrühren. In den Spritzbeutel füllen.",
               "timer": null,
-              "waehrend": 2
+              "waehrend": null
             }
           ]
         },
@@ -297,9 +303,10 @@
           ],
           "schritte": [
             {
+              "id": "s01",
               "text": "Sellerie in Sahne und Milch **25 Minuten** auf **Stufe 3** weich garen, mit brauner Butter fein mixen.",
               "timer": 25,
-              "waehrend": 3
+              "waehrend": null
             }
           ]
         },
@@ -325,6 +332,7 @@
           ],
           "schritte": [
             {
+              "id": "s01",
               "text": "Sellerie in feine Streifen schneiden, mit Zitronensaft und Salz **20 Minuten** ziehen lassen.",
               "timer": 20,
               "waehrend": null
@@ -371,11 +379,13 @@
           ],
           "schritte": [
             {
+              "id": "s01",
               "text": "Pilze einritzen, je Seite **4 Minuten** auf **Stufe 7** goldbraun braten.",
               "timer": 4,
               "waehrend": null
             },
             {
+              "id": "s02",
               "text": "Butter und Thymian zugeben, auf **Stufe 5** arrosieren und salzen.",
               "timer": null,
               "waehrend": null
@@ -410,21 +420,25 @@
           ],
           "schritte": [
             {
+              "id": "s01",
               "text": "Teig **1 mm** dünn ausrollen, füllen, je **1** Eigelb hineingeben, verschließen und ausstechen.",
               "timer": null,
               "waehrend": null
             },
             {
+              "id": "s02",
               "text": "Ravioli in siedendem Salzwasser **2 Minuten 45 Sekunden** garen.",
               "timer": 3,
               "waehrend": null
             },
             {
+              "id": "s03",
               "text": "Butter auf **Stufe 4** aufschäumen, Pilzpulver ziehen lassen, Ravioli darin überglänzen.",
               "timer": null,
               "waehrend": null
             },
             {
+              "id": "s04",
               "text": "Püree als Spiegel auf die Teller, Raviolo, Pilze und Sellerie daraufsetzen, Jus angießen.",
               "timer": null,
               "waehrend": null
@@ -439,5 +453,23 @@
     "Mehl",
     "Muskat",
     "Eier"
-  ]
+  ],
+  "schrittnummern": {
+    "eigelb-raviolo": [
+      "jus/s01",
+      "jus/s02",
+      "jus/s03",
+      "jus/s04",
+      "nudelteig/s01",
+      "fuellung/s01",
+      "pueree/s01",
+      "sellerie/s01",
+      "pilze/s01",
+      "pilze/s02",
+      "raviolo/s01",
+      "raviolo/s02",
+      "raviolo/s03",
+      "raviolo/s04"
+    ]
+  }
 }

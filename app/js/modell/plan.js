@@ -2,6 +2,7 @@
 import { heute, tagMinus } from '../helfer.js';
 import { z, speichern, STANDARD_ZEIT } from './stand.js';
 import { rezept } from './rezepte.js';
+import { istBegonnen } from './vorgang.js';
 import { wirdGekauft, auswahlVon, ersetzeAuswahl, leereAuswahl } from './einkauf.js';
 
 /** Plan-Einträge, die zu einem vorhandenen Rezept gehören. */
@@ -31,9 +32,9 @@ const vergissSammelAuswahl = () => leereAuswahl('*');
 function neuBeginnen(rid) {
   delete z.erledigt[rid];
   delete z.bereit[rid];
-  const laufend = Object.entries(z.kochen[rid] || {}).filter(([, s]) => s.um && s.i > 0);
-  if (laufend.length) z.kochen[rid] = Object.fromEntries(laufend);
-  else delete z.kochen[rid];
+  for (const [id, s] of Object.entries(z.kochen)) {
+    if (s.anlass.rezept === rid && !(s.um && istBegonnen(s))) delete z.kochen[id];
+  }
   leereAuswahl(rid);
   vergissSammelAuswahl();
 }

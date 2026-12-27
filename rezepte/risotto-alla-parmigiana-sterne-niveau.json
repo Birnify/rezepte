@@ -127,32 +127,38 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**600 ml** Fond im kleinen Topf auf **Stufe 7** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Den Fond auf **Stufe 3** heiß halten und eine Kelle bereitlegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "**35 g** Butter würfeln und kalt stellen, Parmesan reiben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**15 g** Butter im breiten Topf auf **Stufe 4** aufschäumen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Schalotte **3 Minuten** glasig schwitzen, ohne Farbe.",
           "timer": 3,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Reis **2 Minuten** auf **Stufe 6** unter ständigem Rühren rösten, ohne zu bräunen.",
           "timer": 2,
           "frei": false,
@@ -160,11 +166,13 @@
           "hinweis": "Körner am Rand glasig, leises Knistern"
         },
         {
+          "id": "s07",
           "text": "Mit **60 ml** Weißwein ablöschen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Unter Rühren in etwa **1 Minute** vollständig verkochen lassen.",
           "timer": 1,
           "frei": false,
@@ -172,21 +180,25 @@
           "hinweis": "kein Alkoholgeruch mehr"
         },
         {
+          "id": "s09",
           "text": "Auf **Stufe 5** zurückschalten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "**3 g** Salz und Fond zugeben, bis der Reis knapp bedeckt ist (ca. **150 ml**).",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Leise köcheln, alle **30–60 Sekunden** rühren. Bleibt der Boden sichtbar: ca. **80 ml** Fond zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "So insgesamt **15–17 Minuten** ab dem ersten Fond garen, ab **Minute 13** Körner probieren.",
           "timer": 15,
           "frei": false,
@@ -194,40 +206,47 @@
           "hinweis": "500–600 ml Fond gesamt; beim letzten etwas flüssiger lassen"
         },
         {
+          "id": "s13",
           "text": "Vom Herd ziehen, wenn das Korn außen weich ist, der Kern noch Biss hat.",
           "timer": null,
           "waehrend": null,
           "hinweis": "gart noch etwa 2 Minuten nach"
         },
         {
+          "id": "s14",
           "text": "**1 Minute** zugedeckt ruhen lassen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Eiskalte Butter (**35 g**) und Parmesan zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "**1 Minute** kräftig einrühren und den Topf rütteln, bis es cremig glänzt.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s17",
           "text": "Mit Zitronensaft, weißem Pfeffer und bei Bedarf Salz abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "Beim Rütteln soll es in einer Welle fließen; ist es zu fest, **1–2 EL** heißen Fond einrühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Auf dem Teller läuft es langsam breit"
         },
         {
+          "id": "s19",
           "text": "Sofort auf vorgewärmten Tellern servieren.",
           "timer": null,
           "waehrend": null

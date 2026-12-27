@@ -110,23 +110,27 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Fond abmessen und kalt oder zimmerwarm bereitstellen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "So klumpt die Mehlschwitze nicht"
         },
         {
+          "id": "s02",
           "text": "**24 g** Butter auf **Stufe 4** schmelzen, bis sie aufschäumt.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Topf mit schwerem Boden"
         },
         {
+          "id": "s03",
           "text": "**24 g** Mehl auf einmal einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**3 Minuten** unter ständigem Rühren mit dem Schneebesen anschwitzen.",
           "timer": 3,
           "frei": false,
@@ -134,33 +138,39 @@
           "hinweis": "Schäumt feinblasig, bleibt hell; sandig, duftet nach Butterkeks; keine Farbe"
         },
         {
+          "id": "s05",
           "text": "Topf vom Herd ziehen und **1 Minute** abkühlen lassen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Ein Drittel des Fonds angießen und sofort glatt rühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Dicke, klümpchenfreie Paste"
         },
         {
+          "id": "s07",
           "text": "Übrigen Fond in zwei Portionen einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Unter Rühren auf **Stufe 6** aufkochen, auch an der Topfkante.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Sobald die Sauce kocht, auf **Stufe 3** zurückschalten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "**40 Minuten** offen auf **Stufe 3** leise simmern, alle **5 Minuten** am Boden rühren, Schaum und Haut vom Rand abheben.",
           "timer": 40,
           "frei": false,
@@ -168,29 +178,34 @@
           "hinweis": "Bis ca. 500 ml übrig sind, kein Mehlgeschmack mehr"
         },
         {
+          "id": "s11",
           "text": "Nappe-Probe: Die Sauce überzieht den Löffelrücken dünn und gleichmäßig.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Fingerstrich bleibt stehen"
         },
         {
+          "id": "s12",
           "text": "Durch ein feines Sieb in einen sauberen Topf passieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Mit Salz, weißem Pfeffer und wenigen Tropfen Zitronensaft abschmecken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Für Ableitungen erst dort salzen"
         },
         {
+          "id": "s14",
           "text": "Butterflöckchen auf der heißen Oberfläche schmelzen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "So bildet sich keine Haut"
         },
         {
+          "id": "s15",
           "text": "Sofort weiterverarbeiten oder abkühlen lassen.",
           "timer": null,
           "waehrend": null

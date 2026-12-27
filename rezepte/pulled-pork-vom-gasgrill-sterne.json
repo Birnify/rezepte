@@ -71,21 +71,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Schweinenacken trocken tupfen, lose Fettlappen und Silberhaut abschneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Eine vorhandene Fettauflage auf **5 mm** stutzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Rundum mit **18 g** Salz einreiben, das ist 1 % des Gewichts.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Offen auf einem Gitter **12–24 Stunden** in den Kühlschrank stellen.",
           "timer": 720,
           "frei": true,
@@ -164,26 +168,31 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Alle Zutaten für den Rub mischen, das ergibt **54 g**.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**5 g** Rub für die Sauce beiseitestellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Das Fleisch dünn mit **15 g** Senf bestreichen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Die übrigen **49 g** Rub rundum gleichmäßig aufstreuen und andrücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Das Fleisch bis zum Auflegen bei Raumtemperatur liegen lassen.",
           "timer": null,
           "waehrend": null
@@ -248,21 +257,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Grill auf indirekte Hitze einrichten: nur einen äußeren Brenner zünden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Räucherbox mit **50 g** Holzchips direkt über diesen Brenner stellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Tropfschale mit **500 ml** Wasser unter den Rost der unbeheizten Seite setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Brenner voll aufdrehen, Deckel zu, bis die Chips nach ca. **10 Minuten** rauchen.",
           "hinweis": "Fertig, wenn die Chips rauchen.",
           "timer": 10,
@@ -270,53 +283,63 @@
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Brenner herunterregeln, bis der Garraumfühler auf Rosthöhe unbeheizt **110–120 °C** zeigt.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Fleisch mit der Fettseite nach oben auf die unbeheizte Seite legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Garraumfühler 5 cm neben dem Fleisch am Rost befestigen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Kernfühler mitten in die dickste Stelle stecken, nicht in eine Fettader.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Deckel schließen und **1 Stunde** bei **110–120 °C** nicht öffnen.",
           "timer": 60,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "**50 g** Holzchips in die Räucherbox nachfüllen, Deckel nur kurz öffnen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Den Deckel weitere **2 Stunden** geschlossen lassen.",
           "timer": 120,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "**100 ml** Apfelsaft und **50 ml** Apfelessig in einer Sprühflasche mischen.",
           "timer": null,
-          "waehrend": 19
+          "waehrend": "grillen/s11"
         },
         {
+          "id": "s13",
           "text": "Nach 3 Stunden einmal pro Stunde rundum dünn besprühen und dabei die Tropfschale prüfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Bei **65–75 °C** Kern steht die Temperatur **1–2 Stunden**. Brenner nicht hochdrehen.",
           "timer": 60,
           "frei": true,
@@ -324,32 +347,38 @@
           "hinweis": "Plateauphase: abwarten"
         },
         {
+          "id": "s15",
           "text": "Bei **70–72 °C** Kern und dunkler, fester Kruste einwickeln.",
           "timer": null,
           "waehrend": null,
           "hinweis": "mahagonifarben, nach ca. 4,5–5,5 Std."
         },
         {
+          "id": "s16",
           "text": "Zwei Bahnen Butcher Paper überlappend auslegen und das Fleisch daraufsetzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s17",
           "text": "Mit **50 ml** Apfelsaft beträufeln und straff einschlagen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "Den Kernfühler durch das Papier wieder in die Mitte stecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s19",
           "text": "Paket mit der Naht nach unten zurück auf die unbeheizte Seite legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s20",
           "text": "Garraum auf **125–130 °C** anheben und ca. **3–4 Stunden** bis **92–95 °C** Kern garen.",
           "timer": 180,
           "frei": true,
@@ -413,27 +442,32 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ketchup, **60 ml** Apfelessig, **50 ml** Apfelsaft und **30 g** braunen Zucker in einen Topf geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Worcestershiresauce, Dijonsenf und die **5 g** Rub unterrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Unter Rühren auf **Stufe 5** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**10 Minuten** auf **Stufe 3** köcheln lassen, bis ca. **200 ml** übrig sind.",
           "timer": 10,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Mit Salz abschmecken.",
           "timer": null,
           "waehrend": null
@@ -462,11 +496,13 @@
       "zutaten": [],
       "schritte": [
         {
+          "id": "s01",
           "text": "Das Paket ungeöffnet in zwei Handtücher wickeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "In Kühlbox oder Bräter mit Deckel mindestens **1 Stunde**, höchstens **3 Stunden** ruhen.",
           "timer": 60,
           "frei": true,
@@ -474,36 +510,43 @@
           "hinweis": "Saft verteilt sich, Bindegewebe geliert"
         },
         {
+          "id": "s03",
           "text": "Das Paket über einer großen Schale öffnen und den Saft auffangen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Den Saft in der Fetttrennkanne entfetten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Das Fleisch mit zwei Gabeln in grobe Fasern zupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Große Fettstücke aussortieren, die Kruste gleichmäßig untermischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Fleisch mit dem entfetteten Saft und **100 ml** Sauce mischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Erst probieren und nur bei Bedarf nachsalzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Die restliche Sauce dazu reichen.",
           "timer": null,
           "waehrend": null

@@ -96,61 +96,72 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**2 Bögen** Backpapier leicht versetzt über Boden und Rand in die Form drücken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Knittern ist gewollt"
         },
         {
+          "id": "s02",
           "text": "Das Papier soll senkrecht stehen und mindestens **5 cm** überstehen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "sonst läuft die Füllung über"
         },
         {
+          "id": "s03",
           "text": "Ofen auf **200 °C** Ober-/Unterhitze mindestens **20 Minuten** vorheizen.",
           "timer": 20,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Frischkäse und Zucker mit dem Flachrührer auf niedriger bis mittlerer Stufe verrühren.",
           "timer": null,
-          "waehrend": 2,
+          "waehrend": "kuchen/s03",
           "hinweis": "glatt, Zucker gelöst"
         },
         {
+          "id": "s05",
           "text": "Eier einzeln vollständig einarbeiten, dann Boden und Rand abschaben.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "kuchen/s03"
         },
         {
+          "id": "s06",
           "text": "Sahne und Vanillepaste auf niedriger Stufe unterrühren, erneut abschaben.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "kuchen/s03"
         },
         {
+          "id": "s07",
           "text": "Mehl dazusieben und nur so lange rühren, bis es gerade eingearbeitet ist.",
           "timer": null,
-          "waehrend": 2,
+          "waehrend": "kuchen/s03",
           "hinweis": "glatt und glänzend"
         },
         {
+          "id": "s08",
           "text": "Sind Klümpchen sichtbar, die Masse durch ein feines Sieb streichen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "kuchen/s03"
         },
         {
+          "id": "s09",
           "text": "Füllung in die Form gießen und mit der Winkelpalette glatt streichen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "kuchen/s03"
         },
         {
+          "id": "s10",
           "text": "Die Form einige Male auf die Arbeitsfläche klopfen, um Luftblasen zu entfernen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": "kuchen/s03"
         },
         {
+          "id": "s11",
           "text": "**40 Minuten** (bis 45) backen, die Ofentür nicht öffnen.",
           "timer": 40,
           "frei": true,
@@ -158,12 +169,14 @@
           "hinweis": "goldbraun, Rand fest, Mitte wackelt"
         },
         {
+          "id": "s12",
           "text": "Ist er zu hell, **1–2 Minuten** mit Grill nachbräunen und gut beobachten.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "In der Form auf einem Gitter ca. **4 Stunden** auf Raumtemperatur abkühlen lassen.",
           "timer": 240,
           "frei": true,
@@ -191,11 +204,13 @@
       "zutaten": [],
       "schritte": [
         {
+          "id": "s01",
           "text": "Springform öffnen und das Papier vorsichtig von den Seiten abziehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Den Kuchen auf dem Backpapier in Stücke schneiden.",
           "timer": null,
           "waehrend": null

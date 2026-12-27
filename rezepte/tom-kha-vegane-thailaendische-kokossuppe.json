@@ -114,36 +114,43 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Zitronengras und Kaffirlimettenblätter vierteln, Thai-Chilis dritteln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Galgant und Pilze in Scheiben schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Den Tofu in etwa **2 cm** große Würfel schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Brühe, Zitronengras und Galgant im Topf auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Kokosmilch, Palmzucker, Fischsauce und Kaffirlimettenblätter zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Pilze, Thai-Chilis und Tofu dazugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Alles **10 Minuten** auf **Stufe 3** köcheln lassen.",
           "timer": 10,
           "frei": true,
@@ -151,11 +158,13 @@
           "hinweis": "Fertig, wenn die Pilze weich sind und die Suppe kräftig duftet."
         },
         {
+          "id": "s08",
           "text": "Den Topf vom Herd nehmen und den Limettensaft einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Die Suppe auf Teller verteilen und mit Koriander garnieren.",
           "timer": null,
           "waehrend": null,

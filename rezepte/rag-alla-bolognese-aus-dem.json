@@ -153,11 +153,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**2 EL** Olivenöl im offenen Schnellkochtopf auf **Stufe 5** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Den Bacon ca. **6 Minuten** langsam knusprig auslassen.",
           "timer": 6,
           "frei": false,
@@ -165,11 +167,13 @@
           "hinweis": "nicht verbrennen lassen"
         },
         {
+          "id": "s03",
           "text": "Mit der Schaumkelle herausnehmen, das Fett im Topf lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Auf **Stufe 8** Hack in zwei Portionen anbraten: flach drücken, **3–4 Minuten** nicht bewegen.",
           "timer": 3,
           "frei": false,
@@ -177,16 +181,19 @@
           "hinweis": "Bis eine braune Kruste entsteht; insgesamt ca. 8 Minuten"
         },
         {
+          "id": "s05",
           "text": "Dann zerkrümeln und herausnehmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Zwiebel, Möhre und Sellerie mit einer Prise Salz auf **Stufe 5** anschwitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Ca. **10 Minuten** garen, bis alles weich und leicht goldig ist.",
           "timer": 10,
           "frei": false,
@@ -194,12 +201,14 @@
           "hinweis": "Sellerie soll wirklich weich sein"
         },
         {
+          "id": "s08",
           "text": "Den Knoblauch zugeben und **1 Minute** mitrühren.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Tomatenmark **2–3 Minuten** unter Rühren rösten.",
           "timer": 2,
           "frei": false,
@@ -207,49 +216,58 @@
           "hinweis": "dunkelrot, setzt am Boden leicht an"
         },
         {
+          "id": "s10",
           "text": "Mit **200 ml** Grauburgunder ablöschen und den Bodensatz mit dem Holzspatel gründlich lösen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: brennt sonst unter Druck an"
         },
         {
+          "id": "s11",
           "text": "In ca. **4 Minuten** fast vollständig einkochen.",
           "timer": 4,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Hack und Bacon zurück in den Topf geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "**250 ml** Vollmilch und **1 Prise** Muskat zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Ca. **8 Minuten** köcheln, bis das Fleisch die Milch fast ganz aufgenommen hat.",
           "timer": 8,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Tomaten, Kalbsfond, Demi-Glace, Parmesanrinde und Lorbeer einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "Kurz aufkochen und den Boden noch einmal abkratzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s17",
           "text": "Deckel schließen und auf **Stufe 8** bis zum **zweiten Ring** aufheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "Auf **Stufe 2–3** zurückschalten und **35 Minuten** unter Druck garen.",
           "timer": 35,
           "frei": true,
@@ -257,22 +275,26 @@
           "hinweis": "Ring 2 halten"
         },
         {
+          "id": "s19",
           "text": "Herd ausschalten und den Druck **10 Minuten** von selbst abbauen lassen.",
           "timer": 10,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s20",
           "text": "Danach den Restdruck ablassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s21",
           "text": "Parmesanrinde und Lorbeer entfernen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s22",
           "text": "Offen ca. **20 Minuten** auf **Stufe 3–4** einkochen, in den letzten **5 Minuten** **2 EL** Madeira zugeben.",
           "timer": 20,
           "frei": false,
@@ -320,27 +342,32 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Kaltes Ragù vom Vortag langsam heiß werden lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Vom Herd nehmen und **30 g** kalte Butter in Stücken unterrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Erst jetzt mit **1 TL** Salz und **0,5 TL** Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Bacon, Demi-Glace und Rinde salzen mit"
         },
         {
+          "id": "s04",
           "text": "Pasta mit etwas Nudelwasser in der Sauce schwenken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Mit frisch geriebenem Parmesan servieren.",
           "timer": null,
           "waehrend": null

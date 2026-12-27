@@ -1,13 +1,16 @@
 // Prüft alle Rezeptdateien gegen die Regeln aus dem Bauplan. Ohne Pakete.
 // Aufruf: node werkzeug/pruefen.mjs
+//         node werkzeug/pruefen.mjs --ids   vergibt vorher fehlende Schritt-IDs
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { vergibIds, nummer, TABELLE, ZAEHLER } from './schritt-ids.mjs';
 
 export const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const KATEGORIEN = ['Vorspeise', 'Hauptspeise', 'Dessert', 'Backen', 'Beilage', 'Soßen', 'Fonds'];
 const ID_MUSTER = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const SCHRITT_ID = /^s\d{2,}$/;
 
 const istText = (w) => typeof w === 'string' && w.trim() !== '';
 const istTextOderNull = (w) => w === null || typeof w === 'string';
@@ -61,7 +64,7 @@ function pruefeBraucht(bausteine, datei, fehler) {
   }
 }
 
-function pruefeRezept(r, datei, fehler, warnungen) {
+export function pruefeRezept(r, datei, fehler, warnungen) {
   const f = (text) => fehler.push(`${datei}: ${text}`);
   if (!istObjekt(r)) return f('Die Datei muss genau ein Rezept-Objekt enthalten.');
 
@@ -90,8 +93,8 @@ function pruefeRezept(r, datei, fehler, warnungen) {
 
   if (!Array.isArray(r.bausteine) || r.bausteine.length === 0) return f('„bausteine" muss eine nicht leere Liste sein.');
 
-  const anzahlSchritte = r.bausteine.reduce((n, b) => n + (Array.isArray(b?.schritte) ? b.schritte.length : 0), 0);
   const bausteinIds = new Set();
+  const fruehere = new Map(); // „teil/schritt" → der Schritt, für `waehrend`
   let index = 0;
 
   r.bausteine.forEach((b, i) => {
@@ -128,12 +131,17 @@ function pruefeRezept(r, datei, fehler, warnungen) {
     });
 
     if (!Array.isArray(b.schritte) || b.schritte.length === 0) return bf('„schritte" muss eine nicht leere Liste sein.');
+    const schrittIds = new Set();
     b.schritte.forEach((s, j) => {
       const swo = `${wo}, Schritt ${j + 1} (Nr. ${index} im Rezept)`;
-      const eigener = index++;
+      index += 1;
       if (!istObjekt(s) || !istText(s.text) || !istText(s.text.replaceAll('**', ''))) {
         return fehler.push(`${swo}: Schritt ist leer.`);
       }
+      if (s.id === undefined) fehler.push(`${swo}: „id" fehlt (vergeben: node werkzeug/pruefen.mjs --ids).`);
+      else if (typeof s.id !== 'string' || !SCHRITT_ID.test(s.id)) fehler.push(`${swo}: „id" muss die Form s01, s02 … haben.`);
+      else if (schrittIds.has(s.id)) fehler.push(`${swo}: „id" ${s.id} kommt im Baustein doppelt vor.`);
+      schrittIds.add(s.id);
       if ((s.text.split('**').length - 1) % 2 !== 0) fehler.push(`${swo}: „**" ist nicht paarweise gesetzt.`);
       const laenge = s.text.replaceAll('**', '').length;
       if (laenge > 160) warnungen.push(`${swo}: ${laenge} Zeichen, besser teilen.`);
@@ -143,13 +151,24 @@ function pruefeRezept(r, datei, fehler, warnungen) {
       if (s.frei !== undefined && !hatTimer) fehler.push(`${swo}: „frei" steht nur an Schritten mit Timer.`);
       if (s.frei === undefined && hatTimer) fehler.push(`${swo}: Timer ohne „frei".`);
       if (s.frei === true && !istText(s.hinweis)) warnungen.push(`${swo}: „frei" ohne Fertig-Zeichen im „hinweis".`);
-      if (s.waehrend !== null && !(Number.isInteger(s.waehrend) && s.waehrend >= 0
-        && s.waehrend < anzahlSchritte && s.waehrend !== eigener)) {
-        fehler.push(`${swo}: „waehrend" verweist auf keinen anderen Schritt (0 bis ${anzahlSchritte - 1}).`);
+      if (s.waehrend !== null) {
+        const ziel = typeof s.waehrend === 'string' ? fruehere.get(s.waehrend) : undefined;
+        if (!ziel) fehler.push(`${swo}: „waehrend" muss null sein oder einen früheren Schritt als „teil/schritt" nennen.`);
+        else if (!ziel.timer || ziel.frei !== true) fehler.push(`${swo}: „waehrend" nennt ${s.waehrend}, einen Schritt ohne Hände-frei-Timer.`);
       }
+      fruehere.set(`${b.id}/${s.id}`, s);
     });
   });
   pruefeBraucht(r.bausteine, datei, fehler);
+}
+
+/** Der Zähler gegen Rezepte und Tabelle: Liegt er unter einer ID, käme sie beim nächsten Vergeben ein zweites Mal. */
+function pruefeZaehler(rezepte, schrittnummern, zaehler, fehler) {
+  const falsch = (rid, teil, id) => {
+    if (nummer(id) > (zaehler[rid]?.[teil] ?? 0)) fehler.push(`${ZAEHLER}: ${rid}, ${teil}/${id} liegt über dem Zähler (${zaehler[rid]?.[teil] ?? 'fehlt'}). IDs vergibt nur --ids.`);
+  };
+  for (const r of rezepte) for (const b of r.bausteine) for (const s of b.schritte) falsch(r.id, b.id, s.id);
+  for (const [rid, namen] of Object.entries(schrittnummern)) for (const name of namen) falsch(rid, ...name.split('/'));
 }
 
 function liesJson(pfad, name, fehler) {
@@ -161,11 +180,11 @@ function liesJson(pfad, name, fehler) {
   }
 }
 
-export function pruefe() {
+export function pruefe(wurzel = WURZEL) {
   const fehler = [];
   const warnungen = [];
   const rezepte = [];
-  const ordner = join(WURZEL, 'rezepte');
+  const ordner = join(wurzel, 'rezepte');
   const dateien = existsSync(ordner) ? readdirSync(ordner).filter((d) => d.endsWith('.json')).sort() : [];
   if (dateien.length === 0) fehler.push('Keine Rezeptdateien in rezepte/ gefunden.');
 
@@ -181,10 +200,21 @@ export function pruefe() {
     rezepte.push(rezept);
   }
 
-  const vorrat = liesJson(join(WURZEL, 'daten', 'vorrat.json'), 'daten/vorrat.json', fehler);
+  const vorrat = liesJson(join(wurzel, 'daten', 'vorrat.json'), 'daten/vorrat.json', fehler);
   if (vorrat !== undefined && !istTextliste(vorrat)) fehler.push('daten/vorrat.json: muss eine Liste von Texten sein.');
 
-  return { fehler, warnungen, rezepte, vorrat };
+  // Ohne die eingefrorene Tabelle könnte die App laufendes Kochen aus Format 1 nicht übernehmen.
+  const schrittnummern = liesJson(join(wurzel, TABELLE), TABELLE, fehler);
+  if (schrittnummern !== undefined && !(istObjekt(schrittnummern) && Object.values(schrittnummern).every(istTextliste))) {
+    fehler.push(`${TABELLE}: muss je Rezept eine Liste „teil/schritt" enthalten.`);
+  }
+
+  const zaehler = liesJson(join(wurzel, ZAEHLER), ZAEHLER, fehler);
+  if (zaehler !== undefined && !(istObjekt(zaehler) && Object.values(zaehler).every((x) => istObjekt(x) && Object.values(x).every(Number.isInteger)))) {
+    fehler.push(`${ZAEHLER}: muss je Rezept und Baustein die höchste vergebene Nummer enthalten.`);
+  } else if (zaehler && fehler.length === 0) pruefeZaehler(rezepte, schrittnummern, zaehler, fehler);
+
+  return { fehler, warnungen, rezepte, vorrat, schrittnummern };
 }
 
 export function melde({ fehler, warnungen, rezepte }) {
@@ -194,6 +224,11 @@ export function melde({ fehler, warnungen, rezepte }) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  if (process.argv.includes('--ids')) {
+    const { vergeben, geloest, tabelle } = vergibIds(WURZEL);
+    console.log(`Schritt-IDs: ${vergeben} vergeben, ${tabelle ? `${TABELLE} geschrieben` : `${TABELLE} bleibt unverändert`}.`);
+    for (const x of geloest) console.log(`waehrend entfernt: ${x}`);
+  }
   const ergebnis = pruefe();
   melde(ergebnis);
   process.exitCode = ergebnis.fehler.length ? 1 : 0;

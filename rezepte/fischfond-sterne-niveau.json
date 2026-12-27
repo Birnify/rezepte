@@ -146,53 +146,63 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**1 kg** Gräten und Köpfe in handgroße Stücke schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Kiemen, Blutreste entlang der Mittelgräte, Flossen und Hautreste entfernen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Die Stücke in einer Schüssel mit kaltem Wasser bedecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**30 Minuten** wässern, das Wasser dabei zweimal wechseln.",
           "timer": 30,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Schalotten, **100 g** Lauch und **100 g** Fenchel fein schneiden.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": null
         },
         {
+          "id": "s06",
           "text": "**60 g** Staudensellerie und **60 g** Champignons fein schneiden.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Die Gräten abgießen und abtropfen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "**30 g** Butter im großen Topf auf **Stufe 4** schmelzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Das Gemüse darin **5 Minuten** ohne Farbe anschwitzen.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Die Gräten zugeben und **3 Minuten** mitschwitzen.",
           "timer": 3,
           "frei": false,
@@ -200,38 +210,45 @@
           "hinweis": "Fleisch wird weiß, nichts bräunt"
         },
         {
+          "id": "s11",
           "text": "Mit **150 ml** Weißwein und **50 ml** Noilly Prat ablöschen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Etwa **3 Minuten** auf **Stufe 7** auf die Hälfte einkochen.",
           "timer": 3,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "**1,2 l** kaltes Wasser angießen, die Gräten sollen knapp bedeckt sein.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "In etwa **10 Minuten** auf **Stufe 6** langsam bis kurz vor den Siedepunkt bringen.",
           "timer": 10,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Den Schaum sorgfältig abschöpfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "Lorbeerblatt, **5** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s17",
           "text": "**20 Minuten** offen auf **Stufe 2** ziehen lassen (ca. **85–90 °C**); zittert nichts, **Stufe 3**.",
           "timer": 20,
           "frei": true,
@@ -239,38 +256,45 @@
           "hinweis": "Nur leicht zittern, nie kochen"
         },
         {
+          "id": "s18",
           "text": "Den Topf vom Herd ziehen und **2 Scheiben** Zitrone einlegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s19",
           "text": "**10 Minuten** ziehen lassen.",
           "timer": 10,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s20",
           "text": "Ein feines Sieb mit einem feuchten Passiertuch auslegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s21",
           "text": "Den Fond mit einer Kelle hindurchschöpfen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Bodensatz bleibt, nicht ausdrücken"
         },
         {
+          "id": "s22",
           "text": "Fettaugen mit der Fetttrennkanne abtrennen oder mit Küchenpapier abziehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s23",
           "text": "Den Fond im Eiswasserbad rasch abkühlen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s24",
           "text": "Für Fumet auf **Stufe 6** offen auf **600 ml** einkochen (ca. **25 Minuten**), nicht salzen.",
           "timer": 25,
           "frei": false,

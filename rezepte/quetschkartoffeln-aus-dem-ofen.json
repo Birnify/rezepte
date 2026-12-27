@@ -89,11 +89,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Kartoffeln mit Schale in Wasser auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Auf **Stufe 5** etwa **15–20 Minuten** bissfest kochen.",
           "timer": 15,
           "frei": true,
@@ -101,37 +103,44 @@
           "hinweis": "Je nach Größe"
         },
         {
+          "id": "s03",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
-          "waehrend": 1
+          "waehrend": "kartoffeln/s02"
         },
         {
+          "id": "s04",
           "text": "Etwas Olivenöl auf einem Backblech verteilen.",
           "timer": null,
-          "waehrend": 1
+          "waehrend": "kartoffeln/s02"
         },
         {
+          "id": "s05",
           "text": "Kartoffeln abgießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Aufs Blech legen und stampfen, bis die Schale breit aufplatzt, aber nicht zu flach.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Mindestens so hoch wie Rösti"
         },
         {
+          "id": "s07",
           "text": "Mit etwas Olivenöl bepinseln, pfeffern, Fleur de Sel aufstreuen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Nach Belieben Thymian- oder Rosmarinzweige darauflegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Auf der zweiten Schiene von oben **20–25 Minuten** backen.",
           "timer": 20,
           "frei": true,

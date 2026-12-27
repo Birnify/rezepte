@@ -11,6 +11,9 @@ globalThis.localStorage = {
   setItem: (k, w) => { speicher[k] = String(w); }
 };
 
+/** Schritte mit IDs versehen („s01", „s02" …). */
+export const mitIds = (schritte) => schritte.map((s, i) => ({ id: `s${String(i + 1).padStart(2, '0')}`, ...s }));
+
 /** Kleines Rezept mit drei Bausteinen (3 Tage vorher, Vortag, am Tag). */
 export const probeRezept = (id) => ({ id, titel: id, portionen: 2, bausteine: [
   { id: 'jus', name: 'Jus', vorab: { tage: 3 }, zutaten: [], schritte: [] },

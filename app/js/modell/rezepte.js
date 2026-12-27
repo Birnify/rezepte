@@ -2,7 +2,13 @@
 import { anzahl, kurz } from '../helfer.js';
 import { z, speichern } from './stand.js';
 
-export const daten = { stand: null, rezepte: [], vorrat: [] };
+/** `schrittnummern`: die eingefrorene Tabelle für alte Kochstände, siehe umwandlung.js. */
+export const daten = { stand: null, rezepte: [], vorrat: [], schrittnummern: {} };
+/** Den Inhalt von `daten.json` übernehmen. Ohne die Tabelle stammt er aus einer Fassung vor den Schritt-IDs und passt nicht. */
+export function uebernimmDaten({ stand, rezepte, vorrat, schrittnummern }) {
+  if (!Object.keys(schrittnummern || {}).length) throw new Error('daten.json ist älter als die App: Die Schrittnummern fehlen.');
+  Object.assign(daten, { stand, rezepte: rezepte || [], vorrat: vorrat || [], schrittnummern });
+}
 export const rezept = (id) => daten.rezepte.find((r) => r.id === id);
 export const baustein = (r, id) => r?.bausteine.find((b) => b.id === id);
 

@@ -64,27 +64,32 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Das Filet bis zuletzt im Kühlschrank lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: wird roh gegessen"
         },
         {
+          "id": "s02",
           "text": "Metallschüssel, zwei Teller und zwei Dessertringe (**8 cm**) kalt stellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Brett und Messer heiß abwaschen, abtrocknen und das Messer abziehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Sehnen, Silberhaut und Fett entfernen, es bleiben ca. **180 g**.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Auf einem Teller **20 Minuten** in den Tiefkühler legen.",
           "timer": 20,
           "frei": true,
@@ -92,17 +97,20 @@
           "hinweis": "Außen fest, aber nicht gefroren"
         },
         {
+          "id": "s06",
           "text": "Quer zur Faser in **4 mm** dicke Scheiben schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Dann in **4 mm** breite Streifen und **4 mm** große Würfel schneiden.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Ziehend schneiden, nicht hacken"
         },
         {
+          "id": "s08",
           "text": "Sofort in die kalte Schüssel geben, abdecken und kalt stellen.",
           "timer": null,
           "waehrend": null
@@ -196,45 +204,53 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Schalotte in feinste Würfel schneiden.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "fleisch/s05"
         },
         {
+          "id": "s02",
           "text": "Im Sieb **10 Sekunden** kalt abspülen und trocken tupfen.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "fleisch/s05"
         },
         {
+          "id": "s03",
           "text": "Cornichons fein würfeln und Kapern hacken.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "fleisch/s05"
         },
         {
+          "id": "s04",
           "text": "Schnittlauch und Petersilie schneiden, alles kalt stellen.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "fleisch/s05"
         },
         {
+          "id": "s05",
           "text": "**3** Eier trennen, **2** Eigelb unbeschädigt einzeln kalt stellen.",
           "timer": null,
-          "waehrend": 4,
+          "waehrend": "fleisch/s05",
           "hinweis": "Achtung: Eigelb bleibt roh"
         },
         {
+          "id": "s06",
           "text": "Drittes Eigelb mit Senf, Worcester, Zitronensaft und Tabasco glatt rühren.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "fleisch/s05"
         },
         {
+          "id": "s07",
           "text": "Olivenöl tropfenweise unterschlagen, bis die Sauce leicht bindet.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "fleisch/s05"
         },
         {
+          "id": "s08",
           "text": "Die Würzsauce kalt stellen.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "fleisch/s05"
         }
       ]
     },
@@ -275,17 +291,20 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Butter in einer Pfanne auf **Stufe 5** aufschäumen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Brot je Seite **2 Minuten** goldbraun und knusprig rösten.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Auf Küchenpapier legen und leicht salzen.",
           "timer": null,
           "waehrend": null
@@ -347,53 +366,63 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Erst kurz vor dem Servieren Würfel und Sauce zum Fleisch geben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Angemachtes Tatar sofort essen"
         },
         {
+          "id": "s02",
           "text": "Mit **1 g** Meersalz und **6–8 Umdrehungen** Pfeffer würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit einem Löffel nur locker unterheben, bis alles verteilt ist.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Abschmecken und in Prisen nachsalzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Bei Bedarf mit Tropfen Zitronensaft oder Tabasco nachwürzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Ringe auf die kalten Teller setzen und das Tatar einfüllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit dem Löffelrücken nur leicht andrücken und eine Mulde formen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Den Ring gerade nach oben abziehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Je **1** Eigelb in die Mulde setzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: Eigelb bleibt roh"
         },
         {
+          "id": "s10",
           "text": "Mit Fleur de Sel und Pfeffer bestreuen, sofort mit Röstbrot servieren.",
           "timer": null,
           "waehrend": null

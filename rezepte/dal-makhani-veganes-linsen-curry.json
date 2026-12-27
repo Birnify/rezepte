@@ -148,49 +148,58 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Zwiebel, Knoblauch, Ingwer, Karotte und Süßkartoffel schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Kokosöl in einer großen Pfanne mit Deckel auf **Stufe 6** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Zwiebel, Knoblauch, Ingwer und Karotte **1–2 Minuten** anbraten.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Currypaste und Linsen **1 Minute** mit anschwitzen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Tomaten, Kokosmilch und **80 ml** Brühe dazugeben und gut umrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Auf **Stufe 7** unter Rühren aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Zugedeckt **20–25 Minuten** auf **Stufe 3** köcheln, ab und zu rühren, restliche Brühe nach und nach zugeben.",
           "timer": 20,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Den Reis nach Packungsangabe garen.",
           "timer": null,
-          "waehrend": 6
+          "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Süßkartoffel zugeben und ca. **15 Minuten** weiterkochen.",
           "timer": 15,
           "frei": false,
@@ -198,22 +207,26 @@
           "hinweis": "Weich; Curry dick und cremig. Zu dick? Etwas Wasser zugeben"
         },
         {
+          "id": "s10",
           "text": "Mit Salz, Pfeffer und Zitronen- oder Limettensaft abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Spinat unterheben und **1 Minute** zusammenfallen lassen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Mit Joghurt, Petersilie oder Koriander und Sesam garnieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Mit Reis servieren.",
           "timer": null,
           "waehrend": null

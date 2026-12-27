@@ -1,0 +1,163 @@
+{
+  "herkunft": "Geschrieben vom Code aus Commit 16f4837 (Stufe 1, Format 1). Nicht von Hand ändern.",
+  "jetzt": 1798391400000,
+  "rezept": {
+    "id": "huhn",
+    "titel": "Huhn",
+    "portionen": 2,
+    "bausteine": [
+      {
+        "id": "jus",
+        "name": "Jus",
+        "arbeit": 10,
+        "vorab": {
+          "tage": 1
+        },
+        "zutaten": [],
+        "schritte": [
+          {
+            "text": "Knochen rösten.",
+            "timer": null,
+            "waehrend": null
+          },
+          {
+            "text": "Aufgießen.",
+            "timer": null,
+            "waehrend": null
+          },
+          {
+            "text": "Garen.",
+            "timer": 30,
+            "waehrend": null,
+            "frei": true
+          },
+          {
+            "text": "Passieren.",
+            "timer": null,
+            "waehrend": null
+          }
+        ]
+      },
+      {
+        "id": "pueree",
+        "name": "Püree",
+        "arbeit": 10,
+        "vorab": {
+          "tage": 0
+        },
+        "zutaten": [],
+        "schritte": [
+          {
+            "text": "Sellerie schneiden.",
+            "timer": null,
+            "waehrend": 2
+          },
+          {
+            "text": "Weich dünsten.",
+            "timer": 10,
+            "waehrend": null,
+            "frei": false
+          },
+          {
+            "text": "Mixen.",
+            "timer": null,
+            "waehrend": null
+          }
+        ]
+      },
+      {
+        "id": "fleisch",
+        "name": "Huhn",
+        "arbeit": 10,
+        "vorab": {
+          "tage": 0
+        },
+        "zutaten": [],
+        "schritte": [
+          {
+            "text": "Salzen.",
+            "timer": null,
+            "waehrend": null
+          },
+          {
+            "text": "Braten.",
+            "timer": 5,
+            "waehrend": null,
+            "frei": false
+          },
+          {
+            "text": "Ruhen lassen.",
+            "timer": 8,
+            "waehrend": null,
+            "frei": true
+          },
+          {
+            "text": "Aufschneiden.",
+            "timer": null,
+            "waehrend": null
+          }
+        ]
+      }
+    ]
+  },
+  "stand": "{\"portionen\":{\"huhn\":4},\"plan\":[{\"rezept\":\"huhn\",\"datum\":null,\"zeit\":\"19:00\",\"tage\":{}}],\"erledigt\":{},\"einkauf\":{},\"bereit\":{},\"kochen\":{\"huhn\":{\"jus,pueree\":{\"i\":4,\"von\":\"#/plan\",\"fertig\":[0,1,2,4],\"vorher\":\"pueree\",\"jetzt\":5,\"verlauf\":[0,1,2,4,5],\"erschienen\":[],\"um\":1798391040000,\"platz\":{\"nr\":0,\"stelle\":0},\"ansicht\":{\"karte\":0,\"ab\":5}},\"fleisch\":{\"i\":3,\"von\":\"#/rezept/huhn\",\"fertig\":[7,8,9],\"vorher\":\"fleisch\",\"jetzt\":\"pause\",\"verlauf\":[7,8,9],\"erschienen\":[],\"um\":1798391340000}}},\"timer\":[{\"id\":\"huhn:2\",\"rezept\":\"huhn\",\"baustein\":\"jus\",\"nr\":2,\"liste\":\"jus,pueree\",\"ende\":1798392780000},{\"id\":\"huhn:5\",\"rezept\":\"huhn\",\"baustein\":\"pueree\",\"nr\":5,\"liste\":\"jus,pueree\",\"ende\":1798391700000},{\"id\":\"huhn:9\",\"rezept\":\"huhn\",\"baustein\":\"fleisch\",\"nr\":9,\"liste\":\"fleisch\",\"ende\":1798391820000}],\"format\":1,\"nr\":18}",
+  "bilder": {
+    "jus,pueree": {
+      "satz": "Knochen rösten.",
+      "pause": false,
+      "nummer": 1,
+      "erledigt": 4,
+      "gesamt": 7,
+      "haupt": "wieder",
+      "von": "#/plan",
+      "folge": [
+        "Knochen rösten.",
+        "Aufgießen.",
+        "Garen.",
+        "Sellerie schneiden.",
+        "Weich dünsten.",
+        "Mixen.",
+        "Passieren."
+      ],
+      "timer": [
+        [
+          "Püree",
+          1798391700000
+        ],
+        [
+          "Huhn",
+          1798391820000
+        ],
+        [
+          "Jus",
+          1798392780000
+        ]
+      ]
+    },
+    "fleisch": {
+      "satz": null,
+      "pause": true,
+      "nummer": null,
+      "erledigt": 3,
+      "gesamt": 4,
+      "haupt": "schonWeiter",
+      "von": "#/rezept/huhn",
+      "folge": [
+        "Salzen.",
+        "Braten.",
+        "Ruhen lassen.",
+        "Aufschneiden."
+      ],
+      "timer": [
+        [
+          "Püree",
+          1798391700000
+        ],
+        [
+          "Jus",
+          1798392780000
+        ]
+      ]
+    }
+  }
+}

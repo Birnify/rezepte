@@ -89,22 +89,26 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Olivenöl in einem hohen Topf auf **Stufe 5** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Zwiebel und Knoblauch darin anschwitzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "bis sie glasig sind"
         },
         {
+          "id": "s03",
           "text": "Mit den pürierten Tomaten ablöschen und die Sahne zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Die Sauce **10 Minuten** auf **Stufe 3** köcheln lassen.",
           "timer": 10,
           "frei": true,
@@ -112,6 +116,7 @@
           "hinweis": "Fertig, wenn die Sauce leicht eingedickt ist."
         },
         {
+          "id": "s05",
           "text": "Mit Salz, Pfeffer und Chili oder Cayennepfeffer abschmecken.",
           "timer": null,
           "waehrend": null
@@ -168,24 +173,28 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Spinat mit wenig Wasser im Topf auf **Stufe 7** aufkochen.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "sauce/s04"
         },
         {
+          "id": "s02",
           "text": "Das überschüssige Wasser abgießen.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "sauce/s04"
         },
         {
+          "id": "s03",
           "text": "Den geriebenen Mozzarella unterrühren und schmelzen lassen.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "sauce/s04"
         },
         {
+          "id": "s04",
           "text": "Mit Salz, Pfeffer und Muskat abschmecken.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "sauce/s04"
         }
       ]
     },
@@ -223,31 +232,37 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Den abgetropften Mozzarella würfeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Cannelloni mit einem Teelöffel mit der Spinatmischung füllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Die Cannelloni nebeneinander in eine Auflaufform legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Sauce gleichmäßig darüber verteilen, Mozzarellawürfel darüberstreuen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "**30 Minuten** bei **200 °C** auf mittlerer Schiene überbacken.",
           "timer": 30,
           "frei": true,
@@ -255,6 +270,7 @@
           "hinweis": "Fertig, wenn die Sauce am Rand blubbert und ein Messer leicht durch die Nudeln geht."
         },
         {
+          "id": "s07",
           "text": "Zum Schluss **1–2 Minuten** unter dem Grill bräunen.",
           "timer": 1,
           "frei": false,

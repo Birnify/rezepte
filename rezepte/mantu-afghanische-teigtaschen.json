@@ -68,18 +68,21 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Mehl, Salz und Öl mischen und das Wasser nach und nach zugeben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Evtl. wird nicht alles gebraucht."
         },
         {
+          "id": "s02",
           "text": "**6–7 Minuten** von Hand oder mit der Küchenmaschine elastisch und fest kneten.",
           "timer": 6,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Abgedeckt ruhen lassen, bis Sauce und Füllung fertig sind.",
           "timer": null,
           "waehrend": null
@@ -145,27 +148,32 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Zwiebel fein würfeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Das Öl in einem kleinen Topf auf **Stufe 5** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Die Zwiebelwürfel **2 Minuten** anbraten.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Passierte Tomaten, Knoblauchpulver und Pfeffer einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "**5 Minuten** auf **Stufe 3** köcheln lassen.",
           "timer": 5,
           "frei": true,
@@ -173,12 +181,14 @@
           "hinweis": "Fertig, wenn die Sauce leicht eingedickt ist"
         },
         {
+          "id": "s06",
           "text": "Essig unterrühren und weitere **2 Minuten** kochen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit Salz abschmecken und beiseitestellen.",
           "timer": null,
           "waehrend": null
@@ -244,16 +254,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Zwiebeln sehr fein würfeln, die Chili fein hacken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Hackfleisch mit Zwiebeln, Chili, Salz und Gewürzen in eine Schüssel geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mehrere Minuten sehr gründlich kneten, bis alles gleichmäßig verbunden ist.",
           "timer": null,
           "waehrend": null
@@ -300,6 +313,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Joghurt mit gehacktem Knoblauch, Salz und getrockneter Minze verrühren.",
           "timer": null,
           "waehrend": null
@@ -334,47 +348,56 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Den Teig in **2 Portionen** teilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Jede Portion mit der Nudelmaschine zu einer großen, sehr dünnen Platte ausrollen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Teig beinahe durchsichtig"
         },
         {
+          "id": "s03",
           "text": "Die Platten in gleichmäßige Quadrate schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Je einen Löffel Füllung mittig auf ein Quadrat setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Gegenüberliegende Ecken über der Füllung zusammenführen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Die Kanten fest zusammendrücken, sodass kleine, geschlossene Päckchen entstehen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Einen Dämpfeinsatz leicht einfetten und die Teigtaschen hineinsetzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Wasser im Topf auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "**30–35 Minuten** zugedeckt auf **Stufe 5** über Dampf garen.",
           "timer": 30,
           "frei": true,
@@ -382,21 +405,25 @@
           "hinweis": "Fertig, wenn der Teig weich und die Füllung nicht mehr rosa ist"
         },
         {
+          "id": "s10",
           "text": "Die Tomatensauce kurz vor dem Servieren auf **Stufe 3** wieder erwärmen.",
           "timer": null,
-          "waehrend": 22
+          "waehrend": "anrichten/s09"
         },
         {
+          "id": "s11",
           "text": "Einen großen Teller dünn mit Joghurtsauce bestreichen, Mantu darauflegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Mit warmer Tomatensauce und weiterer Joghurtsauce übergießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Mit frischem Koriander garnieren.",
           "timer": null,
           "waehrend": null

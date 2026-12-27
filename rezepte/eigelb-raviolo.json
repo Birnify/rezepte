@@ -126,50 +126,59 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Champignons, Zwiebeln, Karotten und **100 g** Knollensellerie klein schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Mit **30 ml** Öl im Bräter auf **Stufe 8** in zwei Portionen **30 Minuten** kräftig dunkelbraun rösten.",
           "timer": 30,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Tomatenmark zugeben und **2 Minuten** mitrösten.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "In zwei Portionen mit Port und Rotwein ablöschen, Bratensatz lösen, je fast ganz einkochen (ca. **10 Minuten**).",
           "timer": 10,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Alles in den Schnellkochtopf umfüllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "**20 g** getrocknete Steinpilze, Sojasauce, **2 Zweige** Thymian, Lorbeerblatt und **1,2 l** kaltes Wasser zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Den Topf höchstens bis zur **Zwei-Drittel-Markierung** füllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Auf **Ring 2** bringen und **35 Minuten** auf **Stufe 5** halten.",
           "timer": 35,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Danach den Druck ca. **15 Minuten** natürlich abbauen lassen.",
           "timer": 15,
           "frei": true,
@@ -177,11 +186,13 @@
           "hinweis": "Fertig, wenn der Druckanzeiger ganz abgesunken ist"
         },
         {
+          "id": "s10",
           "text": "Fond durch Sieb und Passiertuch geben und das Gemüse gut ausdrücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Auf **Stufe 7** in ca. **30 Minuten** auf ca. **120 ml** einkochen. Erst danach salzen.",
           "timer": 30,
           "frei": false,
@@ -229,17 +240,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Mehl mit **1 Ei** und **1 Eigelb** etwa **8 Minuten** glatt und fest kneten.",
           "timer": 8,
           "frei": false,
-          "waehrend": 7,
+          "waehrend": "jus/s08",
           "hinweis": "Ist der Teig zu trocken, 1 TL Wasser zugeben"
         },
         {
+          "id": "s02",
           "text": "In Folie **60 Minuten** bei Zimmertemperatur ruhen lassen, über Nacht im Kühlschrank.",
           "timer": 60,
           "frei": true,
-          "waehrend": 7
+          "waehrend": "jus/s08"
         }
       ],
       "arbeit": 15
@@ -287,26 +300,30 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ricotta ca. **20 Minuten** im Passiertuch abtropfen lassen.",
           "timer": 20,
           "frei": true,
-          "waehrend": 7,
+          "waehrend": "jus/s08",
           "hinweis": "Fertig, wenn er fest wirkt und kaum noch Molke abgibt"
         },
         {
+          "id": "s02",
           "text": "Mit Parmigiano Reggiano, Schnittlauch, dem Zitronenabrieb und wenig Muskat verrühren.",
           "timer": null,
-          "waehrend": 7
+          "waehrend": "jus/s08"
         },
         {
+          "id": "s03",
           "text": "Erst probieren, dann höchstens **0,5 g** Salz zugeben, der Parmesan würzt schon kräftig.",
           "timer": null,
-          "waehrend": 7
+          "waehrend": "jus/s08"
         },
         {
+          "id": "s04",
           "text": "In den Spritzbeutel füllen.",
           "timer": null,
-          "waehrend": 7
+          "waehrend": "jus/s08"
         }
       ],
       "arbeit": 10
@@ -355,36 +372,42 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**50 g** Butter auf **Stufe 5** bräunen, bis sie nussig duftet, und sofort umfüllen.",
           "timer": null,
-          "waehrend": 10
+          "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**350 g** Knollensellerie schälen und würfeln.",
           "timer": null,
-          "waehrend": 10
+          "waehrend": null
         },
         {
+          "id": "s03",
           "text": "In Sahne, Milch und **3 g** Salz **25 Minuten** auf **Stufe 3** weich garen.",
           "timer": 25,
           "frei": true,
-          "waehrend": 10,
+          "waehrend": null,
           "hinweis": "Fertig, wenn der Sellerie weich ist."
         },
         {
+          "id": "s04",
           "text": "Abgießen und die Flüssigkeit auffangen.",
           "timer": null,
-          "waehrend": 10
+          "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Mit der braunen Butter im Hochleistungsmixer sehr fein mixen.",
           "timer": null,
-          "waehrend": 10
+          "waehrend": null
         },
         {
+          "id": "s06",
           "text": "So viel Garflüssigkeit zugeben, dass das Püree cremig fließt.",
           "timer": null,
-          "waehrend": 10
+          "waehrend": null
         }
       ],
       "arbeit": 15
@@ -411,11 +434,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**50 g** Knollensellerie in sehr feine Streifen schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Mit **1 TL** Zitronensaft und **1 Prise** Salz mischen und **20 Minuten** ziehen lassen.",
           "timer": 20,
           "frei": true,
@@ -465,17 +490,20 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Kräuterseitlinge in **3 cm** dicke Stücke schneiden und die Schnittflächen kreuzweise einritzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "In **15 ml** Öl mit Abstand je Seite **4 Minuten** auf **Stufe 7** goldbraun braten, bei Bedarf in zwei Pfannen.",
           "timer": 4,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "**25 g** Butter und **2 Zweige** Thymian zugeben, auf **Stufe 5** arrosieren und salzen.",
           "timer": null,
           "waehrend": null
@@ -540,93 +568,111 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**4 g** getrocknete Steinpilze in der Gewürzmühle sehr fein mahlen und sieben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Teig mit der Nudelmaschine ca. **1 mm** dünn ausrollen, **4 Quadrate** à **13 cm** schneiden und abdecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Auf zwei davon je einen Ring Füllung spritzen, innen ca. **4 cm** frei.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Je **1** sehr frisches Eigelb hineingleiten lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Rand befeuchten, Deckel auflegen, Luft vorsichtig herausdrücken und rund ausstechen (**10–11 cm**).",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Auf bemehltem Tuch höchstens **2 Stunden** kalt stellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Jus auf **Stufe 5** aufkochen und mit der Speisestärke, in etwas kaltem Wasser angerührt, leicht binden.",
           "timer": null,
-          "waehrend": 26
+          "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Vom Herd ziehen und **30 g** kalte Butter in Würfeln einschwenken.",
           "timer": null,
-          "waehrend": 26
+          "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Mit dem Balsamico tropfenweise abschmecken. Nicht mehr kochen.",
           "timer": null,
-          "waehrend": 26
+          "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Püree auf **Stufe 2** erwärmen.",
           "timer": null,
-          "waehrend": 26
+          "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Im größten Topf reichlich Wasser mit **10 g** Salz pro Liter aufkochen, dann auf **Stufe 3–4** nur sieden lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Ravioli mit dem Schaumlöffel nacheinander einlegen und **2 Minuten 45 Sekunden** garen. Der Kern bleibt flüssig.",
           "timer": 2.75,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "**20 g** Butter in einer breiten Pfanne auf **Stufe 4** aufschäumen.",
           "timer": null,
-          "waehrend": 39
+          "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Das Steinpilzpulver **30 Sekunden** darin ziehen lassen, dann **2 EL** Nudelwasser einschwenken.",
           "timer": 0.5,
           "frei": false,
-          "waehrend": 39
+          "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Die abgetropften Ravioli kurz hineinlegen und mit der Butter überglänzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "Püree als Spiegel in die vorgewärmten tiefen Teller geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s17",
           "text": "Je einen Raviolo mit dem Schaumlöffel mittig daraufsetzen und die Pilze anlegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "Den marinierten Sellerie als kleines Nest auf die Pilze setzen und die Jus rund um das Püree gießen.",
           "timer": null,
           "waehrend": null

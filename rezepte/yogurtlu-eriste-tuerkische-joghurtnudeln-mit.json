@@ -109,68 +109,81 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Salzwasser für die Nudeln auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Die Tomaten enthäuten und würfeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Die Nudeln nach Packungsanleitung kochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Etwas Öl in einer Pfanne auf **Stufe 7** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Hackfleisch mit der Zwiebel darin anbraten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "bis es gebräunt ist"
         },
         {
+          "id": "s06",
           "text": "Die Würfel von **1 Tomate** zugeben und weiterbraten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit Salz und Pfeffer würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Den Joghurt mit dem Knoblauch verrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Nudeln abgießen, abtropfen lassen und den Knoblauchjoghurt untermischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Die Nudeln auf das Hackfleisch geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Butter im kleinen Topf auf **Stufe 5** schmelzen, Paprika darin kurz rösten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "nur kurz, sonst wird er bitter"
         },
         {
+          "id": "s12",
           "text": "Die Paprikabutter über die Nudeln gießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Mit restlichen Tomatenwürfeln und Petersilie garnieren.",
           "timer": null,
           "waehrend": null

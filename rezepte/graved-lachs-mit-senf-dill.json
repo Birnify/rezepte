@@ -114,55 +114,65 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Lachs kalt abspülen und sehr gründlich trocken tupfen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: wird roh gegessen"
         },
         {
+          "id": "s02",
           "text": "Gegen den Strich tasten und Stehgräten mit der Pinzette ziehen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "In Faserrichtung ziehen"
         },
         {
+          "id": "s03",
           "text": "Dünnen Bauchlappen gerade abschneiden.",
           "timer": null,
           "waehrend": null,
           "hinweis": "So ist das Stück gleichmäßig dick"
         },
         {
+          "id": "s04",
           "text": "Lachs wiegen, Salz (**3,5 %**) und Zucker (**2,5 %**) anpassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Pfeffer, Koriandersaat und Wacholder im Mörser grob zerstoßen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Mit Meersalz, Zucker und Zitronenschale mischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Beize auf der Fleischseite verteilen und leicht andrücken, an der dicksten Stelle etwas mehr.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Eine Prise auch auf die Hautseite geben"
         },
         {
+          "id": "s08",
           "text": "Gehackten Dill auf die Fleischseite legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Mit der Hautseite nach unten in den Vakuumbeutel schieben und vakuumieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Flach in einer Schale **36 Stunden** bei **2–4 °C** beizen, alle **12 Stunden** wenden.",
           "timer": 2160,
           "frei": true,
@@ -170,27 +180,32 @@
           "hinweis": "Unterstes Kühlschrankfach. Beim Wenden die Lake durch den Beutel einmassieren"
         },
         {
+          "id": "s11",
           "text": "Nach dem Beizen den Lachs aus dem Beutel nehmen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Fest, dunkler, leicht glasig"
         },
         {
+          "id": "s12",
           "text": "Dill und Gewürze abstreifen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "**5 Sekunden** kalt abspülen und sofort sehr gründlich trocken tupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Mit der Haut nach unten auf ein Gitter über einem Teller legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "**6–12 Stunden** offen im Kühlschrank trocknen lassen.",
           "timer": 360,
           "frei": true,
@@ -255,16 +270,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Senf, Zucker, Essig und Salz verrühren, bis der Zucker gelöst ist.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**60 g** Öl erst tropfenweise, dann in dünnem Strahl unterschlagen, bis die Sauce dicklich glänzt.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Dillspitzen unterrühren und **30 Minuten** kalt stellen.",
           "timer": 30,
           "frei": true,
@@ -321,49 +339,58 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Lachs mit der Haut nach unten auf ein Brett legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Am Schwanzende sehr flach mit langen, ziehenden Schnitten beginnen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Langes, sehr scharfes Messer"
         },
         {
+          "id": "s03",
           "text": "**2–3 mm** dünne Scheiben bis auf die Haut schneiden und ablösen, Klinge öfter feucht abwischen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Graue Fettschicht bleibt an der Haut"
         },
         {
+          "id": "s04",
           "text": "Brotscheiben mit der Butter dünn bestreichen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 5** knusprig rösten.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Je **80 g** Lachs überlappend oder als Rosetten auf kalte Teller legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit den Dillspitzen bestreuen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Sauce als Nocke oder Tupfen daneben setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Röstbrot und Zitronenspalten dazu reichen.",
           "timer": null,
           "waehrend": null

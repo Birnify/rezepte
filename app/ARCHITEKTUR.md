@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, einkauf, plan, tagesplan, einkaufsauftrag, kochen, kochfolge, bereit, abschluss, timer, fassung
+js/modell/      stand, rezepte, einkauf, plan, tagesplan, einkaufsauftrag, vorgang, kochen, kochfolge, bereit, abschluss, timer, fassung, umwandlung
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, fassung, dauerspeicher
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -72,7 +72,13 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
   Wer sich etwas für später merkt (auch einen Stapel), vergleicht `lesung()`. `schaueNach()` liest bei `storage`, `visibilitychange` und `pageshow` neu.
 - **Format-Sperre:** Steht im Speicher ein höheres `format` als `FORM.format`, schreibt der Code nichts und zeigt „Die App wurde aktualisiert". Der Timer-Takt hält dann an.
 - **Kaputter Stand:** Passt die Form nicht (`FORM.gueltig`), wird der Text unter `rezepte.zustand.defekt` (`.defekt.2` …) aufgehoben, und die App startet leer.
+  Unpassende Einträge in `kochen`, `timer` und `bereit` kosten nur sich selbst (`FORM.saeubere`); beim Kochen sagt die App es.
   Fehlt dafür der Platz, sagt `beschaedigt()` das (`'verloren'`), und die Meldung behauptet nichts anderes.
+- **Älteres Format:** Ein Stand mit niedrigerem `format` steht nach dem Lesen unverändert in `z`, und `speichern()` wirft. Erst nach dem Laden
+  von `daten.json` ruft `app.js` `wandleAltenStand()` (`modell/umwandlung.js`) auf. Vor dem Überschreiben legt `kern/zustand.js` den alten Text
+  unter `rezepte.zustand.v1` ab (30 Tage); gelingt das nicht, bleibt der alte Stand stehen. Lässt sich das Kochen nicht übersetzen, beginnt nur
+  dieses leer, und die App sagt es. Fehlt in `daten.json` die Tabelle `schrittnummern`, gilt das als Ladefehler, und nichts wird geschrieben.
+- **Geändertes Rezept:** `gleicheRezepteAb()` nimmt beim Start aus jedem Vorgang, was es im Rezept nicht mehr gibt, und meldet es.
 - **Dauerhaft:** Nach dem Einplanen bittet `dienste/dauerspeicher.js` den Browser einmal je Start um dauerhaften Speicher.
 
 ## Fassung und Service Worker
@@ -107,22 +113,32 @@ Meldung mit Rückgängig: `mitRueckgaengig(text, zuruecknehmen)` aus `ui/hinweis
 **Neuer Einkaufsdienst:** `js/dienste/name.js` (`{ id, name, symbol, art, hinweis?, haupt?, uebergeben }`), Eintrag in
 `dienste/einkaufsdienste.js`, Symbol in `ui/icons.js`. Aktionsreihe und Blatt entstehen daraus.
 
+**Neuer Schritt im Rezept:** ohne `id` anlegen, dann `node werkzeug/pruefen.mjs --ids`. IDs nie ändern und nie wiederverwenden: Der Kochstand nennt sie.
+`daten/schrittnummern-v1.json` ist eingefroren (Schrittnummern des alten Formats) und wird nie von Hand oder neu geschrieben.
+`daten/schritt-ids.json` zählt die höchste je vergebene Nummer je Teil; nur `--ids` schreibt sie, `pruefen` gleicht sie ab.
+
 **Neues Feld im Zustand:** Grundwert in `LEER` (`modell/stand.js`); alte Stände bekommen ihn selbst. Ändert sich die
 Bedeutung eines alten Felds, einen Schritt an `FORM.schritte` anhängen, `FORM.format` hochzählen und in `test/zustand.test.mjs` prüfen.
+Braucht die Umwandlung die Rezepte, gehört sie in `modell/umwandlung.js`.
 Lesen und Ändern als Funktionen im passenden Modell.
 
 **Neues Symbol:** Pfad unter einem Namen in `ui/icons.js` (`REITER` oder `AKTIONEN`, nie in beiden); sonst nur den Namen nennen.
 
 ## Kochfolge
 
+- **Kochvorgang** (`modell/vorgang.js`): ein Eintrag in `z.kochen` unter einer einmaligen Kennung (`huhn~mjk3x1`), Adresse `kochen/<Kennung>`.
+  Er nennt `anlass`, `teile`, `fertig`, `jetzt`, `begonnen`, `um`; alle Felder beschreibt der Kopf von `kochfolge.js`. Schritte heißen überall
+  `rezept/teil/schritt` (`key` aus `kochSchritte`), Teile `rezept/teil`; `nr` ist nur die Reihenfolge und wird nie gespeichert.
+  `oeffneVorgang(r, teile)` findet oder beginnt ihn. Adressen von früher (`kochen/<rezept>/<teile>`) führen über `routen.js` dorthin; die Adresse eines
+  beendeten Vorgangs führt zum Bereitstellen und beginnt nichts.
 - `modell/kochfolge.js` legt die Schritte aller gewählten Teile in eine Folge (Konzept `konzept-kochfolge.md`). `kochBild(r, teile, jetzt)`
   beschreibt den ganzen Bildschirm: Karte oder Pause, Hauptknopf, Nebenaktionen, Timer, Balken, Ablauf. Die Ansichten zeigen es nur an;
   Texte und Knopfarten kommen aus dem Modell. Eine neue Knopfart: im Modell `{ art, text }`, in `ansichten/kochen.js` die Funktion dazu.
 - Ansehen (Balken, Ablauf, Zurück) ändert nur die Anzeige; erledigt wird allein über den Hauptknopf und „Diesen jetzt machen".
 - Regel 5 (nichts beginnen, in das eine Wartezeit hineinliefe) entfällt nur für die Wartezeit, in die das Rezept den Schritt legt (`waehrend`).
-- Beginnt ein Teil neu, während aus dem vorigen Kochgang noch ein Timer läuft, bleibt dieser als `uebrig` sichtbar, zählt aber für kein
-  Kochen (`loeseUebrige`). Er endet, wenn derselbe Schritt neu startet oder er quittiert und der Kochmodus verlassen ist (`raeumeQuittierte`).
-- Wo außerhalb der Karte eine Stelle genannt wird („Weiterkochen", „Wieder zu …"), kommt sie aus `stelleText`, nie aus `i`.
+- Beginnt ein Teil neu, während aus dem vorigen Kochgang noch ein Timer läuft, bleibt dieser sichtbar, zählt aber für kein
+  Kochen: Er nennt einen Vorgang, den es nicht mehr gibt. Er endet, wenn derselbe Schritt neu startet oder er quittiert und der Kochmodus verlassen ist (`raeumeQuittierte`).
+- Wo außerhalb der Karte eine Stelle genannt wird („Weiterkochen", „Wieder zu …"), kommt sie aus `stelleText`, nie aus der Zahl der erledigten Schritte.
 - Ändert sich `kennung`, sperrt `teile/tippsperre.js` Knöpfe 1 s lang, damit kein Doppeltipp die nächste Karte trifft.
 - Laufende Zeiten: `[data-rest=Timer-Id]` und `[data-bis=Zeitpunkt]` schreibt `teile/timer.js` alle 500 ms fort.
 - `teile/kochtelefon.js` (Telefon), `kochtafel.js` und `kochablage.js` (Tablet), `kochteile.js` (Gemeinsames),

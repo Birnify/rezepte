@@ -102,11 +102,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Das Brötchen ca. **10 Minuten** in Wasser einweichen und gut ausdrücken.",
           "timer": 10,
           "frei": true,
@@ -114,36 +116,43 @@
           "hinweis": "Fertig, wenn es durch und durch weich ist – dann gut ausdrücken"
         },
         {
+          "id": "s03",
           "text": "Hack, Ei, halbe Zwiebel, Knoblauch und Brötchen gut vermischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Salz, Pfeffer und Paprikapulver pikant würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Aus dem Fleischteig **5 Kugeln** formen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Kugeln flach drücken und je einen Würfel Schafskäse in die Mitte setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit Fleischteig umschließen und zu Klößchen formen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Öl in einer Edelstahlpfanne auf **Stufe 6–7** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Klößchen rundherum anbraten und in eine Auflaufform setzen.",
           "timer": null,
           "waehrend": null
@@ -224,26 +233,31 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Zwiebel und Knoblauch im Bratfett auf **Stufe 5** anbraten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Das Mehl darüberstäuben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Unter ständigem Rühren Fleischbrühe, passierte Tomaten und Wasser zugeben, bis die Sauce nicht zu dünn ist.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Zucker und bei Bedarf Salz abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "**5 Minuten** auf **Stufe 3** köcheln lassen.",
           "timer": 5,
           "frei": true,
@@ -251,6 +265,7 @@
           "hinweis": "Fertig, wenn die Sauce sämig ist und nicht mehr mehlig schmeckt"
         },
         {
+          "id": "s06",
           "text": "Zum Schluss das Basilikum unterrühren.",
           "timer": null,
           "waehrend": null
@@ -290,11 +305,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Sauce über die Hackbällchen gießen und **25 g** Schafskäse darüberbröckeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**20 Minuten** auf der mittleren Schiene im Ofen schmoren.",
           "timer": 20,
           "frei": true,
@@ -302,11 +319,13 @@
           "hinweis": "Fertig, wenn die Sauce am Rand blubbert"
         },
         {
+          "id": "s03",
           "text": "Herausnehmen und die Sahne unterrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Weitere **10 Minuten** in den Ofen geben.",
           "timer": 10,
           "frei": true,

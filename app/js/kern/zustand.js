@@ -1,29 +1,41 @@
 // Gespeicherter Stand dieses Geräts. Einzige Stelle der App, die den Browserspeicher anfasst (dazu nur das Startskript in
 // index.html, das ohne Module auskommen muss). Was darin steht und wie alte Stände umgewandelt werden, beschreibt der
-// Aufrufer: { leer, schritte, format, gueltig }.
+// Aufrufer: { leer, schritte, format, gueltig, entbehrlich, saeubere }.
 //
 // Neben den Feldern des Aufrufers trägt jeder gespeicherte Stand `format` und die laufende Nummer `nr`. Beide verwaltet nur
 // diese Datei; im Objekt `z` stehen sie nicht.
+//
+// Ein Stand mit älterem Format wartet nach dem Lesen auf `wandleUm` (es braucht die Rezeptdaten). Bis dahin steht er
+// unverändert in `z`, und nichts wird geschrieben. Überschrieben wird er erst, wenn seine Abschrift unter `.v<Format>` liegt.
 
 /** Ein anderes Fenster hat inzwischen gespeichert: Die ganze Handlung bricht ab, nichts davon wird geschrieben. */
 export class Veraltet extends Error {}
 /** Der Stand hat ein neueres Format, als dieser Code kennt: Es wird nichts mehr geschrieben. */
 export class Gesperrt extends Error {}
 
+/** So lange bleibt die Abschrift eines alten Formats liegen. */
+const AUFBEWAHRT = 30 * 24 * 3600000;
+
 const istObjekt = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 
 /**
  * Gespeicherten Text in einen vollständigen Stand verwandeln: Grundwerte ergänzen, jeden Schritt ausführen, Form prüfen.
- * Unlesbares oder falsch Gebautes geht an `beiDefekt` und ergibt den leeren Stand.
+ * Unlesbares oder falsch Gebautes geht an `beiDefekt` und ergibt den leeren Stand. Die Felder in `entbehrlich` reißen den
+ * Rest nie mit: Haben sie die falsche Art, beginnen sie leer; einzelne unpassende Einträge nimmt `saeubere(stand)` heraus
+ * und sagt, ob etwas Nennenswertes dabei war. Das meldet `beiVerlust`.
  */
-export function ausText(text, { leer, schritte, gueltig }, beiDefekt) {
+export function ausText(text, { leer, schritte, gueltig, entbehrlich = [], saeubere }, beiDefekt, beiVerlust) {
   try {
     const gelesen = JSON.parse(text || '{}');
     if (!istObjekt(gelesen)) throw new Error('unlesbar');
     const stand = { ...structuredClone(leer), ...gelesen };
-    if (Object.keys(leer).some((k) => (Array.isArray(leer[k]) ? !Array.isArray(stand[k]) : !istObjekt(stand[k])))) throw new Error('unlesbar');
+    const falscheArt = Object.keys(leer).filter((k) => (Array.isArray(leer[k]) ? !Array.isArray(stand[k]) : !istObjekt(stand[k])));
+    if (falscheArt.some((k) => !entbehrlich.includes(k))) throw new Error('unlesbar');
+    for (const k of falscheArt) stand[k] = structuredClone(leer[k]);
     for (const schritt of schritte) schritt(stand);
+    const verlust = saeubere?.(stand) || falscheArt.length > 0;
     if (gueltig && !gueltig(stand)) throw new Error('falsch gebaut');
+    if (verlust) beiVerlust?.();
     return stand;
   } catch {
     if (text) beiDefekt?.(text);
@@ -44,9 +56,12 @@ function kopf(text) {
  * z             der Stand; bleibt immer dasselbe Objekt
  * speichern()   der einzige Weg in den Speicher; wirft `Veraltet` oder `Gesperrt`, statt Fremdes zu überschreiben
  * neuLesen()    `z` aus dem Speicher füllen; true, wenn ein anderes Fenster etwas geändert hatte; wirft `Gesperrt`
+ * wandleUm(tun) nach dem Laden der Rezepte aufrufen: `tun(stand)` liefert einen alten Stand im heutigen Format und gilt ab
+ *               dann auch für jeden, den `neuLesen` findet. Räumt zu alte Abschriften auf
  * gesperrt()    hat der Speicher ein neueres Format?
  * beschaedigt() war der Stand seit der letzten Frage kaputt? 'aufgehoben': Der Text liegt beiseite; 'verloren': Dafür war
  *               kein Platz, das nächste Speichern überschreibt ihn; sonst null
+ * gesaeubert()  fielen seit der letzten Frage unpassende Einträge entbehrlicher Felder weg? Gespeichert ist das noch nicht
  */
 export function oeffneSpeicher(schluessel, form) {
   const z = {};
@@ -54,6 +69,9 @@ export function oeffneSpeicher(schluessel, form) {
   let nr = 0;
   let sperre = false;
   let kaputt = null;
+  let verlust = false;
+  let alt = null; // ein Stand mit älterem Format, der noch nicht überschrieben ist: { text, format }
+  let umwandler = null;
 
   const lies = (unter = schluessel) => {
     try { return localStorage.getItem(unter); } catch { return null; }
@@ -61,26 +79,82 @@ export function oeffneSpeicher(schluessel, form) {
   const schreibe = (unter, text) => {
     try { localStorage.setItem(unter, text); return true; } catch { return false; } // privater Modus, Speicher voll
   };
-  /** Den Rohtext aufheben, bevor mit leerem Stand weitergearbeitet wird; früher Beiseitegelegtes bleibt. */
+  const entferne = (unter) => {
+    try { localStorage.removeItem(unter); return true; } catch { return false; }
+  };
+  /** Eine Abschrift ablegen; was dort schon anderes liegt, bleibt. Liefert, ob sie sicher da ist. */
+  const hebeAuf = (unter, text) => {
+    let platz = unter;
+    for (let n = 2; lies(platz) != null && lies(platz) !== text; n++) platz = `${unter}.${n}`;
+    return schreibe(platz, text) && lies(platz) === text;
+  };
+  /** Den Rohtext aufheben, bevor mit leerem Stand weitergearbeitet wird. */
   const legeBeiseite = (text) => {
     kaputt = 'verloren';
-    let platz = `${schluessel}.defekt`;
-    for (let n = 2; lies(platz) != null && lies(platz) !== text; n++) platz = `${schluessel}.defekt.${n}`;
-    if (!schreibe(platz, text)) return;
+    if (!hebeAuf(`${schluessel}.defekt`, text)) return;
     kaputt = 'aufgehoben';
     if (lies() !== text) return; // schon wieder überschrieben: gehört einem anderen Fenster
-    try { localStorage.removeItem(schluessel); } catch { return; } // bleibt bis zum nächsten Speichern stehen
-    bekannt = null;
+    if (entferne(schluessel)) bekannt = null; // sonst bleibt er bis zum nächsten Speichern stehen
   };
+  const fuelle = (stand) => {
+    for (const feld of Object.keys(z)) delete z[feld];
+    Object.assign(z, stand);
+  };
+
+  function speichern() {
+    const dort = lies();
+    if (sperre || kopf(dort).format > form.format) {
+      sperre = true;
+      throw new Gesperrt('Der Stand hat ein neueres Format.');
+    }
+    // Verglichen wird der ganze Text, nicht nur `nr`: So fällt auch auf, wenn eine alte Fassung der App ohne Nummer
+    // geschrieben oder jemand den Stand zurückgesetzt hat. `nr` macht jeden gespeicherten Text einmalig.
+    if (dort !== bekannt) throw new Veraltet('Ein anderes Fenster hat gespeichert.');
+    if (alt) {
+      if (!umwandler) throw new Error('Der alte Stand ist noch nicht umgewandelt.');
+      // Ohne Abschrift bleibt der alte Stand stehen, wie bei vollem Speicher; das nächste Speichern versucht es wieder.
+      if (!hebeAuf(`${schluessel}.v${alt.format}`, alt.text)) return;
+      schreibe(`${schluessel}.v${alt.format}.seit`, String(Date.now()));
+    }
+    const text = JSON.stringify({ ...z, format: form.format, nr: nr + 1 });
+    if (!schreibe(schluessel, text)) return;
+    nr += 1;
+    bekannt = text;
+    alt = null;
+  }
+
+  function wandle() {
+    fuelle(umwandler(structuredClone(z)));
+    try {
+      speichern();
+    } catch (fehler) {
+      // Ein anderes Fenster war schneller: Die nächste Handlung oder das nächste Nachsehen liest dessen Stand.
+      if (!(fehler instanceof Veraltet || fehler instanceof Gesperrt)) throw fehler;
+    }
+  }
+
+  /** Abschriften alter Formate nach 30 Tagen löschen; `.seit` trägt, wann die letzte entstand. */
+  function raeumeAbschriften(jetzt) {
+    for (let v = 1; v < form.format; v++) {
+      const unter = `${schluessel}.v${v}`;
+      const seit = lies(`${unter}.seit`);
+      if (seit == null || jetzt - Number(seit) < AUFBEWAHRT) continue;
+      for (let n = 1, platz = unter; lies(platz) != null; platz = `${unter}.${++n}`) entferne(platz);
+      entferne(`${unter}.seit`);
+    }
+  }
+
   const nimm = (text) => {
     const k = kopf(text);
     if (k.format > form.format) { sperre = true; return; }
     // Nicht noch einmal lesen: Was ein anderes Fenster inzwischen schreibt, kennt dieses nicht.
     bekannt = text;
-    const { format: _, nr: __, ...stand } = ausText(text, form, legeBeiseite);
-    for (const feld of Object.keys(z)) delete z[feld];
-    Object.assign(z, stand);
+    let heil = text != null;
+    const { format: _, nr: __, ...stand } = ausText(text, form, (t) => { heil = false; legeBeiseite(t); }, () => { verlust = true; });
+    fuelle(stand);
     nr = k.nr;
+    alt = heil && k.format < form.format ? { text, format: k.format } : null;
+    if (alt && umwandler) wandle();
   };
 
   Object.assign(z, structuredClone(form.leer));
@@ -88,20 +162,7 @@ export function oeffneSpeicher(schluessel, form) {
 
   return {
     z,
-    speichern() {
-      const dort = lies();
-      if (sperre || kopf(dort).format > form.format) {
-        sperre = true;
-        throw new Gesperrt('Der Stand hat ein neueres Format.');
-      }
-      // Verglichen wird der ganze Text, nicht nur `nr`: So fällt auch auf, wenn eine alte Fassung der App ohne Nummer
-      // geschrieben oder jemand den Stand zurückgesetzt hat. `nr` macht jeden gespeicherten Text einmalig.
-      if (dort !== bekannt) throw new Veraltet('Ein anderes Fenster hat gespeichert.');
-      const text = JSON.stringify({ ...z, format: form.format, nr: nr + 1 });
-      if (!schreibe(schluessel, text)) return;
-      nr += 1;
-      bekannt = text;
-    },
+    speichern,
     neuLesen() {
       const text = lies();
       if (!sperre && text === bekannt) return false;
@@ -109,10 +170,21 @@ export function oeffneSpeicher(schluessel, form) {
       if (sperre) throw new Gesperrt('Der Stand hat ein neueres Format.');
       return true;
     },
+    wandleUm(tun, jetzt = Date.now()) {
+      umwandler = tun;
+      if (alt && lies() !== bekannt) nimm(lies()); // seit dem Start hat ein anderes Fenster geschrieben
+      else if (alt) wandle();
+      raeumeAbschriften(jetzt);
+    },
     gesperrt: () => sperre,
     beschaedigt() {
       const war = kaputt;
       kaputt = null;
+      return war;
+    },
+    gesaeubert() {
+      const war = verlust;
+      verlust = false;
       return war;
     }
   };

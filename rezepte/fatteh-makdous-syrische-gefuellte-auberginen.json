@@ -59,16 +59,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Auberginenstiele abschneiden und etwa die Hälfte der Schale abschälen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Auberginen rundherum salzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "In Olivenöl **20–30 Minuten** auf **Stufe 5** rundherum braten und schmoren.",
           "timer": 20,
           "frei": false,
@@ -142,30 +145,35 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Pinienkerne in zweiter Pfanne in Olivenöl und Ghee auf **Stufe 4** vorsichtig anbraten.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Pinienkerne auf Küchenpapier beiseitelegen.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Zwiebel fein hacken und in derselben Pfanne auf **Stufe 5** glasig braten.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Lammhack und **1 Prise** Zimt zugeben und **5 Minuten** auf **Stufe 6** braten.",
           "timer": 5,
           "frei": false,
-          "waehrend": 2
+          "waehrend": null
         },
         {
+          "id": "s05",
           "text": "**Die Hälfte** der Pinienkerne untermischen, mit Salz und Pfeffer abschmecken.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": null
         }
       ]
     },
@@ -239,38 +247,45 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Wasser in einem Topf auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Tomate einritzen und etwa **1 Minute** überbrühen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Tomate abschrecken, schälen und klein würfeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Zwiebel in feine Streifen schneiden und in Olivenöl auf **Stufe 5** anschwitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Tomatenmark zugeben und etwa **1 Minute** mitrösten.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Tomatenwürfel, **1 Prise** Zucker, Salz, Pfeffer und **60 ml** Wasser zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Zugedeckt **10–15 Minuten** auf **Stufe 3** köcheln, regelmäßig umrühren.",
           "timer": 10,
           "frei": false,
@@ -343,14 +358,16 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Joghurt mit Tahin, Knoblauch, Zitronensaft, Minze und **25 ml** Wasser verrühren.",
           "timer": null,
-          "waehrend": 14
+          "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Dip mit Salz und Pfeffer abschmecken.",
           "timer": null,
-          "waehrend": 14
+          "waehrend": null
         }
       ]
     },
@@ -391,16 +408,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Fladenbrot in etwa **2 cm** große Quadrate schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "In reichlich Olivenöl und Ghee auf **Stufe 6** kross rösten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Brotchips auf Küchenpapier entfetten.",
           "timer": null,
           "waehrend": null
@@ -444,21 +464,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Butter in einem Pfännchen auf **Stufe 3** schmelzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Brotchips auf zwei Teller verteilen, Joghurtdip und Tomatensauce darübergeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Je eine Aubergine daraufsetzen, längs einritzen und mit der Hackmischung füllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit restlichen Pinienkernen und Petersilie bestreuen und mit Butter übergießen.",
           "timer": null,
           "waehrend": null

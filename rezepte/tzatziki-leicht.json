@@ -84,46 +84,55 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Gurke unter lauwarmem Wasser gut waschen und trocken tupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Mit Schale auf dreilagig gefaltetes Küchenpapier raspeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Das Küchenpapier um die Raspel schlagen und kurz ziehen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Joghurt und Quark in einer Schüssel cremig rühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Knoblauch pressen oder fein hacken und dazugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Zitronensaft unterrühren und mit Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Die möglichst trockenen Gurkenraspel gut unterrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Noch einmal mit Zitronensaft, Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Abgedeckt mindestens **30 Minuten** im Kühlschrank ziehen lassen.",
           "timer": 30,
           "frei": true,

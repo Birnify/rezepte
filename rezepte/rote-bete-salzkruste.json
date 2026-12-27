@@ -68,21 +68,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ofen auf **180 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Rote Bete waschen und trocknen, nicht schälen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "**800 g** Meersalz mit **2 Eiweiß** mischen und die Knollen in der Auflaufform vollständig darin einpacken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**75 Minuten** backen.",
           "hinweis": "Fertig bei 92–95 °C im Kern (Fühler durch die Kruste stecken).",
           "timer": 75,
@@ -90,6 +94,7 @@
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Kruste aufklopfen und die Bete **10 Minuten** abkühlen lassen.",
           "timer": 10,
           "frei": true,
@@ -97,6 +102,7 @@
           "hinweis": "Fertig, wenn man die Bete gut anfassen kann und sich die Schale löst."
         },
         {
+          "id": "s06",
           "text": "Salz abbürsten, Bete schälen und in dicke Segmente schneiden.",
           "timer": null,
           "waehrend": null
@@ -157,39 +163,46 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**15 g** Meerrettich fein reiben.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "salzbete/s04"
         },
         {
+          "id": "s02",
           "text": "Sahne und Milch auf **Stufe 3** auf ca. **60 °C** erwärmen, vom Herd nehmen und den Meerrettich einrühren.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "salzbete/s04"
         },
         {
+          "id": "s03",
           "text": "Zugedeckt **20 Minuten** ziehen lassen.",
           "timer": 20,
           "frei": true,
-          "waehrend": 3
+          "waehrend": "salzbete/s04"
         },
         {
+          "id": "s04",
           "text": "Danach durch ein feines Sieb geben, gut ausdrücken und ca. **30 Minuten** kalt stellen.",
           "timer": 30,
           "frei": true,
-          "waehrend": 3,
+          "waehrend": "salzbete/s04",
           "hinweis": "Fertig, wenn die Sahne durch und durch kalt ist."
         },
         {
+          "id": "s05",
           "text": "Die kalte Meerrettichsahne mit Frischkäse, Crème fraîche, Zitronensaft und **1 g** Salz glatt rühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Durch ein feines Sieb in den Siphon füllen, **1 Kapsel** aufschrauben und kräftig schütteln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Den Siphon liegend **2 Stunden** kalt stellen.",
           "timer": 120,
           "frei": true,
@@ -244,20 +257,23 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Gelbe Bete schälen, hauchdünn schneiden und rund ausstechen.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "salzbete/s04"
         },
         {
+          "id": "s02",
           "text": "Apfelessig, **60 ml** Wasser, Zucker und **2 g** Salz auf **Stufe 6** aufkochen und heiß darübergießen.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "salzbete/s04"
         },
         {
+          "id": "s03",
           "text": "**60 Minuten** ziehen lassen.",
           "timer": 60,
           "frei": true,
-          "waehrend": 3,
+          "waehrend": "salzbete/s04",
           "hinweis": "Fertig, wenn die Scheiben biegsam sind, süß-sauer schmecken und noch Biss haben."
         }
       ],
@@ -291,26 +307,30 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ein paar schöne Dillspitzen beiseitelegen.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "salzbete/s04"
         },
         {
+          "id": "s02",
           "text": "Den restlichen Dill **10 Sekunden** blanchieren, in Eiswasser abschrecken und sehr gut ausdrücken.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "salzbete/s04"
         },
         {
+          "id": "s03",
           "text": "Mit dem Öl **2 Minuten** im Hochleistungsmixer mixen.",
           "timer": 2,
           "frei": false,
-          "waehrend": 3
+          "waehrend": "salzbete/s04"
         },
         {
+          "id": "s04",
           "text": "**30 Minuten** durch das Passiertuch ablaufen lassen, nicht drücken.",
           "timer": 30,
           "frei": true,
-          "waehrend": 3,
+          "waehrend": "salzbete/s04",
           "hinweis": "Fertig, wenn kaum noch Öl aus dem Tuch nachtropft."
         }
       ],
@@ -343,10 +363,11 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Rote-Bete-Saft und Balsamico auf **Stufe 6** in ca. **15 Minuten** auf ca. **40 ml** sirupartig einkochen.",
           "timer": 15,
           "frei": false,
-          "waehrend": 3,
+          "waehrend": "salzbete/s04",
           "hinweis": "Gegen Ende auf Stufe 3 gehen, der Lack brennt schnell an"
         }
       ],
@@ -380,15 +401,17 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Pumpernickel im Food Processor grob zerkleinern.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "salzbete/s04"
         },
         {
+          "id": "s02",
           "text": "In der Butter **8 Minuten** auf **Stufe 5** knusprig rösten und auf Küchenpapier auskühlen lassen.",
           "timer": 8,
           "frei": false,
-          "waehrend": 3
+          "waehrend": "salzbete/s04"
         }
       ],
       "arbeit": 5
@@ -420,32 +443,38 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Bete in einer breiten Pfanne im Lack **4 Minuten** auf **Stufe 3** glasieren, bis sie lauwarm ist.",
           "timer": 4,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Den Apfel fein würfeln.",
           "timer": null,
-          "waehrend": 23
+          "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Crunch als Bogen auf eine Tellerseite streuen und **4–5** Bete-Segmente pro Teller daraufsetzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Eingelegte Scheiben und Apfel dazwischen verteilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Espuma mit **1 cm** Abstand innen neben den Bogen setzen und einige Tropfen Dillöl dazugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Dillspitzen auflegen und **5 g** Meerrettich frisch darüberreiben.",
           "timer": null,
           "waehrend": null

@@ -101,16 +101,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**0,5 g** Hefe auf der Feinwaage abwiegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Im Kessel des Spiralkneters in **205 g** kaltem Wasser vollständig auflösen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "**325 g** Mehl zugeben und **3 Minuten** auf der langsamen Stufe mischen.",
           "timer": 3,
           "frei": false,
@@ -118,6 +121,7 @@
           "hinweis": "kein trockenes Mehl mehr sichtbar"
         },
         {
+          "id": "s04",
           "text": "**9 g** Salz einstreuen, **8–10 Minuten** langsam kneten, bis er sich hauchdünn ausziehen lässt.",
           "timer": 8,
           "frei": false,
@@ -125,17 +129,20 @@
           "hinweis": "Glatt, löst sich vom Kesselrand, reißt nicht. Teig 23–25 °C"
         },
         {
+          "id": "s05",
           "text": "Auf unbemehlter Fläche **15 Minuten** unter einer Schüssel entspannen lassen.",
           "timer": 15,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Straff rund wirken und in eine mit **1 TL** Olivenöl ausgestrichene Box legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit Deckel **2 Stunden** bei Raumtemperatur (20–22 °C) angehen lassen.",
           "timer": 120,
           "frei": true,
@@ -143,6 +150,7 @@
           "hinweis": "Fertig, wenn leicht aufgegangen, aber noch nicht verdoppelt"
         },
         {
+          "id": "s08",
           "text": "Die geschlossene Box **24–48 Stunden** bei **4–6 °C** in den Kühlschrank stellen.",
           "timer": 1440,
           "frei": true,
@@ -179,26 +187,31 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**5 Stunden** vor dem Backen den Teig aus dem Kühlschrank nehmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**2 Teiglinge** von je **265 g** abwiegen und straff rund schleifen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Den Schluss unten zusammenkneifen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit **10 cm** Abstand in eine leicht mit Semola bestreute Box mit Deckel setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "**4–5 Stunden** bei Raumtemperatur reifen lassen.",
           "timer": 240,
           "frei": true,
@@ -206,6 +219,7 @@
           "hinweis": "verdoppelt, weich wie ein Ohrläppchen"
         },
         {
+          "id": "s06",
           "text": "Fertig, wenn eine Fingerdelle langsam zur Hälfte zurückfedert.",
           "timer": null,
           "waehrend": null
@@ -249,6 +263,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Die Tomaten in ein Sieb gießen und ca. **10 Minuten** abtropfen lassen.",
           "timer": 10,
           "frei": true,
@@ -256,21 +271,25 @@
           "hinweis": "Fertig, wenn kaum noch Saft abläuft"
         },
         {
+          "id": "s02",
           "text": "**180 g** Tomatenfleisch abwiegen und harte Stielansätze entfernen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit der Hand fein zerdrücken, nicht mixen, und mit **2 g** Salz würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Fior di latte in **1 cm** dicke Streifen schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Mindestens **1 Stunde** im Sieb im Kühlschrank abtropfen lassen.",
           "timer": 60,
           "frei": true,
@@ -321,6 +340,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Den Gas-Pizzaofen **25–30 Minuten** auf höchster Flamme vorheizen.",
           "timer": 25,
           "frei": true,
@@ -328,65 +348,77 @@
           "hinweis": "Stein in der Mitte 430–450 °C, den Stein messen, nicht die Luft"
         },
         {
+          "id": "s02",
           "text": "Einen Teigling mit der Teigkarte aus der Box heben, ohne ihn zu quetschen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "In einem Häufchen Semola von beiden Seiten wenden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit flachen Fingerkuppen von der Mitte nach außen drücken, **2 cm** Rand frei lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Auf der Arbeitsfläche mit beiden Händen drehend auf **28–30 cm** ausziehen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "kein Nudelholz, sonst Rand ohne Luft"
         },
         {
+          "id": "s06",
           "text": "**80 g** Tomatensauce mit der Kelle spiralförmig bis an den Rand verstreichen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Ab jetzt höchstens 1 Minute bis in den Ofen, sonst klebt der Teig"
         },
         {
+          "id": "s07",
           "text": "**4 Blätter** Basilikum und **100 g** Fior di latte verteilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "**1 EL** Olivenöl kreisförmig darüberträufeln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Auf den leicht bestreuten Schieber ziehen, rund ziehen, kurz rütteln.",
           "timer": null,
           "waehrend": null,
           "hinweis": "bis die Pizza frei gleitet; höchstens 1 Minute seit dem Belegen"
         },
         {
+          "id": "s10",
           "text": "Flamme klein stellen und die Pizza mit kurzem Ruck auf den Stein schieben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Nach **20–25 Sekunden** mit dem Schieber um ein Drittel drehen, dann alle **15–20 Sekunden**; nach **60–90 Sekunden** herausnehmen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Fertig: Rand hoch, dunkel gefleckt, Boden braun gesprenkelt, Käse nicht braun"
         },
         {
+          "id": "s12",
           "text": "Mit **1** frischen Basilikumblatt belegen und sofort servieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Flamme wieder voll aufdrehen, den Stein **3–4 Minuten** auf **430 °C** nachheizen.",
           "hinweis": "Der Stein hat wieder 430 °C.",
           "timer": 3,
@@ -394,6 +426,7 @@
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Die zweite Pizza genauso formen, belegen und backen.",
           "timer": null,
           "waehrend": null

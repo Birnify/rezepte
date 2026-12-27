@@ -100,17 +100,20 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Schwarzen Pfeffer im Mörser grob zerstoßen, je Korn **3–4** Stücke.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Im feinen Sieb den Pfefferstaub abschütteln.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Staub macht nur scharf und bitter"
         },
         {
+          "id": "s03",
           "text": "Pfeffer in trockener Pfanne **1 Minute** auf **Stufe 5** rösten.",
           "timer": 1,
           "frei": false,
@@ -118,6 +121,7 @@
           "hinweis": "Bis er duftet, dann beiseite"
         },
         {
+          "id": "s04",
           "text": "Fond-Weg: **300 ml** Fond **12–15 Minuten** auf **Stufe 7** auf 100 ml einkochen.",
           "timer": 12,
           "frei": false,
@@ -125,27 +129,32 @@
           "hinweis": "Leicht sirupartig. Demi-Glace-Weg: 2 Würfel auftauen oder gefroren verwenden"
         },
         {
+          "id": "s05",
           "text": "**15 g** Butter in der Sauteuse auf **Stufe 5** aufschäumen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Schalotte darin **2 Minuten** glasig anschwitzen, ohne Farbe.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Gerösteten Pfeffer zugeben und **30 Sekunden** mitschwitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Demi-Glace oder eingekochten Fond zugeben und aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Sahne einrühren, **4–5 Minuten** auf **Stufe 5** offen einkochen.",
           "timer": 4,
           "frei": false,
@@ -153,6 +162,7 @@
           "hinweis": "Fingerstrich auf dem Löffel bleibt"
         },
         {
+          "id": "s10",
           "text": "Vom Kochfeld ziehen und beiseitestellen.",
           "timer": null,
           "waehrend": null
@@ -216,6 +226,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Gekühlte Basis **3 Minuten** auf **Stufe 4** erwärmen.",
           "timer": 3,
           "frei": false,
@@ -223,18 +234,21 @@
           "hinweis": "Nur wenn sie vorbereitet wurde"
         },
         {
+          "id": "s02",
           "text": "Sobald die Steaks ruhen: Bratfett bis auf einen Film abgießen, Knoblauch und Thymian entfernen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Den Bratensatz in der Pfanne lassen"
         },
         {
+          "id": "s03",
           "text": "Pfanne vom Feld ziehen, **40 ml** Cognac aus einem Glas zugießen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: nie direkt aus der Flasche"
         },
         {
+          "id": "s04",
           "text": "Auf **Stufe 7** ca. **1 Minute** fast ganz einkochen.",
           "timer": 1,
           "frei": false,
@@ -242,33 +256,39 @@
           "hinweis": "Bratensatz hat sich gelöst"
         },
         {
+          "id": "s05",
           "text": "Auf **Stufe 5** die Basis in die Pfanne geben und **1 Minute** aufkochen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Grünen Pfeffer und **1 TL** Lake einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Ein Drittel der grünen Körner am Pfannenrand zerdrücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Auf **Stufe 2** die kalte Butter in zwei Portionen einschwenken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Glänzt. Danach nicht mehr kochen"
         },
         {
+          "id": "s09",
           "text": "Ausgetretenen Fleischsaft der ruhenden Steaks einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Mit Salz und Sherryessig abschmecken und sofort servieren.",
           "timer": null,
           "waehrend": null

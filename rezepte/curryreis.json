@@ -71,26 +71,31 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Zwiebel abziehen und in Würfel schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Butter in einem Topf auf **Stufe 5** zerlassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Zwiebelwürfel und Reis darin kurz andünsten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Currypulver darüberstreuen und kurz mitdünsten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Gemüsebrühe zugießen und zugedeckt **15–20 Minuten** auf **Stufe 3** garen.",
           "timer": 15,
           "frei": true,
@@ -98,6 +103,7 @@
           "hinweis": "Fertig, wenn der Reis gar und die Brühe aufgesogen ist"
         },
         {
+          "id": "s06",
           "text": "Bei Bedarf mit Salz abschmecken.",
           "timer": null,
           "waehrend": null

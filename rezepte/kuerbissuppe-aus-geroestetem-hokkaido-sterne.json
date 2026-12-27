@@ -117,21 +117,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ofen auf **200 °C** Umluft vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Kürbisspalten mit Olivenöl und **2 g** Salz mischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit einer Schnittfläche nach unten auf Backpapier auf dem Blech verteilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "**25–30 Minuten** rösten, nach **15 Minuten** wenden, bis der Kürbis weich ist.",
           "timer": 25,
           "frei": false,
@@ -139,41 +143,48 @@
           "hinweis": "Kanten dunkel, aber nicht schwarz"
         },
         {
+          "id": "s05",
           "text": "**10 g** der Butter auf **Stufe 4** aufschäumen lassen.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Schalotten und Ingwer **5 Minuten** glasig und weich schwitzen.",
           "timer": 5,
           "frei": false,
-          "waehrend": 3,
+          "waehrend": null,
           "hinweis": "Ohne Farbe"
         },
         {
+          "id": "s07",
           "text": "Mit Weißwein ablöschen.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": null
         },
         {
+          "id": "s08",
           "text": "**2 Minuten** auf **Stufe 6** fast vollständig einkochen.",
           "timer": 2,
           "frei": false,
-          "waehrend": 3
+          "waehrend": null
         },
         {
+          "id": "s09",
           "text": "**30 g** Butter im hellen Topf **4–5 Minuten** auf **Stufe 5** schwenken, sofort fein absieben.",
           "timer": 4,
           "frei": false,
-          "waehrend": 3,
+          "waehrend": null,
           "hinweis": "Fertig: Schaum fällt, Molke riecht nussbraun. In ein Schälchen sieben"
         },
         {
+          "id": "s10",
           "text": "Kürbis und Gemüsefond zu den Schalotten geben, auf **Stufe 7** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "**10 Minuten** auf **Stufe 3** zugedeckt köcheln lassen.",
           "timer": 10,
           "frei": true,
@@ -181,28 +192,33 @@
           "hinweis": "Fertig, wenn der Kürbis beim Andrücken zerfällt"
         },
         {
+          "id": "s12",
           "text": "Sahne einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "In den Hochleistungsmixer füllen, Deckeleinsatz leicht öffnen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: Dampf muss entweichen"
         },
         {
+          "id": "s14",
           "text": "Niedrig starten, **90 Sekunden** auf höchster Stufe seidig mixen, in den letzten **10 Sekunden** **15 g** Beurre noisette zugeben.",
           "timer": 1.5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Durch ein feines Sieb zurück in den Topf passieren und durchstreichen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "Die Suppe soll dickflüssig vom Löffel laufen.",
           "timer": null,
           "waehrend": null,
@@ -265,49 +281,58 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Kürbiskerne ohne Fett **3–4 Minuten** auf **Stufe 5** rösten.",
           "timer": 3,
           "frei": false,
-          "waehrend": 3,
+          "waehrend": null,
           "hinweis": "Bis sie sich aufblähen und knacken"
         },
         {
+          "id": "s02",
           "text": "Die Kerne leicht salzen und beiseitestellen.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Suppe auf **Stufe 4** erhitzen, ohne zu kochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit **1 Prise** Cayenne, **1 Prise** Muskat und Salz würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "**1 TL** Apfelessig einrühren und probieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Restlichen **0,5 TL** tropfenweise zugeben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Süße soll frisch, nicht flach wirken"
         },
         {
+          "id": "s07",
           "text": "In vorgewärmte tiefe Teller füllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Restliche Beurre noisette (ca. **10 g**) in Tropfen aufsetzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Je **1 TL** Kürbiskernöl auftropfen, Kerne in die Mitte streuen.",
           "timer": null,
           "waehrend": null

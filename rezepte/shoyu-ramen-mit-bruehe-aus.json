@@ -118,60 +118,71 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Flügel und Schweinefuß im großen Topf mit kaltem Wasser bedecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Auf **Stufe 9** aufkochen und **3 Minuten** kochen.",
           "timer": 3,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Den Schweinebauch von der langen Seite her straff aufrollen.",
           "timer": null,
-          "waehrend": 1
+          "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Küchengarn im Abstand von **2 cm** fest binden.",
           "timer": null,
-          "waehrend": 1
+          "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Abgießen und kalt abspülen, bis kein geronnenes Eiweiß mehr anhaftet.",
           "timer": null,
           "waehrend": null,
           "hinweis": "das hält die Brühe klar"
         },
         {
+          "id": "s06",
           "text": "Flügel, Schweinefuß und Bauchrolle in den Schnellkochtopf legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Zwiebel, Ingwer, Knoblauch und Frühlingszwiebelgrün zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "**1,8 l** kaltes Wasser angießen, höchstens bis zur **Zwei-Drittel-Markierung** (4 l) füllen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Sonst etwas Wasser abnehmen"
         },
         {
+          "id": "s09",
           "text": "Offen auf **Stufe 8** aufkochen und **5 Minuten** Schaum abschöpfen.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "**50 Minuten** auf **Stufe 5** auf Ring 2 halten.",
           "timer": 50,
           "frei": true,
@@ -179,6 +190,7 @@
           "hinweis": "Achtung: Druck"
         },
         {
+          "id": "s12",
           "text": "Herd aus und den Druck in ca. **25 Minuten** von selbst abbauen lassen.",
           "timer": 25,
           "frei": true,
@@ -186,16 +198,19 @@
           "hinweis": "nicht abdampfen, sonst trüb"
         },
         {
+          "id": "s13",
           "text": "Die Bauchrolle vorsichtig aus dem Topf heben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Brühe durch ein Sieb mit feuchtem Passiertuch schöpfen, nicht ausdrücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Portionsweise in die Fetttrennkanne füllen, **5 Minuten** absetzen lassen.",
           "timer": 5,
           "frei": true,
@@ -203,6 +218,7 @@
           "hinweis": "Fertig, wenn das Fett als klare Schicht oben steht."
         },
         {
+          "id": "s16",
           "text": "Fettfrei abgießen, Fett auffangen und **40 g** abwiegen.",
           "timer": null,
           "waehrend": null,
@@ -261,17 +277,20 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Sake und Mirin auf **Stufe 7** aufkochen und **1 Minute** kochen.",
           "timer": 1,
           "frei": false,
-          "waehrend": 10
+          "waehrend": "bruehe/s11"
         },
         {
+          "id": "s02",
           "text": "Sojasauce, braunen Zucker, Kombu und Shiitake zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "**10 Minuten** auf **Stufe 2** ziehen lassen, ca. **80 °C**.",
           "timer": 10,
           "frei": true,
@@ -279,6 +298,7 @@
           "hinweis": "Achtung: nicht kochen"
         },
         {
+          "id": "s04",
           "text": "Vom Herd durch ein feines Sieb gießen und die Shiitake ausdrücken.",
           "timer": null,
           "waehrend": null,
@@ -346,12 +366,14 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Sojasauce, Mirin, Sake, Zucker und **100 ml** Brühe aufkochen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Topf, in den die Rolle knapp passt"
         },
         {
+          "id": "s02",
           "text": "Die Rolle **10 Minuten** auf **Stufe 4** köcheln, alle 2 Minuten wenden.",
           "timer": 10,
           "frei": false,
@@ -359,33 +381,39 @@
           "hinweis": "bis rundum dunkel glasiert"
         },
         {
+          "id": "s03",
           "text": "Den Topf mit Rolle und Sud ins Eiswasserbad stellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "In **20–30 Minuten** auf unter **30 °C** abkühlen, zweimal wenden.",
           "timer": 20,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Wasser in einem kleinen Topf auf **Stufe 9** sprudelnd aufkochen.",
           "timer": null,
-          "waehrend": 23
+          "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Die **2** kalten Eier mit einem Löffel einlegen.",
           "timer": null,
-          "waehrend": 23
+          "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Genau **6,5 Minuten** auf **Stufe 7** kochen.",
           "timer": 6.5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Sofort in Eiswasser legen und mindestens **5 Minuten** darin lassen.",
           "timer": 5,
           "frei": true,
@@ -393,21 +421,25 @@
           "hinweis": "Fertig, wenn die Eier durch und durch kalt sind."
         },
         {
+          "id": "s09",
           "text": "Die Eier erst direkt vor dem Einlegen unter Wasser vorsichtig schälen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Rolle mit Sud und Eier in einen Gefrierbeutel geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Luft herausdrücken und verschließen, sofort kalt stellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Mindestens **4 Stunden**, besser über Nacht, ziehen lassen und einmal wenden.",
           "timer": 240,
           "frei": true,
@@ -465,17 +497,20 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Fett, Frühlingszwiebelweiß, Knoblauch und Ingwer in einen kleinen Topf geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**8–10 Minuten** auf **Stufe 3** erhitzen, bis alles goldbraun ist.",
           "timer": 8,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Durch ein feines Sieb gießen.",
           "timer": null,
           "waehrend": null
@@ -534,26 +569,31 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**700 ml** Brühe auf **Stufe 7** aufkochen, zugedeckt auf **Stufe 2** heiß halten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Einen großen Topf Wasser ohne Salz auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Zwei Schalen mit kochendem Wasser füllen und vorwärmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Das Küchengarn entfernen und **6 Scheiben** von **5 mm** abschneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Scheiben mit **1 TL** Öl je Seite **30–40 Sekunden** auf **Stufe 6** anrösten.",
           "timer": 0.5,
           "frei": false,
@@ -561,48 +601,57 @@
           "hinweis": "bis die Ränder bräunen"
         },
         {
+          "id": "s06",
           "text": "Die Eier längs halbieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Die Nudeln nach Packungsangabe garen, meist **1,5–2 Minuten**.",
           "timer": 1.5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Die Schalen ausgießen.",
           "timer": null,
-          "waehrend": 41
+          "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Je Schale **35 ml** Tare (2,5 EL) und **1 EL** Aromaöl hineingeben.",
           "timer": null,
-          "waehrend": 41
+          "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Die Nudeln im Sieb kräftig abschütteln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Je **350 ml** kochend heiße Brühe aufgießen und umrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Nudeln in die Schalen heben, einmal anheben und zu einem Strang falten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Je **3 Scheiben** Chashu und **2** Eihälften auflegen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Chashu an den Rand, Schnittfläche oben"
         },
         {
+          "id": "s14",
           "text": "Frühlingszwiebelringe und ein halbes Blatt Nori auflegen, sofort servieren.",
           "timer": null,
           "waehrend": null

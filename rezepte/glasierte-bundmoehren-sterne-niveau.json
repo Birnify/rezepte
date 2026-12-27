@@ -112,44 +112,52 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Möhren dünn schälen, das Grün bis auf ca. **1 cm** abschneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Dickere Möhren längs halbieren, damit alle gleich dick sind.",
           "timer": null,
           "waehrend": null,
           "hinweis": "So werden sie gleichzeitig gar"
         },
         {
+          "id": "s03",
           "text": "Ein paar zarte Blättchen vom Möhrengrün zupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Backpapier rund auf Pfannengröße schneiden, kleines Loch in die Mitte.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Hält Feuchtigkeit, lässt etwas Dampf"
         },
         {
+          "id": "s05",
           "text": "Möhren in einer Lage in die Edelstahlpfanne legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Saft, Fond (optional), **20 g** Butter, Zucker und Salz zugeben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Je 0,25 TL Zucker und Salz"
         },
         {
+          "id": "s07",
           "text": "Auf **Stufe 6** aufkochen, dann auf **Stufe 4** zurückschalten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Deckel direkt auflegen und etwa **11 Minuten** garen.",
           "timer": 11,
           "frei": true,
@@ -157,6 +165,7 @@
           "hinweis": "Messer dringt leicht ein, noch Biss"
         },
         {
+          "id": "s09",
           "text": "Deckel abnehmen, auf **Stufe 6** in etwa **4 Minuten** unter Schwenken sirupartig einkochen.",
           "timer": 4,
           "frei": false,
@@ -164,16 +173,19 @@
           "hinweis": "Rundum glänzend, nicht braun"
         },
         {
+          "id": "s10",
           "text": "Herd aus und **10 g** kalte Butter einschwenken, bis es seidig glänzt.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Estragon und **0,5 TL** Zitronensaft unterschwenken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Anrichten, mit Fleur de Sel und Möhrengrün vollenden.",
           "timer": null,
           "waehrend": null

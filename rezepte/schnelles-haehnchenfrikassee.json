@@ -104,26 +104,31 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Einen beschichteten Topf mit dem Öl auspinseln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Die Hähnchenbrust würfeln und mit Salz und Pfeffer würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Das Fleisch im Topf kurz auf **Stufe 5** anbraten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Brühe und Weißwein auffüllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Zugedeckt ca. **8–10 Minuten** auf **Stufe 3** fertig garen.",
           "timer": 8,
           "frei": true,
@@ -131,27 +136,32 @@
           "hinweis": "Kerntemperatur 65 °C"
         },
         {
+          "id": "s06",
           "text": "Champignons, Erbsen mit Möhren und Spargel abtropfen lassen.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "frikassee/s05"
         },
         {
+          "id": "s07",
           "text": "Die Speisestärke in der kalten Milch glatt rühren.",
           "timer": null,
-          "waehrend": 4
+          "waehrend": "frikassee/s05"
         },
         {
+          "id": "s08",
           "text": "Champignons, Erbsen mit Möhren und Spargel nacheinander zum Fleisch geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Die Stärkemilch zugeben und unter Rühren auf **Stufe 5** aufkochen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "bis die Konsistenz passt"
         },
         {
+          "id": "s10",
           "text": "Mit Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null

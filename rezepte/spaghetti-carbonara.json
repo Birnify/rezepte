@@ -93,39 +93,46 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Reichlich Wasser auf **Stufe 9** aufkochen und salzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Die Spaghetti nach Packungsangabe al dente kochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Sobald die Nudeln drin sind, Guanciale auf **Stufe 5** in der Pfanne braten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "teils goldbraun, nicht ganz knusprig"
         },
         {
+          "id": "s04",
           "text": "Eigelb, Eier, Pecorino und etwas Pfeffer in einer Schüssel verrühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "sparsam, wenn am Teller nachgewürzt wird"
         },
         {
+          "id": "s05",
           "text": "Spaghetti mit der Zange sofort zum Speck in die Pfanne heben, das Nudelwasser aufbewahren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Herd aus, sofort Ei-Pecorino-Mischung zugeben und zügig mit **100–200 ml** Nudelwasser rühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "cremig, haftet an den Spaghetti"
         },
         {
+          "id": "s07",
           "text": "Auf Tellern anrichten, nach Belieben mit frischem Pfeffer bestreuen.",
           "timer": null,
           "waehrend": null

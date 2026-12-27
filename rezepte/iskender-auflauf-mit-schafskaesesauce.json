@@ -104,21 +104,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Paprika vierteln und in Streifen schneiden, **0,5** Zwiebel in Ringe schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**0,5 Zehe** Knoblauch mit etwas Salz zu Mus verreiben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Fleisch mit Paprika, Zwiebel, Knoblauch, Olivenöl, Kräutern, Salz und Pfeffer mischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Zugedeckt mindestens **2 Stunden** marinieren.",
           "timer": 120,
           "frei": true,
@@ -174,14 +178,16 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Tomaten in eine Schüssel füllen und mit einem Messer grob zerkleinern.",
           "timer": null,
-          "waehrend": 3
+          "waehrend": "fleisch/s04"
         },
         {
+          "id": "s02",
           "text": "Honig, Salz, Pfeffer und Pul Biber unterrühren und pikant abschmecken.",
           "timer": null,
-          "waehrend": 3,
+          "waehrend": "fleisch/s04",
           "hinweis": "Die Sauce bleibt kalt."
         }
       ]
@@ -246,32 +252,38 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Etwas Milch abnehmen und mit der Speisestärke glatt rühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Schafskäse in der restlichen Milch auf **Stufe 3** schmelzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit **1 Zehe** Knoblauch, Salz und Pfeffer würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Unter Rühren auf **Stufe 5** einmal ganz kurz aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Angerührte Stärke einrühren und auf **Stufe 3** kurz köcheln lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Kleine Käsebröckchen dürfen bleiben."
         },
         {
+          "id": "s06",
           "text": "Zum Schluss die gehackte Petersilie unterrühren.",
           "timer": null,
           "waehrend": null
@@ -328,16 +340,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Den Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Fladenbrot in ca. **2 cm** dicke Streifen schneiden und mit Olivenöl bepinseln.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Im Ofen in **6–8 Minuten** rösten.",
           "timer": 6,
           "frei": true,
@@ -345,21 +360,25 @@
           "hinweis": "Knusprig goldgelb"
         },
         {
+          "id": "s04",
           "text": "Fleisch mit Gemüse in der Edelstahlpfanne auf **Stufe 7–8** kurz anbraten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Das geröstete Brot in eine Auflaufform legen, Fleisch und Gemüse darauf verteilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Erst die kalte Tomatensauce, zum Schluss die Schafskäsesauce darübergeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Ca. **15 Minuten** bei **200 °C** Ober-/Unterhitze backen.",
           "timer": 15,
           "frei": true,
@@ -367,6 +386,7 @@
           "hinweis": "Fertig, wenn die Sauce am Rand blubbert und leicht bräunt"
         },
         {
+          "id": "s08",
           "text": "Sofort servieren, mit schwarzen Oliven und Petersilie garniert.",
           "timer": null,
           "waehrend": null

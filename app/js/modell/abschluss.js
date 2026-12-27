@@ -3,7 +3,7 @@ import { anzahl } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { erledigt, hakeAb } from './rezepte.js';
 import { planEintrag, geplant, ausDemPlan, zurueckInDenPlan } from './plan.js';
-import { listenText } from './kochen.js';
+import { vorgangFuer, vorgaengeVon } from './vorgang.js';
 import { beendeGekochteTimer } from './timer.js';
 
 /**
@@ -12,10 +12,10 @@ import { beendeGekochteTimer } from './timer.js';
  * verlassen hat und wie man alles zurücknimmt.
  */
 export function fertigGekocht(r, bausteine, jetzt = Date.now()) {
-  const liste = listenText(bausteine);
-  const stand = z.kochen[r.id]?.[liste];
-  if (stand) delete z.kochen[r.id][liste];
-  const timerZurueck = beendeGekochteTimer(r, bausteine, jetzt);
+  const id = vorgangFuer(r, bausteine);
+  const beendet = id ? { [id]: z.kochen[id] } : {};
+  delete z.kochen[id];
+  const timerZurueck = beendeGekochteTimer(r, bausteine, id, jetzt);
   const bereit = z.bereit[r.id];
   delete z.bereit[r.id];
   const imPlan = !!planEintrag(r);
@@ -23,10 +23,11 @@ export function fertigGekocht(r, bausteine, jetzt = Date.now()) {
   neu.forEach((b) => hakeAb(r, b.id, true));
   const teile = imPlan ? geplant(r) : [];
   let weg = null;
-  let andere = null;
   if (teile.length && teile.every((b) => erledigt(r, b))) {
-    andere = z.kochen[r.id];
-    delete z.kochen[r.id];
+    for (const v of vorgaengeVon(r)) {
+      beendet[v.id] = v.s;
+      delete z.kochen[v.id];
+    }
     weg = ausDemPlan(r.id);
   }
   speichern();
@@ -35,9 +36,8 @@ export function fertigGekocht(r, bausteine, jetzt = Date.now()) {
     ausDemPlan: !!weg,
     rueckgaengig() {
       if (weg) zurueckInDenPlan(weg);
-      if (andere) z.kochen[r.id] = andere;
+      Object.assign(z.kochen, beendet);
       neu.forEach((b) => hakeAb(r, b.id, false));
-      if (stand) (z.kochen[r.id] ||= {})[liste] = stand;
       timerZurueck();
       if (bereit) z.bereit[r.id] = bereit;
       speichern();

@@ -102,31 +102,37 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Rahmporree in einem Topf auf **Stufe 2** auftauen, falls er noch gefroren ist.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Hackfleisch in einem zweiten Topf auf **Stufe 7** gut anbraten.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit Salz und Pfeffer würzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Nacheinander Gemüsebrühe, Rahmporree und Kräuterschmelzkäse zum Hackfleisch geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Dann Sahneschmelzkäse, Crème fraîche und Champignons zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "**5–10 Minuten** auf **Stufe 3–4** köcheln lassen.",
           "timer": 5,
           "frei": true,
@@ -134,6 +140,7 @@
           "hinweis": "Fertig, wenn der Käse ganz geschmolzen und die Suppe sämig ist"
         },
         {
+          "id": "s07",
           "text": "Mit Muskat, Salz, Pfeffer und nach Geschmack etwas Zucker abschmecken.",
           "timer": null,
           "waehrend": null

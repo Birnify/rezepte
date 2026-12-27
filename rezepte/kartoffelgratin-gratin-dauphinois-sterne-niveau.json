@@ -119,43 +119,51 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ofen auf **160 °C** Ober-/Unterhitze vorheizen, Rost in die Mitte.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Auflaufform mit der Schnittfläche einer Knoblauchhälfte ausreiben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "ca. 18 × 12 cm, 0,8 l"
         },
         {
+          "id": "s03",
           "text": "Die Form mit **5 g** Butter ausstreichen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Kartoffeln schälen, kurz abspülen und trocken tupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "In gleichmäßige Scheiben von **2–3 mm** hobeln oder schneiden.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht mehr waschen: Stärke bindet"
         },
         {
+          "id": "s06",
           "text": "Sahne, Milch, Salz, Muskat, Pfeffer in einen breiten Topf geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Thymian und Knoblauch zugeben, unter Rühren auf **Stufe 5** simmern.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Kartoffeln zugeben, **8 Minuten** auf **Stufe 4** leise köcheln, alle **1–2 Minuten** vom Boden lösen.",
           "timer": 8,
           "frei": false,
@@ -163,29 +171,34 @@
           "hinweis": "Teigschaber. Biegsam, noch nicht gar; Flüssigkeit wird leicht sämig"
         },
         {
+          "id": "s09",
           "text": "Knoblauch und Thymian herausnehmen und abschmecken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Deutlich gesalzen ist richtig"
         },
         {
+          "id": "s10",
           "text": "Kartoffeln mit der Schaumkelle flach in die Form schichten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Oberste Lage dachziegelartig"
         },
         {
+          "id": "s11",
           "text": "Flüssigkeit angießen, bis sie die oberste Lage gerade erreicht.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht bedecken"
         },
         {
+          "id": "s12",
           "text": "Restliche **10 g** Butter in Flöckchen darauf verteilen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Form auf ein Blech stellen und **45–50 Minuten** backen, bis ein Messer widerstandslos durchgleitet.",
           "timer": 45,
           "frei": true,
@@ -193,6 +206,7 @@
           "hinweis": "Goldbraun, Rand blubbert träge"
         },
         {
+          "id": "s14",
           "text": "Ist es noch blass, **2–3 Minuten** unter dem Grill bräunen.",
           "timer": 2,
           "frei": false,
@@ -225,6 +239,7 @@
       "zutaten": [],
       "schritte": [
         {
+          "id": "s01",
           "text": "Gratin vom Vortag bei **150 °C** Ober-/Unterhitze **20–25 Minuten** wärmen.",
           "timer": 20,
           "frei": true,
@@ -232,6 +247,7 @@
           "hinweis": "Frisch gebacken: Schritt entfällt"
         },
         {
+          "id": "s02",
           "text": "Gratin **10 Minuten** ruhen lassen.",
           "timer": 10,
           "frei": true,
@@ -239,11 +255,13 @@
           "hinweis": "Sahne zieht an, gut portionierbar"
         },
         {
+          "id": "s03",
           "text": "Ein Stück mit Dessertring oder scharfem Messer ausstechen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit der Palette auf den vorgewärmten Teller setzen, Kruste oben.",
           "timer": null,
           "waehrend": null

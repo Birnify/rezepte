@@ -106,28 +106,33 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**150 ml** Espresso brühen, mit **20 ml** Marsala in eine flache Schale gießen und vollständig abkühlen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht süßen, später kalt verwenden"
         },
         {
+          "id": "s02",
           "text": "Im Topf **3 cm** hoch Wasser auf **Stufe 9** aufkochen, dann auf **Stufe 4** leise simmern lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "3 Eigelb, **55 g** Zucker und **30 ml** Marsala in einer Metallschüssel verrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Die Schüssel auf den Topf setzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Schüssel darf das Wasser nicht berühren"
         },
         {
+          "id": "s05",
           "text": "Mit Handrührer oder Schneebesen **4–6 Minuten** auf **78 °C** schlagen, bis ein breites Band fällt und die Spur **3 Sekunden** bleibt.",
           "timer": 4,
           "frei": false,
@@ -135,11 +140,13 @@
           "hinweis": "hell, dick, dreifaches Volumen"
         },
         {
+          "id": "s06",
           "text": "Die Schüssel sofort in ein kaltes Wasserbad stellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Das Sabayon **3–4 Minuten** weiterschlagen, bis es unter **25 °C** hat.",
           "timer": 3,
           "frei": false,
@@ -147,58 +154,69 @@
           "hinweis": "Warm verflüssigt es die Mascarpone"
         },
         {
+          "id": "s08",
           "text": "**250 g** Mascarpone in großer Schüssel mit dem Teigschaber **10–15 Sekunden** glatt rühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht schlagen, sonst wird sie körnig"
         },
         {
+          "id": "s09",
           "text": "Ein Drittel des Sabayons unter die Mascarpone rühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Den Rest in zwei Portionen locker unterheben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "**100 ml** kalte Sahne halbsteif schlagen, bis sie weiche Spitzen bildet.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Die Sahne mit dem Teigschaber unter die Mascarponecreme heben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "**7** Löffelbiskuits einzeln je **1 Sekunde** pro Seite in den kalten Espresso tauchen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Außen feucht, im Kern noch trocken"
         },
         {
+          "id": "s14",
           "text": "Dicht nebeneinander in die Form legen (ca. 18 × 12 cm, mindestens 6 cm hoch).",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Die Hälfte der Creme (ca. **240 g**) darauf verstreichen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s16",
           "text": "Die übrigen **7** Löffelbiskuits genauso tauchen und auflegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s17",
           "text": "Die restliche Creme darübergeben und mit der Palette glatt streichen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "Die Form abdecken und mindestens **6 Stunden**, am besten **12–24 Stunden**, kalt stellen.",
           "timer": 360,
           "frei": true,
@@ -234,6 +252,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**10 g** Kakaopulver durch ein feines Sieb gleichmäßig über die Oberfläche stäuben.",
           "timer": null,
           "waehrend": null

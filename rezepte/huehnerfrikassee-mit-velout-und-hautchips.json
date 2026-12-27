@@ -124,81 +124,96 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Vom Maishähnchen die Flügel am Gelenk abtrennen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Keulen ablösen, Haut abziehen und für die Chips beiseitelegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Das Keulenfleisch vom Knochen lösen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Die Brüste am Brustbein entlang auslösen und die Haut entfernen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Fleisch und Haut kalt stellen"
         },
         {
+          "id": "s05",
           "text": "Bürzel und grobes Fett wegschneiden, Karkasse in 3–4 Stücke hacken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Alle Knochen, Herz und Magen kommen in den Fond, die Leber nicht.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Leber einfrieren, für Bolognese"
         },
         {
+          "id": "s07",
           "text": "Alle Flügel an den Gelenken teilen, Knochen leicht anbrechen, Haut dranlassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Flügel, Karkasse und Keulenknochen in den Vitaquick geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Mit **1,8 l** kaltem Wasser bedecken, höchstens bis zur Zwei-Drittel-Markierung.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Offen in etwa **20 Minuten** auf **Stufe 5–6** langsam aufkochen.",
           "timer": 20,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Den Schaum gründlich abschöpfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Zwiebel, Frühlingszwiebeln, Sellerie und Lorbeerblatt dazugeben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht mehr Sellerie nehmen"
         },
         {
+          "id": "s13",
           "text": "Pfefferkörner, Thymian und Petersilienstiele zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Deckel schließen, auf **Ring 2** bringen und **50 Minuten** auf **Stufe 5** halten.",
           "timer": 50,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Herd ausschalten, Druck in etwa **15 Minuten** von selbst abbauen lassen.",
           "timer": 15,
           "frei": true,
@@ -206,16 +221,19 @@
           "hinweis": "Nicht schnell ablassen: wird sonst trüb"
         },
         {
+          "id": "s16",
           "text": "Durch ein mit Tuch ausgelegtes Sieb gießen, nicht drücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s17",
           "text": "In die Fetttrennkanne füllen, bei kleiner Kanne in zwei Durchgängen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "**5–10 Minuten** absetzen lassen.",
           "timer": 5,
           "frei": true,
@@ -223,17 +241,20 @@
           "hinweis": "Fertig, wenn das Fett als klare Schicht oben steht"
         },
         {
+          "id": "s19",
           "text": "Über den Bodenauslass abgießen, bis das Fett kurz vor dem Ausguss ist.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s20",
           "text": "Fond in etwa **20 Minuten** auf ca. **600 ml** einkochen.",
           "timer": 20,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s21",
           "text": "Restliche Fettaugen abschöpfen und leicht salzen.",
           "timer": null,
           "waehrend": null
@@ -263,11 +284,13 @@
       "zutaten": [],
       "schritte": [
         {
+          "id": "s01",
           "text": "Fond auf ca. **80 °C** bringen, er soll nicht blubbern.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Das Keulenfleisch einlegen und **25 Minuten** ziehen lassen.",
           "timer": 25,
           "frei": true,
@@ -275,24 +298,28 @@
           "hinweis": "Nach 10 Minuten kommt eine Brust dazu"
         },
         {
+          "id": "s03",
           "text": "Nach **10 Minuten** eine Brust dazugeben und bis **65 °C** Kern pochieren.",
           "timer": 10,
           "frei": false,
-          "waehrend": 22,
+          "waehrend": "huhn/s02",
           "hinweis": "Brust braucht ca. 12–15 Minuten"
         },
         {
+          "id": "s04",
           "text": "Fleisch in eine Schüssel geben und **3–4 EL** Fond darübergeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Folie direkt aufs Fleisch drücken und bei Zimmertemperatur stehen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht in den Ofen; hält etwa 1,5 Std."
         },
         {
+          "id": "s06",
           "text": "Den restlichen Fond auffangen.",
           "timer": null,
           "waehrend": null
@@ -322,6 +349,7 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Basmatireis waschen und nach Packungsangabe etwa **20 Minuten** garen.",
           "timer": 20,
           "frei": true,
@@ -329,6 +357,7 @@
           "hinweis": "Fertig, wenn die Körner gar sind und kein Wasser mehr steht"
         },
         {
+          "id": "s02",
           "text": "Danach ca. **5 Minuten** zugedeckt ruhen lassen.",
           "timer": 5,
           "frei": true,
@@ -364,16 +393,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Ofen auf **190 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Keulenhaut flach auf Backpapier legen, mit zweitem Papier und Blech beschweren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Etwa **18 Minuten** backen.",
           "timer": 18,
           "frei": true,
@@ -381,6 +413,7 @@
           "hinweis": "Goldbraun und knusprig"
         },
         {
+          "id": "s04",
           "text": "Auf Küchenpapier abtropfen lassen und leicht salzen.",
           "timer": null,
           "waehrend": null
@@ -431,16 +464,19 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Champignons putzen, Stiele für die Sauce aufheben, Köpfe vierteln.",
           "timer": null,
-          "waehrend": 31
+          "waehrend": "hautchips/s03"
         },
         {
+          "id": "s02",
           "text": "Schalotten mit **10 g** Butter, **0,5 TL** Zucker und **3 EL** Fond ansetzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Zugedeckt **10–12 Minuten** weich garen.",
           "timer": 10,
           "frei": true,
@@ -448,14 +484,16 @@
           "hinweis": "Messer sticht leicht ein"
         },
         {
+          "id": "s04",
           "text": "Dann offen glänzend glasieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Champignonköpfe in **10 g** Butter hell anschwitzen und salzen.",
           "timer": null,
-          "waehrend": 35
+          "waehrend": "garnitur/s03"
         }
       ]
     },
@@ -547,80 +585,95 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**20 g** Butter aufschäumen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Schalotte und Champignonstiele darin farblos anschwitzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit **25 g** Mehl bestäuben und **2 Minuten** ohne Farbe mitschwitzen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Weißwein und Martini ablöschen und glatt rühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Nach und nach **500 ml** heißen Pochierfond einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "**20 Minuten** leise köcheln und abschöpfen.",
           "timer": 20,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Sahne bis auf **2 EL** zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "In etwa **8 Minuten** einkochen, bis die Sauce den Löffelrücken überzieht.",
           "timer": 8,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Die Sauce durch ein feines Sieb passieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Eigelb mit **2 EL** Sahne verquirlen, etwas heiße Sauce einrühren, alles zurück in den Topf.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: ab jetzt nicht mehr kochen"
         },
         {
+          "id": "s11",
           "text": "**20 g** kalte Butterwürfel einschwenken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Mit **1 TL** Zitronensaft und **1 TL** Salz abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Pfeffer nur nach Wunsch und sehr sparsam zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Wirkt die Sauce flach, einen kleinen Schuss Martini nachgeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s15",
           "text": "Für eine schaumige Sauce kurz mit dem Stabmixer aufschäumen.",
           "timer": null,
           "waehrend": null
@@ -659,11 +712,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Das Fleisch in mundgerechte Stücke schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Mit Pilzen und Schalotten **3–5 Minuten** auf **Stufe 2** in der Sauce erwärmen.",
           "timer": 3,
           "frei": false,
@@ -671,11 +726,13 @@
           "hinweis": "Nicht kochen"
         },
         {
+          "id": "s03",
           "text": "Mit Reis anrichten und mit **1 EL** Kerbel oder Petersilie bestreuen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Die Hautchips grob gebrochen obenauf setzen.",
           "timer": null,
           "waehrend": null

@@ -105,12 +105,14 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**3,2 g** Gelatine auf der Feinwaage nachwiegen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "je nach Marke knapp 2 Blatt"
         },
         {
+          "id": "s02",
           "text": "Gelatine **5–10 Minuten** in reichlich eiskaltem Wasser einweichen.",
           "timer": 5,
           "frei": true,
@@ -118,48 +120,57 @@
           "hinweis": "Fertig, wenn die Blätter ganz weich und biegsam sind"
         },
         {
+          "id": "s03",
           "text": "**2** Förmchen (je **150–180 ml**) hauchdünn mit Öl auspinseln.",
           "timer": null,
-          "waehrend": 1
+          "waehrend": "panna-cotta/s02"
         },
         {
+          "id": "s04",
           "text": "Vanilleschote längs aufschlitzen und das Mark auskratzen.",
           "timer": null,
-          "waehrend": 1
+          "waehrend": "panna-cotta/s02"
         },
         {
+          "id": "s05",
           "text": "Sahne, Milch, Zucker, Mark, Schote und Salz in einen kleinen Topf geben.",
           "timer": null,
-          "waehrend": 1
+          "waehrend": "panna-cotta/s02"
         },
         {
+          "id": "s06",
           "text": "Unter Rühren auf **Stufe 5** auf **80 °C** erhitzen, bis der Zucker gelöst ist.",
           "timer": null,
-          "waehrend": 1,
+          "waehrend": "panna-cotta/s02",
           "hinweis": "dauert 4–5 Minuten, nicht kochen"
         },
         {
+          "id": "s07",
           "text": "Vom Herd nehmen und zugedeckt **10 Minuten** ziehen lassen.",
           "timer": 10,
           "frei": true,
-          "waehrend": 1
+          "waehrend": "panna-cotta/s02"
         },
         {
+          "id": "s08",
           "text": "Schote herausnehmen und die Gelatine gut ausdrücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Gelatine in der noch **60–70 °C** warmen Sahne unter Rühren auflösen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Durch ein feines Sieb in eine Metallschüssel passieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s11",
           "text": "Im Eiswasserbad langsam rühren, in **5–8 Minuten** auf **25–30 °C** kühlen.",
           "timer": 5,
           "frei": false,
@@ -167,11 +178,13 @@
           "hinweis": "leicht angedickt, Mark bleibt schweben"
         },
         {
+          "id": "s12",
           "text": "In die Förmchen gießen (je ca. **160 g**) und Bläschen abnehmen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Abdecken und mindestens **6 Stunden**, am besten über Nacht, kalt stellen.",
           "timer": 360,
           "frei": true,
@@ -219,11 +232,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**150 g** Himbeeren mit **20 g** Zucker und Zitronensaft in kleinen Topf geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**3 Minuten** auf **Stufe 5** erhitzen, bis die Beeren zerfallen.",
           "timer": 3,
           "frei": false,
@@ -231,16 +246,19 @@
           "hinweis": "Zucker ist gelöst"
         },
         {
+          "id": "s03",
           "text": "Mit dem Stabmixer pürieren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Durch ein feines Sieb streichen, bis nur die Kerne zurückbleiben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Ca. **1 Stunde** kalt stellen. Es sollen ca. **110 ml** sein.",
           "timer": 60,
           "frei": true,
@@ -275,27 +293,32 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Jedes Förmchen **5 Sekunden** bis knapp unter den Rand in heißes Wasser.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Die Panna cotta am Rand mit der Fingerkuppe leicht von der Wand drücken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "so kommt Luft darunter"
         },
         {
+          "id": "s03",
           "text": "Kalten Teller auflegen, wenden und mit kurzem Ruck lösen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Himbeersauce um die Panna cotta gießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "**60 g** frische Himbeeren anlegen und sofort servieren.",
           "timer": null,
           "waehrend": null

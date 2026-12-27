@@ -108,11 +108,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Eine große Edelstahlpfanne auf **Stufe 5** erhitzen und das Öl hineingeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Zwiebeln, Champignons, Paprika ca. **8 Minuten** braten und leicht bräunen lassen.",
           "timer": 8,
           "frei": false,
@@ -120,38 +122,45 @@
           "hinweis": "gelegentlich umrühren"
         },
         {
+          "id": "s03",
           "text": "Die Baguettebrötchen längs durchschneiden und etwas aushöhlen.",
           "timer": null,
-          "waehrend": 1
+          "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Knoblauch, Salz und Pfeffer zum Gemüse geben und **30 Sekunden** mitbraten.",
           "timer": 0.5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Alles auf eine Seite der Pfanne schieben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Steakscheiben auf die freie Fläche geben, höchstens **2 Minuten** braten, dann alles vermischen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Die Mischung in der Pfanne in **2 Portionen** teilen und mit dem Käse belegen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Ist der Käse geschmolzen, je eine Portion auf eine Brötchenunterseite geben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Mit der Oberseite bedecken.",
           "timer": null,
           "waehrend": null

@@ -1,0 +1,137 @@
+// Schritt-IDs: Vergabe mit --ids und die Prüfregeln dazu. Aufruf: node --test app/test/
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pruefe, pruefeRezept, WURZEL } from '../../werkzeug/pruefen.mjs';
+import { vergibIds, TABELLE, ZAEHLER } from '../../werkzeug/schritt-ids.mjs';
+
+const NAME = 'eigelb-raviolo.json';
+const echt = () => JSON.parse(readFileSync(join(WURZEL, 'rezepte', NAME), 'utf8'));
+const fehlerVon = (aendere) => {
+  const r = echt();
+  aendere(r.bausteine[0].schritte, r);
+  const fehler = [];
+  pruefeRezept(r, NAME, fehler, []);
+  return fehler;
+};
+
+test('IDs: fehlend, falsch gebaut und doppelt sind Fehler; gleiche IDs in zwei Teilen nicht', () => {
+  assert.deepEqual(fehlerVon(() => {}), []);
+  assert.match(fehlerVon(([s]) => { delete s.id; })[0], /„id" fehlt/);
+  for (const id of ['s1', '01', 7, 'S01', null]) assert.match(fehlerVon((s) => { s.at(-1).id = id; })[0], /„id" muss/);
+  assert.match(fehlerVon(([a, b]) => { b.id = a.id; }).join(), /doppelt/);
+});
+
+test('waehrend: nur auf einen früheren Schritt mit Hände-frei-Timer, als „teil/schritt"', () => {
+  const mitZiel = (schritte, r, waehrend) => {
+    Object.assign(schritte[0], { timer: 10, frei: true, hinweis: 'Fertig, wenn weich.' });
+    schritte[1].waehrend = waehrend(r.bausteine[0].id, schritte);
+  };
+  assert.deepEqual(fehlerVon((s, r) => mitZiel(s, r, (b) => `${b}/${s[0].id}`)), []);
+  for (const falsch of [() => 0, (b, s) => s[0].id, (b, s) => `${b}/${s[1].id}`, (b, s) => `${b}/${s.at(-1).id}`, () => 'weg/s01']) {
+    assert.match(fehlerVon((s, r) => mitZiel(s, r, falsch)).join(), /früheren Schritt/);
+  }
+  assert.match(fehlerVon((s, r) => { mitZiel(s, r, (b) => `${b}/${s[0].id}`); s[0].frei = false; }).join(), /ohne Hände-frei-Timer/);
+});
+
+test('ein Rezept, das nach dem Einfrieren dazukommt: Seine IDs werden ebenso wenig wiederverwendet', () => {
+  const ort = mkdtempSync(join(tmpdir(), 'ids-'));
+  try {
+    for (const d of ['rezepte', 'daten']) mkdirSync(join(ort, d));
+    writeFileSync(join(ort, TABELLE), '{\n  "anderes": ["a/s01"]\n}\n');
+    writeFileSync(join(ort, ZAEHLER), '{\n  "anderes": {"a":1}\n}\n');
+    const datei = join(ort, 'rezepte', 'neu.json');
+    const schreibe = (schritte) => writeFileSync(datei, JSON.stringify({ id: 'neu', bausteine: [{ id: 'a', schritte }] }, null, 2));
+    const ids = () => JSON.parse(readFileSync(datei, 'utf8')).bausteine[0].schritte;
+    const neu = (text) => ({ text, timer: null, waehrend: null });
+    schreibe([neu('1'), neu('2')]);
+    vergibIds(ort);
+    schreibe([ids()[0], neu('3')]);
+    vergibIds(ort);
+    assert.deepEqual(ids().map((s) => s.id), ['s01', 's03']);
+    rmSync(datei);
+    vergibIds(ort); // das Rezept ist weg, sein Zähler bleibt
+    assert.deepEqual(JSON.parse(readFileSync(join(ort, ZAEHLER), 'utf8')), { anderes: { a: 1 }, neu: { a: 3 } });
+    assert.equal(readFileSync(join(ort, TABELLE), 'utf8'), '{\n  "anderes": ["a/s01"]\n}\n');
+  } finally { rmSync(ort, { recursive: true, force: true }); }
+});
+
+test('--ids vergibt einmal; der zweite Lauf ändert nichts, Neues zählt hinten weiter', () => {
+  const ort = mkdtempSync(join(tmpdir(), 'ids-'));
+  try {
+    for (const d of ['rezepte', 'daten']) mkdirSync(join(ort, d));
+    cpSync(join(WURZEL, 'daten', 'vorrat.json'), join(ort, 'daten', 'vorrat.json'));
+    const datei = join(ort, 'rezepte', NAME);
+    const ohne = echt();
+    const nummern = ohne.bausteine.flatMap((b) => b.schritte.map((s) => `${b.id}/${s.id}`));
+    for (const s of ohne.bausteine.flatMap((b) => b.schritte)) {
+      delete s.id;
+      if (s.waehrend) s.waehrend = nummern.indexOf(s.waehrend);
+    }
+    writeFileSync(datei, `${JSON.stringify(ohne, null, 2)}\n`);
+    const erster = vergibIds(ort);
+    assert.deepEqual([erster.vergeben, erster.geloest, erster.tabelle], [nummern.length, [], true]);
+    assert.deepEqual(JSON.parse(readFileSync(datei, 'utf8')), echt(), 'nur id und waehrend sind anders');
+    assert.deepEqual(JSON.parse(readFileSync(join(ort, TABELLE), 'utf8')), { 'eigelb-raviolo': nummern });
+    assert.deepEqual(pruefe(ort).fehler, []);
+
+    const lies = () => [datei, join(ort, TABELLE), join(ort, ZAEHLER)].map((p) => readFileSync(p, 'utf8'));
+    const vorher = lies();
+    const zweiter = vergibIds(ort);
+    assert.deepEqual([zweiter.vergeben, zweiter.tabelle], [0, false]);
+    assert.deepEqual(lies(), vorher);
+
+    // Ein Schritt verschwindet, ein neuer kommt: Die alte ID wird nicht wieder vergeben.
+    const r = JSON.parse(vorher[0]);
+    const { schritte } = r.bausteine[0];
+    const letzte = schritte.pop();
+    schritte.unshift({ text: 'Neu.', timer: null, waehrend: null });
+    writeFileSync(datei, `${JSON.stringify(r, null, 2)}\n`);
+    assert.equal(vergibIds(ort).vergeben, 1);
+    assert.equal(Number(JSON.parse(readFileSync(datei, 'utf8')).bausteine[0].schritte[0].id.slice(1)), Number(letzte.id.slice(1)) + 1);
+    assert.equal(readFileSync(join(ort, TABELLE), 'utf8'), vorher[1]);
+
+    // Der neue Schritt verschwindet, ein weiterer kommt: auch seine ID nicht, obwohl sie in keiner Tabelle steht.
+    const zweiterStand = JSON.parse(readFileSync(datei, 'utf8'));
+    const weg = zweiterStand.bausteine[0].schritte.shift().id;
+    zweiterStand.bausteine[0].schritte.push({ text: 'Noch einer.', timer: null, waehrend: null });
+    writeFileSync(datei, `${JSON.stringify(zweiterStand, null, 2)}\n`);
+    vergibIds(ort);
+    assert.equal(Number(JSON.parse(readFileSync(datei, 'utf8')).bausteine[0].schritte.at(-1).id.slice(1)), Number(weg.slice(1)) + 1);
+    assert.deepEqual(pruefe(ort).fehler, []);
+
+    // Von Hand gesetzt oder am Zähler gedreht: Die Prüfung merkt es, und --ids schreibt nichts.
+    const gut = lies();
+    const hand = JSON.parse(gut[0]);
+    hand.bausteine[0].schritte[0].id = 's99';
+    writeFileSync(datei, `${JSON.stringify(hand, null, 2)}\n`);
+    assert.match(pruefe(ort).fehler.join(), /s99 liegt über dem Zähler/);
+    assert.throws(() => vergibIds(ort), /s99.*nicht aus --ids/);
+    assert.equal(readFileSync(join(ort, ZAEHLER), 'utf8'), gut[2]);
+    writeFileSync(datei, gut[0]);
+    const zaehler = JSON.parse(gut[2]);
+    zaehler['eigelb-raviolo'][hand.bausteine[0].id] = 1;
+    writeFileSync(join(ort, ZAEHLER), JSON.stringify(zaehler));
+    assert.match(pruefe(ort).fehler.join(), /liegt über dem Zähler \(1\)/);
+    rmSync(join(ort, ZAEHLER));
+    assert.match(pruefe(ort).fehler.join(), /schritt-ids\.json: Datei fehlt/);
+  } finally { rmSync(ort, { recursive: true, force: true }); }
+});
+
+test('Die eingefrorene Tabelle ist unverändert', () => {
+  // Schlägt das an, wurde sie versehentlich geändert: aus Git zurückholen, nicht die Prüfsumme anpassen.
+  const text = readFileSync(join(WURZEL, TABELLE), 'utf8').replaceAll('\r\n', '\n');
+  assert.equal(createHash('sha256').update(text).digest('hex'), 'd83e0bdae1597754351d1399f4f16d9d89e371db9bc9acca3b1686600ccfc3a6');
+});
+
+test('Jeder Eintrag der eingefrorenen Tabelle nennt einen Schritt, den es gibt oder gab, je Rezept eindeutig', () => {
+  const tabelle = JSON.parse(readFileSync(join(WURZEL, TABELLE), 'utf8'));
+  for (const d of readdirSync(join(WURZEL, 'rezepte')).filter((x) => x.endsWith('.json'))) {
+    const liste = tabelle[d.replace('.json', '')] || [];
+    assert.equal(new Set(liste).size, liste.length, d);
+    assert.ok(liste.every((x) => /^[a-z0-9-]+\/s\d{2,}$/.test(x)), d);
+  }
+});

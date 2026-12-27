@@ -124,11 +124,13 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**125 g** Butter auf **Stufe 3** schmelzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**6–8 Minuten** leise köcheln, bis das Knistern nachlässt.",
           "timer": 6,
           "frei": true,
@@ -136,46 +138,54 @@
           "hinweis": "Molke liegt unten, Fett ist goldklar"
         },
         {
+          "id": "s03",
           "text": "Schaum abschöpfen und das klare Fett vom Satz abgießen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Ergibt ca. 100 g"
         },
         {
+          "id": "s04",
           "text": "Geklärte Butter auf **50–55 °C** abkühlen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Schalotte, Pfeffer, Wein, Essig und Wasser in **4–5 Minuten** auf **Stufe 6** einkochen.",
           "timer": 4,
           "frei": false,
-          "waehrend": 1,
+          "waehrend": "hollandaise/s02",
           "hinweis": "Auf 2 EL (30 ml) einkochen"
         },
         {
+          "id": "s06",
           "text": "Durch ein feines Sieb in eine Metallschüssel gießen, Schalotten gut ausdrücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Reduktion **2 Minuten** abkühlen lassen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Topf **3 cm** hoch mit Wasser füllen, auf **Stufe 9** aufkochen, dann auf **Stufe 3** zurückschalten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nur dampfen. Die Schüssel muss sicher sitzen, ohne Wasserkontakt"
         },
         {
+          "id": "s09",
           "text": "Eigelbe mit 1 Prise Salz zur Reduktion geben und sofort verrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Im Wasserbad **3–4 Minuten** in Achten auf **65–70 °C** schlagen: hell, dickschaumig, dreifach, Band bleibt **2–3 Sekunden**, Besenspur zeigt Boden.",
           "timer": 3,
           "frei": false,
@@ -183,23 +193,27 @@
           "hinweis": "Nie über 75 °C, sonst stockt es. Wird der Rand zu heiß: abheben, weiterschlagen"
         },
         {
+          "id": "s11",
           "text": "Schüssel vom Wasserbad nehmen und auf ein feuchtes Tuch stellen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "**50–55 °C** warme Butter unter Schlagen erst tropfenweise, dann im dünnen Strahl einarbeiten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Erst nachgießen, wenn aufgenommen"
         },
         {
+          "id": "s13",
           "text": "Mit Zitronensaft, Cayennepfeffer und Salz abschmecken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Dick, glatt, wie flüssige Mayonnaise. Zu fest: 1 TL warmes Wasser einrühren"
         },
         {
+          "id": "s14",
           "text": "Sofort servieren oder warm halten.",
           "timer": null,
           "waehrend": null

@@ -189,12 +189,14 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Fleisch trocken tupfen und rundum mit **10 g** Salz würzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "1 Prozent des Fleischgewichts"
         },
         {
+          "id": "s02",
           "text": "Mindestens **1 Stunde** bei Raumtemperatur liegen lassen.",
           "timer": 60,
           "frei": true,
@@ -202,6 +204,7 @@
           "hinweis": "Besser über Nacht offen im Kühlschrank"
         },
         {
+          "id": "s03",
           "text": "**750 ml** Rotwein auf **Stufe 8** aufkochen, in **15–18 Minuten** auf **350 ml** einkochen, abmessen.",
           "timer": 15,
           "frei": false,
@@ -209,23 +212,27 @@
           "hinweis": "Breiter Topf. Unreduziert schmeckt die Sauce spitz"
         },
         {
+          "id": "s04",
           "text": "Speck in **6–8 Minuten** im kalten Bräter auf **Stufe 5** goldbraun auslassen, herausheben.",
           "timer": 6,
           "frei": false,
-          "waehrend": 2,
+          "waehrend": null,
           "hinweis": "Mit der Schaumkelle auf Küchenpapier, Fett im Bräter lassen"
         },
         {
+          "id": "s05",
           "text": "Gemüse grob schneiden.",
           "timer": null,
-          "waehrend": 2
+          "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Fleisch nochmals trocken tupfen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "In drei Portionen je **6–7 Minuten** auf **Stufe 8** rundum dunkelbraun braten, herausnehmen.",
           "timer": 6,
           "frei": false,
@@ -233,17 +240,20 @@
           "hinweis": "Mit Abstand, sonst kocht es. Bräter trocken? 1 EL Öl zugeben"
         },
         {
+          "id": "s08",
           "text": "Fett bis auf ca. **1 EL** abgießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s09",
           "text": "Zwiebeln, Karotten und Sellerie **5 Minuten** auf **Stufe 6** anrösten.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s10",
           "text": "Knoblauch und Tomatenmark **2 Minuten** mitrösten.",
           "timer": 2,
           "frei": false,
@@ -251,28 +261,33 @@
           "hinweis": "Bis das Mark dunkelrot ansetzt"
         },
         {
+          "id": "s11",
           "text": "Mit **40 ml** Cognac ablöschen und fast vollständig einkochen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "Reduzierten Wein und **400 ml** Rinderfond angießen, aufkochen, Bratensatz vollständig lösen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Mit dem Holzspatel"
         },
         {
+          "id": "s13",
           "text": "Alles in den Schnellkochtopf gießen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "Fleisch samt Saft, Thymian, Lorbeer, Petersilienstiele und Pfeffer zugeben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Topf ist etwa ein Drittel voll"
         },
         {
+          "id": "s15",
           "text": "Deckel schließen, auf **Stufe 9** bis **Ring 2** ankochen, dann **45 Minuten** auf **Stufe 5** halten.",
           "timer": 45,
           "frei": true,
@@ -280,6 +295,7 @@
           "hinweis": "Dabei auf Ring 2 halten"
         },
         {
+          "id": "s16",
           "text": "Herd aus, Druck ca. **20 Minuten** von selbst abbauen lassen.",
           "timer": 20,
           "frei": true,
@@ -287,28 +303,33 @@
           "hinweis": "Nicht abdampfen, sonst wird es trocken"
         },
         {
+          "id": "s17",
           "text": "Ein Fleischstück mit der Gabel prüfen: weich, aber noch ganz.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Noch fest? 8–10 Min. auf Ring 2"
         },
         {
+          "id": "s18",
           "text": "Fleisch mit der Schaumkelle in eine Schüssel heben und abdecken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht im Ofen warm halten"
         },
         {
+          "id": "s19",
           "text": "Fond durch ein feines Sieb gießen und das Gemüse kräftig ausdrücken.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s20",
           "text": "In Portionen in die Fetttrennkanne füllen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s21",
           "text": "**5 Minuten** absetzen lassen und fettfrei in einen breiten Topf gießen.",
           "timer": 5,
           "frei": true,
@@ -316,12 +337,14 @@
           "hinweis": "Fertig, wenn das Fett als klare Schicht oben steht"
         },
         {
+          "id": "s22",
           "text": "**15 g** weiche Butter und **12 g** Mehl mit der Gabel glatt verkneten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Das ist die Beurre manié"
         },
         {
+          "id": "s23",
           "text": "Sauce in **12–15 Minuten** auf ca. **500 ml** auf **Stufe 8** einkochen.",
           "timer": 12,
           "frei": false,
@@ -329,11 +352,13 @@
           "hinweis": "Dabei den Schaum abheben"
         },
         {
+          "id": "s24",
           "text": "Auf **Stufe 4** die Beurre manié in vier Portionen einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s25",
           "text": "**3 Minuten** leise köcheln, bis die Sauce einen Löffelrücken überzieht.",
           "timer": 3,
           "frei": false,
@@ -341,6 +366,7 @@
           "hinweis": "Dünn: einkochen. Dick: 3–4 EL Fond"
         },
         {
+          "id": "s26",
           "text": "Mit **1 TL** Essig, Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null,
@@ -395,33 +421,38 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Perlzwiebeln **1 Minute** in kochendes Wasser geben.",
           "timer": 1,
           "frei": false,
-          "waehrend": 14
+          "waehrend": "schmorfleisch/s15"
         },
         {
+          "id": "s02",
           "text": "Kalt abschrecken und schälen.",
           "timer": null,
-          "waehrend": 14
+          "waehrend": "schmorfleisch/s15"
         },
         {
+          "id": "s03",
           "text": "Mit Butter, Zucker, Salz und **100 ml** Wasser in einen kleinen Topf geben.",
           "timer": null,
-          "waehrend": 14
+          "waehrend": "schmorfleisch/s15"
         },
         {
+          "id": "s04",
           "text": "Zugedeckt **8 Minuten** auf **Stufe 4** garen.",
           "timer": 8,
           "frei": true,
-          "waehrend": 14,
+          "waehrend": "schmorfleisch/s15",
           "hinweis": "Fertig, wenn ein Messer leicht in die Zwiebeln gleitet"
         },
         {
+          "id": "s05",
           "text": "Offen **5–6 Minuten** auf **Stufe 6** einkochen und schwenken.",
           "timer": 5,
           "frei": false,
-          "waehrend": 14,
+          "waehrend": "schmorfleisch/s15",
           "hinweis": "Fertig, wenn goldbraun glasiert"
         }
       ]
@@ -468,31 +499,36 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Champignons vierteln.",
           "timer": null,
-          "waehrend": 14
+          "waehrend": "schmorfleisch/s15"
         },
         {
+          "id": "s02",
           "text": "**1 EL** Öl in einer Edelstahlpfanne auf **Stufe 7** erhitzen.",
           "timer": null,
-          "waehrend": 14
+          "waehrend": "schmorfleisch/s15"
         },
         {
+          "id": "s03",
           "text": "Pilze in einer Lage **2 Minuten** unbewegt braten.",
           "timer": 2,
           "frei": false,
-          "waehrend": 14
+          "waehrend": "schmorfleisch/s15"
         },
         {
+          "id": "s04",
           "text": "**3 Minuten** unter Schwenken goldbraun braten.",
           "timer": 3,
           "frei": false,
-          "waehrend": 14
+          "waehrend": "schmorfleisch/s15"
         },
         {
+          "id": "s05",
           "text": "**15 g** Butter durchschwenken, erst jetzt salzen und beiseitestellen.",
           "timer": null,
-          "waehrend": 14
+          "waehrend": "schmorfleisch/s15"
         }
       ]
     },
@@ -525,22 +561,26 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Fleisch, Speck, Perlzwiebeln und Champignons in die Sauce legen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**8–10 Minuten** auf **Stufe 3** erwärmen, nicht mehr kochen.",
           "timer": 8,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "In vorgewärmten tiefen Tellern **3–4** Stücke neben das Püree setzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit Sauce überziehen, Speck und Gemüse obenauf, Petersilie zuletzt.",
           "timer": null,
           "waehrend": null

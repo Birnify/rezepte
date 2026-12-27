@@ -104,27 +104,32 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**150 ml** Milch auf **Stufe 3** erwärmen und die Butter darin schmelzen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "Mehl und Trockenhefe in einer Schüssel vermengen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Zucker, Ei, Salz und die warme Milch-Butter-Mischung zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Mit dem Knethaken ca. **5 Minuten** zu einem glatten Teig kneten.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s05",
           "text": "Mindestens **30 Minuten** an einem warmen Ort gehen lassen.",
           "timer": 30,
           "frei": true,
@@ -132,16 +137,19 @@
           "hinweis": "Fertig, wenn der Teig deutlich aufgegangen, fast verdoppelt ist"
         },
         {
+          "id": "s06",
           "text": "Teig auf bemehlter Fläche mit den Händen durchkneten und gut **1 cm** dick ausrollen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "Mit dem Donut-Ausstecher (**8–9 cm**) Teigstücke ausstechen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s08",
           "text": "Die Teigstücke erneut ca. **30 Minuten** gehen lassen.",
           "timer": 30,
           "frei": true,
@@ -201,23 +209,27 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "Pflanzenöl in einem Topf auf **180 °C** erhitzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Bläschen am Holzstiel"
         },
         {
+          "id": "s02",
           "text": "Die Donuts im heißen Öl je Seite **2 Minuten** ausbacken.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit der Schaumkelle herausnehmen und auf Küchenpapier abtropfen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Entweder in gesiebtem Puderzucker wälzen oder in eine Glasur aus **15 ml** Milch und Puderzucker tauchen und Perlen aufstreuen.",
           "timer": null,
           "waehrend": null

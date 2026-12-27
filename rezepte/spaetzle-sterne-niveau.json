@@ -121,21 +121,25 @@
       ],
       "schritte": [
         {
+          "id": "s01",
           "text": "**200 g** Mehl mit **4 g** Salz und Muskat mischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s02",
           "text": "**2 Eier**, **1 Eigelb** und **55 ml** kaltes Wasser zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s03",
           "text": "Mit einem Kochlöffel zu einem glatten Teig verrühren.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s04",
           "text": "Den Teig **4–5 Minuten** kräftig schlagen und dabei Luft unterziehen.",
           "timer": 4,
           "frei": false,
@@ -143,92 +147,109 @@
           "hinweis": "Fertig: glänzt, wirft große Blasen, reißt zäh in langen Zungen ab"
         },
         {
+          "id": "s05",
           "text": "Fließt er, **1 EL** Mehl einschlagen; reißt er nicht, **1 EL** Wasser.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
           "text": "Den Teig abgedeckt **15 Minuten** ruhen lassen.",
           "timer": 15,
           "frei": true,
           "waehrend": null
         },
         {
+          "id": "s07",
           "text": "**3 l** Wasser im breiten Topf auf **Stufe 9** aufkochen.",
           "timer": null,
-          "waehrend": 5
+          "waehrend": "spaetzle/s06"
         },
         {
+          "id": "s08",
           "text": "**30 g** Salz darin lösen, auf **Stufe 5** zurückschalten; das Wasser soll nur leise wallen.",
           "timer": null,
-          "waehrend": 5,
+          "waehrend": "spaetzle/s06",
           "hinweis": "Sprudelt es, eine Stufe herunter"
         },
         {
+          "id": "s09",
           "text": "Schüssel mit kaltem Wasser, Sieb und Schaumkelle bereitstellen.",
           "timer": null,
-          "waehrend": 5
+          "waehrend": "spaetzle/s06"
         },
         {
+          "id": "s10",
           "text": "Holzbrett mit gerader Kante und gerade Klinge bereitlegen.",
           "timer": null,
-          "waehrend": 5,
+          "waehrend": "spaetzle/s06",
           "hinweis": "Teigkarte, Palette oder langes Messer"
         },
         {
+          "id": "s11",
           "text": "Brett und Klinge ins Kochwasser tauchen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s12",
           "text": "**4 EL** Teig vorn aufs Brett geben und **3 mm** dünn zur Kante ausstreichen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s13",
           "text": "Brett schräg über den Topf halten, Kante knapp über dem Wasser.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s14",
           "text": "**3–4 mm** schmale Streifen ins Wasser schaben, nach jedem dritten Zug die Klinge eintauchen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Kurze, schnelle Züge; Klinge flach führen"
         },
         {
+          "id": "s15",
           "text": "Garen, bis sie aufsteigen, dann noch **30 Sekunden** ziehen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "zusammen etwa 90 Sekunden"
         },
         {
+          "id": "s16",
           "text": "Mit der Schaumkelle herausheben und **5 Sekunden** in kaltes Wasser tauchen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s17",
           "text": "Im Sieb abtropfen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s18",
           "text": "Den übrigen Teig in **5 weiteren Portionen** genauso schaben.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s19",
           "text": "**25 g** Butter in einer weiten Pfanne auf **Stufe 5** aufschäumen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s20",
           "text": "Spätzle **2 Minuten** schwenken, bis sie heiß sind und glänzen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
+          "id": "s21",
           "text": "Mit Salz und nach Wunsch Muskat abschmecken, sofort servieren.",
           "timer": null,
           "waehrend": null

@@ -1,7 +1,7 @@
 // Teile des Kochmodus, die Telefon und Tablet gemeinsam haben. `bild` ist überall `kochBild` aus modell/kochfolge.js.
 import { esc, fett, dauer, kurz, portionenText } from '../../helfer.js';
-import { rezept, faktor, portionen } from '../../modell/rezepte.js';
-import { ausListe } from '../../modell/kochen.js';
+import { faktor, portionen } from '../../modell/rezepte.js';
+import { vorgang } from '../../modell/vorgang.js';
 import { stelleText } from '../../modell/kochfolge.js';
 import { punkt } from '../../ui/bausteine.js';
 
@@ -28,11 +28,11 @@ export function zeigeRest(rest) {
   }
 }
 
-/** Beschriftung des Knopfs zurück an die gemerkte Stelle (als HTML). */
+/** Beschriftung des Knopfs zurück an die gemerkte Stelle (als HTML). `merke`: ihr Vorgang. */
 export function rueckText(rid, merke) {
-  const r = rezept(merke.rid);
-  const ort = r ? stelleText(r, ausListe(r, merke.liste)) : 'Schritt 1';
-  if (r && merke.rid !== rid) return `Wieder zu ${esc(kurz(r))}, ${ort}`;
+  const { r, bausteine } = vorgang(merke);
+  const ort = stelleText(r, bausteine);
+  if (r.id !== rid) return `Wieder zu ${esc(kurz(r))}, ${ort}`;
   return `Wieder ${{ Pause: 'zur Pause', Nachsehen: 'zum Nachsehen' }[ort] || `zu ${ort}`}`;
 }
 
