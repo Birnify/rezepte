@@ -71,7 +71,7 @@ const passtKochen = (stand) => (x) => (istFormat2(stand) ? istVorgang(x) : istOb
 
 const istEinkauf = hat({ zukauf: istObjekt, auswahl: istObjekt });
 const istAngabe = (passt) => wennDa((x) => hat({ um: Number.isFinite })(x) && wennDa(passt)(x.wert));
-const istVonMir = hat({ sterne: istAngabe(Number.isFinite), notiz: istAngabe(istText), gekocht: textliste });
+const VONMIR = { sterne: istAngabe(Number.isFinite), notiz: istAngabe(istText), gekocht: textliste };
 
 /** Nur die Einträge behalten, die passen; liefert, ob welche weggefallen sind. */
 function behalte(stand, feld, passt) {
@@ -99,7 +99,8 @@ function saeubere(stand) {
   const vorher = stand.timer.length;
   stand.timer = stand.timer.filter(passtTimer(stand));
   behalte(stand, 'bereit', istObjekt);
-  behalte(stand, 'vonMir', istVonMir);
+  for (const x of Object.values(stand.vonMir).filter(istObjekt)) for (const [feld, passt] of Object.entries(VONMIR)) if (!passt(x[feld])) delete x[feld];
+  behalte(stand, 'vonMir', (x) => istObjekt(x) && Object.keys(x).length > 0);
   return behalte(stand, 'kochen', passtKochen(stand)) || stand.timer.length < vorher;
 }
 

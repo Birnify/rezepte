@@ -76,7 +76,10 @@ export function alsFremde(x, um, jetzt, gestellt = null) {
   // Ohne den Vorrang fürs Vorheizen stellten sich zwei Kochen den Ofen gegenseitig um, ohne dass je etwas hineinkommt. Dasselbe
   // gilt, wenn er dort eben gestellt wurde und noch etwas hineinsoll.
   const eben = x.rest && gestellt?.teil === x.teil && bekannt(gestellt) ? gestellt.um + GLEICH : 0;
-  const inArbeit = x.heizt ? Math.max(x.ende ?? 0, um) + GLEICH : Math.max(x.ende ?? 0, eben);
+  const mindestens = x.heizt ? Math.max(x.ende ?? 0, um) + GLEICH : Math.max((x.ende ?? 0) + (x.ende && x.rest ? GLEICH : 0), eben);
+  // Kommt dort noch mehr in den Ofen, gilt dessen Ende, solange nicht zu sehen ist, dass niemand weitermacht: Sonst nennte die
+  // Pause zwei Uhrzeiten, das Ende des Timers und das der Belegung.
+  const inArbeit = mindestens > jetzt ? Math.max(mindestens, bis ?? 0) : mindestens;
   return { ...x, fremd: true, um, bis, frei: bis ?? frist, inArbeit };
 }
 
@@ -88,13 +91,14 @@ export const belegungen = (teile, fremd, jetzt) => [
   ...teile.map((t) => belegungVon(t, teile)).filter(Boolean), ...fremd.filter((x) => x.frei > jetzt)
 ];
 
+const leerUm = ({ bis, ende, rest }) => bis ?? (ende == null ? 0 : ende + rest * MINUTE);
 /**
  * Regel 8: Was dem Schritt den Ofen versperrt, das am längsten Belegte zuerst. Nie gesperrt sind das Herausnehmen und alles, was
  * keinen Ofen braucht.
  */
 export function imWeg(schritt, belegt) {
   if (!schritt.geraet) return [];
-  return belegt.filter((x) => (x.fremd || x.teil !== schritt.teil) && !vertraegt(x, schritt.geraet)).sort((a, b) => (b.ende ?? 0) - (a.ende ?? 0));
+  return belegt.filter((x) => (x.fremd || x.teil !== schritt.teil) && !vertraegt(x, schritt.geraet)).sort((a, b) => leerUm(b) - leerUm(a));
 }
 const bekannt = (x) => (Number.isFinite(x?.grad) && Number.isFinite(x.um) ? x : null);
 /** Steht der Ofen anders, als der Schritt ihn braucht, weil ihn inzwischen jemand umgestellt hat? */

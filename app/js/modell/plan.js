@@ -143,6 +143,16 @@ function legeTageNeu(e, war) {
   return umgelegt;
 }
 
+/** Wie der Eintrag des Gerichts mit diesem Termin aussähe; der Plan bleibt, wie er ist. */
+export function probeEintrag(rid, datum, zeit) {
+  const da = z.plan.find((x) => x.rezept === rid);
+  const e = { ...(da ?? { rezept: rid, datum: null, tage: {} }), datum, zeit };
+  if (da?.datum === datum) return e;
+  e.ab = heute();
+  legeTageNeu(e, da?.datum);
+  return e;
+}
+
 /**
  * Essenstermin setzen (datum null: entfernen). Häkchen bleiben. Bei neuem Datum werden die Vorschläge neu berechnet und
  * von Hand gelegte Tage mitgenommen; auf einen anderen Tag gelegt, verlassen nicht begonnene Teile das laufende Kochen. `zahl`:
@@ -184,12 +194,17 @@ export function setzeTag(r, b, datum) {
   speichern();
 }
 
-/** Womit das Terminblatt beginnt. `mitListe`: mehrere Gerichte, ohne eigenen bisherigen Termin. */
-export function terminVorgabe(ids, mitListe, vorgabe) {
+/**
+ * Womit das Terminblatt beginnt. `mitListe`: mehrere Gerichte, ohne eigenen bisherigen Termin. Ist die Uhrzeit heute schon vorbei,
+ * ist morgen vorgewählt.
+ */
+export function terminVorgabe(ids, mitListe, vorgabe, jetzt = new Date()) {
   const e = mitListe ? null : planEintrag(rezept(ids[0]));
+  const zeit = e?.zeit || STANDARD_ZEIT;
+  const vorbei = vorgabe === heute() && zeit <= jetzt.toTimeString().slice(0, 5);
   return {
-    datum: e?.datum >= heute() ? e.datum : vorgabe,
-    zeit: e?.zeit || STANDARD_ZEIT,
+    datum: e?.datum >= heute() ? e.datum : vorbei ? tagPlus(vorgabe, 1) : vorgabe,
+    zeit,
     entfernbar: !!e?.datum,
     imPlan: !!e
   };

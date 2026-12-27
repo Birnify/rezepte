@@ -11,7 +11,7 @@ const lagerort = (l) => (l === 'Kühlschrank' || l === 'Tiefkühler' ? ` im ${l}
 function unterText({ vorschlag, esstag, vorUhr, minuten }) {
   return [
     vorschlag ? 'Vorschlag' : '',
-    esstag ? `am Esstag${vorUhr ? `, vor ${vorUhr}` : ''}` : minuten ? `dort schon ${dauer(minuten)} geplant` : ''
+    esstag ? `am Esstag${vorUhr ? `, vor ${vorUhr}` : ''}` : minuten ? `dort schon ${dauer(minuten)} Arbeit` : ''
   ].filter(Boolean).join(' · ');
 }
 

@@ -30,8 +30,8 @@ export const datumMitJahr = (zeit) => { const d = new Date(zeit); return `${d.ge
 export const tagDatum = (iso) => { const d = alsDatum(iso); return `${wochentag(iso)} ${d.getDate()}.${d.getMonth() + 1}.`; };
 /** Für enge Knöpfe: „Sa 27." in den nächsten 7 Tagen, sonst mit Monat „Sa 2.1." */
 export const tagKnapp = (iso) => (iso >= heute() && iso < tagPlus(heute(), 7) ? `${wochentag(iso)} ${alsDatum(iso).getDate()}.` : tagDatum(iso));
-/** Heute und die 13 Tage danach. */
-export const vierzehnTage = () => Array.from({ length: 14 }, (_, i) => tagPlus(heute(), i));
+/** Heute und die Tage danach, zusammen `n`. */
+export const tageAbHeute = (n) => Array.from({ length: n }, (_, i) => tagPlus(heute(), i));
 export const uhrMinus = (zeit, minuten) => {
   const [h, m] = zeit.split(':').map(Number);
   const x = (((h * 60 + m - minuten) % 1440) + 1440) % 1440;

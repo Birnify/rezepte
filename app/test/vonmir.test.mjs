@@ -40,10 +40,9 @@ const zahl = (f, r = f.r) => f.rezepte.portionen(r);
 test('Eine Zahl je Gericht: Der Regler auf der Rezeptseite gilt für Teile, Plan, Einkauf und Termin', async () => {
   const f = await geraet();
   for (let i = 0; i < 4; i++) f.portionen.stellePortionen(f.r, 1);
-  assert.deepEqual([zahl(f), f.rezepte.faktor(f.r), f.rezepte.portionenHinweis(f.r)], [6, 3, 'für 6 Portionen']);
+  assert.deepEqual([zahl(f), f.rezepte.faktor(f.r), f.rezepte.andereZahl(f.r)], [6, 3, true]);
   f.plan.setzeTermin(['r'], '2099-01-02', '19:00');
   assert.equal(zahl(f), 6, 'die Zahl gilt beim Einplanen weiter');
-  assert.equal(f.tagesplan.planGliederung().tage[0].zahl, 6);
   assert.equal(f.einkauf.alleZutaten(f.r)[0].menge, 450);
   assert.deepEqual(f.portionen.portionenWahl(f.r, { mitTermin: true }).saetze, ['Gilt auch für den Termin am Fr 2.1.']);
 });
@@ -67,7 +66,7 @@ test('Ansätze: Regler und Satz folgen der Zahl, auch bevor sie im Termin-Blatt 
   assert.deepEqual(wahl.saetze, ['Für 7 bis 12 Portionen wird alles verdoppelt.']);
   assert.equal(zahl(f, f.gans), 4);
   f.rezepte.setzePortionen(f.gans, 6);
-  assert.deepEqual([f.rezepte.faktor(f.gans), f.rezepte.portionenHinweis(f.gans)], [1, 'für 6 Portionen'], 'gezeigt wird die Zahl auch ohne Umrechnung');
+  assert.deepEqual([f.rezepte.faktor(f.gans), f.rezepte.andereZahl(f.gans)], [1, true], 'gezeigt wird die Zahl auch ohne Umrechnung');
 });
 
 test('Verlässt ein Gericht den Plan, gilt wieder die Zahl des Rezepts; „Rückgängig" holt beides', async () => {
@@ -101,6 +100,30 @@ test('Aus dem Plan genommen, während gekocht wird: Die Mengen bleiben bis zum E
   assert.equal(zahl(f), 6);
   f.abschluss.verwirf(Object.keys(f.z.kochen)[0]);
   assert.deepEqual([zahl(f), f.z.auslaufend], [2, {}]);
+});
+
+test('Aus dem Plan genommen, „Fertig" mit laufender Wartezeit: Bis zum Ablauf gesperrt; eine danach gestellte Zahl nimmt „Erledigt" nicht mit', async () => {
+  const f = await geraet();
+  f.plan.setzeTermin(['r'], '2099-01-02', '19:00', 6);
+  const ruhe = [f.teil('ruhe')];
+  f.kochfolge.weiter(f.r, ruhe, T);
+  f.kochfolge.weiter(f.r, ruhe, T);
+  f.plan.ausDemPlan('r');
+  f.abschluss.fertigGekocht(f.r, ruhe, T);
+  assert.deepEqual([zahl(f), f.z.auslaufend], [6, { r: true }]);
+  assert.equal(f.portionen.portionenSperre(f.r, T + 60000), 'Ruhe wartet noch. Die Menge lässt sich danach wieder ändern.');
+  assert.equal(f.portionen.portionenSperre(f.r, T + 31 * 60000), null);
+  f.rezepte.setzePortionen(f.r, 4);
+  f.abschluss.erledigeWartenden(f.r, f.teil('ruhe'), T + 32 * 60000);
+  assert.deepEqual([zahl(f), f.z.auslaufend], [4, {}]);
+});
+
+test('Ein falsches Feld in „Von mir" kostet nur sich selbst', async () => {
+  const f = await geraet();
+  const stand = { ...structuredClone(f.z), format: 2, vonMir: { r: { sterne: 'fünf', notiz: { wert: 'gut', um: T }, gekocht: ['2026-12-24'] }, x: { sterne: { wert: 4, um: T }, notiz: 7, gekocht: 'nie' }, gans: 5 } };
+  speicher[PLATZ] = JSON.stringify(stand);
+  const g = await geraet({ bleibt: true });
+  assert.deepEqual(g.z.vonMir, { r: { notiz: { wert: 'gut', um: T }, gekocht: ['2026-12-24'] }, x: { sterne: { wert: 4, um: T } } });
 });
 
 test('Wieder eingeplant, bevor das Kochen endet: Die Zahl bleibt', async () => {

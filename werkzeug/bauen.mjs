@@ -10,6 +10,8 @@ const SEITE_URL = (process.env.SEITE_URL || 'https://birnify.github.io/rezepte/'
 
 const html = (text) => String(text)
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const { rezeptZeiten } = await import('../app/js/modell/tagesrechnung.js');
+const { dauer } = await import('../app/js/helfer.js');
 const { timerBis } = await import('../app/js/modell/schrittangaben.js');
 const { beuge, beugeName } = await import('../app/js/modell/beugung.js');
 
@@ -19,9 +21,8 @@ const zahl = (n) => String(n).replace('.', ',');
 const zutatZeile = (z) => [z.menge === null ? null : zahl(z.menge), z.menge === null ? null : beuge(z.einheit || '', z.menge), beugeName(z.name, z.menge, z.einheit)]
   .filter(Boolean).join(' ');
 
-const dauerText = (min) => (min >= 60 ? `${zahl(Math.round((min / 60) * 10) / 10)} Std.` : `${min} Min.`);
 /** Zeile unter dem Namen in der Vorschaukarte eines Chats. */
-const vorschauText = (r) => [r.untertitel, portionenText(r), r.zeiten?.arbeit ? `${dauerText(r.zeiten.arbeit)} Arbeit` : null]
+const vorschauText = (r) => [r.untertitel, portionenText(r), r.zeiten?.arbeit ? `${dauer(r.zeiten.arbeit)} Arbeit` : null]
   .filter(Boolean).join(' · ');
 
 const portionenText = (r) => `${r.portionen} ${r.portionen === 1 ? 'Portion' : 'Portionen'}`;
@@ -111,7 +112,7 @@ const mitFarbe = (x) => (ergebnis.bildfarben[x.bild] ? { ...x, bildfarbe: ergebn
 const mitSpanne = (s) => { const bis = timerBis(s); return bis ? { ...s, timerBis: bis } : s; };
 writeFileSync(join(dist, 'daten.json'), JSON.stringify({
   stand: new Date().toISOString(),
-  rezepte: aktive.map((r) => ({ ...mitFarbe(r), bausteine: r.bausteine.map((b) => ({ ...mitFarbe(b), schritte: b.schritte.map(mitSpanne) })) })),
+  rezepte: aktive.map((r) => ({ ...mitFarbe(r), zeiten: rezeptZeiten(r), bausteine: r.bausteine.map((b) => ({ ...mitFarbe(b), schritte: b.schritte.map(mitSpanne) })) })),
   vorrat: ergebnis.vorrat,
   schrittnummern: ergebnis.schrittnummern,
 }));

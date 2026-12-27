@@ -34,7 +34,7 @@ export const REGELN = {
   ansatz: '„ansatz" ist eine ganze Zahl und nicht kleiner als „portionen"',
   kuerzel: 'Teil ohne Foto hat ein eigenes Kürzel aus zwei Zeichen',
   farbkontrast: 'Teilfarbe 3:1 zu Weiß, Schrift darauf 4,5:1',
-  zeiten: '„zeiten.arbeit" ist die Summe der „arbeit" der Teile',
+  zeiten: '„zeiten" und „arbeit" passen zu den Teilen und ihren Schritten',
   einheiten: 'gleicher Zutatenname, gleiche Einheit in allen Rezepten',
   umrechnung: `${UMRECHNUNG} ist richtig gebaut`,
 };

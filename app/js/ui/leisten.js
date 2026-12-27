@@ -49,9 +49,9 @@ function reiterKnopf({ id, name, symbol, adresse, marke }, aktiv) {
 
 const aktionsReihe = (aktionen) => `<div class="aktionen">${aktionen.map(aktionsKnopf).join('')}</div>`;
 
-/** Aktionsreihe über den Reitern. `reiter` ({ aktiv, orte }) fehlt im Kochablauf. */
-export function untereLeiste({ aktionen = [], reiter }) {
-  const reihe = aktionen.length ? aktionsReihe(aktionen) : '';
+/** Aktionsreihe über den Reitern. `reiter` ({ aktiv, orte }) fehlt im Kochablauf; `hinweis`: warum die Hauptaktion noch gesperrt ist. */
+export function untereLeiste({ aktionen = [], reiter, hinweis }) {
+  const reihe = (hinweis ? `<p class="leistenhinweis">${esc(hinweis)}</p>` : '') + (aktionen.length ? aktionsReihe(aktionen) : '');
   const orte = reiter
     ? `<nav class="reiter" aria-label="Hauptbereiche">${reiter.orte.map((o) => reiterKnopf(o, reiter.aktiv)).join('')}</nav>`
     : '';

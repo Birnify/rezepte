@@ -53,7 +53,7 @@ async ({ faelle, nur }) => {
     };
   }
 
-  /** `fall`: { zeile, viele, ton, aktion, voll, rueckgaengig, knopf, nachher, ofen }; siehe kartenprobe.mjs. */
+  /** `fall`: { zeile, viele, ton, aktion, voll, rueckgaengig, knopf, nachher, ofen, portionen }; siehe kartenprobe.mjs. */
   function stelle({ r, s, davor, letzter, bild }, fall) {
     const { karte } = bild;
     // Die Lagerzeile steht auch da, wo sie beim Kochen aller Teile entfiele oder erst beim Nachsehen käme.
@@ -87,6 +87,10 @@ async ({ faelle, nur }) => {
     if (karte.clientHeight < 60 && koch.classList.contains('ungelesen')) raus.push('„Rest lesen" ohne lesbaren Text');
     const rest = koch.querySelector('.restzeit');
     if (innerWidth >= 300 && rest.offsetHeight > 30) raus.push('Restzeit bricht um');
+    const [zahl, titel] = ['.kochportionen', '.schritttitel'].map((x) => koch.querySelector(x));
+    if (zahl && !zahl.offsetHeight && !titel?.offsetHeight) raus.push('Portionszahl fehlt');
+    const kopfzahl = koch.querySelector('.kochzahl');
+    if (kopfzahl.offsetHeight > 56 || kopfzahl.getBoundingClientRect().right > innerWidth) raus.push('Zähler im Kopf zu groß');
     if (satz.scrollWidth > satz.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth) raus.push('zu breit');
     if (fuss.getBoundingClientRect().top < karte.getBoundingClientRect().bottom - 1) raus.push('Fuß über der Karte');
     const zeile = fuss.querySelector('.timerplatz');
@@ -103,6 +107,7 @@ async ({ faelle, nur }) => {
     n += 1;
     for (const [f, fall] of faelle.entries()) {
       vergissKarte(); // jede Karte ist noch ungelesen
+      z.portionen = fall.portionen ? { [x.r.id]: fall.portionen } : {};
       ansicht.innerHTML = kochTelefon(x.r, stelle(x, fall), kreuz);
       passeSchriftAn();
       // Eine Karte, die schon ganz im Bild war, rollt danach höchstens; „Rest lesen" sperrt sie nicht noch einmal.

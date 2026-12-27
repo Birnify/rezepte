@@ -1,4 +1,4 @@
-// Aktionsreihe unter Rezept und Baustein: Kaufen, Einplanen, Kochen (am Baustein nur diesen), dazu das Terminblatt.
+// Aktionsreihe unter Rezept und Baustein: Kaufen, Einplanen, Kochen (am Teil nur dieses), dazu das Terminblatt.
 import { gerichte, heute, tagKurz, tagKnapp } from '../../helfer.js';
 import { adresse } from '../../adressen.js';
 import { planListe, inDenPlan, einplanStand, zuSchnell } from '../../modell/plan.js';
@@ -23,14 +23,13 @@ function einplanKnopf(r) {
   };
 }
 
-export const rezeptAktionsreihe = (r, bid) => [
+export const rezeptAktionsreihe = (r) => [
   { text: 'Kaufen', symbol: 'kaufen', href: adresse.einkauf(r.id) },
   einplanKnopf(r),
-  {
-    ...(bid ? { text: 'Diesen Teil kochen', kurz: 'Teil kochen' } : { text: 'Kochen' }),
-    symbol: 'kochen', href: adresse.bereit(r.id, bid), haupt: true
-  }
+  { text: 'Kochen', symbol: 'kochen', href: adresse.bereit(r.id), haupt: true }
 ];
+/** Kaufen und Termin gelten dem ganzen Gericht und stehen dort. */
+export const teilAktionsreihe = (r, b) => [{ text: 'Teil kochen', symbol: 'kochen', href: adresse.bereit(r.id, b.id), haupt: true }];
 
 export const rezeptAktionen = (r, b) => ({
   ...blattAktionen(),

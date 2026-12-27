@@ -2,43 +2,43 @@
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../kern/blatt.js';
 import { verlasse } from '../kern/router.js';
 import { adresse } from '../adressen.js';
-import { esc, dauer, tagKurz, heute, wochentag, portionenText, kurz } from '../helfer.js';
-import { rezept, baustein, erledigt, portionen, arbeitVon, haeltText } from '../modell/rezepte.js';
-import { terminFuer, tagVon, setzeTag } from '../modell/plan.js';
+import { esc, tagDatum, heute, portionenText, kurz } from '../helfer.js';
+import { rezept, baustein, erledigt, portionen } from '../modell/rezepte.js';
+import { terminFuer, tagVon, setzeTag, planEintrag } from '../modell/plan.js';
 import { wartet } from '../modell/lebenslauf.js';
 import { teileNachTag } from '../modell/tagesplan.js';
-import { punkt, foto, pfeil, hakenKnopf } from '../ui/bausteine.js';
+import { foto, pfeil } from '../ui/bausteine.js';
+import { aktionsSymbol, zeilenSymbol } from '../ui/icons.js';
 import { zurueckZeile } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
 import { tagBlatt } from './teile/tagblatt.js';
 import { entfernen } from './teile/entfernen.js';
-import { hakeTeilAb, wartetUnter } from './teile/teilstand.js';
+import { hakeTeilAb } from './teile/teilstand.js';
+import { planTeil } from './teile/planteil.js';
 
 function kopfKarte(r, t) {
-  const wann = t ? `${tagKurz(t.datum)} · ${esc(t.zeit)} · ${portionenText(portionen(r))}` : `Noch ohne Termin · ${portionenText(portionen(r))}`;
+  const wann = t ? `${tagDatum(t.datum)} · ${esc(t.zeit)}` : 'ohne Termin';
   return `<a class="karte zeile gross-zeile" href="${esc(adresse.rezept(r.id))}">
           ${foto(r, 'zeilenbild', 'width="48" height="48"')}
-          <span class="zeile-text"><b>Rezept ansehen</b><small>${wann}</small></span>
+          <span class="zeile-text"><b>Rezept ansehen</b><small>${wann} · <span class="ganz">${portionenText(portionen(r))}</span></small></span>
           ${pfeil}</a>`;
 }
 
 function tagWahlKnopf(t, b) {
-  const tag = tagVon(t, b);
-  const label = `${esc(b.name)}: Tag ändern, jetzt ${tagKurz(tag)}`;
-  return `<button type="button" class="rund klein" data-aktion="tagOeffnen" data-key="${esc(b.id)}" aria-label="${label}">`
-    + `${wochentag(tag)}</button>`;
+  const tag = tagDatum(tagVon(t, b));
+  return `<button type="button" class="tagkapsel" data-aktion="tagOeffnen" data-key="${esc(b.id)}" aria-label="${esc(b.name)}: Tag ändern, jetzt ${tag}">`
+    + `${aktionsSymbol('plan')}<span>${tag}</span></button>`;
 }
 
-function bausteinZeile(r, t, b) {
-  const tage = b.vorab?.tage || 0;
-  const unter = wartet(r, b) ? wartetUnter(r, b) : `<small>${tage ? haeltText(tage) : 'frisch'} · ${dauer(arbeitVon(b))}</small>`;
-  return `<div class="zeile gross-zeile">
-          <a class="zeile-ziel" href="${esc(adresse.baustein(r.id, b.id))}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>`
-    + `${unter}</span></a>
-          ${t ? tagWahlKnopf(t, b) : ''}
-          ${hakenKnopf({ aktion: 'teilAbhaken', key: b.id, an: erledigt(r, b), label: `${b.name} erledigt`, gross: true })}</div>`;
+function teilZeile(r, t, b) {
+  const fertig = erledigt(r, b);
+  const wartend = wartet(r, b);
+  const tag = t && tagVon(t, b);
+  return planTeil(r, b, { fertig, wartet: wartend, ueberfaelligSeit: tag && tag < heute() ? tag : null, aktion: 'teilAbhaken', key: b.id }, t && !fertig && !wartend ? tagWahlKnopf(t, b) : '');
 }
+
+const herausZeile = `<div class="karte"><button type="button" class="zeile knopfzeile" data-aktion="ausDemPlanNehmen">${zeilenSymbol('wegwerfen')}<span class="zeile-text">Aus dem Plan nehmen</span>${pfeil}</button></div>`;
 
 const aktionsreihe = (r) => [
   { text: 'Kaufen', symbol: 'kaufen', href: adresse.einkauf(r.id) },
@@ -57,6 +57,7 @@ const herausnehmen = (r) => () => { schliesseBlatt(() => { entfernen(r.id); verl
 
 const aktionen = (r) => ({
   ...blattAktionen({ herausnehmen: herausnehmen(r) }),
+  ausDemPlanNehmen: () => { entfernen(r.id); verlasse(adresse.plan()); },
   terminOeffnen: () => { oeffneTermin([r.id], false, heute()); return true; },
   tagOeffnen: (el) => { oeffneBlatt({ art: 'tag', baustein: el.dataset.key }); vergissRollstand('bogen'); return true; },
   tagWahl: (el) => {
@@ -80,7 +81,9 @@ export const gericht = {
       <div class="seite eng">
         <h1>${esc(kurz(r))}</h1>
         ${kopfKarte(r, t)}
-        <div class="karte">${teileNachTag(r, t).map((b) => bausteinZeile(r, t, b)).join('')}</div>
+        ${t ? '' : '<p class="neben">Mit einem Termin verteilt die App die Teile auf Tage.</p>'}
+        <div class="karte">${teileNachTag(r, t).map((b) => teilZeile(r, t, b)).join('')}</div>
+        ${planEintrag(r) ? herausZeile : ''}
       </div>`,
       leiste: { reiter: true, aktionen: aktionsreihe(r) },
       blatt: blattHtml(r, t),

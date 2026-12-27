@@ -6,6 +6,10 @@ import { terminFuer, tagVon, geplant } from './plan.js';
 import { teilKey, schrittKey } from './vorgang.js';
 import { aktiverVorgang, begonneneTeile, timerVon, wartenderTeil } from './lebenslauf.js';
 import { timerOrt } from './timer.js';
+import { kochAuswahl } from './kochen.js';
+import { wirdGekauft } from './einkauf.js';
+import { zutatAngabe } from './beugung.js';
+import { folgeMinuten } from './tagesrechnung.js';
 
 export const bereitHaken = (r) => z.bereit[r.id] || {};
 export function setzeBereit(r, key, an) {
@@ -13,8 +17,21 @@ export function setzeBereit(r, key, an) {
   speichern();
 }
 
+/**
+ * Was für einen Teil bereitzustellen ist: [{ key, name, menge, unter }], seine Zutaten und die zugekauften Teile, die er braucht
+ * („Nudelteig, frisch"). Der Haken einer Zutat hängt an ihrer Stelle in der Liste, der eines Zukaufs am Teil.
+ */
+export function bereitZutaten(r, b) {
+  const zeile = (key, x, unter) => { const { name, menge } = zutatAngabe(x, faktor(r)); return { key, name, menge, unter }; };
+  const gekauft = r.bausteine.filter((x) => b.braucht?.includes(x.id) && wirdGekauft(r, x));
+  return [
+    ...b.zutaten.map((x, i) => zeile(`${b.id}:${i}`, x, x.vorbereitung)),
+    ...gekauft.map((x) => zeile(`${b.id}:zukauf-${x.id}`, x.zukaufen, 'zugekauft'))
+  ];
+}
+
 /** Schlüssel aller Zutaten, die beim Bereitstellen abzuhaken sind. */
-export const bereitSchluessel = (bausteine) => bausteine.flatMap((b) => b.zutaten.map((x, i) => `${b.id}:${i}`));
+export const bereitSchluessel = (r, bausteine) => bausteine.flatMap((b) => bereitZutaten(r, b).map((x) => x.key));
 
 /** Geräte nur für die gekochten Bausteine; ohne Angaben an den Bausteinen die des Rezepts. */
 export function geraeteFuer(r, bausteine) {
@@ -25,12 +42,11 @@ export function geraeteFuer(r, bausteine) {
 
 export const geraetSchluessel = (name) => `geraet:${name}`;
 
-/** Zähler am Tablet: dort sind auch die Geräte abzuhaken. */
-export function bereitZaehler(r, bausteine) {
-  const haken = bereitHaken(r);
-  const zeilen = [...bereitSchluessel(bausteine), ...geraeteFuer(r, bausteine).map(geraetSchluessel)];
-  return { fertig: zeilen.filter((k) => haken[k]).length, gesamt: zeilen.length };
-}
+const zaehle = (r, zeilen) => ({ fertig: zeilen.filter((k) => bereitHaken(r)[k]).length, gesamt: zeilen.length });
+/** Wie viele Zutaten bereitstehen. */
+export const bereitStand = (r, bausteine) => zaehle(r, bereitSchluessel(r, bausteine));
+/** Wie viele Geräte bereitstehen. */
+export const geraeteStand = (r, bausteine) => zaehle(r, geraeteFuer(r, bausteine).map(geraetSchluessel));
 
 /** Was bei größerer Menge anders ist, ab der anderthalbfachen: Sätze für die graue Zeile „Größere Menge". */
 export function groessereMenge(r) {
@@ -39,13 +55,37 @@ export function groessereMenge(r) {
   return ['Aufkochen und Einkochen dauern länger. Es gilt das Fertig-Zeichen, nicht die Zeit.', ...(f >= 2 ? ['Topf- und Pfannengröße prüfen.'] : [])];
 }
 
-/** Für welchen Tag: ohne genannte Liste heute; bei einer Liste ihr gemeinsamer Plantag, falls er nicht heute ist. */
-export function fuerWann(r, { bausteine, genannt }) {
-  if (!genannt) return 'heute';
-  const t = terminFuer(r);
-  const tage = t ? [...new Set(bausteine.map((b) => tagVon(t, b)))] : [];
-  return tage.length === 1 && tage[0] > heute() ? tage[0] : null;
+/** Länger als das ist kein Gericht für einen Tag, in Minuten bis zum letzten Handgriff. */
+const EIN_TAG = 6 * 60;
+const vorlauf = (b) => b.vorab?.tage || 0;
+/** Über wie viele Tage man das Gericht kocht, das Haltbarste zuerst: [2, 1, 0]. */
+const kochtage = (r) => [...new Set(geplant(r).map(vorlauf))].sort((a, b) => b - a);
+
+/**
+ * Was beim Bereitstellen vorgewählt ist (konzept-verbesserung.md 6.7): `kochAuswahl` und dazu `fall`:
+ *   gewaehlt   der Koch hat die Teile bestimmt, oder es wird schon gekocht
+ *   heute      laut Plan heute fällig oder überfällig
+ *   spaeter    der Termin kommt erst, heute ist nichts fällig: Nichts ist vorgewählt
+ *   alles      ohne Termin, in einem Zug zu schaffen
+ *   ersterTag  ohne Termin, über `tage` Tage: vorgewählt ist der Tag `nummer`
+ */
+export function bereitAuswahl(r, liste) {
+  const auswahl = kochAuswahl(r, liste);
+  const { bausteine, ausgesucht } = auswahl;
+  if (ausgesucht) return { ...auswahl, fall: 'gewaehlt' };
+  if (terminFuer(r)) return { ...auswahl, fall: bausteine.length ? 'heute' : 'spaeter' };
+  const tage = kochtage(r);
+  if (tage.length < 2 || !bausteine.length || folgeMinuten(r, bausteine) <= EIN_TAG) return { ...auswahl, fall: 'alles' };
+  const erster = Math.max(...bausteine.map(vorlauf));
+  return { ...auswahl, bausteine: bausteine.filter((b) => vorlauf(b) === erster), fall: 'ersterTag', tage: tage.length, nummer: tage.indexOf(erster) + 1 };
 }
+/** War für heute etwas vorgesehen, das schon erledigt ist? */
+export function heuteErledigt(r) {
+  const t = terminFuer(r);
+  return !!t && geplant(r).some((b) => erledigt(r, b) && tagVon(t, b) <= heute());
+}
+/** Am wievielten Kochtag der Teil dran ist. */
+export const kochtagVon = (r, b) => kochtage(r).indexOf(vorlauf(b)) + 1;
 
 /** Teile, die etwas brauchen, nur, wenn das Gebrauchte erledigt, gekauft oder mitgewählt ist; wartet es noch, ist es nicht da. */
 function ohneUnfertige(r, bausteine) {
@@ -60,7 +100,7 @@ function ohneUnfertige(r, bausteine) {
 
 /**
  * Die Teile zum Wählen in der Reihenfolge des Rezepts: [{ b, vorgewaehlt, erledigt, tag, laeuft, wartet }]. Vorgewählt ist,
- * was laut Auswahl (`kochAuswahl`) dran ist; was der Koch selbst ausgesucht hat, bleibt ganz. `tag`: für einen späteren Tag
+ * was laut Auswahl (`bereitAuswahl`) dran ist; was der Koch selbst ausgesucht hat, bleibt ganz. `tag`: für einen späteren Tag
  * geplant. `laeuft` ({ timer }): begonnen im laufenden Kochen und deshalb fest gewählt; `timer` endet als nächster oder ist
  * null. `wartet`: siehe `wartenderTeil`; der Teil lässt sich nicht wählen. `wartetAuf` ({ b, timer, fertig }): Ein Teil, den
  * dieser braucht, wartet noch; wählen lässt er sich trotzdem.
@@ -95,13 +135,3 @@ export function losText(laufend, bausteine) {
   return bausteine.every((b) => laufend.includes(b)) ? 'Weiterkochen' : 'Dazunehmen und weiterkochen';
 }
 
-/** Zähler am Telefon: nur die Zutaten. */
-export function bereitStand(r, bausteine) {
-  const haken = bereitHaken(r);
-  const zeilen = bereitSchluessel(bausteine);
-  return { fertig: zeilen.filter((k) => haken[k]).length, gesamt: zeilen.length };
-}
-
-/** Was schon abgehakt ist, mit Lagerort. */
-export const schonErledigt = (r) => r.bausteine.filter((b) => erledigt(r, b))
-  .map((b) => (b.vorab?.lagerung ? `${b.name} (${b.vorab.lagerung})` : b.name));

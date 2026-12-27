@@ -19,7 +19,6 @@ import { mitRueckgaengig } from '../ui/hinweis.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import * as timer from './teile/timer.js';
 import { schliessen, zumStart, elternSeite } from './teile/schliessen.js';
-import { nichtsZuTun } from './teile/erledigt.js';
 import { passeSchriftAn } from './teile/kochanzeige.js';
 import { balkenZiehen } from './teile/kochbalken.js';
 import { merkeKarte, vergissKarte, wennGelesen, beobachteKarte, rolleWeiter } from './teile/lesestand.js';
@@ -36,10 +35,6 @@ let offen = null; // was gerade gekocht wird: { r, bausteine }
 let resttakt = null;
 let ofenlage = ''; // was die gezeigte Karte vom Ofen sagt
 let tonDa = false; // steht die Ton-Zeile im Fuß?
-
-const nichtsOffen = (r, naechster) => ({
-  html: `<div class="kochkopf">${schliessen(elternSeite(r, []))}</div><div class="seite">${nichtsZuTun(r, naechster)}</div>`
-});
 
 /** Abschluss: abhaken, zurück zum Startort, mit „Rückgängig". */
 function fertig(r, bausteine, eltern, von) {
@@ -173,11 +168,12 @@ export const kochen = {
     merkeRollstand();
     const v = vorgang(id);
     const r = v ? v.r : rezept(rid);
-    const { bausteine, naechster } = v || kochAuswahl(r, liste);
+    const { bausteine } = v || kochAuswahl(r, liste);
     const bild = folge.kochBild(r, bausteine);
     offen = v && bild && { r, bausteine };
     ofenlage = bild?.ofenlage;
-    if (!bild) return nichtsOffen(r, naechster);
+    // Nichts zu kochen: Was sich vorkochen lässt, wählt man beim Bereitstellen.
+    if (!bild) return { html: '', danach: () => ersetze(adresse.bereit(r.id)) };
     if (!v) return { html: '', danach: () => ersetze(adresse.kochen(oeffneVorgang(r, bausteine))) };
     const wo = lage();
     const telefon = wo === 'telefon';

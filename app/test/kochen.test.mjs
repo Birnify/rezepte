@@ -55,13 +55,10 @@ test('Auswahl: ein begonnenes Kochen geht mit seinen Teilen vor, auch wenn der P
   assert.equal(k.kochAuswahl(r).ausgesucht, false, 'nach „Fertig" gilt wieder der Plan');
 });
 
-test('Auswahl: alles für heute erledigt bietet den nächsten Tag an, statt ihn als heute zu zeigen', () => {
+test('Auswahl: alles für heute erledigt, dann ist nichts dran, auch nicht der nächste Tag', () => {
   const r = vorbereitet('fertig', 3);
   hakeAb(r, 'jus', true);
-  const a = k.kochAuswahl(r);
-  assert.deepEqual(a.bausteine, []);
-  assert.equal(a.naechster.tag, tagPlus(heute(), 2));
-  assert.deepEqual(ids(a.naechster.bausteine), ['teig']);
+  assert.deepEqual(k.kochAuswahl(r).bausteine, []);
 });
 
 test('Kochstand bleibt bei gleicher Bausteinliste, auch nach Abhaken im Plan', () => {

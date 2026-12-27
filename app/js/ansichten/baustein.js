@@ -1,15 +1,18 @@
 // Ein Baustein: Zutaten oder Schritte, mit den Mengen für die eingestellten Portionen.
-import { esc, fett } from '../helfer.js';
-import { rezept, baustein, faktor } from '../modell/rezepte.js';
+import { esc, fett, kurz, heute, tagDatum } from '../helfer.js';
+import { rezept, baustein, faktor, erledigt } from '../modell/rezepte.js';
+import { planEintrag, tagVon, geplant } from '../modell/plan.js';
+import { wartet } from '../modell/lebenslauf.js';
 import { schrittSatz, hinweisZeile, fertigZeile } from '../modell/schrittangaben.js';
 import { adresse } from '../adressen.js';
 import { zutatAngabe } from '../modell/beugung.js';
 import { punkt, zutatZeile } from '../ui/bausteine.js';
 import { zurueckZeile, teilenKnopf } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
-import { rezeptAktionsreihe, rezeptAktionen } from './teile/rezeptleiste.js';
+import { teilAktionsreihe, rezeptAktionen } from './teile/rezeptleiste.js';
+import { hakeTeilAb, wartetUnter } from './teile/teilstand.js';
+import { teilHaken } from './teile/planteil.js';
 import { portionenZeile } from './teile/portionswahl.js';
-import { terminBlatt, blattEingaben } from './teile/terminblatt.js';
 
 // Zutaten oder Schritte. Bleibt beim Wechsel zwischen den Bausteinen eines Rezepts stehen, nicht darüber hinaus.
 let gezeigt = 'zutaten';
@@ -24,6 +27,18 @@ function umschalter(b) {
 function schrittZeile(r, b, s, i) {
   const dazu = [hinweisZeile(r, b, s), fertigZeile(r, b, s)].filter(Boolean).map((x) => `<small>${fett(x)}</small>`).join('');
   return `<div class="zeile schritt"><span class="nr">${i + 1}</span><span class="zeile-text" lang="de"><span>${fett(schrittSatz(r, b, s))}</span>${dazu}</span></div>`;
+}
+
+/** Ist das Gericht im Plan: wann der Teil dran ist, mit dem Haken (V-C23 bis V-C25). */
+function planZeile(r, b) {
+  const e = planEintrag(r);
+  if (!e || !geplant(r).includes(b)) return '';
+  const stand = { fertig: erledigt(r, b), wartet: wartet(r, b), aktion: 'teilAbhaken', key: b.id };
+  const tag = e.datum && tagVon(e, b);
+  const satz = stand.fertig ? 'erledigt' : !tag ? 'im Plan, ohne Termin'
+    : tag === heute() ? 'Heute dran' : `${tag < heute() ? 'überfällig seit' : 'geplant für'} ${tagDatum(tag)}`;
+  return `<div class="karte"><div class="zeile planteil planstand"><div class="zeile-text">${stand.wartet ? wartetUnter(r, b) : `<b>${satz}</b>`}`
+    + `<small>${esc(kurz(r))}${tag ? ` · Essen ${tagDatum(e.datum)}` : ''}</small></div>${teilHaken(r, b, stand)}</div></div>`;
 }
 
 function inhalt(r, b) {
@@ -45,20 +60,20 @@ export const bausteinSeite = {
       html: `${zurueckZeile(adresse.rezept(r.id), teilenKnopf('Teil'))}
       <div class="seite eng">
         <div class="titelzeile">${punkt(b, 56)}<div><h1>${esc(b.name)}</h1><span class="neben">${esc(unter)}</span></div></div>
+        ${planZeile(r, b)}
         ${umschalter(b)}
-        <div class="karte">
+        <div class="karte${gezeigt === 'zutaten' ? ' mengenlinks' : ''}">
           ${portionenZeile(r)}
           ${inhalt(r, b)}
         </div>
       </div>`,
-      leiste: { reiter: true, aktionen: rezeptAktionsreihe(r, b.id) },
-      blatt: terminBlatt(),
+      leiste: { reiter: true, aktionen: teilAktionsreihe(r, b) },
       danach: stelleRollstandHer,
       aktionen: {
         ...rezeptAktionen(r, b),
+        teilAbhaken: (el) => { hakeTeilAb(r, b.id, el.checked); return true; },
         umschalten: (el) => { gezeigt = el.dataset.key; return true; }
       }
     };
-  },
-  eingaben: blattEingaben
+  }
 };

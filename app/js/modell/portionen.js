@@ -3,12 +3,16 @@
 import { tagDatum } from '../helfer.js';
 import { z } from './stand.js';
 import { portionen, naechstePortionen, ansatzHinweis, setzePortionen } from './rezepte.js';
-import { aktiverVorgang, liegtGeblieben } from './lebenslauf.js';
+import { abgelaufen } from './timer.js';
+import { aktiverVorgang, liegtGeblieben, wartet, wartenderTeil } from './lebenslauf.js';
 
-/** Beim Kochen bleiben die Mengen, wie sie sind: der Grund, warum der Regler gesperrt ist, sonst null. */
+/** Beim Kochen und solange danach noch der Timer eines Teils läuft, bleiben die Mengen, wie sie sind: warum der Regler gesperrt ist, sonst null. */
 export function portionenSperre(r, jetzt = Date.now()) {
   const aktiv = aktiverVorgang(r);
-  if (!aktiv) return null;
+  if (!aktiv) {
+    const wartend = r.bausteine.find((b) => wartet(r, b) && !abgelaufen(wartenderTeil(r, b).timer, jetzt));
+    return wartend ? `${wartend.name} wartet noch. Die Menge lässt sich danach wieder ändern.` : null;
+  }
   return `${liegtGeblieben(aktiv.id, jetzt) ? 'Ein begonnenes Kochen ist noch offen' : 'Wird gerade gekocht'}. Die Menge lässt sich danach wieder ändern.`;
 }
 

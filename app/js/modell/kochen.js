@@ -17,7 +17,6 @@ const ausListe = (r, liste) => {
   const ids = new Set(liste.split(','));
   return r.bausteine.filter((b) => ids.has(b.id));
 };
-export const listenText = (bausteine) => bausteine.map((b) => b.id).join(',');
 
 /** Heute fällige, offene Bausteine. Ohne Termin: alle offenen. */
 export function faelligHeute(r) {
@@ -28,34 +27,18 @@ export function faelligHeute(r) {
 /** Was heute für dieses Rezept dran ist, wenn es das nächste geplante Essen ist; sonst nichts. */
 export const heuteDran = (r) => (termin()?.rezept === r.id ? faelligHeute(r) : []);
 
-/** War für heute etwas vorgesehen, das schon erledigt ist? Ohne Termin zählt immer als ja. */
-export function heuteWarEtwas(r) {
-  const t = terminFuer(r);
-  return !t || geplant(r).some((b) => erledigt(r, b) && tagVon(t, b) <= heute());
-}
-
-/** Der nächste Plantag nach heute mit offenen Bausteinen. */
-function naechsterTag(r) {
-  const t = terminFuer(r);
-  if (!t) return null;
-  const spaeter = offene(r).filter((b) => tagVon(t, b) > heute());
-  const tag = spaeter.map((b) => tagVon(t, b)).sort()[0];
-  return tag ? { tag, bausteine: spaeter.filter((b) => tagVon(t, b) === tag) } : null;
-}
-
 /**
  * Was gekocht wird: das begonnene Kochen samt den genannten Teilen (auch Abgehaktem), sonst die genannten oder das heute
  * Fällige. Beim begonnenen gilt, was der Koch gewählt hat, auch wenn der Plan für heute anderes vorsieht. Ein wartender Teil
- * gehört nie dazu. `ausgesucht`: Die Teile hat der Koch selbst bestimmt, nicht der Plan. `liste`: die genannten Teile.
+ * gehört nie dazu. `ausgesucht`: Die Teile hat der Koch selbst bestimmt, nicht der Plan. `liste`: die genannten Teile. Was beim
+ * Bereitstellen daraus wird, wenn heute nichts fällig ist oder das Gericht über Tage geht, sagt `bereitAuswahl` (bereit.js).
  */
 export function kochAuswahl(r, liste) {
   const genannt = liste ? ausListe(r, liste) : [];
   const laufend = aktiverVorgang(r)?.bausteine || [];
   const ausgesucht = genannt.length + laufend.length > 0;
   const gewollt = ausgesucht ? r.bausteine.filter((b) => laufend.includes(b) || (genannt.includes(b) && !wartenderTeil(r, b))) : faelligHeute(r);
-  return {
-    bausteine: gewollt, genannt: genannt.length > 0, liste: genannt, ausgesucht, naechster: gewollt.length || genannt.length ? null : naechsterTag(r)
-  };
+  return { bausteine: gewollt, genannt: genannt.length > 0, liste: genannt, ausgesucht };
 }
 
 /**

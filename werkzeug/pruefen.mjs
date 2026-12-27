@@ -12,6 +12,8 @@ import { ohneKlammern } from './klammern.mjs';
 import { setzeKuerzel, setzeFarben } from './teilangaben.mjs';
 import { pruefeFormat7, zaehlung, zeile, istHinweis, UMRECHNUNG } from './format7.mjs';
 
+const { rezeptZeiten } = await import('../app/js/modell/tagesrechnung.js');
+
 export const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const KATEGORIEN = ['Vorspeise', 'Hauptspeise', 'Dessert', 'Backen', 'Beilage', 'Soßen', 'Fonds'];
@@ -115,8 +117,9 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
     f(`Kategorie „${r.kategorie}" ist unbekannt (erlaubt: ${KATEGORIEN.join(', ')}).`);
   }
   if (!istZahl(r.portionen) || r.portionen <= 0) f('„portionen" muss eine Zahl größer 0 sein.');
-  if (!istObjekt(r.zeiten) || !['arbeit', 'gesamt', 'amTag'].every((k) => istZahl(r.zeiten[k]) && r.zeiten[k] >= 0)) {
-    f('„zeiten" braucht die Zahlen arbeit, gesamt und amTag (Minuten).');
+  // `gesamt` und `amTag` errechnet der Bau aus den Schritten; eingetragen dienen sie nur noch zum Vergleich (zeitHinweise).
+  if (!istObjekt(r.zeiten) || !istZahl(r.zeiten.arbeit) || ['arbeit', 'gesamt', 'amTag'].some((k) => r.zeiten[k] !== undefined && !(istZahl(r.zeiten[k]) && r.zeiten[k] >= 0))) {
+    f('„zeiten" braucht die Zahl arbeit (Minuten); gesamt und amTag dürfen fehlen.');
   }
   for (const feld of ['merkmale', 'notizen', 'geraete']) {
     if (!istTextliste(r[feld])) f(`„${feld}" muss eine Liste von Texten sein.`);
@@ -262,6 +265,19 @@ export function melde({ fehler, warnungen, rezepte }) {
   console.log(`Prüfung: ${rezepte.length} Rezepte, ${fehler.length} Fehler, ${warnungen.length} Warnungen.`);
 }
 
+const weitAb = (a, b) => Math.abs(a - b) > Math.max(30, 0.3 * Math.min(a, b));
+/** Wo die errechneten Zeiten weit von den eingetragenen abliegen, stimmt oft ein Timer, `frei` oder `arbeit` nicht. Nur Hinweise. */
+export function zeitHinweise(r) {
+  const errechnet = rezeptZeiten(r);
+  const melde = (teil, feld, text) => ({ regel: 'zeiten', rezept: r.id, teil, schritt: null, feld, text });
+  return [
+    ...['gesamt', 'amTag'].filter((k) => istZahl(r.zeiten[k]) && weitAb(r.zeiten[k], errechnet[k]))
+      .map((k) => melde(null, `zeiten.${k}`, `${r.zeiten[k]} Min. eingetragen, die Schritte ergeben ${errechnet[k]}`)),
+    ...r.bausteine.map((b) => ({ b, dabei: b.schritte.filter((s) => s.timer && !s.frei).reduce((n, s) => n + s.timer, 0) })).filter(({ b, dabei }) => istZahl(b.arbeit) && dabei > b.arbeit + 15)
+      .map(({ b, dabei }) => melde(b.id, 'arbeit', `${b.arbeit} Min., allein die Timer mit Dabeibleiben ergeben ${dabei}`))
+  ];
+}
+
 /**
  * Alle Regeln, wie sie für den Bau und den Aufruf gelten: `pruefe` und, wenn die Dateien an sich stimmen, das Rezeptformat aus
  * format7.mjs. Dessen Verstöße stehen in `fehler`; `hinweise` nennt, was nur der Blick ins Rezept entscheidet.
@@ -271,6 +287,7 @@ export function pruefeAlles(wurzel = WURZEL, nur = null) {
   if (ergebnis.fehler.length) return { ...ergebnis, meldungen: [], hinweise: [] };
   // Fehlt die Datei, meldet das die Regel „umrechnung".
   const meldungen = pruefeFormat7(ergebnis.rezepte, liesJson(join(wurzel, UMRECHNUNG), UMRECHNUNG, []), !!nur);
+  meldungen.push(...ergebnis.rezepte.flatMap(zeitHinweise));
   return {
     ...ergebnis, meldungen, fehler: meldungen.filter((m) => !istHinweis(m)).map(zeile), hinweise: meldungen.filter(istHinweis).map(zeile)
   };

@@ -107,6 +107,31 @@ function fuehreFokus(fokus, gewechselt) {
 /** Was den Fokus hat: { aktion, key, id }. */
 const fokusVon = (aktiv) => ({ aktion: aktiv.dataset.aktion, key: aktiv.dataset.key, id: aktiv.id });
 
+/**
+ * Den Inhalt der Seite erneuern. Ein Textfeld, in dem gerade geschrieben wird, bleibt dasselbe Element: Neu gebaut verlöre es
+ * die Schreibmarke und am iPhone die Tastatur. Ersetzt wird dann alles drumherum, Ebene für Ebene bis zum Feld.
+ */
+function setzeInhalt(ziel, html) {
+  const feld = document.activeElement;
+  if (!feld?.matches('textarea[id]') || !ziel.contains(feld)) { ziel.innerHTML = html; return; }
+  const neu = ziel.cloneNode(false);
+  neu.innerHTML = html;
+  const nachfolger = neu.querySelector(`#${CSS.escape(feld.id)}`);
+  const weg = (von, bis) => { const liste = []; for (let x = von; x !== bis; x = x.parentElement) liste.unshift(x); return liste; };
+  const [alte, neue] = nachfolger ? [weg(feld, ziel), weg(nachfolger, neu)] : [[], []];
+  if (!nachfolger || alte.length !== neue.length) { ziel.innerHTML = html; return; }
+  alte.forEach((alt, i) => {
+    const vorher = [];
+    const nachher = [];
+    for (let x = neue[i].previousSibling; x; x = x.previousSibling) vorher.unshift(x);
+    for (let x = neue[i].nextSibling; x; x = x.nextSibling) nachher.push(x);
+    while (alt.previousSibling) alt.previousSibling.remove();
+    while (alt.nextSibling) alt.nextSibling.remove();
+    alt.before(...vorher);
+    alt.after(...nachher);
+  });
+}
+
 function male() {
   const [neu, werte, statt, meldung] = finde(location.hash);
   if (statt) berichtige(statt);
@@ -124,7 +149,7 @@ function male() {
   bild = neu.zeichne(...werte);
   pruefeNamen(neu.aktionen, bild.aktionen);
   document.body.dataset.ansicht = neu.vollbild ? 'vollbild' : 'seite';
-  el('ansicht').innerHTML = bild.html;
+  setzeInhalt(el('ansicht'), bild.html);
   el('blatt').innerHTML = globalesBlatt()?.() ?? (bild.blatt || '');
   // Erst die untere Zone, dann rollen: sie bestimmt, wie weit die Seite reicht.
   nachlaeufer.forEach((tun) => tun(bild, meldung));

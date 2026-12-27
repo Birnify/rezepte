@@ -20,6 +20,7 @@ const FENSTER = [
   { name: 'iPhone Safari', breite: 390, hoehe: 664, unten: 22, streng: 1 },
   { name: 'klein installiert', breite: 375, hoehe: 647, unten: 22, streng: 1 },
   { name: 'klein Safari', breite: 375, hoehe: 553, unten: 22, streng: 0 },
+  { name: 'schmal', breite: 320, hoehe: 568, unten: 22, streng: 0 },
   { name: 'quer', breite: 844, hoehe: 390, niedrig: true },
   { name: 'quer klein', breite: 667, hoehe: 375, niedrig: true },
   { name: 'Zoom 200 %', breite: 195, hoehe: 422, niedrig: true }
@@ -36,7 +37,8 @@ const FAELLE = [
   { name: 'Ton-Zeile', ton: 'aus' },
   { name: 'vollster Fall mit roter Ton-Zeile', ton: 'um', aktion: true, voll: true, rueckgaengig: true },
   { name: 'Restzeit wird nach dem Zeichnen länger', nachher: true, zeile: true },
-  { name: 'Ofen-Schritte mit Warnung, Vorheizen als Abkühl-Karte', ofen: true, zeile: true }
+  { name: 'Ofen-Schritte mit Warnung, Vorheizen als Abkühl-Karte', ofen: true, zeile: true },
+  { name: 'andere Portionszahl', portionen: 14, zeile: true }
 ];
 
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json' };

@@ -1,6 +1,6 @@
 // Wiederverwendbare HTML-Bausteine ohne Fachlogik.
 import { esc, kleinesFoto, tagKurz, wochentag, alsDatum } from '../helfer.js';
-import { haken, pfeilRechts } from './icons.js';
+import { haken, pfeilRechts, warnung } from './icons.js';
 
 const geladen = new Set(); // diese Adressen hat der Browser schon gezeigt
 const fehlend = new Map(); // Adresse → wann sie zuletzt nicht lud
@@ -70,10 +70,10 @@ export const pfeil = `<span class="pfeil">${pfeilRechts}</span>`;
 const kaestchen = (aktion, key, an, zusatz = '') =>
   `<input type="checkbox" class="cb" data-aktion="${aktion}" data-key="${esc(key)}"${an ? ' checked' : ''}${zusatz}>`;
 
-/** Kästchen rechts in Zeilen, die selbst woandershin führen; `gross`: 64 px Trefferfläche. */
-export const hakenKnopf = ({ aktion, key, an, label, gross }) => `<label class="haken-knopf${gross ? ' gross' : ''}">
+/** Runder Haken rechts in Zeilen, die selbst woandershin führen; 64 px Trefferfläche. */
+export const hakenKnopf = ({ aktion, key, an, label }) => `<label class="haken-knopf">
   ${kaestchen(aktion, key, an, ` aria-label="${esc(label)}"`)}
-  <span class="box" aria-hidden="true">${haken}</span></label>`;
+  <span class="box kreis" aria-hidden="true">${haken}</span></label>`;
 
 /** Zeile mit Häkchen. */
 export function hakenZeile({ aktion, key, an, name, unter, rechts }) {
@@ -123,11 +123,14 @@ export function zutatZeile({ name, menge, vorbereitung }) {
     + `<span class="menge">${esc(menge)}</span></div>`;
 }
 
-/** Ein Tag in Wochenleiste oder Datumsauswahl. */
-export function tagKnopf(iso, an, aktion, inhalt = '') {
-  return `<button type="button" class="tag" data-aktion="${aktion}" data-key="${iso}" aria-pressed="${an}" aria-label="${tagKurz(iso)}">
+/** Ein Tag in der Wochenleiste; `dazu`: was der Bildschirmleser außer dem Datum sagt. */
+export function tagKnopf(iso, an, aktion, inhalt = '', dazu = '') {
+  return `<button type="button" class="tag" data-aktion="${aktion}" data-key="${iso}" aria-pressed="${an}" aria-label="${[tagKurz(iso), dazu].filter(Boolean).join(', ')}">
   <span class="klein">${wochentag(iso)}</span><b>${alsDatum(iso).getDate()}</b>${inhalt}</button>`;
 }
+
+/** Warnung mit Symbol, der Grund darunter: { text, grund }. */
+export const warnFlaeche = ({ text, grund }) => `<div class="planwarnung">${warnung}<div><b>${esc(text)}</b>${grund ? `<span>${esc(grund)}</span>` : ''}</div></div>`;
 
 /**
  * Platz für Ablaufzeile und Meldung in jedem modalen Blatt; gefüllt wird er von teile/unterezeile.js und hinweis.js. Ein
@@ -138,7 +141,7 @@ export const blattlage = '<div class="blattlage"><div data-ablauf></div><div dat
 /** Blatt von unten; ein Tipp daneben löst die Aktion `blattZu` aus. */
 export const bogen = (name, inhalt, klasse = 'bogen') => `<div class="abdeckung" data-aktion="blattZu"></div>
   <div class="${klasse}" role="dialog" aria-modal="true" aria-label="${esc(name)}" tabindex="-1">`
-  + `${klasse === 'bogen' ? '<span class="griff" aria-hidden="true"></span>' : ''}${inhalt.includes(blattlage) ? '' : blattlage}${inhalt}</div>`;
+  + `${klasse.startsWith('bogen') ? '<span class="griff" aria-hidden="true"></span>' : ''}${inhalt.includes(blattlage) ? '' : blattlage}${inhalt}</div>`;
 
 /** Derselbe Hinweis in Plan und Einkauf. */
 export const LEERER_PLAN = 'Noch nichts geplant. Öffne ein Rezept und tippe auf „Einplanen".';

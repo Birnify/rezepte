@@ -495,7 +495,7 @@ test('Zwei Kochen stellen sich den Ofen nicht endlos gegenseitig um: Wer vorgehe
   const a = kunst('creme', { c: [warte(40), { ...OHNE, waehrend: 'c/s01' }, hand, backe(130, 30), hand] });
   const b = kunst('gemuese', { g: [heize(200, 'Umluft'), backe(200, 15, 'Umluft'), hand] }, { dazu: true });
   a.weiter(0); a.weiter(1);
-  assert.equal(b.bild(2).pause.weiterUm, um(31));
+  assert.equal(b.bild(2).pause.weiterUm, um(32), 'die 30 Minuten Garzeit, die dort noch kommen');
   assert.equal(b.bild(30).karte, null);
   assert.ok(b.bild(31).karte.warnung, 'dort tut sich nichts: frei, mit Warnung');
   assert.ok(abwechselnd(a, b, 2) <= 3);
@@ -529,6 +529,50 @@ test('Zwei Garzeiten, dazwischen stellt nebenan jemand um: Auch das zweite Vorhe
   a.weiter(32); // noch einmal vorheizen, bis Minute 47
   assert.equal(b.bild(33).pause.weiterUm, um(57), 'der zweite Vorheiz-Timer und die 10 Minuten danach');
   assert.ok(abwechselnd(a, b, 33) <= 6);
+});
+
+test('Neu vorgeheizt, während vom Garen danach noch ein abgelaufener Timer liegt: Es zählt das neue Vorheizen', () => {
+  const zwei = (grad) => [heize(grad), backe(grad, 20), backe(grad, 30), hand];
+  const a = kunst('demi', { d: zwei(220) });
+  a.weiter(0); a.weiter(15); a.weiter(15); // die erste Garzeit läuft bis Minute 35
+  const b = kunst('lasagne', { l: zwei(180) }, { dazu: true });
+  b.tu('schonWeiter', 200); b.weiter(200); // drei Stunden später stellt nebenan jemand um
+  assert.equal(a.jetzt(260), 'pause');
+  a.tu('schonWeiter', 260);
+  assert.equal(a.jetzt(260), 'd1', 'das Vorheizen ist wieder offen');
+  a.weiter(260);
+  assert.equal(z.timer.find((x) => x.id === 'demi/d/s01').ende, um(275));
+  assert.ok(z.timer.some((x) => x.id === 'demi/d/s02' && x.ende < um(260)), 'der alte Timer liegt noch da');
+  const { zeilen } = a.bild(261).ablauf.ofen;
+  assert.deepEqual([zeilen[0].was, zeilen[0].timer.id], ['heizt vor', 'demi/d/s01'], 'nicht „abgelaufen"');
+  assert.ok(b.bild(261).pause, 'der Ofen ist nicht frei');
+});
+
+test('Zwei Gerichte mit liegen gelassenen Ofen-Timern öffnen sich das Vorheizen nicht endlos gegenseitig', () => {
+  const zwei = (grad) => [heize(grad), backe(grad, 20), backe(grad, 30), hand];
+  const a = kunst('demi', { d: zwei(220) });
+  a.weiter(0); a.weiter(15); a.weiter(15);
+  const b = kunst('baeckchen', { k: zwei(150) }, { dazu: true });
+  b.tu('schonWeiter', 200); b.weiter(200); b.weiter(215); b.weiter(215);
+  let geheizt = 0;
+  const zaehle = (k) => { const { weiter } = k; k.weiter = (m) => { geheizt += /1$/.test(k.jetzt(m)) ? 1 : 0; return weiter(m); }; };
+  [a, b].forEach(zaehle);
+  assert.ok(abwechselnd(a, b, 300) <= 6);
+  assert.equal(geheizt, 2, 'jeder noch einmal, keines wird umsonst angefangen');
+});
+
+test('Folgen im anderen Kochen noch Ofen-Schritte, nennt die Pause nur deren Ende, nicht das des laufenden Timers', () => {
+  const a = kunst('kuchen', { k: [heize(175), backe(175, 45), hand, backe(175, 75), hand] });
+  a.weiter(0); a.weiter(15); a.weiter(15); // bis Minute 60, danach noch 75 Minuten
+  const b = kunst('gans', { keulen: [heize(90), backe(90, 180), hand] }, { dazu: true });
+  for (const m of [16, 59, 70]) {
+    const { pause } = b.bild(m);
+    const [, weiter] = /gegen \*\*(\d+:\d\d)\*\*/.exec(pause.satz);
+    const [, bis] = /bis ca\. (\d+:\d\d)/.exec(pause.ofen.text);
+    assert.equal(weiter, bis, `Minute ${m}`);
+  }
+  assert.match(b.bild(16).pause.satz, /14:15/, 'der laufende Timer und die 75 Minuten danach');
+  assert.ok(b.bild(91).karte.warnung, '30 Minuten nach dem Ablauf ist dort niemand mehr: frei, mit Warnung');
 });
 
 test('Endet ein Teil im Ofen und ist der inzwischen verstellt, geht das Nachsehen trotzdem', () => {

@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { speicher, mitIds } from './umgebung.mjs';
 
-const { daten, hakeAb, erledigt } = await import('../js/modell/rezepte.js');
+const { daten, hakeAb, erledigt, arbeitVon } = await import('../js/modell/rezepte.js');
 const { z, speichern, neuLesen } = await import('../js/modell/stand.js');
 const plan = await import('../js/modell/plan.js');
 const k = await import('../js/modell/kochen.js');
@@ -20,7 +20,7 @@ const l = await import('../js/modell/lebenslauf.js');
 const a = await import('../js/modell/abschluss.js');
 const { vorgangsZustand, laufAngabe } = await import('../js/modell/laufend.js');
 const { teileZurWahl, losText } = await import('../js/modell/bereit.js');
-const { posten, postenAmTag, tagesListe, naechstes } = await import('../js/modell/tagesplan.js');
+const { posten, postenAmTag, zuTun } = await import('../js/modell/tagesplan.js');
 const { heute } = await import('../js/helfer.js');
 
 const MIN = 60000;
@@ -171,14 +171,14 @@ test('Ein wartender Teil ist nie vorgewählt, nicht überfällig, ohne Minuten; 
   assert.deepEqual([zeile.vorgewaehlt, zeile.wartet.timer.id, zeile.wartet.fertig], [false, 'lauf/oel/s02', true]);
   const p = posten().find((x) => x.b === oel);
   assert.deepEqual([p.wartet, p.fertig], [true, false]);
-  assert.equal(tagesListe(posten(), heute()).minuten, 20, 'nur Teig und Teller');
+  assert.equal(postenAmTag(posten(), heute()).filter(zuTun).reduce((n, x) => n + arbeitVon(x.b), 0), 20, 'nur Teig und Teller');
   const [gestern] = postenAmTag([{ ...p, tag: '2000-01-01' }], heute());
   assert.ok(!gestern?.alt);
   assert.deepEqual(f.zeigeTimer('lauf/oel/s02', null, um(1)), { wartend: 'lauf' });
   assert.deepEqual(z.kochen, {});
   hakeAb(r, 'teig', true);
   hakeAb(r, 'teller', true);
-  assert.equal(naechstes(plan.planEintrag(r), r), 'wartet noch: OEL');
+  assert.deepEqual(postenAmTag(posten(), heute()).filter((x) => !x.fertig).map((x) => [x.b.id, zuTun(x)]), [['oel', false]]);
 });
 
 test('Wartender Teil in Worten, vor und nach dem Ablauf', () => {

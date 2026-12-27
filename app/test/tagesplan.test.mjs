@@ -7,7 +7,7 @@ const { daten, hakeAb } = await import('../js/modell/rezepte.js');
 const plan = await import('../js/modell/plan.js');
 const m = await import('../js/modell/tagesplan.js');
 const { einkaufsAuftrag, gebrauchtAb } = await import('../js/modell/einkaufsauftrag.js');
-const { heute, tagPlus, tagMinus, tagKurz } = await import('../js/helfer.js');
+const { heute, tagPlus, tagMinus } = await import('../js/helfer.js');
 
 daten.rezepte = ['a', 'b'].map(probeRezept);
 const [a, b] = daten.rezepte;
@@ -26,16 +26,16 @@ test('postenAmTag: heute stehen offene, überfällige davor', () => {
   assert.equal(m.tagOderHeute(am(3)), am(3));
 });
 
-test('naechstes: alles am Tag, heute, morgen, später, überfällig, erledigt', () => {
-  const wann = (datum, tage = {}) => m.naechstes({ datum, tage }, a);
-  assert.equal(wann(am(3)), 'heute: Jus');
-  assert.equal(wann(am(4)), 'morgen: Jus');
-  assert.equal(wann(am(9)), `${tagKurz(am(6))}: Jus`);
-  assert.equal(wann(am(9), { jus: am(-1) }), 'überfällig: Jus');
-  assert.equal(wann(am(9), { jus: am(9), teig: am(9) }), 'alles am Tag');
-  [jus, teig, teller].forEach((x) => hakeAb(a, x.id, true));
-  assert.equal(wann(am(9)), 'alles erledigt');
-  [jus, teig, teller].forEach((x) => hakeAb(a, x.id, false));
+test('nachGericht: das nächste Essen zuerst, Erledigtes am Ende seines Gerichts', () => {
+  plan.setzeTermin(['a'], am(3), '19:00');
+  plan.setzeTermin(['b'], am(1), '19:00');
+  hakeAb(a, 'jus', true);
+  const gruppen = m.nachGericht(m.posten());
+  assert.deepEqual(gruppen.map((g) => [g.r.id, g.posten.map((p) => p.b.id)]), [['b', ['jus', 'teig', 'teller']], ['a', ['teig', 'teller', 'jus']]]);
+  assert.deepEqual(m.teileNachTag(a, null).map((x) => x.id), ['teig', 'teller', 'jus']);
+  hakeAb(a, 'jus', false);
+  plan.ausDemPlan('a');
+  plan.ausDemPlan('b');
 });
 
 test('moeglicheTage: ab Haltbarkeit, nie vor heute, nach dem Essen nur der Esstag', () => {
@@ -45,23 +45,16 @@ test('moeglicheTage: ab Haltbarkeit, nie vor heute, nach dem Essen nur der Essta
   assert.deepEqual(m.moeglicheTage({ datum: am(-2) }, jus), [am(-2)]);
 });
 
-test('vorbereitungsTage: ohne Esstag und Vergangenes, je Tag einmal', () => {
-  assert.deepEqual(m.vorbereitungsTage(['a', 'b'], am(10)), [am(7), am(9)]);
-  assert.deepEqual(m.vorbereitungsTage(['a'], am(1)), [am(0)]);
-  assert.deepEqual(m.vorbereitungsTage(['a'], am(0)), []);
-});
-
 test('Tagesliste, Markierung, Gliederung und Tageswahl', () => {
   plan.setzeTermin(['a'], am(3), '19:00');
   plan.inDenPlan('b');
   const alle = m.posten();
-  assert.equal(m.tagesListe(alle, heute()).minuten, 5);
   const { datiert, offen, tage } = m.planGliederung();
   assert.deepEqual(offen.map((e) => e.rezept), ['b']);
   assert.deepEqual(tage.map((t) => [t.datum, t.zeit, t.gerichte.length]), [[am(3), '19:00', 1]]);
-  assert.equal(m.tagArt(am(3), alle, datiert), 'essen');
-  assert.equal(m.tagArt(heute(), alle, datiert), 'vorab');
-  assert.equal(m.tagArt(am(1), alle, datiert), null);
+  assert.deepEqual(m.tagArt(am(3), alle, datiert), { essen: true, vorab: false });
+  assert.deepEqual(m.tagArt(heute(), alle, datiert), { essen: false, vorab: true });
+  assert.deepEqual(m.tagArt(am(1), alle, datiert), { essen: false, vorab: false });
   assert.deepEqual(m.fortschritt(a), { fertig: 0, von: 3 });
   assert.deepEqual(m.teileNachTag(a, null).map((x) => x.id), ['jus', 'teig', 'teller']);
   const wahl = m.tagesWahl(a, teig);

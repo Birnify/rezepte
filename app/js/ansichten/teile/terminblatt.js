@@ -1,12 +1,13 @@
 // Blatt „Termin": Datum und Uhrzeit für ein oder mehrere Gerichte, bei einem auch, für wie viele.
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../../kern/blatt.js';
-import { esc, tagKurz, vierzehnTage, kurz, portionenText } from '../../helfer.js';
+import { esc, tagDatum, tageAbHeute, heute, tagPlus, alsDatum, wochentag, kurz, portionenText } from '../../helfer.js';
 import { rezept, portionen } from '../../modell/rezepte.js';
 import { portionenWahl } from '../../modell/portionen.js';
 import { setzeTermin, terminText, terminVorgabe } from '../../modell/plan.js';
-import { vorbereitungsTage } from '../../modell/tagesplan.js';
+import { terminProbe } from '../../modell/tagesrechnung.js';
 import { STANDARD_ZEIT } from '../../modell/stand.js';
-import { tagKnopf, hakenZeile, bogen } from '../../ui/bausteine.js';
+import { hakenZeile, warnFlaeche, bogen, blattlage } from '../../ui/bausteine.js';
+import { kreuz, zeilenSymbol } from '../../ui/icons.js';
 import { vergissRollstand } from '../../ui/rollstand.js';
 import { bitteUmDauerspeicher } from '../../dienste/dauerspeicher.js';
 import { ladeGeplanteFotos } from '../../dienste/fotos.js';
@@ -20,11 +21,47 @@ export function oeffneTermin(ids, mitListe, vorgabe) {
   vergissRollstand('reihe', 'bogen');
 }
 
-function vorbereitungsSatz(blatt) {
-  const namen = vorbereitungsTage(blatt.an, blatt.datum).map(tagKurz);
-  if (!namen.length) return '';
-  const text = namen.length === 1 ? namen[0] : `${namen.slice(0, -1).join(', ')} und ${namen.at(-1)}`;
-  return `<p class="neben">Die Vorbereitung verteilt sich als Vorschlag auf ${text} Jeden Teil kannst du danach verschieben.</p>`;
+const aufzaehlung = (namen) => (namen.length < 2 ? namen.join('') : `${namen.slice(0, -1).join(', ')} und ${namen.at(-1)}`);
+
+/** Worauf sich die Vorbereitung verteilt, und ob der Termin so zu halten ist. */
+function folgen(blatt) {
+  const { tage, warnung } = terminProbe([...blatt.an], blatt.datum, blatt.zeit || STANDARD_ZEIT);
+  const satz = tage.length ? `<p class="neben">Am ${tagDatum(blatt.datum)} Die Vorbereitung verteilt sich auf ${aufzaehlung(tage.map(tagDatum))} Jeden Teil kannst du danach verschieben.</p>` : '';
+  return `${satz}${warnung ? `${warnFlaeche(warnung)}<p class="neben">Setzen geht trotzdem. Der Plan zeigt dann dieselbe Warnung.</p>` : ''}`;
+}
+/** Die gewählte Marke in der Tagesreihe, ohne neu zu zeichnen (siehe `zeigeFolgen`). */
+function zeigeTag({ datum }) {
+  const tage = [...document.querySelectorAll('.tagreihe button')];
+  tage.forEach((el) => el.setAttribute('aria-pressed', el.dataset.key === datum));
+  const anders = !tage.some((el) => el.dataset.key === datum);
+  const feld = document.querySelector('.anders .tag');
+  feld.classList.toggle('gewaehlt', anders);
+  feld.querySelector('b').textContent = anders ? tagDatum(datum) : 'Anderes Datum';
+}
+/** Nur dieser Teil des Blatts: Neu gezeichnet verlören Uhrzeit und Datum am iPhone ihr Rad. */
+function zeigeFolgen() {
+  const el = document.getElementById('terminfolgen');
+  if (el) el.innerHTML = folgen(offenesBlatt());
+}
+
+const WOCHEN = 8;
+const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+/** „27." in den nächsten sieben Tagen, danach und in einem anderen Monat „2.1." */
+function tagWort(iso) {
+  const nah = iso < tagPlus(heute(), 7) && iso.slice(0, 7) === heute().slice(0, 7);
+  const d = alsDatum(iso);
+  return nah ? `${d.getDate()}.` : `${d.getDate()}.${d.getMonth() + 1}.`;
+}
+
+function tagesReihe({ datum }) {
+  const tage = tageAbHeute(WOCHEN * 7);
+  const zellen = tage.map((iso, i) => `<div class="terminzelle"><span class="monat">${!i || alsDatum(iso).getDate() === 1 ? MONATE[alsDatum(iso).getMonth()] : ''}</span>`
+    + `<button type="button" class="tag" data-aktion="blattDatum" data-key="${iso}" aria-pressed="${iso === datum}" aria-label="${tagDatum(iso)}">`
+    + `<span class="klein">${i ? wochentag(iso) : 'Heute'}</span><b>${tagWort(iso)}</b></button></div>`);
+  const anders = !tage.includes(datum);
+  return `<div class="tagreihe" role="group" aria-label="Tag">${zellen.join('')}<div class="terminzelle anders"><span class="monat"></span>`
+    + `<label class="tag${anders ? ' gewaehlt' : ''}">${zeilenSymbol('plan')}<b>${anders ? tagDatum(datum) : 'Anderes Datum'}</b>`
+    + `<input type="date" data-eingabe="datum" min="${heute()}" value="${anders ? datum : ''}" aria-label="Anderes Datum"></label></div></div>`;
 }
 
 function gerichtListe(blatt) {
@@ -41,16 +78,18 @@ const wahl = ({ ids, zahl }) => portionenWahl(rezept(ids[0]), { n: zahl });
 export function terminBlatt() {
   const blatt = offenesBlatt();
   if (blatt?.art !== 'termin') return '';
-  const tage = vierzehnTage().map((iso) => tagKnopf(iso, iso === blatt.datum, 'blattDatum'));
-  return bogen('Termin', `<h2>Termin</h2>
-    <div class="tagreihe">${tage.join('')}</div>
+  const titel = blatt.ids.length > 1 ? 'Gemeinsamer Termin' : 'Termin';
+  const neben = [blatt.imPlan && ['herausnehmen', 'Aus dem Plan nehmen'], blatt.entfernbar && ['terminWeg', 'Ohne Termin']].filter(Boolean)
+    .map(([aktion, text]) => `<button type="button" class="umriss" data-aktion="${aktion}">${text}</button>`);
+  return bogen(titel, `<div class="blattkopf"><h2>${titel}</h2><button type="button" class="rund" data-aktion="blattZu" aria-label="Schließen">${kreuz}</button></div>
+    ${blattlage}
+    ${tagesReihe(blatt)}
     <div class="karte"><label class="zeile uhrzeit"><span class="zeile-text">Essen um</span><input type="time" data-eingabe="zeit" value="${esc(blatt.zeit)}"></label>
       ${blatt.zahl == null ? '' : portionenRegler(wahl(blatt), 'blattPortion', 'Für wie viele?')}</div>
     ${blatt.mitListe ? gerichtListe(blatt) : ''}
-    ${vorbereitungsSatz(blatt)}
-    <button type="button" class="gross-knopf" data-aktion="terminSetzen">Termin setzen</button>
-    ${blatt.entfernbar ? '<button type="button" class="text-knopf" data-aktion="terminWeg">Termin entfernen</button>' : ''}
-    ${blatt.imPlan ? '<button type="button" class="text-knopf" data-aktion="herausnehmen">Aus dem Plan nehmen</button>' : ''}`);
+    <div id="terminfolgen" role="status">${folgen(blatt)}</div>
+    ${neben.length ? `<div class="terminneben">${neben.join('')}</div>` : ''}
+    <button type="button" class="umriss haupt" data-aktion="terminSetzen">${blatt.entfernbar ? 'Termin ändern' : 'Termin setzen'}</button>`, 'bogen terminblatt');
 }
 
 function herausnehmenHier() {
@@ -66,7 +105,8 @@ export const blattAktionen = ({ herausnehmen = herausnehmenHier } = {}) => ({
   blattPortion: (el) => {
     const blatt = offenesBlatt();
     const { weniger, mehr } = wahl(blatt);
-    blatt.zahl = (el.dataset.key === '1' ? mehr : weniger) ?? blatt.zahl;
+    const neu = el.dataset.key === '1' ? mehr : weniger;
+    if (neu != null) Object.assign(blatt, { zahl: neu, gestellt: true });
     return true;
   },
   blattGericht: (el) => {
@@ -77,7 +117,7 @@ export const blattAktionen = ({ herausnehmen = herausnehmenHier } = {}) => ({
   terminSetzen: () => {
     const blatt = offenesBlatt();
     if (!blatt.an.size) { hinweis('Nichts ausgewählt.'); return false; }
-    const { umgelegt, zahl, rueckgaengig } = setzeTermin([...blatt.an], blatt.datum, blatt.zeit || STANDARD_ZEIT, blatt.zahl);
+    const { umgelegt, zahl, rueckgaengig } = setzeTermin([...blatt.an], blatt.datum, blatt.zeit || STANDARD_ZEIT, blatt.gestellt ? blatt.zahl : null);
     bitteUmDauerspeicher();
     ladeGeplanteFotos();
     schliesseBlatt();
@@ -85,11 +125,22 @@ export const blattAktionen = ({ herausnehmen = herausnehmenHier } = {}) => ({
     return true;
   },
   terminWeg: () => {
-    setzeTermin(offenesBlatt().ids, null);
+    const { ids } = offenesBlatt();
+    const { rueckgaengig } = setzeTermin(ids, null);
     schliesseBlatt();
+    mitRueckgaengig(`${kurz(rezept(ids[0]))} ist wieder ohne Termin`, rueckgaengig);
     return true;
   },
   herausnehmen
 });
 
-export const blattEingaben = { zeit: (el) => { if (offenesBlatt()) offenesBlatt().zeit = el.value; } };
+export const blattEingaben = {
+  zeit: (el) => { if (offenesBlatt()) { offenesBlatt().zeit = el.value; zeigeFolgen(); } },
+  datum: (el) => {
+    const blatt = offenesBlatt();
+    if (!blatt || !el.value || el.value < heute()) return;
+    blatt.datum = el.value;
+    zeigeTag(blatt);
+    zeigeFolgen();
+  }
+};

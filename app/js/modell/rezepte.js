@@ -1,5 +1,5 @@
 // Rezeptdaten und das, was je Rezept auf diesem Gerät eingestellt oder abgehakt ist.
-import { anzahl, kurz, portionenText } from '../helfer.js';
+import { anzahl, kurz } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { trefferRang } from './suche.js';
 
@@ -31,7 +31,6 @@ const MAL = { 2: 'verdoppelt', 3: 'verdreifacht' };
 /** Weicht die Zahl von der des Rezepts ab? Dann steht sie überall, wo Mengen stehen. */
 export const andereZahl = (r) => portionen(r) !== r.portionen;
 /** „für 6 Portionen" bei anderer Zahl, sonst leer. */
-export const portionenHinweis = (r) => (andereZahl(r) ? `für ${portionenText(portionen(r))}` : '');
 
 /** Der Satz am Portionsregler, wenn das Rezept in Ansätzen rechnet, sonst leer: was die nächste Portion auslöst oder gerade gilt. */
 export function ansatzHinweis(r, zahl = portionen(r)) {
@@ -49,9 +48,13 @@ export function naechstePortionen(r, richtung, n = portionen(r)) {
   const stufen = backstufen(r);
   return stufen[Math.min(stufen.length - 1, Math.max(0, stufen.indexOf(n) + richtung))];
 }
-/** Gilt für alle Teile, für Plan, Einkauf und Kochen. Der Regler geht über portionen.js. */
+/**
+ * Gilt für alle Teile, für Plan, Einkauf und Kochen. Der Regler geht über portionen.js. Neu gestellt gehört die Zahl nicht mehr
+ * zu dem Durchgang, der den Plan verlassen hat (`auslaufend`): Sein Ende nimmt sie nicht mit.
+ */
 export function setzePortionen(r, n) {
   z.portionen[r.id] = n;
+  delete z.auslaufend[r.id];
   speichern();
 }
 

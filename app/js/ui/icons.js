@@ -20,6 +20,7 @@ const AKTIONEN = {
   rueckgaengig: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',
   runter: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   fertig: '<path d="M5 12l5 5 9-10"/>',
+  wegwerfen: '<path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12a1.5 1.5 0 001.5 1.4h5.4a1.5 1.5 0 001.5-1.4L17 7M10.3 11v5.5M13.7 11v5.5"/>',
   timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
   geplant: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M8.5 15l2.5 2.5 4.5-4.5"/>',
   uebertragen: '<path d="M7 8h11M14.5 4.5L18 8l-3.5 3.5M17 16H6M9.5 12.5L6 16l3.5 3.5"/>',
@@ -33,7 +34,7 @@ const AKTIONEN = {
 };
 
 export const reiterSymbol = (name, aktiv) => svg(24, 24, '0 0 24 24', REITER[name], aktiv ? 2.4 : 1.8);
-export const aktionsSymbol = (name, haupt) => svg(20, 20, '0 0 24 24', AKTIONEN[name], haupt ? 2.2 : 1.8);
+export const aktionsSymbol = (name, haupt) => svg(20, 20, '0 0 24 24', { ...REITER, ...AKTIONEN }[name], haupt ? 2.2 : 1.8);
 /** Am Anfang einer Zeile, auch nur zur Kennzeichnung: 24 px. */
 export const zeilenSymbol = (name) => svg(24, 24, '0 0 24 24', { ...REITER, ...AKTIONEN }[name], 1.8);
 export const warnung = svg(22, 22, '0 0 24 24', '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>', 2);

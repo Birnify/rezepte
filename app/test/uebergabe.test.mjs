@@ -63,6 +63,7 @@ const still = async (tun) => { const { warn } = console; console.warn = () => {}
 
 test('hin und zurück: Plan, Haken, Kochen, Timer und Portionen kommen gleich an, die Endzeiten auf die Millisekunde', async () => {
   const a = await vollesGeraet();
+  a.stand.z.bereit.r['a:zukauf-teig'] = true; // der Haken eines zugekauften Teils
   const { link, code } = await links(a);
   assert.deepEqual([link.ohne, code.ohne], [[], []]);
   const alt = structuredClone(a.stand.z);

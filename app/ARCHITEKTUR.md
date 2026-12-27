@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
+js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, tagesrechnung, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -250,10 +250,21 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - Laufende Zeiten: `[data-rest=Timer-Id]` und `[data-bis=Zeitpunkt]` schreibt `teile/timer.js` alle 500 ms fort.
 - `teile/kochtelefon.js` (Telefon), `kochtafel.js` und `kochablage.js` (Tablet), `kochteile.js` (Gemeinsames),
   `kochblatt.js` (Blatt „Zutaten | Ablauf", alle Geräte).
-- Bereitstellen: `teileZurWahl` (`modell/bereit.js`) schlägt vor, was heute dran ist und wofür alles Gebrauchte (`braucht`) erledigt oder mitgewählt ist; wartet es noch, nennt die Zeile den Grund (`wartetAuf`).
+- Bereitstellen: `bereitAuswahl` (`modell/bereit.js`) sagt, was vorgewählt ist und warum (`fall`: heute, spaeter, alles, ersterTag, gewaehlt). `teileZurWahl` nimmt davon,
+  wofür alles Gebrauchte (`braucht`) erledigt oder mitgewählt ist; wartet es noch, nennt die Zeile den Grund (`wartetAuf`). Was abzuhaken ist, auch ein zugekaufter Teil,
+  liefert `bereitZutaten`: Der Haken einer Zutat hängt an ihrer Stelle, der eines Zukaufs am Teil (`raviolo:zukauf-nudelteig`).
   Ein begonnenes Kochen des Gerichts geht vor (`kochAuswahl`): seine begonnenen Teile sind fest gewählt, und der Knopf
   heißt „Weiterkochen" oder „Dazunehmen und weiterkochen" (`losText`).
   Die Auswahl ist flüchtig; erst „Los geht's" legt den Kochvorgang für diese Teile an.
+
+## Arbeit und Dauer, Warnungen im Plan
+
+- `modell/tagesrechnung.js` rechnet überall mit `vorausberechnung` der Kochfolge: `teilZeit` (je Teil), `tagesRechnung` (je Tag, mit Warnungen), `rezeptZeiten` (Rezeptkopf).
+  „insgesamt" reicht bis zum letzten Handgriff; was danach noch kühlt, steht als `danach` dahinter.
+- `zeiten` in `daten.json` errechnet der Bau (`rezeptZeiten`). `zeiten.gesamt` und `zeiten.amTag` in den Rezepten liest nur noch `pruefen.mjs`, zum Vergleich.
+- `terminProbe` zeigt im Termin-Blatt, was der Termin auslöst, ohne ihn zu setzen; sie legt die Tage mit derselben Funktion wie `setzeTermin` (`probeEintrag`).
+- Feste Annahmen: Ein künftiger Kochtag beginnt um 8:00, ein Vorbereitungstag endet um 22:00, unter 10 Minuten Verspätung wird nicht gewarnt.
+- Ein Teil sieht im Plan und auf der Gerichtseite gleich aus (`ansichten/teile/planteil.js`); die Worte dazu stehen in `teile/zeitangabe.js`.
 
 ## Kochkarte am Telefon
 

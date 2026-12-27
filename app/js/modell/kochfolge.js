@@ -38,7 +38,7 @@ import {
   timerDesTeils, gehoertZu, raeumeVorgaenger, istLangeDauer, istLangerTimer,
   abgelaufen, ablageZeit, restSekunden, uhrText
 } from './timer.js';
-import { hatBegonnen, liegtGeblieben } from './lebenslauf.js';
+import { aktiverVorgang, hatBegonnen, liegtGeblieben, wartenderTeil } from './lebenslauf.js';
 import { istFrei, istGebunden, offener, teilFertig, teilVon, mitKey, gelegtIn } from './kochteil.js';
 import {
   belegungen, belegungVon, belegtBis, alsFremde, heissBis, imWeg, haeltSelbst, gestelltVon, neuZuHeizen, istVorheizen, vertraegt, passeAn, angepasst, verlassen,
@@ -190,13 +190,14 @@ const kopie = (teile, oben = false) => teile.map((t) => {
 
 /**
  * Die Folge ab der aktuellen Karte (`start`: Schritt oder null für die Pause) vorausberechnen:
- * { eintraege: [{ schritt, um, nachsehen, nachPause, uebersprungen, wieder }], ende }. `um`: wann er beginnt. `nachsehen`: Der Schritt ist getan,
- * nur seine Wartezeit am Ende des Teils war noch offen. `wieder`: noch einmal vorheizen, weil ein anderer Teil den Ofen umstellt.
- * Gerechnet wird mit den Timern, bei einer Spanne also mit dem unteren Wert.
+ * { eintraege: [{ schritt, um, bis, wartetBis, nachsehen, nachPause, uebersprungen, wieder }], ende, sperren }. `um`: wann er beginnt, `bis`:
+ * wann der Handgriff getan ist, `wartetBis`: das Ende seiner Wartezeit. `sperren`: [{ schritt, belegt, von, bis }], wo ein Schritt auf
+ * den Ofen warten musste. `nachsehen`: Der Schritt ist getan, nur seine Wartezeit am Ende des Teils war noch offen. `wieder`: noch einmal vorheizen, weil ein anderer Teil den Ofen umstellt.
+ * Gerechnet wird mit den Timern, bei einer Spanne also mit dem unteren Wert; `oben`: mit dem oberen.
  */
-export const vorausberechnung = (teile, start, merk = {}, jetzt = Date.now()) => durchlauf(teile, start, merk, jetzt, false);
+export const vorausberechnung = (teile, start, merk = {}, jetzt = Date.now(), oben = false) => durchlauf(teile, start, merk, jetzt, oben);
 
-/** Das Ende, wenn jede Spanne bis zum oberen Wert dauert. Gezeigt wird es noch nirgends. */
+/** Das Ende, wenn jede Spanne bis zum oberen Wert dauert; gezeigt wird es als „spätestens" (`spaetestensUm`). */
 export function spaetestesEnde(teile, start, merk = {}, jetzt = Date.now()) {
   return Math.max(durchlauf(teile, start, merk, jetzt, false).ende, durchlauf(teile, start, merk, jetzt, true).ende);
 }
@@ -207,6 +208,7 @@ function durchlauf(teile, start, merk, jetzt, oben) {
   let { zuletzt, gestellt } = merk.ofen ?? {};
   const wieder = new Set();
   const eintraege = [];
+  const sperren = new Map();
   let { letzter = null } = merk;
   let um = jetzt;
   let schritt = start;
@@ -215,7 +217,11 @@ function durchlauf(teile, start, merk, jetzt, oben) {
     if (!schritt) {
       const n = naechsterSchritt(sim, { ...merk, letzter, ofen: { ...merk.ofen, gestellt } }, um);
       schritt = n.schritt || n.dann;
-      if (!schritt) return { eintraege, ende: um };
+      if (!schritt) return { eintraege, ende: um, sperren: [...sperren.values()].filter((x) => x.bis != null) };
+      for (const x of n.zurueckgestellt.filter((y) => y.belegt)) {
+        const da = sperren.get(x.schritt.key);
+        if (da) da.belegt = x.belegt; else sperren.set(x.schritt.key, { ...x, von: um, bis: null });
+      }
       nachPause = !n.schritt;
       if (nachPause) um = n.weiterUm;
     }
@@ -224,10 +230,13 @@ function durchlauf(teile, start, merk, jetzt, oben) {
     if (!t.erledigt.has(schritt.key)) schritt = passeAn(schritt, vorher, { zuletzt, gestellt }, um);
     // Übersprungenes desselben Teils gilt mit diesem Schritt als erledigt und steht deshalb davor.
     for (const s of t.schritte) if (s.nr < schritt.nr && !t.erledigt.has(s.key)) eintraege.push({ schritt: s, um, uebersprungen: true });
-    eintraege.push({ schritt, um, nachsehen: t.erledigt.has(schritt.key), nachPause, wieder: wieder.has(schritt.key) });
+    const eintrag = { schritt, um, nachsehen: t.erledigt.has(schritt.key), nachPause, wieder: wieder.has(schritt.key) };
+    eintraege.push(eintrag);
+    if (sperren.has(schritt.key)) sperren.get(schritt.key).bis ??= um;
     if (!t.erledigt.has(schritt.key)) gestellt = gestelltVon(schritt, gestellt, um);
     const begonnen = um;
     um = fuehreAus(sim, schritt, um, oben);
+    Object.assign(eintrag, { bis: um, wartetBis: t.warten.get(schritt.key) ?? null });
     const weg = verlassen(vorher, belegungen(sim, fremd, um), [schritt]);
     if (weg) zuletzt = { grad: weg.grad, art: weg.art, um: istGebunden(schritt) ? um : begonnen };
     for (const x of sim) {
@@ -269,6 +278,38 @@ function teileAus(id, r, bausteine, schritte, fertig, jetzt) {
     return t;
   });
 }
+
+// Für die Tagesrechnung (tagesrechnung.js): Teile auch ohne Vorgang und aus mehreren Gerichten.
+
+/** Teile, an denen noch nichts getan ist, ohne Blick in den Stand. */
+export function neueTeile(r, bausteine) {
+  const schritte = kochSchritte(r, bausteine);
+  return bausteine.filter((b) => b.schritte.length).map((b) => {
+    const id = teilKey(r, b);
+    return {
+      id, b, schritte: schritte.filter((s) => s.teil === id), braucht: (b.braucht || []).map((x) => `${r.id}/${x}`),
+      erledigt: new Set(), warten: new Map(), offenBis: null, oben: new Map()
+    };
+  });
+}
+
+/** Die Teile, wie sie gerade stehen: im laufenden Kochen, wartend auf ihren letzten Timer oder noch unberührt. */
+export function teileJetzt(r, bausteine, jetzt = Date.now()) {
+  const aktiv = aktiverVorgang(r);
+  const laufend = aktiv ? lies(r, aktiv.bausteine, jetzt, aktiv.id).teile : [];
+  return neueTeile(r, bausteine).map((t) => {
+    const da = laufend.find((x) => x.id === t.id);
+    if (da) return da;
+    const wartend = wartenderTeil(r, t.b);
+    if (!wartend?.fertig) return t;
+    return { ...t, erledigt: new Set(t.schritte.map((s) => s.key)), warten: new Map(wartend.alle.filter((x) => mitKey(t.schritte, x.id)).map((x) => [x.id, x.ende])) };
+  });
+}
+
+/** Der Ofen, wie ihn diese Teile jetzt vorfinden: belegt von allem, was nicht dazugehört. */
+export const ofenJetzt = (teile, jetzt = Date.now()) => ({
+  fremd: fremdeBelegungen(null, jetzt).filter((x) => !teile.some((t) => t.id === x.teil)), zuletzt: z.ofen, gestellt: z.ofen?.gestellt
+});
 
 const merkVon = (s, ofen) => ({ letzter: s.vorher, unterbrochen: s.unterbrochen, ofen });
 
@@ -1075,6 +1116,12 @@ function danachBild({ r, schritte, s }, voraus) {
 const vorausVon = ({ schritte, teile, s, jetzt, ofen }) => vorausberechnung(teile, mitKey(schritte, s.jetzt), merkVon(s, ofen), jetzt);
 const restVon = (voraus, jetzt) => gerundeteRestzeit((voraus.ende - jetzt) / MINUTE, jetzt);
 
+/** Reichen Spannen so weit, dass sich das Ende um mindestens eine Stunde verschieben kann: bis wann spätestens, sonst null. */
+export function spaetestensUm(teile, start, merk, jetzt, ende) {
+  const spaet = spaetestesEnde(teile, start, merk, jetzt);
+  return spaet - ende >= 60 * MINUTE ? spaet : null;
+}
+
 /**
  * Alles, was der Kochmodus gerade zeigt; null ohne Schritte. Ändert nichts. Die Knöpfe nennen in `art` ihre Handlung:
  * `starten` und `weiter` → weiter(), `wieder` → zurAktuellen(), `schonWeiter`, `fertig` → fertigGekocht().
@@ -1121,10 +1168,12 @@ export function stelleText(r, bausteine, jetzt = Date.now()) {
 }
 
 /**
- * Für das Bereitstellen: wie lange die Folge der gewählten Teile noch dauert ({ minuten, fertigUm }); null ohne Schritte.
+ * Für das Bereitstellen: wie lange die Folge der gewählten Teile noch dauert ({ minuten, fertigUm, gegen, spaetestens }); null ohne Schritte.
  * `id`: der laufende Vorgang des Gerichts, auch wenn er noch nicht alle diese Teile hat.
  */
 export function folgeDauer(r, bausteine, jetzt = Date.now(), id = vorgangFuer(r, bausteine)) {
   const k = lies(r, bausteine, jetzt, id);
-  return k.schritte.length ? restVon(vorausVon(k), jetzt) : null;
+  if (!k.schritte.length) return null;
+  const voraus = vorausVon(k);
+  return { ...restVon(voraus, jetzt), spaetestens: spaetestensUm(k.teile, mitKey(k.schritte, k.s.jetzt), merkVon(k.s, k.ofen), jetzt, voraus.ende) };
 }
