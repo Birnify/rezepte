@@ -221,7 +221,7 @@
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
-        "lagerung": "Raumtemperatur luftdicht",
+        "lagerung": "Zimmertemperatur",
         "hinweis": "vorher ganz auskühlen lassen"
       },
       "merkmale": [],
