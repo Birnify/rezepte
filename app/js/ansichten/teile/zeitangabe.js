@@ -3,10 +3,20 @@ import { dauer } from '../../helfer.js';
 import { weckzeit } from '../../modell/kochen.js';
 import { teilZeit } from '../../modell/tagesrechnung.js';
 
-/** „25 Min. Arbeit · 2 Std. 30 Min. insgesamt", umbrochen wird hinter dem Punkt; ohne Wartezeit nur „25 Min.". `stark`: die Arbeit halbfett. */
-export function arbeitText({ arbeit, insgesamt }, stark = false) {
-  const vorn = insgesamt == null ? dauer(arbeit) : `${dauer(arbeit)} Arbeit ·`;
-  return `${stark ? `<b class="ganz">${vorn}</b>` : `<span class="ganz">${vorn}</span>`}${insgesamt == null ? '' : ` <span class="ganz">${dauer(insgesamt)} insgesamt</span>`}`;
+/**
+ * „25 Min. Arbeit · 2 Std. 30 Min. insgesamt · dann 6 Std. kühlen", umbrochen wird hinter dem Punkt; ohne Wartezeit nur „25 Min.".
+ * Reicht ein Tag über 24 Stunden, „… Arbeit · läuft bis Do 10:55". `stark`: die Arbeit halbfett.
+ */
+export function arbeitText({ arbeit, insgesamt, laeuftBis, danach }, stark = false) {
+  const weiter = [
+    laeuftBis ? `läuft bis ${laeuftBis}` : insgesamt != null && `${dauer(insgesamt)} insgesamt`,
+    danach?.tun && `dann ${dauer(danach.minuten)} ${danach.tun}`
+  ].filter(Boolean);
+  const vorn = weiter.length ? `${dauer(arbeit)} Arbeit` : dauer(arbeit);
+  return [vorn, ...weiter].map((x, i, alle) => {
+    const text = i < alle.length - 1 ? `${x} ·` : x;
+    return stark && !i ? `<b class="ganz">${text}</b>` : `<span class="ganz">${text}</span>`;
+  }).join(' ');
 }
 export const teilArbeit = (r, b) => arbeitText(teilZeit(r, b));
 

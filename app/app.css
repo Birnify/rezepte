@@ -67,6 +67,8 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
 .erledigt .zeile-text > :is(b, small) { color: var(--neben); }
 .ganz { white-space: nowrap; }
 .kurz { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Bricht an Wortgrenzen um; ein Wort, das nicht in die Zeile passt, endet mit „…" */
+.mitpunkten { overflow: hidden; text-overflow: ellipsis; }
 .pfeil { flex: none; display: flex; color: var(--neben); }
 .aufklappen { width: 100%; min-height: 64px; text-align: left; }
 .aufklappen[aria-expanded="true"] .pfeil, details[open] .pfeil { transform: rotate(90deg); }
@@ -177,8 +179,10 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .woche::-webkit-scrollbar, .tagreihe::-webkit-scrollbar { display: none; }
 .woche { padding: 6px 0 6px 6px; }
 .tagreihe { gap: 4px; }
-/* Der achte Tag ist angeschnitten: Dort geht es weiter */
+/* Der letzte Tag ist angeschnitten: Dort geht es weiter. Schmale Telefone zeigen weniger Tage, jeder bleibt mindestens 44 px breit */
 .tag { flex: 0 0 calc((100% - 14px) / 7.5); min-height: 72px; padding: 8px 0; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+@media (max-width: 389px) { .woche .tag { flex-basis: calc((100% - 12px) / 6.5); } }
+@media (max-width: 339px) { .woche .tag { flex-basis: calc((100% - 10px) / 5.5); } }
 .tagreihe { margin: 0 -16px; padding: 0 16px 2px; }
 .terminzelle { flex: 0 0 56px; display: flex; flex-direction: column; gap: 4px; }
 .terminzelle.anders { flex-basis: auto; }

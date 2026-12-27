@@ -12,6 +12,7 @@ import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
 import { teilAktionsreihe, rezeptAktionen } from './teile/rezeptleiste.js';
 import { hakeTeilAb, wartetUnter } from './teile/teilstand.js';
 import { teilHaken } from './teile/planteil.js';
+import { teilArbeit } from './teile/zeitangabe.js';
 import { portionenZeile } from './teile/portionswahl.js';
 
 // Zutaten oder Schritte. Bleibt beim Wechsel zwischen den Bausteinen eines Rezepts stehen, nicht darüber hinaus.
@@ -59,7 +60,7 @@ export const bausteinSeite = {
     return {
       html: `${zurueckZeile(adresse.rezept(r.id), teilenKnopf('Teil'))}
       <div class="seite eng">
-        <div class="titelzeile">${punkt(b, 56)}<div><h1>${esc(b.name)}</h1><span class="neben">${esc(unter)}</span></div></div>
+        <div class="titelzeile">${punkt(b, 56)}<div class="spalte"><h1>${esc(b.name)}</h1><span class="neben">${esc(unter)}</span><span class="neben">${teilArbeit(r, b)}</span></div></div>
         ${planZeile(r, b)}
         ${umschalter(b)}
         <div class="karte${gezeigt === 'zutaten' ? ' mengenlinks' : ''}">

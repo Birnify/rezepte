@@ -151,8 +151,21 @@ function tagWort(um, jetzt, heutig) {
 /** Für den Wecker neben einer langen Wartezeit: „morgen 9:13", „heute 21:00", „Mi. 9:13". */
 export const weckzeit = (um, jetzt = Date.now()) => `${tagWort(um, jetzt, 'heute')} ${uhrzeit(um)}`;
 
-/** „gegen 18:40", an einem anderen Tag „morgen gegen 9:10", „Sa. gegen 18:00" oder „Sa., 9.1. gegen 18:00". */
-export const gegenText = (um, jetzt = Date.now()) => `${tagWort(um, jetzt, '')} gegen ${uhrzeit(um)}`.trim();
+const FUENF = 5 * 60000;
+/**
+ * Die eine Rundung für jede geschätzte Uhrzeit, im Plan, beim Bereitstellen und auf der Kochkarte: auf 5 Minuten. Was noch kommt,
+ * rückt dabei nicht hinter `jetzt` zurück. Genau bleibt nur, wofür ein Wecker gestellt wird (`weckzeit`).
+ */
+export function rundeUhr(um, jetzt = um) {
+  const rund = Math.round(um / FUENF) * FUENF;
+  return um > jetzt && rund <= jetzt ? rund + FUENF : rund;
+}
+
+/** „gegen 18:40", an einem anderen Tag „morgen gegen 9:10", „Sa. gegen 18:00" oder „Sa., 9.1. gegen 18:00"; gerundet. */
+export function gegenText(um, jetzt = Date.now()) {
+  const rund = rundeUhr(um, jetzt);
+  return `${tagWort(rund, jetzt, '')} gegen ${uhrzeit(rund)}`.trim();
+}
 
 /** Ein wartender Teil (`wartenderTeil`) in Worten: { text: „wartet · fertig gegen 18:40", um }; `um`: abgelaufen. */
 export function wartetAngabe({ timer, fertig }, jetzt = Date.now()) {
@@ -165,12 +178,14 @@ export function wartetAufAngabe({ b, ...w }, jetzt = Date.now()) {
   return `wartet auf ${b.name} · ${wartetAngabe(w, jetzt).text.replace(/^wartet · /, '')}`;
 }
 
-/**
- * Richtwert für die Anzeige: auf 5 Minuten gerundet, ab 10 Stunden auf volle Stunden, dazu der Zeitpunkt, zu dem alles
- * fertig wäre, und dessen Text.
- */
-export function gerundeteRestzeit(genau, jetzt = Date.now()) {
+/** Eine Dauer als Richtwert: auf 5 Minuten gerundet, ab 10 Stunden auf volle Stunden. */
+export function richtwert(genau) {
   const minuten = Math.max(5, Math.round(genau / 5) * 5);
-  const fertigUm = new Date(jetzt + minuten * 60000);
-  return { minuten: minuten < 600 ? minuten : Math.round(minuten / 60) * 60, fertigUm, gegen: gegenText(fertigUm, jetzt) };
+  return minuten < 600 ? minuten : Math.round(minuten / 60) * 60;
+}
+
+/** Richtwert für die Anzeige (`richtwert`), dazu der Zeitpunkt, zu dem alles fertig wäre (`rundeUhr`), und dessen Text. */
+export function gerundeteRestzeit(genau, jetzt = Date.now()) {
+  const fertigUm = new Date(rundeUhr(jetzt + Math.max(5, genau) * 60000, jetzt));
+  return { minuten: richtwert(genau), fertigUm, gegen: gegenText(fertigUm, jetzt) };
 }

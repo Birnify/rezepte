@@ -379,7 +379,7 @@ test('Am Ende laufende Wartezeiten: hell „Fertig", der Timer läuft weiter, Ab
 test('Restzeit: Wartezeiten überlappen, die Dauer der Folge ist nicht die Summe', () => {
   const k = kunst('rest', { a: [warte(60)], b: [warte(50)], c: [dabei(20)] });
   assert.equal(f.folgeDauer(k.r, k.bausteine, START).minuten, 60);
-  assert.equal(k.bild(0).rest.fertigUm.getTime(), um(60));
+  assert.equal(k.bild(0).rest.fertigUm.getTime(), kochen.rundeUhr(um(60)), 'auf 5 Minuten');
   k.weiter(0); k.weiter(0); k.weiter(20);
   assert.equal(k.bild(30).rest.minuten, 30);
 });

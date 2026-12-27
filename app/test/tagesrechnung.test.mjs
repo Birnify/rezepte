@@ -9,6 +9,8 @@ const { z } = await import('../js/modell/stand.js');
 const plan = await import('../js/modell/plan.js');
 const { posten } = await import('../js/modell/tagesplan.js');
 const t = await import('../js/modell/tagesrechnung.js');
+const { vorausberechnung, neueTeile, folgeDauer, kochBild, weiter } = await import('../js/modell/kochfolge.js');
+const { oeffneVorgang, rundeUhr } = await import('../js/modell/kochen.js');
 const { heute, tagPlus } = await import('../js/helfer.js');
 
 const ordner = new URL('../../rezepte/', import.meta.url);
@@ -36,10 +38,11 @@ test('Je Teil: Arbeit und Dauer bis zum letzten Handgriff, die Wartezeit am Ende
     creme: { arbeit: 20, schritte: [hand, { text: 'Köcheln.', timer: 60, frei: true }, hand, { text: 'Kühlen.', timer: 360, frei: true }] },
     salat: { arbeit: 10, schritte: [hand, hand] }
   }));
-  const { arbeit, insgesamt } = t.teilZeit(r, r.bausteine[0]);
+  const { arbeit, insgesamt, danach } = t.teilZeit(r, r.bausteine[0]);
+  assert.deepEqual(danach, { minuten: 360, tun: 'kühlen' });
   assert.equal(arbeit, 20);
   assert.ok(insgesamt >= 75 && insgesamt <= 90, `${insgesamt}`);
-  assert.deepEqual(t.teilZeit(r, r.bausteine[1]), { arbeit: 10, insgesamt: null });
+  assert.deepEqual(t.teilZeit(r, r.bausteine[1]), { arbeit: 10, insgesamt: null, danach: null });
 });
 
 test('Je Rezept, für alle: gesamt ist nie kürzer als Arbeit oder der letzte Tag, und nahe an der eingetragenen Zahl', () => {
@@ -112,13 +115,13 @@ test('Termin-Blatt: Die Probe nennt dieselben Tage und dieselbe Warnung, die der
   const r = neu(mit('gans-mit-rosa-brust-confierten'));
   const vorher = JSON.stringify(z);
   const probe = t.terminProbe([r.id], am(5), '19:00', uhr(10));
-  assert.deepEqual(probe, { tage: [am(3), am(4)], warnung: null });
+  assert.deepEqual(probe, { tage: [am(3), am(4)], warnungen: [] });
   assert.equal(JSON.stringify(z), vorher);
   const knapp = t.terminProbe([r.id], heute(), '19:00', uhr(10));
   assert.deepEqual(knapp.tage, []);
   plan.setzeTermin([r.id], heute(), '19:00');
-  assert.deepEqual(texte(t.tagesRechnung(posten(), heute(), uhr(10)))[0], knapp.warnung.text);
-  assert.match(knapp.warnung.grund, /anfangen, jetzt ist es 10:00\./);
+  assert.deepEqual(texte(t.tagesRechnung(posten(), heute(), uhr(10))), knapp.warnungen.map((w) => w.text));
+  assert.match(knapp.warnungen[0].grund, /^Du hättest gestern um \d+:\d\d anfangen müssen\./);
 });
 
 test('Verschieben mit von Hand gelegten Tagen: Die Probe legt sie wie das Setzen, und „Rückgängig" holt alles zurück', () => {
@@ -152,4 +155,168 @@ test('Termin-Blatt: Ist die Uhrzeit heute vorbei, ist morgen vorgewählt', () =>
   const r = neu(kunst('uhrzeit', { a: { schritte: [hand] } }));
   const datum = (h) => plan.terminVorgabe([r.id], false, heute(), new Date(uhr(h))).datum;
   assert.deepEqual([datum(12), datum(20)], [heute(), am(1)]);
+});
+
+// ---------- Nacharbeit nach der Prüfung ----------
+
+/** Ein Rezept aus dem Bestand neben den anderen. */
+const echte = (...ids) => neu(...ids.map(mit));
+const SCHWEIN = 'pulled-pork-vom-gasgrill-sterne';
+const wartendBis = (id, ende) => z.timer.push({ id, vorgang: null, ende, dauer: 1080 });
+const backen = (grad, minuten = 90) => [{ text: 'Ofen vorheizen.', timer: 15, frei: true, ...OFEN(grad) }, { text: 'Backen.', timer: minuten, frei: true, ...OFEN(grad) }, { text: 'Herausnehmen.' }];
+
+test('W1 Termin-Blatt: Was ein anderes Gericht schon zu spät macht, ist nicht die Folge dieses Termins', () => {
+  echte(SCHWEIN, 'spaghetti-carbonara');
+  plan.setzeTermin([SCHWEIN], heute(), '19:00');
+  assert.equal(t.tagesRechnung(posten(), heute(), uhr(10)).warnungen.length, 1, 'der Plan warnt weiter');
+  assert.deepEqual(t.terminProbe(['spaghetti-carbonara'], heute(), '19:00', uhr(10)).warnungen, []);
+});
+
+test('W1 Termin-Blatt: Kommt durch den Termin ein anderes Gericht zu spät, steht sein Name dabei', () => {
+  neu(kunst('kuchen', { a: { schritte: backen(180) } }), kunst('braten', { b: { schritte: backen(120, 240) } }));
+  plan.setzeTermin(['kuchen'], heute(), '19:00');
+  assert.deepEqual(t.tagesRechnung(posten(), heute(), uhr(14, 30)).warnungen, []);
+  assert.deepEqual(t.terminProbe(['braten'], heute(), '22:30', uhr(14, 30)).warnungen, [], 'später gegessen: kann warten');
+  const { warnungen } = t.terminProbe(['braten'], heute(), '19:00', uhr(14, 30));
+  assert.match(warnungen[0].text, /^KUCHEN: so wird es ca\. \d+:\d\d statt 19:00\.$/);
+  assert.doesNotMatch(warnungen[0].grund ?? '', /anfangen/, 'der Beginn gilt dem neuen Gericht');
+});
+
+test('W2 Liegt der nötige Beginn vor heute, steht der Tag dabei', () => {
+  neu(kunst('lang', { a: { schritte: [hand, { text: 'Schmoren.', timer: 12 * 60, frei: true }, hand] } }), kunst('laenger', { a: { schritte: [hand, { text: 'Schmoren.', timer: 60 * 60, frei: true }, hand] } }));
+  const grund = (id, zeit, jetzt) => t.terminProbe([id], heute(), zeit, jetzt).warnungen[0].grund;
+  assert.match(grund('lang', '19:00', uhr(10)), /^Du müsstest um 6:\d\d anfangen, jetzt ist es 10:00\.$/);
+  assert.match(grund('lang', '11:00', uhr(10)), /^Du hättest gestern um 22:\d\d anfangen müssen\.$/);
+  assert.match(grund('laenger', '19:00', uhr(10)), /^Du hättest am (Mo|Di|Mi|Do|Fr|Sa|So) um \d+:\d\d anfangen müssen\.$/);
+});
+
+test('W3 Je verspätetes Gericht eine Warnung; den Ofen nennt nur, wen er aufhält', () => {
+  neu(
+    kunst('topf', { a: { schritte: [hand, { text: 'Schmoren.', timer: 300, frei: true }, hand] } }),
+    kunst('eins', { b: { schritte: backen(220) } }), kunst('zwei', { c: { schritte: backen(120) } })
+  );
+  plan.setzeTermin(['topf', 'eins', 'zwei'], heute(), '19:00');
+  const { warnungen } = t.tagesRechnung(posten(), heute(), uhr(16, 45));
+  assert.deepEqual(warnungen.map((w) => w.text.split(':')[0]).sort(), ['TOPF', 'ZWEI'].sort());
+  const von = (name) => warnungen.find((w) => w.text.startsWith(name));
+  assert.equal(von('TOPF').grund, null);
+  assert.match(von('ZWEI').grund, /^C: Der Ofen ist bis ca\. \d+:\d\d bei 220 °C belegt \(EINS, B\)\.$/);
+});
+
+test('W3 Der Ofen ist nicht der Grund, wenn das Gericht auch ohne ihn kaum früher fertig wäre', () => {
+  neu(kunst('kurz', { a: { schritte: backen(220, 20) } }), kunst('lang', { b: { schritte: [hand, { text: 'Schmoren.', timer: 40, frei: true }, ...backen(120, 240)] } }));
+  plan.setzeTermin(['kurz', 'lang'], heute(), '19:00');
+  const w = t.tagesRechnung(posten(), heute(), uhr(17)).warnungen.find((x) => x.text.startsWith('LANG'));
+  assert.ok(w.verspaetet > 0);
+  assert.equal(w.grund, null);
+});
+
+test('W4 Nur noch ein wartender Teil, der erst nach dem Essen fertig ist: Der Tag warnt', () => {
+  const r = neu(kunst('rippen', { garen: { schritte: [hand, { text: 'Sous-vide garen.', timer: 1080, frei: true }] }, rest: { schritte: [hand] } }));
+  plan.setzeTermin([r.id], heute(), '19:00');
+  hakeAb(r, 'rest', true);
+  wartendBis('rippen/garen/s02', uhr(22));
+  const x = t.tagesRechnung(posten(), heute(), uhr(10));
+  assert.deepEqual([x.arbeit, x.insgesamt, x.fertig, texte(x)], [0, null, null, ['So wird es ca. 22:00 statt 19:00.']]);
+  // Rechtzeitig fertig und nur noch nicht abgehakt: keine Warnung, auch lange nach dem Essen nicht.
+  z.timer[0].ende = uhr(18);
+  assert.deepEqual(texte(t.tagesRechnung(posten(), heute(), uhr(21))), []);
+});
+
+test('W5 Je Teil: Garen am Ende zählt zur Dauer, Kühlen und Ruhen steht dahinter', () => {
+  const zeit = (id, bid) => { const r = neu(mit(id)); return t.teilZeit(r, r.bausteine.find((b) => b.id === bid)); };
+  assert.equal(zeit('rinderrouladen-sous-vide', 'rouladen').insgesamt, 600);
+  assert.equal(zeit('rinderrouladen-sous-vide', 'rouladen').danach, null);
+  assert.equal(zeit('rinderrippen-sous-vide', 'rippen').insgesamt, 18 * 60);
+  assert.ok(zeit(SCHWEIN, 'grillen').insgesamt >= 460, 'der Grill läuft bis zum Ende');
+  assert.deepEqual(zeit(SCHWEIN, 'salzen'), { arbeit: 15, insgesamt: null, danach: { minuten: 720, tun: 'kühlen' } });
+  assert.ok(zeit('kaesekuchen-mit-zwei-schichten', 'backen').insgesamt >= 130, 'auskühlen im Ofen belegt ihn');
+  assert.equal(zeit('verlorene-eier-mit-blumenkohl-in', 'anrichten').danach, null, 'ziehen auf Stufe 2 ist garen');
+});
+
+test('W5 Für alle Teile aller Rezepte: Was am Ende noch läuft, steht in der Zeile', () => {
+  daten.rezepte = alle;
+  for (const r of alle) for (const b of r.bausteine) {
+    const { arbeit, insgesamt, danach } = t.teilZeit(r, b);
+    const { eintraege } = vorausberechnung(neueTeile(r, [b]), null, { ofen: { fremd: [] } }, 0);
+    const ende = Math.max(0, ...eintraege.filter((x) => !x.nachsehen && !x.uebersprungen).map((x) => Math.max(x.bis, x.wartetBis ?? 0))) / 60000;
+    const gesagt = (insgesamt ?? arbeit) + (danach?.minuten ?? 0);
+    assert.ok(gesagt >= ende * 0.94 - 20, `${r.id}/${b.id}: ${gesagt} statt ${Math.round(ende)}`);
+  }
+});
+
+test('W5 Der Tag passt zu seinen Teilen: Garen über Nacht zählt mit und steht nicht noch einmal dahinter', () => {
+  const r = neu(mit('rinderrippen-sous-vide'));
+  plan.setzeTermin([r.id], am(1), '19:00');
+  const x = t.tagesRechnung(posten(), heute(), uhr(10));
+  assert.deepEqual([x.insgesamt, x.danach], [18 * 60, '']);
+  assert.match(x.fertig.gegen, /^morgen gegen 4:\d\d$/);
+});
+
+test('K1 Eine Rundung: Plan, Bereitstellen und Kochkarte nennen dieselbe Minute', () => {
+  for (const id of ['kalbsbaeckchen-in-rotwein-portwein-jus', 'weizenbaguette-mit-kalter-uebernachtgare-sterne', 'haehnchenschenkel-aus-dem-ofen']) {
+    const r = neu(mit(id));
+    plan.setzeTermin([r.id], heute(), '23:00');
+    for (const jetzt of [uhr(6, 1), uhr(6, 3) + 20000]) {
+      const imPlan = t.tagesRechnung(posten(), heute(), jetzt).fertig;
+      const dort = folgeDauer(r, r.bausteine, jetzt);
+      assert.equal(imPlan.gegen, dort.gegen, id);
+      assert.equal(imPlan.gegen, kochBild(r, r.bausteine, jetzt).rest.gegen, id);
+      assert.equal(imPlan.spaetestens, dort.spaetestens, id);
+      assert.match(imPlan.gegen, /[05]$/);
+    }
+  }
+  assert.equal(rundeUhr(uhr(10, 1), uhr(10)), uhr(10, 5), 'was noch kommt, ist nicht schon vorbei');
+});
+
+test('K2 Von Hand gelegt: Liegt ein Teil später als einer, der ihn braucht, warnt dessen Tag', () => {
+  const r = neu(mit('gans-mit-rosa-brust-confierten'));
+  plan.setzeTermin([r.id], am(3), '19:00');
+  assert.deepEqual([0, 1, 2, 3].flatMap((n) => texte(t.tagesRechnung(posten(), am(n), uhr(7)) ?? { warnungen: [] })), [], 'wie vorgeschlagen: keine');
+  plan.setzeTag(r, r.bausteine.find((b) => b.id === 'poekeln'), am(3));
+  const x = t.tagesRechnung(posten(), am(2), uhr(7));
+  assert.match(texte(x)[0], /^Gans pökeln liegt erst am (Mo|Di|Mi|Do|Fr|Sa|So)\.$/);
+  assert.match(x.warnungen[0].grund, /^Gebraucht für: /);
+  const essen = t.tagesRechnung(posten(), am(3), uhr(7));
+  assert.equal(essen.insgesamt, null, 'ein Tag hat höchstens 24 Stunden');
+  assert.match(essen.laeuftBis, /^(Mo|Di|Mi|Do|Fr|Sa|So) \d+:\d\d$/);
+});
+
+test('K2 Kein Rezept legt seine Teile von selbst in die falsche Reihenfolge', () => {
+  for (const x of alle) {
+    const r = neu(x);
+    plan.setzeTermin([r.id], am(9), '19:00');
+    for (let n = 0; n <= 9; n++) assert.ok(!t.tagesRechnung(posten(), am(n), uhr(7))?.warnungen.some((w) => w.art.startsWith('reihenfolge')), r.id);
+  }
+});
+
+test('K3 Ein sehr frühes Essen morgen: Der Beginn liegt nie vor jetzt', () => {
+  const r = neu(mit('haehnchenschenkel-aus-dem-ofen'));
+  plan.setzeTermin([r.id], am(1), '00:15');
+  assert.match(texte(t.tagesRechnung(posten(), am(1), uhr(23, 50)))[0], /^Selbst ab jetzt wird es ca\. 0:[45]\d statt 0:15\.$/);
+  assert.deepEqual(texte(t.tagesRechnung(posten(), am(1), uhr(20))), []);
+});
+
+test('K6 Wird schon gekocht, gilt das Ende des laufenden Kochens, auch wenn der begonnene Teil nur noch wartet', () => {
+  const r = neu(mit('weizenbaguette-mit-kalter-uebernachtgare-sterne'));
+  plan.setzeTermin([r.id], heute(), '19:00');
+  assert.equal(t.tagesRechnung(posten(), heute(), uhr(5)).fertig.begonnen, false);
+  let jetzt = uhr(5);
+  oeffneVorgang(r, r.bausteine, jetzt);
+  for (let n = 0; n < 12; n++) {
+    const b = kochBild(r, r.bausteine, jetzt);
+    if (b.pause && !b.pause.bereit) jetzt = b.pause.weiterUm;
+    weiter(r, r.bausteine, jetzt);
+    jetzt += 60000;
+    const { fertig } = t.tagesRechnung(posten(), heute(), jetzt);
+    assert.equal(fertig.begonnen, true, `nach ${n + 1} Schritten`);
+    assert.equal(fertig.gegen, kochBild(r, r.bausteine, jetzt).rest.gegen, `nach ${n + 1} Schritten`);
+  }
+});
+
+test('W3 Was später gegessen wird, macht ein früheres Gericht nicht zu spät: Es kann warten', () => {
+  neu(kunst('mittag', { a: { arbeit: 30, schritte: [hand, hand, hand] } }), kunst('abend', { b: { arbeit: 60, schritte: [hand, hand, hand, hand, hand, hand, { text: 'Schmoren.', timer: 180, frei: true }, hand] } }));
+  plan.setzeTermin(['mittag'], heute(), '12:00');
+  plan.setzeTermin(['abend'], heute(), '19:00');
+  assert.deepEqual(texte(t.tagesRechnung(posten(), heute(), uhr(11, 15))), []);
 });

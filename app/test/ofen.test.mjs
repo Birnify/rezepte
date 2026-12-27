@@ -477,7 +477,7 @@ test('Geteilter Ofen: Wer mitbenutzt, stellt ihn nicht um, solange der andere ih
   assert.match(b.bild(16).karte.satz, /^Der Ofen läuft schon/);
   b.weiter(16); b.weiter(16); // im Ofen bis Minute 76
   const { pause } = a.bild(50);
-  assert.equal(pause.ofen.text, 'FORM: Ofen 250 °C. ZUPF (KUCHEN) hält den Ofen bis ca. 13:16 bei 180 °C.');
+  assert.equal(pause.ofen.text, 'FORM: Ofen 250 °C. ZUPF (KUCHEN) hält den Ofen bis ca. 13:15 bei 180 °C.');
   assert.equal(pause.weiterUm, um(76));
   const { karte } = a.bild(92);
   assert.equal(karte ? karte.key : a.weiter(92) && a.bild(92).karte.key, 'lasagne/form/s03', 'Blockade: abgelaufen, aber nicht heraus');

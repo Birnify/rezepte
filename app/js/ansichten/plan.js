@@ -8,7 +8,7 @@ import { planTeil } from './teile/planteil.js';
 import { arbeitText, fertigText } from './teile/zeitangabe.js';
 import { posten, postenAmTag, nachGericht, tagOderHeute, tagArt, planGliederung, fortschritt } from '../modell/tagesplan.js';
 import { tagesRechnung } from '../modell/tagesrechnung.js';
-import { foto, pfeil, tagKnopf, warnFlaeche, LEERER_PLAN } from '../ui/bausteine.js';
+import { foto, pfeil, tagKnopf, warnFlaechen, LEERER_PLAN } from '../ui/bausteine.js';
 import { zeilenSymbol } from '../ui/icons.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import { wischbar } from '../ui/wischen.js';
@@ -45,10 +45,10 @@ function tagesKopf(rechnung) {
   if (!rechnung) return '';
   const { fertig, danach, warnungen } = rechnung;
   const ende = fertig && fertigText(fertig);
-  return `<p class="tagesarbeit">${arbeitText(rechnung, true)}</p>
+  return `${rechnung.arbeit ? `<p class="tagesarbeit">${arbeitText({ ...rechnung, danach: null }, true)}</p>` : ''}
       ${ende ? `<p class="neben">${fertig.begonnen ? ende[0].toUpperCase() + ende.slice(1) : `Jetzt begonnen ${ende}`}.</p>` : ''}
       ${danach ? `<p class="neben">${esc(danach)}</p>` : ''}
-      <div role="status">${warnungen.map(warnFlaeche).join('')}</div>`;
+      <div role="status">${warnFlaechen(warnungen)}</div>`;
 }
 
 function tagesKarte(alle) {
@@ -64,12 +64,13 @@ function tagesKarte(alle) {
 function gerichtZeile(e, zeit) {
   const r = rezept(e.rezept);
   const { fertig, von } = fortschritt(r);
-  const unter = [e.datum ? e.zeit !== zeit && esc(e.zeit) : 'ohne Termin', portionenText(portionen(r))];
+  const unter = [e.datum ? e.zeit !== zeit && esc(e.zeit) : 'ohne Termin', portionenText(portionen(r))].filter(Boolean);
   const stand = e.datum ? `<small>${fertig} von ${von}</small>` : '';
+  const angaben = unter.map((x, i) => `<span class="ganz">${x}${i < unter.length - 1 ? ' ·' : ''}</span>`).join(' ');
   return `<div class="wisch" data-wisch="${esc(r.id)}"><span class="wisch-flaeche" aria-hidden="true">Aus dem Plan</span>
     <a class="zeile gross-zeile wisch-zeile" href="${esc(adresse.gericht(r.id))}" draggable="false">
       ${foto(r, 'zeilenbild', 'width="48" height="48" draggable="false"')}
-      <span class="zeile-text"><b>${esc(kurz(r))}</b><small class="kurz">${unter.filter(Boolean).join(' · ')}</small></span>
+      <span class="zeile-text"><b class="mitpunkten">${esc(kurz(r))}</b><small>${angaben}</small></span>
       ${stand}
       ${pfeil}</a></div>`;
 }

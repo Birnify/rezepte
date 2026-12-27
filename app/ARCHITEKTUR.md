@@ -260,10 +260,15 @@ Lesen und Ändern als Funktionen im passenden Modell.
 ## Arbeit und Dauer, Warnungen im Plan
 
 - `modell/tagesrechnung.js` rechnet überall mit `vorausberechnung` der Kochfolge: `teilZeit` (je Teil), `tagesRechnung` (je Tag, mit Warnungen), `rezeptZeiten` (Rezeptkopf).
-  „insgesamt" reicht bis zum letzten Handgriff; was danach noch kühlt, steht als `danach` dahinter.
+  „insgesamt" reicht bis zum letzten Handgriff und bis nichts mehr gart (`gartNoch`, `kochfolge.js`: Ofen, Wasserbad, Herd, Grill); was danach nur noch
+  kühlt oder ruht, steht als `danach` dahinter, mit dem Wort aus `ruhewort`. Ein Tag über 24 Stunden nennt statt der Dauer `laeuftBis`.
+- Jede geschätzte Uhrzeit läuft durch `rundeUhr` (`kochen.js`, auch in `gegenText`): 5 Minuten, überall gleich. Genau bleibt nur `weckzeit` für den Wecker.
+- Je verspätetes Gericht eine Warnung; später Gegessenes, noch nicht Begonnenes hält es nicht auf. Den Ofen nennt sie nur, wenn er dieses Gericht aufhält.
+  Zwei stehen da, der Rest als „und n weitere" (`warnFlaechen`). `reihenfolgeWarnungen`: Ein Teil liegt von Hand später als einer, der ihn braucht.
+- Wird schon gekocht, gilt das Ende aus dem Vorgang (`folgeDauer`), und die Rechnung beginnt an dessen Karte (`kochstelle`).
 - `zeiten` in `daten.json` errechnet der Bau (`rezeptZeiten`). `zeiten.gesamt` und `zeiten.amTag` in den Rezepten liest nur noch `pruefen.mjs`, zum Vergleich.
-- `terminProbe` zeigt im Termin-Blatt, was der Termin auslöst, ohne ihn zu setzen; sie legt die Tage mit derselben Funktion wie `setzeTermin` (`probeEintrag`).
-- Feste Annahmen: Ein künftiger Kochtag beginnt um 8:00, ein Vorbereitungstag endet um 22:00, unter 10 Minuten Verspätung wird nicht gewarnt.
+- `terminProbe` zeigt im Termin-Blatt, was der Termin auslöst, ohne ihn zu setzen: nur Warnungen, die ohne ihn nicht oder deutlich kleiner da wären; sie legt die Tage mit derselben Funktion wie `setzeTermin` (`probeEintrag`).
+- Feste Annahmen: Ein künftiger Kochtag beginnt um 8:00 (nie vor jetzt), ein Vorbereitungstag endet um 22:00, unter 10 Minuten Verspätung wird nicht gewarnt.
 - Ein Teil sieht im Plan und auf der Gerichtseite gleich aus (`ansichten/teile/planteil.js`); die Worte dazu stehen in `teile/zeitangabe.js`.
 
 ## Kochkarte am Telefon

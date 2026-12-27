@@ -130,7 +130,13 @@ export function tagKnopf(iso, an, aktion, inhalt = '', dazu = '') {
 }
 
 /** Warnung mit Symbol, der Grund darunter: { text, grund }. */
-export const warnFlaeche = ({ text, grund }) => `<div class="planwarnung">${warnung}<div><b>${esc(text)}</b>${grund ? `<span>${esc(grund)}</span>` : ''}</div></div>`;
+const warnFlaeche = ({ text, grund }) => `<div class="planwarnung">${warnung}<div><b>${esc(text)}</b>${grund ? `<span>${esc(grund)}</span>` : ''}</div></div>`;
+
+/** Höchstens zwei Warnungen, darunter „und 2 weitere". */
+export function warnFlaechen(warnungen) {
+  const mehr = warnungen.length - 2;
+  return `${warnungen.slice(0, 2).map(warnFlaeche).join('')}${mehr > 0 ? `<p class="neben">und ${mehr} weitere ${mehr > 1 ? 'Warnungen' : 'Warnung'}</p>` : ''}`;
+}
 
 /**
  * Platz für Ablaufzeile und Meldung in jedem modalen Blatt; gefüllt wird er von teile/unterezeile.js und hinweis.js. Ein

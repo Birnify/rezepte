@@ -30,7 +30,7 @@ import { timerDauer, timerKurz, kurz, grossAnfang, zahl } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { arbeitVon, faktor, erledigt } from './rezepte.js';
 import { teilKey, vorgang, vorgangFuer, neueKennung, leererVorgang } from './vorgang.js';
-import { kochSchritte, schrittText, gerundeteRestzeit, gegenText } from './kochen.js';
+import { kochSchritte, schrittText, gerundeteRestzeit, gegenText, rundeUhr } from './kochen.js';
 import { zutatenImSchritt } from './schrittzutaten.js';
 import { hinweisZeile, fertigZeile, lagerZeile, nachsehZeilen } from './schrittangaben.js';
 import {
@@ -304,6 +304,14 @@ export function teileJetzt(r, bausteine, jetzt = Date.now()) {
     if (!wartend?.fertig) return t;
     return { ...t, erledigt: new Set(t.schritte.map((s) => s.key)), warten: new Map(wartend.alle.filter((x) => mitKey(t.schritte, x.id)).map((x) => [x.id, x.ende])) };
   });
+}
+
+/** Wo ein begonnenes Kochen steht, damit eine Vorausberechnung dort weitergeht: { start, merk }; null ohne. `start`: siehe `vorausberechnung`. */
+export function kochstelle(r, jetzt = Date.now()) {
+  const aktiv = aktiverVorgang(r);
+  if (!aktiv) return null;
+  const { schritte, s } = lies(r, aktiv.bausteine, jetzt, aktiv.id);
+  return { start: mitKey(schritte, s.jetzt), merk: { letzter: s.vorher, unterbrochen: s.unterbrochen } };
 }
 
 /** Der Ofen, wie ihn diese Teile jetzt vorfinden: belegt von allem, was nicht dazugehört. */
@@ -799,6 +807,36 @@ export function zustandText(schritt) {
   return ort || vorgang || 'wartet';
 }
 
+const GART = new Set(['im Ofen', 'im Wasserbad', 'unter Druck', 'baut Druck ab', 'gart']);
+const RUHT = new Set(['im Kühlschrank', 'im Tiefkühler', 'kühlt ab', 'ruht']);
+/** Gart der Teil in dieser Wartezeit oder steht er am Gerät? Alles andere (kühlen, ruhen, pökeln, gehen) braucht nur noch Zeit. */
+export function gartNoch(schritt) {
+  const zustand = zustandText(schritt);
+  return !!schritt.geraet || GART.has(zustand) || (!RUHT.has(zustand) && /\bstufe \d|\bgrill|garraum/i.test(schritt.text.replaceAll('**', '')));
+}
+
+// Was ein Teil in einer Wartezeit tut, die ihm nur noch Zeit gibt: „dann 12 Std. kühlen", „Danach kühlt noch: …".
+const RUHEWORTE = [
+  [/marinier/, 'marinieren', 'mariniert'],
+  [/pökel/, 'pökeln', 'pökelt'],
+  [/beizen/, 'beizen', 'beizt'],
+  [/trocknen/, 'trocknen', 'trocknet'],
+  [/(?<![a-zäöüß])(durch)?ziehen/, 'ziehen', 'zieht'],
+  [/gehen lassen/, 'gehen', 'geht'],
+  [/reifen/, 'reifen', 'reift'],
+  [/quellen|einweichen/, 'quellen', 'quillt'],
+  [/abtropfen|ablaufen|durchlaufen/, 'abtropfen', 'tropft'],
+  [/\bruhen/, 'ruhen', 'ruht'],
+  [/^(?!.*kühlschrank).*(tiefkühl|frieren|gefrier)/, 'gefrieren', 'gefriert'],
+  [/kühl|kalt/, 'kühlen', 'kühlt']
+];
+/** { tun: „kühlen", tut: „kühlt" }, aus dem Satz des Warteschritts. */
+export function ruhewort(schritt) {
+  const text = schritt.text.replaceAll('**', '').toLocaleLowerCase('de').replace(HERKUNFT, '');
+  const [, tun, tut] = RUHEWORTE.find(([muster]) => muster.test(text)) ?? [null, 'ruhen', 'ruht'];
+  return { tun, tut };
+}
+
 /** Für Timer: mit der Temperatur, „im Ofen · 90 °C". */
 export function zustandMitGrad(schritt) {
   const text = zustandText(schritt);
@@ -1119,7 +1157,7 @@ const restVon = (voraus, jetzt) => gerundeteRestzeit((voraus.ende - jetzt) / MIN
 /** Reichen Spannen so weit, dass sich das Ende um mindestens eine Stunde verschieben kann: bis wann spätestens, sonst null. */
 export function spaetestensUm(teile, start, merk, jetzt, ende) {
   const spaet = spaetestesEnde(teile, start, merk, jetzt);
-  return spaet - ende >= 60 * MINUTE ? spaet : null;
+  return spaet - ende >= 60 * MINUTE ? rundeUhr(spaet) : null;
 }
 
 /**
