@@ -378,6 +378,16 @@ test('Einige Paare Karte für Karte bis „Fertig"', () => {
   }
 });
 
+test('Im echten Vorgang wie im Plan: Ein langes Anrichten ohne Wartezeit (Rotkohl, Bœuf) ist nicht als Ganzes gesperrt, das Menü endet zur geplanten Zeit', () => {
+  for (const ids of [['burrata-mit-tomaten-tomatenvinaigrette-und', 'boeuf-bourguignon', 'apfelrotkohl-sterne-niveau'], [BETE, GANS, 'apfelrotkohl-sterne-niveau']]) {
+    const menue = menueHeute(...ids.map(mit));
+    const an = anfangenUm(mit(ids[0]));
+    const letzter = uhr(19, 30); // der Hauptgang ist der letzte Gang
+    const { ende } = kocheDurch(starte(menue, an.um), an.um);
+    assert.ok(ende <= letzter + 20 * MIN, `${ids.join(' + ')}: Ende ${zeit(ende)}, geplant ${zeit(letzter)}`);
+  }
+});
+
 // ---------- „Anfangen um" und Warnung ----------
 
 test('„Anfangen um": auch für ein einzelnes Gericht; nicht, wenn schon gekocht wird, nichts offen ist oder kein Termin steht', () => {

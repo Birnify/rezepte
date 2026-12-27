@@ -84,12 +84,13 @@ const letzteLange = (t) => t.schritte.findLast((x) => istFrei(x) && x.timer >= L
  */
 export function imSchlussstueck(t, s, teile = [t]) {
   const w = letzteLange(t);
-  return w ? s.nr > w.nr && !gelegtIn(s, teile).includes(w.key) : s.nr >= (t.schlussAb ?? 0);
+  return w ? s.nr > w.nr && !gelegtIn(s, teile).includes(w.key) : t.schritte.findIndex((x) => x.key === s.key) >= (t.schlussAb ?? 0); // Stelle im Teil: Die Nummer zählt im Menü über alle Gerichte
 }
 /** Der erste Schritt, von dem an der Rest dieses Anrichtens in `minuten` zu schaffen ist; `eintraege`: seine Vorausberechnung. */
 function schlussAb(eintraege, minuten) {
   const ende = endeVon(eintraege);
-  return (eintraege.find((e) => !e.uebersprungen && ende - e.um <= minuten * MINUTE) ?? eintraege.at(-1)).schritt.nr;
+  const x = (eintraege.find((e) => !e.uebersprungen && ende - e.um <= minuten * MINUTE) ?? eintraege.at(-1)).schritt;
+  return x.b.schritte.findIndex((y) => y.id === x.id);
 }
 
 // ---------- Mehrere Rezepte als ein Gericht ----------
