@@ -5,10 +5,10 @@ import { esc, fett, portionenText } from '../../helfer.js';
 import { erstLesen } from '../../modell/gesehen.js';
 import { andereZahl, portionen } from '../../modell/rezepte.js';
 import { kartenAktion } from '../../modell/kochfuss.js';
-import { punkt, pfeil } from '../../ui/bausteine.js';
+import { pfeil } from '../../ui/bausteine.js';
 import { liste as listeSymbol, uhr, aktionsSymbol } from '../../ui/icons.js';
 import {
-  fortschritt, restAngabe, rueckText, schrittTitel, gradFest, restHtml, mitUhr, wechselBlock, farbBlock, kochKnoepfe, timerZeile, warnZeile, ofenZiel
+  fortschritt, kopfZeichen, kopfGericht, pausenHinweise, pausenDann, restAngabe, rueckText, schrittTitel, gradFest, restHtml, mitUhr, wechselBlock, farbBlock, kochKnoepfe, timerZeile, warnZeile, ofenZiel
 } from './kochteile.js';
 import { fussTimer } from './fusstimer.js';
 import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
@@ -17,12 +17,15 @@ import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
  * Ein Kopf für beide Fassungen, zwei Zeilen oder eine; welche, entscheidet app.css nach der Stufe. Eine andere Portionszahl
  * steht hier, solange sie nicht über den Mengen des Schritts steht: Sie weicht nie ganz.
  */
-const kopf = ({ karte, zaehler, zaehlerKurz }, kreuzKnopf, zahl) => `<div class="kochkopf">${kreuzKnopf}
-    ${karte ? punkt(karte.b, 56) : `<span class="pausenpunkt">${uhr}</span>`}
-    <h1 id="kochname" lang="de">${karte ? esc(karte.b.name) : 'Pause'}</h1>
+function kopf(bild, kreuzKnopf, zahl) {
+  const { art, karte, zaehler, zaehlerKurz } = bild;
+  return `<div class="kochkopf">${kreuzKnopf}
+    ${kopfZeichen(bild)}
+    <h1 id="kochname" lang="de">${karte ? esc(karte.b.name) : 'Pause'}</h1>${kopfGericht(bild)}
     <button type="button" class="kochzahl" data-aktion="folgeBlatt" data-key="ablauf" aria-label="${[zaehler, zahl].filter(Boolean).join(', ')}, Ablauf öffnen">`
     + `<span class="kochstand"><span id="kochzahl"><span>${zaehler}</span><span>${zaehlerKurz}</span></span>${zahl ? `<span class="kochportionen">${zahl}</span>` : ''}</span>${pfeil}</button>
-    <button type="button" class="rund" data-aktion="folgeBlatt" data-key="zutaten" aria-label="Zutaten und Ablauf">${listeSymbol}</button></div>`;
+    <button type="button" class="rund" data-aktion="folgeBlatt" ${art === 'gang' ? 'data-key="ablauf" aria-label="Ablauf"' : 'data-key="zutaten" aria-label="Zutaten und Ablauf"'}>${listeSymbol}</button></div>`;
+}
 
 function restZeile(rest) {
   const { noch, fertig, lang } = restAngabe(rest);
@@ -59,15 +62,17 @@ function aktionsKnopf({ art, text, bis }, inKarte) {
     + `<span>${inKarte ? uhr : ''}<span>${mitUhr(esc(text), bis)}</span></span>${lesen ? LESEZEILE : ''}</button>`;
 }
 
-const schrittInhalt = (r, karte, verdraengt) => `${wechselBlock(karte)}<div class="satzteil"><p id="satz" lang="de">${fett(karte.satz)}</p>`
+const schrittInhalt = (r, { karte, gericht }, verdraengt) => `${wechselBlock(karte, gericht)}<div class="satzteil"><p id="satz" lang="de">${fett(karte.satz)}</p>`
   + `${hinweisBlock(karte.hinweise, karte.wecker, karte.warnung)}</div>${mengen(karte.zutaten, andereZahl(r) ? `<h2 class="kleintitel schritttitel">${schrittTitel(r)}</h2>` : '')}${verdraengt.map((x) => aktionsKnopf(x, true)).join('')}`;
 
-function pausenInhalt({ wechsel, satz, uhrBis, ofen, dann, zurueckgestellt, ausserdem, offenLassen, wecker }) {
+function pausenInhalt(pause) {
+  const { wechsel, satz, uhrBis, ofen, zurueckgestellt, ausserdem, wecker } = pause;
+  const dann = pausenDann(pause);
   const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
   const bereitlegen = dann?.zutaten.length ? `<div><h2 class="kleintitel">Dafür bereitlegen</h2>${mengen(dann.zutaten)}</div>` : '';
   const wartet = ausserdem.length
     ? `<div><h2 class="kleintitel">${dann ? 'Außerdem wartet' : 'Wartet noch'}</h2><div class="karte">${ausserdem.map(timerZeile).join('')}</div></div>` : '';
-  return `${wechselBlock({ wechsel })}<div class="satzteil"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${hinweisBlock([ofen?.text, offenLassen && OFFEN_LASSEN].filter(Boolean), wecker)}</div>${ofenZiel(ofen?.ziel)}`
+  return `${wechselBlock({ wechsel })}<div class="satzteil"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${hinweisBlock(pausenHinweise(pause, OFFEN_LASSEN), wecker)}</div>${ofenZiel(ofen?.ziel)}`
     + `${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}${bereitlegen}${wartet}`;
 }
 
@@ -90,6 +95,6 @@ export function kochTelefon(r, bild, kreuzKnopf) {
   const { fuss, karte: verdraengt } = kartenAktion(bild.neben);
   return `<div class="kochmodus" data-stufe="0">${kopf(bild, kreuzKnopf, andereZahl(r) ? portionenText(portionen(r)) : '')}${fortschritt(bild)}${restZeile(bild.rest)}${rueckZeile(r.id, bild.merke)}
       <div class="kochkarte-rolle" id="kochkarte" role="group" tabindex="-1" data-name="${bild.zaehler}" aria-label="${bild.zaehler}">
-        <div class="kochkarte-innen">${bild.karte ? schrittInhalt(r, bild.karte, verdraengt) : pausenInhalt(bild.pause)}</div></div>
+        <div class="kochkarte-innen">${bild.karte ? schrittInhalt(r, bild, verdraengt) : pausenInhalt(bild.pause)}</div></div>
       <div class="kochfuss">${fussTimer(bild.ton || bild.timerZeile)}${fuss ? aktionsKnopf(fuss, false) : ''}${knopfpaar(bild)}</div></div>`;
 }

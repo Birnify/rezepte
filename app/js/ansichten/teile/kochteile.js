@@ -5,7 +5,7 @@ import { vorgang } from '../../modell/vorgang.js';
 import { stelleText } from '../../modell/kochfolge.js';
 import { punkt, foto, pfeil } from '../../ui/bausteine.js';
 import { zeitHtml } from '../../ui/zeit.js';
-import { aktionsSymbol, ofen as ofenSymbol, warnung } from '../../ui/icons.js';
+import { aktionsSymbol, ofen as ofenSymbol, warnung, uhr, glocke } from '../../ui/icons.js';
 
 /** Die Stelle im Balken (ab 0): die gezeigte Karte, in der Pause das zuletzt Erledigte. */
 export const stelle = (bild) => (bild.nummer ?? bild.erledigt) - 1;
@@ -63,10 +63,26 @@ export const zeit = (t, klasse = 'fusszeit') => `<b class="${klasse}" data-rest=
 export const farbBlock = (b, titel, text) => `<div class="farbblock" style="--farbe:${esc(b.farbe || '#6E7480')}">`
   + `<b lang="de">${esc(titel)}</b>${text ? `<span lang="de">${esc(text)}</span>` : ''}</div>`;
 
-/** Wechsel oder Rückkehr; nach „5 Min. länger" und „Timer beenden" steht darin „Rückgängig". `b`: der Teil der Karte. */
-export function wechselBlock({ wechsel, b }) {
+/** Links im Kopf: das Foto des Teils, sonst wofür die Karte steht. */
+export const kopfZeichen = ({ art, karte }) => (art === 'schritt' ? punkt(karte.b, 56) : `<span class="pausenpunkt">${art === 'gang' ? glocke : uhr}</span>`);
+/** Im Menü unter dem Teil: aus welchem Gericht er kommt. */
+export const kopfGericht = ({ gericht }) => (gericht ? `<span class="kopfgericht" lang="de">${esc(gericht)}</span>` : '');
+
+/** Die Hinweise der Pause: wofür der Ofen noch gebraucht wird, wie es weitergeht und dass die App dafür offen bleiben muss. */
+export const pausenHinweise = ({ ofen, anrichten, bereit, laeutetUm, offenLassen }, offenText) => [
+  ofen?.text, !bereit && anrichten?.hinweis, !bereit && laeutetUm ? `App offen lassen, sie läutet um ${laeutetUm}.` : offenLassen && offenText
+].filter(Boolean);
+/** Was nach der Pause kommt; wartet sie auf das Anrichten, sagt es schon ihr Hinweis. */
+export const pausenDann = ({ dann, anrichten, bereit }) => (anrichten && !bereit ? null : dann);
+
+/** Wechsel oder Rückkehr; nach „5 Min. länger" und „Timer beenden" steht darin „Rückgängig". `b`: der Teil der Karte; `gericht`: im Menü sein Gericht. */
+export function wechselBlock({ wechsel, b }, gericht = null) {
   if (!wechsel) return '';
-  if (!wechsel.rueckgaengig) return farbBlock(b, wechsel.titel, wechsel.grund);
+  if (!wechsel.rueckgaengig) {
+    const block = farbBlock(wechsel.b ?? b, wechsel.titel, wechsel.grund);
+    // Weicht im Kopf das Gericht, nennt es dieser Block (app.css).
+    return gericht ? block.replace('</b>', `</b><b class="mitgericht" aria-hidden="true" lang="de">${esc(b.name)} · ${esc(gericht)}</b>`).replace('farbblock"', 'farbblock menueblock"') : block;
+  }
   const teil = wechsel.b || b;
   return `<div class="farbblock mitknopf" style="--farbe:${esc(teil.farbe || '#6E7480')}"><b lang="de">${esc(wechsel.titel)}</b><span lang="de">${esc(wechsel.grund)}</span>`
     + `<button type="button" class="rueckgaengig" data-aktion="zuruecknehmen" aria-label="${esc(wechsel.rueckgaengig)}">${aktionsSymbol('rueckgaengig')}Rückgängig</button></div>`;

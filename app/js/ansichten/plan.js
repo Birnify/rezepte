@@ -5,9 +5,9 @@ import { esc, tagKurz, tagDatum, heute, tageAbHeute, gerichte, kurz, portionenTe
 import { rezept, portionen } from '../modell/rezepte.js';
 import { hakeTeilAb } from './teile/teilstand.js';
 import { planTeil } from './teile/planteil.js';
-import { arbeitText, fertigText } from './teile/zeitangabe.js';
+import { arbeitText, fertigText, anfangFlaeche } from './teile/zeitangabe.js';
 import { posten, postenAmTag, nachGericht, tagOderHeute, tagArt, planGliederung, fortschritt } from '../modell/tagesplan.js';
-import { tagesRechnung } from '../modell/tagesrechnung.js';
+import { tagesRechnung, esstage, servierZeit } from '../modell/tagesrechnung.js';
 import { foto, pfeil, tagKnopf, warnFlaechen, LEERER_PLAN } from '../ui/bausteine.js';
 import { zeilenSymbol } from '../ui/icons.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
@@ -33,7 +33,7 @@ function wochenLeiste(alle, datiert) {
 
 /** Zwischenzeile je Gericht; darunter seine Teile. */
 function gerichtTeile({ e, r, posten: liste }, tag) {
-  const wann = e.datum !== tag ? `für ${tagDatum(e.datum)}` : `Essen ${tag === heute() ? 'heute ' : ''}${esc(e.zeit)}`;
+  const wann = e.datum !== tag ? `für ${tagDatum(e.datum)}` : `Essen ${tag === heute() ? 'heute ' : ''}${servierZeit(e)}`;
   return `<a class="zeile gross-zeile gerichtkopf" href="${esc(adresse.gericht(r.id))}">${foto(r, 'zeilenbild', 'width="48" height="48"')}
       <span class="zeile-text"><b>${esc(kurz(r))}</b><small>${wann} · <span class="ganz">${portionenText(portionen(r))}</span></small></span>${pfeil}</a>`
     + liste.map(({ b, alt, tag: seit, fertig, wartet }) => planTeil(r, b, {
@@ -41,22 +41,26 @@ function gerichtTeile({ e, r, posten: liste }, tag) {
     })).join('');
 }
 
-/** Was der Tag verlangt: Arbeit und Dauer, das Ende, was danach noch wartet, und die Warnungen. */
-function tagesKopf(rechnung) {
+/** Was der Tag verlangt: Arbeit und Dauer, wann die Gänge kommen und wann man anfängt (oder das Ende), was danach noch wartet, und die Warnungen. */
+function tagesKopf(rechnung, essen) {
   if (!rechnung) return '';
   const { fertig, danach, warnungen } = rechnung;
-  const ende = fertig && fertigText(fertig);
+  const zeiten = essen.filter((x) => x.zeiten);
+  const beginn = essen.filter((x) => x.anfang);
+  // Mit dem Vorschlag, wann man anfängt, sagt „Jetzt begonnen fertig gegen …“ nichts mehr, außer es gibt noch anderes zu tun.
+  const ende = fertig && !(beginn.length && !fertig.begonnen) && fertigText(fertig);
   return `${rechnung.arbeit ? `<p class="tagesarbeit">${arbeitText({ ...rechnung, danach: null }, true)}</p>` : ''}
       ${ende ? `<p class="neben">${fertig.begonnen ? ende[0].toUpperCase() + ende.slice(1) : `Jetzt begonnen ${ende}`}.</p>` : ''}
+      ${zeiten.map((x) => `<p class="neben">${esc(x.zeiten)}</p>`).join('')}
+      ${beginn.map((x) => anfangFlaeche(x.anfang, essen.length > 1 ? x.name : '')).join('')}
       ${danach ? `<p class="neben">${esc(danach)}</p>` : ''}
       <div role="status">${warnFlaechen(warnungen, { offen: warnungenOffen, aktion: 'planWarnungen' })}</div>`;
 }
 
-function tagesKarte(alle) {
-  const tag = tagOderHeute(gewaehlterTag);
+function tagesKarte(alle, tag, rechnung, essen) {
   const liste = postenAmTag(alle, tag);
   const nichts = `<p>${tag === heute() ? 'Heute' : 'An diesem Tag'} ist nichts zu tun.</p>`;
-  return `<div class="karte"><div class="tageskopf"><h2>${tag === heute() ? 'Heute' : tagKurz(tag)}</h2>${liste.length ? tagesKopf(tagesRechnung(alle, tag)) : nichts}</div>
+  return `<div class="karte"><div class="tageskopf"><h2>${tag === heute() ? 'Heute' : tagKurz(tag)}</h2>${liste.length ? tagesKopf(rechnung, essen) : nichts}</div>
     ${nachGericht(liste).map((x) => gerichtTeile(x, tag)).join('')}
   </div>`;
 }
@@ -94,13 +98,18 @@ function ohneTermin(offen, hatDatierte) {
           ${hatDatierte ? '' : erklaerung}`;
 }
 
-function seitenInhalt({ liste, datiert, tage, offen }) {
+function seitenInhalt({ liste, datiert, tage, offen }, alle, ...heutiges) {
   if (!liste.length) return leererPlan();
-  const alle = posten();
   return `${wochenLeiste(alle, datiert)}
-        ${tagesKarte(alle)}
+        ${tagesKarte(alle, ...heutiges)}
         ${tage.map(terminAbschnitt).join('')}
         ${ohneTermin(offen, !!datiert.length)}`;
+}
+
+/** „Kochen" gilt dem nächsten Essen von heute, beim Menü allen Gerichten. Wird schon daran gekocht, steht „Weiterkochen" in der Zeile darüber. */
+function kochAktion(tag, essen) {
+  const naechstes = tag === heute() && essen.find((x) => x.ziel);
+  return naechstes && !naechstes.kocht ? [{ text: 'Kochen', symbol: 'kochen', href: adresse.bereit(naechstes.ziel), haupt: true }] : [];
 }
 
 function nachZeichnen() {
@@ -120,14 +129,18 @@ export const plan = {
   zeichne() {
     merkeRollstand();
     const gliederung = planGliederung();
+    const alle = posten();
+    const tag = tagOderHeute(gewaehlterTag);
+    const rechnung = tagesRechnung(alle, tag);
+    const essen = esstage(alle, tag, rechnung?.warnungen ?? []);
     const kopfKnopf = gliederung.liste.length ? `<a class="pille" href="${esc(adresse.rezepte())}">Rezept hinzufügen</a>` : '';
     return {
       html: `<div class="seite">
         <div class="planskopf"><h1>Plan</h1>${kopfKnopf}</div>
-        ${seitenInhalt(gliederung)}
+        ${seitenInhalt(gliederung, alle, tag, rechnung, essen)}
         ${sicherungsZeile()}
       </div>`,
-      leiste: { reiter: true },
+      leiste: { reiter: true, aktionen: kochAktion(tag, essen) },
       blatt: terminBlatt() || sicherungsBlatt(),
       aktionen: {
         ...blattAktionen(),

@@ -38,7 +38,10 @@ const FAELLE = [
   { name: 'vollster Fall mit roter Ton-Zeile', ton: 'um', aktion: true, voll: true, rueckgaengig: true },
   { name: 'Restzeit wird nach dem Zeichnen länger', nachher: true, zeile: true },
   { name: 'Ofen-Schritte mit Warnung, Vorheizen als Abkühl-Karte', ofen: true, zeile: true },
-  { name: 'andere Portionszahl', portionen: 14, zeile: true }
+  { name: 'andere Portionszahl', portionen: 14, zeile: true },
+  { name: 'Menü: Gericht hinter dem Teil', gericht: true, zeile: true },
+  { name: 'Menü: Gericht, vollster Fall', gericht: true, zeile: true, aktion: true, voll: true },
+  { name: 'Menü: Gang-Karte', gang: true, zeile: true }
 ];
 
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json' };

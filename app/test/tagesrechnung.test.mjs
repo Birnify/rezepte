@@ -115,10 +115,13 @@ test('Termin-Blatt: Die Probe nennt dieselben Tage und dieselbe Warnung, die der
   const r = neu(mit('gans-mit-rosa-brust-confierten'));
   const vorher = JSON.stringify(z);
   const probe = t.terminProbe([r.id], am(5), '19:00', uhr(10));
-  assert.deepEqual(probe, { tage: [am(3), am(4)], warnungen: [] });
+  const { anfang, ...uebrig } = probe;
+  assert.deepEqual(uebrig, { tage: [am(3), am(4)], warnungen: [] });
   assert.equal(JSON.stringify(z), vorher);
   const knapp = t.terminProbe([r.id], heute(), '19:00', uhr(10));
   assert.deepEqual(knapp.tage, []);
+  plan.setzeTermin([r.id], am(5), '19:00');
+  assert.equal(anfang.um, t.anfangenUm(r).um, 'auch „Anfangen um“ ist dasselbe');
   plan.setzeTermin([r.id], heute(), '19:00');
   assert.deepEqual(texte(t.tagesRechnung(posten(), heute(), uhr(10))), knapp.warnungen.map((w) => w.text));
   assert.match(knapp.warnungen[0].grund, /^Du hättest gestern um \d+:\d\d anfangen müssen\./);
@@ -185,8 +188,8 @@ test('W1 Termin-Blatt: Kommt durch den Termin ein anderes Gericht zu spät, steh
 test('W2 Liegt der nötige Beginn vor heute, steht der Tag dabei', () => {
   neu(kunst('lang', { a: { schritte: [hand, { text: 'Schmoren.', timer: 12 * 60, frei: true }, hand] } }), kunst('laenger', { a: { schritte: [hand, { text: 'Schmoren.', timer: 60 * 60, frei: true }, hand] } }));
   const grund = (id, zeit, jetzt) => t.terminProbe([id], heute(), zeit, jetzt).warnungen[0].grund;
-  assert.match(grund('lang', '19:00', uhr(10)), /^Du müsstest um 6:\d\d anfangen, jetzt ist es 10:00\.$/);
-  assert.match(grund('lang', '11:00', uhr(10)), /^Du hättest gestern um 22:\d\d anfangen müssen\.$/);
+  assert.match(grund('lang', '19:00', uhr(10)), /^Du müsstest um 5:\d\d anfangen, jetzt ist es 10:00\.$/);
+  assert.match(grund('lang', '11:00', uhr(10)), /^Du hättest gestern um 21:\d\d anfangen müssen\.$/);
   assert.match(grund('laenger', '19:00', uhr(10)), /^Du hättest am (Mo|Di|Mi|Do|Fr|Sa|So) um \d+:\d\d anfangen müssen\.$/);
 });
 
@@ -261,7 +264,8 @@ test('K1 Eine Rundung: Plan, Bereitstellen und Kochkarte nennen dieselbe Minute'
       const imPlan = t.tagesRechnung(posten(), heute(), jetzt).fertig;
       const dort = folgeDauer(r, r.bausteine, jetzt);
       assert.equal(imPlan.gegen, dort.gegen, id);
-      assert.equal(imPlan.gegen, kochBild(r, r.bausteine, jetzt).rest.gegen, id);
+      // Die Kochkarte wartet mit dem Anrichten auf den Termin; das Baguette hat keinen Gang, die Schenkel sind nur ein Teil.
+      assert.equal(id.startsWith('kalbs') ? 'gegen 23:00' : imPlan.gegen, kochBild(r, r.bausteine, jetzt).rest.gegen, id);
       assert.equal(imPlan.spaetestens, dort.spaetestens, id);
       assert.match(imPlan.gegen, /[05]$/);
     }

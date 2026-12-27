@@ -15,13 +15,15 @@ const leben = await import('../js/modell/lebenslauf.js');
 const f = await import('../js/modell/kochfolge.js');
 const { vertraegt } = await import('../js/modell/ofen.js');
 const { posten } = await import('../js/modell/tagesplan.js');
-const { anfangenUm, tagesRechnung, terminProbe } = await import('../js/modell/tagesrechnung.js');
+const { anfangenUm, anfangAngabe, esstage, servierZeit, tagesRechnung, terminProbe } = await import('../js/modell/tagesrechnung.js');
 const { timerBis } = await import('../js/modell/schrittangaben.js');
 const { fertigGekocht } = await import('../js/modell/abschluss.js');
 const { laeuftGerade } = await import('../js/modell/laeuftgerade.js');
 const { laufAngabe } = await import('../js/modell/laufend.js');
 const { menuePortionen } = await import('../js/modell/portionen.js');
+const { geraeteZeilen, setzeGeraet, geraetSchluessel } = await import('../js/modell/bereit.js');
 const { bereinigt } = await import('../js/modell/pruefung.js');
+const { laeutet } = await import('../js/modell/timer.js');
 
 const MIN = 60000;
 const uhr = (h, min = 0) => { const d = new Date(); d.setHours(h, min, 0, 0); return d.getTime(); };
@@ -144,7 +146,11 @@ test('Rote Bete, Gans, Dessert: ein Vorgang; die Bete wird angerichtet, während
   assert.equal(vorspeise.bild.haupt.text, 'Weiter');
   assert.equal(vorspeise.bild.karte.timer, null);
   assert.equal(vorspeise.bild.karte.wechsel.titel, 'Danach Gans mit Jus');
-  assert.match(vorspeise.bild.karte.wechsel.grund, /^fertig gegen 19:\d\d$/);
+  assert.equal(vorspeise.bild.karte.wechsel.grund, 'Hauptgang um 19:30');
+  assert.equal(haupt.bild.karte.wechsel.grund, 'Dessert um 20:15');
+  assert.deepEqual(haupt.bild.gaenge.map((g) => [g.name, g.zeit, g.zustand]), [['Vorspeise', '19:00', 'serviert'], ['Hauptgang', '19:30', 'jetzt'], ['Dessert', '20:15', '']]);
+  assert.equal(haupt.bild.gericht, null);
+  assert.equal(liste.find((e) => e.key === `${GANS}/anrichten/s04`).bild.gericht, 'Gans mit Jus');
   assert.match(vorspeise.bild.zaehler, /^\d+ von \d+ erledigt$/);
   assert.equal(vorspeise.bild.gesamt, r.bausteine.filter((b) => bausteine.includes(b)).flatMap((b) => b.schritte).length, 'Gang-Karten zählen nicht mit');
   // Pause
@@ -165,7 +171,7 @@ test('Gans und Fondant: Der Ofen heizt für das Dessert erst, wenn die Gans hera
   assert.ok(stelle(`${FONDANT}/backen/s01`) > stelle(`${GANS}/anrichten/s08`));
 });
 
-test('Die Pause vor dem Anrichten: „Jetzt schon weiter" beginnt es, ein einzelnes Gericht hat sie nicht', () => {
+test('Die Pause vor dem Anrichten: „Jetzt schon weiter" beginnt es', () => {
   const menue = menueHeute(mit(BETE), mit(GANS));
   const id = starte(menue, uhr(14));
   const { r, bausteine } = v.vorgang(id);
@@ -173,10 +179,99 @@ test('Die Pause vor dem Anrichten: „Jetzt schon weiter" beginnt es, ein einzel
   assert.match(f.kochBild(r, bausteine, uhr(14)).pause.satz, /^Alles vorbereitet\. Anrichten ab \*\*16:\d\d\*\*\.$/);
   assert.ok(f.schonWeiter(r, bausteine, uhr(14)));
   assert.equal(f.kochBild(r, bausteine, uhr(14)).karte.key.split('/')[0], GANS);
+});
+
+/** Die Gans für sich; `datum` null: ohne Termin. Liefert den eben geöffneten Kochmodus um 10:00. */
+function gansFuerSich(datum = heute()) {
   menueHeute(mit(GANS));
-  const allein = v.vorgang(k.oeffneVorgang(mit(GANS), k.faelligHeute(mit(GANS)), uhr(10)));
-  assert.equal(allein.s?.anlass?.art ?? z.kochen[allein.id].anlass.art, 'gericht');
-  assert.equal(f.kochBild(allein.r, allein.bausteine, uhr(10)).art, 'schritt');
+  if (!datum) plan.setzeTermin([GANS], null, null);
+  else if (datum !== heute()) plan.setzeTermin([GANS], datum, '19:00');
+  const g = mit(GANS);
+  const id = k.oeffneVorgang(g, g.bausteine.filter((b) => !erledigt(g, b)), uhr(10));
+  const { r, bausteine } = v.vorgang(id);
+  f.beginneFolge(r, bausteine, uhr(10));
+  return { id, r, bausteine, bild: (um = uhr(10)) => f.kochBild(r, bausteine, um) };
+}
+
+test('Ein einzelnes Gericht mit Termin heute hat die Pause auch; ohne Termin, an einem anderen Tag oder mit nur einem Teil nicht', () => {
+  const { id, bild } = gansFuerSich();
+  assert.equal(z.kochen[id].anlass.art, 'gericht');
+  const { pause, haupt, gaenge, gericht } = bild();
+  const { anrichten } = pause;
+  assert.match(pause.satz, /^Alles vorbereitet\. Anrichten ab \*\*1[56]:\d\d\*\*\.$/);
+  assert.equal(anrichten.hinweis, 'Dann geht es mit Brust und Anrichten weiter, damit das Essen um 19:00 steht.');
+  assert.deepEqual([haupt.text, gaenge, gericht], ['Jetzt schon weiter', [], null]);
+  const { liste, ende } = kocheDurch(id, uhr(10));
+  assert.equal(liste.filter((e) => e.art === 'gang').length, 0);
+  assert.ok(ende <= uhr(19, 10) && ende >= uhr(18, 40), zeit(ende));
+  assert.equal(gansFuerSich(null).bild().art, 'schritt');
+  assert.equal(gansFuerSich(tagPlus(heute(), 1)).bild().art, 'schritt');
+  const [r] = menueHeute2(kunst('solo', 'Hauptspeise', { a: [{}, {}] }));
+  k.oeffneVorgang(r, r.bausteine, uhr(10));
+  assert.equal(f.kochBild(r, r.bausteine, uhr(10)).art, 'schritt');
+});
+const menueHeute2 = (...rezepte) => { menueHeute(...rezepte); return rezepte; };
+
+test('Die Pause läutet zur Anrichtezeit wie jeder Timer; „Jetzt schon weiter" und „Weiter" beenden sie, „Zurück" stellt sie wieder', () => {
+  const { id, r, bausteine, bild } = gansFuerSich();
+  const { ab } = bild().pause.anrichten;
+  const eigene = () => z.timer.filter((t) => t.vorgang === id);
+  assert.deepEqual(eigene(), [{ id: `${GANS}/anrichten/pause`, vorgang: id, ende: ab, dauer: (ab - uhr(10)) / MIN }]);
+  assert.deepEqual([bild().leisten, bild().kapseln], [[], []], 'die Pause sagt es selbst');
+  assert.deepEqual(bereinigt(structuredClone(z)).stand.timer, z.timer, 'die Prüfung lässt ihn durch');
+  assert.equal(leben.begonneneTeile(id).size, 0, 'das Anrichten ist damit nicht begonnen');
+  assert.deepEqual(laeuftGerade(uhr(10)).timer.map((t) => [t.name, t.zustand, t.knoepfe.map((x) => x.art)]), [['Brust und Anrichten', 'beginnt dann', ['zumTeil']]]);
+  assert.ok(f.schonWeiter(r, bausteine, uhr(11)));
+  assert.deepEqual(eigene(), []);
+  assert.ok(f.zurueckBlaettern(r, bausteine, uhr(11)));
+  assert.equal(eigene()[0].ende, ab);
+  // Abgelaufen: Er läutet, bis „Ton aus“ getippt ist.
+  assert.ok(!laeutet(ab - 1) && laeutet(ab + 30 * MIN));
+  const [leiste] = bild(ab + 1000).leisten;
+  assert.deepEqual([leiste.name, leiste.tonAus], ['Brust und Anrichten', true]);
+  assert.equal(bild(ab + 1000).pause.satz, 'Jetzt anrichten.');
+  assert.equal(f.ordnePausen(ab + 1000), false, 'er bleibt stehen');
+  assert.ok(f.weiter(r, bausteine, ab + 60000));
+  assert.deepEqual([eigene(), bild(ab + 60000).art], [[], 'schritt']);
+});
+
+test('Die Pause folgt dem Termin, und mit dem Kochen verschwindet sie', () => {
+  const { id, bild } = gansFuerSich();
+  const { ab } = bild().pause.anrichten;
+  plan.setzeTermin([GANS], heute(), '20:00');
+  assert.ok(f.ordnePausen(uhr(10)));
+  assert.deepEqual(z.timer.map((t) => t.ende - ab), [60 * MIN]);
+  assert.equal(f.ordnePausen(uhr(10)), false);
+  plan.setzeTermin([GANS], tagPlus(heute(), 1), '19:00');
+  f.ordnePausen(uhr(10));
+  assert.deepEqual(z.timer, []);
+  plan.setzeTermin([GANS], heute(), '19:00');
+  const nochmal = gansFuerSich();
+  assert.equal(z.timer.length, 1);
+  delete z.kochen[nochmal.id];
+  assert.equal(leben.wartenderTeil(mit(GANS), m.anrichtenVon(mit(GANS))), null, 'kein wartender Teil');
+  assert.ok(f.ordnePausen(uhr(10)));
+  assert.deepEqual(z.timer, []);
+  assert.ok(id);
+});
+
+test('Nach der Gang-Karte kommt das Schlussstück des nächsten Gangs erst zu seiner Zeit; „Jetzt schon weiter" zieht es vor', () => {
+  const w = { timer: 20, timerBis: 60, frei: true }; // der Timer steht auf dem unteren Wert, geplant wird mit dem oberen
+  const menue = menueHeute(kunst('v', 'Vorspeise', { a: [{}, {}] }), kunst('h', 'Hauptspeise', { a: [{}, w, {}, {}, {}] }));
+  const id = starte(menue, uhr(17));
+  const { liste } = kocheDurch(id, uhr(17), { bis: (bild) => bild.art === 'gang' });
+  const { r, bausteine } = v.vorgang(id);
+  const { um } = liste.at(-1);
+  assert.ok(f.weiter(r, bausteine, um));
+  const { pause } = f.kochBild(r, bausteine, um);
+  assert.equal(pause.satz, `Alles vorbereitet. Anrichten ab **${zeit(pause.anrichten.ab)}**.`);
+  assert.ok(pause.anrichten.ab >= uhr(19, 15) && pause.anrichten.ab < uhr(19, 30), zeit(pause.anrichten.ab));
+  assert.match(pause.anrichten.hinweis, /damit der Hauptgang um 19:30 steht\.$/);
+  assert.equal(z.timer.find((t) => t.id === 'h/a/pause').ende, pause.anrichten.ab);
+  assert.ok(f.schonWeiter(r, bausteine, um));
+  assert.equal(f.kochBild(r, bausteine, um).karte.key, 'h/a/s03');
+  assert.ok(f.weiter(r, bausteine, um + MIN));
+  assert.equal(f.kochBild(r, bausteine, um + MIN).karte.key, 'h/a/s04', 'einmal begonnen, geht es ohne Pause weiter');
 });
 
 test('Hauptspeise mit Beilage und Soße: ein Gang, keine Gang-Karte, alle sind zur selben Zeit fertig', () => {
@@ -232,6 +327,46 @@ test('Alle Paare aus 30 Rezepten: Jedes Menü kommt ans Ende, kein Schlussstück
   }
 });
 
+/** Wie weit jeder Gang laut `eintraege` von seiner Servierzeit liegt, in Minuten; minus: zu früh. */
+const abstaende = (menue, eintraege) => menue.gaenge.map((g) => {
+  const seine = eintraege.filter((e) => !e.nachsehen && g.gerichte.some((r) => e.schritt.teil === `${r.id}/${m.anrichtenVon(r).id}`));
+  return (Math.max(...seine.flatMap((e) => [e.bis ?? 0, e.wartetBis ?? 0])) - g.um) / MIN;
+});
+
+test('Abstand zur Servierzeit über dieselben Paare: kein Gang mehr als 20 Minuten zu früh; kommt einer über 10 Minuten zu spät, sagt es die Warnung', () => {
+  let spaete = 0;
+  for (const [i, a] of stichprobe.entries()) for (const b of stichprobe.slice(i + 1)) {
+    const menue = menueHeute(a, b);
+    const an = anfangenUm(a);
+    const { warnungen } = tagesRechnung(posten(), heute(), an.um);
+    const abstand = abstaende(menue, voraus(menue, an.um).eintraege);
+    abstand.forEach((x, n) => {
+      const wer = `${a.id} + ${b.id}: Gang ${n + 1} ${x} Min.`;
+      assert.ok(x >= -m.ZU_FRUEH, wer);
+      if (x <= 10) return;
+      spaete += 1;
+      assert.ok(n && x < 30, wer);
+      assert.ok(warnungen.some((w) => w.text.startsWith(`${menue.gaenge[n].name} so erst ca. `)), `${wer} ${JSON.stringify(warnungen.map((w) => w.text))}`);
+    });
+    if (abstand.every((x) => x <= 10)) assert.deepEqual(warnungen.filter((w) => w.art === 'essen').map((w) => w.text), [], `${a.id} + ${b.id}`);
+  }
+  assert.ok(spaete <= 5, `${spaete} zu spät`);
+});
+
+test('Belegt der Hauptgang den Ofen, bis das Dessert ihn bräuchte, nennen Plan und Termin-Blatt den späteren Gang mit dem Grund, einmal', () => {
+  const ofen = (timer, grad) => ({ timer, frei: true, geraet: { name: 'ofen', grad, art: 'Umluft' } });
+  menueHeute(kunst('braten', 'Hauptspeise', { a: [{}, ofen(120, 90), {}] }), kunst('auflauf', 'Dessert', { a: [{}, ofen(90, 180), {}] }));
+  const [r] = daten.rezepte;
+  const an = anfangenUm(r);
+  const { warnungen } = tagesRechnung(posten(), heute(), an.um - 60 * MIN);
+  assert.equal(warnungen.length, 1);
+  assert.match(warnungen[0].text, /^Dessert so erst ca\. 20:1\d\.$/);
+  assert.equal(warnungen[0].grund, 'Der Ofen ist vorher belegt (BRATEN).');
+  const probe = terminProbe(['braten', 'auflauf'], heute(), '19:00', an.um - 60 * MIN);
+  assert.deepEqual(probe.warnungen, warnungen.map(({ text, grund }) => ({ text, grund })));
+  assert.equal(probe.anfang.um, an.um);
+});
+
 test('Einige Paare Karte für Karte bis „Fertig"', () => {
   for (let i = 0; i < stichprobe.length; i += 2) {
     const menue = menueHeute(stichprobe[i], stichprobe[i + 1]);
@@ -264,6 +399,18 @@ test('„Anfangen um": auch für ein einzelnes Gericht; nicht, wenn schon gekoch
   assert.equal(anfangenUm(r), null, 'nichts mehr offen');
 });
 
+test('Eine Rechnung: Die Warnung eines einzelnen Gerichts nennt dieselbe Zeit wie „Anfangen um"', () => {
+  for (const id of [GANS, RAVIOLO, 'kalbsbaeckchen-in-rotwein-portwein-jus']) {
+    menueHeute(mit(id));
+    const an = anfangenUm(mit(id));
+    assert.deepEqual(tagesRechnung(posten(), heute(), an.um).warnungen, [], id);
+    const [w] = tagesRechnung(posten(), heute(), uhr(18, 45)).warnungen;
+    assert.equal(w.beginn, an.um, id);
+    const [p] = terminProbe([id], heute(), '19:00', uhr(18, 45)).warnungen;
+    assert.ok(p.grund.startsWith(`Du müsstest um ${zeit(an.um)} anfangen`), p.grund);
+  }
+});
+
 test('Wer zur vorgeschlagenen Zeit anfängt, bekommt keine Warnung; wer viel zu spät dran ist, eine für das Menü mit derselben Uhrzeit', () => {
   drei();
   const an = anfangenUm(mit(BETE));
@@ -274,6 +421,80 @@ test('Wer zur vorgeschlagenen Zeit anfängt, bekommt keine Warnung; wer viel zu 
   assert.equal(w.beginn, an.um);
   const probe = terminProbe([BETE, GANS, FONDANT], heute(), '19:00', uhr(18, 30));
   assert.ok(probe.warnungen.some((x) => x.grund.startsWith(`Du müsstest um ${zeit(an.um)} anfangen`)));
+});
+
+test('Der Esstag im Plan: ein Eintrag je Termin mit Servierzeiten und Vorschlag; „Kochen" führt zum ganzen Menü', () => {
+  menueHeute(mit(BETE), mit(GANS), mit(FONDANT));
+  const an = anfangenUm(mit(GANS));
+  const am = (um) => esstage(posten(), heute(), tagesRechnung(posten(), heute(), um).warnungen, um);
+  const [x, ...rest] = am(uhr(0, 5));
+  assert.equal(rest.length, 0);
+  assert.equal(x.ziel, plan.menues()[0].id);
+  assert.equal(x.zeiten, 'Vorspeise 19:00 · Gans mit Jus 19:30 · Dessert 20:15');
+  assert.deepEqual(x.anfang, { text: `Anfangen um ${zeit(an.um)}`, unter: `Vorschlag, mit ${an.puffer} Min. Puffer.` });
+  assert.equal(x.kocht, false);
+  assert.deepEqual(z.plan.map(servierZeit), ['19:00', '19:30', '20:15']);
+  assert.equal(am(an.um + 5 * MIN)[0].anfang.text, 'Jetzt anfangen', 'Der Puffer trägt noch');
+  assert.equal(am(uhr(18, 45))[0].anfang, null, 'Zu spät sagt es die Warnung');
+  const id = k.kocheTeile(plan.menueVon(mit(GANS)), k.menueFaellig(plan.menueVon(mit(GANS))));
+  const { r, bausteine } = v.vorgang(id);
+  f.beginneFolge(r, bausteine, uhr(19));
+  f.weiter(r, bausteine, uhr(19));
+  assert.equal(esstage(posten(), heute(), [])[0].kocht, true);
+});
+
+test('Wer zur vorgeschlagenen Zeit anfängt, hat gleich zu tun; eine Minute früher ist noch Pause', () => {
+  for (const ids of [[BETE, GANS, FONDANT], [GANS]]) {
+    menueHeute(...ids.map(mit));
+    const { um } = anfangenUm(mit(GANS));
+    const menue = plan.menueVon(mit(GANS)) ?? mit(GANS);
+    const id = menue.gerichte ? k.kocheTeile(menue, k.menueFaellig(menue)) : k.oeffneVorgang(menue, k.kochAuswahl(menue).bausteine);
+    const { r, bausteine } = v.vorgang(id);
+    f.beginneFolge(r, bausteine, um - MIN);
+    assert.equal(f.kochBild(r, bausteine, um - MIN).pause.anrichten.ab, um);
+    assert.ok(f.kochBild(r, bausteine, um).pause.bereit);
+  }
+});
+
+test('Der Esstag: Zwei Termine stehen nach der Uhrzeit, ein einzelnes Gericht ohne Servierzeiten; ist alles erledigt, gibt es nichts zu kochen', () => {
+  const [spaet, frueh] = neu(kunst('spaet', 'Dessert'), kunst('frueh', 'Hauptspeise'));
+  plan.setzeTermin([spaet.id], heute(), '21:00');
+  plan.setzeTermin([frueh.id], heute(), '12:00');
+  const tage = esstage(posten(), heute(), [], uhr(8));
+  assert.deepEqual(tage.map((x) => [x.ziel, x.zeiten]), [['frueh', ''], ['spaet', '']]);
+  hakeAb(frueh, 'a', true);
+  assert.deepEqual(esstage(posten(), heute(), [], uhr(8)).map((x) => [x.ziel, x.anfang?.text.startsWith('Anfangen um')]), [[null, undefined], ['spaet', true]]);
+});
+
+test('Der Vorschlag in Worten: Liegt der Beginn an einem anderen Tag, steht der Tag dabei', () => {
+  const an = { um: uhr(21, 35), puffer: 15 };
+  assert.equal(anfangAngabe(an, heute(), false, uhr(12), 'gegen').text, 'Anfangen gegen 21:35');
+  assert.match(anfangAngabe(an, tagPlus(heute(), 1), false, uhr(12)).text, /^Anfangen \S+ .*21:35$/);
+  assert.equal(anfangAngabe(null, heute(), false), null);
+});
+
+test('Das Menü, das im Termin-Blatt entsteht: samt dem, wer dann schon isst, ohne den Plan zu ändern', () => {
+  const [vor, haupt, nach] = neu(kunst('vor', 'Vorspeise'), kunst('haupt', 'Hauptspeise'), kunst('nach', 'Dessert'));
+  plan.setzeTermin([vor.id], heute(), '19:00');
+  const vorher = JSON.stringify(z.plan);
+  assert.deepEqual(plan.menueMit([haupt.id, nach.id], heute(), '19:00').gaenge.map((g) => g.name), ['Vorspeise', 'Hauptgang', 'Dessert']);
+  assert.equal(plan.menueMit([haupt.id], heute(), '20:00'), null);
+  assert.equal(JSON.stringify(z.plan), vorher);
+  setzePortionen(vor, 6);
+  assert.equal(plan.zahlFuerTermin([haupt.id], heute(), '19:00'), 6, 'Wer dazukommt, übernimmt die Zahl');
+  assert.equal(plan.zahlFuerTermin([haupt.id], heute(), '20:00'), null);
+});
+
+test('Geräte des Menüs: jedes einmal, der Haken steht bei jedem Gericht, das es braucht', () => {
+  const [a, b] = neu(kunst('a', 'Vorspeise'), kunst('b', 'Dessert'));
+  a.bausteine[0].geraete = ['Sieb'];
+  b.bausteine[0].geraete = ['Sieb', 'Topf'];
+  const paare = [a, b].map((r) => ({ r, bausteine: r.bausteine }));
+  const zeilen = () => geraeteZeilen(paare).map((x) => [x.name, !!x.an]);
+  assert.deepEqual(zeilen(), [['Sieb', false], ['Topf', false]]);
+  setzeGeraet(paare, geraetSchluessel('Sieb'), true);
+  assert.deepEqual(zeilen(), [['Sieb', true], ['Topf', false]]);
+  assert.deepEqual(Object.keys(z.bereit).sort(), ['a', 'b']);
 });
 
 test('Während das Menü kocht, nennt der Plan dasselbe Ende wie die Kochkarte', () => {

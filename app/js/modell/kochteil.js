@@ -7,7 +7,7 @@
 //
 // Nur im Menü trägt ein Anrichten dazu (menue.js): `rang` (seine Servierzeit; kleiner geht vor), `ab` (früher beginnt es nicht),
 // `ofenplan` ([{ key, grad, art, von, bis }], wann es den Ofen brauchen wird) `nach` (das Servieren des Gangs davor, auf das sein
-// Schlussstück wartet) und `schlussAb` (siehe `imSchlussstueck`). Eine Gang-Karte ist ein Teil mit einem einzigen Schritt (`gang: true`).
+// Schlussstück wartet), `schlussAb` (siehe `imSchlussstueck`) und `schlussUm` (vor dieser Uhrzeit beginnt es nach der Gang-Karte nicht). Eine Gang-Karte ist ein Teil mit einem einzigen Schritt (`gang: true`).
 
 export const istFrei = (s) => !!s.timer && s.frei === true;
 export const istGebunden = (s) => !!s.timer && s.frei !== true;

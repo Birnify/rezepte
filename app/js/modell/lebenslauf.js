@@ -12,7 +12,7 @@ import { z, speichern } from './stand.js';
 import { rezept, erledigt } from './rezepte.js';
 import { teilKey, schrittKey, schrittKeys, ausKey, vorgaengeVon, vorgang, gerichteIn, alsMenue, istBegonnen, setzeTeile } from './vorgang.js';
 import { istGangKey } from './menue.js';
-import { timerOrt, istLose, amEnde, wartetAufErledigt } from './timer.js';
+import { timerOrt, istLose, istPausenTimer, amEnde, wartetAufErledigt } from './timer.js';
 
 const STUNDE = 3600000;
 const LIEGEN_GEBLIEBEN = 24 * STUNDE;
@@ -34,11 +34,13 @@ export const aktiverVorgang = (r) => vorgaengeVon(r)
 /** Die Teile eines Vorgangs, an denen schon etwas getan ist, als Menge von „rezept/teil". */
 export function begonneneTeile(id) {
   const teil = (key) => { const { rid, bid } = ausKey(key); return `${rid}/${bid}`; };
-  return new Set([...z.kochen[id].fertig.filter((key) => !istGangKey(key)), ...timerVon(id).map((t) => t.id)].map(teil));
+  return new Set([...z.kochen[id].fertig.filter((key) => !istGangKey(key)), ...timerVon(id).filter((t) => !istPausenTimer(t)).map((t) => t.id)].map(teil));
 }
 
 /** Ein Gericht verlässt den Plan oder bekommt einen anderen Tag: Was von seinem Kochen noch nicht begonnen ist, entfällt. Speichert nicht. */
 export function nurBegonnenes(r) {
+  // Die Pause gilt dem alten Termin; braucht es wieder eine, stellt die Kochfolge sie neu (`ordnePausen`).
+  z.timer = z.timer.filter((t) => !(istPausenTimer(t) && vorgaengeVon(r).some(({ id }) => id === t.vorgang)));
   for (const { id, bausteine } of vorgaengeVon(r)) {
     const teile = begonneneTeile(id);
     const begonnen = hatBegonnen(id);
@@ -120,8 +122,8 @@ export function raeumePortionen() {
 // ---------- wartende Teile ----------
 
 /** Alle Timer ohne Kochvorgang, deren Teil es in diesem Gericht gibt. */
-export const wartendeTimer = (r) => z.timer.filter((t) => istLose(t) && r.bausteine.includes(timerOrt(t).b));
-const loseTimer = (r, b) => z.timer.filter((t) => istLose(t) && timerOrt(t).b === b).sort((x, y) => y.ende - x.ende);
+export const wartendeTimer = (r) => z.timer.filter((t) => istLose(t) && !istPausenTimer(t) && r.bausteine.includes(timerOrt(t).b));
+const loseTimer = (r, b) => z.timer.filter((t) => istLose(t) && !istPausenTimer(t) && timerOrt(t).b === b).sort((x, y) => y.ende - x.ende);
 
 /**
  * Hat der Teil noch einen Timer ohne Kochvorgang? { timer, alle, schritt, fertig }, sonst null; bei mehreren zählt, was zuletzt
@@ -197,6 +199,7 @@ export function ordneKochstand(jetzt = Date.now()) {
     const frisch = alle.filter(({ id }) => z.kochen[id] && hatBegonnen(id) && !liegtGeblieben(id, jetzt));
     if (frisch.length > 1) fuehreZusammen(r, frisch);
   }
+  z.timer = z.timer.filter((t) => !(istPausenTimer(t) && istLose(t)));
   for (const t of z.timer) if (istLose(t) && t.vorgang != null && amEnde(t)) t.vorgang = null;
   raeumePortionen();
   if (bild() === vorher) return false;

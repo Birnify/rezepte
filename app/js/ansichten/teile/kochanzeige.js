@@ -25,6 +25,22 @@ function passeVorschauAn(karte, satz) {
   if (!passtSatz(karte, satz)) satz.style.fontSize = '30px';
 }
 
+/**
+ * Im Menü weicht zuerst das Gericht im Kopf (`ohnegericht`), ehe sonst etwas kleiner wird (konzept-verbesserung.md 1.2): Die erste
+ * Aufteilung wird mit und ohne es versucht, jede weitere ohne. Liefert `passt`, das bei jeder Aufteilung so misst.
+ */
+function gerichtZuerst(koch, passt) {
+  let mit = !!koch.querySelector('.kopfgericht');
+  koch.classList.toggle('ohnegericht', !mit);
+  return (wahl) => {
+    if (passt(wahl)) return true;
+    if (!mit) return false;
+    mit = false;
+    koch.classList.add('ohnegericht');
+    return passt(wahl);
+  };
+}
+
 function passeTelefonAn(koch, satz) {
   const karte = document.getElementById('kochkarte');
   if (koch.classList.contains('schrittvorschau')) { passeVorschauAn(karte, satz); return; }
@@ -32,11 +48,11 @@ function passeTelefonAn(koch, satz) {
   const rolle = karte.scrollTop;
   const seitenrolle = window.scrollY;
   koch.classList.remove('seitig');
-  const wahl = waehleTelefon((stufe) => {
+  const wahl = waehleTelefon(gerichtZuerst(koch, (stufe) => {
     koch.dataset.stufe = stufe;
     brichLangesFett(satz);
     return passtSatz(karte, satz);
-  }, istNiedrig(), () => karte.clientHeight);
+  }), istNiedrig(), () => karte.clientHeight);
   koch.classList.toggle('seitig', wahl.seite);
   if (wahl.seite) koch.style.setProperty('--fest', `${koch.querySelector('.timerplatz')?.offsetHeight ?? 0}px`);
   karte.scrollTop = rolle;
@@ -134,17 +150,19 @@ function passeTafelAn(tafel, flaeche, satz) {
     setze(wahl);
     return wahl.passt;
   };
+  const mitGericht = (passt) => (vorschau ? passt : gerichtZuerst(tafel, passt));
   if (quer) {
-    const wahl = waehleQuer((w) => {
+    const wahl = waehleQuer(mitGericht((w) => {
       satz.style.fontSize = `${w.satz}px`;
       tafel.dataset.eng = w.eng;
       if (!vorschau) stelleAktion(tafel, ablage, w.rechts);
       return passtSatz(flaeche, satz);
-    }, stufen, !!tafel.querySelector('.verschiebbar'));
+    }), stufen, !!tafel.querySelector('.verschiebbar'));
     if (!wahl.passt) flaeche.classList.add('rollt');
     if (!waehle({ saetze: [null], zutaten }, () => ablage.scrollHeight <= ablage.clientHeight + 1)) ablage.classList.add('rollt');
-  } else if (!stufen.some((eng) => { tafel.dataset.eng = eng; return waehle({ zutaten }, () => passtSatz(flaeche, satz)); })) {
-    flaeche.classList.add('rollt');
+  } else {
+    const passt = mitGericht(() => passtSatz(flaeche, satz));
+    if (!stufen.some((eng) => { tafel.dataset.eng = eng; return waehle({ zutaten }, passt); })) flaeche.classList.add('rollt');
   }
   legeBlatt(tafel, ablage);
 }

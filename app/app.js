@@ -4,6 +4,7 @@ import { uebernimmDaten } from './js/modell/rezepte.js';
 import { neuLesen, gesperrt, beschaedigt } from './js/modell/stand.js';
 import { wandleAltenStand, gleicheRezepteAb, kochstandMeldung } from './js/modell/umwandlung.js';
 import { ordneKochstand } from './js/modell/lebenslauf.js';
+import { ordnePausen } from './js/modell/kochfolge.js';
 import { stelleAlteStill } from './js/modell/timer.js';
 import { richteRoutenEin, finde } from './js/kern/router.js';
 import { richteEinstiegEin, schaueNach, sicher } from './js/kern/einstieg.js';
@@ -32,6 +33,8 @@ nachDemZeichnen(unterzone);
 nachDemZeichnen(pruefeMeldung);
 nachDemZeichnen(schreibeZeiten);
 nachDemZeichnen(messeZone);
+// Was zum Zeichnen geführt hat (ein verlegter Termin, ein beendetes Kochen), kann eine Pause ändern; danach stimmt sie, und es bleibt bei einem Mal.
+nachDemZeichnen(() => sicher(() => { if (!gesperrt() && ordnePausen()) queueMicrotask(neuZeichnen); }, { still: true }));
 let statt = ''; // ersetzt beim Start die Meldung der Route
 nachDemZeichnen((_, meldung) => {
   const wie = beschaedigt();
@@ -62,7 +65,7 @@ function beobachteStand() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
     schaueNach();
-    sicher(() => { if (!gesperrt() && ordneKochstand()) neuZeichnen(); }, { still: true });
+    sicher(() => { if (!gesperrt() && [ordneKochstand(), ordnePausen()].some(Boolean)) neuZeichnen(); }, { still: true });
   });
 }
 
@@ -78,7 +81,7 @@ async function starte() {
   }
   // Erst jetzt: Ein Stand im alten Format braucht die Rezepte. Bis hierher hat ihn nichts angefasst.
   wandleAltenStand();
-  if (!gesperrt()) sicher(() => { gleicheRezepteAb(); ordneKochstand(); stelleAlteStill(); }, { still: true });
+  if (!gesperrt()) sicher(() => { gleicheRezepteAb(); ordneKochstand(); stelleAlteStill(); ordnePausen(); }, { still: true });
   if (gesperrt()) { appStart.zeige('sperre'); return; }
   const [, , , unbekannt] = finde(location.hash);
   if (unbekannt && await sucheUnbekanntesRezept() === 'spaeter') statt = 'Dieses Rezept ist noch nicht geladen. Bitte später noch einmal öffnen.';

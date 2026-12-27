@@ -3,6 +3,7 @@ import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../kern/blatt.js';
 import { neuZeichnen } from '../kern/buehne.js';
 import { ersetze, zurueck, verlasse, nameVon } from '../kern/router.js';
 import { adresse } from '../adressen.js';
+import { kurz } from '../helfer.js';
 import { rezept, gerichtVon } from '../modell/rezepte.js';
 import { kochAuswahl, oeffneVorgang, schrittText, zurGemerktenStelle, zielNachFertig } from '../modell/kochen.js';
 import { planEintrag } from '../modell/plan.js';
@@ -121,6 +122,7 @@ function nachZeichnen(r, bausteine, bild) {
   balkenZiehen(bild.folge, {
     aktuell: () => stelle(bild),
     text: ({ schritt }) => schrittText(r, schritt),
+    gericht: ({ b }) => kurz(gerichtVon(r, b)),
     beiSprung: (i) => {
       schliesseBlatt();
       folge.ansehen(r, bausteine, bild.folge[i].key);

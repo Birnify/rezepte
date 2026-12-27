@@ -1,12 +1,13 @@
-// Blatt „Termin": Datum und Uhrzeit für ein oder mehrere Gerichte, bei einem auch, für wie viele.
+// Blatt „Termin": Datum, Uhrzeit und für wie viele, für ein oder mehrere Gerichte (Maße: entwurf-vorschau V-C05 bis V-C08).
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../../kern/blatt.js';
 import { esc, tagDatum, tageAbHeute, heute, tagPlus, alsDatum, wochentag, kurz, portionenText } from '../../helfer.js';
 import { rezept, portionen } from '../../modell/rezepte.js';
-import { portionenWahl } from '../../modell/portionen.js';
-import { setzeTermin, terminText, terminVorgabe } from '../../modell/plan.js';
-import { terminProbe } from '../../modell/tagesrechnung.js';
+import { portionenWahl, menuePortionen } from '../../modell/portionen.js';
+import { setzeTermin, terminText, terminVorgabe, menueMit, zahlFuerTermin } from '../../modell/plan.js';
+import { zaehltMit } from '../../modell/menue.js';
+import { terminProbe, anfangAngabe } from '../../modell/tagesrechnung.js';
 import { STANDARD_ZEIT } from '../../modell/stand.js';
-import { hakenZeile, warnFlaechen, bogen, blattlage } from '../../ui/bausteine.js';
+import { fotoHakenZeile, warnFlaechen, bogen, blattlage } from '../../ui/bausteine.js';
 import { kreuz, zeilenSymbol } from '../../ui/icons.js';
 import { vergissRollstand } from '../../ui/rollstand.js';
 import { bitteUmDauerspeicher } from '../../dienste/dauerspeicher.js';
@@ -23,11 +24,16 @@ export function oeffneTermin(ids, mitListe, vorgabe) {
 
 const aufzaehlung = (namen) => (namen.length < 2 ? namen.join('') : `${namen.slice(0, -1).join(', ')} und ${namen.at(-1)}`);
 
+const zeitVon = (blatt) => blatt.zeit || STANDARD_ZEIT;
+/** Das Menü, das mit den gewählten Gerichten entsteht, samt denen, die schon an diesem Termin gegessen werden; null bei einem. */
+const menueIm = (blatt) => (blatt.an.size ? menueMit([...blatt.an], blatt.datum, zeitVon(blatt)) : null);
+
 /** Worauf sich die Vorbereitung verteilt, und ob der Termin so zu halten ist. */
 function folgen(blatt) {
-  const { tage, warnungen } = terminProbe([...blatt.an], blatt.datum, blatt.zeit || STANDARD_ZEIT);
+  const { tage, anfang, warnungen } = terminProbe([...blatt.an], blatt.datum, zeitVon(blatt));
+  const beginn = anfangAngabe(anfang, blatt.datum, warnungen.length > 0, Date.now(), 'gegen');
   const satz = tage.length ? `<p class="neben">Am ${tagDatum(blatt.datum)} Die Vorbereitung verteilt sich auf ${aufzaehlung(tage.map(tagDatum))} Jeden Teil kannst du danach verschieben.</p>` : '';
-  return `${satz}${warnungen.length ? `${warnFlaechen(warnungen, { offen: !!blatt.warnungenOffen, aktion: 'blattWarnungen' })}<p class="neben">Setzen geht trotzdem. Der Plan zeigt dann ${warnungen.length > 1 ? 'dieselben Warnungen' : 'dieselbe Warnung'}.</p>` : ''}`;
+  return `${beginn ? `<p class="terminanfang"><b>${esc(beginn.text)}</b></p>` : ''}${satz}${warnungen.length ? `${warnFlaechen(warnungen, { offen: !!blatt.warnungenOffen, aktion: 'blattWarnungen' })}<p class="neben">Setzen geht trotzdem. Der Plan zeigt dann ${warnungen.length > 1 ? 'dieselben Warnungen' : 'dieselbe Warnung'}.</p>` : ''}`;
 }
 /** Die gewählte Marke in der Tagesreihe, ohne neu zu zeichnen (siehe `zeigeFolgen`). */
 function zeigeTag({ datum }) {
@@ -40,8 +46,12 @@ function zeigeTag({ datum }) {
 }
 /** Nur dieser Teil des Blatts: Neu gezeichnet verlören Uhrzeit und Datum am iPhone ihr Rad. */
 function zeigeFolgen() {
-  const el = document.getElementById('terminfolgen');
-  if (el) el.innerHTML = folgen(offenesBlatt());
+  const blatt = offenesBlatt();
+  // Mit dem Termin ändert sich auch, mit wem zusammen gegessen wird: Servierzeiten und „Für wie viele?“.
+  for (const [id, html] of [['terminfolgen', folgen], ['terminportionen', regler], ['terminliste', gerichtListe]]) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html(blatt);
+  }
 }
 
 const WOCHEN = 8;
@@ -65,14 +75,28 @@ function tagesReihe({ datum }) {
 }
 
 function gerichtListe(blatt) {
-  const zeilen = blatt.ids.map((id) => hakenZeile({
-    aktion: 'blattGericht', key: id, an: blatt.an.has(id), name: kurz(rezept(id)), unter: blatt.ids.length > 1 ? portionenText(portionen(rezept(id))) : ''
+  const gaenge = menueIm(blatt)?.gaenge ?? [];
+  const wann = (r) => { const g = gaenge.find((x) => x.gerichte.includes(r)); return g && `${g.name} ${new Date(g.um).toLocaleTimeString('de-DE', { hour: 'numeric', minute: '2-digit' })}`; };
+  const zeilen = blatt.ids.map(rezept).map((r) => fotoHakenZeile({
+    aktion: 'blattGericht', key: r.id, an: blatt.an.has(r.id), r, name: kurz(r), unter: esc((blatt.an.has(r.id) && wann(r)) || portionenText(portionen(r)))
   }));
   return `<div class="karte">${zeilen.join('')}</div>`;
 }
 
-/** Die Zahl für das eine Gericht des Blatts: die geltende, bis hier daran gedreht wird. Mehrere Gerichte haben je ihre eigene. */
-const wahl = ({ ids, zahl }) => portionenWahl(rezept(ids[0]), { n: zahl ?? portionen(rezept(ids[0])) });
+/** „Für wie viele?": die geltende Zahl, bis hier daran gedreht wird; beim Menü gilt sie für alle Gerichte des Termins. */
+function wahl(blatt) {
+  const menue = menueIm(blatt);
+  const n = zahlFuerTermin([...blatt.an], blatt.datum, zeitVon(blatt), blatt.zahl);
+  if (menue?.gerichte.some(zaehltMit)) return menuePortionen(menue, n);
+  const [r] = [...blatt.an, ...blatt.ids].map(rezept);
+  return portionenWahl(r, { n: n ?? portionen(r) });
+}
+function regler(blatt) {
+  const menue = menueIm(blatt);
+  const { saetze, ...rest } = wahl(blatt);
+  const fuer = menue && `Gilt für das Menü: ${menue.gerichte.filter(zaehltMit).map((r) => kurz(r)).join(', ')}`;
+  return portionenRegler({ ...rest, saetze: [fuer, ...saetze].filter(Boolean) }, 'blattPortion', 'Für wie viele?');
+}
 
 /** Das Blatt, wenn gerade der Termin offen ist; sonst nichts. */
 export function terminBlatt() {
@@ -85,8 +109,8 @@ export function terminBlatt() {
     ${blattlage}
     ${tagesReihe(blatt)}
     <div class="karte"><label class="zeile uhrzeit"><span class="zeile-text">Essen um</span><input type="time" data-eingabe="zeit" value="${esc(blatt.zeit)}"></label>
-      ${blatt.ids.length > 1 ? '' : portionenRegler(wahl(blatt), 'blattPortion', 'Für wie viele?')}</div>
-    ${blatt.mitListe ? gerichtListe(blatt) : ''}
+      <div id="terminportionen">${regler(blatt)}</div></div>
+    ${blatt.mitListe ? `<div id="terminliste">${gerichtListe(blatt)}</div>` : ''}
     <div id="terminfolgen" role="status">${folgen(blatt)}</div>
     ${neben.length ? `<div class="terminneben">${neben.join('')}</div>` : ''}
     <button type="button" class="umriss haupt" data-aktion="terminSetzen">${blatt.entfernbar ? 'Termin ändern' : 'Termin setzen'}</button>`, 'bogen terminblatt');
@@ -118,7 +142,7 @@ export const blattAktionen = ({ herausnehmen = herausnehmenHier } = {}) => ({
   terminSetzen: () => {
     const blatt = offenesBlatt();
     if (!blatt.an.size) { hinweis('Nichts ausgewählt.'); return false; }
-    const { umgelegt, zahl, rueckgaengig } = setzeTermin([...blatt.an], blatt.datum, blatt.zeit || STANDARD_ZEIT, blatt.zahl);
+    const { umgelegt, zahl, rueckgaengig } = setzeTermin([...blatt.an], blatt.datum, zeitVon(blatt), blatt.zahl);
     bitteUmDauerspeicher();
     ladeGeplanteFotos();
     schliesseBlatt();

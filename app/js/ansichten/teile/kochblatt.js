@@ -12,7 +12,7 @@ const schliesser = '<button type="button" class="rund" data-aktion="blattZu" ari
 
 /** Ein Schritt der Folge; ein Tipp zeigt ihn nur an. `text` ersetzt den Satz. */
 function ablaufZeile(e, { text = e.satz, rechts = '', fest = false } = {}) {
-  const inhalt = `${punkt(e.b, 36)}<span class="ablaufworte"><small>${esc(e.b.name)}${e.amOfen ? ' · wartet auf den Ofen' : ''}</small><span class="zweizeilig" lang="de">${esc(text)}</span></span>${rechts}`;
+  const inhalt = `${punkt(e.b, 36)}<span class="ablaufworte"><small>${esc(e.b.name)}${e.gericht ? ` · ${esc(e.gericht)}` : ''}${e.amOfen ? ' · wartet auf den Ofen' : ''}</small><span class="zweizeilig" lang="de">${esc(text)}</span></span>${rechts}`;
   return fest ? `<div class="ablaufzeile">${inhalt}</div>`
     : `<button type="button" class="ablaufzeile" data-aktion="schrittAnsehen" data-key="${esc(e.key)}">${inhalt}${pfeil}</button>`;
 }
@@ -46,10 +46,13 @@ function zutatenListe(r, b) {
 }
 
 /** Zutaten und Ablauf mit Umschalter. In der Pause gelten die Zutaten des Teils, der als Nächstes kommt. */
-function folgeBlatt(r, bild, offen) {
+function folgeBlatt(r, bild, reiter) {
   const { b } = bild.karte ?? bild.pause;
+  // Zum Servieren gehören keine Zutaten.
+  const ohneZutaten = bild.art === 'gang';
+  const offen = ohneZutaten ? 'ablauf' : reiter;
   const knoepfe = REITER.map(([art, name]) => `<button type="button" data-aktion="folgeBlatt" data-key="${art}" aria-pressed="${art === offen}">${name}</button>`);
-  return bogen(offen === 'ablauf' ? 'Ablauf' : 'Zutaten', `<div class="kochblattkopf"><div class="umschalter">${knoepfe.join('')}</div>${schliesser}</div>${offen === 'ablauf' ? ofenFlaeche(bild.ablauf.ofen) : ''}
+  return bogen(offen === 'ablauf' ? 'Ablauf' : 'Zutaten', `<div class="kochblattkopf">${ohneZutaten ? '<h2>Ablauf</h2>' : `<div class="umschalter">${knoepfe.join('')}</div>`}${schliesser}</div>${offen === 'ablauf' ? ofenFlaeche(bild.ablauf.ofen) : ''}
     <div class="kochblattliste">${offen === 'ablauf' ? ablaufListe(bild) : zutatenListe(r, b)}</div>`, 'kochblatt');
 }
 

@@ -45,8 +45,18 @@ export const geraetSchluessel = (name) => `geraet:${name}`;
 const zaehle = (r, zeilen) => ({ fertig: zeilen.filter((k) => bereitHaken(r)[k]).length, gesamt: zeilen.length });
 /** Wie viele Zutaten bereitstehen. */
 export const bereitStand = (r, bausteine) => zaehle(r, bereitSchluessel(r, bausteine));
-/** Wie viele Geräte bereitstehen. */
-export const geraeteStand = (r, bausteine) => zaehle(r, geraeteFuer(r, bausteine).map(geraetSchluessel));
+/**
+ * Die Geräte mehrerer Gerichte, jedes einmal: [{ name, key, an }]. `paare`: [{ r, bausteine }]. Der Haken steht bei jedem Gericht, das
+ * das Gerät braucht; so bleibt er, wenn man eines davon für sich öffnet.
+ */
+export function geraeteZeilen(paare) {
+  const brauchen = (name) => paare.filter(({ r, bausteine }) => geraeteFuer(r, bausteine).includes(name));
+  const namen = [...new Set(paare.flatMap(({ r, bausteine }) => geraeteFuer(r, bausteine)))];
+  return namen.map((name) => ({ name, key: geraetSchluessel(name), an: brauchen(name).every(({ r }) => bereitHaken(r)[geraetSchluessel(name)]) }));
+}
+export function setzeGeraet(paare, key, an) {
+  for (const { r, bausteine } of paare) if (geraeteFuer(r, bausteine).some((name) => geraetSchluessel(name) === key)) setzeBereit(r, key, an);
+}
 
 /** Was bei größerer Menge anders ist, ab der anderthalbfachen: Sätze für die graue Zeile „Größere Menge". */
 export function groessereMenge(r) {

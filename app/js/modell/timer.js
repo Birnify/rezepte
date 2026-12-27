@@ -2,6 +2,8 @@
 // Schritt („rezept/teil/schritt") und nennt den Kochvorgang, aus dem er stammt. Ist der beendet, ist der Timer lose
 // (`vorgang: null`, in älteren Ständen eine Kennung, die es nicht mehr gibt): Er gehört zu einem wartenden Teil (lebenslauf.js)
 // und zählt für kein anderes Kochen.
+// Eine Ausnahme heißt „rezept/teil/pause": Er läutet, wenn die Pause vor dem Anrichten dieses Teils um ist, und gehört zu keinem Schritt.
+// Stellen und beenden darf ihn nur die Kochfolge (`ordnePausen`).
 // `still`: Es wird nicht mehr geläutet („Ton aus", oder die Karte des Teils ist erschienen).
 import { kurz, anzahl, lesbar } from '../helfer.js';
 import { z, speichern } from './stand.js';
@@ -37,6 +39,23 @@ export function starteTimer(schritt, vorgang, jetzt = Date.now()) {
   z.timer.push({ id: schritt.key, vorgang, ende, dauer: schritt.timer });
   z.laeuten = { endlos: true };
   speichern();
+}
+
+export const pausenKey = (teil) => `${teil}/pause`;
+export const istPausenTimer = (t) => t.id.endsWith('/pause');
+/** Die Pause dieses Vorgangs läutet um `ende`; null: Er wartet auf kein Anrichten mehr. Liefert, ob sich etwas geändert hat; speichert nicht. */
+export function stellePausenTimer(vorgang, ziel, jetzt) {
+  const da = z.timer.filter((t) => istPausenTimer(t) && t.vorgang === vorgang);
+  const passt = ziel && da.length === 1 && da[0].id === pausenKey(ziel.teil) && da[0].ende === ziel.ende;
+  // Um, ohne dass er gestellt war oder nachdem ihn jemand beendet hat: Er läutet nicht nachträglich.
+  const neu = ziel && ziel.ende > jetzt;
+  if (passt || (!da.length && !neu)) return false;
+  z.timer = z.timer.filter((t) => !da.includes(t) && !(neu && t.id === pausenKey(ziel.teil)));
+  if (neu) {
+    z.timer.push({ id: pausenKey(ziel.teil), vorgang, ende: ziel.ende, dauer: Math.ceil((ziel.ende - jetzt) / 60000) });
+    z.laeuten = { endlos: true };
+  }
+  return true;
 }
 
 /** Einen beendeten Timer mit seiner alten Endzeit wieder aufnehmen; ein inzwischen neu gestarteter bleibt. */
@@ -130,7 +149,7 @@ export function raeumeVorgaenger(r, bausteine, jetzt = Date.now()) {
 /** Gehört der lose Timer zu einem Teil, der noch auf „Erledigt" wartet? Dann endet er nie von selbst. Ohne Rezept kann das sein. */
 export function wartetAufErledigt(t, haken = z.erledigt) {
   const { r, b } = timerOrt(t);
-  return !r || !!b && amEnde(t) && !haken[r.id]?.[b.id];
+  return !istPausenTimer(t) && (!r || !!b && amEnde(t) && !haken[r.id]?.[b.id]);
 }
 
 /**

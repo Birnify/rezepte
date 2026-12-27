@@ -1,9 +1,8 @@
 // Kochmodus am Tablet: die Karte mit Satz und Knöpfen, daneben oder darunter die Ablage.
 import { esc, fett } from '../../helfer.js';
-import { punkt } from '../../ui/bausteine.js';
-import { kreuz, uhr, aktionsSymbol, liste as listeSymbol } from '../../ui/icons.js';
+import { kreuz, aktionsSymbol, liste as listeSymbol } from '../../ui/icons.js';
 import {
-  fortschritt, restAngabe, rueckText, umgerechnetZeile, gradFest, wechselBlock, farbBlock, mitUhr, kochKnoepfe, warnZeile, ofenZiel
+  fortschritt, kopfZeichen, kopfGericht, pausenHinweise, pausenDann, restAngabe, rueckText, umgerechnetZeile, gradFest, wechselBlock, farbBlock, mitUhr, kochKnoepfe, warnZeile, ofenZiel
 } from './kochteile.js';
 import { kochAblage } from './kochablage.js';
 import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
@@ -24,19 +23,22 @@ const satzFlaeche = (karte, name, zusatz = '') => `<div id="satzflaeche" class="
   + `${zusatz}${warnZeile(karte.warnung, 'kochhinweis')}${hinweise(karte.hinweise, karte.wecker)}</div>`;
 
 /** Der Satz der Pause und was danach kommt. */
-function pausenFlaeche({ wechsel, satz, uhrBis, ofen, dann, zurueckgestellt, offenLassen, wecker }) {
+function pausenFlaeche(pause) {
+  const { wechsel, satz, uhrBis, ofen, zurueckgestellt, wecker } = pause;
+  const dann = pausenDann(pause);
   const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
-  return `${wechselBlock({ wechsel })}<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="Pause"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${hinweise([ofen?.text, offenLassen && OFFEN_LASSEN].filter(Boolean), wecker)}`
+  return `${wechselBlock({ wechsel })}<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="Pause"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${hinweise(pausenHinweise(pause, OFFEN_LASSEN), wecker)}`
     + `<div class="pausenteil">${ofenZiel(ofen?.ziel)}${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}</div></div>`;
 }
 
-function kopf({ karte, zaehler, rest }, ziel) {
+function kopf(bild, ziel) {
+  const { karte, zaehler, rest } = bild;
   const { noch, fertig, lang } = restAngabe(rest);
   // Langes Ende oder langer Zähler („Nachsehen · 18 von 29 erledigt"): Wird es eng, steht die Restzeit darunter.
   return `<div class="tafelkopf${lang ? ' lang' : ''}${karte?.nachsehen ? ' weit' : ''}">
       <button type="button" class="rund" data-aktion="kochZu" aria-label="Schließen, zurück: ${esc(ziel)}">${kreuz}</button>
-      ${karte ? punkt(karte.b, 56) : `<span class="pausenpunkt">${uhr}</span>`}
-      <div class="spalte tafelname"><h1 id="kochname" lang="de">${karte ? esc(karte.b.name) : 'Pause'}</h1><span id="kochzahl">${zaehler}</span></div>
+      ${kopfZeichen(bild)}
+      <div class="spalte tafelname"><h1 id="kochname" lang="de">${karte ? esc(karte.b.name) : 'Pause'}</h1>${kopfGericht(bild)}<span id="kochzahl">${zaehler}</span></div>
       <div class="spalte tafelzeit"><b id="restfertig">${fertig}</b><span id="restnoch">${noch}</span></div>
       <button type="button" class="rund" data-aktion="folgeBlatt" data-key="ablauf" aria-label="Ablauf">${listeSymbol}</button></div>`;
 }

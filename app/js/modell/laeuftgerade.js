@@ -6,8 +6,8 @@ import { vorgang, gerichteIn } from './vorgang.js';
 import { timerVon, hatBegonnen, wartenderTeil, zuletzt } from './lebenslauf.js';
 import { vorgangsZustand } from './laufend.js';
 import { nachsehZeilen } from './schrittangaben.js';
-import { kochBild, zustandMitGrad, LAENGER } from './kochfolge.js';
-import { timerListe, timerTeil, timerOrt, abgelaufen, istLangerTimer } from './timer.js';
+import { kochBild, zustandMitGrad, pausenZustand, LAENGER } from './kochfolge.js';
+import { timerListe, timerTeil, timerOrt, abgelaufen, istLangerTimer, istPausenTimer } from './timer.js';
 
 /** Führt der Timer in einen Kochvorgang? Sonst gehört er zu einem wartenden Teil oder zu einem, den es nicht mehr gibt. */
 export function imKochen(t) {
@@ -36,9 +36,11 @@ function timerEintrag(t, jetzt) {
   const w = !imKochen(t) && b ? wartenderTeil(r, b) : null;
   const wartet = w?.timer === t;
   const eintrag = {
-    id: t.id, b: timerTeil(t), name: timerTeil(t).name, um, zustand: um ? 'abgelaufen' : schritt ? zustandMitGrad(schritt) : 'läuft',
+    id: t.id, b: timerTeil(t), name: timerTeil(t).name, um, zustand: istPausenTimer(t) ? pausenZustand(um) : um ? 'abgelaufen' : schritt ? zustandMitGrad(schritt) : 'läuft',
     gericht: !r ? UNBEKANNT : b && !imKochen(t) ? kurz(r) : '', zeichen: wartet ? nachsehZeilen(r, b, schritt) : [], wecker: !um && istLangerTimer(t) ? { ende: t.ende } : null
   };
+  // Solange die Pause läuft, beendet sie „Jetzt schon weiter“, nicht dieses Blatt: Sonst stellte sie sich gleich wieder.
+  if (istPausenTimer(t) && !um) return { ...eintrag, knoepfe: knoepfe('zumTeil') };
   if (!wartet) return { ...eintrag, knoepfe: knoepfe('beenden', b && 'zumTeil') };
   const ende = w.fertig ? 'erledigt' : 'beenden';
   return um ? { ...eintrag, knoepfe: knoepfe('laenger', ende).map((k) => (k.art === 'erledigt' ? { ...k, haupt: true } : k)) }

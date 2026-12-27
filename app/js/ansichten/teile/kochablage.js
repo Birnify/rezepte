@@ -1,11 +1,11 @@
 // Die Ablage neben (quer) oder unter (hoch) der Kochkarte am Tablet: Timer, Zutaten des Schritts, Danach.
 import { offenesBlatt } from '../../kern/blatt.js';
-import { esc } from '../../helfer.js';
+import { esc, kurz } from '../../helfer.js';
 import { faktor } from '../../modell/rezepte.js';
 import { zutatAngabe } from '../../modell/beugung.js';
 import { punkt, zutatZeile, pfeil } from '../../ui/bausteine.js';
 import { kreuz, uhr } from '../../ui/icons.js';
-import { zeit, ofenFlaeche, schrittTitel } from './kochteile.js';
+import { zeit, ofenFlaeche, schrittTitel, pausenDann } from './kochteile.js';
 import { tonzeile } from './fusstimer.js';
 
 /** Läutend rot mit eigenem „Ton aus", danach weiß mit rotem Rand, bis der Teil dran war (entwurf-vorschau/V-A35, V-A43). */
@@ -73,21 +73,28 @@ function schrittBlock(r, { b, zutaten }) {
 
 function danachBlock(danach) {
   if (!danach) return '';
-  const wechsel = danach.wechselZu ? `<span class="danachwechsel">${punkt(danach.b, 32)}<b lang="de">Wechsel zu ${esc(danach.wechselZu)}</b></span>` : '';
+  const wechsel = danach.wechselZu ? `<span class="danachwechsel">${punkt(danach.b, 32)}<span class="spalte"><b lang="de">${danach.gericht ? '' : 'Wechsel zu '}${esc(danach.wechselZu)}</b>${danach.gericht ? `<small lang="de">${esc(danach.gericht)}</small>` : ''}</span></span>` : '';
   return `<div class="danach"><h2>Danach</h2>${wechsel}<p lang="de">${esc(danach.satz)}</p></div>`;
 }
 
-function pausenBlock({ dann, ausserdem }, ofen) {
+/** Menü, auf der Gang-Karte und in der Pause vor dem Anrichten: wann welcher Gang serviert wird (entwurf-vorschau V-C47, V-C48). */
+const gaengeBlock = (gaenge) => (gaenge.length ? `<div class="schrittteil"><h2>Gänge</h2><div class="schrittzutaten gaenge">${gaenge
+  .map((g) => `<div class="schrittzutat">${g.zeit ? `<b>${g.zeit}</b>` : ''}<span lang="de">${esc(kurz(g.r))}</span>${g.zustand ? `<small>${g.zustand}</small>` : ''}</div>`).join('')}</div></div>` : '');
+
+function pausenBlock(pause, ofen, gaenge) {
+  const { ausserdem, anrichten, bereit, gericht } = pause;
+  const dann = pausenDann(pause);
+  const spaeter = !dann && pause.dann ? danachBlock({ b: pause.dann.b, wechselZu: pause.dann.b.name, satz: pause.dann.satz.replaceAll('**', ''), gericht }) : '';
   const bereitlegen = dann?.zutaten.length
     ? `<div class="schrittteil"><h2>Dafür bereitlegen</h2><div class="schrittzutaten">${zutatenZeilen(dann.zutaten)}</div></div>` : '';
   const wartet = ausserdem.length ? `<div class="schrittteil"><h2>${dann ? 'Außerdem wartet' : 'Wartet noch'}</h2><div class="wartende">${ausserdem.map(laufZeile).join('')}</div></div>` : '';
-  return bereitlegen + wartet + ofenFlaeche(ofen);
+  return (anrichten && !bereit ? gaengeBlock(gaenge) : '') + bereitlegen + wartet + ofenFlaeche(ofen) + spaeter;
 }
 
 export function kochAblage(r, bild) {
   const { karte, pause, danach } = bild;
   return `<aside class="ablage" aria-label="Timer und Zutaten">${timerBlock(bild)}`
-    + `${karte ? schrittBlock(r, karte) + danachBlock(danach) : pausenBlock(pause, bild.ablauf.ofen)}</aside>`;
+    + `${karte ? schrittBlock(r, karte) + (bild.art === 'gang' ? gaengeBlock(bild.gaenge) : '') + danachBlock(danach) : pausenBlock(pause, bild.ablauf.ofen, bild.gaenge)}</aside>`;
 }
 
 const blattRahmen = (name, klasse, inhalt) => `<div class="ablageblatt ${klasse}" role="dialog" aria-label="${esc(name)}" tabindex="-1">

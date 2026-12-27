@@ -35,6 +35,15 @@ export function menueVon(r) {
   return (e && menues(planListe().filter((x) => gleicherTermin(x, e)))[0]) || null;
 }
 
+/** Das Menü, das mit diesem Termin entstünde, auch ohne ihn zu setzen: die Gerichte `ids` und wer schon dann isst; null, wenn es nur eines wäre. */
+export function menueMit(ids, datum, zeit) {
+  const andere = planListe().filter((e) => !ids.includes(e.rezept));
+  const dazu = ids.map((rid) => ({ ...(planListe().find((e) => e.rezept === rid) ?? { rezept: rid }), datum, zeit }));
+  const reihe = planListe().map((e) => e.rezept);
+  const alle = [...andere, ...dazu].filter((e) => gleicherTermin(e, { datum, zeit })).sort((a, b) => (reihe.indexOf(a.rezept) + 1 || 1e6) - (reihe.indexOf(b.rezept) + 1 || 1e6));
+  return menues(alle)[0] ?? null;
+}
+
 /** Vorschlag: so früh wie haltbar, aber nie vor dem Tag, an dem der Termin gesetzt wurde. */
 export function vorschlagTag(t, b) {
   const tag = tagMinus(t.datum, b.vorab?.tage || 0);
@@ -218,6 +227,8 @@ function neueZahl(ids, datum, zeit, zahl) {
   const gilt = zahl ?? (neue.length ? zahlAmTermin(ids, datum, zeit) : null);
   return { zahl: gilt, gerichte: gilt == null ? [] : (zahl == null ? neue : alle).filter((r) => portionen(r) !== gilt && !portionenSperre(r)) };
 }
+/** Für wie viele die Gerichte `ids` an diesem Termin gekocht werden, wenn im Blatt auf `zahl` gedreht ist (null: gar nicht); null, wenn jedes bleibt, wie es ist. */
+export const zahlFuerTermin = (ids, datum, zeit, zahl = null) => neueZahl(ids, datum, zeit, zahl).zahl;
 
 /**
  * Essenstermin setzen (datum null: entfernen). Häkchen bleiben. Bei neuem Datum werden die Vorschläge neu berechnet und

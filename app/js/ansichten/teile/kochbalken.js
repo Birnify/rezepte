@@ -7,7 +7,7 @@ import { balkenAnteil } from './kochteile.js';
 import { passeSchriftAn } from './kochanzeige.js';
 
 /** Balken, Zähler, Foto, Name und Satz auf den Schritt `ziel` stellen, ohne neu zu zeichnen. */
-function zeigeSchritt(balken, folge, ziel, text) {
+function zeigeSchritt(balken, folge, ziel, text, gericht) {
   // Hinweis, Wechselblock, Timerknopf, Restzeit und Ablage gehören zum alten Schritt.
   balken.closest('.kochmodus, .kochtafel').classList.add('schrittvorschau');
   balken.firstElementChild.style.setProperty('--p', balkenAnteil(ziel + 1, folge.length));
@@ -20,6 +20,8 @@ function zeigeSchritt(balken, folge, ziel, text) {
   const { b } = folge[ziel];
   if (name.textContent !== b.name) name.closest('.kochkopf, .tafelkopf').querySelector('.punkt, .pausenpunkt').outerHTML = punkt(b, 56);
   name.textContent = b.name;
+  const seins = document.querySelector('.kopfgericht');
+  if (seins) seins.textContent = gericht(folge[ziel]);
   document.getElementById('satz').innerHTML = fett(text(folge[ziel]));
   passeSchriftAn();
 }
@@ -35,9 +37,10 @@ function griff(balken) {
  * Zeigt beim Ziehen den Schritt unter dem Finger, beim Loslassen wird er angesehen. Es zählt nur Ziehen am Griff: Ein Tipp
  * auf die Schiene oder ein Wischer mit dem Tuch verstellt nichts.
  * Bricht das System die Berührung ab, bleibt man stehen (`beiAbbruch` zeichnet die Seite wieder her).
- * `folge`: die Schritte in der Reihenfolge des Balkens; `text(eintrag)` liefert den Satz mit umgerechneten Mengen.
+ * `folge`: die Schritte in der Reihenfolge des Balkens; `text(eintrag)` liefert den Satz mit umgerechneten Mengen, `gericht(eintrag)` im
+ * Menü den Namen seines Gerichts.
  */
-export function balkenZiehen(folge, { aktuell, text, beiSprung, beiAbbruch }) {
+export function balkenZiehen(folge, { aktuell, text, gericht, beiSprung, beiAbbruch }) {
   const balken = document.getElementById('fortschritt');
   if (!balken) return;
   const n = folge.length;
@@ -65,7 +68,7 @@ export function balkenZiehen(folge, { aktuell, text, beiSprung, beiAbbruch }) {
     const neu = schrittAmGriff(aktuell(), (e.clientX - start) / weg, n);
     if (neu === ziel) return;
     ziel = neu;
-    zeigeSchritt(balken, folge, ziel, text);
+    zeigeSchritt(balken, folge, ziel, text, gericht);
   });
   balken.addEventListener('pointerup', springe);
   balken.addEventListener('pointercancel', () => {

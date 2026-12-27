@@ -4,7 +4,7 @@ import { gerichte } from './helfer.js';
 import { rezept, baustein } from './modell/rezepte.js';
 import { vorgang, gerichtAus } from './modell/vorgang.js';
 import { istMenueName } from './modell/menue.js';
-import { planListe, planEintrag } from './modell/plan.js';
+import { planListe, planEintrag, menues } from './modell/plan.js';
 import { uebersicht } from './ansichten/uebersicht.js';
 import { rezeptSeite } from './ansichten/rezept.js';
 import { bausteinSeite } from './ansichten/baustein.js';
@@ -31,11 +31,15 @@ export const bereiche = [
 /** Das Rezept gibt es nicht (mehr): die Übersicht sagt es. Beim Start sieht app.js vorher nach einer neuen Fassung. */
 const fehlt = () => [uebersicht, [], adresse.rezepte(), 'Dieses Rezept gibt es nicht mehr.'];
 
-// Zweiter Teil (wahlfrei): die Bausteine, die gekocht werden, als Liste „jus,teig".
-const mitRezept = (ansicht) => ([rid, liste]) => {
-  if (rezept(rid)) return [ansicht, [rid, liste]];
+/**
+ * Ein Gericht oder das Menü eines Termins („menue-2026-12-27-1900"); ist es umgelegt oder gekocht, führt die Adresse zum Plan. Zweiter Teil
+ * (wahlfrei): die Bausteine, die gekocht werden, als Liste „jus,teig".
+ */
+function bereitstellen([rid, liste]) {
+  if (rezept(rid)) return [bereit, [rid, liste]];
+  if (istMenueName(rid)) return menues().some((m) => m.id === rid) ? [bereit, [rid]] : [plan, [], adresse.plan()];
   return rid ? fehlt() : null;
-};
+}
 
 /**
  * Der Vorgang. Gibt es ihn nicht mehr, führt die Adresse zum Bereitstellen seines Gerichts: Sie allein beginnt kein neues
@@ -68,7 +72,7 @@ export const tabelle = {
       if (bid && baustein(rezept(rid), bid)) return [bausteinSeite, [rid, bid]];
       return bid ? [rezeptSeite, [rid], adresse.rezept(rid)] : [rezeptSeite, [rid]];
     }],
-    ['bereit', mitRezept(bereit)],
+    ['bereit', bereitstellen],
     ['kochen', kochvorgang],
     // Das Paket ist der halbe Haushalt: Es bleibt nicht in Adresszeile, Verlauf und Teilen-Menü stehen.
     ['uebernahme', ([paket]) => (paket ? [uebernahme, [paket], adresse.uebernahme()] : [uebernahme, []])]

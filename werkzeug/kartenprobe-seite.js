@@ -53,7 +53,7 @@ async ({ faelle, nur }) => {
     };
   }
 
-  /** `fall`: { zeile, viele, ton, aktion, voll, rueckgaengig, knopf, nachher, ofen, portionen }; siehe kartenprobe.mjs. */
+  /** `fall`: { zeile, viele, ton, aktion, voll, rueckgaengig, knopf, nachher, ofen, portionen, gericht, gang }; siehe kartenprobe.mjs. */
   function stelle({ r, s, davor, letzter, bild }, fall) {
     const { karte } = bild;
     // Die Lagerzeile steht auch da, wo sie beim Kochen aller Teile entfiele oder erst beim Nachsehen käme.
@@ -64,8 +64,19 @@ async ({ faelle, nur }) => {
     const titel = `Wieder ${s.b.name}`;
     // „Rückgängig" steht im Wechselblock und sagt, was es zurücknimmt.
     const zurueck = fall.rueckgaengig && ruecknahmeText({ art: 'laenger', name: fremd.name, zustand: 'gart', minuten: 5 });
+    // Die Karte zwischen zwei Gängen, mit jedem Gericht einmal als nächstem.
+    if (fall.gang) {
+      return {
+        ...bild, art: 'gang', ton: null, leisten, kapseln, timerZeile: timerZeile(leisten, kapseln), neben: [],
+        karte: {
+          ...karte, b: { ...s.b, name: 'Vorspeise' }, satz: 'Vorspeise servieren.', warnung: null, wecker: null, zutaten: [], hinweise: [],
+          wechsel: { art: 'gang', b: s.b, titel: `Danach ${r.kurztitel || r.titel}`, grund: 'Hauptgang gegen 19:30' }
+        }
+      };
+    }
     return {
       ...bild,
+      gericht: fall.gericht ? r.kurztitel || r.titel : null,
       ton: tonzeilen[fall.ton] ?? null,
       leisten, kapseln, timerZeile: timerZeile(leisten, kapseln),
       neben: [...(fall.aktion ? [{ art: 'laenger', text: 'Noch nicht fertig · 5 Min. länger' }] : []), ...(fall.knopf ? bild.neben : [])],
@@ -86,6 +97,9 @@ async ({ faelle, nur }) => {
     if (ueber > 1 && !seite && !(karte.classList.contains('rollt') && (gesehen || koch.classList.contains('ungelesen')))) raus.push(`${ueber} px abgeschnitten`);
     if (karte.clientHeight < 60 && koch.classList.contains('ungelesen')) raus.push('„Rest lesen" ohne lesbaren Text');
     const rest = koch.querySelector('.restzeit');
+    const gericht = koch.querySelector('.kopfgericht');
+    if (gericht?.offsetHeight > 24) raus.push('Gericht im Kopf bricht um');
+    if (gericht?.offsetHeight && koch.dataset.stufe !== '0') raus.push('Gericht im Kopf weicht nicht zuerst');
     if (innerWidth >= 300 && rest.offsetHeight > 30) raus.push('Restzeit bricht um');
     const [zahl, titel] = ['.kochportionen', '.schritttitel'].map((x) => koch.querySelector(x));
     if (zahl && !zahl.offsetHeight && !titel?.offsetHeight) raus.push('Portionszahl fehlt');

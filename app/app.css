@@ -211,6 +211,9 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 /* Kopf eines Tages: Arbeit und Dauer, Ende, Warnungen (V-C11, V-C17) */
 .tageskopf { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 4px; }
 .tageskopf .neben { line-height: 1.35; }
+/* „Anfangen um 16:20“ (V-C12) */
+.anfangflaeche { margin-top: 8px; padding: 12px 14px; border-radius: 16px; background: var(--flaeche); display: flex; flex-direction: column; gap: 2px; }
+.anfangflaeche b { font-size: 20px; line-height: 1.2; }
 .planwarnung { margin-top: 8px; padding: 12px 14px; border-radius: 16px; background: var(--flaeche); display: flex; gap: 12px; line-height: 1.3; }
 .planwarnung svg { flex: none; }
 .planwarnung > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; overflow-wrap: break-word; }
@@ -251,6 +254,7 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 #terminfolgen { display: flex; flex-direction: column; gap: 8px; }
 #terminfolgen:empty { display: none; }
 #terminfolgen .planwarnung { margin: 0; }
+#terminfolgen .terminanfang { padding: 0 4px; }
 .terminneben { display: flex; gap: 8px; }
 .terminneben .umriss { flex: 1 1 auto; white-space: nowrap; background: #FFFFFF; }
 /* Die Hauptaktion bleibt zu sehen, wenn das Blatt höher ist als das Fenster */
@@ -359,7 +363,7 @@ body[data-ansicht="vollbild"] .ansicht { padding-bottom: 0; }
 body:has(.kochmodus) .unterzone { display: none; }
 .kochmodus { padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); font-size: 17px; }
 /* Kopf: zwei Zeilen, ab Stufe 2 eine. Kreuz und Blatt-Knopf: 56 px Trefferfläche, 44 px Kreis */
-.kochkopf { flex: none; display: grid; grid-template: "kreuz . blatt" 56px "foto name name" auto "foto zahl zahl" auto / auto minmax(0, 1fr) 56px; padding: calc(8px + var(--oben)) 10px 0; }
+.kochkopf { flex: none; display: grid; grid-template: "kreuz . blatt" 56px "foto name name" auto "foto gericht gericht" auto "foto zahl zahl" auto / auto minmax(0, 1fr) 56px; padding: calc(8px + var(--oben)) 10px 0; }
 .kochkopf > .rund { width: 56px; height: 56px; padding: 6px; background-clip: content-box; }
 .kochkopf > .rund:last-child { grid-area: blatt; }
 .kochkopf > .rund:first-child { grid-area: kreuz; }
@@ -368,6 +372,11 @@ body:has(.kochmodus) .unterzone { display: none; }
 .kochzahl { grid-area: zahl; justify-self: start; min-height: 48px; margin-top: -6px; padding: 0; display: flex; align-items: center; gap: 8px; color: var(--neben); white-space: nowrap; }
 .kochzahl .pfeil { display: flex; }
 #kochzahl > :nth-child(2) { display: none; }
+/* Menü: das Gericht unter dem Teil. Es weicht vor allem anderen; dann nennt es der Wechselblock */
+.kopfgericht { grid-area: gericht; padding-right: 10px; line-height: 1.3; color: var(--neben); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ohnegericht .kopfgericht, .mitgericht, .ohnegericht .menueblock > b:not(.mitgericht) { display: none; }
+.ohnegericht .mitgericht { display: block; }
+.farbblock .mitgericht { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* „Schritt 8 von 22 · 6 Portionen"; wird es eng, steht die Zahl darunter */
 .kochstand { display: flex; flex-wrap: wrap; column-gap: 5px; line-height: 1.2; text-align: left; }
 .kochportionen::before { content: '· '; }
@@ -375,6 +384,7 @@ body:has(.kochmodus) .unterzone { display: none; }
 .kochmodus:not([data-stufe="0"], [data-stufe="1"]) {
   .kochkopf { grid-template: "kreuz foto name zahl blatt" minmax(56px, auto) / 56px auto minmax(0, 1fr) auto 56px; align-items: center; padding: calc(8px + var(--oben)) 8px 0; }
   .kochkopf > :is(.punkt, .pausenpunkt) { --g: 28px !important; margin: 0 10px 0 4px; }
+  .kopfgericht { display: none; }
   .kochkopf > .punkt.buchstabe { font-size: 14px; }
   .pausenpunkt svg { width: 16px; height: 16px; }
   .kochkopf h1 { padding: 0; font-size: 17px; line-height: 1.12; }
@@ -668,6 +678,7 @@ body:has(.kochtafel) .unterzone { display: none; }
 .tafelzeit { flex: none; align-items: flex-end; font-size: 20px; color: var(--neben); }
 .tafelzeit b { font-size: 24px; line-height: 1.2; color: var(--schrift); white-space: nowrap; }
 .tafelname span { white-space: nowrap; }
+.tafelname .kopfgericht { padding: 0; font-size: 20px; }
 /* Zu schmal für alles nebeneinander: Restzeit und Ende bekommen eine eigene Zeile */
 @container (max-width: 620px) {
   .tafelfuss .tafelpaar { gap: 16px; }
@@ -811,6 +822,9 @@ body:has(.kochtafel) .ofenflaeche svg { width: 28px; height: 28px; }
 .danach p { padding: 0 4px; line-height: 1.3; color: var(--neben); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .hoch .danach { margin-top: 20px; gap: 12px; }
 .danachwechsel { padding: 4px 4px 0; display: flex; align-items: center; gap: 12px; }
+.danachwechsel .spalte { min-width: 0; }
+.gaenge .schrittzutat b { min-width: 0; }
+.danachwechsel small, .gaenge small { font-size: 20px; color: var(--neben); }
 .danachwechsel b { min-width: 0; line-height: 1.15; overflow-wrap: break-word; }
 
 /* Rangfolge, wenn der Platz nicht reicht; die Stufe wählt `passeSchriftAn` */
@@ -890,6 +904,9 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
 .bereitgruppe .zeile > .box { order: 1; }
 .bereitgruppe .cb:checked ~ :is(.zeile-text, .menge) { color: var(--neben); }
 .tagehinweis { display: block; }
+.bereitgericht { padding: 14px 16px 4px; font-size: 14px; color: var(--neben); }
+:is(.wahlzeile, .teilkarte) + .bereitgericht { border-top: 1px solid var(--linie); }
+.gruppentitel { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .bereitgruppen { display: flex; flex-direction: column; gap: 12px; }
 /* Läuft schon, wartet noch (entwurf-vorschau V-B19, V-B20, V-B37, V-B38, V-B40) */
 .umriss { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 6px 12px; border-radius: 26px; box-shadow: inset 0 0 0 1px rgba(17,17,17,.22); line-height: 1.2; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -985,6 +1002,8 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
   .zweispaltig { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
   .zweispaltig > .bereitoben { grid-column: 1 / -1; margin-bottom: -12px; }
   .ohnewahl .teilkarten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; border-radius: 0; background: none; overflow: visible; }
+  .bereitgericht { padding: 16px 20px 4px; font-size: 20px; }
+  .ohnewahl .teilkarten.menue { display: block; border-radius: var(--radius); background: #FFFFFF; overflow: hidden; }
   .ohnewahl .teilkarte { border: 0; border-radius: var(--radius); background: #FFFFFF; overflow: hidden; }
 }
 

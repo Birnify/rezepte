@@ -16,10 +16,11 @@ test('Zähler: Zutaten und Geräte je für sich', () => {
   r.bausteine[0].geraete = ['Sieb'];
   r.bausteine[1].geraete = ['Sieb', 'Topf'];
   const teile = r.bausteine.slice(0, 2);
-  assert.deepEqual(b.geraeteStand(r, teile), { fertig: 0, gesamt: 2 });
+  const geraete = () => b.geraeteZeilen([{ r, bausteine: teile }]).map((x) => [x.name, !!x.an]);
+  assert.deepEqual(geraete(), [['Sieb', false], ['Topf', false]]);
   b.setzeBereit(r, 'jus:0', true);
   b.setzeBereit(r, b.geraetSchluessel('Sieb'), true);
-  assert.deepEqual(b.geraeteStand(r, teile), { fertig: 1, gesamt: 2 });
+  assert.deepEqual(geraete(), [['Sieb', true], ['Topf', false]]);
   assert.deepEqual(b.bereitStand(r, teile), { fertig: 1, gesamt: 2 });
 });
 

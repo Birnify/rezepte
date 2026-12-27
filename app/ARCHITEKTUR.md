@@ -274,6 +274,9 @@ Lesen und Ändern als Funktionen im passenden Modell.
 
 ## Arbeit und Dauer, Warnungen im Plan
 
+- Einzelnes Gericht mit Termin heute: Es kocht nach demselben Plan wie ein Menü mit einem Gang (`fuerSich`, `menue.js`), also mit „Anfangen um" und der Pause „Alles vorbereitet"; ohne Gang-Karte. Ohne Termin gibt es beides nicht.
+- Pause vor dem Anrichten: Solange sie gezeigt wird, steht ein Timer `<rezept>/<teil>/pause` in `z.timer` (`stellePausenTimer`), der zur Anrichtezeit läutet. `ordnePausen` stellt ihn nach jedem Zeichnen nach. Ist noch nichts getan und nichts vorzubereiten, liegt die Anrichtezeit um den Puffer früher (`mitPuffer`), damit „Anfangen um" nicht in eine Pause führt.
+- Ansichten des Menüs: `esstage` (`tagesrechnung.js`) sagt dem Plan je Termin Servierzeiten, Vorschlag und Ziel von „Kochen"; `bereit/menue-<Tag>-<Uhr>` öffnet das Bereitstellen aller Gerichte, Haken und Mengen bleiben je Gericht; `menueMit` und `zahlFuerTermin` (`plan.js`) nennen dem Termin-Blatt das Menü, bevor es gesetzt ist. Im Kochkopf weicht das Gericht zuerst (`gerichtZuerst`, `kochanzeige.js`).
 - „Anfangen um" und Servierzeiten: `anfangenUm` (`tagesrechnung.js`); die Warnung im Menü misst jeden Gang an seiner Servierzeit und nennt denselben Beginn.
 - `modell/tagesrechnung.js` rechnet überall mit `vorausberechnung` der Kochfolge: `teilZeit` (je Teil), `tagesRechnung` (je Tag, mit Warnungen), `rezeptZeiten` (Rezeptkopf).
   „insgesamt" reicht bis zum letzten Handgriff und bis nichts mehr gart (`gartNoch`, `kochfolge.js`: Ofen, Wasserbad, Herd, Grill); was danach nur noch
