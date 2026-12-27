@@ -28,6 +28,8 @@ export function tonFreigeben() {
     }
     setzeFort();
   } catch { /* ohne Ton */ }
+  // Das Ende eines Wischens kommt auch als `touchend`, gibt aber nichts frei: Dann bleibt die Ton-Zeile stehen.
+  if (globalThis.navigator?.userActivation?.isActive === false) return;
   if (versucht) return;
   versucht = true;
   melder();

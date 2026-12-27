@@ -268,6 +268,10 @@ a.gross-knopf { display: flex; align-items: center; justify-content: center; }
   #zeile:has(.laeutzeile, .tonzeile.um) { position: fixed; z-index: 3; left: 0; right: 0; bottom: var(--unten); margin: 0 auto; width: calc(min(100%, 480px) - 24px); }
   .bereitteile .folgedauer { position: static; margin-bottom: 0; padding-bottom: 4px; }
 }
+/* 200 % Zoom: Die läutende Zeile ist dort zweizeilig; darunter muss die Hauptaktion noch frei zu rollen sein */
+@media (max-height: 499px) and (max-width: 300px) {
+  html:has(#zeile :is(.laeutzeile, .tonzeile.um)) { --unten-zone: calc(var(--unten) + 152px); }
+}
 
 /* Kochmodus: ein Bildschirm, kein Scrollen */
 body[data-ansicht="vollbild"] { overflow: hidden; overscroll-behavior: none; }

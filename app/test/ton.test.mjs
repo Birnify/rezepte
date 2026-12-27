@@ -43,6 +43,19 @@ test('geht der Ton nicht frei, weicht die Ton-Zeile dem „Ton aus"; beim Wieder
   assert.equal(ton.tonGesperrt(), true);
 });
 
+test('das Ende eines Wischens gibt nichts frei: Die Ton-Zeile bleibt, bis wirklich getippt ist', () => {
+  horcher.visibilitychange();
+  const vorher = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  Object.defineProperty(globalThis, 'navigator', { value: { userActivation: { isActive: false } }, configurable: true });
+  ton.tonFreigeben();
+  assert.equal(ton.tonGesperrt(), true, 'gewischt');
+  Object.defineProperty(globalThis, 'navigator', { value: { userActivation: { isActive: true } }, configurable: true });
+  ton.tonFreigeben();
+  assert.equal(ton.tonGesperrt(), false, 'getippt');
+  if (vorher) Object.defineProperty(globalThis, 'navigator', vorher); else delete globalThis.navigator;
+  horcher.visibilitychange();
+});
+
 test('nach der Rückkehr läuft der Ton ohne Tipp weiter, wenn der Browser es zulässt', () => {
   geht = true;
   gebaut.at(-1).setze('interrupted');
