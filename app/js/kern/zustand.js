@@ -16,6 +16,9 @@ export class Gesperrt extends Error {}
 let geaendert = 0;
 /** Zählt, wie oft dieses Fenster gespeichert hat. */
 export const aenderungen = () => geaendert;
+let beilaeufig = 0;
+/** Dasselbe ohne das, was mit `speichern({ nebenbei: true })` kam: Einen Timer zu quittieren beendet kein „Rückgängig". */
+export const handlungen = () => geaendert - beilaeufig;
 
 /** So lange bleibt die Abschrift eines alten Formats liegen. */
 const AUFBEWAHRT = 30 * 24 * 3600000;
@@ -58,7 +61,7 @@ function kopf(text) {
 /**
  * Der Stand unter `schluessel`. Ohne Speicher (privater Modus, Node) beginnt er leer. Liefert
  * z             der Stand; bleibt immer dasselbe Objekt
- * speichern()   der einzige Weg in den Speicher; wirft `Veraltet` oder `Gesperrt`, statt Fremdes zu überschreiben. Liefert,
+ * speichern({ nebenbei }) der einzige Weg in den Speicher; wirft `Veraltet` oder `Gesperrt`, statt Fremdes zu überschreiben. Liefert,
  *               ob es geklappt hat (false: Speicher voll oder gesperrt; `z` gilt dann nur bis zum Schließen)
  * ersetze(stand, { aufheben }) alles auf einmal austauschen und speichern. Vorher kommt der bisherige Text unter `.ersetzt`
  *               (30 Tage); `aufheben: false` lässt das weg. false: Es war kein Platz, und alles ist wie zuvor
@@ -120,7 +123,7 @@ export function oeffneSpeicher(schluessel, form) {
     if (dort !== bekannt) throw new Veraltet('Ein anderes Fenster hat gespeichert.');
   }
 
-  function speichern() {
+  function speichern({ nebenbei = false } = {}) {
     pruefeSchreiben();
     if (alt) {
       if (!umwandler) throw new Error('Der alte Stand ist noch nicht umgewandelt.');
@@ -132,6 +135,7 @@ export function oeffneSpeicher(schluessel, form) {
     if (!schreibe(schluessel, text)) return false;
     nr += 1;
     geaendert += 1;
+    if (nebenbei) beilaeufig += 1;
     bekannt = text;
     alt = null;
     return true;

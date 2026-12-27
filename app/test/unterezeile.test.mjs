@@ -11,7 +11,7 @@ const v = await import('../js/modell/vorgang.js');
 const f = await import('../js/modell/kochfolge.js');
 const t = await import('../js/modell/timer.js');
 const a = await import('../js/modell/abschluss.js');
-const { untereZeile } = await import('../js/modell/unterezeile.js');
+const { untereZeile, tonZeile } = await import('../js/modell/unterezeile.js');
 const { laeuftGerade } = await import('../js/modell/laeuftgerade.js');
 const { heute } = await import('../js/helfer.js');
 
@@ -94,6 +94,25 @@ test('Ton-Zeile: nur mit laufendem oder läutendem Timer; sie geht vor', () => {
   assert.deepEqual([laut.art, laut.titel, laut.dazu], ['ton', 'Timer abgelaufen', 'tippen für Ton']);
   t.stelleAlleStill(um(31));
   assert.equal(untereZeile({ tonGesperrt: true }, um(31)).art, 'kochen', 'bemerkt: Es gibt nichts zu läuten');
+});
+
+test('Ton-Zeile im Kochmodus: am Telefon wie überall, am Tablet nennt sie nur den Ton', () => {
+  neu();
+  assert.equal(tonZeile(true, { jetzt: um(0) }), null);
+  oelWartet();
+  assert.equal(tonZeile(false, { jetzt: um(1) }), null);
+  assert.deepEqual([tonZeile(true, { jetzt: um(1) }).um, tonZeile(true, { jetzt: um(31) }).um], [false, true]);
+  assert.equal(tonZeile(true, { nurTon: true, jetzt: um(31) }).titel, 'Ton ist aus');
+  t.stelleAlleStill(um(31));
+  assert.equal(tonZeile(true, { nurTon: true, jetzt: um(31) }), null);
+});
+
+test('Blatt: Ein laufender Timer über 6 Stunden nennt den Wecker', () => {
+  neu();
+  oelWartet();
+  z.timer.push({ id: 'zwei/oel/s02', vorgang: null, ende: um(TAG), dauer: TAG });
+  assert.deepEqual(laeuftGerade(um(1)).timer.map((x) => x.wecker), [null, { ende: um(TAG) }]);
+  assert.equal(laeuftGerade(um(TAG + 1)).timer[1].wecker, null);
 });
 
 test('Blatt: abgelaufene zuerst, dann Vorgänge, dann Liegengebliebenes', () => {

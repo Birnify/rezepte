@@ -77,14 +77,14 @@ test('Regel 2 und 4: Warten heißt wechseln, Abgelaufenes geht vor, der laufende
   assert.equal(k.karte(31), 'b2', 'nichts blättert von selbst');
   const [leiste] = k.bild(31).leisten;
   assert.deepEqual([leiste.name, leiste.zustand, leiste.zeit, leiste.tonAus], ['A', 'im Ofen', '+1:00', true]);
-  assert.ok(t.klingelt(um(30.5)));
+  assert.ok(t.laeutet(um(30.5)));
   assert.equal(k.weiter(30.5), 'a2');
   const { karte, leisten, neben } = k.bild(30.5);
   assert.deepEqual(karte.wechsel, { art: 'rueckkehr', titel: 'Wieder A', grund: 'Der Timer ist abgelaufen.' });
   assert.deepEqual(karte.hinweise, ['Vorher prüfen: Goldbraun.']);
   assert.equal(leisten.length, 0, 'auf der Rückkehrkarte steht der Timer nicht mehr');
   assert.equal(neben[0].text, 'Noch nicht fertig · 5 Min. länger');
-  assert.ok(!t.klingelt(um(30.5)), 'das Läuten endet');
+  assert.ok(!t.laeutet(um(30.5)), 'das Läuten endet');
   assert.ok(t.findeTimer('wechsel/a/s01'), 'der Timer bleibt, bis der Schritt danach erledigt ist');
   assert.equal(k.weiter(32), 'b3');
   assert.equal(t.findeTimer('wechsel/a/s01'), undefined);
@@ -232,7 +232,7 @@ test('„5 Min. länger" stellt den Timer neu, es geht anderswo weiter und läut
   k.tu('laenger', 10);
   assert.equal(k.karte(10), 'b2');
   assert.equal(t.findeTimer('laenger/a/s01').ende, um(15));
-  assert.ok(t.klingelt(um(15)));
+  assert.ok(t.laeutet(um(15)));
   assert.equal(k.tu('laenger', 10), false, 'nur auf der Rückkehrkarte');
 });
 
@@ -727,4 +727,33 @@ test('Zähler: in der Pause und beim Nachsehen mit eigener Kurzform', () => {
   assert.deepEqual(k.bild(1).haupt, { art: 'schonWeiter', text: 'Jetzt schon weiter', eng: 'Schon weiter', dunkel: false });
   k.tu('ansehen', 1, k.key('a1'));
   assert.equal(k.bild(1).haupt.kurz, 'Zur Pause');
+});
+
+test('Wartezeit über 6 Stunden: Die Karte nennt den Wecker, vor dem Start mit der Dauer, danach mit der Endzeit', () => {
+  const k = kunst('lang', { a: [warte(1440), hand], b: [warte(360), hand] });
+  assert.deepEqual(k.bild(0).karte.wecker, { minuten: 1440 });
+  assert.equal(k.weiter(0), 'b1');
+  assert.equal(k.bild(0).karte.wecker, null, 'bis 6 Stunden bleibt der Bildschirm an');
+  k.tu('ansehen', 1, k.key('a1'));
+  assert.deepEqual(k.bild(1).karte.wecker, { ende: um(1440) });
+  k.tu('zurAktuellen', 1);
+  k.weiter(2);
+  const { offenLassen, wecker } = k.bild(3).pause;
+  assert.deepEqual([offenLassen, wecker], [true, { ende: um(1440) }]);
+});
+
+test('Pause: „App offen lassen" nur, solange ein kurzer Timer dieses Kochens läuft', () => {
+  const kurz = kunst('kurzePause', { a: [warte(10), hand] });
+  kurz.weiter(0);
+  assert.deepEqual([kurz.bild(1).pause.offenLassen, kurz.bild(1).pause.wecker], [true, null]);
+  assert.equal(kurz.bild(11).pause.offenLassen, false, 'er ist abgelaufen');
+  const lang = kunst('langePause', { a: [warte(720), hand] });
+  lang.weiter(0);
+  assert.deepEqual([lang.bild(1).pause.offenLassen, lang.bild(1).pause.wecker], [false, { ende: um(720) }]);
+});
+
+test('Weckzeit in Worten', () => {
+  const jetzt = new Date(2026, 11, 26, 9, 13).getTime();
+  assert.deepEqual([7, 24, 36, 96, 24 * 14].map((h) => kochen.weckzeit(jetzt + h * 60 * MIN, jetzt)),
+    ['heute 16:13', 'morgen 9:13', 'morgen 21:13', 'Mi. 9:13', 'Sa., 9.1. 9:13']);
 });

@@ -72,7 +72,7 @@ test('ein Stand von früher wird ohne Verlust übernommen: erst die Abschrift, d
   const a = await oeffne();
   const { format, nr, kochen, timer, ...rest } = gespeichert();
   const { kochen: _, timer: __, ...restAlt } = alt;
-  assert.deepEqual(rest, { ...restAlt, sicherung: {} });
+  assert.deepEqual(rest, { ...restAlt, sicherung: {}, laeuten: {} });
   assert.equal(format, 2);
   assert.ok(nr >= 1);
   assert.equal(speicher[`${PLATZ}.v1`], text, 'die Abschrift ist Zeichen für Zeichen der alte Stand');
@@ -591,6 +591,43 @@ test('Format-Sperre hält den Timer-Takt an: Es läutet nicht unter der Seite �
     a.einstieg.schaueNach();
     schlag();
     assert.deepEqual([toene, angehalten], [1, 1]);
+  } finally {
+    if (vorher) Object.defineProperty(globalThis, 'navigator', vorher); else delete globalThis.navigator;
+  }
+});
+
+test('Takt: läutet ohne Grenze, im Hintergrund Abgelaufenes sofort bei der Rückkehr, bis „Ton aus"', async (t) => {
+  leeren();
+  let schlag;
+  let toene = 0;
+  let jetzt = Date.now();
+  t.mock.method(globalThis, 'setInterval', (tun) => { schlag = tun; return 7; });
+  t.mock.method(Date, 'now', () => jetzt);
+  const sitzung = { type: 'auto' };
+  const vorher = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { vibrate: () => { toene++; }, audioSession: sitzung } });
+  try {
+    const a = await oeffne();
+    a.timer.starteTimer({ key: 'r/a/s03', timer: 30 }, 'r~1');
+    let gezeichnet = 0;
+    horcher.visibilitychange = [];
+    (await a.m('ansichten/teile/timer.js')).takt(() => { gezeichnet++; });
+    const weiter = (sekunden) => { for (let i = 0; i < sekunden * 2; i++) { jetzt += 500; schlag(); } };
+    weiter(10);
+    assert.deepEqual([toene, sitzung.type], [0, 'auto'], 'es läuft nur');
+    jetzt += 30 * 60000; // verdeckt: kein Takt
+    horcher.visibilitychange.forEach((tun) => tun());
+    assert.deepEqual([toene, gezeichnet, sitzung.type], [1, 1, 'playback'], 'gleich bei der Rückkehr gemeldet und geläutet');
+    assert.equal(teile.get('ablaufansage').textContent, 'A abgelaufen');
+    weiter(20);
+    assert.equal(toene, 11, 'alle 2 s');
+    weiter(60);
+    toene = 0;
+    weiter(3600);
+    assert.equal(toene, 360, 'nach einer Stunde noch, alle 10 s');
+    a.timer.stelleAlleStill();
+    weiter(60);
+    assert.deepEqual([toene, sitzung.type], [360, 'auto']);
   } finally {
     if (vorher) Object.defineProperty(globalThis, 'navigator', vorher); else delete globalThis.navigator;
   }

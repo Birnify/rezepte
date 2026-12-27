@@ -1,8 +1,10 @@
 // Die eine Timerzeile im Fuß des Kochmodus am Telefon (Maße: entwurf-vorschau/V-A32): der dringendste laufende Timer, die
-// rote Ablaufzeile oder ihre quittierte Fassung. Was sie zeigt, sagt `timerZeile` in modell/kochfuss.js.
+// rote Ablaufzeile oder ihre quittierte Fassung. Was sie zeigt, sagt `timerZeile` in modell/kochfuss.js. Ist der Ton gesperrt,
+// steht dort stattdessen die Ton-Zeile (`tonZeile` in modell/unterezeile.js).
 import { esc } from '../../helfer.js';
 import { punkt } from '../../ui/bausteine.js';
 import { weitereTimer } from '../../modell/kochfuss.js';
+import { zeilenSymbol } from '../../ui/icons.js';
 import { zeit } from './kochteile.js';
 
 const sprung = (t) => `data-aktion="timerSprung" data-key="${esc(t.id)}"`;
@@ -47,5 +49,9 @@ function quittiert(zeile) {
       <span class="${zahl > 1 ? '' : 'kuerzbar '}quittiertname" lang="de">${esc(kopf)}</span>${unten}</button>${kapsel}</div>`;
 }
 
-const ARTEN = { laeuft: laufend, laeutet: (zeile) => laeutzeile(zeile), quittiert };
+/** Der Ton ist gesperrt: Die ganze Zeile ist ein Knopf (V-A52, V-A53, V-B03); `aktion` gibt ihn frei. */
+export const tonzeile = ({ um, titel, dazu, name: ansage }, aktion) => `<button type="button" class="tonzeile${um ? ' um' : ''}" data-aktion="${aktion}" aria-label="${ansage}">
+    ${zeilenSymbol('tonaus')}<span><b>${titel}</b> <span class="tonpunkt">·</span> <span class="tondazu">${dazu}</span></span></button>`;
+
+const ARTEN = { ton: (zeile) => tonzeile(zeile, 'tonAn'), laeuft: laufend, laeutet: (zeile) => laeutzeile(zeile), quittiert };
 export const fussTimer = (zeile) => (zeile ? `<div class="timerplatz">${ARTEN[zeile.art](zeile)}</div>` : '');

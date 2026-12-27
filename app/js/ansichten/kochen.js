@@ -11,8 +11,8 @@ import * as folge from '../modell/kochfolge.js';
 import { erstLesen } from '../modell/gesehen.js';
 import { stelleStill, stelleAlleStill, raeumeQuittierte } from '../modell/timer.js';
 import { fertigGekocht } from '../modell/abschluss.js';
-import { tonFreigeben } from '../dienste/ton.js';
-import { wachhalten, wachBeenden } from '../dienste/wach.js';
+import { tonZeile } from '../modell/unterezeile.js';
+import { tonFreigeben, tonGesperrt } from '../dienste/ton.js';
 import { herkunftName } from '../ui/leisten.js';
 import { lage, beiLagewechsel } from '../ui/lage.js';
 import { mitRueckgaengig } from '../ui/hinweis.js';
@@ -34,6 +34,7 @@ import { merkeFokuskarte, merkeTipp, vergissFokus, fokusZiel } from './teile/koc
 
 let offen = null; // was gerade gekocht wird: { r, bausteine }
 let resttakt = null;
+let tonDa = false; // steht die Ton-Zeile im Fuß?
 
 const nichtsOffen = (r, naechster) => ({
   html: `<div class="kochkopf">${schliessen(elternSeite(r, []))}</div><div class="seite">${nichtsZuTun(r, naechster)}</div>`
@@ -82,6 +83,7 @@ function aktionen({ r, bausteine, eltern, bild }) {
     // Am Tablet steht der Timer des Schritts in der Ablage und hat dort eigene Knöpfe.
     timerStart: wennFrei((ziel) => { merkeTipp(ziel); tonFreigeben(); return tue(folge.starteSchrittTimer, bild.karte.key); }),
     timerEnde: wennFrei((ziel) => { merkeTipp(ziel); return tue(folge.timerBeenden, bild.karte.key); }),
+    tonAn: (ziel) => { merkeTipp(ziel); tonFreigeben(); return false; },
     // Am Telefon verstummen alle zugleich; am Tablet hat jede Karte ihr eigenes „Ton aus".
     tonAus: wennFrei((ziel) => {
       merkeTipp(ziel);
@@ -142,6 +144,11 @@ beiLagewechsel(() => {
 // Läuft ein Timer ab, darf am Tablet kein Blatt über der Ablage liegen; ein modales trägt die Ablaufzeile selbst.
 timer.beiAblauf(() => { if (document.querySelector('.ablageblatt')) schliesseBlatt(); });
 
+// Die Ton-Zeile kommt und geht mit dem Ton, aber erst, wenn der Tipp durch ist: Er träfe sonst, was unter ihm nachrückt.
+timer.beiTon(() => setTimeout(() => {
+  if (offen && !!tonZeile(tonGesperrt()) !== tonDa && !document.querySelector('.schrittvorschau')) neuZeichnen();
+}, 400));
+
 function frischeRest() {
   const bild = offen && folge.kochBild(offen.r, offen.bausteine);
   if (bild) zeigeRest(bild.rest);
@@ -165,15 +172,16 @@ export const kochen = {
     const { bausteine, naechster } = v || kochAuswahl(r, liste);
     const bild = folge.kochBild(r, bausteine);
     offen = v && bild && { r, bausteine };
-    wachhalten();
     if (!bild) return nichtsOffen(r, naechster);
     if (!v) return { html: '', danach: () => ersetze(adresse.kochen(oeffneVorgang(r, bausteine))) };
-    merkeKennung(`${id}|${bild.kennung}`);
+    const wo = lage();
+    const telefon = wo === 'telefon';
+    bild.ton = tonZeile(tonGesperrt(), { nurTon: !telefon });
+    tonDa = !!bild.ton;
+    merkeKennung(`${id}|${bild.kennung}|${tonDa}`);
     merkeKarte(bild);
     merkeFokuskarte(id, bild);
     const eltern = bild.von || elternSeite(r, bausteine);
-    const wo = lage();
-    const telefon = wo === 'telefon';
     return {
       html: telefon ? kochTelefon(r, bild, bild.von ? zumStart(bild.von) : schliessen(eltern))
         : kochTafel(r, bild, { ziel: bild.von ? nameVon(bild.von) : herkunftName(eltern), quer: wo === 'quer' }),
@@ -187,7 +195,6 @@ export const kochen = {
     offen = null;
     raeumeQuittierte();
     clearInterval(resttakt);
-    wachBeenden();
     vergissKennung();
     vergissKarte();
     vergissFokus();

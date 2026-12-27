@@ -29,8 +29,8 @@ async function oeffne() {
   const name = `b${++zaehler}`;
   const m = (pfad) => fenster(name, pfad);
   const f = {
-    stand: await m('modell/stand.js'), plan: await m('modell/plan.js'), sicherung: await m('modell/sicherung.js'), einstieg: await m('kern/einstieg.js'),
-    kern: await m('kern/blatt.js'), knopf: (await m('ansichten/teile/sicherungsblatt.js')).sicherungsAktionen
+    stand: await m('modell/stand.js'), plan: await m('modell/plan.js'), sicherung: await m('modell/sicherung.js'), einstieg: await m('kern/einstieg.js'), timer: await m('modell/timer.js'),
+    kern: await m('kern/blatt.js'), knopf: (await m('ansichten/teile/sicherungsblatt.js')).sicherungsAktionen, html: (await m('ansichten/teile/sicherungsblatt.js')).sicherungsBlatt
   };
   Object.assign((await m('modell/rezepte.js')).daten, { stand: '2026-12-26T08:00:00.000Z', rezepte: ['r', 'eins', 'zwei'].map(rezept), schrittnummern: { r: ['a/s01'] } });
   (await m('modell/umwandlung.js')).wandleAltenStand();
@@ -41,9 +41,10 @@ const leeren = () => { for (const k of Object.keys(speicher)) delete speicher[k]
 const rezepteIn = (stand) => stand.plan.map((e) => e.rezept);
 
 /** Ein Gerät mit „zwei" im Plan, das eine Sicherung mit „r" lädt und die Meldung mit „Rückgängig" zeigt. */
-async function geladen() {
+async function geladen(timer = []) {
   leeren();
   const a = await oeffne();
+  a.stand.z.timer = timer;
   a.plan.inDenPlan('r');
   const gelesen = a.sicherung.liesSicherung(a.sicherung.alsSicherung().text);
   a.plan.ausDemPlan('r');
@@ -101,4 +102,22 @@ test('„Rückgängig" bei vollem Speicher sagt es', async () => {
   assert.deepEqual(rezepteIn(a.stand.z), ['r']);
   assert.equal(meldung.hidden, false);
   assert.match(meldungsText(meldung), /^Der Speicher dieses Geräts ist voll\./);
+});
+
+test('„Rückgängig" geht auch, wenn inzwischen ein Timer abgelaufen und mit „Ton aus" quittiert ist', async () => {
+  const { a, rueckgaengig } = await geladen([{ id: 'r/a/s01', vorgang: null, ende: Date.now() + 60000, dauer: 1 }]);
+  a.timer.stelleAlleStill(Date.now() + 120000);
+  assert.equal(a.stand.z.timer[0].still, true);
+  rueckgaengig();
+  assert.deepEqual(rezepteIn(a.stand.z), ['zwei']);
+});
+
+test('Meldung und Ablaufzeile haben ihren Platz unter dem Kopf des Blatts', async () => {
+  const a = await oeffne();
+  a.kern.oeffneBlatt({ art: 'sicherung', seite: 'start' });
+  window.matchMedia = () => ({ matches: false });
+  const html = a.html();
+  assert.ok(html.indexOf('sicherkopf') < html.indexOf('blattlage'));
+  assert.ok(html.indexOf('blattlage') < html.indexOf('sicherinhalt'));
+  assert.equal(html.split('data-meldung').length, 2, 'nur einmal');
 });

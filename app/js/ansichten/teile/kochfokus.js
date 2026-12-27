@@ -7,6 +7,7 @@ let getippt = null; // Knopf, der beim nächsten Zeichnen verschwunden sein kann
 const KARTE = '#kochkarte, #satzflaeche';
 const RUECKGAENGIG = '[data-aktion="zuruecknehmen"]';
 const NACHBARN = {
+  tonAn: ['.timerplatz button', '.timerblock button'],
   tonAus: ['.timerplatz button', '.timerblock button'],
   kochNeben: [RUECKGAENGIG, '[data-aktion="kochNeben"]'],
   timerStart: ['[data-aktion="timerEnde"]'],

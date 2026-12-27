@@ -2,13 +2,13 @@
 // offen, steht die Meldung darin. Vorgelesen wird sie einmal, über `#hinweis`; die sichtbare Karte ist keine Live-Region.
 import { neuZeichnen } from '../kern/buehne.js';
 import { sicher, lesung } from '../kern/einstieg.js';
-import { Veraltet, aenderungen } from '../kern/zustand.js';
-import { neueMeldung, gilt } from '../kern/meldung.js';
+import { Veraltet, handlungen } from '../kern/zustand.js';
+import { neueMeldung, gilt, neueHandlung } from '../kern/meldung.js';
 import { kreuz } from './icons.js';
 
 let da = null; // die gezeigte Meldung: { text, knopf, href, tun, karte, … }
 
-const lage = () => ({ ort: location.hash, stand: aenderungen() });
+const lage = () => ({ ort: location.hash, stand: handlungen() });
 
 function element(name, klasse, eltern) {
   const el = document.createElement(name);
@@ -103,6 +103,11 @@ export function mitRueckgaengig(text, zuruecknehmen) {
       neuZeichnen();
     }
   });
+}
+
+/** Bei jedem Tipp, bevor er wirkt. Ein Tipp ins Leere ist keine Handlung. */
+export function beiTipp(ereignis) {
+  if (da && ereignis.target.closest('a, button, input, label, [data-aktion]')) da = neueHandlung(da);
 }
 
 /** Escape schließt erst das Blatt, dann die Meldung. */

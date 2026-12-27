@@ -192,7 +192,6 @@ test('„Rückgängig" nach dem Laden verwirft nichts, was seither geschehen ist
     eingeplant: (a) => a.plan.inDenPlan('zwei'),
     abgehakt: (a) => { a.stand.z.erledigt.r = { a: true }; a.stand.speichern(); },
     timer: (a) => a.timer.starteTimer({ key: 'zwei/a/s02', timer: 30 }, 'zwei~1', T),
-    tonAus: (a) => a.timer.stelleStill('r/a/s02'),
     gekocht: (a) => a.folge.weiter(a.r, a.r.bausteine, T)
   };
   for (const [name, handle] of Object.entries(handlungen)) {
@@ -205,6 +204,15 @@ test('„Rückgängig" nach dem Laden verwirft nichts, was seither geschehen ist
     assert.deepEqual([a.stand.z, speicher[PLATZ]], [stand, text], name);
     assert.ok(speicher[`${PLATZ}.ersetzt`], 'der alte Stand liegt weiter als Kopie');
   }
+});
+
+test('„Ton aus" nach dem Laden hält „Rückgängig" nicht auf, und der Timer läutet danach nicht wieder', async () => {
+  leeren();
+  const a = await vollesGeraet();
+  const { rueckgaengig } = a.sicherung.ladeSicherung(a.sicherung.liesSicherung(a.sicherung.alsSicherung(T).text, T), T);
+  a.timer.stelleStill('r/a/s02');
+  assert.equal(rueckgaengig(), 'zurueck');
+  assert.equal(a.timer.findeTimer('r/a/s02').still, true);
 });
 
 test('räumt die App nach dem Laden bemerkte Timer weg, geht „Rückgängig" noch', async () => {
@@ -290,9 +298,10 @@ test('Timer: Abgelaufene aus der Sicherung läuten nicht und werden nicht angesa
   const { vorgaenge, timer, abgelaufen } = a.sicherung.standUebersicht(gelesen.stand, spaeter);
   assert.deepEqual([vorgaenge, timer, abgelaufen], [1, 2, 1]);
   a.sicherung.ladeSicherung(gelesen, spaeter);
-  assert.equal(a.timer.klingelt(spaeter), false);
+  assert.equal(a.timer.laeutet(spaeter), false);
   assert.deepEqual(a.stand.z.timer.map((t) => !!t.still), [true, false]);
-  assert.equal(a.timer.klingelt(T + 300 * 60000 + 1000), true, 'der laufende läutet zu seiner Zeit');
+  a.timer.stelleAlteStill(T + 900 * 60000);
+  assert.equal(a.timer.laeutet(T + 300 * 60000 + 1000), true, 'der laufende läutet zu seiner Zeit');
   const [um] = a.stand.z.timer;
   assert.deepEqual([a.timer.anzusagen(um, T + 2 * 3600000), a.timer.anzusagen({ ...um, still: false }, T + 2 * 3600000)], [false, true]);
 });

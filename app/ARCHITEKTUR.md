@@ -13,7 +13,7 @@ js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
 js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
-js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, fassung, dauerspeicher, datei, fotos
+js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
 test/           node --test app/test/
 ```
@@ -56,19 +56,28 @@ Der Kochmodus liefert keine `leiste`: Dort stehen Timer und Knöpfe im Fluss der
 
 - **Die Zeile** (`#zeile`): `untereZeile` (`modell/unterezeile.js`) sagt, welche steht: Ton gesperrt, Timer läutet, sonst „Weiterkochen" und der
   dringendste Timer. `teile/unterezeile.js` zeichnet sie nach jedem Zeichnen und im Takt, auf allen Seiten mit Reitern; ohne Reiter (Bereitstellen)
-  und in jedem modalen Blatt nur Ton und Ablauf. Der Kochmodus hat seine eigene. Rückt eine andere Zeile nach, ruht der Bereich 1 s (`data-ruht`).
+  und in jedem modalen Blatt nur Ton und Ablauf. Der Kochmodus hat seine eigene im Fuß; die Ton-Zeile
+  (`tonZeile`) steht dort an der Stelle der Timerzeile, am Tablet über den abgelaufenen Karten. Rückt eine andere Zeile nach, ruht nur sie 1 s
+  (`data-ruht`), nie der Rest von Seite oder Blatt.
 - **Kein läutender Timer ohne „Ton aus":** `bogen()` setzt in jedes Blatt `blattlage` mit Plätzen für Ablaufzeile und Meldung. Geläutet wird nur, was
   `timerListe` kennt (`laeutet`).
 - **Blatt „Läuft gerade"** (`teile/laeuftgerade.js`, Inhalt `modell/laeuftgerade.js`) liegt über jeder Seite: `registriereBlatt(art, html)` in der Bühne.
   Ein Timer ohne Kochvorgang führt immer hierher (`springe`).
-- **Ton** (`dienste/ton.js`): `tonGesperrt` liest den wirklichen Zustand des Browsers. Ging das Freigeben 1 s lang nicht, weicht die Ton-Zeile „Ton aus".
+- **Ton** (`dienste/ton.js`): `tonGesperrt` liest den wirklichen Zustand des Browsers. Nach einem Tipp weicht die Ton-Zeile in jedem Fall, auch wenn der
+  Browser den Ton nicht freigibt: „Ton aus" bleibt erreichbar. Als Wiedergabe (`audioSession`) gilt er nur, während es läutet.
+- **Läuten** (`teile/timer.js`): ohne Zeitgrenze, in der ersten Minute alle 2 s, danach alle 10 s (`laeutAbstand`); bei der Rückkehr in die App sofort.
+  Der Merker `laeuten.endlos` im Stand sagt, dass vor der Umstellung Verstummtes schon still gesetzt ist (`stelleAlteStill`).
+- **Wachhalten** (`dienste/wach.js`): `schreibeZeiten` ruft `halteWach(sollWachBleiben(…))` nach jedem Zeichnen und im Takt; Ansichten kümmern sich nicht
+  darum. Für Timer über 6 Stunden nennt die Karte die Weckzeit (`karte.wecker`, `weckzeit`).
+- **Feste Hinweise** (`teile/tonhinweis.js`): graue Zeile beim Bereitstellen und im Blatt „Läuft gerade", „App offen lassen" in der Pause, Weckzeit.
 - Unter 500 px Höhe steht die Zone am Seitenende; fest bleibt nur, was läutet. Unter 300 px Breite (200 % Zoom) gibt es eine einzige Kapsel.
 
 ## Meldungen
 
 `hinweis(text, { knopf, tun | href, nurHier })` aus `ui/hinweis.js`: eine zur Zeit, am oberen Rand, im modalen Blatt unter dessen Kopf. Keine Zeitgrenze:
-Sie geht mit ×, ihrem Knopf, Escape, einem Seitenwechsel oder der nächsten Änderung am Stand (`gilt` in `kern/meldung.js`; was binnen 1,5 s
-folgt, gehört zur selben Handlung).
+Sie geht mit ×, ihrem Knopf, Escape, einem Seitenwechsel oder der nächsten Änderung am Stand (`gilt` in `kern/meldung.js`). Was binnen 1,5 s
+folgt, gehört zur selben Handlung, außer es wurde inzwischen etwas angetippt (`beiTipp`). Einen Timer zu quittieren zählt nicht als Änderung:
+`speichern({ nebenbei: true })`.
 
 ## Vorlesen
 

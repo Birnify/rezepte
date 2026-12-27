@@ -6,13 +6,14 @@
 //           anlass: { art: 'gericht', rezept }; vorgesehen, noch nicht erzeugt: { art: 'menue', datum, zeit }
 //   timer   [{ id: 'rezept/teil/schritt', vorgang, ende, dauer (Minuten), still? }]
 //           Gibt es den Vorgang nicht mehr, ist der Timer von einem beendeten Kochen übrig und gehört zu keinem.
-//   sicherung { um }   wann dieses Gerät zuletzt eine Sicherung gespeichert hat. Ältere Fassungen reichen das Feld durch.
+//   laeuten { endlos }   die App läutet seit Stufe 6 ohne Zeitgrenze; siehe `stelleAlteStill` in timer.js
+//   sicherung { um }   wann dieses Gerät zuletzt eine Sicherung gespeichert hat. Ältere Fassungen reichen beide Felder durch.
 // Format 1 (Schrittnummern, Kochstand je Rezept und Teileliste) wandelt umwandlung.js um, sobald die Rezepte da sind.
 import { oeffneSpeicher } from '../kern/zustand.js';
 
 export const STANDARD_ZEIT = '19:00';
 
-const LEER = { portionen: {}, plan: [], erledigt: {}, einkauf: {}, bereit: {}, kochen: {}, timer: [], sicherung: {} };
+const LEER = { portionen: {}, plan: [], erledigt: {}, einkauf: {}, bereit: {}, kochen: {}, timer: [], sicherung: {}, laeuten: {} };
 
 /** Ein einzelner Termin und die Vorauswahl werden zu Plan-Einträgen. */
 function terminZuPlan(stand) {
@@ -107,6 +108,6 @@ export const gueltig = (stand) => stand.plan.every((e) => istObjekt(e) && typeof
  * nichts mehr und bittet um Neuladen. Stände ohne Nummer sind Format 1. Was dafür die Rezepte braucht, gehört nicht hierher,
  * sondern nach umwandlung.js.
  */
-export const FORM = { format: 2, leer: LEER, schritte: [terminZuPlan, ohneEinzelEinkauf, kochStandJeListe], gueltig, entbehrlich: ['kochen', 'timer', 'bereit', 'sicherung'], saeubere };
+export const FORM = { format: 2, leer: LEER, schritte: [terminZuPlan, ohneEinzelEinkauf, kochStandJeListe], gueltig, entbehrlich: ['kochen', 'timer', 'bereit', 'sicherung', 'laeuten'], saeubere };
 
 export const { z, speichern, ersetze, neuLesen, wandleUm, gesperrt, beschaedigt, gesaeubert } = oeffneSpeicher('rezepte.zustand', FORM);

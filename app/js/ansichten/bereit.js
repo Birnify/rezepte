@@ -12,13 +12,13 @@ import { abgelaufen } from '../modell/timer.js';
 import {
   bereitHaken, setzeBereit, bereitStand, bereitZaehler, fuerWann, teileZurWahl, geraeteFuer, geraetSchluessel, portionenHinweis, schonErledigt, losText
 } from '../modell/bereit.js';
-import { wachhalten, wachBeenden } from '../dienste/wach.js';
 import { punkt, hakenZeile, teilHakenZeile, warteZeile, timerUnter, restHtml } from '../ui/bausteine.js';
 import { mitRueckgaengig } from '../ui/hinweis.js';
 import { restAngabe } from './teile/kochteile.js';
 import { schliessen, elternSeite } from './teile/schliessen.js';
 import { nichtsZuTun } from './teile/erledigt.js';
 import { wartetUnter } from './teile/teilstand.js';
+import { tonhinweis } from './teile/tonhinweis.js';
 
 let gewaehlt = null; // IDs der gewählten Teile; null: die Vorauswahl gilt
 let von = null; // von wo aus Bereitstellen geöffnet wurde
@@ -77,9 +77,15 @@ function dauerZeile(r, bausteine, lauf) {
   return `<p class="folgedauer"><b>${wie} ${dauer(rest.minuten)}</b><span>${restAngabe(rest).fertig}</span></p>`;
 }
 
+/** Läuft es schon, steht das zuerst; dann, was für die Timer der gewählten und wartenden Teile gilt. */
+function oben(teile, bausteine, lauf) {
+  const mitTimer = teile.some((t) => t.wartet) || bausteine.some((b) => b.schritte.some((s) => s.timer));
+  return lauf || mitTimer ? `<div class="bereitoben">${lauf ? laufKarte(lauf) : ''}${mitTimer ? tonhinweis() : ''}</div>` : '';
+}
+
 function teileWahl(r, teile, bausteine, lauf) {
   const zeilen = teile.map((t) => teilZeile(r, t));
-  return `<div class="bereitteile">${lauf ? laufKarte(lauf) : ''}${abschnitt('Teile', `${bausteine.length} gewählt`)}
+  return `<div class="bereitteile">${abschnitt('Teile', `${bausteine.length} gewählt`)}
         <div class="karte">${zeilen.join('')}</div>${dauerZeile(r, bausteine, lauf)}</div>`;
 }
 
@@ -166,9 +172,7 @@ export const bereit = {
     gewaehlt = null;
     aufgeklappt.clear();
     von = woher();
-    wachhalten();
   },
-  verlassen: wachBeenden,
   zeichne(id, liste) {
     const r = rezept(id);
     const auswahl = kochAuswahl(r, liste);
@@ -179,7 +183,7 @@ export const bereit = {
     const teile = nichts ? [] : alle;
     const lauf = laufAngabe(r);
     const bausteine = teile.filter(istGewaehlt).map((t) => t.b);
-    const inhalt = nichts ? `${nichtsZuTun(r, auswahl.naechster)}${schonFertig(r)}` : teileWahl(r, teile, bausteine, lauf) + zutatenTeil(r, bausteine);
+    const inhalt = nichts ? `${nichtsZuTun(r, auswahl.naechster)}${schonFertig(r)}` : oben(teile, bausteine, lauf) + teileWahl(r, teile, bausteine, lauf) + zutatenTeil(r, bausteine);
     return {
       html: `${kopf(r, nichts ? null : fuerWann(r, auswahl), bausteine, eltern)}
       <div class="seite eng bereitseite${nichts ? '' : ' zweispaltig'}">${inhalt}</div>`,

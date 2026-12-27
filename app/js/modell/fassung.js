@@ -2,7 +2,7 @@
 import { z } from './stand.js';
 import { istBegonnen } from './vorgang.js';
 import { liegtGeblieben } from './lebenslauf.js';
-import { abgelaufen, klingelt } from './timer.js';
+import { timerAktiv } from './timer.js';
 
 const STUNDE = 3600000;
 /** So lange muss die App verdeckt gewesen sein, damit sie beim Fortsetzen wechselt. */
@@ -11,7 +11,7 @@ const VERDECKT = STUNDE / 2;
 /** Was auf diesem Gerät gerade läuft (liegen Gebliebenes hält keine neue Fassung auf); braucht keine Rezeptdaten und gilt deshalb schon vor dem Laden. */
 export const kochLage = (jetzt = Date.now()) => ({
   kochvorgang: Object.entries(z.kochen).some(([id, s]) => istBegonnen(s) && !liegtGeblieben(id, jetzt)),
-  timer: z.timer.some((t) => !abgelaufen(t, jetzt)) || klingelt(jetzt)
+  timer: timerAktiv(jetzt)
 });
 
 /**

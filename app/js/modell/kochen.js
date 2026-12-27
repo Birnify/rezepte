@@ -155,15 +155,21 @@ export function laufendesKochen(jetzt = Date.now()) {
   return beste;
 }
 
-/** „gegen 18:40", an einem anderen Tag „morgen gegen 9:10", „Sa. gegen 18:00" oder „Sa., 9.1. gegen 18:00". */
-export function gegenText(um, jetzt = Date.now()) {
-  const tag = isoTag(new Date(um));
-  const jetztTag = isoTag(new Date(jetzt));
-  const uhr = `gegen ${new Date(um).toLocaleTimeString('de-DE', { hour: 'numeric', minute: '2-digit' })}`;
-  if (tag === jetztTag) return uhr;
-  if (tag === tagPlus(jetztTag, 1)) return `morgen ${uhr}`;
-  return `${tag < tagPlus(jetztTag, 7) ? `${wochentag(tag)}.` : tagKurz(tag)} ${uhr}`;
+const uhrzeit = (um) => new Date(um).toLocaleTimeString('de-DE', { hour: 'numeric', minute: '2-digit' });
+
+/** Der Tag eines Zeitpunkts: „heute", „morgen", „Mi." oder „Sa., 9.1."; `heutig` steht für heute. */
+function tagWort(um, jetzt, heutig) {
+  const [tag, jetztTag] = [um, jetzt].map((x) => isoTag(new Date(x)));
+  if (tag === jetztTag) return heutig;
+  if (tag === tagPlus(jetztTag, 1)) return 'morgen';
+  return tag < tagPlus(jetztTag, 7) ? `${wochentag(tag)}.` : tagKurz(tag);
 }
+
+/** Für den Wecker neben einer langen Wartezeit: „morgen 9:13", „heute 21:00", „Mi. 9:13". */
+export const weckzeit = (um, jetzt = Date.now()) => `${tagWort(um, jetzt, 'heute')} ${uhrzeit(um)}`;
+
+/** „gegen 18:40", an einem anderen Tag „morgen gegen 9:10", „Sa. gegen 18:00" oder „Sa., 9.1. gegen 18:00". */
+export const gegenText = (um, jetzt = Date.now()) => `${tagWort(um, jetzt, '')} gegen ${uhrzeit(um)}`.trim();
 
 /** Ein wartender Teil (`wartenderTeil`) in Worten: { text: „wartet · fertig gegen 18:40", um }; `um`: abgelaufen. */
 export function wartetAngabe({ timer, fertig }, jetzt = Date.now()) {

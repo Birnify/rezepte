@@ -13,6 +13,7 @@ import { verwirf, beendeEinzeln, erledigeWartenden, verlaengereWartenden } from 
 import { bogen, blattlage, punkt, foto, pfeil } from '../../ui/bausteine.js';
 import { kreuz } from '../../ui/icons.js';
 import { hinweis, mitRueckgaengig } from '../../ui/hinweis.js';
+import { tonhinweis, weckerSatz } from './tonhinweis.js';
 
 const NAME = 'Läuft gerade';
 
@@ -23,7 +24,7 @@ const knopf = ({ aktion, key, text, unter, haupt, klasse = '' }) => `<button typ
 const AKTION = { laenger: 'laeuftLaenger', erledigt: 'laeuftErledigt', beenden: 'laeuftBeenden', zumTeil: 'laeuftZumTeil' };
 
 function aufgeklappt(t) {
-  const text = [t.zeichen && `<span>${esc(t.zeichen)}</span>`, t.gericht && `<span class="leise">${esc(t.gericht)}</span>`].filter(Boolean);
+  const text = [t.zeichen && `<span>${esc(t.zeichen)}</span>`, t.gericht && `<span class="leise">${esc(t.gericht)}</span>`, t.wecker && `<span>${weckerSatz(t.wecker)}</span>`].filter(Boolean);
   return `<div class="warteinhalt">${text.length ? `<p class="spalte">${text.join('')}</p>` : ''}
       <div class="warteknoepfe">${t.knoepfe.map((k) => knopf({ ...k, aktion: AKTION[k.art], key: t.id })).join('')}</div></div>`;
 }
@@ -46,7 +47,7 @@ registriereBlatt('laeuft', () => {
   const { auf } = offenesBlatt();
   rolle = document.querySelector('.laeuftinhalt')?.scrollTop ?? 0;
   const { timer, vorgaenge, liegen } = laeuftGerade();
-  const inhalt = gruppe('Timer', timer.map((t) => timerZeile(t, t.id === auf))) + gruppe('Kochvorgänge', vorgaenge.map(vorgangsZeile))
+  const inhalt = (timer.length ? tonhinweis() : '') + gruppe('Timer', timer.map((t) => timerZeile(t, t.id === auf))) + gruppe('Kochvorgänge', vorgaenge.map(vorgangsZeile))
     + gruppe('Liegen geblieben', liegen.map(vorgangsZeile));
   return bogen(NAME, `<div class="sicherkopf"><h2>${NAME}</h2><button type="button" class="rund" data-aktion="blattZu" aria-label="Schließen">${kreuz}</button></div>
     ${blattlage}<div class="sicherinhalt laeuftinhalt">${inhalt || '<p>Gerade läuft nichts.</p>'}</div>`, 'sicherblatt laeuftblatt');

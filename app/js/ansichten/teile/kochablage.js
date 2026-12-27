@@ -5,6 +5,7 @@ import { faktor, portionen } from '../../modell/rezepte.js';
 import { punkt, zutatZeile, pfeil } from '../../ui/bausteine.js';
 import { kreuz, uhr } from '../../ui/icons.js';
 import { zeit } from './kochteile.js';
+import { tonzeile } from './fusstimer.js';
 
 /** Läutend rot mit eigenem „Ton aus", danach weiß mit rotem Rand, bis der Teil dran war (entwurf-vorschau/V-A35, V-A43). */
 function abgelaufenKarte(t) {
@@ -48,9 +49,9 @@ function eingeklappt(kapseln) {
 }
 
 function timerBlock(bild) {
-  const { leisten, kapseln, karte } = bild;
+  const { leisten, kapseln, karte, ton } = bild;
   const teile = [
-    leisten.length ? `<div class="abgelaufene">${leisten.map(abgelaufenKarte).join('')}</div>` : '',
+    ton || leisten.length ? `<div class="abgelaufene">${ton ? tonzeile(ton, 'tonAn') : ''}${leisten.map(abgelaufenKarte).join('')}</div>` : '',
     karte ? eigenerPlatz(bild) : '',
     kapseln.length ? `<div class="uebrige">${kapseln.map(laufZeile).join('')}</div>${eingeklappt(kapseln)}` : ''
   ].join('');

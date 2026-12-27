@@ -9,15 +9,11 @@ import { esc } from '../../helfer.js';
 import { untereZeile } from '../../modell/unterezeile.js';
 import { stelleAlleStill, abgelaufeneIds } from '../../modell/timer.js';
 import { tonGesperrt, tonFreigeben } from '../../dienste/ton.js';
-import { zeilenSymbol } from '../../ui/icons.js';
-import { laeutzeile } from './fusstimer.js';
+import { laeutzeile, tonzeile } from './fusstimer.js';
 
-const RUHE = 1000; // so lange nimmt eine Zeile, die gerade erschienen ist, keinen Tipp an
+const RUHE = 1000; // so lange nimmt eine Zeile, die gerade eine andere ersetzt hat oder erschienen ist, keinen Tipp an
 
 const zeit = (t) => `<b class="zonenzeit" data-rest="${esc(t.id)}"></b>`;
-
-const tonZeile = ({ um, titel, dazu, name }) => `<button type="button" class="tonzeile${um ? ' um' : ''}" data-aktion="tonEin" aria-label="${name}">
-    ${zeilenSymbol('tonaus')}<span><b>${titel}</b> <span class="tonpunkt">·</span> <span class="tondazu">${dazu}</span></span></button>`;
 
 /** Rechts neben „Weiterkochen" oder, ohne Kochvorgang, über die ganze Breite. */
 function timerKapsel(t) {
@@ -41,7 +37,7 @@ const ablaufZeile = (zeile, fest) => laeutzeile(
   zeile, fest ? null : `data-aktion="ablaufZiel"${zeile.zahl > 1 ? '' : ` data-key="${esc(zeile.timer.id)}"`}`, 'ablaufAus'
 );
 
-const ARTEN = { ton: tonZeile, ablauf: ablaufZeile, kochen: kochZeile };
+const ARTEN = { ton: (zeile) => tonzeile(zeile, 'tonEin'), ablauf: ablaufZeile, kochen: kochZeile };
 
 /** Mehrere abgelaufene führen ins Blatt „Läuft gerade"; ist es schon offen, führt der linke Teil nirgendwohin. */
 const alsHtml = (zeile, imBlatt) => (zeile
@@ -53,18 +49,18 @@ let nachTonAus = false; // Das iPhone gibt einem angetippten Knopf keinen Fokus;
 
 /**
  * Den Platz `el` füllen, wenn sich etwas geändert hat. `wo`: Seite oder Blatt; rückt dort eine andere Zeile unter den Finger,
- * nimmt `ruhend` eine Sekunde lang keinen Tipp an.
+ * nimmt sie eine Sekunde lang keinen Tipp an. Der Rest von Seite und Blatt bleibt immer bedienbar.
  */
-function setze(ort, el, ruhend, wo, zeile, html) {
+function setze(ort, el, wo, zeile, html) {
   const art = zeile?.art ?? null;
-  if (ort.wo !== wo) ort.bis = 0;
+  if (ort.wo !== wo || !art) ort.bis = 0;
   else if (ort.art !== art) ort.bis = Date.now() + RUHE;
   if (ort.el !== el || ort.html !== html) {
     const fokus = el.contains(document.activeElement) || (nachTonAus && ort === orte.zone);
     el.innerHTML = html;
     if (fokus) ['.timerkapsel', '.schmalkapsel', 'button, a'].map((was) => el.querySelector(was)).find((x) => x?.offsetWidth)?.focus({ preventScroll: true });
   }
-  if (ort.bis > Date.now()) ruhend.dataset.ruht = ort.bis;
+  if (ort.bis > Date.now()) el.dataset.ruht = ort.bis; else delete el.dataset.ruht;
   Object.assign(ort, { wo, art, el, html });
 }
 
@@ -82,10 +78,10 @@ export function zeichneZeile() {
   geschrieben = schluessel;
   const zeile = kochend ? null : untereZeile({ tonGesperrt: ton, nurAblauf });
   const zone = document.getElementById('zeile');
-  setze(orte.zone, zone, zone, location.hash, zeile, alsHtml(zeile, false));
+  setze(orte.zone, zone, location.hash, zeile, alsHtml(zeile, false));
   if (blatt) {
     const imBlatt = untereZeile({ tonGesperrt: ton, nurAblauf: true });
-    setze(orte.blatt, blatt, blatt.closest('[role="dialog"]'), offenesBlatt(), imBlatt, alsHtml(imBlatt, true));
+    setze(orte.blatt, blatt, offenesBlatt(), imBlatt, alsHtml(imBlatt, true));
   } else orte.blatt = neu();
   nachTonAus = false;
 }

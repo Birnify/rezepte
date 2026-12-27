@@ -33,6 +33,8 @@ const FAELLE = [
   { name: 'vier abgelaufene Timer', viele: 4 },
   { name: 'nur Knöpfe, dazu der Timer des Schritts', knopf: true },
   { name: 'vollster Fall, Timer des Schritts in der Karte', zeile: true, aktion: true, voll: true, knopf: true },
+  { name: 'Ton-Zeile', ton: 'aus' },
+  { name: 'vollster Fall mit roter Ton-Zeile', ton: 'um', aktion: true, voll: true, rueckgaengig: true },
   { name: 'Restzeit wird nach dem Zeichnen länger', nachher: true, zeile: true }
 ];
 

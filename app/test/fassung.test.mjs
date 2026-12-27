@@ -39,6 +39,7 @@ test('kochLage liest den Stand ohne Rezeptdaten', () => {
   assert.equal(lage({ a: { fertig: ['x'] } }, []).kochvorgang, false, 'ohne Zeit');
   assert.equal(lage({}, [{ id: 'a:0', ende: jetzt + 1 }]).timer, true);
   assert.equal(lage({}, [{ id: 'a:0', ende: jetzt - 1000 }]).timer, true, 'läutet');
+  assert.equal(lage({}, [{ id: 'a:0', ende: jetzt - 600 * MIN }]).timer, true, 'läutet nach Stunden noch');
   assert.equal(lage({}, [{ id: 'a:0', ende: jetzt - 1000, still: true }]).timer, false, 'Ton aus');
   Object.assign(z, { kochen: {}, timer: [] });
 });

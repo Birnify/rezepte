@@ -10,6 +10,7 @@ import {
   fortschritt, restAngabe, rueckText, umgerechnetZeile, restHtml, mitUhr, wechselBlock, farbBlock, kochKnoepfe, timerZeile
 } from './kochteile.js';
 import { fussTimer } from './fusstimer.js';
+import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
 
 /** Ein Kopf für beide Fassungen, zwei Zeilen oder eine; welche, entscheidet app.css nach der Stufe. */
 const kopf = ({ karte, zaehler, zaehlerKurz }, kreuzKnopf) => `<div class="kochkopf">${kreuzKnopf}
@@ -38,8 +39,8 @@ function mengen(zutaten) {
 }
 
 /** Alles, was man vor dem Handeln wissen muss, in einem Block. Die Reihenfolge bestimmt das Modell. */
-const hinweisBlock = (hinweise) => (hinweise.length ? `<div class="hinweisblock">${hinweise
-  .map((h) => `<p lang="de">${esc(h).replace(/^(Fertig, wenn|Vorher prüfen:|Aufbewahren:)/, '<b>$1</b>').replace(/(\d) °C/g, '$1&nbsp;°C')}</p>`).join('')}</div>` : '');
+const hinweisBlock = (hinweise, wecker) => (hinweise.length || wecker ? `<div class="hinweisblock">${hinweise
+  .map((h) => `<p lang="de">${esc(h).replace(/^(Fertig, wenn|Vorher prüfen:|Aufbewahren:)/, '<b>$1</b>').replace(/(\d) °C/g, '$1&nbsp;°C')}</p>`).join('')}${wecker ? `<p>${weckerSatz(wecker)}</p>` : ''}</div>` : '');
 
 /** Gesperrt, bis die Karte gelesen ist; der Grund steht dann im Knopf. */
 const LESEZEILE = `<span class="erst-lesen">${aktionsSymbol('runter', true)}erst Rest lesen</span>`;
@@ -55,14 +56,14 @@ function aktionsKnopf({ art, text, bis }, inKarte) {
 }
 
 const schrittInhalt = (r, karte, verdraengt) => `${wechselBlock(karte)}<div class="satzteil"><p id="satz" lang="de">${fett(karte.satz)}</p>`
-  + `${umgerechnetZeile(r, 'umgerechnet')}${hinweisBlock(karte.hinweise)}</div>${mengen(karte.zutaten)}${verdraengt.map((x) => aktionsKnopf(x, true)).join('')}`;
+  + `${umgerechnetZeile(r, 'umgerechnet')}${hinweisBlock(karte.hinweise, karte.wecker)}</div>${mengen(karte.zutaten)}${verdraengt.map((x) => aktionsKnopf(x, true)).join('')}`;
 
-function pausenInhalt({ wechsel, satz, weiterUm, bereit, dann, zurueckgestellt, ausserdem }) {
+function pausenInhalt({ wechsel, satz, weiterUm, bereit, dann, zurueckgestellt, ausserdem, offenLassen, wecker }) {
   const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
   const bereitlegen = dann?.zutaten.length ? `<div><h2 class="kleintitel">Dafür bereitlegen</h2>${mengen(dann.zutaten)}</div>` : '';
   const wartet = ausserdem.length
     ? `<div><h2 class="kleintitel">${dann ? 'Außerdem wartet' : 'Wartet noch'}</h2><div class="karte">${ausserdem.map(timerZeile).join('')}</div></div>` : '';
-  return `${wechselBlock({ wechsel })}<div class="satzteil"><p id="satz" lang="de">${mitUhr(fett(satz), bereit ? null : weiterUm)}</p></div>`
+  return `${wechselBlock({ wechsel })}<div class="satzteil"><p id="satz" lang="de">${mitUhr(fett(satz), bereit ? null : weiterUm)}</p>${hinweisBlock(offenLassen ? [OFFEN_LASSEN] : [], wecker)}</div>`
     + `${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}${bereitlegen}${wartet}`;
 }
 
@@ -86,5 +87,5 @@ export function kochTelefon(r, bild, kreuzKnopf) {
   return `<div class="kochmodus" data-stufe="0">${kopf(bild, kreuzKnopf)}${fortschritt(bild)}${restZeile(bild.rest)}${rueckZeile(r.id, bild.merke)}
       <div class="kochkarte-rolle" id="kochkarte" role="group" tabindex="-1" data-name="${bild.zaehler}" aria-label="${bild.zaehler}">
         <div class="kochkarte-innen">${bild.karte ? schrittInhalt(r, bild.karte, verdraengt) : pausenInhalt(bild.pause)}</div></div>
-      <div class="kochfuss">${fussTimer(bild.timerZeile)}${fuss ? aktionsKnopf(fuss, false) : ''}${knopfpaar(bild)}</div></div>`;
+      <div class="kochfuss">${fussTimer(bild.ton || bild.timerZeile)}${fuss ? aktionsKnopf(fuss, false) : ''}${knopfpaar(bild)}</div></div>`;
 }

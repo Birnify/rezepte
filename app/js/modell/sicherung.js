@@ -42,6 +42,7 @@ function quittiereAbgelaufene(stand, jetzt) {
   const still = (t) => (t && t.ende <= jetzt ? { ...t, still: true } : t);
   stand.timer = stand.timer.map(still);
   for (const s of Object.values(stand.kochen)) if (s.ruecknahme?.timer) s.ruecknahme.timer = still(s.ruecknahme.timer);
+  stand.laeuten = { endlos: true };
 }
 
 /**
@@ -100,8 +101,12 @@ function vereint(neu, vom, jetzt) {
   return ergebnis;
 }
 
-/** Vergleichsbild für „Rückgängig". Bemerkte Timer zählen nicht: Sie räumt die App von selbst weg. */
-const bildVon = (stand) => JSON.stringify({ ...stand, timer: stand.timer.filter((t) => !t.still) });
+/** Ist seit `damals` nichts geschehen? Bemerkte Timer zählen nicht: „Ton aus" ist keine Änderung, und später räumt die App sie weg. */
+function unveraendert(damals) {
+  const bemerkt = new Set([...damals.timer, ...z.timer].filter((t) => t.still).map((t) => t.id));
+  const bild = (stand) => JSON.stringify({ ...stand, timer: stand.timer.filter((t) => !bemerkt.has(t.id)) });
+  return bild(damals) === bild(z);
+}
 
 /**
  * Den Stand dieses Geräts durch eine gelesene Sicherung (`art: 'gut'`) ersetzen. Liefert { art: 'geladen', rueckgaengig },
@@ -124,11 +129,13 @@ export function ladeSicherung({ stand, vom }, jetzt = Date.now()) {
     if (stelleHer()) return { art: 'unlesbar' };
     // Kein Platz für den Rückweg: Dann ist die Sicherung geladen, und genau das wird gesagt.
   }
-  const geladen = bildVon(z);
+  const geladen = structuredClone(z);
   return {
     art: 'geladen',
     rueckgaengig() {
-      if (bildVon(z) !== geladen) return 'geaendert';
+      if (!unveraendert(geladen)) return 'geaendert';
+      // Was inzwischen quittiert ist, läutet auch im alten Stand nicht wieder.
+      for (const t of vorher.timer) if (z.timer.some((x) => x.still && x.id === t.id && x.ende === t.ende)) t.still = true;
       return stelleHer() ? 'zurueck' : 'voll';
     }
   };

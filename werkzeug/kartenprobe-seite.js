@@ -2,8 +2,8 @@
 // echten Telefon-Ansicht und misst sie. Die Module der App werden dafür geladen; in der App selbst gibt es keinen Schalter.
 async ({ faelle, nur }) => {
   const lade = (pfad) => import(new URL(pfad, document.baseURI).href);
-  const [{ daten }, { z }, { leererVorgang }, { kochSchritte }, { kochBild }, { timerZeile, ruecknahmeText }, { kochTelefon }, { zeigeRest }, { passeSchriftAn }, { vergissKarte }] = await Promise.all([
-    'js/modell/rezepte.js', 'js/modell/stand.js', 'js/modell/vorgang.js', 'js/modell/kochen.js', 'js/modell/kochfolge.js', 'js/modell/kochfuss.js',
+  const [{ daten }, { z }, { leererVorgang }, { kochSchritte }, { kochBild }, { timerZeile, ruecknahmeText }, { tonZeile }, { kochTelefon }, { zeigeRest }, { passeSchriftAn }, { vergissKarte }] = await Promise.all([
+    'js/modell/rezepte.js', 'js/modell/stand.js', 'js/modell/vorgang.js', 'js/modell/kochen.js', 'js/modell/kochfolge.js', 'js/modell/kochfuss.js', 'js/modell/unterezeile.js',
     'js/ansichten/teile/kochtelefon.js', 'js/ansichten/teile/kochteile.js', 'js/ansichten/teile/kochanzeige.js', 'js/ansichten/teile/lesestand.js'
   ].map(lade));
   // Die App hängt sich erst an die Seite, wenn die Rezepte da sind; vorher gäbe es nichts zu messen.
@@ -33,7 +33,16 @@ async ({ faelle, nur }) => {
     }
   }
 
-  /** `fall`: { zeile, viele, aktion, voll, rueckgaengig, knopf, nachher }; siehe kartenprobe.mjs. */
+  // Der echte Wortlaut der Ton-Zeile, einmal mit laufendem und einmal mit abgelaufenem Timer.
+  const tonFuer = (r, ende) => {
+    z.timer = [{ id: `${r.id}/${r.bausteine[0].id}/s01`, vorgang: null, ende, dauer: 1 }];
+    const zeile = tonZeile(true);
+    z.timer = [];
+    return zeile;
+  };
+  const tonzeilen = { aus: tonFuer(daten.rezepte[0], Date.now() + 3600000), um: tonFuer(daten.rezepte[0], 1) };
+
+  /** `fall`: { zeile, viele, ton, aktion, voll, rueckgaengig, knopf, nachher }; siehe kartenprobe.mjs. */
   function stelle({ s, davor, letzter, bild }, fall) {
     const { karte } = bild;
     const { lagerung, hinweis } = s.b.vorab || {};
@@ -46,6 +55,7 @@ async ({ faelle, nur }) => {
     const zurueck = fall.rueckgaengig && ruecknahmeText({ art: 'laenger', name: fremd.name, zustand: 'gart', minuten: 5 });
     return {
       ...bild,
+      ton: tonzeilen[fall.ton] ?? null,
       leisten, kapseln, timerZeile: timerZeile(leisten, kapseln),
       neben: [...(fall.aktion ? [{ art: 'laenger', text: 'Noch nicht fertig · 5 Min. länger' }] : []), ...(fall.knopf ? bild.neben : [])],
       karte: {
@@ -69,7 +79,7 @@ async ({ faelle, nur }) => {
     if (fuss.getBoundingClientRect().top < karte.getBoundingClientRect().bottom - 1) raus.push('Fuß über der Karte');
     const zeile = fuss.querySelector('.timerplatz');
     if (zeile && innerWidth >= 300 && !seite && zeile.offsetHeight !== 64) raus.push(`Timerzeile ${zeile.offsetHeight} px hoch`);
-    if ([...fuss.querySelectorAll('.fusszeit, .fusswort, .breitknopf, .schrittknopf')].some((x) => x.scrollWidth > x.clientWidth + 1 && x.clientWidth)) raus.push('Text im Fuß zu breit');
+    if ([...fuss.querySelectorAll('.fusszeit, .fusswort, .breitknopf, .schrittknopf, .tonzeile')].some((x) => x.scrollWidth > x.clientWidth + 1 && x.clientWidth)) raus.push('Text im Fuß zu breit');
     if (!seite && Math.round(fuss.getBoundingClientRect().bottom) > innerHeight) raus.push('Fuß außerhalb');
     return raus;
   }

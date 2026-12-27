@@ -14,7 +14,7 @@ import { gibDatei, waehleDatei } from '../../dienste/datei.js';
 import { bitteUmDauerspeicher, istDauerhaft, nutztSafari } from '../../dienste/dauerspeicher.js';
 import { ladeNeu } from '../../dienste/fassung.js';
 import { ladeGeplanteFotos } from '../../dienste/fotos.js';
-import { bogen, foto, pfeil } from '../../ui/bausteine.js';
+import { bogen, blattlage, foto, pfeil } from '../../ui/bausteine.js';
 import { kreuz, pfeilLinks, warnung, zeilenSymbol } from '../../ui/icons.js';
 import { hinweis, mitRueckgaengig } from '../../ui/hinweis.js';
 
@@ -38,7 +38,7 @@ const fuss = (aktion, text) => `<div class="sicherfuss aktionen">
     <button type="button" class="aktion haupt" data-aktion="${aktion}">${text}</button></div>`;
 
 const seite = (name, kopf, inhalt, unten = '') => bogen(name, `<div class="sicherkopf">${kopf}${schliessen}</div>
-    <div class="sicherinhalt">${inhalt}</div>${unten}`, 'sicherblatt');
+    ${blattlage}<div class="sicherinhalt">${inhalt}</div>${unten}`, 'sicherblatt');
 
 const statusZeile = (name, wert) => `<div class="zeile statuszeile"><span>${name}</span><span class="wert">${wert}</span></div>`;
 const tag = (zeit) => (zeit == null ? null : datumMitJahr(zeit));

@@ -33,7 +33,7 @@ import { kochSchritte, schrittText, gerundeteRestzeit, gegenText } from './koche
 import { zutatenImSchritt } from './schrittzutaten.js';
 import {
   findeTimer, timerListe, timerOrt, timerTeil, starteTimer, beendeTimer, setzeTimerZurueck, stelleTimerHer, verlaengereTimer, stelleStill,
-  timerDesTeils, gehoertZu, raeumeVorgaenger,
+  timerDesTeils, gehoertZu, raeumeVorgaenger, istLangeDauer, istLangerTimer,
   abgelaufen, ablageZeit, restSekunden, uhrText
 } from './timer.js';
 import { nachRang, timerZeile, ruecknahmeText } from './kochfuss.js';
@@ -748,12 +748,26 @@ function pausenBild(k) {
   let satz = `Gerade ist nichts zu tun. Weiter in **${uhrText(Math.ceil((n.weiterUm - jetzt) / 1000))}**${wann}.`;
   if (n.schritt) satz = 'Der Timer ist abgelaufen.';
   else if (nurNochWarten) satz = ausserdem.length > 1 ? 'Jetzt laufen nur noch Wartezeiten.' : `Jetzt läuft nur noch ${ausserdem[0].name}: ${ausserdem[0].zustand}.`;
+  const laeuft = timerListe().filter((t) => gehoertZu(t, k.id) && !abgelaufen(t, jetzt)).sort((a, b) => a.ende - b.ende);
+  const lang = laeuft.find(istLangerTimer);
   return {
+    offenLassen: laeuft.some((t) => !istLangerTimer(t)), wecker: lang ? { ende: lang.ende } : null,
     wechsel: ruecknahmeBlock(k), bereit: !!n.schritt, weiterUm: n.weiterUm, nurNochWarten, satz, dann, ausserdem,
     zurueckgestellt: n.zurueckgestellt.map(({ schritt: x, nach }) => ({
       b: x.b, schritt: x, nach, text: `${x.b.name} (${timerDauer(x.timer)}, dabeibleiben) erst nach ${nach.name}.`
     }))
   };
+}
+
+/**
+ * Für eine Wartezeit, für die der Bildschirm nicht an bleibt, stellt der Koch einen Wecker: { ende } des laufenden Timers,
+ * { minuten }, solange er noch nicht läuft, sonst null.
+ */
+function weckerFuer({ s, jetzt, timer }, schritt) {
+  if (!istFrei(schritt)) return null;
+  const t = timer(schritt.key);
+  if (t) return !abgelaufen(t, jetzt) && istLangerTimer(t) ? { ende: t.ende } : null;
+  return !s.fertig.includes(schritt.key) && istLangeDauer(schritt.timer) ? { minuten: schritt.timer } : null;
 }
 
 function schrittBild(k, schritt, rueck) {
@@ -768,7 +782,7 @@ function schrittBild(k, schritt, rueck) {
     hinweise: [zeichen, nachsehen && zeichen ? null : schritt.hinweis].filter(Boolean),
     zutaten: zutatenVon(r, schritt),
     wechsel: ruecknahmeBlock(k, wechsel) || wechsel,
-    timer: schrittTimer(k, schritt)
+    timer: schrittTimer(k, schritt), wecker: weckerFuer(k, schritt)
   };
 }
 

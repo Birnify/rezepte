@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './umgebung.mjs';
 
-const { neueMeldung, gilt } = await import('../js/kern/meldung.js');
+const { neueMeldung, gilt, neueHandlung } = await import('../js/kern/meldung.js');
 const T = 1_000_000;
 const hier = { ort: '#/plan', stand: 3 };
 
@@ -30,4 +30,16 @@ test('`nurHier` geht nie auf eine andere Seite mit', () => {
   const m = neueMeldung({ text: 'x' }, { ...hier, nurHier: true }, T);
   assert.equal(gilt(m, { ...hier, ort: '#/' }, T + 100), null);
   assert.ok(gilt(m, { ...hier, stand: 4 }, T + 100));
+});
+
+test('Ein angetippter Reiter gleich danach beendet sie; ohne Wechsel bleibt sie stehen', () => {
+  const m = neueHandlung(neueMeldung({ text: 'x' }, hier, T));
+  assert.equal(gilt(m, hier, T + 60000), m);
+  assert.equal(gilt(m, { ...hier, ort: '#/einkauf' }, T + 400), null);
+  assert.equal(neueHandlung(null), null);
+});
+
+test('Sie geht nur einmal mit: Ein zweiter Seitenwechsel (Zurückwischen) gehört nicht mehr zur Handlung', () => {
+  const m = gilt(neueMeldung({ text: 'x' }, hier, T), { ...hier, ort: '#/' }, T + 200);
+  assert.equal(gilt(m, hier, T + 900), null);
 });

@@ -6,6 +6,7 @@ import {
   fortschritt, restAngabe, rueckText, umgerechnetZeile, wechselBlock, farbBlock, mitUhr, kochKnoepfe
 } from './kochteile.js';
 import { kochAblage } from './kochablage.js';
+import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
 
 /**
  * Die Kartenaktion; ein Timer, bei dem man dabeibleibt, steht dagegen in der Ablage. Reicht quer der Platz nicht, rückt
@@ -15,14 +16,17 @@ const nebenKnopf = ({ neben }) => neben.filter((x) => !x.amSchritt).slice(0, 1)
   .map(({ art, text, bis }) => `<button type="button" class="tafelknopf neben-aktion${art === 'laenger' ? ' verschiebbar' : ''}" data-aktion="kochNeben" data-key="${art}">`
     + `<span>${mitUhr(esc(text), bis).replace(' · ', '<span class="trenner"> · </span>')}</span></button>`).join('');
 
+const hinweise = (texte, wecker) => texte.map((h) => `<p class="kochhinweis" lang="de">${esc(h)}</p>`).join('')
+  + (wecker ? `<p class="kochhinweis">${weckerSatz(wecker)}</p>` : '');
+
 /** Satz mit Hinweisen; `zusatz` steht dazwischen. */
 const satzFlaeche = (karte, name, zusatz = '') => `<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="${esc(name)}"><p id="satz" lang="de">${fett(karte.satz)}</p>`
-  + `${zusatz}${karte.hinweise.map((h) => `<p class="kochhinweis" lang="de">${esc(h)}</p>`).join('')}</div>`;
+  + `${zusatz}${hinweise(karte.hinweise, karte.wecker)}</div>`;
 
 /** Der Satz der Pause und was danach kommt. */
-function pausenFlaeche({ wechsel, satz, weiterUm, bereit, dann, zurueckgestellt }) {
+function pausenFlaeche({ wechsel, satz, weiterUm, bereit, dann, zurueckgestellt, offenLassen, wecker }) {
   const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
-  return `${wechselBlock({ wechsel })}<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="Pause"><p id="satz" lang="de">${mitUhr(fett(satz), bereit ? null : weiterUm)}</p>`
+  return `${wechselBlock({ wechsel })}<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="Pause"><p id="satz" lang="de">${mitUhr(fett(satz), bereit ? null : weiterUm)}</p>${hinweise(offenLassen ? [OFFEN_LASSEN] : [], wecker)}`
     + `<div class="pausenteil">${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}</div></div>`;
 }
 

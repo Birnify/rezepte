@@ -31,6 +31,7 @@ export function starteTimer(schritt, vorgang, jetzt = Date.now()) {
   const ende = jetzt + Math.round(schritt.timer * 60) * 1000;
   z.timer = z.timer.filter((t) => t.id !== schritt.key);
   z.timer.push({ id: schritt.key, vorgang, ende, dauer: schritt.timer });
+  z.laeuten = { endlos: true };
   speichern();
 }
 
@@ -83,7 +84,7 @@ export function stelleStill(id) {
   const t = findeTimer(id);
   if (!t || t.still) return;
   t.still = true;
-  speichern();
+  speichern({ nebenbei: true });
 }
 
 /** „Ton aus" am Telefon: Alle abgelaufenen Timer verstummen zugleich, auch die anderer Gerichte. */
@@ -91,7 +92,7 @@ export function stelleAlleStill(jetzt = Date.now()) {
   const laut = z.timer.filter((t) => !t.still && abgelaufen(t, jetzt));
   if (!laut.length) return;
   laut.forEach((t) => { t.still = true; });
-  speichern();
+  speichern({ nebenbei: true });
 }
 
 /** Den Timer ab jetzt noch einmal `minuten` laufen lassen; danach läutet er wieder. */
@@ -99,6 +100,7 @@ export function verlaengereTimer(id, minuten, jetzt = Date.now()) {
   const t = findeTimer(id);
   if (!t) return;
   t.ende = jetzt + minuten * 60000;
+  t.dauer = minuten;
   delete t.still;
   speichern();
 }
@@ -135,17 +137,42 @@ export function raeumeQuittierte(jetzt = Date.now()) {
   const bleibt = z.timer.filter((t) => !(quittiert(t, jetzt) && istLose(t) && !wartetAufErledigt(t)));
   if (bleibt.length === z.timer.length) return;
   z.timer = bleibt;
-  speichern();
+  speichern({ nebenbei: true });
 }
 
 export const restSekunden = (t, jetzt = Date.now()) => Math.max(0, Math.ceil((t.ende - jetzt) / 1000));
 export const abgelaufen = (t, jetzt = Date.now()) => t.ende <= jetzt;
 export const abgelaufeneIds = (jetzt = Date.now()) => z.timer.filter((t) => abgelaufen(t, jetzt)).map((t) => t.id);
-/** Höchstens eine Minute lang nach dem Ablauf wird geläutet. */
-export const klingelt = (jetzt = Date.now()) => z.timer.some((t) => !t.still && abgelaufen(t, jetzt) && jetzt - t.ende < 60000);
 
-/** Steht irgendwo „Ton aus"? Nur dann darf es läuten; ein Timer ohne Rezept hat keine Zeile. */
-export const laeutet = (jetzt = Date.now()) => timerListe().some((t) => !t.still && abgelaufen(t, jetzt));
+const istLaut = (t, jetzt) => !t.still && abgelaufen(t, jetzt);
+/** Läuft oder läutet ein Timer? Gilt auch, bevor die Rezepte geladen sind. */
+export const timerAktiv = (jetzt = Date.now()) => z.timer.some((t) => !abgelaufen(t, jetzt) || istLaut(t, jetzt));
+
+/** Geläutet wird ohne Zeitgrenze, aber nur, wo auch „Ton aus" steht: Ein Timer ohne Rezept hat keine Zeile. */
+export const laeutet = (jetzt = Date.now()) => timerListe().some((t) => istLaut(t, jetzt));
+/** Millisekunden von einem Läuten zum nächsten: in der ersten Minute nach einem Ablauf dicht, danach alle 10 s. */
+export const laeutAbstand = (jetzt = Date.now()) => (timerListe().some((t) => istLaut(t, jetzt) && jetzt - t.ende < 60000) ? 2000 : 10000);
+
+/** Früher endete das Läuten nach einer Minute. Was so verstummt ist, läutet nach der Umstellung nicht wieder los. Beim Start. */
+export function stelleAlteStill(jetzt = Date.now()) {
+  if (z.laeuten.endlos || !z.timer.length) return;
+  for (const t of z.timer) if (istLaut(t, jetzt) && jetzt - t.ende >= 60000) t.still = true;
+  z.laeuten = { endlos: true };
+  speichern();
+}
+
+/** Bis zu dieser Dauer (Minuten) bleibt der Bildschirm für einen Timer an; für längere nennt die App eine Weckzeit. */
+const WACHGRENZE = 6 * 60;
+export const istLangeDauer = (minuten) => minuten > WACHGRENZE;
+/** Ältere Stände nennen nicht immer eine Dauer; dann gilt die des Schritts. */
+export const istLangerTimer = (t) => istLangeDauer(t.dauer ?? timerOrt(t).schritt?.timer ?? 0);
+
+/**
+ * Soll der Bildschirm an bleiben? `kochablauf`: Bereitstellen oder Kochmodus. Sonst, solange ein Timer bis 6 Stunden läuft
+ * oder irgendeiner läutet: Ginge der Bildschirm aus, verstummte er.
+ */
+export const sollWachBleiben = (kochablauf, jetzt = Date.now()) => kochablauf || laeutet(jetzt)
+  || timerListe().some((t) => !abgelaufen(t, jetzt) && !istLangerTimer(t));
 
 /** Ist der Ablauf eine Ansage wert? Ein längst abgelaufener, quittierter Timer (aus einer Sicherung) nicht. */
 export const anzusagen = (t, jetzt = Date.now()) => !t.still || jetzt - t.ende < 60000;

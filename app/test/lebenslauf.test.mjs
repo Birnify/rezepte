@@ -438,6 +438,7 @@ test('Die veröffentlichte Fassung liest den Stand mit wartendem Teil, kocht wei
     as.speichern();
     const danach = JSON.parse(speicher['rezepte.zustand']);
     assert.equal(danach.format, 2);
+    assert.deepEqual(danach.laeuten, { endlos: true }, 'das neue Feld reicht der alte Code durch');
     neuLesen();
     l.ordneKochstand(um(3));
     assert.deepEqual([Object.keys(z.kochen), z.kochen[id].fertig.length], [[id], 2]);

@@ -9,10 +9,19 @@ import { imKochen } from './laeuftgerade.js';
 
 const OEFFNEN = 'Läuft gerade öffnen';
 
-const tonZeile = (um) => ({
+const tonAngabe = (um) => ({
   art: 'ton', um, titel: um ? 'Timer abgelaufen' : 'Ton ist aus', dazu: um ? 'tippen für Ton' : 'tippen',
   name: `${um ? 'Timer abgelaufen' : 'Ton ist aus'}, Ton einschalten`
 });
+
+/**
+ * Die Ton-Zeile, wenn der Ton gesperrt ist und ein Timer läuft oder läutet, sonst null. `nurTon`: Was abgelaufen ist, steht
+ * schon daneben (Kochmodus am Tablet).
+ */
+export function tonZeile(tonGesperrt, { nurTon = false, jetzt = Date.now() } = {}) {
+  const offen = tonGesperrt ? timerListe().filter((t) => !abgelaufen(t, jetzt) || !t.still) : [];
+  return offen.length ? tonAngabe(!nurTon && offen.some((t) => abgelaufen(t, jetzt))) : null;
+}
 
 /** Wie im Kochmodus (`timerZeile`). `ziel`: 'kochen' führt zur Rückkehrkarte, 'blatt' ins Blatt „Läuft gerade". */
 function ablaufZeile(alle, jetzt) {
@@ -55,9 +64,9 @@ function kochKapsel(jetzt) {
  */
 export function untereZeile({ tonGesperrt = false, nurAblauf = false } = {}, jetzt = Date.now()) {
   const alle = timerListe().sort((a, b) => a.ende - b.ende);
-  const laeutet = alle.some((t) => abgelaufen(t, jetzt) && !t.still);
-  if (tonGesperrt && alle.some((t) => !abgelaufen(t, jetzt) || !t.still)) return tonZeile(laeutet);
-  if (laeutet) return ablaufZeile(alle, jetzt);
+  const ton = tonZeile(tonGesperrt, { jetzt });
+  if (ton) return ton;
+  if (alle.some((t) => abgelaufen(t, jetzt) && !t.still)) return ablaufZeile(alle, jetzt);
   if (nurAblauf) return null;
   const zeile = { art: 'kochen', vorgang: kochKapsel(jetzt), timer: timerKapsel(alle, jetzt) };
   return zeile.vorgang || zeile.timer ? zeile : null;

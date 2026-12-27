@@ -5,7 +5,7 @@ import { vorgang } from './vorgang.js';
 import { timerVon, wartenderTeil, zuletzt } from './lebenslauf.js';
 import { vorgangsZustand } from './laufend.js';
 import { kochBild, zustandText, LAENGER } from './kochfolge.js';
-import { timerListe, timerTeil, timerOrt, abgelaufen } from './timer.js';
+import { timerListe, timerTeil, timerOrt, abgelaufen, istLangerTimer } from './timer.js';
 
 /** Führt der Timer in einen Kochvorgang? Sonst gehört er zu einem wartenden Teil oder zu einem, den es nicht mehr gibt. */
 export function imKochen(t) {
@@ -23,7 +23,7 @@ const knoepfe = (...arten) => arten.filter(Boolean).map((art) => ({ art, ...KNOE
 
 /**
  * Eine Timerzeile. Aufgeklappt zeigt der wartende Teil sein Fertig-Zeichen und das Gericht (`zeichen`, `gericht`) und lässt
- * sich erledigen; nach dem Ablauf ist „Erledigt" die Hauptaktion (`haupt`).
+ * sich erledigen; `wecker`: Für ihn bleibt der Bildschirm nicht an. Nach dem Ablauf ist „Erledigt" die Hauptaktion (`haupt`).
  */
 function timerEintrag(t, jetzt) {
   const { r, b, schritt } = timerOrt(t);
@@ -32,7 +32,7 @@ function timerEintrag(t, jetzt) {
   const wartet = w?.timer === t;
   const eintrag = {
     id: t.id, b: timerTeil(t), name: timerTeil(t).name, um, zustand: um ? 'abgelaufen' : schritt ? zustandText(schritt) : 'läuft',
-    gericht: b && !imKochen(t) ? kurz(r) : '', zeichen: wartet ? schritt?.hinweis || '' : ''
+    gericht: b && !imKochen(t) ? kurz(r) : '', zeichen: wartet ? schritt?.hinweis || '' : '', wecker: !um && istLangerTimer(t) ? { ende: t.ende } : null
   };
   if (!wartet) return { ...eintrag, knoepfe: knoepfe('beenden', b && 'zumTeil') };
   const ende = w.fertig ? 'erledigt' : 'beenden';
