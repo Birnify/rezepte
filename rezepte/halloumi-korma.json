@@ -66,11 +66,10 @@
         },
         {
           "id": "s01",
-          "text": "Den Basmatireis darin zugedeckt nach Packungsangabe garen, ca. **12 Minuten**.",
+          "text": "Den Basmatireis darin zugedeckt nach Packungsangabe garen, ca. **12 Minuten**. Danach zugedeckt stehen lassen.",
           "timer": 12,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Danach bis zum Anrichten zugedeckt stehen lassen.",
           "fertig": "die Körner gar sind und kein Wasser mehr steht"
         }
       ]

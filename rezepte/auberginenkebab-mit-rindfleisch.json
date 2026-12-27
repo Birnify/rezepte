@@ -162,11 +162,10 @@
         },
         {
           "id": "s07",
-          "text": "Im Ofen ca. **30 Minuten** garen.",
+          "text": "Im Ofen ca. **30 Minuten** garen. Danach herausnehmen, den Ofen anlassen.",
           "timer": 30,
           "frei": true,
           "waehrend": "fleisch/s03",
-          "hinweis": "Danach herausnehmen und den Ofen anlassen.",
           "fertig": "die Stücke weich und leicht gebräunt sind",
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         }
