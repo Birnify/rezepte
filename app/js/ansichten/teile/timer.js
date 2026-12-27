@@ -1,5 +1,6 @@
 // Verbindet die Timer (Modell) mit Ton, Ansage und allen Zeiten, die im Takt weiterzählen.
 import { sicher } from '../../kern/einstieg.js';
+import { seitenlage } from '../../kern/buehne.js';
 import { gesperrt } from '../../modell/stand.js';
 import * as timer from '../../modell/timer.js';
 import { istKochablauf } from '../../adressen.js';
@@ -18,7 +19,7 @@ export const istLang = (text) => text.length > 5;
 
 /** Die Zeile über der Aktionsreihe, alle laufenden Zeiten auf der Seite und im Blatt und das Wachhalten; auch nach jedem Zeichnen. */
 export function schreibeZeiten() {
-  halteWach(timer.sollWachBleiben(istKochablauf(location.hash)));
+  halteWach(timer.sollWachBleiben(istKochablauf(location.hash) || seitenlage().wach));
   zeichneZeile();
   schreibeWeckzeiten();
   // Der Name wechselt nur je Minute, damit nicht jede Sekunde etwas Neues zum Vorlesen da ist.

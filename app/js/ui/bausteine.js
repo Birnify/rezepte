@@ -75,21 +75,28 @@ export const hakenKnopf = ({ aktion, key, an, label }) => `<label class="haken-k
   ${kaestchen(aktion, key, an, ` aria-label="${esc(label)}"`)}
   <span class="box kreis" aria-hidden="true">${haken}</span></label>`;
 
-/** Zeile mit Häkchen. */
-export function hakenZeile({ aktion, key, an, name, unter, rechts }) {
-  return `<label class="zeile">
-    ${kaestchen(aktion, key, an)}
-    <span class="box" aria-hidden="true">${haken}</span>
-    <span class="zeile-text"><span>${esc(name)}</span>${unter ? `<small>${esc(unter)}</small>` : ''}</span>
-    ${rechts ? `<span class="menge">${esc(rechts)}</span>` : ''}</label>`;
+/**
+ * Die eine Zutatenzeile (V-D20), auf jeder Seite gleich: Menge links in fester Spalte, Name, rechts ein eckiges Kästchen. Ohne Menge
+ * beginnt der Name in der Mengenspalte; so stehen auch die Geräte da.
+ * `menge`: der fertige Text, `name` und `vorbereitung` wie aus `zutatAngabe`; `unter`: zweite Zeile, sonst die Vorbereitung.
+ * `kasten` { aktion, key, an }: Kästchen; `knopf` { aktion, key, an }: die Zeile selbst ist der Knopf; `stand`: ein Wort statt des Kästchens.
+ */
+export function zutatZeile({ name, menge, vorbereitung, unter = vorbereitung, kasten, knopf, stand }) {
+  const inhalt = `<span class="zutat-innen">${menge ? `<span class="menge">${esc(menge)}</span> ` : ''}<span class="zeile-text"><span>${esc(name)}</span>`
+    + `${unter ? `<small>${esc(unter)}</small>` : ''}</span></span>`;
+  if (kasten) {
+    return `<label class="zeile zutat">${kaestchen(kasten.aktion, kasten.key, kasten.an)}${inhalt}<span class="box" aria-hidden="true">${haken}</span></label>`;
+  }
+  if (knopf) return `<button type="button" class="zeile zutat" data-aktion="${knopf.aktion}" data-key="${esc(knopf.key)}" aria-pressed="${knopf.an}">${inhalt}</button>`;
+  return `<div class="zeile zutat${stand ? ' weg' : ''}">${inhalt}${stand ? ` <small class="ganz">${esc(stand)}</small>` : ''}</div>`;
 }
 
-/** Zeile mit Foto; das Häkchen steht rechts. */
+/** Zeile eines Gerichts mit Foto; der runde Haken steht rechts. */
 export function fotoHakenZeile({ aktion, key, an, r, name, unter }) {
   return `<label class="zeile gross-zeile">${foto(r, 'zeilenbild', 'width="48" height="48"')}
         <span class="zeile-text"><b>${esc(name)}</b><small>${unter}</small></span>
         ${kaestchen(aktion, key, an)}
-        <span class="box" aria-hidden="true">${haken}</span></label>`;
+        <span class="box kreis" aria-hidden="true">${haken}</span></label>`;
 }
 
 /** Restzeit eines Timers im Fließtext; der Takt schreibt sie fort. */
@@ -115,12 +122,6 @@ export function warteZeile({ aktion, key, b, unter, zeit, offen, inhalt }) {
         ${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>${unter}</span>
         ${zeit ? `<span class="wartezeit" data-rest="${esc(zeit)}"></span>` : ''}<span class="pfeil">${pfeilRechts}</span></button>
         ${offen ? `<div class="warteinhalt">${inhalt}</div>` : ''}</div>`;
-}
-
-/** `menge`: der fertige Text, wie ihn `zutatAngabe` liefert. */
-export function zutatZeile({ name, menge, vorbereitung }) {
-  return `<div class="zeile"><span class="zeile-text"><span>${esc(name)}</span>${vorbereitung ? `<small>${esc(vorbereitung)}</small>` : ''}</span>`
-    + `<span class="menge">${esc(menge)}</span></div>`;
 }
 
 /** Ein Tag in der Wochenleiste; `dazu`: was der Bildschirmleser außer dem Datum sagt. */
@@ -152,5 +153,4 @@ export const bogen = (name, inhalt, klasse = 'bogen') => `<div class="abdeckung"
   <div class="${klasse}" role="dialog" aria-modal="true" aria-label="${esc(name)}" tabindex="-1">`
   + `${klasse.startsWith('bogen') ? '<span class="griff" aria-hidden="true"></span>' : ''}${inhalt.includes(blattlage) ? '' : blattlage}${inhalt}</div>`;
 
-/** Derselbe Hinweis in Plan und Einkauf. */
 export const LEERER_PLAN = 'Noch nichts geplant. Öffne ein Rezept und tippe auf „Einplanen".';

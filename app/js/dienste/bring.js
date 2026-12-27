@@ -15,6 +15,6 @@ export const bring = {
   name: 'Bring',
   symbol: 'bring',
   art: 'blatt', // je Gericht ein Verweis
-  hinweis: 'Bring übernimmt das ganze Rezept, nicht deine Auswahl.',
+  hinweis: 'Bring übernimmt immer das ganze Rezept, nicht deine Auswahl.',
   uebergeben: (rezepte) => rezepte.map((r) => ({ r, href: bringLink(r) }))
 };

@@ -4,16 +4,19 @@
 //   zukauf   { Teil: true | false }   immer unter dem Rezept (einkauf.js)
 //   gedeckt  { Posten: { habe?, wagen?, will? } }   Mengen in der Kaufeinheit des Postens („zwiebel|g"); true bei Zutaten ohne Menge.
 //            `will`: eine Zutat aus dem Vorrat, die auf die Liste soll
+//            Was zuletzt geändert wurde, steht hinten: So ordnet „Im Laden" den Wagen.
 //   gekocht  { 'rezept/teil': { Posten: { habe?, wagen?, will? } } }   gemachte Teile und was sie vom Gedeckten verbraucht haben
 //   um       letzte Änderung; die Liste eines Rezepts, das nicht im Plan ist, verfällt nach 7 Tagen
 //   auswahl  { Schlüssel: true | false }   Eingang: Haken einer Fassung vor Stufe 11, auch aus einer Sicherung, einem Link oder einem
 //            alten Fenster. `ordneEinkauf` macht daraus Gedecktes und leert ihn. Das Feld muss bleiben, alte Fassungen verlangen es.
-// Ein Gericht im Plan hat keine eigene Liste: „Kaufen <Gericht>" zeigt den Stand des Plans, beschränkt auf seine Zutaten.
+// Ein Gericht im Plan hat keine eigene Liste: „Kaufen <Gericht>" zeigt den Stand des Plans, beschränkt auf seine Zutaten; braucht ein
+// anderes Gericht dieselbe Ware, steht die Menge für beide da. So heißt ein Haken dort dasselbe wie in der ganzen Liste.
 //
 // Geändert wird Gedecktes nur von `setzeAuswahl`, `setzeImWagen` und `ordneEinkauf`; das läuft vor jedem Speichern, also in der
 // Handlung, die den Bedarf ändert. Lesen rechnet dasselbe aus, ohne etwas zu ändern.
 import { z, speichern, vorJedemSpeichern } from './stand.js';
 import { daten, rezept } from './rezepte.js';
+import { beugeName } from './beugung.js';
 import { alsPosten, angabe, fehlt, ganze, grundMenge, heutigerPosten, postenVon, runde } from './posten.js';
 import { alsZeile, bedarfVon, eintragFuer, einkaufsWahl, schonGemacht, teilPosten, wirdEingekauft } from './einkauf.js';
 
@@ -185,40 +188,45 @@ vorJedemSpeichern(ordneEinkauf);
 
 // ---------- Die Liste lesen ----------
 
-/** Wie viel von der Bedarfszeile fehlt, genau; bei einer Zeile ohne Menge 1 oder 0. `alle`: der Bedarf aller, die sich das Gedeckte teilen. */
-function fehltVon(zeile, s, alle) {
+/** Wie viel von der Bedarfszeile fehlt, genau; bei einer Zeile ohne Menge 1 oder 0. */
+function fehltVon(zeile, s) {
   if (zeile.vorrat && !s?.will && !s?.wagen) return 0;
   if (zeile.menge == null) return s?.habe || s?.wagen ? 0 : 1;
-  const rest = alle?.menge != null ? Math.min(zeile.menge, alle.menge - summe(s)) : zeile.menge - summe(s);
+  const rest = zeile.menge - summe(s);
   // Ein Spritzer Zitrone ist kein Rest, den man nachkauft; ohne jede Zitrone steht sie auf der Liste.
   return (summe(s) ? fehlt(rest, zeile.einheit) : rest > 0) ? rest : 0;
 }
 
-/** Bedarfszeilen einer Liste mit ihrem Stand: [{ zeile, s, offen }]. */
+/** Bedarfszeilen einer Liste mit ihrem Stand: [{ zeile, s, offen, stelle }]; `stelle`: größer heißt später geändert. */
 function rechne(liste, jetzt = Date.now()) {
   const ort = ortVon(liste);
   const gedeckt = geordnet(ort, jetzt)?.gedeckt ?? {};
   const gewaehlt = einkaufsWahl(eintraege()).map((e) => rezept(e.rezept));
   const eigene = liste === PLAN_LISTE ? gewaehlt : [rezept(liste)].filter(Boolean);
-  // Ein Gericht aus dem Plan teilt sich das Gedeckte mit den anderen: Fehlt insgesamt etwas, fehlt es auch hier.
   const alle = liste !== ort ? bedarfVon([...new Set([...gewaehlt, ...eigene])]) : null;
-  return [...bedarfVon(eigene).values()].map((zeile) => ({ zeile, s: gedeckt[zeile.key], offen: fehltVon(zeile, gedeckt[zeile.key], alle?.get(zeile.key)) }));
+  const reihe = Object.keys(gedeckt);
+  return [...bedarfVon(eigene).values()].map((seine) => {
+    const zeile = alle?.get(seine.key) ?? seine;
+    return { zeile, s: gedeckt[zeile.key], offen: fehltVon(zeile, gedeckt[zeile.key]), stelle: reihe.indexOf(zeile.key) };
+  });
 }
 
 /**
  * Die Einkaufsliste mit ihrem Stand: { kaufen, vorrat }, Zeilen wie aus `einkaufsListe`, dazu
  *   zustand  'offen'; 'rest' (ein Teil ist da: „noch …"); 'wagen' oder 'habe' (nichts fehlt mehr); 'vorrat' (nicht auf der Liste)
  *   fehlt    { menge, einheit } was noch zu kaufen ist, sonst null
- *   hast     { menge, einheit } was davon schon da ist, daheim oder im Wagen, sonst null
+ *   hast     { menge, einheit } was davon schon da ist, daheim oder im Wagen, sonst null; `habe` und `wagen` dasselbe je für sich
+ *   stelle   wann die Zeile zuletzt geändert wurde: größer heißt später
  * `liste`: '*' für die gewählten Gerichte im Plan oder ein Rezept.
  */
 export function einkaufsBild(liste) {
-  const zeilen = rechne(liste).map(({ zeile, s, offen }) => {
+  const zeilen = rechne(liste).map(({ zeile, s, offen, stelle }) => {
     const da = zeile.menge != null && summe(s);
     const zustand = offen ? (da ? 'rest' : 'offen') : s?.wagen ? 'wagen' : zeile.vorrat && !s?.will ? 'vorrat' : 'habe';
     const { menge, einheit, anders } = zeile;
+    const teil = (n) => (n ? angabe(menge == null ? null : Math.min(zahl(n), ganze(menge, einheit)), einheit, { genau: true, anders }) : null);
     return {
-      ...alsZeile(zeile), ausVorrat: zeile.vorrat, zustand,
+      ...alsZeile(zeile), ausVorrat: zeile.vorrat, zustand, stelle, habe: teil(s?.habe), wagen: teil(s?.wagen),
       fehlt: offen ? angabe(menge == null ? null : offen, einheit, { anders }) : null,
       hast: da ? angabe(Math.min(da, ganze(menge, einheit)), einheit, { genau: true, anders }) : null
     };
@@ -226,9 +234,11 @@ export function einkaufsBild(liste) {
   return { kaufen: zeilen.filter((x) => !x.ausVorrat), vorrat: zeilen.filter((x) => x.ausVorrat) };
 }
 
+/** Die Zeile mit einer anderen Menge; der Name passt dann zu ihr: „1 Ei" von 3 Eiern. */
+export const mitMenge = (zeile, menge) => ({ ...zeile, ...menge, name: beugeName(zeile.name, menge.menge, menge.einheit) });
 export const istOffen = (zeile) => !!zeile.fehlt;
 /** Was an Bring oder Picnic geht: alles Offene mit der Menge, die fehlt; zuerst „Zu kaufen", dann Vorrat. */
-export const offeneZeilen = ({ kaufen, vorrat }) => [...kaufen, ...vorrat].filter(istOffen).map((x) => ({ ...x, ...x.fehlt }));
+export const offeneZeilen = ({ kaufen, vorrat }) => [...kaufen, ...vorrat].filter(istOffen).map((x) => mitMenge(x, x.fehlt));
 
 /** Steht die Zeile offen auf der Liste? Zu kaufen ist es vorab, Vorrat nicht. */
 export function gewaehlt(liste, key, ausVorrat) {
@@ -245,10 +255,12 @@ function aendere(liste, key, tun) {
   const ort = ortVon(liste);
   const eintrag = eintragFuer(ort);
   const s = { ...eintrag.gedeckt?.[treffer.zeile.key] };
-  tun(s, treffer);
-  eintrag.gedeckt = { ...eintrag.gedeckt, [treffer.zeile.key]: s };
+  const ergebnis = tun(s, treffer);
+  const { [treffer.zeile.key]: _, ...andere } = eintrag.gedeckt ?? {};
+  eintrag.gedeckt = { ...andere, [treffer.zeile.key]: s };
   if (ort !== PLAN_LISTE) eintrag.um = Date.now();
   speichern();
+  return ergebnis;
 }
 /** Was fehlt, kommt zu `feld` dazu. */
 function decke(s, feld, { zeile, offen }) {
@@ -263,9 +275,20 @@ export function setzeAuswahl(liste, key, an) {
     if (x.zeile.vorrat) { delete s.habe; if (an) s.will = true; else delete s.will; }
   });
 }
-/** „Im Laden": Was fehlt, liegt im Wagen, oder es kommt wieder heraus. */
-export function setzeImWagen(liste, key, an) {
-  aendere(liste, key, (s, x) => { if (an) decke(s, 'wagen', x); else delete s.wagen; });
+/**
+ * „Im Laden": Was fehlt, liegt im Wagen, oder es kommt wieder heraus. Liefert, was vorher im Wagen lag; als `bis` übergeben, geht es
+ * beim Herausnehmen nur bis dahin zurück (der zweite Tipp auf eine Rest-Zeile).
+ */
+export function setzeImWagen(liste, key, an, bis) {
+  return aendere(liste, key, (s, x) => {
+    const vorher = s.wagen;
+    if (an) decke(s, 'wagen', x);
+    else {
+      if (bis) s.wagen = bis; else delete s.wagen;
+      if (x.zeile.vorrat) s.will = true; // zurück auf die Liste, nicht zurück in den Vorrat
+    }
+    return vorher;
+  });
 }
 
 /** Die eigene Liste eines Rezepts vergessen; „selbst machen oder zukaufen" bleibt. Der Plan ist nicht berührt. */

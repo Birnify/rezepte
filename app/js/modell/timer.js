@@ -191,10 +191,10 @@ export const istLangeDauer = (minuten) => minuten > WACHGRENZE;
 export const istLangerTimer = (t) => istLangeDauer(t.dauer ?? timerOrt(t).schritt?.timer ?? 0);
 
 /**
- * Soll der Bildschirm an bleiben? `kochablauf`: Bereitstellen oder Kochmodus. Sonst, solange ein Timer bis 6 Stunden läuft
+ * Soll der Bildschirm an bleiben? `seite`: Die gezeigte Seite will es immer (Bereitstellen, Kochmodus, „Im Laden"). Sonst, solange ein Timer bis 6 Stunden läuft
  * oder irgendeiner läutet: Ginge der Bildschirm aus, verstummte er.
  */
-export const sollWachBleiben = (kochablauf, jetzt = Date.now()) => kochablauf || laeutet(jetzt)
+export const sollWachBleiben = (seite, jetzt = Date.now()) => seite || laeutet(jetzt)
   || timerListe().some((t) => !abgelaufen(t, jetzt) && !istLangerTimer(t));
 
 /** Ist der Ablauf eine Ansage wert? Ein längst abgelaufener, quittierter Timer (aus einer Sicherung) nicht. */

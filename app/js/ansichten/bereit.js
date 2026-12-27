@@ -18,7 +18,7 @@ import {
   bereitAuswahl, kochtagVon, heuteErledigt, bereitHaken, setzeBereit, bereitZutaten, bereitStand, geraeteZeilen, setzeGeraet, teileZurWahl,
   groessereMenge, losText
 } from '../modell/bereit.js';
-import { punkt, hakenZeile, teilHakenZeile, warteZeile, timerUnter, restHtml, warnFlaechen, pfeil } from '../ui/bausteine.js';
+import { punkt, zutatZeile, teilHakenZeile, warteZeile, timerUnter, restHtml, warnFlaechen, pfeil } from '../ui/bausteine.js';
 import { warnung } from '../ui/icons.js';
 import { mitRueckgaengig } from '../ui/hinweis.js';
 import { schliessen, elternSeite } from './teile/schliessen.js';
@@ -148,7 +148,7 @@ function teileWahl(paare, zu) {
 /** Beim Menü nennt die Karte das Gericht, sonst Arbeit und Dauer. */
 function bausteinKarte(r, b, imMenue) {
   const haken = bereitHaken(r);
-  const zeilen = bereitZutaten(r, b).map((x) => hakenZeile({ aktion: 'bereit', key: alsKey(r, x.key), an: haken[x.key], name: x.name, unter: x.unter, rechts: x.menge || ' ' }));
+  const zeilen = bereitZutaten(r, b).map((x) => zutatZeile({ name: x.name, menge: x.menge, unter: x.unter, kasten: { aktion: 'bereit', key: alsKey(r, x.key), an: haken[x.key] } }));
   return `<div class="karte bereitgruppe"><div class="titelzeile karten-titel">${punkt(b)}<div class="gruppentitel"><h3>${esc(b.name)}</h3>`
     + `<small>${imMenue ? esc(kurz(r)) : teilArbeit(r, b)}</small></div></div>
           <div class="gruppenzeilen">${zeilen.join('')}</div></div>`;
@@ -158,7 +158,7 @@ function bausteinKarte(r, b, imMenue) {
 function geraeteTeil(paare) {
   const geraete = geraeteZeilen(paare);
   if (!geraete.length) return '';
-  const zeilen = geraete.map(({ name, key, an }) => hakenZeile({ aktion: 'geraet', key, an, name: grossAnfang(name) }));
+  const zeilen = geraete.map(({ name, key, an }) => zutatZeile({ name: grossAnfang(name), kasten: { aktion: 'geraet', key, an } }));
   const [fertig, gesamt] = [geraete.filter((x) => x.an).length, geraete.length];
   return `<div class="bereitgeraete"><div class="nur-tablet">${abschnitt('Geschirr und Geräte', `${fertig} von ${gesamt} bereit`)}</div>
         <div class="karte bereitgruppe geraetegruppe${geraeteOffen ? '' : ' zu'}">

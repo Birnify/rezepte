@@ -4,10 +4,11 @@ const STELLEN = {
   woche: ['.woche', 'scrollLeft'],
   reihe: ['.tagreihe', 'scrollLeft'],
   bogen: ['.bogen', 'scrollTop'],
-  kochblatt: ['.kochblattliste', 'scrollTop']
+  kochblatt: ['.kochblattliste', 'scrollTop'],
+  einkaufsblatt: ['.einkaufsblatt .sicherinhalt', 'scrollTop']
 };
 /** null: noch nicht gerollt; die Reihe beginnt dann beim gewählten Eintrag. */
-const stand = { kapseln: 0, woche: 0, reihe: null, bogen: 0, kochblatt: 0 };
+const stand = { kapseln: 0, woche: 0, reihe: null, bogen: 0, kochblatt: 0, einkaufsblatt: 0 };
 
 /** Vor dem Neuzeichnen aufrufen, solange das alte DOM noch steht. */
 export function merkeRollstand() {

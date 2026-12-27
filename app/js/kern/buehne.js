@@ -169,8 +169,8 @@ function zeichne() {
   }
 }
 
-/** Steht eine Seite mit Reitern da, und liegt ein Blatt darüber? */
-export const seitenlage = () => ({ reiter: !!bild?.leiste?.reiter, blatt: !!offenesBlatt() });
+/** Steht eine Seite mit Reitern da, liegt ein Blatt darüber, und will die Seite den Bildschirm an lassen (`wach` aus `zeichne`)? */
+export const seitenlage = () => ({ reiter: !!bild?.leiste?.reiter, blatt: !!offenesBlatt(), wach: !!bild?.wach });
 
 /** Vor einem Neuladen, das die App selbst auslöst: Danach steht die Seite an derselben Stelle. */
 export const merkeRolle = () => history.replaceState({ ...history.state, rolle: window.scrollY }, '');

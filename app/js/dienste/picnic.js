@@ -1,7 +1,8 @@
-// Übergabe an Picnic: Die Liste geht als Text an Claude, Claude füllt den Warenkorb.
+// Übergabe an Picnic: Die Liste geht als Text in die Zwischenablage, Claude füllt damit den Warenkorb. Bestellt wird hier nichts.
 import { mengeText, portionenText, kurz } from '../helfer.js';
 import { portionen } from '../modell/rezepte.js';
-import { teilen } from './teilen.js';
+import { hinweis } from '../ui/hinweis.js';
+import { kopiere } from './teilen.js';
 
 export function picnicText(rezepte, zeilen) {
   const kopf = rezepte.map((r) => `${kurz(r)} (${portionenText(portionen(r))})`).join(', ');
@@ -13,10 +14,9 @@ export const picnic = {
   id: 'picnic',
   name: 'Picnic',
   symbol: 'picnic',
-  art: 'direkt', // übergibt die angehakten Zeilen sofort
+  art: 'direkt', // übergibt die offenen Zeilen sofort
   haupt: true,
-  uebergeben: ({ rezepte, zeilen }) => teilen(picnicText(rezepte, zeilen),
-    {
-      kopiert: 'Liste kopiert. In Claude einfügen – Claude füllt den Picnic-Warenkorb.', frage: 'Liste zum Kopieren:'
-    })
+  async uebergeben({ rezepte, zeilen }) {
+    if (await kopiere(picnicText(rezepte, zeilen), 'Liste zum Kopieren:')) hinweis('Liste kopiert. In Claude einfügen – Claude füllt den Picnic-Warenkorb.');
+  }
 };

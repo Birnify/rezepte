@@ -20,6 +20,23 @@ let beilaeufig = 0;
 /** Dasselbe ohne das, was mit `speichern({ nebenbei: true })` kam: Einen Timer zu quittieren beendet kein „Rückgängig". */
 export const handlungen = () => geaendert - beilaeufig;
 
+/**
+ * Ein kleiner Zettel neben dem Stand für Nebensachen, die nur dieses Gerät angehen (die zuletzt benutzte Ansicht). Er hat keine Nummer: Ihn zu schreiben ist keine Änderung am Stand, stört kein anderes Fenster und beendet keine Meldung.
+ * Ohne Speicher gilt er bis zum Schließen.
+ */
+export function oeffneZettel(schluessel) {
+  let zettel = {};
+  try { zettel = JSON.parse(localStorage.getItem(schluessel)); } catch { /* unlesbar oder kein Speicher */ }
+  if (!istObjekt(zettel)) zettel = {};
+  return {
+    lies: () => zettel,
+    schreibe(neu) {
+      zettel = { ...zettel, ...neu };
+      try { localStorage.setItem(schluessel, JSON.stringify(zettel)); } catch { /* voll oder gesperrt */ }
+    }
+  };
+}
+
 /** So lange bleibt die Abschrift eines alten Formats liegen. */
 const AUFBEWAHRT = 30 * 24 * 3600000;
 

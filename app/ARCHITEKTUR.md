@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, gedeckt, plan, tagesplan, tagesrechnung, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
+js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -68,8 +68,8 @@ Der Kochmodus liefert keine `leiste`: Dort stehen Timer und Knöpfe im Fluss der
   Browser den Ton nicht freigibt: „Ton aus" bleibt erreichbar. Als Wiedergabe (`audioSession`) gilt er nur, während es läutet.
 - **Läuten** (`teile/timer.js`): ohne Zeitgrenze, in der ersten Minute alle 2 s, danach alle 10 s (`laeutAbstand`); bei der Rückkehr in die App sofort.
   Der Merker `laeuten.endlos` im Stand sagt, dass vor der Umstellung Verstummtes schon still gesetzt ist (`stelleAlteStill`).
-- **Wachhalten** (`dienste/wach.js`): `schreibeZeiten` ruft `halteWach(sollWachBleiben(…))` nach jedem Zeichnen und im Takt; Ansichten kümmern sich nicht
-  darum. Für Timer über 6 Stunden nennt die Karte die Weckzeit (`karte.wecker`, `weckzeit`).
+- **Wachhalten** (`dienste/wach.js`): `schreibeZeiten` ruft `halteWach(sollWachBleiben(…))` nach jedem Zeichnen und im Takt. Eine Ansicht, bei
+  der der Bildschirm an bleiben soll, liefert aus `zeichne()` nur `wach: true` („Im Laden"). Für Timer über 6 Stunden nennt die Karte die Weckzeit (`karte.wecker`, `weckzeit`).
 - **Feste Hinweise** (`teile/tonhinweis.js`): graue Zeile beim Bereitstellen und im Blatt „Läuft gerade", „App offen lassen" in der Pause, Weckzeit.
 - Unter 500 px Höhe steht die Zone am Seitenende; fest bleibt nur, was läutet. Unter 300 px Breite (200 % Zoom) gibt es eine einzige Kapsel.
 
@@ -95,6 +95,9 @@ Laufende Zeiten haben kein `aria-live`; `[data-name=Timer-Id]` bekommt im Takt d
 - Die Bühne merkt je Eintrag die Rollposition, `ui/rollstand.js` die Wischpositionen innerhalb einer Seite.
 
 ## Gespeicherter Stand
+
+Nebensachen, die nur dieses Gerät angehen, stehen nicht im Stand, sondern auf einem eigenen Zettel (`oeffneZettel`): bisher Ansicht und
+Rollstand des Einkaufs (`modell/einkaufsblick.js`). Sie gehen weder in die Sicherung noch in die Übergabe.
 
 `kern/zustand.js` ist die einzige Stelle, die `localStorage` anfasst (Ausnahme: „Stand zurücksetzen" im Startskript von `index.html`),
 und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die laufende Nummer `nr`; beide stehen nicht in `z`.
@@ -156,6 +159,13 @@ Die Zeit ist `zeiten.amTag`. Merkmale filtern über `r.merkmale`; Regeln und Wor
 - **Was schon da ist** (`modell/gedeckt.js`): „habe ich" und „im Wagen" als Mengen je Posten; offen ist der Rest. Alle Gerichte im Plan
   teilen sich die Liste `*`, auch „Kaufen <Gericht>" zeigt sie. Nur ein Rezept außerhalb des Plans hat eine eigene, sie verfällt nach 7 Tagen.
   Die Ansicht liest `einkaufsBild(liste)`, geändert wird mit `setzeAuswahl` und `setzeImWagen`; `offeneZeilen` geht an die Dienste.
+- **Zwei Ansichten** (`ansichten/einkauf.js`): „Bestellen" und „Im Laden" (`teile/ladenliste.js`, Regeln in `modell/laden.js`). Ein Tipp im Laden
+  ändert den Stand sofort; die Zeile rückt 1 s nach dem letzten Tipp. Bis dahin merkt sich `halt` ihren Platz (flüchtig). Nach dem Rücken ruhen
+  Liste und Wagen kurz (`data-ruht`).
+- **Bring** bekommt immer das ganze Rezept, so wie es auf `r/<Rezept>/` steht (`werkzeug/bauen.mjs`). `modell/bringliste.js` sagt, was dort von
+  Hand zu tun ist; ändert sich, was die Seite nennt, gehört es auch dort geändert. **Picnic** bekommt `offeneZeilen` als Text.
+- **Eine Zutatenzeile** (`zutatZeile` in `ui/bausteine.js`) auf Rezept- und Teilseite, beim Bereitstellen, im Einkauf und in den Zutaten-Blättern
+  des Kochens. Zutaten haben eckige Kästchen, Teile und Gerichte runde Haken, beides rechts.
 - **Ordnen:** `ordneEinkauf()` läuft vor jedem `speichern()` (`vorJedemSpeichern` in `stand.js`). Wer den Bedarf ändert (Plan, Portionen,
   Haken, Zukauf), muss deshalb nichts übertragen. Lesen rechnet dasselbe aus und ändert nichts.
 - **Alte Haken:** `auswahl` ist nur noch der Eingang für Haken einer Fassung vor Stufe 11. `daten/zutatennamen-v1.json` nennt, wie damals

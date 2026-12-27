@@ -1,25 +1,13 @@
-// Text weitergeben: Teilen-Menü; ohne das in die Zwischenablage, zur Not zum Abschreiben anzeigen.
+// Weitergeben: Teilen-Menü oder Zwischenablage, zur Not zum Abschreiben anzeigen.
 import { hinweis } from '../ui/hinweis.js';
 
-export async function teilen(text, { kopiert = 'Text kopiert.', frage = 'Text zum Kopieren:' } = {}) {
-  if (navigator.share) {
-    try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; }
-  }
+/** In die Zwischenablage; geht das nicht, zum Abschreiben anzeigen. Liefert, ob kopiert ist. */
+export async function kopiere(text, frage = 'Link zum Kopieren:') {
   try {
     await navigator.clipboard.writeText(text);
-    hinweis(kopiert);
-  } catch {
-    window.prompt(frage, text);
-  }
-}
-
-/** In die Zwischenablage; geht das nicht, zum Abschreiben anzeigen. Liefert, ob kopiert ist. */
-export async function kopiere(url) {
-  try {
-    await navigator.clipboard.writeText(url);
     return true;
   } catch {
-    window.prompt('Link zum Kopieren:', url);
+    window.prompt(frage, text);
     return false;
   }
 }

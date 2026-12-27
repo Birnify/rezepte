@@ -63,7 +63,7 @@ export const bausteinSeite = {
         <div class="titelzeile">${punkt(b, 56)}<div class="spalte"><h1>${esc(b.name)}</h1><span class="neben">${esc(unter)}</span><span class="neben">${teilArbeit(r, b)}</span></div></div>
         ${planZeile(r, b)}
         ${umschalter(b)}
-        <div class="karte${gezeigt === 'zutaten' ? ' mengenlinks' : ''}">
+        <div class="karte">
           ${portionenZeile(r)}
           ${inhalt(r, b)}
         </div>
