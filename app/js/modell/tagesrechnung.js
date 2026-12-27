@@ -7,7 +7,7 @@
 import { heute, tagPlus, tagMinus, tagDatum, wochentag, alsDatum, isoTag, kurz, dauer } from '../helfer.js';
 import { rezept, arbeitVon } from './rezepte.js';
 import { gegenText, rundeUhr, richtwert } from './kochen.js';
-import { neueTeile, teileJetzt, ofenJetzt, kochstelle, folgeDauer, vorausberechnung, gartNoch, ruhewort, gaengePlan, mitMenue, MINDESTPUFFER } from './kochfolge.js';
+import { neueTeile, teileJetzt, ofenJetzt, kochstelle, schrittMinuten, folgeDauer, vorausberechnung, gartNoch, ruhewort, gaengePlan, mitMenue, MINDESTPUFFER } from './kochfolge.js';
 import { aktiverVorgang, gleicherTermin } from './lebenslauf.js';
 import { vorgang } from './vorgang.js';
 import { servierzeiten, istGangKey, fuerSich } from './menue.js';
@@ -102,12 +102,12 @@ const schluessel = (p) => `${p.r.id}/${p.b.id}`;
 /** Die Teile dieser Posten, je Gericht zusammen gelesen. */
 const teileAusPosten = (liste, lies) => [...new Set(liste.map((p) => p.r))].flatMap((r) => lies(r, liste.filter((p) => p.r === r).map((p) => p.b)));
 
-/** Was von der Arbeit noch offen ist: im Verhältnis der Handgriffe. */
+/** Was von der Arbeit noch offen ist: der Anteil der offenen Schritte, gerechnet mit ihren Minuten (`schrittMinuten`). */
 function offeneArbeit(p, t) {
   const alle = arbeitVon(p.b);
-  const handgriffe = t?.schritte.filter((s) => !s.timer) ?? [];
-  const offen = handgriffe.filter((s) => !t.erledigt.has(s.key)).length;
-  return offen === handgriffe.length ? alle : runde5((alle * offen) / handgriffe.length);
+  const minuten = (schritte) => schritte.reduce((summe, s) => summe + schrittMinuten(s), 0);
+  const [ganz, getan] = t ? [minuten(t.schritte), minuten(t.schritte.filter((s) => t.erledigt.has(s.key)))] : [0, 0];
+  return getan ? runde5((alle * (ganz - getan)) / ganz) : alle;
 }
 
 const uhr = (zeit) => new Date(zeit).toLocaleTimeString('de-DE', { hour: 'numeric', minute: '2-digit' });

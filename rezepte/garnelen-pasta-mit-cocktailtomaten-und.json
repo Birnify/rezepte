@@ -127,7 +127,7 @@
           "id": "s08",
           "text": "In etwa **20 Minuten** auf **Stufe 6–7** auf ca. **{150} ml** einkochen.",
           "timer": 20,
-          "frei": false,
+          "frei": true,
           "waehrend": null
         }
       ]

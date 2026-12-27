@@ -152,6 +152,19 @@ test('Einkochen auf eine genannte Menge braucht kein eigenes Fertig-Zeichen, Ein
   assert.ok(!nenntEndmenge('**120 ml** Wein zugeben und **30 Minuten** einkochen.'));
 });
 
+test('„arbeit" kleiner als das Dabeibleiben ist eine Warnung, gleich viel nicht; Hände frei zählt nicht mit', () => {
+  const warnt = (arbeit, frei) => {
+    const r = echt();
+    const [b] = r.bausteine;
+    Object.assign(b, { arbeit, schritte: [{ ...b.schritte[0], timer: 20, frei, hinweis: 'Fertig, wenn weich.' }] });
+    const warnungen = [];
+    pruefeRezept(r, NAME, [], warnungen);
+    return warnungen.filter((w) => w.includes('Dabeibleiben'));
+  };
+  assert.match(warnt(19, false).join(), /„arbeit" 19 Min\., allein die Timer mit Dabeibleiben ergeben 20\./);
+  assert.deepEqual([warnt(20, false), warnt(5, true)], [[], []]);
+});
+
 test('„frei" ohne Fertig-Zeichen: nur wo es etwas zu prüfen gibt', () => {
   const warnt = (text, mehr = {}) => {
     const r = echt();

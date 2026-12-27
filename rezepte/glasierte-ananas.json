@@ -10,7 +10,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 40,
+    "arbeit": 70,
     "gesamt": 280,
     "amTag": 30
   },
@@ -210,7 +210,7 @@
           "waehrend": null
         }
       ],
-      "arbeit": 5
+      "arbeit": 20
     },
     {
       "id": "broesel",
@@ -284,7 +284,7 @@
           "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
         }
       ],
-      "arbeit": 5
+      "arbeit": 20
     },
     {
       "id": "ananas",

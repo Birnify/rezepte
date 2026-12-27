@@ -9,7 +9,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 150,
+    "arbeit": 160,
     "gesamt": 540,
     "amTag": 65
   },
@@ -322,7 +322,7 @@
         "lagerung": "Kühlschrank",
         "hinweis": "im Sud, mind. 4 Std., einmal wenden"
       },
-      "arbeit": 35,
+      "arbeit": 45,
       "braucht": [
         "bruehe"
       ],

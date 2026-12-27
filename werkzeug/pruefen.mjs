@@ -15,6 +15,7 @@ import { pruefeFormat7, zaehlung, zeile, istHinweis, UMRECHNUNG } from './format
 import { pruefeWaren, ABTEILUNGEN, VERSCHIEDEN, ALTE_NAMEN } from './waren.mjs';
 
 const { rezeptZeiten } = await import('../app/js/modell/tagesrechnung.js');
+const { dabeiVon } = await import('../app/js/modell/rezepte.js');
 
 export const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -201,6 +202,9 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
       }
       fruehere.set(`${b.id}/${s.id}`, s);
     });
+    // `arbeit` ist die ganze Zeit, in der man am Teil steht: Weniger als das Dabeibleiben kann es nicht sein.
+    const dabei = b.schritte.every(istObjekt) ? dabeiVon(b) : 0;
+    if (istZahl(b.arbeit) && b.arbeit < dabei) warnungen.push(`${wo}: „arbeit" ${b.arbeit} Min., allein die Timer mit Dabeibleiben ergeben ${dabei}.`);
   });
   pruefeBraucht(r.bausteine, datei, fehler);
   if (istTextliste(r.merkmale)) pruefeMerkmale(r, datei, fehler, warnungen);
@@ -281,13 +285,9 @@ const weitAb = (a, b) => Math.abs(a - b) > Math.max(30, 0.3 * Math.min(a, b));
 /** Wo die errechneten Zeiten weit von den eingetragenen abliegen, stimmt oft ein Timer, `frei` oder `arbeit` nicht. Nur Hinweise. */
 export function zeitHinweise(r) {
   const errechnet = rezeptZeiten(r);
-  const melde = (teil, feld, text) => ({ regel: 'zeiten', rezept: r.id, teil, schritt: null, feld, text });
-  return [
-    ...['gesamt', 'amTag'].filter((k) => istZahl(r.zeiten[k]) && weitAb(r.zeiten[k], errechnet[k]))
-      .map((k) => melde(null, `zeiten.${k}`, `${r.zeiten[k]} Min. eingetragen, die Schritte ergeben ${errechnet[k]}`)),
-    ...r.bausteine.map((b) => ({ b, dabei: b.schritte.filter((s) => s.timer && !s.frei).reduce((n, s) => n + s.timer, 0) })).filter(({ b, dabei }) => istZahl(b.arbeit) && dabei > b.arbeit + 15)
-      .map(({ b, dabei }) => melde(b.id, 'arbeit', `${b.arbeit} Min., allein die Timer mit Dabeibleiben ergeben ${dabei}`))
-  ];
+  const melde = (feld, text) => ({ regel: 'zeiten', rezept: r.id, teil: null, schritt: null, feld, text });
+  return ['gesamt', 'amTag'].filter((k) => istZahl(r.zeiten[k]) && weitAb(r.zeiten[k], errechnet[k]))
+    .map((k) => melde(`zeiten.${k}`, `${r.zeiten[k]} Min. eingetragen, die Schritte ergeben ${errechnet[k]}`));
 }
 
 /**

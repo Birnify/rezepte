@@ -10,7 +10,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 100,
+    "arbeit": 115,
     "gesamt": 210,
     "amTag": 65
   },
@@ -54,7 +54,7 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 60,
+      "arbeit": 75,
       "geraete": [
         "Schnellkochtopf (Vitaquick)",
         "Bräter oder Eisenpfanne",

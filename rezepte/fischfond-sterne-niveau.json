@@ -300,7 +300,7 @@
           "id": "s24",
           "text": "Für Fumet auf **Stufe 6** offen auf **{600} ml** einkochen (ca. **25 Minuten**), nicht salzen.",
           "timer": 25,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nur nach Wunsch"
         }

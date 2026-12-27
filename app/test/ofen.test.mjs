@@ -645,7 +645,7 @@ test('Jeder Vorheiz-Satz lässt sich anpassen: ersetzt oder mit Hinweis, nie lä
 
 test('Dauer beim Bereitstellen und im Kochmodus: Spannen zählen mit dem Timer', async () => {
   const { timerBis } = await import('../js/modell/schrittangaben.js');
-  for (const [id, stunden] of [['gans-mit-rosa', 32], ['pizza-margherita', 32], ['pulled-pork', 22], ['apfelrotkohl', 15]]) {
+  for (const [id, stunden] of [['gans-mit-rosa', 32], ['pizza-margherita', 32], ['pulled-pork', 22], ['apfelrotkohl', 14]]) {
     const r = structuredClone(alle.find((x) => x.id.startsWith(id)));
     for (const s of r.bausteine.flatMap((b) => b.schritte)) { const bis = timerBis(s); if (bis) s.timerBis = bis; }
     leere();

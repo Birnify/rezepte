@@ -54,6 +54,25 @@ test('Je Rezept, für alle: gesamt ist nie kürzer als Arbeit oder der letzte Ta
   }
 });
 
+test('Dabeibleiben steckt in der Arbeit und zählt nicht noch einmal: Velouté rund 60 Minuten', () => {
+  const veloute = mit('velout-sterne-niveau');
+  assert.deepEqual(t.rezeptZeiten(veloute), { arbeit: 60, gesamt: 60, amTag: 60 });
+  assert.equal(t.teilZeit(neu(veloute), veloute.bausteine[0]).insgesamt, null, 'nicht mehr als die Arbeit');
+});
+
+test('Offene Arbeit: Steht nur noch das Dabeibleiben aus, ist es noch Arbeit; erledigtes Dabeibleiben zählt nicht mehr', () => {
+  const lang = { text: 'Rühren.', timer: 40, frei: false };
+  for (const [schritte, erwartet] of [[[hand, hand, lang], 40], [[lang, hand, hand], 10]]) {
+    const r = neu(kunst('ruehren', { sauce: { arbeit: 50, schritte } }));
+    plan.setzeTermin([r.id], heute(), '23:00');
+    const jetzt = uhr(10);
+    oeffneVorgang(r, r.bausteine, jetzt);
+    const getan = schritte[0] === lang ? 1 : 2;
+    z.kochen[Object.keys(z.kochen)[0]].fertig = Array.from({ length: getan }, (_, i) => `ruehren/sauce/s0${i + 1}`);
+    assert.equal(t.tagesRechnung(posten(), heute(), jetzt).arbeit, erwartet);
+  }
+});
+
 test('Panna cotta am Vorabend: Sie kühlt über Nacht, das ist keine Warnung', () => {
   const r = neu(mit('panna-cotta-mit-himbeersauce-sterne'));
   plan.setzeTermin([r.id], am(1), '19:00');

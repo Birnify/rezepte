@@ -10,7 +10,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 35,
+    "arbeit": 45,
     "gesamt": 65,
     "amTag": 10
   },
@@ -58,7 +58,7 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 25,
+      "arbeit": 35,
       "geraete": [
         "Sauteuse",
         "feines Sieb"

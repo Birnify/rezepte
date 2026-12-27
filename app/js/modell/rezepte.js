@@ -1,6 +1,7 @@
 // Rezeptdaten und das, was je Rezept auf diesem Gerät eingestellt oder abgehakt ist.
 import { anzahl } from '../helfer.js';
 import { z, speichern } from './stand.js';
+import { istGebunden } from './kochteil.js';
 
 /**
  * `schrittnummern`: die eingefrorene Tabelle für alte Kochstände, siehe umwandlung.js. `umrechnung`: siehe posten.js. `abteilungen`:
@@ -73,8 +74,13 @@ export function hakeAb(r, bid, an) {
 export const tageText = (n) => (n === 0 ? 'am Tag' : n === 1 ? 'am Vortag' : `bis ${n} Tage vorher`);
 export const haeltText = (n) => `hält ${anzahl(n, 'Tag', 'Tage')}`;
 
-/** Arbeitsminuten eines Bausteins; fehlt die Angabe, grob aus der Zahl der Handgriffe geschätzt. */
-export const arbeitVon = (b) => b.arbeit || Math.max(5, Math.round((b.schritte.filter((x) => !x.timer).length * 2) / 5) * 5);
+/** Die Minuten, die ein Teil mit Timern bindet, bei denen man dabeibleibt (bei Spannen der untere Wert). */
+export const dabeiVon = (b) => b.schritte.reduce((summe, s) => summe + (istGebunden(s) ? s.timer : 0), 0);
+/**
+ * Arbeitsminuten eines Teils: die ganze Zeit, in der man an ihm steht, das Dabeibleiben (`dabeiVon`) eingeschlossen. Fehlt die
+ * Angabe, grob geschätzt.
+ */
+export const arbeitVon = (b) => b.arbeit || Math.max(5, Math.round((b.schritte.filter((x) => !x.timer).length * 2 + dabeiVon(b)) / 5) * 5);
 
 const lose = new Map();
 /** Eine Zufallszahl je Rezept, fest für die Sitzung. */

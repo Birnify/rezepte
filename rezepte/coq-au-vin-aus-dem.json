@@ -9,7 +9,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 95,
+    "arbeit": 110,
     "gesamt": 165,
     "amTag": 45
   },
@@ -49,7 +49,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 60,
+      "arbeit": 75,
       "geraete": [
         "Bräter",
         "Schnellkochtopf",

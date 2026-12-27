@@ -30,7 +30,7 @@
 //   begonnen, um  Beginn und letzte Handlung (Ansehen zählt nicht)
 import { timerDauer, timerKurz, kurz, grossAnfang, zahl, isoTag } from '../helfer.js';
 import { z, speichern } from './stand.js';
-import { arbeitVon, faktor, erledigt, gerichtVon, rezept } from './rezepte.js';
+import { arbeitVon, dabeiVon, faktor, erledigt, gerichtVon, rezept } from './rezepte.js';
 import { teilKey, vorgang, vorgangFuer, neueKennung, leererVorgang } from './vorgang.js';
 import { menuePlan, mitGaengen, naechsterGang, imSchlussstueck, istGangKey, fuerSich } from './menue.js';
 import { kochSchritte, schrittText, gerundeteRestzeit, gegenText, rundeUhr } from './kochen.js';
@@ -213,13 +213,16 @@ export function naechsterSchritt(teile, { letzter = null, unterbrochen = null, o
 /** `oben`: bei einer Spanne („60–90 Minuten") mit dem oberen Wert statt mit dem, auf dem der Timer steht. */
 const timerMinuten = (s, oben) => (oben && s.timerBis) || s.timer;
 
-/** Geschätzte Minuten Arbeit an einem Schritt; beim Warteschritt läuft die Wartezeit daneben. */
+/**
+ * Geschätzte Minuten Arbeit an einem Schritt; beim Warteschritt läuft die Wartezeit daneben. Die Schritte ohne Timer teilen sich,
+ * was von der Arbeit des Teils nach dem Dabeibleiben übrig ist, jeder 1 bis 10 Minuten.
+ */
 export function schrittMinuten(s, oben = false) {
   if (s.gang) return 0;
   if (s.timer) return istFrei(s) ? 0 : timerMinuten(s, oben);
   if (s.ofen === 'laeuft') return 1;
   const ohne = s.b.schritte.filter((x) => !x.timer).length || 1;
-  return Math.min(10, Math.max(1, arbeitVon(s.b) / ohne));
+  return Math.min(10, Math.max(1, (arbeitVon(s.b) - dabeiVon(s.b)) / ohne));
 }
 
 /** Einen Schritt an den (kopierten) Teilen ausführen; liefert die Uhrzeit danach. */

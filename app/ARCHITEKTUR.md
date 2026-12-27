@@ -302,6 +302,8 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - `modell/tagesrechnung.js` rechnet überall mit `vorausberechnung` der Kochfolge: `teilZeit` (je Teil), `tagesRechnung` (je Tag, mit Warnungen), `rezeptZeiten` (Rezeptkopf).
   „insgesamt" reicht bis zum letzten Handgriff und bis nichts mehr gart (`gartNoch`, `kochfolge.js`: Ofen, Wasserbad, Herd, Grill); was danach nur noch
   kühlt oder ruht, steht als `danach` dahinter, mit dem Wort aus `ruhewort`. Ein Tag über 24 Stunden nennt statt der Dauer `laeuftBis`.
+- `arbeit` ist die ganze Zeit, in der man an einem Teil steht, Dabeibleib-Timer (`frei: false`) eingeschlossen (`dabeiVon`, `rezepte.js`). `schrittMinuten` (`kochfolge.js`)
+  verteilt nur den Rest auf die Schritte ohne Timer, je 1 bis 10 Minuten; auch die offene Arbeit im Plan rechnet damit. `pruefen.mjs` warnt, wenn `arbeit` kleiner ist als das Dabeibleiben.
 - Jede geschätzte Uhrzeit läuft durch `rundeUhr` (`kochen.js`, auch in `gegenText`): 5 Minuten, überall gleich. Genau bleibt nur `weckzeit` für den Wecker.
 - Je verspätetes Gericht eine Warnung; später Gegessenes, noch nicht Begonnenes hält es nicht auf. Den Ofen nennt sie nur, wenn er dieses Gericht aufhält.
   Zwei stehen da, der Rest als „und n weitere" (`warnFlaechen`). `reihenfolgeWarnungen`: Ein Teil liegt von Hand später als einer, der ihn braucht.

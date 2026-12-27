@@ -7,7 +7,7 @@
   "merkmale": ["vegetarisch"],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 40,
+    "arbeit": 55,
     "gesamt": 100,
     "amTag": 100
   },
@@ -47,7 +47,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 40,
+      "arbeit": 55,
       "geraete": [
         "breiter Topf",
         "Schaumkelle"

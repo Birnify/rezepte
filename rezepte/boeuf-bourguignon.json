@@ -10,7 +10,7 @@
   ],
   "portionen": 4,
   "zeiten": {
-    "arbeit": 110,
+    "arbeit": 125,
     "gesamt": 270,
     "amTag": 45
   },
@@ -52,7 +52,7 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 75,
+      "arbeit": 90,
       "geraete": [
         "Bräter",
         "Schnellkochtopf",

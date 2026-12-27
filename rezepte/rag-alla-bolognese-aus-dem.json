@@ -9,7 +9,7 @@
   ],
   "portionen": 6,
   "zeiten": {
-    "arbeit": 70,
+    "arbeit": 85,
     "gesamt": 180,
     "amTag": 25
   },
@@ -43,7 +43,7 @@
         "lagerung": "Kühlschrank",
         "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen"
       },
-      "arbeit": 60,
+      "arbeit": 75,
       "merkmale": [
         "einfrierbar"
       ],

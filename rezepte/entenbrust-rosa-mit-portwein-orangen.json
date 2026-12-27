@@ -7,7 +7,7 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 50,
+    "arbeit": 70,
     "gesamt": 90,
     "amTag": 90
   },
@@ -47,7 +47,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 20,
+      "arbeit": 30,
       "zutaten": [
         {
           "menge": 2,
@@ -200,7 +200,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 20,
+      "arbeit": 25,
       "zutaten": [
         {
           "menge": 5,
@@ -307,7 +307,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 10,
+      "arbeit": 15,
       "braucht": [
         "ente",
         "jus"

@@ -9,7 +9,7 @@
   ],
   "portionen": 10,
   "zeiten": {
-    "arbeit": 130,
+    "arbeit": 145,
     "gesamt": 330,
     "amTag": 330
   },
@@ -49,7 +49,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 10,
+      "arbeit": 25,
       "zutaten": [
         {
           "menge": 1.5,

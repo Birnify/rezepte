@@ -10,7 +10,7 @@
   "portionen": 2,
   "ansatz": 3,
   "zeiten": {
-    "arbeit": 100,
+    "arbeit": 135,
     "gesamt": 240,
     "amTag": 120
   },
@@ -255,7 +255,7 @@
           "id": "s20",
           "text": "Fond in etwa **20 Minuten** auf ca. **{600} ml** einkochen.",
           "timer": 20,
-          "frei": false,
+          "frei": true,
           "waehrend": null
         },
         {
@@ -280,7 +280,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 10,
+      "arbeit": 20,
       "braucht": [
         "fond"
       ],
@@ -527,7 +527,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 20,
+      "arbeit": 45,
       "braucht": [
         "fond",
         "huhn",
