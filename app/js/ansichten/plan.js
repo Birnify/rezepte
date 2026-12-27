@@ -106,10 +106,18 @@ function seitenInhalt({ liste, datiert, tage, offen }, alle, ...heutiges) {
         ${ohneTermin(offen, !!datiert.length)}`;
 }
 
-/** „Kochen" gilt dem nächsten Essen von heute, beim Menü allen Gerichten. Wird schon daran gekocht, steht „Weiterkochen" in der Zeile darüber. */
+/**
+ * „Kochen" gilt dem nächsten Essen von heute, beim Menü allen Gerichten. Wird schon daran gekocht, steht „Weiterkochen" in der Zeile
+ * darüber; was erst danach zum Termin kam, lässt sich hier dazunehmen: Das Bereitstellen legt es in den laufenden Vorgang.
+ */
 function kochAktion(tag, essen) {
   const naechstes = tag === heute() && essen.find((x) => x.ziel);
-  return naechstes && !naechstes.kocht ? [{ text: 'Kochen', symbol: 'kochen', href: adresse.bereit(naechstes.ziel), haupt: true }] : [];
+  if (!naechstes) return [];
+  const { ziel, kocht, dazu } = naechstes;
+  if (!kocht) return [{ text: 'Kochen', symbol: 'kochen', href: adresse.bereit(ziel), haupt: true }];
+  if (!dazu.length) return [];
+  const [text, wohin] = dazu.length > 1 ? [`${dazu.length} Gerichte dazunehmen`, ziel] : [`${kurz(dazu[0])} dazunehmen`, dazu[0].id];
+  return [{ text, symbol: 'kochen', href: adresse.bereit(wohin) }];
 }
 
 function nachZeichnen() {

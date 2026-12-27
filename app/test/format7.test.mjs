@@ -400,7 +400,7 @@ test('Das Format gilt bei jedem Lauf: Verstöße sind Fehler, Hinweise nicht', (
   const ort = mkdtempSync(join(tmpdir(), 'format7-'));
   try {
     for (const d of ['rezepte', 'daten']) mkdirSync(join(ort, d));
-    for (const d of ['vorrat.json', 'umrechnung.json', 'schritt-ids.json', 'schrittnummern-v1.json']) cpSync(join(WURZEL, 'daten', d), join(ort, 'daten', d));
+    for (const d of ['vorrat.json', 'umrechnung.json', 'schritt-ids.json', 'schrittnummern-v1.json', 'abteilungen.json', 'verschieden.json', 'zutatennamen-v1.json']) cpSync(join(WURZEL, 'daten', d), join(ort, 'daten', d));
     const r = JSON.parse(readFileSync(join(WURZEL, 'rezepte', 'waffeln.json'), 'utf8'));
     const schreibe = () => { writeFileSync(join(ort, 'rezepte', 'waffeln.json'), JSON.stringify(r)); return pruefeAlles(ort, ['waffeln.json']).fehler; };
     assert.deepEqual(schreibe(), []);

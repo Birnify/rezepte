@@ -13,6 +13,7 @@
 //   portionen { Rezept: Zahl }   fehlt, solange die Zahl des Rezepts gilt
 //   vonMir  Sterne, Notiz und Kochtage je Rezept (vonmir.js)
 //   auslaufend { Rezept: true }   hat den Plan verlassen, während gekocht wurde; siehe `gibPortionenFrei` in lebenslauf.js
+//   einkauf { Liste: { zukauf, auswahl, gedeckt?, gekocht?, um? } }   Liste ist '*' (der Plan) oder ein Rezept; Felder: gedeckt.js
 //           Ältere Fassungen reichen `ofen`, `laeuten`, `sicherung`, `vonMir` und `auslaufend` durch.
 // Format 1 (Schrittnummern, Kochstand je Rezept und Teileliste) wandelt umwandlung.js um, sobald die Rezepte da sind.
 import { oeffneSpeicher } from '../kern/zustand.js';
@@ -69,7 +70,7 @@ const istFormat2 = (stand) => stand.format >= 2;
 const passtTimer = (stand) => (t) => istTimer(t) && (!istFormat2(stand) || t.id.split('/').length === 3);
 const passtKochen = (stand) => (x) => (istFormat2(stand) ? istVorgang(x) : istObjekt(x) && Object.values(x).every(istObjekt));
 
-const istEinkauf = hat({ zukauf: istObjekt, auswahl: istObjekt });
+const istEinkauf = hat({ zukauf: istObjekt, auswahl: istObjekt, gedeckt: wennDa(istObjekt), gekocht: wennDa(istObjekt), um: zahl });
 const istAngabe = (passt) => wennDa((x) => hat({ um: Number.isFinite })(x) && wennDa(passt)(x.wert));
 const VONMIR = { sterne: istAngabe(Number.isFinite), notiz: istAngabe(istText), gekocht: textliste };
 
@@ -120,4 +121,23 @@ export const gueltig = (stand) => stand.plan.every((e) => istObjekt(e) && typeof
  */
 export const FORM = { format: 2, leer: LEER, schritte: [terminZuPlan, ohneEinzelEinkauf, kochStandJeListe], gueltig, entbehrlich: ['kochen', 'timer', 'bereit', 'sicherung', 'laeuten', 'ofen', 'vonMir', 'auslaufend'], saeubere };
 
-export const { z, speichern, ersetze, neuLesen, wandleUm, gesperrt, beschaedigt, gesaeubert } = oeffneSpeicher('rezepte.zustand', FORM);
+const speicher = oeffneSpeicher('rezepte.zustand', FORM);
+export const { z, ersetze, wandleUm, gesperrt, beschaedigt, gesaeubert } = speicher;
+
+let ordne = () => {};
+/**
+ * `tun` läuft vor jedem Speichern (was sich aus einer Handlung für den Einkauf ergibt, gehört zu ihr) und nach jedem Lesen, das Neues
+ * gebracht hat: `ordneEinkauf` in gedeckt.js. Ein Fehler darin hält das Speichern nicht auf.
+ */
+export const vorJedemSpeichern = (tun) => { ordne = () => { try { tun(); } catch (fehler) { console.error(fehler); } }; };
+/** Siehe `oeffneSpeicher`. */
+export function speichern(wie) {
+  ordne();
+  return speicher.speichern(wie);
+}
+/** Siehe `oeffneSpeicher`. */
+export function neuLesen() {
+  const neues = speicher.neuLesen();
+  if (neues) ordne();
+  return neues;
+}

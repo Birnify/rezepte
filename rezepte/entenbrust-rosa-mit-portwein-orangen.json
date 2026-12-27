@@ -52,8 +52,8 @@
         {
           "menge": 2,
           "einheit": null,
-          "name": "Entenbrust, Barbarie",
-          "vorbereitung": "mit Haut, je ca. 220 g",
+          "name": "Entenbrust, Barbarie, je ca. 220 g",
+          "vorbereitung": "mit Haut",
           "skalierung": "ganz"
         },
         {

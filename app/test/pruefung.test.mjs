@@ -13,7 +13,7 @@ const { GRENZEN } = await import('../js/modell/pruefung.js');
 const { kochBild, zeigeTimer, zurueckBlaettern } = await import('../js/modell/kochfolge.js');
 const { laeuftGerade } = await import('../js/modell/laeuftgerade.js');
 const { untereZeile } = await import('../js/modell/unterezeile.js');
-const { einkaufsListe, ausgewaehlt, einkaufsWahl } = await import('../js/modell/einkauf.js');
+const { einkaufsBild, offeneZeilen, ordneEinkauf } = await import('../js/modell/gedeckt.js');
 const { planGliederung, posten, tagesWahl } = await import('../js/modell/tagesplan.js');
 const { tagesRechnung, terminProbe } = await import('../js/modell/tagesrechnung.js');
 const { teileZurWahl, bereitAuswahl, bereitStand, geraeteZeilen } = await import('../js/modell/bereit.js');
@@ -57,7 +57,8 @@ function rechne() {
     for (const b of r.bausteine) tagesWahl(r, b);
   }
   for (const tag of ['2099-01-02', heute()]) tagesRechnung(posten(), tag, T);
-  ausgewaehlt(planSchluessel(), einkaufsListe(einkaufsWahl(planListe()).map((e) => daten.rezepte.find((r) => r.id === e.rezept))));
+  ordneEinkauf(T);
+  for (const liste of ['*', ...daten.rezepte.map((r) => r.id)]) offeneZeilen(einkaufsBild(liste));
   for (const r of daten.rezepte) { teileZurWahl(r, bereitAuswahl(r)); bereitStand(r, r.bausteine); geraeteZeilen([{ r, bausteine: r.bausteine }]); kochBild(r, r.bausteine, T); }
   for (const jetzt of [T, T + 60 * MIN]) { laeuftGerade(jetzt); laufendesKochen(jetzt); untereZeile({}, jetzt); untereZeile({ tonGesperrt: true }, jetzt); sollWachBleiben(false, jetzt); }
   for (const t of timerListe()) { kapselName(t); assert.ok(timerTeil(t).name[0]); }

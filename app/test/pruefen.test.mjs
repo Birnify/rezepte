@@ -73,7 +73,7 @@ test('--ids vergibt einmal; der zweite Lauf ändert nichts, Neues zählt hinten 
   const ort = mkdtempSync(join(tmpdir(), 'ids-'));
   try {
     for (const d of ['rezepte', 'daten']) mkdirSync(join(ort, d));
-    cpSync(join(WURZEL, 'daten', 'vorrat.json'), join(ort, 'daten', 'vorrat.json'));
+    for (const d of ['vorrat.json', 'abteilungen.json', 'verschieden.json', 'zutatennamen-v1.json']) cpSync(join(WURZEL, 'daten', d), join(ort, 'daten', d));
     const datei = join(ort, 'rezepte', NAME);
     const ohne = frisch();
     const nummern = ohne.bausteine.flatMap((b) => b.schritte.map((s) => `${b.id}/${s.id}`));

@@ -96,7 +96,7 @@
         {
           "menge": 100,
           "einheit": "g",
-          "name": "Süßkartoffel",
+          "name": "Süßkartoffeln",
           "vorbereitung": "gewürfelt"
         },
         {
@@ -132,13 +132,13 @@
         {
           "menge": null,
           "einheit": null,
-          "name": "Petersilie",
+          "name": "Petersilie, glatt",
           "vorbereitung": "oder Koriander, gehackt"
         },
         {
           "menge": null,
           "einheit": null,
-          "name": "Sesam"
+          "name": "Sesam, hell"
         },
         {
           "menge": null,

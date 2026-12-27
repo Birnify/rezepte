@@ -7,7 +7,8 @@ import { alsGericht, anrichtenVon, servierzeiten, zaehltMit } from './menue.js';
 import { gleicherTermin, hatBegonnen, menueVorgang, nurBegonnenes, wartendeTimer, gibPortionenFrei } from './lebenslauf.js';
 import { mitRuecknahme } from './ruecknahme.js';
 import { portionenSperre } from './portionen.js';
-import { wirdGekauft, wirdEingekauft, leereAuswahl, uebertrageAuswahl } from './einkauf.js';
+import { wirdGekauft } from './einkauf.js';
+import { leereAuswahl } from './gedeckt.js';
 
 /** Plan-Einträge, die zu einem vorhandenen Rezept gehören. */
 export const planListe = () => z.plan.filter((e) => rezept(e.rezept));
@@ -54,34 +55,6 @@ export const tagVon = (t, b) => t.tage?.[b.id] || vorschlagTag(t, b);
 /** Bausteine, die selbst gemacht werden. */
 export const geplant = (r) => r.bausteine.filter((b) => !wirdGekauft(r, b));
 
-/**
- * Unter welchem Schlüssel die Zutaten-Auswahl der Plan-Liste steht: bei einem Gericht unter dessen ID, sonst unter '*';
- * null bei leerem Plan.
- */
-export function planSchluessel() {
-  const liste = planListe();
-  return liste.length > 1 ? '*' : liste[0]?.rezept ?? null;
-}
-const inDerListe = () => planListe().filter(wirdEingekauft).map((e) => e.rezept);
-/**
- * Vor einer Änderung am Plan aufrufen; das Ergebnis danach: Es nimmt die Auswahl der Zutaten mit. Offen wird nur, was Gerichte
- * brauchen, die neu in die Einkaufsliste kommen; ein Gericht, für das noch nicht eingekauft wird, ändert nichts. Speichert nicht.
- */
-export function merkeAuswahl() {
-  const von = planSchluessel();
-  const vorher = inDerListe();
-  return () => {
-    const neu = inDerListe().filter((rid) => !vorher.includes(rid)).map(rezept);
-    uebertrageAuswahl(von, planSchluessel(), planListe().map((e) => rezept(e.rezept)), neu);
-  };
-}
-function mitAuswahl(aendere) {
-  const nimmMit = merkeAuswahl();
-  const ergebnis = aendere();
-  nimmMit();
-  return ergebnis;
-}
-
 /** Ein neuer Durchgang: Häkchen, Bereitstellen und Einkaufsauswahl beginnen von vorn; ein laufendes Kochen bleibt. */
 function neuBeginnen(rid) {
   delete z.erledigt[rid];
@@ -106,7 +79,7 @@ function eintragOderNeu(rid) {
 
 /** Rezept ohne Termin in den Plan legen; ist es schon drin, bleibt alles wie es ist. */
 export function inDenPlan(rid) {
-  const e = mitAuswahl(() => eintragOderNeu(rid));
+  const e = eintragOderNeu(rid);
   speichern();
   return e;
 }
@@ -130,7 +103,7 @@ export function ausDemPlan(rid) {
   const stelle = z.plan.findIndex((e) => e.rezept === rid);
   if (stelle < 0) return null;
   const { ergebnis, rueckgaengig } = mitRuecknahme(() => {
-    mitAuswahl(() => z.plan.splice(stelle, 1));
+    z.plan.splice(stelle, 1);
     leereAuswahl(rid);
     delete z.erledigt[rid];
     const wartend = rezept(rid) ? wartendeTimer(rezept(rid)) : [];
@@ -240,7 +213,7 @@ export function setzeTermin(ids, datum, zeit, zahl = null) {
   const { ergebnis, rueckgaengig } = mitRuecknahme(() => {
     const { zahl: neu, gerichte: anders } = neueZahl(ids, datum, zeit ?? null, zahl);
     const wandert = nimmKochenMit(ids, datum, zeit ?? null);
-    const umgelegt = mitAuswahl(() => ids.flatMap((rid) => {
+    const umgelegt = ids.flatMap((rid) => {
       const e = eintragOderNeu(rid);
       const war = e.datum;
       e.datum = datum;
@@ -249,7 +222,7 @@ export function setzeTermin(ids, datum, zeit, zahl = null) {
       e.ab = heute();
       if (war && datum && !wandert.includes(rid)) nurBegonnenes(rezept(rid));
       return datum ? legeTageNeu(e, war) : [];
-    }));
+    });
     ordneMenues();
     anders.forEach((r) => setzePortionen(r, neu));
     speichern();
@@ -290,10 +263,8 @@ export function terminVorgabe(ids, mitListe, vorgabe, jetzt = new Date()) {
   };
 }
 
-/** Das Häkchen eines Gerichts auf der Einkaufsseite. Nur das erste Antippen eines späteren Gerichts bringt neuen Bedarf. */
+/** Das Häkchen eines Gerichts auf der Einkaufsseite. Es ändert nur, was die Liste zeigt; was schon da ist, bleibt gemerkt. */
 export function waehleFuerEinkauf(rid, an) {
-  const e = z.plan.find((x) => x.rezept === rid);
-  const setze = () => { e.einkauf = an; };
-  if (e.einkauf === undefined) mitAuswahl(setze); else setze();
+  z.plan.find((x) => x.rezept === rid).einkauf = an;
   speichern();
 }

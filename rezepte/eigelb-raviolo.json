@@ -290,12 +290,14 @@
         {
           "menge": 40,
           "einheit": "g",
-          "name": "Parmigiano Reggiano, sehr fein gerieben"
+          "name": "Parmigiano Reggiano",
+          "vorbereitung": "sehr fein gerieben"
         },
         {
           "menge": 8,
           "einheit": "g",
-          "name": "Schnittlauch, fein geschnitten"
+          "name": "Schnittlauch",
+          "vorbereitung": "fein geschnitten"
         },
         {
           "menge": 0.5,
@@ -530,8 +532,7 @@
         {
           "menge": 2,
           "einheit": null,
-          "name": "Eigelb, sehr frisch",
-          "vorrat": true
+          "name": "Eigelb, sehr frisch"
         },
         {
           "menge": 2,

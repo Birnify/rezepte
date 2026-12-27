@@ -13,6 +13,7 @@ import { abgelaufen } from './timer.js';
 import { teilKey, ausKey, gerichteIn, gerichtZu } from './vorgang.js';
 import { istGangKey } from './menue.js';
 import { ordneKochstand, bleibtBeimOrdnen } from './lebenslauf.js';
+import { ordneEinkauf } from './gedeckt.js';
 import { fuehreZusammen } from './vonmir.js';
 import { inFormat2, gleicheRezepteAb } from './umwandlung.js';
 import { zuGross, bereinigt } from './pruefung.js';
@@ -141,15 +142,15 @@ function unveraendert(damals) {
  * Den Stand dieses Geräts durch `neu` ersetzen und an die heutigen Rezepte anpassen. Liefert { art: 'geladen', rueckgaengig },
  * { art: 'voll' } (kein Platz für die Kopie des alten Stands) oder { art: 'unlesbar' }; bei den letzten beiden ist alles wie zuvor.
  * `rueckgaengig()` liefert 'zurueck', 'geaendert' (seit dem Laden ist etwas geschehen, das verloren ginge) oder 'voll'; bei den
- * letzten beiden bleibt alles, wie es ist, und der alte Stand liegt weiter als Kopie da. `danach` darf `z` gleich nach dem
- * Tausch noch ändern.
+ * letzten beiden bleibt alles, wie es ist, und der alte Stand liegt weiter als Kopie da.
  */
-export function tauscheAus(neu, jetzt = Date.now(), danach = null) {
+export function tauscheAus(neu, jetzt = Date.now()) {
   const vorher = structuredClone(z);
   if (!ersetze(neu)) return { art: 'voll' };
   const stelleHer = () => ersetze(structuredClone(vorher), { aufheben: false });
   try {
-    if (danach) { danach(); speichern(); }
+    ordneEinkauf(jetzt);
+    speichern();
     gleicheRezepteAb(); // der Stand kann älter sein als die Rezepte
     ordneKochstand(jetzt);
   } catch (fehler) {

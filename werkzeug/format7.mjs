@@ -1,5 +1,6 @@
 // Prüfregeln für das Rezeptformat der Stufe 7 (konzept-verbesserung.md 1.8, 4.2, 4.3, 5.1 bis 5.3, 15).
 // Sie gelten bei jedem Lauf von werkzeug/pruefen.mjs und beim Bauen; ein Verstoß ist ein Fehler. Schreibregeln: konzept-rezeptformat.md, Abschnitt 8.
+import { unvereinbareEinheiten } from './waren.mjs';
 import { ohneKlammern } from './klammern.mjs';
 import { mengenzahlen } from './mengenzahlen.mjs';
 import { fehlendeKuerzel, TEILFARBEN } from './teilangaben.mjs';
@@ -40,7 +41,7 @@ export const REGELN = {
 };
 
 /** Diese sind nur Hinweise, keine Fehler: Ob etwas zu ändern ist, entscheidet der Blick ins Rezept. */
-export const HINWEISE = ['zahl-vorbereitung', 'bruchteil', 'brat-ende', 'eier-teig', 'zeiten', 'einheiten'];
+export const HINWEISE = ['zahl-vorbereitung', 'bruchteil', 'brat-ende', 'eier-teig', 'zeiten'];
 /** `fertig-im-hinweis` ist beides: ohne das Wort „Fertig" nur ein Verdacht, die Meldung trägt dann `hinweis`. */
 export const istHinweis = (m) => HINWEISE.includes(m.regel) || m.hinweis === true;
 
@@ -366,44 +367,21 @@ export function pruefeRezept7(rezept, umrechnung = {}) {
   return meldungen;
 }
 
-/** Einheiten, die sich ohne Tabelle ineinander umrechnen. Prise und Mengen ohne Zahl zählen nicht. */
-const EINHEIT = { kg: 'g', l: 'ml', EL: 'ml', TL: 'ml', Zehen: 'Zehe', Zweige: 'Zweig', Blätter: 'Blatt', Scheiben: 'Scheibe', Dosen: 'Dose' };
-const kaufeinheit = (z) => (z.einheit === null ? 'Stück' : EINHEIT[z.einheit] ?? z.einheit);
-
-function pruefeEinheiten(rezepte, umrechnung, melde) {
-  const orte = new Map(); // Name → Grundeinheit → { wie: geschriebene Einheiten, wo: Rezepte }
-  for (const r of rezepte) for (const b of r.bausteine) for (const z of b.zutaten) {
-    if (z.menge === null || /^Prisen?$/.test(z.einheit ?? '')) continue;
-    if (!orte.has(z.name)) orte.set(z.name, new Map());
-    const je = orte.get(z.name);
-    const e = kaufeinheit(z);
-    if (!je.has(e)) je.set(e, { wie: new Set(), wo: new Set() });
-    je.get(e).wie.add(z.einheit ?? 'Stück');
-    je.get(e).wo.add(r.id);
-  }
-  for (const [name, je] of [...orte].sort(([a], [b]) => a.localeCompare(b, 'de'))) {
-    const bekannt = Object.keys(umrechnung?.[name]?.gramm ?? {});
-    const offen = [...je.keys()].filter((e) => !(bekannt.length && (e === 'g' || bekannt.includes(e))));
-    if (je.size < 2 || !offen.length) continue;
-    const liste = [...je].sort((a, b) => b[1].wo.size - a[1].wo.size)
-      .map(([, { wie, wo }]) => `${[...wie].join('/')} in ${[...wo].slice(0, 3).join(', ')}${wo.size > 3 ? ` und ${wo.size - 3} mehr` : ''}`).join('; ');
-    melde('einheiten', 'zutaten', `„${name}": ${liste}. Angleichen oder in ${UMRECHNUNG} eintragen`);
-  }
-}
-
-/** daten/umrechnung.json: { "Vollei": { "gramm": { "Stück": 50 }, "kauf": "Ei" } }; `gramm` nennt das Gewicht je Einheit. */
+/** daten/umrechnung.json: { "Vollei": { "gramm": { "Stück": 50 }, "kauf": "Ei" } }; die Felder beschreibt app/js/modell/posten.js. */
 export function pruefeUmrechnung(umrechnung) {
   if (!istObjekt(umrechnung)) return ['die Datei fehlt oder enthält kein Objekt'];
   const einheiten = ['Stück', 'ml', 'Zehe', 'Zweig', 'Blatt', 'Scheibe', 'Dose', 'Bund', 'Glas', 'Päckchen'];
   return Object.entries(umrechnung).flatMap(([name, x]) => {
     const falsch = [];
     if (!/^\p{Lu}/u.test(name)) falsch.push(`„${name}" muss groß beginnen`);
-    if (!istObjekt(x) || !istObjekt(x.gramm) || !Object.keys(x.gramm).length) return [...falsch, `„${name}" braucht „gramm" mit mindestens einer Einheit`];
-    for (const k of Object.keys(x)) if (!['gramm', 'kauf'].includes(k)) falsch.push(`„${name}": Feld „${k}" ist unbekannt`);
-    for (const [e, g] of Object.entries(x.gramm)) {
+    if (!istObjekt(x) || (x.gramm === undefined ? !x.kauf : !istObjekt(x.gramm) || !Object.keys(x.gramm).length)) return [...falsch, `„${name}" braucht „kauf" oder „gramm" mit mindestens einer Einheit`];
+    for (const k of Object.keys(x)) if (!['gramm', 'einheit', 'kauf'].includes(k)) falsch.push(`„${name}": Feld „${k}" ist unbekannt`);
+    for (const [e, g] of Object.entries(x.gramm ?? {})) {
       if (!einheiten.includes(e)) falsch.push(`„${name}": Einheit „${e}" ist unbekannt (erlaubt: ${einheiten.join(', ')})`);
       if (!(typeof g === 'number' && Number.isFinite(g) && g > 0)) falsch.push(`„${name}": Gramm je ${e} muss eine Zahl größer 0 sein`);
     }
+    if (x.einheit !== undefined && !(x.einheit === 'g' || x.gramm?.[x.einheit] || (x.gramm?.ml && ['EL', 'TL'].includes(x.einheit)))) falsch.push(`„${name}": für die Einheit „${x.einheit}" fehlt das Gewicht`);
+    if (x.kauf !== undefined && (x.einheit !== undefined || umrechnung[x.kauf]?.kauf)) falsch.push(`„${name}": „kauf" steht ohne „einheit" und nennt die Ware selbst, nicht noch einen Umweg`);
     if (x.kauf !== undefined && !(istText(x.kauf) && /^\p{Lu}/u.test(x.kauf))) falsch.push(`„${name}": „kauf" nennt die Ware, die man kauft, groß geschrieben`);
     return falsch;
   });
@@ -413,7 +391,7 @@ export function pruefeUmrechnung(umrechnung) {
 export function pruefeFormat7(rezepte, umrechnung, auswahl = false) {
   const meldungen = rezepte.flatMap((r) => pruefeRezept7(r, umrechnung));
   const melde = (regel, feld, text) => meldungen.push({ regel, rezept: null, teil: null, schritt: null, feld, text });
-  if (!auswahl) pruefeEinheiten(rezepte, umrechnung, melde);
+  if (!auswahl) for (const text of unvereinbareEinheiten(rezepte, umrechnung)) melde('einheiten', 'zutaten', `${text}. Angleichen oder in ${UMRECHNUNG} eintragen`);
   for (const text of pruefeUmrechnung(umrechnung)) melde('umrechnung', UMRECHNUNG, text);
   return meldungen;
 }

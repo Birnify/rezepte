@@ -115,6 +115,9 @@ writeFileSync(join(dist, 'daten.json'), JSON.stringify({
   rezepte: aktive.map((r) => ({ ...mitFarbe(r), zeiten: rezeptZeiten(r), bausteine: r.bausteine.map((b) => ({ ...mitFarbe(b), schritte: b.schritte.map(mitSpanne) })) })),
   vorrat: ergebnis.vorrat,
   schrittnummern: ergebnis.schrittnummern,
+  umrechnung: ergebnis.umrechnung,
+  abteilungen: ergebnis.abteilungen,
+  alteNamen: ergebnis.alteNamen,
 }));
 
 for (const r of aktive) {

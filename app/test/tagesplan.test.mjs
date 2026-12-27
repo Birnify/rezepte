@@ -74,5 +74,5 @@ test('Einkaufsauftrag: ein Rezept, der Plan, und ab wann gebraucht', () => {
   assert.equal(gebrauchtAb([a, b]), tagMinus(am(3), 3));
   assert.equal(gebrauchtAb([b]), null);
   plan.ausDemPlan('b');
-  assert.equal(einkaufsAuftrag(null).stand, 'a', 'nur ein Gericht: dessen Auswahl');
+  assert.equal(einkaufsAuftrag(null).stand, '*', 'auch bei einem Gericht die Liste des Plans');
 });

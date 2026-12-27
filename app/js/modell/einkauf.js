@@ -1,12 +1,13 @@
-// Was eingekauft werden muss: Zukaufen oder selbst machen, Vorrat, Zusammenfassen, Auswahl.
-import { heute, tagPlus, zutatMenge, mengeText, kurz } from '../helfer.js';
+// Was eingekauft werden muss: Zukaufen oder selbst machen, Vorrat, Zusammenfassen, für welche Gerichte. Was davon schon da ist: gedeckt.js.
+import { heute, tagPlus, mengeText, kurz } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { beugeName } from './beugung.js';
 import { daten, faktor, erledigt } from './rezepte.js';
 import { wartet } from './lebenslauf.js';
+import { angabe, gebeugt, grundMenge, kaufPosten, postenVon, runde } from './posten.js';
 
 // Einkaufsentscheidungen je Liste (Rezept-ID oder '*' für den ganzen Plan). Lesen legt nichts an.
-const eintragFuer = (rid) => (z.einkauf[rid] ||= { zukauf: {}, auswahl: {} });
+export const eintragFuer = (rid) => (z.einkauf[rid] ||= { zukauf: {}, auswahl: {} });
 
 /**
  * Wird dieser Teil gekauft statt selbst gemacht? Voreinstellung: zukaufen, wenn der Baustein `zukaufen` hat.
@@ -30,49 +31,19 @@ export function istVorrat(zutat) {
   return daten.vorrat.some((v) => v.toLowerCase() === n);
 }
 
-const runde = (x) => Math.round(x * 100) / 100;
-const GRUNDEINHEIT = { kg: 'g', l: 'ml' };
-
-/** Schreibweisen je Einheit: zuerst Einzahl, dann Mehrzahl, dann weitere. */
-const EINHEITEN = [
-  ['Zehe', 'Zehen'], ['Zweig', 'Zweige'], ['Stück', 'Stück', 'Stk.', 'Stk'], ['Blatt', 'Blätter'], ['Bund', 'Bund', 'Bd.'],
-  ['Prise', 'Prisen'], ['Scheibe', 'Scheiben'], ['Dose', 'Dosen'], ['Päckchen', 'Päckchen', 'Pck.', 'Pkg.'],
-  ['Glas', 'Gläser'], ['Stange', 'Stangen'], ['Knolle', 'Knollen'], ['Becher', 'Becher'], ['Tasse', 'Tassen']
-];
-/** Jede Schreibweise wird zur Einzahl, damit sich gleiche Einheiten zusammenzählen. */
-const einzahl = (einheit) => EINHEITEN.find((w) => w.some((x) => x.toLowerCase() === einheit.toLowerCase()))?.[0] ?? einheit;
-/** Passend zur Menge: „1 Zehe", „3 Zehen". */
-const gebeugt = (menge, einheit) => (menge > 1 && EINHEITEN.find(([x]) => x === einheit)?.[1]) || einheit;
-
-/** Menge einer Zutat mit Faktor; kg und l werden zu g und ml, damit sich alles addieren lässt. */
-function grundMenge(zutat, f) {
-  const menge = zutatMenge(zutat, f);
-  const einheit = einzahl(zutat.einheit || '');
-  if (menge == null || !Object.hasOwn(GRUNDEINHEIT, einheit)) return { menge, einheit };
-  return { menge: menge * 1000, einheit: GRUNDEINHEIT[einheit] };
-}
-
-/** „Zwiebeln" und „Zwiebel" sind ein Posten: Der Schlüssel „name|einheit" nennt die Einzahl. */
-const postenVon = (name, einheit) => `${beugeName(name, 1, einheit)}|${einheit}`.toLowerCase();
-/** Auch ein Schlüssel, den eine frühere Fassung mit der Mehrzahl gespeichert hat. */
-const alsPosten = (key) => { const i = key.lastIndexOf('|'); return i < 0 ? key : postenVon(key.slice(0, i), key.slice(i + 1)); };
-const alsPostenliste = (auswahl) => {
-  const liste = {};
-  for (const [key, an] of Object.entries(auswahl)) if (alsPosten(key) === key || !Object.hasOwn(auswahl, alsPosten(key))) liste[alsPosten(key)] = an;
-  return liste;
-};
-
-/** Eine Zutat in die passende Zeile zählen und festhalten, woher sie kommt. */
-function nimm(zeilen, zutat, woher, f) {
-  const { menge, einheit } = grundMenge(zutat, f);
-  const key = postenVon(zutat.name, einheit);
+/** Einen Posten in seine Zeile zählen und festhalten, woher er kommt. */
+function zaehle(zeilen, { key, name, einheit, menge, anders = false }, woher) {
   let zeile = zeilen.get(key);
-  if (!zeile) zeilen.set(key, (zeile = { key, name: zutat.name, einheit, menge: null, teile: [] }));
-  if (menge != null) zeile.menge = runde((zeile.menge || 0) + menge);
+  if (!zeile) zeilen.set(key, (zeile = { key, name, einheit, menge: null, anders: false, teile: [] }));
+  zeile.anders ||= anders;
+  if (menge != null) zeile.menge = (zeile.menge || 0) + menge;
   const teil = zeile.teile.find((x) => x.woher === woher);
   if (!teil) zeile.teile.push({ menge, einheit, woher });
-  else if (teil.menge != null && menge != null) teil.menge = runde(teil.menge + menge);
+  else if (menge != null) teil.menge = (teil.menge || 0) + menge;
+  return zeile;
 }
+/** So, wie das Rezept sie nennt. */
+const wieImRezept = (zutat, f) => { const x = grundMenge(zutat, f); return { ...x, name: zutat.name, key: postenVon(zutat.name, x.einheit) }; };
 
 /**
  * Alle Zutaten des Gerichts über alle Teile, in der Reihenfolge des Rezepts: gleiche zusammengezählt, auch Vorrat und Erledigtes.
@@ -80,13 +51,14 @@ function nimm(zeilen, zutat, woher, f) {
  */
 export function alleZutaten(r) {
   const zeilen = new Map();
-  for (const b of r.bausteine) for (const zutat of b.zutaten) nimm(zeilen, zutat, b.name, faktor(r));
-  const liste = [...zeilen.values()].map(beugeZeile);
+  for (const b of r.bausteine) for (const zutat of b.zutaten) zaehle(zeilen, wieImRezept(zutat, faktor(r)), b.name);
+  const liste = [...zeilen.values()].map(({ anders, ...zeile }) => beugeZeile(zeile));
+  const nach = new Map(liste.map((zeile) => [zeile.key, zeile]));
   // Steht dieselbe Zutat mehrmals im Teil (Mehl fürs Kochstück und für den Teig), gilt keine der Angaben für die Summe.
   const angaben = new Map();
   for (const b of r.bausteine) {
     for (const zutat of b.zutaten) {
-      const zeile = zeilen.get(postenVon(zutat.name, grundMenge(zutat, 1).einheit));
+      const zeile = nach.get(wieImRezept(zutat, 1).key);
       if (!angaben.has(zeile)) angaben.set(zeile, new Set());
       angaben.get(zeile).add(zutat.vorbereitung ?? null);
     }
@@ -96,73 +68,49 @@ export function alleZutaten(r) {
 }
 
 /** Ein wartender Teil im Plan ist gekocht: Seine Zutaten sind verbraucht. */
-const schonGemacht = (r, b) => erledigt(r, b) || (z.plan.some((e) => e.rezept === r.id) && wartet(r, b));
+export const schonGemacht = (r, b) => erledigt(r, b) || (z.plan.some((e) => e.rezept === r.id) && wartet(r, b));
 
 function beugeZeile(zeile) {
-  for (const x of [zeile, ...zeile.teile]) x.einheit = gebeugt(x.menge, x.einheit);
+  for (const x of [zeile, ...zeile.teile]) { if (x.menge != null) x.menge = runde(x.menge); x.einheit = gebeugt(x.menge, x.einheit); }
   zeile.name = beugeName(zeile.name, zeile.menge, zeile.einheit);
   return zeile;
 }
 
-/** Einkaufszeilen für ein oder mehrere Rezepte: gleiche Zutaten zusammengefasst, gemachte Bausteine ausgenommen. */
-export function einkaufsListe(rezepte) {
-  const liste = [].concat(rezepte);
-  const mehrere = liste.length > 1;
-  const kaufen = new Map();
-  const vorrat = new Map();
-  for (const r of liste) {
-    const f = faktor(r);
-    for (const b of r.bausteine) {
+/** Was für einen Teil zu kaufen ist, als Posten: seine Zutaten, oder er selbst, wenn er zugekauft wird. `zutat`: wie im Rezept. */
+export function teilPosten(r, b) {
+  const f = faktor(r);
+  if (wirdGekauft(r, b)) return [{ ...kaufPosten(b.zukaufen, f), zutat: b.zukaufen, vorrat: false }];
+  return b.zutaten.map((zutat) => ({ ...kaufPosten(zutat, f), zutat, vorrat: istVorrat(zutat) }));
+}
+
+/**
+ * Der genaue Bedarf dieser Rezepte ohne gemachte Teile: Schlüssel → { key, name, einheit, menge, anders, vorrat, teile }. Mengen sind
+ * nicht gerundet. `vorrat`: Niemand braucht die Ware als etwas, das man eigens kauft.
+ */
+export function bedarfVon(rezepte) {
+  const zeilen = new Map();
+  for (const r of rezepte) for (const b of r.bausteine) {
+    if (schonGemacht(r, b)) continue;
+    for (const posten of teilPosten(r, b)) {
       // Bei mehreren Gerichten steht je Gericht eine Herkunft, sonst je Baustein.
-      const woher = mehrere ? kurz(r) : b.name;
-      if (schonGemacht(r, b)) continue;
-      if (wirdGekauft(r, b)) { nimm(kaufen, b.zukaufen, woher, f); continue; }
-      for (const zutat of b.zutaten) nimm(istVorrat(zutat) ? vorrat : kaufen, zutat, woher, f);
+      const zeile = zaehle(zeilen, posten, rezepte.length > 1 ? kurz(r) : b.name);
+      zeile.vorrat = (zeile.vorrat ?? true) && posten.vorrat;
     }
   }
-  [...kaufen.values(), ...vorrat.values()].forEach(beugeZeile);
-  return { kaufen: [...kaufen.values()], vorrat: [...vorrat.values()] };
+  return zeilen;
 }
 
-/** Zu kaufen ist vorab angehakt, Vorrat vorab abgewählt. */
-export const gewaehlt = (rid, key, ausVorrat) => alsPostenliste(z.einkauf[rid]?.auswahl ?? {})[key] ?? !ausVorrat;
-
-export function setzeAuswahl(rid, key, an) {
-  const eintrag = eintragFuer(rid);
-  eintrag.auswahl = { ...alsPostenliste(eintrag.auswahl), [key]: an };
-  speichern();
-}
-export function leereAuswahl(rid) {
-  if (!z.einkauf[rid]) return;
-  z.einkauf[rid].auswahl = {};
-  speichern();
-}
-/**
- * Der Plan hat sich geändert: Die Auswahl geht von der Liste `von` auf `nach` über (null: es gab keine). Zeilen, die kein
- * Gericht mehr braucht, werden vergessen. Was die Gerichte `neu` brauchen, steht wieder offen da: Abgehakt war nur der alte
- * Bedarf. „Kaufen <Gericht>" nutzt die Liste dieses Gerichts weiter: Sie bleibt beim Übergang auf '*' stehen, und auf dem
- * Rückweg kommt beides zusammen. Widerspricht es sich, bleibt die Zeile angehakt: lieber zu viel auf der Liste als zu wenig.
- */
-export function uebertrageAuswahl(von, nach, rezepte, neu) {
-  const schluessel = (liste) => { const { kaufen, vorrat } = einkaufsListe(liste); return new Set([...kaufen, ...vorrat].map((x) => x.key)); };
-  const gebraucht = schluessel(rezepte);
-  const gewachsen = schluessel(neu);
-  const alle = alsPostenliste(z.einkauf[von]?.auswahl ?? {});
-  if (nach && nach !== von) {
-    for (const [key, an] of Object.entries(alsPostenliste(z.einkauf[nach]?.auswahl ?? {}))) alle[key] = an || !!alle[key];
-  }
-  const auswahl = Object.entries(alle).filter(([key, an]) => gebraucht.has(key) && (an || !gewachsen.has(key)));
-  if (von && von !== nach && nach !== '*') leereAuswahl(von);
-  if (nach) eintragFuer(nach).auswahl = Object.fromEntries(auswahl);
+/** Eine Bedarfszeile, wie sie in der Liste steht: Gezähltes ganz, Einheit und Name passend zur Zahl. */
+export function alsZeile({ key, name, einheit, menge, anders, teile }) {
+  const zahl = angabe(menge, einheit, { anders });
+  return { key, ...zahl, name: beugeName(name, zahl.menge, zahl.einheit), teile: teile.map((x) => ({ ...angabe(x.menge, einheit, { genau: true, anders }), woher: x.woher })) };
 }
 
-/** Alle angehakten Zeilen einer Liste, zuerst „Zu kaufen", dann Vorrat. */
-export const ausgewaehlt = (stand, { kaufen, vorrat }) => [
-  ...kaufen.filter((x) => gewaehlt(stand, x.key, false)),
-  ...vorrat.filter((x) => gewaehlt(stand, x.key, true))
-];
-
-export const anzahlGewaehlt = (rid, zeilen, ausVorrat) => zeilen.filter((x) => gewaehlt(rid, x.key, ausVorrat)).length;
+/** Einkaufszeilen für ein oder mehrere Rezepte, ohne den Stand der Liste: gleiche Waren zusammengefasst, gemachte Bausteine ausgenommen. */
+export function einkaufsListe(rezepte) {
+  const alle = [...bedarfVon([].concat(rezepte)).values()];
+  return { kaufen: alle.filter((x) => !x.vorrat).map(alsZeile), vorrat: alle.filter((x) => x.vorrat).map(alsZeile) };
+}
 
 /** Die Grundnamen der Vorratszeilen, ohne Doppelte: „Salz, Pfeffer". */
 export const vorratsNamen = (zeilen) => [...new Set(zeilen.map((x) => x.name.split(',')[0]))].join(', ');

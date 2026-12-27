@@ -3,6 +3,7 @@
 import { uebernimmDaten } from './js/modell/rezepte.js';
 import { neuLesen, gesperrt, beschaedigt } from './js/modell/stand.js';
 import { wandleAltenStand, gleicheRezepteAb, kochstandMeldung } from './js/modell/umwandlung.js';
+import { ordneEinkauf } from './js/modell/gedeckt.js';
 import { ordneKochstand } from './js/modell/lebenslauf.js';
 import { ordnePausen } from './js/modell/kochfolge.js';
 import { stelleAlteStill } from './js/modell/timer.js';
@@ -81,7 +82,7 @@ async function starte() {
   }
   // Erst jetzt: Ein Stand im alten Format braucht die Rezepte. Bis hierher hat ihn nichts angefasst.
   wandleAltenStand();
-  if (!gesperrt()) sicher(() => { gleicheRezepteAb(); ordneKochstand(); stelleAlteStill(); ordnePausen(); }, { still: true });
+  if (!gesperrt()) sicher(() => { ordneEinkauf(); gleicheRezepteAb(); ordneKochstand(); stelleAlteStill(); ordnePausen(); }, { still: true });
   if (gesperrt()) { appStart.zeige('sperre'); return; }
   const [, , , unbekannt] = finde(location.hash);
   if (unbekannt && await sucheUnbekanntesRezept() === 'spaeter') statt = 'Dieses Rezept ist noch nicht geladen. Bitte später noch einmal öffnen.';

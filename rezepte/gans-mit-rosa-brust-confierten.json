@@ -54,8 +54,7 @@
         {
           "menge": 1,
           "einheit": null,
-          "name": "Gans",
-          "vorbereitung": "4,5–5 kg, mit Hals und Innereien",
+          "name": "Gans, 4,5–5 kg, mit Hals und Innereien",
           "skalierung": "ganz"
         },
         {
@@ -232,7 +231,7 @@
         {
           "menge": 300,
           "einheit": "ml",
-          "name": "Rotwein",
+          "name": "Rotwein, trocken",
           "vorbereitung": "kräftig"
         },
         {

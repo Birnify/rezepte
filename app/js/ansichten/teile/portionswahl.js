@@ -11,9 +11,9 @@ import { pfeil } from '../../ui/bausteine.js';
 const knopf = (aktion, richtung, n, geht) => `<button type="button" class="rund" data-aktion="${aktion}" data-key="${richtung}"`
   + ` aria-label="Eine Portion ${richtung < 0 ? 'weniger' : 'mehr'}, jetzt ${portionenText(n)}"${geht ? '' : ' aria-disabled="true"'}>${richtung < 0 ? '−' : '+'}</button>`;
 
-/** `wahl`: siehe `portionenWahl` und `menuePortionen`; stehen die Gerichte eines Menüs verschieden, sind alle Zahlen zu sehen: „6 · 4“. Die Aktion bekommt in `data-key` -1 oder 1. */
+/** `wahl`: siehe `portionenWahl` und `menuePortionen`; stehen die Gerichte eines Menüs verschieden, sind alle Zahlen unter der Beschriftung zu sehen: „6 · 4“. Die Aktion bekommt in `data-key` -1 oder 1. */
 export const portionenRegler = ({ zahl: n, zahlen, weniger, mehr, saetze }, aktion, name = 'Portionen') => `<div class="portionen" role="group" aria-label="${name}">
-      <span class="zeile-text">${name}</span>${knopf(aktion, -1, n ?? zahlen[0], weniger != null)}<b>${n == null ? zahlen.map((x) => zahl(x)).join(' · ') : zahl(n)}</b>${knopf(aktion, 1, n ?? zahlen[0], mehr != null)}</div>
+      <span class="zeile-text">${name}${n == null ? `<b class="zahlenreihe">${zahlen.map((x) => zahl(x)).join(' · ')}</b>` : ''}</span>${knopf(aktion, -1, n ?? zahlen[0], weniger != null)}${n == null ? '' : `<b>${zahl(n)}</b>`}${knopf(aktion, 1, n ?? zahlen[0], mehr != null)}</div>
       ${saetze.length ? `<p class="ansatzsatz">${saetze.map(esc).join('<br>')}</p>` : ''}`;
 
 /** Auf der Teilseite wird die Zahl nur gezeigt; geändert wird sie im Rezept. */

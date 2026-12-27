@@ -14,7 +14,7 @@ localStorage.removeItem = (k) => { delete speicher[k]; };
 globalThis.window = { addEventListener() {} };
 
 const rezept = (id) => ({ id, titel: id, portionen: 2, bausteine: [
-  { id: 'a', name: 'A', zutaten: [], schritte: mitIds([{ text: 'a1' }, { text: 'a2', timer: 30, frei: true }, { text: 'a3' }]) },
+  { id: 'a', name: 'A', zutaten: [{ name: 'Salz', menge: 5, einheit: 'g' }, { name: 'Lauch', menge: 200, einheit: 'g' }], schritte: mitIds([{ text: 'a1' }, { text: 'a2', timer: 30, frei: true }, { text: 'a3' }]) },
   { id: 'b', name: 'B', zutaten: [], schritte: mitIds([{ text: 'b1' }, { text: 'b2' }]) }
 ] });
 const IDS = ['r', 'eins', 'zwei', ...Array.from({ length: 40 }, (_, i) => `gericht-mit-einem-langen-namen-${(i * 7919).toString(36)}-${i}`)];
@@ -29,7 +29,7 @@ async function geraet(bleibt = false) {
     stand: await m('modell/stand.js'), plan: await m('modell/plan.js'), folge: await m('modell/kochfolge.js'), sicherung: await m('modell/sicherung.js'),
     uebergabe: await m('modell/uebergabe.js'), abschluss: await m('modell/abschluss.js'), kochen: await m('modell/kochen.js'),
     timer: await m('modell/timer.js'), lebenslauf: await m('modell/lebenslauf.js'), laeuft: await m('modell/laeuftgerade.js'), zeile: await m('modell/unterezeile.js'),
-    fassung: await m('modell/fassung.js'), einkauf: await m('modell/einkauf.js')
+    fassung: await m('modell/fassung.js'), einkauf: await m('modell/gedeckt.js')
   };
   const { daten } = await m('modell/rezepte.js');
   Object.assign(daten, { stand: '2026-12-26T08:00:00.000Z', rezepte: IDS.map(rezept), schrittnummern: { r: ['a/s01'] } });
@@ -46,7 +46,7 @@ async function vollesGeraet() {
   f.plan.setzeTermin(['eins'], '2099-01-02', '18:30');
   Object.assign(f.stand.z, {
     portionen: { r: 4, zwei: 9 }, erledigt: { eins: { a: true } }, bereit: { r: { 'a:0': true, 'a:1': true, 'a:3': true, 'geraet:Topf': true } },
-    einkauf: { '*': { zukauf: {}, auswahl: { salz: false, 'öl': true } }, r: { zukauf: { b: true }, auswahl: {} } },
+    einkauf: { '*': { zukauf: {}, auswahl: {}, gedeckt: { 'salz|g': { habe: 10 }, 'lauch|g': { habe: 50, wagen: 100 } } }, r: { zukauf: { b: true }, auswahl: {} } },
     eigenes: { stern: 5, notiz: 'geheim' }
   });
   f.folge.weiter(f.r, f.r.bausteine, T); // a1 getan
@@ -124,7 +124,7 @@ test('Längenstufen: erst fallen die Bereit-Haken, dann die im Einkauf, dann der
   f.stand.z.bereit.r = viele(200);
   let l = await links(f);
   assert.deepEqual([l.code.ohne, l.link.ohne], [['bereit'], []]);
-  f.stand.z.einkauf['*'].auswahl = viele(200);
+  f.stand.z.einkauf['*'].gedeckt = Object.fromEntries(Object.keys(viele(200)).map((k) => [k, { habe: 1 }]));
   l = await links(f);
   assert.deepEqual([l.code.ohne, l.link.ohne], [['bereit', 'auswahl'], []]);
   assert.ok(l.code.url.length <= CODE_HOECHSTENS && l.link.url.length <= LINK_HOECHSTENS);
@@ -297,18 +297,19 @@ test('Das Paket sagt, was wegen der Länge fehlt; auf dem Ziel bleibt es bei Ger
   const b = await geraet();
   b.plan.inDenPlan('r');
   b.plan.inDenPlan('zwei');
-  Object.assign(b.stand.z, { bereit: { r: { 'b:0': true }, zwei: { 'a:0': true } }, einkauf: { '*': { zukauf: {}, auswahl: { 'mehl|g': false } }, r: { zukauf: {}, auswahl: { 'ei|': false } } } });
+  Object.assign(b.stand.z, { bereit: { r: { 'b:0': true }, zwei: { 'a:0': true } }, einkauf: { '*': { zukauf: {}, auswahl: { 'mehl|g': false } } } });
   for (const r of b.daten.rezepte) r.bausteine[0].zutaten = [{ name: 'Mehl', menge: 1, einheit: 'g' }];
   b.stand.speichern();
   const gelesen = await b.uebergabe.liesPaket(ohneBeides, entpacke, T);
   assert.deepEqual([gelesen.ohne, (await b.uebergabe.liesPaket(voll, entpacke, T)).ohne], [['bereit', 'auswahl'], []]);
   const { rueckgaengig } = b.uebergabe.uebernimm(gelesen, T);
   assert.deepEqual(b.stand.z.bereit, { r: { 'b:0': true } });
-  assert.deepEqual(b.stand.z.einkauf.r, { zukauf: { b: true }, auswahl: { 'ei|': false } }, 'die Wahl „zukaufen" kommt trotzdem an');
-  assert.ok('*' in b.stand.z.einkauf);
+  assert.deepEqual(b.stand.z.einkauf.r, { zukauf: { b: true }, auswahl: {} }, 'die Wahl „zukaufen" kommt trotzdem an');
+  assert.deepEqual(b.stand.z.einkauf['*'].gedeckt, { 'mehl|g': { habe: 1 } }, 'was hier da ist, bleibt; das Paket verdoppelt die Portionen, das zweite Gramm ist offen');
   assert.equal(rueckgaengig(), 'zurueck');
   b.uebergabe.uebernimm(await b.uebergabe.liesPaket(voll, entpacke, T), T);
-  assert.deepEqual([Object.keys(b.stand.z.bereit.r).length, b.stand.z.einkauf['*'].auswahl], [4, { salz: false, 'öl': true }]);
+  assert.equal(Object.keys(b.stand.z.bereit.r).length, 4);
+  assert.ok(!('mehl|g' in (b.stand.z.einkauf['*']?.gedeckt ?? {})), 'bringt das Paket Haken mit, gelten seine');
 });
 
 test('Plan-Haken des Ziels überstehen einen Link ohne Haken, auch wenn der Plan kleiner oder größer wird', async () => {
@@ -321,9 +322,9 @@ test('Plan-Haken des Ziels überstehen einen Link ohne Haken, auch wenn der Plan
     const b = await geraet();
     b.daten.rezepte[0].bausteine[0].zutaten = mehl;
     hier.forEach((id) => b.plan.inDenPlan(id));
-    b.einkauf.setzeAuswahl(b.plan.planSchluessel(), 'mehl|g', false);
+    b.einkauf.setzeAuswahl('*', 'mehl|g', false);
     b.uebergabe.uebernimm(await lies(b, url), T);
-    assert.equal(b.einkauf.gewaehlt(b.plan.planSchluessel(), 'mehl|g', false), false, `${hier} → ${dort}`);
+    assert.equal(b.einkauf.gewaehlt('*', 'mehl|g', false), false, `${hier} → ${dort}`);
   }
 });
 

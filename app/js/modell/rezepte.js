@@ -2,12 +2,16 @@
 import { anzahl } from '../helfer.js';
 import { z, speichern } from './stand.js';
 
-/** `schrittnummern`: die eingefrorene Tabelle für alte Kochstände, siehe umwandlung.js. */
-export const daten = { stand: null, rezepte: [], vorrat: [], schrittnummern: {} };
+/**
+ * `schrittnummern`: die eingefrorene Tabelle für alte Kochstände, siehe umwandlung.js. `umrechnung`: siehe posten.js. `abteilungen`:
+ * { Abteilung: [Waren] } in der Reihenfolge des Ladens. `alteNamen`: wie eine umbenannte Zutat hieß, siehe gedeckt.js.
+ */
+export const daten = { stand: null, rezepte: [], vorrat: [], schrittnummern: {}, umrechnung: {}, abteilungen: {}, alteNamen: {} };
 /** Den Inhalt von `daten.json` übernehmen. Ohne die Tabelle stammt er aus einer Fassung vor den Schritt-IDs und passt nicht. */
-export function uebernimmDaten({ stand, rezepte, vorrat, schrittnummern }) {
+export function uebernimmDaten({ stand, rezepte, vorrat, schrittnummern, umrechnung, abteilungen, alteNamen }) {
   if (!Object.keys(schrittnummern || {}).length) throw new Error('daten.json ist älter als die App: Die Schrittnummern fehlen.');
-  Object.assign(daten, { stand, rezepte: rezepte || [], vorrat: vorrat || [], schrittnummern });
+  Object.assign(daten, { stand, rezepte: rezepte || [], vorrat: vorrat || [], schrittnummern,
+    umrechnung: umrechnung || {}, abteilungen: abteilungen || {}, alteNamen: alteNamen || {} });
 }
 export const rezept = (id) => daten.rezepte.find((r) => r.id === id);
 export const baustein = (r, id) => r?.bausteine.find((b) => b.id === id);

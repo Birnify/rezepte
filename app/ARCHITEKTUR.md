@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), einkauf, plan, tagesplan, tagesrechnung, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
+js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, gedeckt, plan, tagesplan, tagesrechnung, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -148,12 +148,20 @@ Rezept zum Suchwort passt. Die Übersicht hält die Auswahl flüchtig, der Reite
 tauscht nur den Inhalt (`zeige`): Die Zeile mit `role="status"` muss dasselbe Element bleiben, sonst wird sie nicht vorgelesen.
 Die Zeit ist `zeiten.amTag`. Merkmale filtern über `r.merkmale`; Regeln und Wortliste für „vegetarisch" stehen in `werkzeug/merkmale.mjs`.
 
-## Einkaufsauswahl
+## Einkauf
 
-Die Haken der Plan-Liste stehen in `z.einkauf` unter `planSchluessel()`: bei einem Gericht unter dessen ID, sonst unter `*`.
-Ändert sich der Plan (`mitAuswahl` in `plan.js`), nimmt `uebertrageAuswahl()` sie mit: Was keiner mehr braucht, wird vergessen; was
-ein Gericht braucht, das neu in die Einkaufsliste kommt, steht wieder offen da. Die Liste des einzelnen Gerichts bleibt daneben stehen,
-„Kaufen <Gericht>" zeigt sie. „Rückgängig" am Termin nimmt auch das zurück (`mitRuecknahme`).
+- **Kaufeinheit** (`modell/posten.js`, rein): Aus einer Zutat wird ein Posten `name|einheit` in der Einheit, in der man die Ware kauft
+  („36 g Eigelb" → 2 Eier). Regeln und Gewichte stehen in `daten/umrechnung.json`. Gerundet wird nur für die Anzeige (`angabe`).
+- **Bedarf** (`modell/einkauf.js`): `bedarfVon(rezepte)` zählt genau; `einkaufsListe` macht daraus Zeilen ohne Stand.
+- **Was schon da ist** (`modell/gedeckt.js`): „habe ich" und „im Wagen" als Mengen je Posten; offen ist der Rest. Alle Gerichte im Plan
+  teilen sich die Liste `*`, auch „Kaufen <Gericht>" zeigt sie. Nur ein Rezept außerhalb des Plans hat eine eigene, sie verfällt nach 7 Tagen.
+  Die Ansicht liest `einkaufsBild(liste)`, geändert wird mit `setzeAuswahl` und `setzeImWagen`; `offeneZeilen` geht an die Dienste.
+- **Ordnen:** `ordneEinkauf()` läuft vor jedem `speichern()` (`vorJedemSpeichern` in `stand.js`). Wer den Bedarf ändert (Plan, Portionen,
+  Haken, Zukauf), muss deshalb nichts übertragen. Lesen rechnet dasselbe aus und ändert nichts.
+- **Alte Haken:** `auswahl` ist nur noch der Eingang für Haken einer Fassung vor Stufe 11. `daten/zutatennamen-v1.json` nennt, wie damals
+  umbenannte Zutaten hießen; die Datei ist eingefroren.
+- **Daten:** `werkzeug/waren.mjs` prüft: Einheiten umrechenbar (Fehler); gleiches Hauptwort, Abteilung, Vorrat (Warnung). Eine neue Zutat
+  braucht eine Abteilung in `daten/abteilungen.json`; deren Reihenfolge ist die des Ladens.
 
 ## Fassung und Service Worker
 

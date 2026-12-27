@@ -5,7 +5,8 @@
 //   f Format des Stands   v Zeitpunkt (ms); alle Zeiten im Stand stehen als Abstand dazu
 //   p { Rezept: Portionen }           g Plan: [{ r, d, z, t, a, e }]      e { Rezept: [erledigte Teile] }
 //   z { Liste: { Teil: zukaufen } }   a { Liste: [[angehakt], [abgehakt]] }   b { Rezept: { Teil: '0-3,5', '': [andere] } }
-//   k { Vorgang: Felder nach VORGANG }  t Timer: [{ i, v, e, d, s }]   o was wegen der Länge fehlt: 'b' und 'a'
+//   h { Liste: { Posten: [habe ich, im Wagen, auf der Liste] } }   was vom Einkauf da ist (gedeckt.js), ohne die Nullen am Ende
+//   k { Vorgang: Felder nach VORGANG }  t Timer: [{ i, v, e, d, s }]   o was wegen der Länge fehlt: 'b' und 'a' (a und h)
 // Leeres fehlt. Was hier keinen kurzen Namen hat, steht mit „_" davor unter seinem vollen. Der Empfänger nimmt davon, was seine
 // Prüfung (pruefung.js) kennt; alles andere lässt er fallen.
 //
@@ -14,7 +15,7 @@
 import { z, FORM } from './stand.js';
 import { gerichtAus, gerichteIn, ausKey } from './vorgang.js';
 import { hatBegonnen } from './lebenslauf.js';
-import { merkeAuswahl, planSchluessel } from './plan.js';
+import { geordneterEinkauf, PLAN_LISTE } from './gedeckt.js';
 import { pruefeStand, quittiereAbgelaufene, tauscheAus } from './sicherung.js';
 import { GRENZEN } from './pruefung.js';
 
@@ -165,6 +166,15 @@ const bereitLang = ({ '': sonst, ...teile }, nimm) => alsHaken([
   ...Object.entries(teile).flatMap(([teil, nummern]) => ausLaeufen(nummern, nimm).map((n) => `${teil}:${n}`)), ...(sonst ?? [])
 ]);
 
+/** { habe: 150, wagen: true } ↔ [150, true] */
+const GEDECKT = ['habe', 'wagen', 'will'];
+function gedecktKurz(s) {
+  const werte = GEDECKT.map((feld) => s[feld] || 0);
+  while (!werte.at(-1) && werte.length) werte.pop();
+  return werte;
+}
+const gedecktLang = (werte) => Object.fromEntries(GEDECKT.map((feld, i) => [feld, werte[i]]).filter(([, x]) => x));
+
 // ---------- Paket schreiben ----------
 
 /** Die Gerichte, um die es in einem Stand geht: im Plan, im Kochen oder mit einem Timer. */
@@ -179,7 +189,10 @@ export function alsPaketText(ohne = [], vom = Date.now()) {
   const nur = (feld, ...dazu) => Object.fromEntries(Object.entries(z[feld]).filter(([rid]) => dabei.has(rid) || dazu.includes(rid)));
   const einkauf = nur('einkauf', '*');
   const haken = {
-    auswahl: jeEintrag(einkauf, ({ auswahl }) => (leer(auswahl) ? null : [angehakt(auswahl), angehakt(auswahl, false)])),
+    auswahl: ohneLeere({
+      a: jeEintrag(einkauf, ({ auswahl }) => (leer(auswahl) ? null : [angehakt(auswahl), angehakt(auswahl, false)])),
+      h: jeEintrag(einkauf, ({ gedeckt }) => jeEintrag(gedeckt, gedecktKurz))
+    }),
     bereit: jeEintrag(nur('bereit'), bereitKurz)
   };
   const fehlt = ohne.filter((was) => !leer(haken[was]));
@@ -191,7 +204,7 @@ export function alsPaketText(ohne = [], vom = Date.now()) {
       g: z.plan.map((e) => kurzNach(PLAN)({ ...e, tage: leer(e.tage) ? undefined : e.tage })),
       e: jeEintrag(nur('erledigt'), (teile) => angehakt(teile)),
       z: jeEintrag(einkauf, ({ zukauf }) => zukauf),
-      a: ohne.includes('auswahl') ? null : haken.auswahl,
+      ...(ohne.includes('auswahl') ? {} : haken.auswahl),
       b: ohne.includes('bereit') ? null : haken.bereit,
       o: fehlt.map((was) => WEGGELASSEN[was]),
       k: jeEintrag(kochen, (s, id) => vorgangKurz(s, id, vom)),
@@ -226,9 +239,10 @@ export const codeVeraltet = (gezeigt, von, stand, jetzt = Date.now()) => !gezeig
 function alsStand(p) {
   const { v: vom } = p;
   const nimm = vorrat();
-  const einkauf = Object.fromEntries(Object.keys({ ...p.z, ...p.a }).map((liste) => {
+  const einkauf = Object.fromEntries(Object.keys({ ...p.z, ...p.a, ...p.h }).map((liste) => {
     const [an, ab] = p.a?.[liste] ?? [];
-    return [liste, { zukauf: p.z?.[liste] ?? {}, auswahl: { ...alsHaken(an), ...alsHaken(ab, false) } }];
+    const gedeckt = jeEintrag(p.h?.[liste], gedecktLang);
+    return [liste, { zukauf: p.z?.[liste] ?? {}, auswahl: { ...alsHaken(an), ...alsHaken(ab, false) }, ...(!leer(gedeckt) && { gedeckt }) }];
   }));
   return {
     portionen: p.p ?? {},
@@ -278,17 +292,17 @@ function vereint(neu, ohne) {
   const kommt = betroffen(neu);
   const geht = betroffen(hier);
   const uebrig = (feld) => Object.fromEntries(Object.entries(hier[feld]).filter(([rid]) => rid !== '*' && !kommt.has(rid)));
+  const eigener = geordneterEinkauf();
   const einkauf = uebrig('einkauf');
-  for (const rid of Object.keys(einkauf)) if (geht.has(rid)) einkauf[rid].auswahl = {};
+  for (const rid of Object.keys(einkauf)) if (geht.has(rid)) einkauf[rid] = { zukauf: einkauf[rid].zukauf, auswahl: {} };
   const hierGeplant = new Set(hier.plan.map((e) => e.rezept));
   const beide = [...kommt].filter((rid) => geht.has(rid));
   const eigene = (feld, namen) => Object.fromEntries(namen.filter((k) => hier[feld][k]).map((k) => [k, hier[feld][k]]));
   const { plan, erledigt, kochen, timer } = neu;
   Object.assign(einkauf, neu.einkauf);
-  // Die Liste des Plans ('*') passt `uebernimm` danach an den neuen Plan an.
-  for (const [k, { auswahl }] of Object.entries(eigene('einkauf', [...beide, '*']))) {
-    if (leer(einkauf[k]?.auswahl)) einkauf[k] = { zukauf: {}, ...einkauf[k], auswahl };
-  }
+  // Bringt das Paket nichts mit, bleibt, was hier schon da ist; `tauscheAus` passt es an den neuen Plan an.
+  const bringtMit = Object.values(neu.einkauf).some((e) => !leer(e.auswahl) || !leer(e.gedeckt));
+  if (!bringtMit && eigener[PLAN_LISTE]) einkauf[PLAN_LISTE] = structuredClone(eigener[PLAN_LISTE]);
   return {
     ...hier, plan, erledigt, kochen, timer, einkauf,
     bereit: ohne.includes('bereit') ? eigene('bereit', beide) : neu.bereit,
@@ -302,6 +316,5 @@ function vereint(neu, ohne) {
 export function uebernimm({ stand, frisch, ohne = [] }, jetzt = Date.now()) {
   const neu = vereint(structuredClone(stand), ohne);
   if (!frisch) quittiereAbgelaufene(neu, jetzt);
-  const nimmMit = merkeAuswahl();
-  return tauscheAus(neu, jetzt, () => { if (leer(stand.einkauf[planSchluessel()]?.auswahl)) nimmMit(); });
+  return tauscheAus(neu, jetzt);
 }

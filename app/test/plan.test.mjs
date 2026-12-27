@@ -8,7 +8,7 @@ speicher['rezepte.zustand'] = JSON.stringify({ termin: { rezept: 'a', datum: '20
 const { z, speichern } = await import('../js/modell/stand.js');
 const r = await import('../js/modell/rezepte.js');
 const m = await import('../js/modell/plan.js');
-const { setzeAuswahl, gewaehlt } = await import('../js/modell/einkauf.js');
+const { setzeAuswahl, gewaehlt } = await import('../js/modell/gedeckt.js');
 const { einkaufsAuftrag } = await import('../js/modell/einkaufsauftrag.js');
 const { heute, tagMinus, tagPlus, tagDatum, tagKnapp, wochentag } = await import('../js/helfer.js');
 
@@ -131,26 +131,27 @@ test('Zutaten-Auswahl des Plans: Abgehaktes bleibt; offen wird, was das neue Ger
   r.daten.rezepte = [mit('p', 'Mehl', 'Zwiebeln'), mit('q', 'Zwiebeln', 'Lauch'), mit('s', 'Reis')];
   z.plan = [];
   z.einkauf = {};
-  const auswahl = () => z.einkauf[einkaufsAuftrag().stand].auswahl;
+  // Was da ist, je Posten; `wagen` kommt hier nicht vor.
+  const auswahl = () => Object.fromEntries(Object.entries(z.einkauf['*']?.gedeckt ?? {}).map(([key, { habe }]) => [key, habe]));
   m.inDenPlan('p');
   setzeAuswahl(einkaufsAuftrag().stand, 'mehl|g', false);
   setzeAuswahl(einkaufsAuftrag().stand, 'zwiebeln|g', false);
   m.inDenPlan('s');
-  assert.deepEqual(auswahl(), { 'mehl|g': false, 'zwiebeln|g': false }, 'auch vom einen Gericht zur Liste für zwei');
+  assert.deepEqual(auswahl(), { 'mehl|g': 100, 'zwiebeln|g': 100 }, 'auch vom einen Gericht zur Liste für zwei');
   m.waehleFuerEinkauf('p', false);
   m.waehleFuerEinkauf('p', true);
-  assert.deepEqual(auswahl(), { 'mehl|g': false, 'zwiebeln|g': false }, 'der Haken am Gericht ändert nur die Anzeige');
+  assert.deepEqual(auswahl(), { 'mehl|g': 100, 'zwiebeln|g': 100 }, 'der Haken am Gericht ändert nur die Anzeige');
   m.inDenPlan('q');
-  assert.deepEqual(auswahl(), { 'mehl|g': false }, 'mehr Zwiebeln: Die Zeile ist wieder offen');
+  assert.deepEqual(auswahl(), { 'mehl|g': 100, 'zwiebeln|g': 100 }, 'was da ist, bleibt da');
+  assert.equal(offen(null, 'zwiebeln|g'), true, 'mehr Zwiebeln: Der Rest ist offen');
   setzeAuswahl('*', 'lauch|g', false);
   const weg = m.ausDemPlan('p');
-  assert.deepEqual(auswahl(), { 'lauch|g': false }, 'Mehl braucht keiner mehr');
+  assert.deepEqual(auswahl(), { 'zwiebeln|g': 100, 'lauch|g': 100 }, 'Mehl braucht keiner mehr; die Zwiebeln reichen jetzt');
   assert.equal(weg.rueckgaengig(), true);
-  assert.deepEqual(auswahl(), { 'mehl|g': false, 'lauch|g': false });
+  assert.deepEqual(auswahl(), { 'mehl|g': 100, 'zwiebeln|g': 100, 'lauch|g': 100 });
   m.ausDemPlan('p');
   m.ausDemPlan('s');
-  assert.equal(einkaufsAuftrag().stand, 'q');
-  assert.deepEqual(auswahl(), { 'lauch|g': false }, 'auch von zwei Gerichten zurück zu einem');
+  assert.deepEqual(auswahl(), { 'zwiebeln|g': 100, 'lauch|g': 100 }, 'auch von zwei Gerichten zurück zu einem');
   m.ausDemPlan('q');
   m.inDenPlan('q');
   assert.deepEqual(auswahl(), {}, 'ein neuer Durchgang beginnt leer');
@@ -211,7 +212,7 @@ test('„Kaufen <Gericht>" behält die Abwahl, wenn ein zweites Gericht kommt un
     m.inDenPlan('q');
     setzeAuswahl('*', 'mehl|g', true);
     m.ausDemPlan('q');
-    assert.equal(offen('p', 'mehl|g'), true, 'im Zweifel auf der Liste');
+    assert.equal(offen('p', 'mehl|g'), true, 'beide Seiten zeigen dieselbe Liste');
   });
 });
 

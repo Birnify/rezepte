@@ -2,7 +2,7 @@
 //
 // `zuGross` steht vorn und lehnt ab, was kein Gerät je hätte, bevor etwas damit rechnet. `bereinigt` geht danach jedes Feld
 // durch, das die App kennt: Unbekannte Felder an Einträgen fallen weg, ein falsch gebauter Eintrag kostet nur sich selbst. Neue
-// Felder an Plan, Timer, Vorgang oder `vonMir` gehören auch hierher, sonst kommen sie auf keinem anderen Gerät an. Unbekannte oberste
+// Felder an Plan, Timer, Vorgang, Einkauf oder `vonMir` gehören auch hierher, sonst kommen sie auf keinem anderen Gerät an. Unbekannte oberste
 // Felder bleiben unberührt; was mit ihnen geschieht, entscheidet der Aufrufer.
 import { istAdresse } from '../adressen.js';
 import { NOTIZ_HOECHSTENS } from '../helfer.js';
@@ -22,6 +22,7 @@ export const GRENZEN = {
   plan: 200, kochen: 100, timer: 200,
   schritte: 500, // Schritte oder Teile in einer Liste eines Vorgangs
   portionen: 1000,
+  menge: 1e6, // Gramm oder Milliliter einer Ware
   minuten: 100 * 24 * 60
 };
 const ZEITEN = [Date.UTC(2000, 0), Date.UTC(2100, 0)];
@@ -59,6 +60,8 @@ const janein = (x) => (typeof x === 'boolean' ? x : undefined);
 const zeitpunkt = zahl(...ZEITEN);
 const verweis = (x) => (istAdresse(x) && x.length <= GRENZEN.verweis ? x : undefined);
 const portion = (x) => (zahl(0, GRENZEN.portionen)(x) || undefined);
+/** Eine gedeckte Menge, oder true bei einer Zutat ohne Menge. */
+const vorhanden = (x) => (x === true ? x : zahl(0, GRENZEN.menge)(x));
 const tag = (x) => {
   const [, j, m, t] = (typeof x === 'string' && /^(20\d\d)-(\d\d)-(\d\d)$/.exec(x)) || [];
   return j && new Date(Date.UTC(j, m - 1, t)).toISOString().startsWith(x) ? x : undefined;
@@ -122,6 +125,10 @@ const vonMir = objekt({
   sterne: angabe(ganz(1, 5)), notiz: angabe((x) => (typeof x === 'string' && x.length <= NOTIZ_HOECHSTENS ? x : undefined)), gekocht: kochtage
 });
 
+/** Der Einkauf je Liste (gedeckt.js); `zukauf` und `auswahl` sind immer da. */
+const gedeckt = jeName(objekt({ habe: vorhanden, wagen: vorhanden, will: janein }));
+const einkaufsStand = objekt({ zukauf: jeName(janein), auswahl: jeName(janein), gedeckt, gekocht: jeName(gedeckt), um: zeitpunkt });
+
 /** Die Einträge, die sich brauchen lassen, je Kennung (`feld`) einer. */
 const einmal = (eintraege, feld) => eintraege.filter((e, i) => e && eintraege.findIndex((x) => x?.[feld] === e[feld]) === i);
 
@@ -142,7 +149,7 @@ export function bereinigt(stand) {
       portionen: jeName(portion)(stand.portionen),
       erledigt: jeName(jeName(janein))(stand.erledigt),
       bereit: jeName(jeName(janein))(stand.bereit),
-      einkauf: jeName((x) => (istObjekt(x) ? { zukauf: {}, auswahl: {}, ...objekt({ zukauf: jeName(janein), auswahl: jeName(janein) })(x) } : undefined))(stand.einkauf),
+      einkauf: jeName((x) => (istObjekt(x) ? { zukauf: {}, auswahl: {}, ...einkaufsStand(x) } : undefined))(stand.einkauf),
       kochen,
       timer,
       vonMir: jeName(vonMir)(stand.vonMir ?? {}),

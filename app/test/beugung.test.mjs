@@ -8,7 +8,7 @@ const { MEHRZAHL, GLEICH, beugeName, zutatAngabe } = await import('../js/modell/
 const { daten, faktor, setzePortionen } = await import('../js/modell/rezepte.js');
 const { z } = await import('../js/modell/stand.js');
 const { zutatenImSchritt } = await import('../js/modell/schrittzutaten.js');
-const e = await import('../js/modell/einkauf.js');
+const e = { ...await import('../js/modell/einkauf.js'), ...await import('../js/modell/gedeckt.js') };
 
 const ORDNER = new URL('../../rezepte/', import.meta.url);
 const alle = readdirSync(ORDNER).map((d) => JSON.parse(readFileSync(new URL(d, ORDNER), 'utf8')));
@@ -72,7 +72,8 @@ test('Einkauf: Einzahl und Mehrzahl derselben Zutat sind ein Posten, auch mit de
   z.einkauf = { q: { zukauf: {}, auswahl: { 'zwiebeln|': false } } };
   assert.equal(e.gewaehlt('q', 'zwiebel|', false), false);
   e.setzeAuswahl('q', 'zwiebel|', true);
-  assert.deepEqual(z.einkauf.q.auswahl, { 'zwiebel|': true });
+  assert.equal(e.gewaehlt('q', 'zwiebeln|', false), true);
+  assert.deepEqual(z.einkauf.q.auswahl, {}, 'der Haken von damals ist übernommen');
 });
 
 test('„Eimasse" nennt die Eier darin, mit ihrer Menge', () => {

@@ -4,10 +4,8 @@ import { adresse } from '../adressen.js';
 import { esc, tagKurz, tagDatum, mengeText, gerichte, portionenText, kurz } from '../helfer.js';
 import { rezept, portionen, andereZahl } from '../modell/rezepte.js';
 import { planEintrag, terminFuer, waehleFuerEinkauf } from '../modell/plan.js';
-import {
-  einkaufsListe, gewaehlt, ausgewaehlt, einkaufsWahl, erstSpaeter, wirdGekauft, setzeZukauf, setzeAuswahl, zukaufbare,
-  anzahlGewaehlt, vorratsNamen, herkunftText
-} from '../modell/einkauf.js';
+import { einkaufsWahl, erstSpaeter, wirdGekauft, setzeZukauf, zukaufbare, vorratsNamen, herkunftText } from '../modell/einkauf.js';
+import { einkaufsBild, istOffen, offeneZeilen, setzeAuswahl } from '../modell/gedeckt.js';
 import { einkaufsAuftrag, gebrauchtAb } from '../modell/einkaufsauftrag.js';
 import { EINKAUFSDIENSTE } from '../dienste/einkaufsdienste.js';
 import { punkt, foto, pfeil, hakenZeile, fotoHakenZeile, bogen, LEERER_PLAN } from '../ui/bausteine.js';
@@ -62,20 +60,22 @@ function zukaufKarte({ r, b }, einzeln) {
           <div class="umschalter" role="group" aria-label="${esc(b.name)}">${knoepfe.join('')}</div></div>`;
 }
 
-const zutat = (stand, x, ausVorrat) => hakenZeile({
-  aktion: 'waehlen', key: `${ausVorrat ? 'v' : 'k'}:${x.key}`, an: gewaehlt(stand, x.key, ausVorrat),
-  name: x.name, unter: herkunftText(x), rechts: mengeText(x.menge, x.einheit)
+const mengeVon = ({ menge, einheit }) => mengeText(menge, einheit);
+/** Ist ein Teil schon da, zählt der Rest: rechts, was noch fehlt. */
+const zutat = (x) => hakenZeile({
+  aktion: 'waehlen', key: x.key, an: istOffen(x),
+  name: x.name, unter: x.zustand === 'rest' ? `noch ${mengeVon(x.fehlt)}, ${mengeVon(x.hast)} hast du` : herkunftText(x), rechts: mengeVon(x.fehlt ?? x)
 });
 
-function kaufKarte(stand, kaufen) {
-  const n = anzahlGewaehlt(stand, kaufen, false);
+function kaufKarte(kaufen) {
+  const n = kaufen.filter(istOffen).length;
   return `<div class="karte"><div class="kartenkopf"><h2>Zu kaufen</h2><span class="neben">${n} von ${kaufen.length} ausgewählt</span></div>`
-    + `${kaufen.map((x) => zutat(stand, x, false)).join('')}</div>`;
+    + `${kaufen.map(zutat).join('')}</div>`;
 }
 
-function vorratKarte(stand, vorrat) {
+function vorratKarte(vorrat) {
   if (!vorrat.length) return '';
-  const zeilen = vorratOffen ? vorrat.map((x) => zutat(stand, x, true)).join('') : '';
+  const zeilen = vorratOffen ? vorrat.map(zutat).join('') : '';
   return `<div class="karte"><button type="button" class="zeile aufklappen" data-aktion="vorrat" aria-expanded="${vorratOffen}">`
     + `<span class="zeile-text"><b>Aus dem Vorrat</b><small class="kurz">${esc(vorratsNamen(vorrat))}</small></span>${pfeil}</button>${zeilen}</div>`;
 }
@@ -111,9 +111,9 @@ function offenesDienstBlatt(rezepte) {
   return dienst ? dienstBlatt(dienst, rezepte) : '';
 }
 
-const dienstAktion = (dienst, rezepte, stand, liste) => async () => {
+const dienstAktion = (dienst, rezepte, liste) => async () => {
   if (dienst.art === 'blatt') { oeffneBlatt({ art: 'dienst', dienst: dienst.id }); return true; }
-  const zeilen = ausgewaehlt(stand, liste);
+  const zeilen = offeneZeilen(liste);
   if (!zeilen.length) return hinweis('Nichts ausgewählt.');
   await dienst.uebergeben({ rezepte, zeilen });
 };
@@ -126,13 +126,13 @@ const aktionen = ({ rezepte, stand }, liste) => ({
     return true;
   },
   vorrat: () => { vorratOffen = !vorratOffen; return true; },
-  waehlen: (el) => { setzeAuswahl(stand, el.dataset.key.slice(2), el.checked); return true; },
-  ...Object.fromEntries(EINKAUFSDIENSTE.map((d) => [`an-${d.id}`, dienstAktion(d, rezepte, stand, liste)]))
+  waehlen: (el) => { setzeAuswahl(stand, el.dataset.key, el.checked); return true; },
+  ...Object.fromEntries(EINKAUFSDIENSTE.map((d) => [`an-${d.id}`, dienstAktion(d, rezepte, liste)]))
 });
 
 function listenSeite(auftrag) {
   const { fest, rezepte, eintraege, einzeln, stand } = auftrag;
-  const liste = einkaufsListe(rezepte);
+  const liste = einkaufsBild(stand);
   return {
     // Nur die Liste für ein einzelnes Rezept ist eine Unterseite mit Zurück.
     html: `${fest ? zurueckZeile(rueckfall(fest)) : ''}<div class="seite${fest ? ' eng' : ''}">
@@ -140,8 +140,8 @@ function listenSeite(auftrag) {
       + `<p class="neben">${unterTitel(auftrag)}</p></div>
         ${gerichtListe(eintraege)}
         ${zukaufbare(rezepte).map((x) => zukaufKarte(x, einzeln)).join('')}
-        ${kaufKarte(stand, liste.kaufen)}
-        ${vorratKarte(stand, liste.vorrat)}
+        ${kaufKarte(liste.kaufen)}
+        ${vorratKarte(liste.vorrat)}
       </div>`,
     leiste: leiste(),
     blatt: offenesDienstBlatt(rezepte),

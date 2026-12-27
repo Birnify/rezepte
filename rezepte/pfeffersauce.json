@@ -76,12 +76,12 @@
         {
           "menge": 100,
           "einheit": "ml",
-          "name": "Rotwein"
+          "name": "Rotwein, trocken"
         },
         {
           "menge": 300,
           "einheit": "ml",
-          "name": "Rinderfond"
+          "name": "Rinderfond, dunkel"
         },
         {
           "menge": 1,

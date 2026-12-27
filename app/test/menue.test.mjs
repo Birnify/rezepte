@@ -453,6 +453,33 @@ test('Der Esstag im Plan: ein Eintrag je Termin mit Servierzeiten und Vorschlag;
   assert.equal(esstage(posten(), heute(), [])[0].kocht, true);
 });
 
+test('Kommt während des Kochens ein Gericht zum Termin dazu, bietet der Plan es an; „Los geht\'s" legt es in den laufenden Vorgang', () => {
+  const [haupt, dessert, vor] = neu(kunst('haupt', 'Hauptspeise', { a: [{}, {}] }), kunst('dessert', 'Dessert'), kunst('vor', 'Vorspeise'));
+  const heutiges = () => esstage(posten(), heute(), [], uhr(12))[0];
+  const namen = () => heutiges().dazu.map((r) => r.id);
+  plan.setzeTermin([haupt.id], heute(), '19:00');
+  assert.deepEqual(namen(), [], 'Solange nicht gekocht wird, gibt es „Kochen"');
+  const id = k.kocheTeile(haupt, haupt.bausteine);
+  const { r, bausteine } = v.vorgang(id);
+  f.beginneFolge(r, bausteine, uhr(12));
+  f.weiter(r, bausteine, uhr(12));
+  assert.deepEqual([heutiges().kocht, namen()], [true, []]);
+
+  plan.setzeTermin([dessert.id], heute(), '19:00');
+  assert.deepEqual([heutiges().kocht, namen()], [true, ['dessert']]);
+  assert.equal(k.kocheTeile(dessert, dessert.bausteine), id);
+  assert.deepEqual([...v.vorgang(id).bausteine.map((b) => b.name)].sort(), ['dessert a', 'haupt a']);
+  assert.deepEqual(namen(), []);
+
+  // Aus einem anderen Fenster oder einer alten Fassung: Der Plan-Eintrag ist da, der Vorgang weiß nichts davon.
+  z.plan.push({ rezept: vor.id, datum: heute(), zeit: '19:00', tage: {} });
+  assert.deepEqual(namen(), ['vor']);
+  assert.equal(k.kocheTeile(vor, vor.bausteine), id);
+  assert.deepEqual(namen(), []);
+  hakeAb(vor, 'a', true);
+  assert.deepEqual(namen(), []);
+});
+
 test('Wer zur vorgeschlagenen Zeit anfängt, hat gleich zu tun; eine Minute früher ist noch Pause', () => {
   for (const ids of [[BETE, GANS, FONDANT], [GANS]]) {
     menueHeute(...ids.map(mit));

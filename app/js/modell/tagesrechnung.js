@@ -336,7 +336,8 @@ export function anfangAngabe(an, tag, zuSpaet, jetzt = Date.now(), wort = 'um') 
 /**
  * Was an einem Tag gegessen wird, je Termin: [{ ziel, name, gerichte, zeiten, anfang, kocht, zeit }], das nächste Essen zuerst. `ziel`: womit man
  * das Bereitstellen öffnet (das Menü oder das Gericht), null, wenn nichts zu tun ist; `zeiten`: die Servierzeiten eines Menüs;
- * `anfang`: siehe `anfangAngabe`; `kocht`: Es wird schon daran gekocht. `warnungen`: die des Tages.
+ * `anfang`: siehe `anfangAngabe`; `kocht`: Es wird schon daran gekocht; `dazu`: Gerichte des Termins, die dabei fehlen, weil sie erst danach
+ * dazukamen. `warnungen`: die des Tages.
  */
 export function esstage(alle, tag, warnungen, jetzt = Date.now()) {
   const eintraege = [...new Set(alle.filter((p) => p.e.datum === tag).map((p) => p.e))];
@@ -346,9 +347,12 @@ export function esstage(alle, tag, warnungen, jetzt = Date.now()) {
   return termine.sort((a, b) => a.zeit.localeCompare(b.zeit)).map((m) => {
     const liste = alle.filter((p) => m.gerichte.includes(p.r) && zuTun(p) && (p.tag === tag || (tag === heute() && p.tag < tag)));
     const zuSpaet = warnungen.some((w) => w.art === 'essen' && m.gerichte.some((r) => r.id === w.e.rezept));
+    const kocht = imGang(liste).length > 0;
+    const fehlt = (r) => { const seine = liste.filter((p) => p.r === r); return seine.length > 0 && !imGang(seine).length; };
     return {
       ziel: liste.length ? m.ziel : null, name: m.titel, gerichte: m.gerichte, zeit: m.zeit, zeiten: m.gaenge.length > 1 ? gaengeText(m.gaenge) : '',
-      anfang: liste.length ? anfangAngabe(anfangenUm(m.gerichte[0], alle), tag, zuSpaet, jetzt) : null, kocht: imGang(liste).length > 0
+      anfang: liste.length ? anfangAngabe(anfangenUm(m.gerichte[0], alle), tag, zuSpaet, jetzt) : null,
+      kocht, dazu: kocht ? m.gerichte.filter(fehlt) : []
     };
   });
 }

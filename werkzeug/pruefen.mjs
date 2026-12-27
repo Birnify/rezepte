@@ -12,6 +12,7 @@ import { ohneKlammern } from './klammern.mjs';
 import { setzeKuerzel, setzeFarben } from './teilangaben.mjs';
 import { pruefeMerkmale } from './merkmale.mjs';
 import { pruefeFormat7, zaehlung, zeile, istHinweis, UMRECHNUNG } from './format7.mjs';
+import { pruefeWaren, ABTEILUNGEN, VERSCHIEDEN, ALTE_NAMEN } from './waren.mjs';
 
 const { rezeptZeiten } = await import('../app/js/modell/tagesrechnung.js');
 
@@ -256,9 +257,16 @@ export function pruefe(wurzel = WURZEL, nur = null) {
     fehler.push(`${ZAEHLER}: muss je Rezept und Baustein die höchste vergebene Nummer enthalten.`);
   } else if (zaehler && fehler.length === 0) pruefeZaehler(rezepte, schrittnummern, zaehler, fehler);
 
+  const abteilungen = liesJson(join(wurzel, ABTEILUNGEN), ABTEILUNGEN, fehler);
+  if (abteilungen !== undefined && !(istObjekt(abteilungen) && Object.values(abteilungen).every(istTextliste))) fehler.push(`${ABTEILUNGEN}: muss je Abteilung eine Liste von Waren enthalten.`);
+  const verschieden = liesJson(join(wurzel, VERSCHIEDEN), VERSCHIEDEN, fehler);
+  if (verschieden !== undefined && !(Array.isArray(verschieden) && verschieden.every(istTextliste))) fehler.push(`${VERSCHIEDEN}: muss eine Liste von Listen sein.`);
+  const alteNamen = liesJson(join(wurzel, ALTE_NAMEN), ALTE_NAMEN, fehler);
+  if (alteNamen !== undefined && !(istObjekt(alteNamen) && Object.values(alteNamen).every((x) => istObjekt(x) && Object.values(x).every(istText)))) fehler.push(`${ALTE_NAMEN}: muss je „rezept/teil" den alten Namen je Zutat enthalten.`);
+
   const bildfarben = pruefeVorschau(wurzel, rezepte, warnungen);
 
-  return { fehler, warnungen, rezepte, vorrat, schrittnummern, bildfarben };
+  return { fehler, warnungen, rezepte, vorrat, schrittnummern, bildfarben, abteilungen, verschieden, alteNamen };
 }
 
 export function melde({ fehler, warnungen, rezepte }) {
@@ -288,10 +296,13 @@ export function pruefeAlles(wurzel = WURZEL, nur = null) {
   const ergebnis = pruefe(wurzel, nur);
   if (ergebnis.fehler.length) return { ...ergebnis, meldungen: [], hinweise: [] };
   // Fehlt die Datei, meldet das die Regel „umrechnung".
-  const meldungen = pruefeFormat7(ergebnis.rezepte, liesJson(join(wurzel, UMRECHNUNG), UMRECHNUNG, []), !!nur);
+  const umrechnung = liesJson(join(wurzel, UMRECHNUNG), UMRECHNUNG, []);
+  const meldungen = pruefeFormat7(ergebnis.rezepte, umrechnung, !!nur);
+  // Die Waren lassen sich nur über alle Rezepte vergleichen.
+  if (!nur && umrechnung) ergebnis.warnungen.push(...pruefeWaren(ergebnis.rezepte, { ...ergebnis, umrechnung }));
   meldungen.push(...ergebnis.rezepte.flatMap(zeitHinweise));
   return {
-    ...ergebnis, meldungen, fehler: meldungen.filter((m) => !istHinweis(m)).map(zeile), hinweise: meldungen.filter(istHinweis).map(zeile)
+    ...ergebnis, umrechnung, meldungen, fehler: meldungen.filter((m) => !istHinweis(m)).map(zeile), hinweise: meldungen.filter(istHinweis).map(zeile)
   };
 }
 

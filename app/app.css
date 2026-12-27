@@ -149,6 +149,7 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .umschalter button[aria-pressed="true"] { font-weight: 600; background: #FFFFFF; }
 .portionen { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 8px 4px 16px; }
 .portionen b { min-width: 32px; font-size: 20px; text-align: center; }
+.portionen .zahlenreihe { display: block; min-width: 0; text-align: left; }
 .portionen .rund[aria-disabled="true"] { background: #E6E6E6; color: #5C5C5C; }
 .zeile + .portionen { border-top: 1px solid var(--linie); }
 .portionenkarte .aufklappen { min-height: 52px; }
