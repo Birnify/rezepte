@@ -42,7 +42,6 @@ const istObjekt = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 
 const istTextliste = (x) => Array.isArray(x) && x.every((e) => typeof e === 'string');
 const istText = (x) => typeof x === 'string';
-const istTimer = (t) => istObjekt(t) && istText(t.id) && Number.isFinite(t.ende);
 /** Was fehlen darf; `null` zählt als fehlend. */
 const wennDa = (passt) => (x) => x == null || passt(x);
 /** Trägt das Objekt in diesen Feldern das Richtige? Felder, die hier nicht stehen, sind frei. */
@@ -50,6 +49,7 @@ const hat = (felder) => (x) => istObjekt(x) && Object.entries(felder).every(([fe
 const zahl = wennDa(Number.isFinite);
 const text = wennDa(istText);
 const textliste = wennDa(istTextliste);
+const istTimer = hat({ id: istText, ende: Number.isFinite, vorgang: text, dauer: zahl });
 /** Die Felder eines Vorgangs beschreibt kochfolge.js. Wahrheitswerte stehen hier nicht: An ihnen kann nichts scheitern. */
 const VORGANG = {
   anlass: hat({ rezept: text }), teile: istTextliste, fertig: istTextliste, jetzt: text, ansicht: wennDa(hat({ karte: istText, ab: zahl })),

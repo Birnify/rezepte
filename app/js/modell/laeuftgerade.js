@@ -1,8 +1,9 @@
 // Was im Blatt „Läuft gerade" steht (konzept-verbesserung.md 3.6 und Nachtrag 5): Timer, Kochvorgänge, liegen Gebliebenes.
-import { kurz, isoTag, tagKurz } from '../helfer.js';
+import { kurz, isoTag, tagKurz, lesbar } from '../helfer.js';
 import { z } from './stand.js';
+import { rezept } from './rezepte.js';
 import { vorgang } from './vorgang.js';
-import { timerVon, wartenderTeil, zuletzt } from './lebenslauf.js';
+import { timerVon, hatBegonnen, wartenderTeil, zuletzt } from './lebenslauf.js';
 import { vorgangsZustand } from './laufend.js';
 import { kochBild, zustandText, LAENGER } from './kochfolge.js';
 import { timerListe, timerTeil, timerOrt, abgelaufen, istLangerTimer } from './timer.js';
@@ -12,6 +13,9 @@ export function imKochen(t) {
   const { b } = timerOrt(t);
   return !!b && !!vorgang(t.vorgang)?.bausteine.includes(b);
 }
+
+/** Zu einem Gericht aus einer neueren Fassung: Beenden und verwerfen lässt es sich, weiterkochen erst, wenn das Rezept da ist. */
+const UNBEKANNT = 'Dieses Gerät kennt das Rezept noch nicht';
 
 const KNOEPFE = {
   laenger: { text: 'Noch nicht fertig', unter: `${LAENGER} Min. länger` },
@@ -32,7 +36,7 @@ function timerEintrag(t, jetzt) {
   const wartet = w?.timer === t;
   const eintrag = {
     id: t.id, b: timerTeil(t), name: timerTeil(t).name, um, zustand: um ? 'abgelaufen' : schritt ? zustandText(schritt) : 'läuft',
-    gericht: b && !imKochen(t) ? kurz(r) : '', zeichen: wartet ? schritt?.hinweis || '' : '', wecker: !um && istLangerTimer(t) ? { ende: t.ende } : null
+    gericht: !r ? UNBEKANNT : b && !imKochen(t) ? kurz(r) : '', zeichen: wartet ? schritt?.hinweis || '' : '', wecker: !um && istLangerTimer(t) ? { ende: t.ende } : null
   };
   if (!wartet) return { ...eintrag, knoepfe: knoepfe('beenden', b && 'zumTeil') };
   const ende = w.fertig ? 'erledigt' : 'beenden';
@@ -40,25 +44,32 @@ function timerEintrag(t, jetzt) {
     : { ...eintrag, knoepfe: knoepfe(ende, 'zumTeil') };
 }
 
+const verwerfenText = (id) => { const n = timerVon(id).length; return n ? `beendet ${n} Timer` : 'kein Timer'; };
+
+/** `weiter`: Lässt er sich weiterkochen? */
 function vorgangsEintrag(id, liegt, jetzt) {
   const { r, bausteine } = vorgang(id);
   const bild = kochBild(r, bausteine, jetzt);
   const teil = bild.karte?.b ?? bild.pause.dann?.b ?? bild.pause.ausserdem[0]?.b;
   const stelle = bild.pause ? 'Pause' : bild.zaehler;
-  const n = timerVon(id).length;
   return {
-    id, r, titel: kurz(r), stelle: `${stelle} · ${liegt ? `seit ${tagKurz(isoTag(new Date(zuletzt(id))))}` : teil.name}`,
-    verwerfen: n ? `beendet ${n} Timer` : 'kein Timer'
+    id, r, weiter: true, titel: kurz(r), stelle: `${stelle} · ${liegt ? `seit ${tagKurz(isoTag(new Date(zuletzt(id))))}` : teil.name}`,
+    verwerfen: verwerfenText(id)
   };
 }
+
+const fremderEintrag = (id, s) => ({
+  id, r: {}, weiter: false, titel: lesbar(s.anlass.rezept) || 'Gericht', stelle: UNBEKANNT, verwerfen: verwerfenText(id)
+});
 
 /** { timer, vorgaenge, liegen }: Timer nach Ende (abgelaufene zuerst), Vorgänge nach letzter Benutzung. */
 export function laeuftGerade(jetzt = Date.now()) {
   const alle = Object.entries(z.kochen).filter(([, s]) => !s.nurTimer).sort(([, a], [, b]) => (b.um ?? 0) - (a.um ?? 0))
     .map(([id]) => ({ id, zustand: vorgangsZustand(id, jetzt) }));
   const nur = (...zustaende) => alle.filter((v) => zustaende.includes(v.zustand)).map((v) => vorgangsEintrag(v.id, v.zustand === 'liegt', jetzt));
+  const fremde = Object.entries(z.kochen).filter(([id, s]) => !rezept(s.anlass.rezept) && !s.nurTimer && hatBegonnen(id));
   return {
     timer: timerListe().sort((a, b) => a.ende - b.ende).map((t) => timerEintrag(t, jetzt)),
-    vorgaenge: nur('laeuft', 'ruht'), liegen: nur('liegt')
+    vorgaenge: [...nur('laeuft', 'ruht'), ...fremde.map(([id, s]) => fremderEintrag(id, s))], liegen: nur('liegt')
   };
 }

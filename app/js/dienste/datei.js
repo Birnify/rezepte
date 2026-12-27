@@ -1,7 +1,7 @@
 // Dateien hinausgeben und hereinholen.
 
-/** Mehr passt in keinen Browserspeicher; Größeres ist nichts von uns. */
-const HOECHSTENS = 5_000_000;
+/** Bytes; größer ist keine Sicherung (die Zeichen zählt modell/sicherung.js). Gar nicht erst einlesen. */
+const HOECHSTENS = 4_000_000;
 
 /** Über das Teilen-Menü, wo es Dateien nimmt, sonst als Download. Liefert false, wenn das Menü abgebrochen wurde. */
 export async function gibDatei(name, text) {

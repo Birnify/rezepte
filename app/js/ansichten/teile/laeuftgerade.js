@@ -34,9 +34,9 @@ const timerZeile = (t, offen) => `<div class="wartezeile"><button type="button" 
       <b class="zonenzeit${t.um ? ' abgelaufenwort' : ''}" data-rest="${esc(t.id)}"></b>${pfeil}</button>${offen ? aufgeklappt(t) : ''}</div>`;
 
 const vorgangsZeile = (v) => `<div class="vorgangszeile"><div class="vorgangskopf">${foto(v.r, 'zeilenbild', 'width="48" height="48"')}
-      <span class="zeile-text"><b class="kurz">${esc(v.titel)}</b><small class="kurz">${esc(v.stelle)}</small></span></div>
+      <span class="zeile-text"><b class="kurz">${esc(v.titel)}</b><small${v.weiter ? ' class="kurz"' : ''}>${esc(v.stelle)}</small></span></div>
     <div class="vorgangsknoepfe">${knopf({ aktion: 'verwerfen', key: v.id, text: 'Verwerfen', unter: v.verwerfen, klasse: 'wegwerfen' })}
-      ${knopf({ aktion: 'laeuftWeiter', key: v.id, text: 'Weiterkochen', klasse: 'weiterknopf' })}</div></div>`;
+      ${v.weiter ? knopf({ aktion: 'laeuftWeiter', key: v.id, text: 'Weiterkochen', klasse: 'weiterknopf' }) : ''}</div></div>`;
 
 const gruppe = (titel, zeilen) => (zeilen.length
   ? `<div class="laeufttitel"><h3>${titel}</h3><span>${zeilen.length}</span></div><div class="karte">${zeilen.join('')}</div>` : '');

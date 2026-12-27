@@ -112,5 +112,5 @@ test('Wachhalten: im Kochablauf immer, sonst für Timer bis 6 Stunden und solang
   t.verlaengereTimer('a/jus/s01', 5, 1441 * MIN);
   assert.equal(t.sollWachBleiben(false, 1442 * MIN), true, 'die 5 Minuten dazu sind kurz');
   z.timer = [{ id: 'gibtsnicht/x/s01', vorgang: null, ende: MIN, dauer: 1 }];
-  assert.equal(t.sollWachBleiben(false, 0), false, 'den Timer sieht niemand');
+  assert.equal(t.sollWachBleiben(false, 0), true, 'auch ein Timer eines unbekannten Rezepts läutet');
 });

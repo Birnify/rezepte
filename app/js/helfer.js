@@ -98,5 +98,8 @@ export const portionenText = (n) => `${zahl(n)} ${n === 1 ? 'Portion' : 'Portion
 
 export const grossAnfang = (s) => s.charAt(0).toLocaleUpperCase('de') + s.slice(1);
 
+/** Eine Kennung zum Lesen, wo der Name fehlt: „wiener-schnitzel" → „Wiener schnitzel". */
+export const lesbar = (id) => grossAnfang(String(id ?? '').replace(/[-_\s]+/g, ' ').trim());
+
 /** Name eines Rezepts, wie er in Listen steht. */
 export const kurz = (r) => r.kurztitel || r.titel;

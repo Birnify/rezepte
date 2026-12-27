@@ -327,7 +327,7 @@ test('Übersicht: Gerichte, die diese Fassung nicht kennt, werden gezählt und b
   const a = await oeffne();
   a.stand.z.plan.push({ rezept: 'r', datum: null, tage: {} }, { rezept: 'neu', datum: null, tage: {} });
   const u = a.sicherung.standUebersicht();
-  assert.deepEqual([u.gerichte.map((r) => r.id), u.unbekannt, u.vorgaenge, u.timer], [['r'], 1, 0, 0]);
+  assert.deepEqual([u.gerichte.map((r) => r.id), u.geplant, u.unbekannt, u.vorgaenge, u.timer], [['r'], 2, 1, 0, 0]);
 });
 
 test('Übersicht zählt nur, was nach dem Laden bleibt', async () => {

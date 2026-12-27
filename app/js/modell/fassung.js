@@ -1,5 +1,6 @@
 // Wann die App auf eine neue Fassung wechseln darf und wann sie nach einer fragt.
 import { z } from './stand.js';
+import { daten, rezept } from './rezepte.js';
 import { istBegonnen } from './vorgang.js';
 import { liegtGeblieben } from './lebenslauf.js';
 import { timerAktiv } from './timer.js';
@@ -8,9 +9,15 @@ const STUNDE = 3600000;
 /** So lange muss die App verdeckt gewesen sein, damit sie beim Fortsetzen wechselt. */
 const VERDECKT = STUNDE / 2;
 
-/** Was auf diesem Gerät gerade läuft (liegen Gebliebenes hält keine neue Fassung auf); braucht keine Rezeptdaten und gilt deshalb schon vor dem Laden. */
+/** Das Rezept gibt es in dieser Fassung nicht; vor dem Laden der Rezepte ist das nicht zu sagen. */
+const istFremd = (s) => daten.rezepte.length > 0 && !rezept(s.anlass.rezept);
+
+/**
+ * Was auf diesem Gerät gerade läuft; gilt schon vor dem Laden der Rezepte. Liegen Gebliebenes hält keine neue Fassung auf, und
+ * das Kochen eines Gerichts, das diese nicht kennt, erst recht nicht: Es braucht sie.
+ */
 export const kochLage = (jetzt = Date.now()) => ({
-  kochvorgang: Object.entries(z.kochen).some(([id, s]) => istBegonnen(s) && !liegtGeblieben(id, jetzt)),
+  kochvorgang: Object.entries(z.kochen).some(([id, s]) => istBegonnen(s) && !liegtGeblieben(id, jetzt) && !istFremd(s)),
   timer: timerAktiv(jetzt)
 });
 

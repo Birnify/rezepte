@@ -27,11 +27,14 @@ async function geraet(bleibt = false) {
   const m = (pfad) => fenster(name, pfad);
   const f = {
     stand: await m('modell/stand.js'), plan: await m('modell/plan.js'), folge: await m('modell/kochfolge.js'), sicherung: await m('modell/sicherung.js'),
-    uebergabe: await m('modell/uebergabe.js'), abschluss: await m('modell/abschluss.js'), kochen: await m('modell/kochen.js')
+    uebergabe: await m('modell/uebergabe.js'), abschluss: await m('modell/abschluss.js'), kochen: await m('modell/kochen.js'),
+    timer: await m('modell/timer.js'), lebenslauf: await m('modell/lebenslauf.js'), laeuft: await m('modell/laeuftgerade.js'), zeile: await m('modell/unterezeile.js'),
+    fassung: await m('modell/fassung.js'), einkauf: await m('modell/einkauf.js')
   };
   const { daten } = await m('modell/rezepte.js');
   Object.assign(daten, { stand: '2026-12-26T08:00:00.000Z', rezepte: IDS.map(rezept), schrittnummern: { r: ['a/s01'] } });
   (await m('modell/umwandlung.js')).wandleAltenStand();
+  f.daten = daten;
   f.r = daten.rezepte[0];
   return f;
 }
@@ -101,13 +104,13 @@ test('Übernehmen lässt Notizen, Sterne und fremde Gerichte des Zielgeräts ste
   for (const feld of ['plan', 'portionen', 'einkauf', 'kochen', 'timer', 'eigenes']) assert.deepEqual(b.stand.z[feld], vorher[feld], feld);
 });
 
-test('Felder, die das Paket nicht kennt, gehen mit', async () => {
+test('Felder, die der Empfänger nicht kennt, fallen an Einträgen weg; die Einträge bleiben', async () => {
   const a = await vollesGeraet();
   a.stand.z.plan[0].neuesFeld = { x: 1 };
   Object.values(a.stand.z.kochen)[0].spaeter = 'ja';
   const b = await geraet();
-  const { stand } = await lies(b, (await links(a)).link.url);
-  assert.deepEqual([stand.plan[0].neuesFeld, Object.values(stand.kochen)[0].spaeter], [{ x: 1 }, 'ja']);
+  const { stand, verloren } = await lies(b, (await links(a)).link.url);
+  assert.deepEqual([stand.plan.length, stand.plan[0].neuesFeld, Object.values(stand.kochen)[0].spaeter, verloren], [2, undefined, undefined, false]);
 });
 
 test('Längenstufen: erst fallen die Bereit-Haken, dann die im Einkauf, dann der Code, dann der Link', async () => {
@@ -135,7 +138,7 @@ test('Längenstufen: erst fallen die Bereit-Haken, dann die im Einkauf, dann der
   assert.equal(l.code, null);
   assert.ok(l.link);
   for (const e of f.stand.z.plan) e.tage = viele(30);
-  assert.deepEqual(await links(f), { link: null, code: null });
+  assert.deepEqual(await links(f), { link: null, code: null, vom: T });
 });
 
 test('Abgeschnittenes, Verändertes, Fremdes und Neueres wird abgelehnt und ändert nichts', async () => {
@@ -216,4 +219,118 @@ test('„Hier Kochen und Timer beenden" lässt Plan und Haken stehen und geht zu
   assert.deepEqual([a.stand.z.kochen, a.stand.z.timer, a.stand.z.plan, a.stand.z.bereit], [{}, [], vorher.plan, vorher.bereit]);
   rueckgaengig();
   assert.deepEqual([a.stand.z.kochen, a.stand.z.timer], [vorher.kochen, vorher.timer]);
+});
+
+// ---------- ein Rezept, das dieses Gerät nicht kennt ----------
+
+const FREMD = 'neues-rezept/a/s02';
+/** Ein Gerät mit neuerer Fassung: „neues-rezept" im Kochen, Timer läuft bis T + 30 Min. */
+async function neueresGeraet() {
+  const f = await geraet();
+  const r = rezept('neues-rezept');
+  f.daten.rezepte = [...f.daten.rezepte, r];
+  f.plan.inDenPlan('r');
+  f.folge.weiter(r, r.bausteine, T);
+  f.folge.weiter(r, r.bausteine, T);
+  assert.equal(f.stand.z.timer[0].id, FREMD);
+  return { f, r };
+}
+
+test('unbekanntes Rezept, per Link und als Datei: Es wird genannt, nichts geht verloren, der Timer läutet und lässt sich beenden', async () => {
+  const { f: a, r } = await neueresGeraet();
+  const { url } = (await links(a)).link;
+  const { text } = a.sicherung.alsSicherung(T);
+  const kochen = ohneRuecknahme(a.stand.z.kochen);
+  const [id] = Object.keys(kochen);
+  for (const weg of ['link', 'datei']) {
+    const b = await geraet();
+    const gelesen = weg === 'link' ? await lies(b, url) : b.sicherung.liesSicherung(text, T);
+    const u = b.sicherung.standUebersicht(gelesen.stand, T);
+    assert.deepEqual([u.unbekannt, u.geplant, u.vorgaenge, u.timer, u.kochen], [1, 1, 1, 1, [{ name: 'Neues rezept', stelle: 'Schritt 3', liegt: false }]], weg);
+    const { art } = weg === 'link' ? b.uebergabe.uebernimm(gelesen, T) : b.sicherung.ladeSicherung(gelesen, T);
+    assert.equal(art, 'geladen');
+    // Neustart, und lange danach noch einer
+    for (const jetzt of [T, T + 31 * MIN, T + 30 * 24 * 60 * MIN]) {
+      const c = await geraet(true);
+      c.timer.raeumeTimer(jetzt);
+      c.lebenslauf.ordneKochstand(jetzt);
+      c.timer.raeumeQuittierte(jetzt);
+      assert.deepEqual([c.stand.z.timer.map((t) => t.id), ohneRuecknahme(c.stand.z.kochen)], [[FREMD], kochen], `${weg}, nach ${(jetzt - T) / MIN} Minuten`);
+    }
+    const c = await geraet(true);
+    const um = T + 31 * MIN;
+    assert.deepEqual([c.timer.laeutet(T), c.timer.laeutet(um)], [false, true]);
+    assert.equal(c.timer.kapselName(c.stand.z.timer[0], um), 'Neues rezept, abgelaufen');
+    assert.deepEqual([c.zeile.untereZeile({}, um).art, c.zeile.untereZeile({}, um).ziel], ['ablauf', 'blatt']);
+    assert.deepEqual(c.folge.zeigeTimer(FREMD, null, um), { wartend: null });
+    assert.equal(c.timer.laeutet(um), false, 'nachgesehen heißt bemerkt');
+    const blatt = c.laeuft.laeuftGerade(um);
+    assert.deepEqual([blatt.timer[0].name, blatt.timer[0].knoepfe.map((k) => k.art)], ['Neues rezept', ['beenden']]);
+    assert.deepEqual(blatt.vorgaenge.map((v) => [v.id, v.titel, v.weiter]), [[id, 'Neues rezept', false]]);
+    assert.ok(c.folge.kochBild(c.r, c.r.bausteine, um), 'neben einem anderen Kochen');
+    // Lernt das Gerät das Rezept kennen, ist alles wie sonst.
+    const d = await geraet(true);
+    d.daten.rezepte = [...d.daten.rezepte, r];
+    const bekannt = d.laeuft.laeuftGerade(T);
+    assert.deepEqual([bekannt.timer[0].name, bekannt.vorgaenge.map((v) => v.weiter)], ['A', [true]]);
+    assert.equal(c.abschluss.beendeEinzeln(FREMD, um).text, 'Timer Neues rezept beendet');
+    assert.equal(c.stand.z.timer.length, 0);
+    assert.equal(c.abschluss.verwirf(id).text, 'Verworfen');
+  }
+});
+
+test('das Kochen eines unbekannten Rezepts hält die neue Fassung nicht auf', async () => {
+  const { f: a } = await neueresGeraet();
+  const { url } = (await links(a)).link;
+  const b = await geraet();
+  b.uebergabe.uebernimm(await lies(b, url), T);
+  assert.deepEqual(b.fassung.kochLage(T), { kochvorgang: false, timer: true });
+});
+
+// ---------- weggelassene Haken ----------
+
+test('Das Paket sagt, was wegen der Länge fehlt; auf dem Ziel bleibt es bei Gerichten, die es dort schon gab', async () => {
+  const a = await vollesGeraet();
+  const paket = async (ohne) => `1${await packe(a.uebergabe.alsPaketText(ohne, T))}`;
+  const [voll, ohneBeides] = [await paket([]), await paket(['bereit', 'auswahl'])];
+  const b = await geraet();
+  b.plan.inDenPlan('r');
+  b.plan.inDenPlan('zwei');
+  Object.assign(b.stand.z, { bereit: { r: { 'b:0': true }, zwei: { 'a:0': true } }, einkauf: { '*': { zukauf: {}, auswahl: { 'mehl|g': false } }, r: { zukauf: {}, auswahl: { 'ei|': false } } } });
+  for (const r of b.daten.rezepte) r.bausteine[0].zutaten = [{ name: 'Mehl', menge: 1, einheit: 'g' }];
+  b.stand.speichern();
+  const gelesen = await b.uebergabe.liesPaket(ohneBeides, entpacke, T);
+  assert.deepEqual([gelesen.ohne, (await b.uebergabe.liesPaket(voll, entpacke, T)).ohne], [['bereit', 'auswahl'], []]);
+  const { rueckgaengig } = b.uebergabe.uebernimm(gelesen, T);
+  assert.deepEqual(b.stand.z.bereit, { r: { 'b:0': true } });
+  assert.deepEqual(b.stand.z.einkauf.r, { zukauf: { b: true }, auswahl: { 'ei|': false } }, 'die Wahl „zukaufen" kommt trotzdem an');
+  assert.ok('*' in b.stand.z.einkauf);
+  assert.equal(rueckgaengig(), 'zurueck');
+  b.uebergabe.uebernimm(await b.uebergabe.liesPaket(voll, entpacke, T), T);
+  assert.deepEqual([Object.keys(b.stand.z.bereit.r).length, b.stand.z.einkauf['*'].auswahl], [4, { salz: false, 'öl': true }]);
+});
+
+test('Plan-Haken des Ziels überstehen einen Link ohne Haken, auch wenn der Plan kleiner oder größer wird', async () => {
+  const mehl = [{ name: 'Mehl', menge: 1, einheit: 'g' }];
+  const faelle = [[['r', 'eins'], ['r', 'eins']], [['r'], ['r', 'eins']], [['r', 'eins'], ['r']]];
+  for (const [hier, dort] of faelle) {
+    const a = await geraet();
+    dort.forEach((id) => a.plan.inDenPlan(id));
+    const { url } = (await links(a)).link;
+    const b = await geraet();
+    b.daten.rezepte[0].bausteine[0].zutaten = mehl;
+    hier.forEach((id) => b.plan.inDenPlan(id));
+    b.einkauf.setzeAuswahl(b.plan.planSchluessel(), 'mehl|g', false);
+    b.uebergabe.uebernimm(await lies(b, url), T);
+    assert.equal(b.einkauf.gewaehlt(b.plan.planSchluessel(), 'mehl|g', false), false, `${hier} → ${dort}`);
+  }
+});
+
+test('Gepackt wird neu, sobald sich der Stand ändert oder das Paket 30 Sekunden alt ist; der gezeigte Code hält 3 Minuten', async () => {
+  const a = await vollesGeraet();
+  const l = await links(a, T);
+  const { mussNeuPacken: neu, codeVeraltet: code } = a.uebergabe;
+  assert.equal(l.vom, T);
+  assert.deepEqual([neu(null, '1', '1', T), neu(l, '1', '1', T + 29000), neu(l, '1', '1', T + 30000), neu(l, '1', '2', T), neu(l, '1', '1', T - 60000)], [true, false, true, true, true]);
+  assert.deepEqual([code(undefined, '1', '1', T), code(l, '1', '1', T + 2 * MIN), code(l, '1', '1', T + 3 * MIN), code(l, '1', '2', T)], [true, false, true, true]);
 });

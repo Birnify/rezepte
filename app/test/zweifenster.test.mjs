@@ -269,14 +269,14 @@ test('Timer-Takt auf veraltetem Stand: der neue Stand gilt, ohne Meldung', async
   t.mock.method(globalThis, 'setInterval', (tun) => { schlag = tun; });
   const a = await oeffne();
   a.timer.starteTimer({ key: 'r/a/s03', timer: 30 }, 'r~1');
-  // Ein Timer, dessen Rezept es nicht gibt: Der Takt räumt ihn beim Start weg und speichert dabei.
-  a.stand.z.timer.push({ id: 'weg/x/s01', vorgang: 'weg~1', ende: 1 });
+  // Ein abgelaufener Timer, dessen Teil es nicht gibt: Der Takt räumt ihn beim Start weg und speichert dabei.
+  a.stand.z.timer.push({ id: 'r/weg/s01', vorgang: 'weg~1', ende: 1 });
   a.stand.speichern();
   const b = await oeffne();
   a.timer.beendeTimer('r/a/s03');
   const vorher = speicher[PLATZ];
   const { takt } = await b.m('ansichten/teile/timer.js');
-  takt(() => { b.timer.beendeTimer('weg/x/s01'); });
+  takt(() => { b.timer.beendeTimer('r/weg/s01'); });
   assert.equal(speicher[PLATZ], vorher);
   assert.deepEqual(b.stand.z, a.stand.z);
   assert.equal(b.gemeldet, 0);

@@ -36,15 +36,21 @@ export function planSchluessel() {
 }
 const inDerListe = () => planListe().filter(wirdEingekauft).map((e) => e.rezept);
 /**
- * Den Plan ändern und die Auswahl der Zutaten mitnehmen. Offen wird nur, was Gerichte brauchen, die dadurch neu in die
- * Einkaufsliste kommen; ein Gericht, für das noch nicht eingekauft wird, ändert nichts.
+ * Vor einer Änderung am Plan aufrufen; das Ergebnis danach: Es nimmt die Auswahl der Zutaten mit. Offen wird nur, was Gerichte
+ * brauchen, die neu in die Einkaufsliste kommen; ein Gericht, für das noch nicht eingekauft wird, ändert nichts. Speichert nicht.
  */
-function mitAuswahl(aendere) {
+export function merkeAuswahl() {
   const von = planSchluessel();
   const vorher = inDerListe();
+  return () => {
+    const neu = inDerListe().filter((rid) => !vorher.includes(rid)).map(rezept);
+    uebertrageAuswahl(von, planSchluessel(), planListe().map((e) => rezept(e.rezept)), neu);
+  };
+}
+function mitAuswahl(aendere) {
+  const nimmMit = merkeAuswahl();
   const ergebnis = aendere();
-  const neu = inDerListe().filter((rid) => !vorher.includes(rid)).map(rezept);
-  uebertrageAuswahl(von, planSchluessel(), planListe().map((e) => rezept(e.rezept)), neu);
+  nimmMit();
   return ergebnis;
 }
 

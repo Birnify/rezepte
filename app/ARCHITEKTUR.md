@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, fotos
+js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -59,8 +59,9 @@ Der Kochmodus liefert keine `leiste`: Dort stehen Timer und Knöpfe im Fluss der
   und in jedem modalen Blatt nur Ton und Ablauf. Der Kochmodus hat seine eigene im Fuß; die Ton-Zeile
   (`tonZeile`) steht dort an der Stelle der Timerzeile, am Tablet über den abgelaufenen Karten. Rückt eine andere Zeile nach, ruht nur sie 1 s
   (`data-ruht`), nie der Rest von Seite oder Blatt.
-- **Kein läutender Timer ohne „Ton aus":** `bogen()` setzt in jedes Blatt `blattlage` mit Plätzen für Ablaufzeile und Meldung. Geläutet wird nur, was
-  `timerListe` kennt (`laeutet`).
+- **Kein läutender Timer ohne „Ton aus":** `bogen()` setzt in jedes Blatt `blattlage` mit Plätzen für Ablaufzeile und Meldung.
+- **Unbekanntes Rezept** (übernommen von einem Gerät mit neuerer Fassung): Seine Timer und Vorgänge bleiben im Stand und verfallen nie. Der Timer läutet, heißt
+  nach der lesbaren Kennung (`timerTeil`) und endet im Blatt „Läuft gerade"; dort lässt sich auch der Vorgang verwerfen. `timerOrt(t).r` kann also fehlen.
 - **Blatt „Läuft gerade"** (`teile/laeuftgerade.js`, Inhalt `modell/laeuftgerade.js`) liegt über jeder Seite: `registriereBlatt(art, html)` in der Bühne.
   Ein Timer ohne Kochvorgang führt immer hierher (`springe`).
 - **Ton** (`dienste/ton.js`): `tonGesperrt` liest den wirklichen Zustand des Browsers. Nach einem Tipp weicht die Ton-Zeile in jedem Fall, auch wenn der
@@ -116,12 +117,14 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
   Entfallenes verschwindet; ein neuer Schritt vor dem letzten erledigten seines Teils gilt als erledigt; was sonst vor die jetzige
   Karte geraten ist, kommt als Nächstes dran. Verglichen wird mit `bekannt`, den Schritten, mit denen der Vorgang zuletzt lief.
 - **Sicherung als Datei** (`modell/sicherung.js`, Aufbau der Datei steht dort im Kopf; Blatt: `teile/sicherungsblatt.js`): `alsSicherung` gibt `z` ganz
-  hinaus, `liesSicherung` prüft eine Datei mit `ausText` und `inFormat2`, also wie den Stand beim Laden, und ändert nichts. `ladeSicherung` tauscht mit
-  `ersetze()` alles auf einmal aus; der alte Text liegt danach 30 Tage unter `rezepte.zustand.ersetzt`. Ohne Platz dafür wird nicht geladen. Felder, die diese
+  hinaus, `liesSicherung` prüft eine Datei mit `ausText` und `inFormat2`, also wie den Stand beim Laden, dazu Größe und Art jedes Felds (`pruefung.js`), und ändert nichts. `ladeSicherung` tauscht mit
+  `ersetze()` alles auf einmal aus; der alte Text liegt danach 30 Tage unter `rezepte.zustand.ersetzt`. Ohne Platz dafür wird nicht geladen. Oberste Felder, die diese
   Fassung nicht kennt, bleiben auf beiden Seiten erhalten. „Rückgängig“ nimmt nur zurück, solange seit dem Laden nichts geändert wurde. Neue Felder in `LEER` werden ersetzt; soll eines zusammengeführt werden, gehört das in `vereint`.
+- **Fremde Eingabe** (`modell/pruefung.js`, für Link und Datei): `zuGross` lehnt vor allem anderen ab, was über den `GRENZEN` liegt; `bereinigt` lässt an
+  Einträgen nur Felder durch, die dort mit ihrer Art stehen. Ein neues Feld an Plan, Timer oder Vorgang gehört deshalb auch dorthin.
 - **Übergabe per Link und QR-Code** (`modell/uebergabe.js`, Aufbau des Pakets steht dort im Kopf): Der Stand steckt im Link hinter `#/uebernahme/`, kein Server
-  ist beteiligt. Jedes neue Feld des Stands, das mit soll, gehört dort hinein: Unbekannte Felder in Plan, Timer und Vorgang gehen von selbst mit, neue
-  oberste Felder nicht. Ändert sich der Aufbau unverträglich, zählt `FASSUNG` hoch. `macheLinks` lässt Haken weg, bis der Link passt, und nennt sie.
+  ist beteiligt. Jedes neue oberste Feld des Stands, das mit soll, gehört dort hinein. Ändert sich der Aufbau unverträglich, zählt `FASSUNG` hoch. `macheLinks` lässt Haken weg, bis der Link passt, und nennt sie dem Absender und im Paket (`o`) dem Empfänger;
+  dort bleiben die eigenen stehen (`vereint`). Solange das Blatt offen ist, packt `haltLinksFrisch` alle 30 s neu: Kopieren und Teilen gehen am iPhone nur sofort im Tipp.
   Gelesen wird mit `pruefeStand`, übernommen mit `tauscheAus`, beides aus `sicherung.js`. Seiten im Blatt und Aktionen: `teile/uebergabe.js`, die Gegenüberstellung `teile/gegenueber.js`,
   der geöffnete Link `ansichten/uebernahme.js`. Die Route nimmt das Paket sofort aus der Adresse; bis zur Entscheidung liegt es am Verlaufseintrag
   (`legeAb`, `kern/router.js`). `dienste/qr.js` erzeugt den Code selbst; `qr.test.mjs` vergleicht mit festen Mustern aus python-qrcode.

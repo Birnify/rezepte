@@ -94,7 +94,9 @@ function fuehreZusammen(r, [erster, ...weitere]) {
   z.timer = z.timer.filter((t) => t.vorgang !== erster.id || passtZumStand(t, r, s.fertig));
 }
 
-const verfallen = (id, jetzt) => jetzt - zuletzt(id) >= VERFALLEN;
+/** Was dieses Gerät nicht kennt, kann es nicht zeigen und wirft es deshalb auch nie weg; kennt es das Rezept später, gilt die Frist. */
+const istFremd = (s) => !rezept(s.anlass.rezept);
+const verfallen = (id, jetzt) => !istFremd(z.kochen[id]) && jetzt - zuletzt(id) >= VERFALLEN;
 const verfaelltLose = (t, jetzt) => istLose(t) && jetzt - t.ende >= VERFALLEN && !wartetAufErledigt(t);
 
 /**
@@ -130,12 +132,13 @@ export function bleibtBeimOrdnen(stand, jetzt = Date.now()) {
   const alter = Object.fromEntries(Object.keys(stand.kochen).map((id) => [id, jetzt - zuletztIn(stand, id)]));
   const frische = new Map(); // Gericht → Vorgang; mehrere desselben Gerichts werden einer, der zuletzt benutzte
   const liegende = [];
+  const verfaellt = (id) => alter[id] >= VERFALLEN && !istFremd(stand.kochen[id]);
   for (const [id, s] of Object.entries(stand.kochen).sort(([a], [b]) => alter[b] - alter[a])) {
-    if (alter[id] >= VERFALLEN || s.nurTimer || !istBegonnen(s) || !rezept(s.anlass.rezept)) continue;
+    if (verfaellt(id) || s.nurTimer || !istBegonnen(s)) continue;
     if (alter[id] >= LIEGEN_GEBLIEBEN) liegende.push({ id, liegt: true });
-    else frische.set(s.anlass.rezept, { id, liegt: false });
+    else frische.set(istFremd(s) ? id : s.anlass.rezept, { id, liegt: false });
   }
-  const bleibt = (t) => (Object.hasOwn(alter, t.vorgang) ? alter[t.vorgang] < VERFALLEN
+  const bleibt = (t) => (Object.hasOwn(alter, t.vorgang) ? !verfaellt(t.vorgang)
     : jetzt - t.ende < VERFALLEN || wartetAufErledigt(t, stand.erledigt));
   return { vorgaenge: [...frische.values(), ...liegende], timer: stand.timer.filter(bleibt) };
 }

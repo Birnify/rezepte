@@ -3,18 +3,21 @@
 //
 // Datei: { art: 'rezepte-stand', format, fassung, zeitpunkt, stand }. `format` wie im Speicher (stand.js), `fassung` der
 // Bauzeitpunkt der App, `zeitpunkt` wann gesichert wurde (beide ISO). `stand` ist `z`, ohne Auswahl: Neue Felder gehen von selbst mit.
-// Die Datei ist fremde Eingabe. Sie läuft durch dieselbe Prüfung und Umwandlung wie der Stand beim Laden; dazu wird der Plan
-// genauer angesehen, denn ein falsches Datum darin ließe die Planseite scheitern.
+// Die Datei ist fremde Eingabe. Sie läuft durch dieselbe Prüfung und Umwandlung wie der Stand beim Laden; davor und danach sieht
+// pruefung.js nach Größe und Art jedes Felds.
 import { ausText, Veraltet, Gesperrt } from '../kern/zustand.js';
-import { isoTag } from '../helfer.js';
+import { isoTag, kurz, lesbar } from '../helfer.js';
 import { z, speichern, ersetze, FORM } from './stand.js';
 import { daten, rezept } from './rezepte.js';
 import { abgelaufen } from './timer.js';
-import { teilKey } from './vorgang.js';
+import { teilKey, ausKey } from './vorgang.js';
 import { ordneKochstand, bleibtBeimOrdnen } from './lebenslauf.js';
 import { inFormat2, gleicheRezepteAb } from './umwandlung.js';
+import { zuGross, bereinigt } from './pruefung.js';
 
 const ART = 'rezepte-stand';
+/** Zeichen. Ein Stand hat einige Zehntausend; mehr als das Zwanzigfache ist nichts von uns. */
+export const DATEI_HOECHSTENS = 1_000_000;
 const istObjekt = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 
 export const sicherungsName = (jetzt = Date.now()) => `${ART}-${isoTag(new Date(jetzt))}.json`;
@@ -33,12 +36,6 @@ export function merkeSicherung(jetzt = Date.now()) {
 /** Zeitpunkt der letzten Sicherung oder null. */
 export const letzteSicherung = () => (Number.isFinite(z.sicherung.um) ? z.sicherung.um : null);
 
-const istTag = (x) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x);
-const passtTermin = ({ datum, zeit, tage }) => (datum == null || istTag(datum))
-  && (zeit == null || /^\d{1,2}:\d{2}$/.test(zeit))
-  && (tage == null || (istObjekt(tage) && Object.values(tage).every((x) => x == null || istTag(x))));
-const passtPortion = (n) => Number.isFinite(n) && n > 0;
-
 /** Was beim Sichern lief und inzwischen abgelaufen ist, gilt als bemerkt: Sonst läutete beim Laden alles auf einmal. */
 export function quittiereAbgelaufene(stand, jetzt) {
   const still = (t) => (t && t.ende <= jetzt ? { ...t, still: true } : t);
@@ -48,18 +45,19 @@ export function quittiereAbgelaufene(stand, jetzt) {
 }
 
 /**
- * Einen fremden Stand im Format `format` prüfen und auf das heutige bringen: { stand, verloren }; null, wenn er nicht zu brauchen ist.
+ * Einen fremden Stand im Format `format` prüfen und auf das heutige bringen: { stand, verloren }; null, wenn er nicht zu brauchen
+ * ist. Wirft nie.
  */
 export function pruefeStand(fremd, format, jetzt = Date.now()) {
-  if (!istObjekt(fremd) || !Array.isArray(fremd.plan)) return null;
+  if (!istObjekt(fremd) || !Array.isArray(fremd.plan) || zuGross(fremd)) return null;
   let heil = true;
   let verloren = false;
   const { format: _, nr, ...gelesen } = ausText(JSON.stringify({ ...fremd, format }), FORM,
     () => { heil = false; }, () => { verloren = true; });
-  if (!heil || !gelesen.plan.every(passtTermin) || !Object.values(gelesen.portionen).every(passtPortion)) return null;
-  if (format >= FORM.format) return { stand: gelesen, verloren };
-  const neu = inFormat2(gelesen, jetzt);
-  return { stand: neu.stand, verloren: verloren || neu.verloren };
+  if (!heil) return null;
+  const heutig = format >= FORM.format ? { stand: gelesen, verloren: false } : inFormat2(gelesen, jetzt);
+  const rein = bereinigt(heutig.stand);
+  return rein && { stand: rein.stand, verloren: verloren || heutig.verloren || rein.verloren };
 }
 
 /**
@@ -69,6 +67,7 @@ export function pruefeStand(fremd, format, jetzt = Date.now()) {
 export function liesSicherung(text, jetzt = Date.now()) {
   const unlesbar = { art: 'unlesbar' };
   let datei;
+  if (text.length > DATEI_HOECHSTENS) return unlesbar;
   try { datei = JSON.parse(text); } catch { return unlesbar; }
   if (!istObjekt(datei) || datei.art !== ART || !Number.isInteger(datei.format) || datei.format < 1) return unlesbar;
   if (datei.format > FORM.format) return { art: 'neuer' };
@@ -80,26 +79,32 @@ export function liesSicherung(text, jetzt = Date.now()) {
 /** Die Stelle in einem Kochvorgang, wie sie im Kochmodus heißt; aus dem Stand allein, denn er gehört noch nicht diesem Gerät. */
 function stelleIn(s, r) {
   if (s.jetzt === 'pause') return 'Pause';
+  if (!r) return `Schritt ${s.fertig.length + 1}`;
   const gesamt = r.bausteine.filter((b) => s.teile.includes(teilKey(r, b))).reduce((n, b) => n + b.schritte.length, 0);
   return s.fertig.length < gesamt ? `Schritt ${s.fertig.length + 1} von ${gesamt}` : `${gesamt} von ${gesamt} erledigt`;
 }
 
 /**
- * Für die Gegenüberstellung: { gerichte (Rezepte), unbekannt, vorgaenge, timer, abgelaufen, kochen } als Rezepte und Zahlen;
- * `kochen`: [{ r, stelle, liegt }]. Gezählt wird nur, was nach dem Laden bleibt.
+ * Für die Gegenüberstellung: { gerichte (Rezepte), geplant, unbekannt, vorgaenge, timer, abgelaufen, kochen } als Rezepte und
+ * Zahlen; `geplant`: Gerichte im Plan, auch die, die dieses Gerät nicht kennt; `unbekannt`: wie viele Gerichte in Plan, Kochen und
+ * Timern es nicht kennt; `kochen`: [{ name, stelle, liegt }]. Gezählt wird nur, was nach dem Laden bleibt.
  */
 export function standUebersicht(stand = z, jetzt = Date.now()) {
   const gerichte = stand.plan.map((e) => rezept(e.rezept)).filter(Boolean);
   const bleibt = bleibtBeimOrdnen(stand, jetzt);
-  const timer = bleibt.timer.filter((t) => rezept(t.id.split('/')[0]));
+  const { timer } = bleibt;
+  const genannt = new Set([
+    ...stand.plan.map((e) => e.rezept), ...bleibt.vorgaenge.map(({ id }) => stand.kochen[id].anlass.rezept), ...timer.map((t) => ausKey(t.id).rid)
+  ]);
   return {
     gerichte,
-    unbekannt: stand.plan.length - gerichte.length,
+    geplant: stand.plan.length,
+    unbekannt: [...genannt].filter((rid) => !rezept(rid)).length,
     vorgaenge: bleibt.vorgaenge.length,
     kochen: bleibt.vorgaenge.map(({ id, liegt }) => {
       const s = stand.kochen[id];
       const r = rezept(s.anlass.rezept);
-      return { r, stelle: stelleIn(s, r), liegt };
+      return { name: r ? kurz(r) : lesbar(s.anlass.rezept) || 'Gericht', stelle: stelleIn(s, r), liegt };
     }),
     timer: timer.length,
     abgelaufen: timer.filter((t) => abgelaufen(t, jetzt)).length
@@ -132,13 +137,15 @@ function unveraendert(damals) {
  * Den Stand dieses Geräts durch `neu` ersetzen und an die heutigen Rezepte anpassen. Liefert { art: 'geladen', rueckgaengig },
  * { art: 'voll' } (kein Platz für die Kopie des alten Stands) oder { art: 'unlesbar' }; bei den letzten beiden ist alles wie zuvor.
  * `rueckgaengig()` liefert 'zurueck', 'geaendert' (seit dem Laden ist etwas geschehen, das verloren ginge) oder 'voll'; bei den
- * letzten beiden bleibt alles, wie es ist, und der alte Stand liegt weiter als Kopie da.
+ * letzten beiden bleibt alles, wie es ist, und der alte Stand liegt weiter als Kopie da. `danach` darf `z` gleich nach dem
+ * Tausch noch ändern.
  */
-export function tauscheAus(neu, jetzt = Date.now()) {
+export function tauscheAus(neu, jetzt = Date.now(), danach = null) {
   const vorher = structuredClone(z);
   if (!ersetze(neu)) return { art: 'voll' };
   const stelleHer = () => ersetze(structuredClone(vorher), { aufheben: false });
   try {
+    if (danach) { danach(); speichern(); }
     gleicheRezepteAb(); // der Stand kann älter sein als die Rezepte
     ordneKochstand(jetzt);
   } catch (fehler) {

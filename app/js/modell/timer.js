@@ -3,7 +3,7 @@
 // (`vorgang: null`, in älteren Ständen eine Kennung, die es nicht mehr gibt): Er gehört zu einem wartenden Teil (lebenslauf.js)
 // und zählt für kein anderes Kochen.
 // `still`: Es wird nicht mehr geläutet („Ton aus", oder die Karte des Teils ist erschienen).
-import { kurz, anzahl } from '../helfer.js';
+import { kurz, anzahl, lesbar } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { rezept, baustein } from './rezepte.js';
 import { ausKey } from './vorgang.js';
@@ -15,14 +15,18 @@ export function timerOrt(t) {
   const b = baustein(r, bid);
   return { r, b, schritt: b?.schritte.find((s) => s.id === sid) };
 }
-/** Der Teil für die Anzeige; gibt es ihn nicht mehr, steht dort das Gericht. */
+/** Der Teil für die Anzeige; gibt es ihn nicht mehr, steht dort das Gericht, kennt diese Fassung auch das nicht, seine Kennung lesbar. */
 export function timerTeil(t) {
   const { r, b } = timerOrt(t);
-  return b || { id: ausKey(t.id).bid, name: kurz(r) };
+  const { rid, bid } = ausKey(t.id);
+  return b || { id: bid, name: r ? kurz(r) : lesbar(rid) || 'Timer' };
 }
 
-/** Alle Timer, deren Rezept es noch gibt. */
-export const timerListe = () => z.timer.filter((t) => timerOrt(t).r);
+/**
+ * Alle Timer. Auch die eines Gerichts, das diese Fassung nicht kennt (übernommen von einem Gerät mit neuerer): Sie läuten,
+ * stehen in jeder Zeile und enden nur von Hand. Lernt die App das Rezept kennen, sind sie wie alle anderen.
+ */
+export const timerListe = () => [...z.timer];
 export const findeTimer = (id) => z.timer.find((t) => t.id === id);
 export const hatTimer = () => z.timer.length > 0;
 
@@ -105,9 +109,9 @@ export function verlaengereTimer(id, minuten, jetzt = Date.now()) {
   speichern();
 }
 
-/** Beim Start: Timer aussortieren, deren Rezept es nicht mehr gibt oder die abgelaufen sind und deren Teil fehlt. */
+/** Beim Start: abgelaufene Timer aussortieren, deren Teil es im Rezept nicht mehr gibt. Kennt die App das Rezept nicht, bleiben sie. */
 export function raeumeTimer(jetzt = Date.now()) {
-  const da = timerListe().filter((t) => timerOrt(t).b || !abgelaufen(t, jetzt));
+  const da = z.timer.filter((t) => { const { r, b } = timerOrt(t); return !r || b || !abgelaufen(t, jetzt); });
   if (da.length === z.timer.length) return;
   z.timer = da;
   speichern();
@@ -123,10 +127,10 @@ export function raeumeVorgaenger(r, bausteine, jetzt = Date.now()) {
   speichern();
 }
 
-/** Gehört der lose Timer zu einem Teil, der noch auf „Erledigt" wartet? Dann endet er nie von selbst. */
+/** Gehört der lose Timer zu einem Teil, der noch auf „Erledigt" wartet? Dann endet er nie von selbst. Ohne Rezept kann das sein. */
 export function wartetAufErledigt(t, haken = z.erledigt) {
   const { r, b } = timerOrt(t);
-  return !!b && amEnde(t) && !haken[r.id]?.[b.id];
+  return !r || !!b && amEnde(t) && !haken[r.id]?.[b.id];
 }
 
 /**
@@ -148,7 +152,7 @@ const istLaut = (t, jetzt) => !t.still && abgelaufen(t, jetzt);
 /** Läuft oder läutet ein Timer? Gilt auch, bevor die Rezepte geladen sind. */
 export const timerAktiv = (jetzt = Date.now()) => z.timer.some((t) => !abgelaufen(t, jetzt) || istLaut(t, jetzt));
 
-/** Geläutet wird ohne Zeitgrenze, aber nur, wo auch „Ton aus" steht: Ein Timer ohne Rezept hat keine Zeile. */
+/** Geläutet wird ohne Zeitgrenze. */
 export const laeutet = (jetzt = Date.now()) => timerListe().some((t) => istLaut(t, jetzt));
 /** Millisekunden von einem Läuten zum nächsten: in der ersten Minute nach einem Ablauf dicht, danach alle 10 s. */
 export const laeutAbstand = (jetzt = Date.now()) => (timerListe().some((t) => istLaut(t, jetzt) && jetzt - t.ende < 60000) ? 2000 : 10000);

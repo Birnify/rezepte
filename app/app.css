@@ -934,10 +934,13 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
 .leise { color: var(--neben); }
 .laufend { padding: 6px 12px; gap: 12px; width: 100%; text-align: left; }
 .laufend .zeile-text { line-height: 1.25; }
+/* Zustand und, aufgeklappt, der Name brechen um, statt abgeschnitten zu werden */
+.laeuftblatt .laufend .zeile-text :is(span, [aria-expanded="true"] b) { white-space: normal; overflow: visible; }
 .vorgangszeile + .vorgangszeile { border-top: 1px solid var(--linie); }
 .vorgangskopf { min-height: 64px; padding: 0 16px 0 8px; display: flex; align-items: center; gap: 14px; }
 .vorgangsknoepfe { padding: 0 8px 10px; display: flex; gap: 24px; }
-.vorgangsknoepfe .wegwerfen { flex: 0 0 auto; min-width: 150px; }
+.vorgangsknoepfe .wegwerfen { flex: 0 1 auto; min-width: 150px; }
+.vorgangsknoepfe .weiterknopf { flex: 1 0 auto; } /* „beendet 1 Timer" daneben drückt das Wort nicht aus dem Knopf */
 .umriss.weiterknopf { box-shadow: inset 0 0 0 1px rgba(17,17,17,.4); font-weight: 600; }
 .umriss.haupt { background: var(--schrift); box-shadow: none; color: #FFFFFF; font-weight: 600; }
 @media (max-width: 359px) {

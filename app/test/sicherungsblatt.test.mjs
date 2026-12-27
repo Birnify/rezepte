@@ -121,3 +121,26 @@ test('Meldung und Ablaufzeile haben ihren Platz unter dem Kopf des Blatts', asyn
   assert.ok(html.indexOf('blattlage') < html.indexOf('sicherinhalt'));
   assert.equal(html.split('data-meldung').length, 2, 'nur einmal');
 });
+
+test('Kennt das Gerät ein Gericht nicht, steht „Neu laden" vorn und das Übernehmen daneben', async () => {
+  leeren();
+  const a = await oeffne();
+  window.matchMedia = () => ({ matches: false });
+  const stand = (rid) => ({ ...structuredClone(a.stand.z), plan: [{ rezept: rid, datum: null, tage: {} }] });
+  for (const [seite, trotzdem] of [['laden', 'sicherungErsetzen'], ['uebernehmen', 'planUebernehmen']]) {
+    const zeige = (rid) => {
+      a.kern.oeffneBlatt({ art: 'sicherung', seite, gelesen: { art: 'gut', stand: stand(rid), vom: Date.now(), verloren: false, frisch: true, ohne: ['auswahl'] } });
+      return a.html();
+    };
+    const haupt = (html) => /class="[^"]*\bhaupt\b[^"]*" data-aktion="(\w+)"/.exec(html)[1];
+    const fremd = zeige('neues-rezept');
+    assert.match(fremd, /1 Gericht kennt dieses Gerät noch nicht/);
+    assert.match(haupt(fremd), /neuLaden/i);
+    assert.ok(fremd.includes(`data-aktion="${trotzdem}"`));
+    const vertraut = zeige('r');
+    assert.equal(haupt(vertraut), trotzdem);
+    assert.ok(!vertraut.includes('kennt dieses Gerät'));
+    assert.equal(vertraut.includes('Einkaufshaken sind nicht dabei.'), seite === 'uebernehmen');
+    assert.match(vertraut, /aria-label="Zurück: Sichern und übertragen">.*<span>Sichern<\/span>/);
+  }
+});

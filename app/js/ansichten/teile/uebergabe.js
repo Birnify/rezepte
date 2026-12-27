@@ -4,10 +4,11 @@ import { offenesBlatt, schliesseBlatt } from '../../kern/blatt.js';
 import { neuZeichnen } from '../../kern/buehne.js';
 import { aenderungen } from '../../kern/zustand.js';
 import { lesung, schaueNach } from '../../kern/einstieg.js';
+import { gehe } from '../../kern/router.js';
 import { adresse, paketAus } from '../../adressen.js';
 import { esc, anzahl, gerichte } from '../../helfer.js';
 import { standUebersicht } from '../../modell/sicherung.js';
-import { macheLinks, liesPaket, uebernimm } from '../../modell/uebergabe.js';
+import { macheLinks, mussNeuPacken, codeVeraltet, liesPaket, uebernimm } from '../../modell/uebergabe.js';
 import { beendeAlles } from '../../modell/abschluss.js';
 import { kochstandMeldung } from '../../modell/umwandlung.js';
 import { packe, entpacke } from '../../dienste/packen.js';
@@ -15,6 +16,7 @@ import { qrCode } from '../../dienste/qr.js';
 import { teileLink, kopiere, ausZwischenablage } from '../../dienste/teilen.js';
 import { bitteUmDauerspeicher } from '../../dienste/dauerspeicher.js';
 import { ladeGeplanteFotos } from '../../dienste/fotos.js';
+import { ladeNeu } from '../../dienste/fassung.js';
 import { qrBild } from '../../ui/qrbild.js';
 import { aktionsSymbol } from '../../ui/icons.js';
 import { hinweis, mitRueckgaengig, sage } from '../../ui/hinweis.js';
@@ -23,22 +25,37 @@ import { hinweis, mitRueckgaengig, sage } from '../../ui/hinweis.js';
 export const alsUrl = (paket) => new URL(adresse.uebernahme(paket), document.baseURI).href;
 
 // ---------- Die Links zum Stand ----------
-// Sie entstehen vorab, sobald das Blatt offen ist: Das iPhone erlaubt Kopieren und Teilen nur unmittelbar im Tipp.
+// Das iPhone erlaubt Kopieren und Teilen nur unmittelbar im Tipp, dort ist zum Packen keine Zeit. Deshalb liegt, solange das
+// Blatt offen ist, immer ein Paket bereit, das höchstens eine halbe Minute alt ist (`mussNeuPacken`).
 
 const standNr = () => `${aenderungen()}|${lesung()}`;
 
-/** Nach jedem Zeichnen der Planseite: Zeigt das offene Blatt etwas zum Übertragen, gehören die Links zum heutigen Stand. */
+const NACHSEHEN = 5000;
+let wecker = 0;
+
+/**
+ * Nach jedem Zeichnen der Planseite und danach alle paar Sekunden: Zeigt das offene Blatt etwas zum Übertragen, gehören die Links
+ * zum heutigen Stand und sind frisch gepackt. `code` ist, was die Seite mit dem QR-Code zeigt; er wechselt seltener.
+ */
 export function haltLinksFrisch() {
+  clearTimeout(wecker);
   const blatt = offenesBlatt();
-  if (blatt?.art !== 'sicherung' || !['start', 'qr'].includes(blatt.seite) || blatt.linksVon === standNr()) return;
+  if (blatt?.art !== 'sicherung' || !['start', 'qr'].includes(blatt.seite)) return;
+  wecker = setTimeout(haltLinksFrisch, NACHSEHEN);
   const von = standNr();
-  Object.assign(blatt, { linksVon: von, links: null });
-  blatt.packt = macheLinks({ packe, alsUrl }).then((links) => {
-    if (blatt.linksVon !== von) return blatt.packt;
+  if (blatt.packt && blatt.linksVon === von && !(blatt.links && mussNeuPacken(blatt.links, von, von))) return;
+  if (blatt.linksVon !== von) blatt.links = null;
+  blatt.linksVon = von;
+  const packt = macheLinks({ packe, alsUrl }).then((links) => {
+    if (blatt.packt !== packt) return blatt.packt; // inzwischen wird Neueres gepackt
     blatt.links = links;
-    if (offenesBlatt() === blatt && blatt.seite === 'qr') neuZeichnen();
+    if (codeVeraltet(blatt.code, blatt.codeVon, von)) {
+      Object.assign(blatt, { code: links, codeVon: von });
+      if (offenesBlatt() === blatt && blatt.seite === 'qr') neuZeichnen();
+    }
     return links;
   });
+  blatt.packt = packt;
 }
 
 // ---------- Seiten ----------
@@ -48,7 +65,7 @@ const umriss = (aktion, text, symbol = '') => `<button type="button" class="umri
 export const kopierKnopf = (aktion, haupt) => `<button type="button" class="umriss${haupt ? ' haupt' : ''}" data-aktion="${aktion}">${aktionsSymbol('kopieren', haupt)}<span>Kopieren</span></button>`;
 
 function wasDrinIst(da) {
-  return [gerichte(da.gerichte.length + da.unbekannt), da.vorgaenge && anzahl(da.vorgaenge, 'Kochvorgang', 'Kochvorgänge'), da.timer && `${da.timer} Timer`]
+  return [da.geplant ? gerichte(da.geplant) : '', da.vorgaenge && anzahl(da.vorgaenge, 'Kochvorgang', 'Kochvorgänge'), da.timer && `${da.timer} Timer`]
     .filter(Boolean).join(' · ');
 }
 const laeuftHier = (da) => da.vorgaenge + da.timer > 0;
@@ -61,7 +78,7 @@ const nichtDabei = (wo, ohne) => (ohne.length ? `Nicht im ${wo}: ${ohne.map((x) 
 /** Karte „Plan aufs andere Gerät" auf der ersten Seite des Blatts. `heraus`: Kopiert oder geteilt ist er schon. */
 export function sendeKarte({ heraus, ohne = [] }) {
   const da = standUebersicht();
-  if (!da.gerichte.length && !da.unbekannt && !laeuftHier(da)) {
+  if (!da.geplant && !laeuftHier(da)) {
     return '<div class="karte sendekarte"><div><h3>Plan aufs andere Gerät</h3><small>Noch nichts geplant</small></div></div>';
   }
   const danach = heraus ? `<div class="heraus"><p><b>${heraus}.</b> ${laeuftHier(da) ? BEENDEN : 'Jetzt auf dem anderen Gerät übernehmen.'}</p>
@@ -74,8 +91,8 @@ export function sendeKarte({ heraus, ohne = [] }) {
 
 const ZU_GROSS = 'Der Plan ist zu groß für einen Link. Nimm „Sicherung speichern“ und lade die Datei auf dem anderen Gerät.';
 
-/** Inhalt und Fuß der Seite mit dem QR-Code. */
-export function qrSeite({ links }) {
+/** Inhalt und Fuß der Seite mit dem QR-Code; `code`: die Links, deren Code gezeigt wird. */
+export function qrSeite({ code: links }) {
   const da = standUebersicht();
   const beenden = laeuftHier(da) ? `<p>${BEENDEN}</p>` : '';
   const code = links?.code;
@@ -142,7 +159,9 @@ export function uebernimmPlan(gelesen, verlasse) {
 
 async function gib(weg) {
   const blatt = offenesBlatt();
-  const { link } = blatt.links ?? await blatt.packt;
+  if (mussNeuPacken(blatt.links, blatt.linksVon, standNr())) haltLinksFrisch(); // etwa nach einer Pause der App
+  const da = !mussNeuPacken(blatt.links, blatt.linksVon, standNr());
+  const { link } = da ? blatt.links : await blatt.packt;
   if (!link) { hinweis(ZU_GROSS); return false; }
   const wort = await weg(link.url);
   if (!wort || offenesBlatt() !== blatt) return false;
@@ -159,14 +178,14 @@ async function pruefe(text, leer) {
   if (!paket) { blatt.fehler = leer; return true; }
   const gelesen = await liesLink(paket);
   if (offenesBlatt() !== blatt) return false;
-  Object.assign(blatt, { gelesen, fehler: '', seite: gelesen.art === 'gut' ? 'uebernehmen' : 'abgelehnt' });
+  Object.assign(blatt, { gelesen, paket, fehler: '', seite: gelesen.art === 'gut' ? 'uebernehmen' : 'abgelehnt' });
   return true;
 }
 
 export const uebergabeAktionen = {
   planKopieren: () => gib(async (url) => (await kopiere(url) ? 'Kopiert' : null)),
   planTeilen: () => gib(async (url) => TEILEN[await teileLink('Mein Plan', url, { still: true })]),
-  planCode: () => { offenesBlatt().seite = 'qr'; return true; },
+  planCode: () => { Object.assign(offenesBlatt(), { seite: 'qr', code: null, packt: null }); return true; }, // frisch packen
   hierBeenden: () => {
     const { text, rueckgaengig } = beendeAlles();
     offenesBlatt().heraus = null;
@@ -178,6 +197,12 @@ export const uebergabeAktionen = {
     return pruefe(text, text == null ? 'Das Einfügen ging hier nicht. Setze den Link unten ein.' : 'In der Zwischenablage ist kein Link mit einem Plan.');
   },
   planPruefen: () => pruefe(offenesBlatt().text, 'Das ist kein Link mit einem Plan.'),
+  /** Auf der Seite des Links bleibt das Paket über das Neuladen erhalten, im Blatt nicht. */
+  planNeuLaden: () => {
+    const { paket } = offenesBlatt();
+    schliesseBlatt(() => { gehe(adresse.uebernahme(paket)); ladeNeu(); });
+    return false;
+  },
   planUebernehmen: () => {
     const blatt = offenesBlatt();
     const art = uebernimmPlan(blatt.gelesen, schliesseBlatt);

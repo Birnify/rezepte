@@ -18,7 +18,7 @@ import { ladeGeplanteFotos } from '../../dienste/fotos.js';
 import { bogen, blattlage, pfeil } from '../../ui/bausteine.js';
 import { kreuz, pfeilLinks, warnung, zeilenSymbol } from '../../ui/icons.js';
 import { hinweis, mitRueckgaengig } from '../../ui/hinweis.js';
-import { ausDerSicherung, diesesGeraet, vomAnderenGeraet, wirdErsetzt } from './gegenueber.js';
+import { ausDerSicherung, diesesGeraet, vomAnderenGeraet, wirdErsetzt, kenntNichtAlles, unbekanntHinweis } from './gegenueber.js';
 import { ABGELEHNT, KOPIE, sendeKarte, qrSeite, einfuegenSeite } from './uebergabe.js';
 
 const NAME = 'Sichern und übertragen';
@@ -36,11 +36,17 @@ export const uebernehmenZeile = (unter) => knopfZeile({ aktion: 'planUebernahme'
 // ---------- Seiten des Blatts ----------
 
 const schliessen = `<button type="button" class="rund" data-aktion="blattZu" aria-label="Schließen">${kreuz}</button>`;
-const zurueck = `<button type="button" class="zurueck" data-aktion="sicherungZurueck" aria-label="Zurück: ${NAME}">${pfeilLinks}<span>${NAME}</span></button>`;
+const zurueck = `<button type="button" class="zurueck" data-aktion="sicherungZurueck" aria-label="Zurück: ${NAME}">${pfeilLinks}<span>Sichern</span></button>`; // der ganze Name passt bei 320 px nicht
 
 const fuss = (aktion, text) => `<div class="sicherfuss aktionen">
     <button type="button" class="aktion" data-aktion="blattZu">Abbrechen</button>
     <button type="button" class="aktion haupt" data-aktion="${aktion}">${text}</button></div>`;
+
+/** Nennt der fremde Stand ein unbekanntes Gericht, steht „Neu laden" vorn; `trotzdem`: die Aktion, die sonst die Hauptaktion ist. */
+const fussMitNeuLaden = (aktion, trotzdem, text) => `<div class="sicherfuss stapel">
+    <div class="knopfpaar"><button type="button" class="umriss" data-aktion="blattZu">Abbrechen</button>
+    <button type="button" class="umriss" data-aktion="${trotzdem}">${text}</button></div>
+    <button type="button" class="umriss haupt" data-aktion="${aktion}">Neu laden</button></div>`;
 
 const seite = (name, kopf, inhalt, unten = '') => bogen(name, `<div class="sicherkopf">${kopf}${schliessen}</div>
     ${blattlage}<div class="sicherinhalt">${inhalt}</div>${unten}`, 'sicherblatt');
@@ -77,9 +83,11 @@ function startSeite({ dauerhaft, neue, heraus, ohne }) {
 }
 
 const ladeSeite = ({ gelesen }) => seite('Sicherung laden?', zurueck, `<h2>Sicherung laden?</h2>
+    ${kenntNichtAlles(gelesen) ? unbekanntHinweis(gelesen, 'Danach die Datei noch einmal wählen. ') : ''}
     ${ausDerSicherung(`Sicherung vom ${tag(gelesen.vom)}`, gelesen)}
     ${diesesGeraet('enden mit dem Ersetzen')}
-    <p class="neben">${KOPIE}</p>`, fuss('sicherungErsetzen', 'Ersetzen'));
+    <p class="neben">${KOPIE}</p>`,
+  kenntNichtAlles(gelesen) ? fussMitNeuLaden('neuLaden', 'sicherungErsetzen', 'Trotzdem ersetzen') : fuss('sicherungErsetzen', 'Ersetzen'));
 
 const absage = (titel, text, aktion, knopf) => () =>
   seite(titel, zurueck, `<h2>${titel}</h2><p role="alert">${text}</p>`, fuss(aktion, knopf));
@@ -90,9 +98,11 @@ function qr(blatt) {
 }
 
 const uebernehmen = ({ gelesen }) => seite('Plan übernehmen?', zurueck, `<h2>Plan übernehmen?</h2>
+    ${kenntNichtAlles(gelesen) ? unbekanntHinweis(gelesen) : ''}
     ${vomAnderenGeraet(gelesen)}
     ${wirdErsetzt()}
-    <p class="neben">${KOPIE}</p>`, fuss('planUebernehmen', 'Übernehmen'));
+    <p class="neben">${KOPIE}</p>`,
+  kenntNichtAlles(gelesen) ? fussMitNeuLaden('planNeuLaden', 'planUebernehmen', 'Trotzdem übernehmen') : fuss('planUebernehmen', 'Übernehmen'));
 
 function abgelehnt({ gelesen }) {
   const { titel, text, neuLaden } = ABGELEHNT[gelesen.art];

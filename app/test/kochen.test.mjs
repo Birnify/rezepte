@@ -136,12 +136,12 @@ test('Startort: gemerkt beim Beginn, bleibt beim Blättern und Timersprung; Koch
   assert.equal(gespeichert(r).von, '#/', 'neu von der Übersicht begonnen');
 });
 
-test('Timer ohne Rezept oder Teil werden aussortiert', () => {
+test('Abgelaufene Timer ohne Teil werden aussortiert, die unbekannter Rezepte nie', () => {
   vorbereitet('da', null);
   const ende = 1000; // abgelaufen
   z.timer = ['da/jus/s01', 'weg/jus/s01', 'da/weg/s01'].map((id) => ({ id, vorgang: 'da~1', ende }));
   t.raeumeTimer();
-  assert.deepEqual(z.timer.map((x) => x.id), ['da/jus/s01']);
+  assert.deepEqual(z.timer.map((x) => x.id), ['da/jus/s01', 'weg/jus/s01']);
 });
 
 test('Timer eines entfernten Teils läuft unter dem Namen des Gerichts weiter, bis er abgelaufen und angetippt ist', () => {

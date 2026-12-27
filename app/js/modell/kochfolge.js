@@ -379,7 +379,7 @@ function merkePlatz(k, key) {
 const zurPause = ({ s, teile, jetzt }) => !!s.ausPause && !s.ansicht && !naechsterSchritt(teile, merkVon(s), jetzt).schritt;
 
 function letzteStelle(s) {
-  let ab = (s.ansicht?.ab ?? s.verlauf.length) - 1;
+  let ab = Math.min(s.ansicht?.ab ?? Infinity, s.verlauf.length) - 1; // `verlauf` kann seither kürzer geworden sein
   while (ab >= 0 && s.verlauf[ab] === gezeigt(s)) ab--;
   return ab;
 }
@@ -535,13 +535,17 @@ function zeigeEigenen(timer, { r, b, schritt }, id, jetzt) {
 /**
  * Tipp auf eine Timer-Kapsel oder -Leiste, auch aus einem anderen Gericht. `offen`: der gerade gezeigte Vorgang oder null;
  * führt der Tipp hinaus, wird er für `zurGemerktenStelle` gemerkt. Liefert, wohin es geht: { vorgang }, beim Timer eines
- * wartenden Teils { wartend: Gericht } (er öffnet nie den Kochmodus und verstummt, wenn er abgelaufen ist), sonst null: Den
- * Teil gibt es nicht mehr, und ein abgelaufener Timer ist damit beendet.
+ * wartenden Teils { wartend: Gericht } (er öffnet nie den Kochmodus und verstummt, wenn er abgelaufen ist; das Gericht ist
+ * null, wenn diese Fassung es nicht kennt), sonst null: Den Teil gibt es nicht mehr, und ein abgelaufener Timer ist damit beendet.
  */
 export function zeigeTimer(id, offen, jetzt = Date.now()) {
   const timer = findeTimer(id);
   const ort = timer ? timerOrt(timer) : {};
-  if (!ort.r) return null;
+  if (!timer) return null;
+  if (!ort.r) {
+    if (abgelaufen(timer, jetzt)) stelleStill(timer.id);
+    return { wartend: null };
+  }
   if (!ort.b) {
     if (abgelaufen(timer, jetzt)) beendeTimer(timer.id);
     return null;
@@ -670,7 +674,7 @@ function timerAngabe(t, { id, r }, jetzt) {
   const um = abgelaufen(t, jetzt);
   return {
     id: t.id, b, name: b.name, ende: t.ende, zeit: ablageZeit(t, jetzt), abgelaufen: um, tonAus: um && !t.still,
-    fremd: !gehoertZu(t, id), zustand: seins.id !== r.id ? kurz(seins) : schritt ? timerZustand(schritt) : ''
+    fremd: !gehoertZu(t, id), zustand: !seins ? '' : seins.id !== r.id ? kurz(seins) : schritt ? timerZustand(schritt) : ''
   };
 }
 
