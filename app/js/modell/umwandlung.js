@@ -4,7 +4,8 @@
 //    seinen Platz (Regel an `vergleiche`).
 import { z, speichern, wandleUm, gueltig, istVorgang, gesaeubert } from './stand.js';
 import { daten, rezept } from './rezepte.js';
-import { ausKey, teilKey, schrittKeys, neueKennung, istBegonnen } from './vorgang.js';
+import { ausKey, teilKey, schrittKeys, neueKennung, istBegonnen, gerichtZu } from './vorgang.js';
+import { istGangKey } from './menue.js';
 
 const TAG = 24 * 3600000;
 const PAUSE = 'pause';
@@ -159,9 +160,9 @@ export function wandleAltenStand(jetzt) {
  * die Tabelle nicht zu dem, was schon zu sehen war, gilt das heutige Rezept (`heute`) als bekannt.
  */
 function bekannteSchritte(s, heute) {
-  const rid = s.anlass.rezept;
+  const rid = s.anlass.rezept; // ein Menü hat sich die Schritte immer gemerkt
   const gesehen = [...s.fertig, ...(s.verlauf || []), s.jetzt, s.ansicht?.karte, s.ruecknahme?.key]
-    .filter((key) => key && key !== PAUSE);
+    .filter((key) => key && key !== PAUSE && !istGangKey(key));
   const tabelle = (daten.schrittnummern?.[rid] || []).map((x) => `${rid}/${x}`);
   const damals = s.bekannt || (gesehen.every((key) => tabelle.includes(key)) ? tabelle : heute);
   return [...new Set([...damals, ...gesehen])];
@@ -192,17 +193,23 @@ function trageNach(fertig, key, keys) {
   fertig.splice(fertig.indexOf(danach), 0, key);
 }
 
+/** „huhn/jus/s03" und „huhn/jus" → „huhn/jus" */
+const teilAus = (key) => key.split('/').slice(0, 2).join('/');
+
 /**
- * Den Vorgang an das heutige Rezept anpassen: { neu, geaendert }. `neu`: derselbe, wenn nichts zu tun ist, null, wenn kein
+ * Den Vorgang an das heutige Rezept anpassen (`r` aus `gerichtZu`): { neu, geaendert }. `neu`: derselbe, wenn nichts zu tun ist, null, wenn kein
  * Teil bleibt. `geaendert`: Es betrifft den Koch; sonst merkt sich der Vorgang nur die heutigen Schritte.
  */
 function abgeglichen(s, r) {
-  const teilDa = (key) => r.bausteine.some((b) => b.id === ausKey(key).bid);
+  const ihre = (r.gerichte ?? [r]).map((x) => x.id);
+  // Gang-Karten und, beim Menü, Teile von Gerichten, die dieses Gerät nicht kennt, bleiben, wie sie sind.
+  const unberuehrt = (key) => istGangKey(key) || (s.anlass.art === 'menue' && !ihre.includes(ausKey(key).rid));
+  const teilDa = (key) => unberuehrt(key) || r.bausteine.some((b) => teilKey(r, b) === teilAus(key));
   const teile = s.teile.filter(teilDa);
   if (!teile.length) return { neu: null, geaendert: true };
   const bausteine = r.bausteine.filter((b) => teile.includes(teilKey(r, b)));
-  const heute = schrittKeys(r, bausteine);
-  const da = (key) => key === PAUSE || heute.includes(key);
+  const heute = [...(s.bekannt ?? []).filter(unberuehrt), ...schrittKeys(r, bausteine)];
+  const da = (key) => key === PAUSE || unberuehrt(key) || heute.includes(key);
   const damals = bekannteSchritte(s, heute);
   const fertig = s.fertig.filter(da);
   const jetzt = s.jetzt != null && da(s.jetzt) ? s.jetzt : null;
@@ -245,7 +252,7 @@ export function gleicheRezepteAb() {
   let zuSpeichern = gesaeubert(); // was beim Lesen herausfiel, soll auch im Speicher weg sein
   if (zuSpeichern) meldung = VERLOREN;
   for (const [id, s] of Object.entries(z.kochen)) {
-    const r = rezept(s.anlass.rezept);
+    const r = gerichtZu(s);
     if (!r) continue; // fehlt das ganze Rezept, bleibt der Vorgang unbeachtet liegen
     const { neu, geaendert } = abgeglichen(s, r);
     if (neu === s) continue;

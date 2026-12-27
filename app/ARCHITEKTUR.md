@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), einkauf, plan, tagesplan, tagesrechnung, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
+js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), einkauf, plan, tagesplan, tagesrechnung, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -226,6 +226,14 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - **Wartender Teil:** „Fertig" hakt nur getane Teile ab. Läuft am Ende eines Teils noch eine Wartezeit, bleibt er offen und sein Timer läuft mit
   `vorgang: null` weiter (`wartenderTeil`). Er ist nie vorgewählt oder überfällig und öffnet nie den Kochmodus; „Erledigt" beendet ihn
   (`abschluss.js`, dort auch „Verwerfen" und der Haken im Plan). Format 2 bleibt: Fassung 8dd1794 liest `null`, `lebenslauf.test.mjs` prüft es.
+- **Menü** (`modell/menue.js`, rein): Gerichte mit demselben Datum und derselben Uhrzeit (`menues`, `menueVon` in `plan.js`). Sie werden in einem
+  gemeinsamen Vorgang gekocht: `anlass` ist der Termin (`art: 'menue'`), `gerichte` nennt alle, `teile` ihre Teile. Ein laufender Einzelvorgang wird
+  übernommen und behält Kennung, Karte und Timer (`menueVorgang`, `lebenslauf.js`); deshalb gilt immer `anlass`, nie die Kennung. `vorgang(id).r` ist
+  dann ein zusammengesetztes Gericht (`alsGericht`): Schlüssel, Mengen, Haken und Portionen holt man über `gerichtVon(r, b)` (`rezepte.js`), die Gerichte
+  eines Vorgangs über `gerichteIn(s)`, nie über `anlass.rezept`. Wer mit einem Vorgang rechnet, nimmt `vorgang(id)` ganz.
+- **Gänge**: Jedes Anrichten beginnt frühestens zu seiner rückwärts geplanten Zeit (`ab`), das Schlussstück eines späteren Gangs erst nach der Gang-Karte
+  davor (`nach`), und der Ofen-Plan des früheren Gangs geht vor (`ofenplan`). Diese Angaben hängt `mitGaengen` an die Teile; ohne sie rechnet die
+  Kochfolge wie bei einem einzelnen Gericht. Die Gang-Karte ist ein Teil mit einem Schritt (`gang/<rezept>/s01`, `art: 'gang'` im Bild) und zählt nicht mit.
 - `modell/kochfolge.js` legt die Schritte aller gewählten Teile in eine Folge (Konzept `konzept-kochfolge.md`). `kochBild(r, teile, jetzt)`
   beschreibt den ganzen Bildschirm: Karte oder Pause, Hauptknopf, Nebenaktionen, Timer, Balken, Ablauf. Die Ansichten zeigen es nur an;
   Texte und Knopfarten kommen aus dem Modell. Eine neue Knopfart: im Modell `{ art, text }`, in `ansichten/kochen.js` die Funktion dazu.
@@ -266,6 +274,7 @@ Lesen und Ändern als Funktionen im passenden Modell.
 
 ## Arbeit und Dauer, Warnungen im Plan
 
+- „Anfangen um" und Servierzeiten: `anfangenUm` (`tagesrechnung.js`); die Warnung im Menü misst jeden Gang an seiner Servierzeit und nennt denselben Beginn.
 - `modell/tagesrechnung.js` rechnet überall mit `vorausberechnung` der Kochfolge: `teilZeit` (je Teil), `tagesRechnung` (je Tag, mit Warnungen), `rezeptZeiten` (Rezeptkopf).
   „insgesamt" reicht bis zum letzten Handgriff und bis nichts mehr gart (`gartNoch`, `kochfolge.js`: Ofen, Wasserbad, Herd, Grill); was danach nur noch
   kühlt oder ruht, steht als `danach` dahinter, mit dem Wort aus `ruhewort`. Ein Tag über 24 Stunden nennt statt der Dauer `laeuftBis`.

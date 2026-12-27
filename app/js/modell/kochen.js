@@ -3,12 +3,13 @@
 import { heute, isoTag, tagPlus, tagKurz, wochentag } from '../helfer.js';
 import { adresse, istKochablauf, lies } from '../adressen.js';
 import { z, speichern } from './stand.js';
-import { erledigt } from './rezepte.js';
-import { teilKey, schrittKey, vorgang, vorgaengeVon, vorgangFuer, neueKennung, leererVorgang, setzeTeile } from './vorgang.js';
-import { aktiverVorgang, begonneneTeile, hatBegonnen, liegtGeblieben, wartet, wartenderTeil } from './lebenslauf.js';
+import { erledigt, gerichtVon } from './rezepte.js';
+import { teilKey, schrittKey, vorgang, vorgaengeVon, vorgangFuer, neueKennung, kennungsName, leererVorgang, setzeTeile } from './vorgang.js';
+import { istGangKey } from './menue.js';
+import { aktiverVorgang, begonneneTeile, gleicherTermin, hatBegonnen, liegtGeblieben, menueVorgang, nimmHeraus, wartet, wartenderTeil } from './lebenslauf.js';
 import { raeumeVorgaenger, abgelaufen } from './timer.js';
 import { schrittSatz } from './schrittangaben.js';
-import { geplant, terminFuer, tagVon, termin } from './plan.js';
+import { geplant, terminFuer, tagVon, termin, menueVon } from './plan.js';
 
 /** Was noch zu tun ist. Ein wartender Teil gehört nicht dazu: Seine Schritte sind getan. */
 const offene = (r) => geplant(r).filter((b) => !erledigt(r, b) && !wartet(r, b));
@@ -26,6 +27,9 @@ export function faelligHeute(r) {
 
 /** Was heute für dieses Rezept dran ist, wenn es das nächste geplante Essen ist; sonst nichts. */
 export const heuteDran = (r) => (termin()?.rezept === r.id ? faelligHeute(r) : []);
+
+/** Was heute für ein Menü (`menueVon`, plan.js) offen ist, über alle Gerichte; so an `kocheTeile(menue, …)`. */
+export const menueFaellig = (menue) => menue.gerichte.flatMap(faelligHeute);
 
 /**
  * Was gekocht wird: das begonnene Kochen samt den genannten Teilen (auch Abgehaktem), sonst die genannten oder das heute
@@ -47,33 +51,47 @@ export function kochAuswahl(r, liste) {
  */
 export function kochSchritte(r, bausteine) {
   const alle = r.bausteine.flatMap((b) => b.schritte.map((s) => ({
-    ...s, b, teil: teilKey(r, b), key: schrittKey(r, b, s), waehrend: s.waehrend ? `${r.id}/${s.waehrend}` : null
+    ...s, b, teil: teilKey(r, b), key: schrittKey(r, b, s), waehrend: s.waehrend ? `${gerichtVon(r, b).id}/${s.waehrend}` : null
   })));
   alle.forEach((s, i) => { s.nr = i; });
-  const ids = new Set(bausteine.map((b) => b.id));
-  return alle.filter((s) => ids.has(s.b.id));
+  const teile = new Set(bausteine.map((b) => teilKey(r, b)));
+  return alle.filter((s) => teile.has(s.teil));
 }
 
 /** Der Satz eines Schritts mit den Mengen für die eingestellten Portionen (fette Stellen in **…**). */
 export const schrittText = (r, schritt) => schrittSatz(r, schritt.b, schritt);
 
+/** `r`: ein Rezept oder ein Menü als Gericht (`alsGericht`). Gehört es zu einem Menü, wird es immer in dessen gemeinsamem Vorgang gekocht. */
+const menueFuer = (r) => (r.gerichte ? r : menueVon(r));
+/** Der gemeinsame Vorgang dieses Termins, in dem noch nichts getan ist: Die anderen Gerichte darin sind schon bereitgestellt. */
+const geoeffnet = (menue) => vorgaengeVon(menue).find(({ s }) => s.anlass.art === 'menue' && gleicherTermin(s.anlass, menue))?.id ?? null;
+/** Der Vorgang, in den Teile dieses Gerichts gehören: beim Menü der gemeinsame, sonst der eigene, wenn er begonnen ist; null ohne. */
+function laufender(r, jetzt) {
+  const menue = menueFuer(r);
+  return menue ? menueVorgang(menue, r, jetzt) ?? geoeffnet(menue) : aktiverVorgang(r)?.id ?? null;
+}
+const eigeneTeile = (id, r) => vorgaengeVon(r).find((v) => v.id === id)?.bausteine ?? [];
+
 /**
- * Der Vorgang für diese Teile; liefert die Kennung. Wird das Gericht schon gekocht, kommen sie dort dazu: Jedes Gericht hat
- * höchstens einen. Sonst beginnt einer, und was von diesem Gericht nur geöffnet oder ganz abgehakt war, entfällt.
+ * Der Vorgang für diese Teile; liefert die Kennung. Wird das Gericht oder ein anderes seines Menüs schon gekocht, kommen sie dort
+ * dazu: Jedes Gericht hat höchstens einen. Sonst beginnt einer, und was von diesem Gericht nur geöffnet oder ganz abgehakt war, entfällt.
  */
 export function oeffneVorgang(r, bausteine, jetzt = Date.now()) {
   const da = vorgangFuer(r, bausteine);
   if (da) return da;
-  const aktiv = aktiverVorgang(r);
+  const aktiv = laufender(r, jetzt);
   if (aktiv) {
-    setzeTeile(aktiv.id, r, [...aktiv.bausteine, ...bausteine]);
+    setzeTeile(aktiv, r, [...(hatBegonnen(aktiv) ? eigeneTeile(aktiv, r) : []), ...bausteine]);
     speichern();
-    return aktiv.id;
+    return aktiv;
   }
   raeumeVorgaenger(r, bausteine, jetzt);
-  for (const { id } of vorgaengeVon(r)) delete z.kochen[id];
-  const id = neueKennung(r.id, jetzt);
-  z.kochen[id] = leererVorgang(r, bausteine, jetzt);
+  nimmHeraus(r);
+  const menue = menueFuer(r);
+  // Was einzeln nur geöffnet war, entfällt wie sonst auch.
+  for (const { id } of menue ? vorgaengeVon(menue) : []) if (!hatBegonnen(id)) delete z.kochen[id];
+  const id = neueKennung(kennungsName(r, menue), jetzt);
+  z.kochen[id] = leererVorgang(r, bausteine, jetzt, menue);
   speichern();
   return id;
 }
@@ -83,18 +101,19 @@ export function oeffneVorgang(r, bausteine, jetzt = Date.now()) {
  * Vorgang, nicht Begonnenes lässt sich so auch herausnehmen. Liefert die Kennung.
  */
 export function kocheTeile(r, bausteine, jetzt = Date.now()) {
-  const aktiv = aktiverVorgang(r);
+  const aktiv = laufender(r, jetzt);
   if (!aktiv) return oeffneVorgang(r, bausteine, jetzt);
-  const begonnen = begonneneTeile(aktiv.id);
-  setzeTeile(aktiv.id, r, r.bausteine.filter((b) => begonnen.has(teilKey(r, b)) || bausteine.includes(b)));
+  const begonnen = begonneneTeile(aktiv);
+  setzeTeile(aktiv, r, r.bausteine.filter((b) => begonnen.has(teilKey(r, b)) || bausteine.includes(b)));
   speichern();
-  return aktiv.id;
+  return aktiv;
 }
 
 /** Wohin „Fertig" führt: zur Herkunft; war das die Seite eines Teils, der nicht gekocht wurde, zu `gericht`. */
 export function zielNachFertig(r, bausteine, von, gericht) {
   const { seite, rid, rest } = lies(von);
-  const fremderTeil = seite === 'rezept' && rid === r.id && rest && !bausteine.some((b) => b.id === rest);
+  const seins = (r.gerichte ?? [r]).find((x) => x.id === rid);
+  const fremderTeil = seite === 'rezept' && seins && rest && !bausteine.some((b) => teilKey(r, b) === `${rid}/${rest}`);
   return fremderTeil ? gericht : von;
 }
 
@@ -133,7 +152,7 @@ export function laufendesKochen(jetzt = Date.now()) {
     const v = vorgang(id);
     if (!v || v.bausteine.every((b) => erledigt(v.r, b))) continue;
     const schritte = kochSchritte(v.r, v.bausteine).length;
-    if (schritte) beste = { ...v, i: Math.min(s.fertig.length, schritte - 1), um };
+    if (schritte) beste = { ...v, i: Math.min(s.fertig.filter((key) => !istGangKey(key)).length, schritte - 1), um };
   }
   return beste;
 }

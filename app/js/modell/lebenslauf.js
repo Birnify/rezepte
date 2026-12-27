@@ -6,11 +6,12 @@
 //   verfallen        nach 7 Tagen: Er wird beim nächsten Start verworfen; ein wartender Teil verfällt nie
 //   fertig, verworfen  der Eintrag in `z.kochen` ist weg (abschluss.js)
 //
-// Jedes Gericht hat höchstens einen Kochvorgang. Ein wartender Teil gehört zu keinem mehr: Seine Schritte sind getan, nur
+// Jedes Gericht hat höchstens einen Kochvorgang, die Gerichte eines Menüs einen gemeinsamen. Ein wartender Teil gehört zu keinem mehr: Seine Schritte sind getan, nur
 // sein letzter Timer läuft noch oder ist abgelaufen und wartet auf „Erledigt". Am Timer steht dann `vorgang: null`.
 import { z, speichern } from './stand.js';
 import { rezept, erledigt } from './rezepte.js';
-import { teilKey, schrittKey, ausKey, vorgaengeVon, istBegonnen, setzeTeile } from './vorgang.js';
+import { teilKey, schrittKey, schrittKeys, ausKey, vorgaengeVon, vorgang, gerichteIn, alsMenue, istBegonnen, setzeTeile } from './vorgang.js';
+import { istGangKey } from './menue.js';
 import { timerOrt, istLose, amEnde, wartetAufErledigt } from './timer.js';
 
 const STUNDE = 3600000;
@@ -33,16 +34,68 @@ export const aktiverVorgang = (r) => vorgaengeVon(r)
 /** Die Teile eines Vorgangs, an denen schon etwas getan ist, als Menge von „rezept/teil". */
 export function begonneneTeile(id) {
   const teil = (key) => { const { rid, bid } = ausKey(key); return `${rid}/${bid}`; };
-  return new Set([...z.kochen[id].fertig, ...timerVon(id).map((t) => t.id)].map(teil));
+  return new Set([...z.kochen[id].fertig.filter((key) => !istGangKey(key)), ...timerVon(id).map((t) => t.id)].map(teil));
 }
 
 /** Ein Gericht verlässt den Plan oder bekommt einen anderen Tag: Was von seinem Kochen noch nicht begonnen ist, entfällt. Speichert nicht. */
 export function nurBegonnenes(r) {
   for (const { id, bausteine } of vorgaengeVon(r)) {
     const teile = begonneneTeile(id);
-    if (hatBegonnen(id)) setzeTeile(id, r, bausteine.filter((b) => teile.has(teilKey(r, b))));
-    else delete z.kochen[id];
+    const begonnen = hatBegonnen(id);
+    setzeTeile(id, r, begonnen ? bausteine.filter((b) => teile.has(teilKey(r, b))) : []);
+    if (!begonnen && !z.kochen[id].teile.length) delete z.kochen[id];
   }
+}
+
+/** Das Gericht ist aus dem Kochen heraus: Ein eigener Vorgang entfällt, aus dem eines Menüs verschwinden nur seine Teile. Speichert nicht. */
+export function nimmHeraus(r) {
+  for (const { id } of vorgaengeVon(r)) {
+    setzeTeile(id, r, []);
+    if (!z.kochen[id].teile.length) delete z.kochen[id];
+  }
+}
+
+// ---------- Menü ----------
+
+/** Der Vorgang `von` geht im Vorgang `nach` auf: Teile, Getanes, Verlauf und Timer. Dessen Karte bleibt stehen. */
+function nimmAuf(nach, von) {
+  const [s, alt] = [z.kochen[nach], z.kochen[von]];
+  const vereint = (feld) => [...new Set([...(alt[feld] ?? []), ...(s[feld] ?? [])])];
+  for (const feld of ['teile', 'fertig', 'bekannt', 'verlauf', 'erschienen']) if (s[feld] || alt[feld]) s[feld] = vereint(feld);
+  if (alt.ofen) s.ofen = { ...alt.ofen, ...s.ofen };
+  // Die Pause wusste nichts von den neuen Teilen.
+  if (s.jetzt === 'pause') delete s.jetzt;
+  for (const feld of ['ansicht', 'platz', 'ruecknahme', 'ausPause']) delete s[feld];
+  ordneZu(von, nach);
+  delete z.kochen[von];
+  for (const x of Object.values(z.kochen)) if (x.merke === von) x.merke = nach;
+  if (s.merke === nach) delete s.merke;
+}
+
+export const gleicherTermin = (a, b) => a.datum === b.datum && a.zeit === b.zeit;
+
+/** Vorgänge aus der Zeit vor den bekannten Schritten bekommen sie jetzt: Ein Menü hat keine Tabelle dafür. */
+function werdeMenue(id, menue) {
+  const { r, bausteine } = vorgang(id);
+  Object.assign(z.kochen[id], { bekannt: z.kochen[id].bekannt ?? schrittKeys(r, bausteine), ...alsMenue(menue) });
+}
+
+/**
+ * Der gemeinsame Vorgang dieses Menüs ({ datum, zeit, gerichte }), null, wenn noch keines seiner Gerichte gekocht wird. Laufende Vorgänge
+ * einzelner Gerichte gehen darin auf, mit Karte, Verlauf und Timern; der zuletzt benutzte behält seine Kennung. Ein liegen
+ * gebliebener bleibt für sich, außer er gehört zu `r`. Speichert nicht.
+ */
+export function menueVorgang(menue, r = null, jetzt = Date.now()) {
+  // Der Vorgang eines anderen Menüs, in dem nur Begonnenes eines verlegten Gerichts steckt, bleibt dort.
+  const gehoertDazu = (id) => gerichteIn(z.kochen[id]).every((rid) => menue.gerichte.some((x) => x.id === rid)) || gleicherTermin(z.kochen[id].anlass, menue);
+  const ihrer = menue.gerichte.flatMap((x) => { const a = aktiverVorgang(x); return a ? [{ ...a, eigen: x === r }] : []; })
+    .filter(({ id, eigen }) => eigen || !liegtGeblieben(id, jetzt)).filter(({ id }) => gehoertDazu(id));
+  const ids = [...new Set(ihrer.map((x) => x.id))].sort((a, b) => (z.kochen[b].um ?? 0) - (z.kochen[a].um ?? 0));
+  if (!ids.length) return null;
+  const [erster, ...weitere] = ids;
+  weitere.forEach((id) => nimmAuf(erster, id));
+  werdeMenue(erster, menue);
+  return erster;
 }
 
 /**
@@ -57,7 +110,7 @@ export function gibPortionenFrei(rid) {
 export function raeumePortionen() {
   for (const rid of Object.keys(z.auslaufend)) {
     const imPlan = z.plan.some((e) => e.rezept === rid);
-    const laeuft = z.timer.some((t) => ausKey(t.id).rid === rid) || Object.entries(z.kochen).some(([id, s]) => s.anlass.rezept === rid && hatBegonnen(id));
+    const laeuft = z.timer.some((t) => ausKey(t.id).rid === rid) || Object.entries(z.kochen).some(([id, s]) => gerichteIn(s).includes(rid) && hatBegonnen(id));
     if (laeuft && !imPlan) continue;
     if (!imPlan) delete z.portionen[rid];
     delete z.auslaufend[rid];
@@ -100,7 +153,10 @@ function passtZumStand(t, r, fertig) {
 }
 
 /** Mehrere Kochvorgänge eines Gerichts aus einer früheren Fassung zu einem machen: Getan ist, was in einem davon getan ist. */
-function fuehreZusammen(r, [erster, ...weitere]) {
+function fuehreZusammen(r, alle) {
+  // Steckt das Gericht auch in einem Menü, nimmt das auf, was einzeln daneben steht.
+  const [erster, ...weitere] = alle.sort((a, b) => (b.s.anlass.art === 'menue') - (a.s.anlass.art === 'menue'));
+  if (erster.s.anlass.art === 'menue') { weitere.forEach(({ id }) => nimmAuf(erster.id, id)); return; }
   const s = z.kochen[erster.id];
   for (const { id, s: alt } of weitere) {
     const { fertig } = s;
@@ -114,7 +170,7 @@ function fuehreZusammen(r, [erster, ...weitere]) {
 }
 
 /** Was dieses Gerät nicht kennt, kann es nicht zeigen und wirft es deshalb auch nie weg; kennt es das Rezept später, gilt die Frist. */
-const istFremd = (s) => !rezept(s.anlass.rezept);
+const istFremd = (s) => !gerichteIn(s).some(rezept);
 const verfallen = (id, jetzt) => !istFremd(z.kochen[id]) && jetzt - zuletzt(id) >= VERFALLEN;
 const verfaelltLose = (t, jetzt) => istLose(t) && jetzt - t.ende >= VERFALLEN && !wartetAufErledigt(t);
 
@@ -132,7 +188,7 @@ export function ordneKochstand(jetzt = Date.now()) {
     delete z.kochen[id];
   }
   z.timer = z.timer.filter((t) => !verfaelltLose(t, jetzt));
-  for (const rid of new Set(Object.values(z.kochen).map((s) => s.anlass.rezept))) {
+  for (const rid of new Set(Object.values(z.kochen).flatMap(gerichteIn))) {
     const r = rezept(rid);
     if (!r) continue;
     const alle = vorgaengeVon(r);
@@ -157,7 +213,7 @@ export function bleibtBeimOrdnen(stand, jetzt = Date.now()) {
   for (const [id, s] of Object.entries(stand.kochen).sort(([a], [b]) => alter[b] - alter[a])) {
     if (verfaellt(id) || s.nurTimer || !istBegonnen(s)) continue;
     if (alter[id] >= LIEGEN_GEBLIEBEN) liegende.push({ id, liegt: true });
-    else frische.set(istFremd(s) ? id : s.anlass.rezept, { id, liegt: false });
+    else frische.set(istFremd(s) || s.anlass.art === 'menue' ? id : s.anlass.rezept, { id, liegt: false });
   }
   const bleibt = (t) => (Object.hasOwn(alter, t.vorgang) ? !verfaellt(t.vorgang)
     : jetzt - t.ende < VERFALLEN || wartetAufErledigt(t, stand.erledigt));

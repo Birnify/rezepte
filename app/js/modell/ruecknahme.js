@@ -1,6 +1,7 @@
 // „Rückgängig": nimmt nur zurück, was die Handlung selbst geändert hat. Was danach geschehen ist (ein Haken, ein Timer),
 // bleibt stehen. Lässt sich beides nicht vereinbaren, wird nichts zurückgenommen, und die Oberfläche sagt es.
 import { z, speichern } from './stand.js';
+import { gerichteIn } from './vorgang.js';
 
 const istObjekt = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 
@@ -59,8 +60,8 @@ const begonnen = (stand, id) => stand.kochen[id].fertig?.length > 0 || stand.tim
 function kochenPasst(vor, nach, heute) {
   const entfaellt = new Set();
   for (const alt of Object.keys(vor.kochen).filter((id) => !nach.kochen[id] && !heute.kochen[id])) {
-    const gericht = vor.kochen[alt].anlass.rezept;
-    for (const neu of Object.keys(heute.kochen).filter((id) => !nach.kochen[id] && heute.kochen[id].anlass.rezept === gericht)) {
+    const seine = gerichteIn(vor.kochen[alt]);
+    for (const neu of Object.keys(heute.kochen).filter((id) => !nach.kochen[id] && gerichteIn(heute.kochen[id]).some((rid) => seine.includes(rid)))) {
       if (!begonnen(vor, alt)) entfaellt.add(alt);
       else if (!begonnen(heute, neu)) entfaellt.add(neu);
       else return null;

@@ -1,8 +1,8 @@
 // Was im Blatt „Läuft gerade" steht (konzept-verbesserung.md 3.6 und Nachtrag 5): Timer, Kochvorgänge, liegen Gebliebenes.
 import { kurz, isoTag, tagKurz, lesbar } from '../helfer.js';
 import { z } from './stand.js';
-import { rezept } from './rezepte.js';
-import { vorgang } from './vorgang.js';
+import { rezept, gerichtVon } from './rezepte.js';
+import { vorgang, gerichteIn } from './vorgang.js';
 import { timerVon, hatBegonnen, wartenderTeil, zuletzt } from './lebenslauf.js';
 import { vorgangsZustand } from './laufend.js';
 import { nachsehZeilen } from './schrittangaben.js';
@@ -51,16 +51,18 @@ const verwerfenText = (id) => { const n = timerVon(id).length; return n ? `beend
 function vorgangsEintrag(id, liegt, jetzt) {
   const { r, bausteine } = vorgang(id);
   const bild = kochBild(r, bausteine, jetzt);
-  const teil = (bild.karte ?? bild.pause).b;
+  const { b } = bild.karte ?? bild.pause;
+  // Beim Menü sagt das Gericht mehr als der Teil.
+  const teil = r.gerichte ? kurz(gerichtVon(r, b)) : b.name;
   const stelle = bild.pause ? 'Pause' : bild.zaehler;
   return {
-    id, r, weiter: true, titel: kurz(r), stelle: `${stelle} · ${liegt ? `seit ${tagKurz(isoTag(new Date(zuletzt(id))))}` : teil.name}`,
+    id, r, weiter: true, titel: kurz(r), stelle: `${stelle} · ${liegt ? `seit ${tagKurz(isoTag(new Date(zuletzt(id))))}` : teil}`,
     verwerfen: verwerfenText(id)
   };
 }
 
 const fremderEintrag = (id, s) => ({
-  id, r: {}, weiter: false, titel: lesbar(s.anlass.rezept) || 'Gericht', stelle: UNBEKANNT, verwerfen: verwerfenText(id)
+  id, r: {}, weiter: false, titel: lesbar(gerichteIn(s)[0]) || 'Gericht', stelle: UNBEKANNT, verwerfen: verwerfenText(id)
 });
 
 /** { timer, vorgaenge, liegen }: Timer nach Ende (abgelaufene zuerst), Vorgänge nach letzter Benutzung. */
@@ -68,7 +70,7 @@ export function laeuftGerade(jetzt = Date.now()) {
   const alle = Object.entries(z.kochen).filter(([, s]) => !s.nurTimer).sort(([, a], [, b]) => (b.um ?? 0) - (a.um ?? 0))
     .map(([id]) => ({ id, zustand: vorgangsZustand(id, jetzt) }));
   const nur = (...zustaende) => alle.filter((v) => zustaende.includes(v.zustand)).map((v) => vorgangsEintrag(v.id, v.zustand === 'liegt', jetzt));
-  const fremde = Object.entries(z.kochen).filter(([id, s]) => !rezept(s.anlass.rezept) && !s.nurTimer && hatBegonnen(id));
+  const fremde = Object.entries(z.kochen).filter(([id, s]) => !gerichteIn(s).some(rezept) && !s.nurTimer && hatBegonnen(id));
   return {
     timer: timerListe().sort((a, b) => a.ende - b.ende).map((t) => timerEintrag(t, jetzt)),
     vorgaenge: [...nur('laeuft', 'ruht'), ...fremde.map(([id, s]) => fremderEintrag(id, s))], liegen: nur('liegt')

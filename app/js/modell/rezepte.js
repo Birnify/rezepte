@@ -11,6 +11,8 @@ export function uebernimmDaten({ stand, rezepte, vorrat, schrittnummern }) {
 }
 export const rezept = (id) => daten.rezepte.find((r) => r.id === id);
 export const baustein = (r, id) => r?.bausteine.find((b) => b.id === id);
+/** Das Rezept, dem der Teil gehört. Nur beim Menü (`alsGericht` in menue.js) ist es ein anderes als `r`; eine Gang-Karte gehört zum Gericht ihres Gangs. */
+export const gerichtVon = (r, b) => r.gerichte?.find((x) => x.bausteine.includes(b)) ?? b?.gericht ?? r;
 
 /** Backen: nur halbe, einfache, doppelte Menge; einen Ansatz (die Springform) gibt es nicht halb. */
 const backstufen = (r) => [...(r.ansatz ? [] : [r.portionen / 2]), r.portionen, r.portionen * 2];
@@ -57,7 +59,7 @@ export function setzePortionen(r, n) {
   speichern();
 }
 
-export const erledigt = (r, b) => !!z.erledigt[r.id]?.[b.id];
+export const erledigt = (r, b) => !!z.erledigt[gerichtVon(r, b).id]?.[b.id];
 /** Einen Teil abhaken oder das Häkchen zurücknehmen. */
 export function hakeAb(r, bid, an) {
   (z.erledigt[r.id] ||= {})[bid] = an;

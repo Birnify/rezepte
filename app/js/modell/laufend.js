@@ -18,17 +18,18 @@ export function vorgangsZustand(id, jetzt = Date.now()) {
   return wartetAlles(v.r, v.bausteine, jetzt) ? 'ruht' : 'laeuft';
 }
 
-/** Das begonnene Kochen eines Gerichts: { id, titel, stelle, verwerfen }, sonst null. `verwerfen`: was damit noch endet. */
+/** Das begonnene Kochen eines Gerichts: { id, bausteine, titel, stelle, verwerfen }, sonst null. `bausteine`: seine eigenen darin; `verwerfen`: was damit noch endet. */
 export function laufAngabe(r, jetzt = Date.now()) {
   const aktiv = aktiverVorgang(r);
-  const bild = aktiv && kochBild(r, aktiv.bausteine, jetzt);
+  const v = aktiv && vorgang(aktiv.id); // beim Menü mit allen Gerichten
+  const bild = v && kochBild(v.r, v.bausteine, jetzt);
   if (!bild) return null;
   const { id } = aktiv;
   const liegt = vorgangsZustand(id, jetzt) === 'liegt';
   const teil = (bild.karte ?? bild.pause).b;
   const n = timerVon(id).length;
   return {
-    id,
+    id, bausteine: aktiv.bausteine,
     titel: `${liegt ? 'Liegen geblieben' : 'Läuft'}: ${teil.name}`,
     stelle: [bild.pause ? `Pause · ${bild.zaehler}` : bild.zaehler, liegt && `seit ${tagKurz(isoTag(new Date(zuletzt(id))))}`].filter(Boolean).join(' · '),
     verwerfen: n ? `beendet ${n} Timer` : null

@@ -51,7 +51,7 @@ function kochKapsel(jetzt) {
   const k = laufendesKochen(jetzt);
   const bild = k && kochBild(k.r, k.bausteine, jetzt);
   if (!bild) return null;
-  const stelle = bild.pause ? 'Pause' : bild.karte.nachsehen ? 'Nachsehen' : bild.zaehler;
+  const stelle = bild.pause ? 'Pause' : bild.karte.nachsehen ? 'Nachsehen' : bild.art === 'gang' ? bild.karte.b.name : bild.zaehler;
   return { id: k.id, titel: kurz(k.r), stelle };
 }
 

@@ -121,6 +121,7 @@ test('Fertig mit offenen Teilen: Gericht bleibt, Bereitstellen wird geleert', ()
 
 test('Startort: gemerkt beim Beginn, bleibt beim Blättern und Timersprung; Kochseiten zählen nicht', () => {
   const r = vorbereitet('ort', 0);
+  plan.setzeTermin(['ort'], heute(), '20:00'); // allein am Termin, sonst wäre es Teil eines Menüs
   k.merkeStartort(r, r.bausteine, '#/plan');
   assert.equal(k.laufendesKochen()?.r.id === 'ort', false, 'noch nichts begonnen');
   blaettern(r, r.bausteine, 2);

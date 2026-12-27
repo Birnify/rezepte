@@ -102,7 +102,7 @@ const timerEintrag = objekt({ id: schritt, vorgang: oderNull(name), ende: zeitpu
 
 const karte = (x) => (x === 'pause' ? x : schritt(x));
 const VORGANG = {
-  anlass: objekt({ art: name, rezept: name, datum: oderNull(tag), zeit: oderNull(uhrzeit) }, ['art']),
+  anlass: objekt({ art: name, rezept: name, datum: oderNull(tag), zeit: oderNull(uhrzeit) }, ['art']), gerichte: liste(name),
   teile: liste(name), fertig: liste(schritt), bekannt: liste(schritt), verlauf: liste(karte), erschienen: liste(schritt),
   jetzt: oderNull(karte), ansicht: objekt({ karte, ab: ganz(0, GRENZEN.schritte) }, ['karte']), platz: objekt({ key: schritt, stelle: ganz(-1, GRENZEN.schritte) }, ['key', 'stelle']),
   vorher: oderNull(name), unterbrochen: oderNull(name), merke: oderNull(name), ausPause: janein, nurTimer: janein,

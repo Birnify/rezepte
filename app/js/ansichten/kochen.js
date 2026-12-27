@@ -3,7 +3,7 @@ import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../kern/blatt.js';
 import { neuZeichnen } from '../kern/buehne.js';
 import { ersetze, zurueck, verlasse, nameVon } from '../kern/router.js';
 import { adresse } from '../adressen.js';
-import { rezept } from '../modell/rezepte.js';
+import { rezept, gerichtVon } from '../modell/rezepte.js';
 import { kochAuswahl, oeffneVorgang, schrittText, zurGemerktenStelle, zielNachFertig } from '../modell/kochen.js';
 import { planEintrag } from '../modell/plan.js';
 import { vorgang } from '../modell/vorgang.js';
@@ -40,7 +40,8 @@ let tonDa = false; // steht die Ton-Zeile im Fuß?
 function fertig(r, bausteine, eltern, von) {
   const { text, rueckgaengig } = fertigGekocht(r, bausteine);
   if (text) mitRueckgaengig(text, rueckgaengig);
-  if (von) verlasse(zielNachFertig(r, bausteine, von, planEintrag(r) ? adresse.gericht(r.id) : adresse.rezept(r.id))); else zurueck(eltern);
+  const gericht = () => (planEintrag(r) ? adresse.gericht(r.id) : adresse.rezept(r.id));
+  if (von) verlasse(zielNachFertig(r, bausteine, von, r.gerichte ? eltern : gericht())); else zurueck(eltern);
 }
 
 /** Die Handlung hinter dem rechten Knopf, nach `haupt.art`; „Fertig" verlässt den Kochmodus. */
@@ -183,10 +184,11 @@ export const kochen = {
     merkeKarte(bild);
     merkeFokuskarte(id, bild);
     const eltern = bild.von || elternSeite(r, bausteine);
+    const seins = gerichtVon(r, (bild.karte ?? bild.pause).b); // im Menü das Gericht der Karte: Portionen und Mengen gelten je Gericht
     return {
-      html: telefon ? kochTelefon(r, bild, bild.von ? zumStart(bild.von) : schliessen(eltern))
-        : kochTafel(r, bild, { ziel: bild.von ? nameVon(bild.von) : herkunftName(eltern), quer: wo === 'quer' }),
-      blatt: kochBlatt(r, bild) || (telefon ? '' : ablageBlatt(r, bild)),
+      html: telefon ? kochTelefon(seins, bild, bild.von ? zumStart(bild.von) : schliessen(eltern))
+        : kochTafel(seins, bild, { ziel: bild.von ? nameVon(bild.von) : herkunftName(eltern), quer: wo === 'quer' }),
+      blatt: kochBlatt(seins, bild) || (telefon ? '' : ablageBlatt(seins, bild)),
       aktionen: aktionen({ r, bausteine, eltern, bild }),
       fokus: fokusZiel,
       danach: () => nachZeichnen(r, bausteine, bild)

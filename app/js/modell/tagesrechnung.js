@@ -7,11 +7,13 @@
 import { heute, tagPlus, tagMinus, tagDatum, wochentag, alsDatum, isoTag, kurz, dauer } from '../helfer.js';
 import { rezept, arbeitVon } from './rezepte.js';
 import { gegenText, rundeUhr, richtwert } from './kochen.js';
-import { neueTeile, teileJetzt, ofenJetzt, kochstelle, folgeDauer, vorausberechnung, gartNoch, ruhewort } from './kochfolge.js';
-import { aktiverVorgang } from './lebenslauf.js';
+import { neueTeile, teileJetzt, ofenJetzt, kochstelle, folgeDauer, vorausberechnung, gartNoch, ruhewort, gaengePlan, mitMenue } from './kochfolge.js';
+import { aktiverVorgang, gleicherTermin } from './lebenslauf.js';
+import { vorgang } from './vorgang.js';
+import { servierzeiten, istGangKey } from './menue.js';
 import { AUS } from './ofen.js';
 import { offener } from './kochteil.js';
-import { planListe, probeEintrag } from './plan.js';
+import { planListe, probeEintrag, menues } from './plan.js';
 import { STANDARD_ZEIT } from './stand.js';
 import { posten, postenAmTag, zuTun } from './tagesplan.js';
 
@@ -117,20 +119,53 @@ const tagUhr = (zeit) => `${wannTag(isoTag(new Date(zeit)))} ${uhr(zeit)}`;
 const ohneOfen = (teile, betroffen) => teile.map((t) => (betroffen(t) ? { ...t, schritte: t.schritte.map((s) => ({ ...s, geraet: undefined })) } : t));
 const gerichtVon = (teil) => teil.split('/')[0];
 
+/** Wann das Gericht auf dem Tisch stehen soll: beim Menü mit seinem Gang, sonst zur Essenszeit. */
+function servierUm({ datum, zeit, rezept: rid }, menue) {
+  const gang = menue && servierzeiten(menue).find((g) => g.gerichte.some((r) => r.id === rid));
+  return gang?.um ?? um(datum, minutenVon(zeit));
+}
+/** Der Puffer vor „Anfangen um", in Minuten: 10 % der Vorbereitung, mindestens 10. */
+const pufferFuer = (minuten) => Math.max(10, runde5(minuten / 10));
+
+/**
+ * „Anfangen um" für das Gericht oder, wenn es zu einem Menü gehört, für das ganze Menü (konzept-verbesserung.md 6.1):
+ * { um, puffer, gaenge }. Beginn des ersten Anrichtens minus Vorbereitung im Wechsel minus `puffer` (Minuten), gerechnet mit den oberen
+ * Werten und nur mit dem, was am Esstag offen ist. `um` ist wie jede geschätzte Uhrzeit gerundet und kann vorbei sein; `gaenge`:
+ * die Servierzeiten. null ohne Termin, wenn am Esstag nichts offen ist oder schon gekocht wird.
+ */
+export function anfangenUm(r, alle = posten()) {
+  const e = alle.find((p) => p.r === r)?.e;
+  if (!e) return null;
+  const amTermin = alle.filter((p) => gleicherTermin(p.e, e));
+  const liste = amTermin.filter((p) => zuTun(p) && (p.tag === e.datum || (e.datum === heute() && p.tag < e.datum)));
+  if (!liste.length || imGang(liste).length) return null;
+  const essen = um(e.datum, minutenVon(e.zeit));
+  const teile = teileAusPosten(liste, neueTeile);
+  const { teile: anrichten, gaenge } = gaengePlan({ datum: e.datum, zeit: e.zeit, gerichte: [...new Set(amTermin.map((p) => p.r))] }, teile, essen);
+  const beginn = Math.min(essen, ...[...anrichten.values()].map((x) => x.ab));
+  const vorher = teile.filter((t) => !anrichten.has(t.id));
+  const minuten = vorher.length ? fertigVon(lauf(vorher, 0, KEIN_OFEN, true), vorher.map((t) => t.id)) / MINUTE : 0;
+  const puffer = pufferFuer(minuten);
+  return { um: rundeUhr(beginn - (minuten + puffer) * MINUTE), puffer, gaenge: gaenge.map(({ name, gerichte, um: wann }) => ({ name, gerichte, um: wann })) };
+}
+
 /**
  * Die Gerichte, die an ihrem Esstag zu spät kämen, das späteste zuerst: [{ art, e, text, grund, verspaetet, beginn }]. Was erst nach
  * einem Gericht gegessen wird und noch nicht begonnen ist, hält es nicht auf. `mitNamen`: ob die Warnung das Gericht nennt.
  */
-function esstagWarnungen(gegessen, { start, ofen, heutig, jetzt, teile: alle, stelle, mitNamen }) {
+function esstagWarnungen(gegessen, { start, ofen, heutig, jetzt, teile: alle, stelle, mitNamen, menueVon, anfang }) {
   const eintraege = [...new Set(gegessen.map((p) => p.e))];
   const fertigUm = (y, e) => fertigVon(y, gegessen.filter((p) => p.e === e).map(schluessel));
   return eintraege.map((e) => {
-    const soll = um(e.datum, minutenVon(e.zeit));
+    const soll = servierUm(e, menueVon(e));
     const vorher = new Set(eintraege.filter((y) => minutenVon(y.zeit) <= minutenVon(e.zeit)).map((y) => y.rezept));
-    const teile = alle.filter((t) => vorher.has(gerichtVon(t.id)) || t.erledigt.size || t.offenBis != null);
+    const teile = alle.filter((t) => vorher.has(istGangKey(t.id) ? t.b.gericht.id : gerichtVon(t.id)) || t.erledigt.size || t.offenBis != null);
     const x = lauf(teile, start, ofen, false, stelle);
     const fertig = fertigUm(x, e);
     if (fertig <= soll + SPIEL) return null;
+    // Im Menü wartet jeder Gang auf den davor: Kommt er nur mit ihm zu spät, sagt es dessen Warnung.
+    const davor = menueVon(e) ? eintraege.filter((y) => menueVon(y) === menueVon(e)).map((y) => ({ y, soll: servierUm(y, menueVon(y)) })).filter((y) => y.soll < soll) : [];
+    if (davor.some((y) => fertigUm(x, y.y) - y.soll >= fertig - soll - SPIEL)) return null;
     // Der Ofen ist nur der Grund, wenn er einen Schritt dieses Gerichts aufhält und es ohne ihn rechtzeitig oder deutlich früher fertig wäre.
     const eigene = (teil) => gerichtVon(teil) === e.rezept;
     const [sperre] = x.sperren.filter((y) => eigene(y.schritt.teil)).sort((a, b) => (b.bis - b.von) - (a.bis - a.von));
@@ -143,7 +178,7 @@ function esstagWarnungen(gegessen, { start, ofen, heutig, jetzt, teile: alle, st
     const satz = heutig ? `So wird es ${wird}` : `Selbst ab ${ab} wird es ${wird}`;
     return {
       art: 'essen', e, text: wer ? wer + satz[0].toLowerCase() + satz.slice(1) : satz, grund: amOfen ? ofenSatz(sperre) : null,
-      verspaetet: fertig - soll, beginn: soll - (fertig - start)
+      verspaetet: fertig - soll, beginn: (menueVon(e) && anfang(e)) ?? soll - (fertig - start)
     };
   }).filter(Boolean).sort((a, b) => `${a.e.datum} ${a.e.zeit}`.localeCompare(`${b.e.datum} ${b.e.zeit}`) || b.verspaetet - a.verspaetet); // was zuerst gegessen wird, steht oben
 }
@@ -213,11 +248,11 @@ function danachText(liste, x, ende, heutig, jetzt) {
   return `Danach ${einig} noch: ${rest.map((y) => y.text).join(', ')}`.replace(/\.?$/, '.');
 }
 
-/** Die Gerichte dieser Posten, an denen schon gekocht wird: [{ r, id, bausteine }]. */
-const imGang = (liste) => [...new Set(liste.map((p) => p.r))].flatMap((r) => {
+/** Die Vorgänge, in denen an diesen Posten schon gekocht wird: [{ r, id, bausteine }]; der eines Menüs steht einmal da, mit allen Gerichten. */
+const imGang = (liste) => [...new Set([...new Set(liste.map((p) => p.r))].flatMap((r) => {
   const aktiv = aktiverVorgang(r);
-  return aktiv && liste.some((p) => p.r === r && aktiv.bausteine.includes(p.b)) ? [{ r, id: aktiv.id, bausteine: aktiv.bausteine }] : [];
-});
+  return aktiv && liste.some((p) => p.r === r && aktiv.bausteine.includes(p.b)) ? [aktiv.id] : [];
+}))].map(vorgang);
 
 /**
  * Was ein Tag verlangt: { arbeit, insgesamt, laeuftBis, fertig, danach, warnungen }, null, wenn nichts offen ist. `arbeit` 0: Es wartet nur
@@ -235,10 +270,15 @@ export function tagesRechnung(alle, tag, jetzt = Date.now(), mitNamen = null) {
   const essen = liste.filter(isst);
   const frueheste = Math.min(...essen.map((p) => minutenVon(p.e.zeit)));
   const start = heutig ? jetzt : Math.max(jetzt, um(tag, Math.min(FRUEH, frueheste - 120)));
-  const teile = teileAusPosten(liste, heutig ? (r, bausteine) => teileJetzt(r, bausteine, jetzt) : neueTeile);
-  const ofen = heutig ? ofenJetzt(teile, jetzt) : KEIN_OFEN;
+  const einzeln = teileAusPosten(liste, heutig ? (r, bausteine) => teileJetzt(r, bausteine, jetzt) : neueTeile);
+  // Ein Menü ist zu spät, wenn ein Gang zu spät kommt; dafür zählt die Folge mit ihren Servierzeiten.
+  const gemeinsam = menues([...new Set(essen.map((p) => p.e))]);
+  const imMenue = gemeinsam.reduce((alleTeile, m) => mitMenue(m, alleTeile, start), einzeln);
+  const menueVon = (e) => gemeinsam.find((m) => gleicherTermin(m, e)) ?? null;
+  const ofen = heutig ? ofenJetzt(einzeln, jetzt) : KEIN_OFEN;
   const gang = heutig ? imGang(liste) : [];
-  const stelle = gang.length ? kochstelle(gang[0].r, jetzt) : null;
+  const teile = gang.length ? imMenue : einzeln;
+  const stelle = gang.length ? kochstelle(gang[0].id, jetzt) : null;
   const x = lauf(teile, start, ofen, false, stelle);
   const bis = (y) => Math.max(y.gar, fertigVon(y, essen.map(schluessel)));
   const geschaetzt = offen.reduce((n, p) => n + offeneArbeit(p, teile.find((t) => t.id === schluessel(p))), 0);
@@ -257,7 +297,7 @@ export function tagesRechnung(alle, tag, jetzt = Date.now(), mitNamen = null) {
     fertig: heutig && offen.length ? { gegen: gegenText(ende, jetzt), spaetestens: spaet - ende >= 60 * MINUTE ? spaet : null, um: ende, begonnen: gang.length > 0 } : null,
     danach: danachText(offen.filter((p) => !isst(p)), x, Math.max(bis(x), heutig ? ende : 0), heutig, jetzt),
     warnungen: [
-      ...esstagWarnungen(essen, { start, ofen, heutig, jetzt, teile, stelle, mitNamen: namen }), ...reihenfolgeWarnungen(alle, offen, tag),
+      ...esstagWarnungen(essen, { start, ofen, heutig, jetzt, teile: imMenue, stelle, mitNamen: namen, menueVon, anfang: (e) => anfangenUm(rezept(e.rezept), alle)?.um }), ...reihenfolgeWarnungen(alle, offen, tag),
       ...vorabWarnungen(alle, liste.filter((p) => !isst(p) && p.e.datum > tag), x, heutig)
     ]
   };

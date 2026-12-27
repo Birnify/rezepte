@@ -166,7 +166,8 @@ const kopf = (r, bausteine, eltern, lauf) => `<div class="titelzeile oben bereit
 /** Der Kochmodus nimmt den Platz von Bereitstellen ein: beides zusammen ist ein Schritt zurück. */
 function losGehts(r, bausteine) {
   const id = kocheTeile(r, bausteine);
-  merkeStartort(r, vorgang(id).bausteine, von);
+  const v = vorgang(id); // im Menü mit den Teilen der anderen Gerichte
+  merkeStartort(v.r, v.bausteine, von);
   ersetze(adresse.kochen(id));
   return false;
 }
@@ -214,7 +215,7 @@ export const bereit = {
         ${bausteine.length ? zutatenTeil(r, bausteine, haken) : ''}</div>`,
       leiste: {
         hinweis: bausteine.length ? '' : 'Erst einen Teil wählen',
-        aktionen: [{ text: losText(lauf && vorgang(lauf.id).bausteine, bausteine), symbol: 'kochen', aktion: 'losGehts', aus: !bausteine.length, haupt: true }]
+        aktionen: [{ text: losText(lauf && lauf.bausteine, bausteine), symbol: 'kochen', aktion: 'losGehts', aus: !bausteine.length, haupt: true }]
       },
       aktionen: {
         bereit: (el) => { setzeBereit(r, el.dataset.key, el.checked); return true; },

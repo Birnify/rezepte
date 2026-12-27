@@ -10,7 +10,8 @@ import { isoTag, kurz, lesbar } from '../helfer.js';
 import { z, speichern, ersetze, FORM } from './stand.js';
 import { daten, rezept } from './rezepte.js';
 import { abgelaufen } from './timer.js';
-import { teilKey, ausKey } from './vorgang.js';
+import { teilKey, ausKey, gerichteIn, gerichtZu } from './vorgang.js';
+import { istGangKey } from './menue.js';
 import { ordneKochstand, bleibtBeimOrdnen } from './lebenslauf.js';
 import { fuehreZusammen } from './vonmir.js';
 import { inFormat2, gleicheRezepteAb } from './umwandlung.js';
@@ -80,9 +81,10 @@ export function liesSicherung(text, jetzt = Date.now()) {
 /** Die Stelle in einem Kochvorgang, wie sie im Kochmodus heißt; aus dem Stand allein, denn er gehört noch nicht diesem Gerät. */
 function stelleIn(s, r) {
   if (s.jetzt === 'pause') return 'Pause';
-  if (!r) return `Schritt ${s.fertig.length + 1}`;
+  const getan = s.fertig.filter((key) => !istGangKey(key)).length;
+  if (!r) return `Schritt ${getan + 1}`;
   const gesamt = r.bausteine.filter((b) => s.teile.includes(teilKey(r, b))).reduce((n, b) => n + b.schritte.length, 0);
-  return s.fertig.length < gesamt ? `Schritt ${s.fertig.length + 1} von ${gesamt}` : `${gesamt} von ${gesamt} erledigt`;
+  return getan < gesamt ? `Schritt ${getan + 1} von ${gesamt}` : `${gesamt} von ${gesamt} erledigt`;
 }
 
 /**
@@ -95,7 +97,7 @@ export function standUebersicht(stand = z, jetzt = Date.now()) {
   const bleibt = bleibtBeimOrdnen(stand, jetzt);
   const { timer } = bleibt;
   const genannt = new Set([
-    ...stand.plan.map((e) => e.rezept), ...bleibt.vorgaenge.map(({ id }) => stand.kochen[id].anlass.rezept), ...timer.map((t) => ausKey(t.id).rid)
+    ...stand.plan.map((e) => e.rezept), ...bleibt.vorgaenge.flatMap(({ id }) => gerichteIn(stand.kochen[id])), ...timer.map((t) => ausKey(t.id).rid)
   ]);
   return {
     gerichte,
@@ -104,8 +106,8 @@ export function standUebersicht(stand = z, jetzt = Date.now()) {
     vorgaenge: bleibt.vorgaenge.length,
     kochen: bleibt.vorgaenge.map(({ id, liegt }) => {
       const s = stand.kochen[id];
-      const r = rezept(s.anlass.rezept);
-      return { name: r ? kurz(r) : lesbar(s.anlass.rezept) || 'Gericht', stelle: stelleIn(s, r), liegt };
+      const r = gerichtZu(s);
+      return { name: r ? kurz(r) : lesbar(gerichteIn(s)[0]) || 'Gericht', stelle: stelleIn(s, r), liegt };
     }),
     timer: timer.length,
     abgelaufen: timer.filter((t) => abgelaufen(t, jetzt)).length

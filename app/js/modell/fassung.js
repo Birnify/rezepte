@@ -1,7 +1,7 @@
 // Wann die App auf eine neue Fassung wechseln darf und wann sie nach einer fragt.
 import { z } from './stand.js';
 import { daten, rezept } from './rezepte.js';
-import { istBegonnen } from './vorgang.js';
+import { istBegonnen, gerichteIn } from './vorgang.js';
 import { liegtGeblieben } from './lebenslauf.js';
 import { timerAktiv } from './timer.js';
 
@@ -10,7 +10,7 @@ const STUNDE = 3600000;
 const VERDECKT = STUNDE / 2;
 
 /** Das Rezept gibt es in dieser Fassung nicht; vor dem Laden der Rezepte ist das nicht zu sagen. */
-const istFremd = (s) => daten.rezepte.length > 0 && !rezept(s.anlass.rezept);
+const istFremd = (s) => daten.rezepte.length > 0 && !gerichteIn(s).some(rezept);
 
 /**
  * Was auf diesem Gerät gerade läuft; gilt schon vor dem Laden der Rezepte. Liegen Gebliebenes hält keine neue Fassung auf, und

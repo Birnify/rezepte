@@ -5,7 +5,7 @@
 // `still`: Es wird nicht mehr geläutet („Ton aus", oder die Karte des Teils ist erschienen).
 import { kurz, anzahl, lesbar } from '../helfer.js';
 import { z, speichern } from './stand.js';
-import { rezept, baustein } from './rezepte.js';
+import { rezept, baustein, gerichtVon } from './rezepte.js';
 import { ausKey } from './vorgang.js';
 
 /** Wohin ein Timer gehört: { r, b, schritt }; was es im Rezept nicht mehr gibt, ist undefined. */
@@ -70,7 +70,7 @@ export function amEnde(t) {
 
 /** Stammt der Timer aus diesem Kochvorgang? */
 export const gehoertZu = (t, vorgang) => vorgang != null && t.vorgang === vorgang;
-const vomTeil = (t, r, b) => { const { rid, bid } = ausKey(t.id); return rid === r.id && bid === b.id; };
+const vomTeil = (t, r, b) => { const { rid, bid } = ausKey(t.id); return rid === gerichtVon(r, b).id && bid === b.id; };
 export const timerDesTeils = (r, b, vorgang) => z.timer.filter((t) => gehoertZu(t, vorgang) && vomTeil(t, r, b));
 
 /** Der Name einer Kapsel zum Vorlesen, auf Minuten genau: „Jus, noch 12 Minuten". */

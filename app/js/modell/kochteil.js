@@ -4,6 +4,10 @@
 // `erledigt`: Menge der Schritte (`key`), `warten`: laufende und abgelaufene Wartezeiten (Schritt → Ende), bis der Schritt
 // danach erledigt ist, `offenBis`: Ende eines Timers am ersten offenen Schritt, `oben`: spätestes Ende laufender Timer, deren
 // Rezept eine Spanne nennt (Schritt → Ende). Die Reihenfolge der Schritte sagt `nr`.
+//
+// Nur im Menü trägt ein Anrichten dazu (menue.js): `rang` (seine Servierzeit; kleiner geht vor), `ab` (früher beginnt es nicht),
+// `ofenplan` ([{ key, grad, art, von, bis }], wann es den Ofen brauchen wird) `nach` (das Servieren des Gangs davor, auf das sein
+// Schlussstück wartet) und `schlussAb` (siehe `imSchlussstueck`). Eine Gang-Karte ist ein Teil mit einem einzigen Schritt (`gang: true`).
 
 export const istFrei = (s) => !!s.timer && s.frei === true;
 export const istGebunden = (s) => !!s.timer && s.frei !== true;

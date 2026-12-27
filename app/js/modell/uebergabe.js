@@ -12,7 +12,7 @@
 // Nie im Paket: Felder des Stands, die oben nicht stehen (`vonMir`: Notizen, Sterne, Kochtage; letzte Sicherung). Das Übernehmen fasst
 // sie nicht an. Auch „Rückgängig" auf der Kochkarte und nur geöffnete Vorgänge bleiben zurück.
 import { z, FORM } from './stand.js';
-import { gerichtAus, ausKey } from './vorgang.js';
+import { gerichtAus, gerichteIn, ausKey } from './vorgang.js';
 import { hatBegonnen } from './lebenslauf.js';
 import { merkeAuswahl, planSchluessel } from './plan.js';
 import { pruefeStand, quittiereAbgelaufene, tauscheAus } from './sicherung.js';
@@ -117,7 +117,7 @@ const mitSchritt = (feld, zahl) => ({
 const PLAN = { rezept: { name: 'r' }, datum: { name: 'd' }, zeit: { name: 'z' }, tage: { name: 't' }, ab: { name: 'a' }, einkauf: { name: 'e' } };
 const TIMER = { id: { name: 'i' }, vorgang: { name: 'v' }, ende: { name: 'e', ...zeit }, dauer: { name: 'd' }, still: { name: 's' } };
 const VORGANG = {
-  anlass: { name: 'a' }, teile: { name: 't' }, fertig: { name: 'f', ...schritte }, bekannt: { name: 'b', ...schritte },
+  anlass: { name: 'a' }, gerichte: { name: 'g' }, teile: { name: 't' }, fertig: { name: 'f', ...schritte }, bekannt: { name: 'b', ...schritte },
   verlauf: { name: 'v', ...schritte }, erschienen: { name: 'e', ...schritte }, jetzt: { name: 'j', ...schritt },
   ansicht: { name: 'n', ...mitSchritt('karte', 'ab') }, platz: { name: 'p', ...mitSchritt('key', 'stelle') },
   vorher: { name: 'o' }, unterbrochen: { name: 'u' }, ausPause: { name: 'q' }, merke: { name: 'm' }, von: { name: 'w' },
@@ -169,7 +169,7 @@ const bereitLang = ({ '': sonst, ...teile }, nimm) => alsHaken([
 
 /** Die Gerichte, um die es in einem Stand geht: im Plan, im Kochen oder mit einem Timer. */
 const betroffen = ({ plan, kochen, timer }) => new Set([
-  ...plan.map((e) => e.rezept), ...Object.values(kochen).map((s) => s.anlass.rezept), ...timer.map((t) => ausKey(t.id).rid)
+  ...plan.map((e) => e.rezept), ...Object.values(kochen).flatMap(gerichteIn), ...timer.map((t) => ausKey(t.id).rid)
 ]);
 
 /** Der Stand als Text, ohne die Teile in `ohne`; ändert nichts. Was davon wirklich fehlt, sagt das Paket dem Empfänger. */

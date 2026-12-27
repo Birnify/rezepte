@@ -3,6 +3,7 @@ import { adresse } from './adressen.js';
 import { gerichte } from './helfer.js';
 import { rezept, baustein } from './modell/rezepte.js';
 import { vorgang, gerichtAus } from './modell/vorgang.js';
+import { istMenueName } from './modell/menue.js';
 import { planListe, planEintrag } from './modell/plan.js';
 import { uebersicht } from './ansichten/uebersicht.js';
 import { rezeptSeite } from './ansichten/rezept.js';
@@ -45,6 +46,7 @@ function kochvorgang([kennung, liste]) {
   if (rezept(kennung)) return [kochen, [null, kennung, liste]];
   const rid = gerichtAus(kennung);
   if (rezept(rid)) return [bereit, [rid], adresse.bereit(rid)];
+  if (istMenueName(rid)) return [plan, [], adresse.plan()]; // ein beendetes Menü
   return rid ? fehlt() : null;
 }
 

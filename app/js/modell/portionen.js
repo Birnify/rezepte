@@ -1,10 +1,11 @@
 // Der Portionsregler auf der Rezeptseite und im Termin-Blatt: was er zeigt, wann er gesperrt ist, und welcher Satz darunter steht.
 // Die Zahl selbst steht in `z.portionen` (rezepte.js); wann sie wieder die des Rezepts wird, sagt `gibPortionenFrei` (lebenslauf.js).
-import { tagDatum } from '../helfer.js';
+import { tagDatum, kurz } from '../helfer.js';
 import { z } from './stand.js';
 import { portionen, naechstePortionen, ansatzHinweis, setzePortionen } from './rezepte.js';
 import { abgelaufen } from './timer.js';
 import { aktiverVorgang, liegtGeblieben, wartet, wartenderTeil } from './lebenslauf.js';
+import { zaehltMit } from './menue.js';
 
 /** Beim Kochen und solange danach noch der Timer eines Teils läuft, bleiben die Mengen, wie sie sind: warum der Regler gesperrt ist, sonst null. */
 export function portionenSperre(r, jetzt = Date.now()) {
@@ -26,6 +27,23 @@ export function portionenWahl(r, { n = portionen(r), mitTermin = false } = {}) {
   const datum = mitTermin && z.plan.find((e) => e.rezept === r.id)?.datum;
   const saetze = sperre ? [sperre] : [ansatzHinweis(r, n), datum && `Gilt auch für den Termin am ${tagDatum(datum)}`];
   return { zahl: n, weniger: zu(-1), mehr: zu(1), saetze: saetze.filter(Boolean) };
+}
+
+/**
+ * „Für wie viele?" am Termin eines Menüs: { zahl, zahlen, weniger, mehr, saetze } für die Zahl `n` (null: noch nicht gedreht). Stehen
+ * die Gerichte verschieden, ist `zahl` null, `zahlen` nennt sie („6 · 6 · 2"), und der erste Tipp gleicht an die größte an. Gesetzt
+ * wird mit `setzeTermin(…, zahl)`.
+ */
+export function menuePortionen(menue, n = null) {
+  const gerichte = menue.gerichte.filter(zaehltMit);
+  const zahlen = gerichte.map((r) => portionen(r));
+  const groesste = Math.max(...zahlen);
+  const frei = gerichte.filter((r) => !portionenSperre(r));
+  const saetze = gerichte.filter((r) => !frei.includes(r)).map((r) => `${kurz(r)}: ${portionenSperre(r)}`);
+  if (!frei.length) return { zahl: zahlen.every((x) => x === groesste) ? groesste : null, zahlen, weniger: null, mehr: null, saetze };
+  if (n == null && zahlen.some((x) => x !== groesste)) return { zahl: null, zahlen, weniger: groesste, mehr: groesste, saetze };
+  const { zahl, weniger, mehr, saetze: eigene } = portionenWahl(frei[0], { n: n ?? groesste });
+  return { zahl, zahlen, weniger, mehr, saetze: [...eigene, ...saetze] };
 }
 
 /** Ein Tipp auf − oder +; ändert nichts, solange gekocht wird. */

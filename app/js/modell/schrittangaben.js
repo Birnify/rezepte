@@ -1,9 +1,9 @@
 // Was ein Schritt außer seinem Satz sagt: Warnung, Fertig-Zeichen, Lagerzeile und Zeitspanne (konzept-verbesserung.md 1.1 und
 // 1.8). Die Zeilen tragen Fettung als **…** und sind für die eingestellten Portionen umgerechnet.
-import { faktor } from './rezepte.js';
+import { faktor, gerichtVon } from './rezepte.js';
 import { satzUmgerechnet } from './schrittzutaten.js';
 
-const umgerechnet = (r, b, text) => (text ? satzUmgerechnet(text, b, faktor(r), r.portionen) : null);
+const umgerechnet = (r, b, text) => { const x = gerichtVon(r, b); return text ? satzUmgerechnet(text, b, faktor(x), x.portionen) : null; };
 const zeilen = (...liste) => liste.filter(Boolean);
 
 /** Der Satz eines Schritts. */

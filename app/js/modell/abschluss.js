@@ -1,11 +1,11 @@
 // Wie ein Kochvorgang, ein wartender Teil und ein Timer enden: „Fertig", „Erledigt", „Verwerfen" und der Haken im Plan.
 // Jede Handlung liefert { text, rueckgaengig, … }: die Meldung (null: nichts zu sagen) und den Rückweg (`mitRuecknahme`).
-import { anzahl, dauer } from '../helfer.js';
+import { anzahl, dauer, kurz } from '../helfer.js';
 import { z, speichern } from './stand.js';
-import { baustein, erledigt, hakeAb } from './rezepte.js';
+import { baustein, erledigt, gerichtVon, hakeAb } from './rezepte.js';
 import { planEintrag, geplant, ausDemPlan } from './plan.js';
-import { vorgang, vorgangFuer, vorgaengeVon } from './vorgang.js';
-import { timerVon, hatBegonnen, wartenderTeil, raeumePortionen } from './lebenslauf.js';
+import { vorgang, vorgangFuer } from './vorgang.js';
+import { timerVon, hatBegonnen, nimmHeraus, wartenderTeil, raeumePortionen } from './lebenslauf.js';
 import { merkeGekocht } from './vonmir.js';
 import { mitRuecknahme } from './ruecknahme.js';
 import { abschlussStand, timerBeenden, mitOfen, LAENGER } from './kochfolge.js';
@@ -23,13 +23,15 @@ function schliesseAb(r, fertige, jetzt) {
 function verlaesstPlan(r) {
   const teile = planEintrag(r) ? geplant(r) : [];
   if (!teile.length || !teile.every((b) => erledigt(r, b))) return false;
-  for (const { id } of vorgaengeVon(r)) delete z.kochen[id];
+  nimmHeraus(r);
   return true;
 }
 
-function abschlussText({ neu, wartend, ausDemPlan: weg }, jetzt) {
+/** `gegangen`: beim Menü die Gerichte, die fertig sind, während andere noch im Plan bleiben. */
+function abschlussText({ neu: alle, wartend, ausDemPlan: weg, gegangen }, jetzt) {
   if (weg) return 'Gekocht · aus dem Plan genommen';
-  const saetze = [];
+  const saetze = gegangen.length ? [`${gegangen.map(kurz).join(' und ')} gekocht`] : [];
+  const neu = alle.filter((b) => !gegangen.some((r) => r.bausteine.includes(b)));
   if (neu.length) saetze.push(`${neu.length === 1 ? neu[0].name : anzahl(neu.length, 'Teil', 'Teile')} erledigt`);
   if (wartend.length > 1) saetze.push(`${wartend.length} Teile warten noch`);
   for (const { b, ende } of wartend.length === 1 ? wartend : []) {
@@ -41,10 +43,11 @@ function abschlussText({ neu, wartend, ausDemPlan: weg }, jetzt) {
 /**
  * „Fertig": Der Vorgang endet, das Bereitstellen wird geleert. Teile, deren Schritte getan sind, werden abgehakt, wenn das
  * Gericht im Plan ist, und ihre Timer enden. Läuft am Ende eines Teils noch eine Wartezeit, wird er ein wartender Teil: Er
- * bleibt offen, sein Timer läuft ohne Vorgang weiter. Liefert dazu `anzahl` (neu abgehakt) und `ausDemPlan`.
+ * bleibt offen, sein Timer läuft ohne Vorgang weiter. Beim Menü gilt das je Gericht. Liefert dazu `anzahl` (neu abgehakt) und `ausDemPlan`.
  */
 export function fertigGekocht(r, bausteine, jetzt = Date.now()) {
   const id = vorgangFuer(r, bausteine);
+  const gerichte = r.gerichte ?? [r];
   const stand = abschlussStand(r, bausteine, jetzt);
   const { ergebnis, rueckgaengig } = mitRuecknahme(() => mitOfen(() => {
     const eigene = id ? timerVon(id) : [];
@@ -53,15 +56,15 @@ export function fertigGekocht(r, bausteine, jetzt = Date.now()) {
     beende(eigene.filter((t) => !bleiben.includes(t)));
     bleiben.forEach((t) => { t.vorgang = null; });
     if (id) delete z.kochen[id];
-    delete z.bereit[r.id];
-    const neu = planEintrag(r) ? stand.fertig.filter((b) => !erledigt(r, b)) : [];
-    neu.forEach((b) => hakeAb(r, b.id, true));
-    const weg = schliesseAb(r, stand.fertig, jetzt);
+    for (const x of gerichte) delete z.bereit[x.id];
+    const neu = stand.fertig.filter((b) => planEintrag(gerichtVon(r, b)) && !erledigt(r, b));
+    neu.forEach((b) => hakeAb(gerichtVon(r, b), b.id, true));
+    const gegangen = gerichte.filter((x) => schliesseAb(x, stand.fertig.filter((b) => x.bausteine.includes(b)), jetzt));
     raeumePortionen();
     speichern();
-    return { neu, ausDemPlan: weg };
+    return { neu, gegangen, ausDemPlan: gegangen.length === gerichte.length };
   }, jetzt, () => stand.zuletzt));
-  const wartend = stand.wartend.map(({ b }) => ({ b, ende: wartenderTeil(r, b)?.timer.ende ?? 0 }));
+  const wartend = stand.wartend.map(({ b }) => ({ b, ende: wartenderTeil(gerichtVon(r, b), b)?.timer.ende ?? 0 }));
   return { anzahl: ergebnis.neu.length, ausDemPlan: ergebnis.ausDemPlan, text: abschlussText({ ...ergebnis, wartend }, jetzt), rueckgaengig };
 }
 
