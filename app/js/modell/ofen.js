@@ -53,9 +53,10 @@ export function belegungVon(t, teile = [t]) {
   const danach = zeit.every(istVorheizen) ? [] : t.schritte.filter((s) => s.nr > letzter.nr && !gelegtIn(s, teile).includes(letzter.key));
   if (amEnde || danach.some((s) => t.erledigt.has(s.key))) return null;
   // Mitten im Garen noch einmal vorgeheizt (`neuZuHeizen`): Es zählt der Timer dafür.
-  const nochmal = dran || zeit.some((s) => t.warten.has(s.key)) ? null
-    : ofen.findLast((s) => s.nr < zuletzt.nr && istVorheizen(s) && t.warten.has(s.key) && vertraegt(s.geraet, zuletzt.geraet));
-  const laeuft = dran ? [dran.key, t.offenBis] : [...zeit, ...(nochmal ? [nochmal] : [])].filter((s) => t.warten.has(s.key)).map((s) => [s.key, t.warten.get(s.key)]).at(-1);
+  const juengst = Math.max(0, ...zeit.map((s) => t.warten.get(s.key) ?? 0));
+  const nochmal = dran ? null
+    : ofen.findLast((s) => s.nr < zuletzt.nr && istVorheizen(s) && t.warten.get(s.key) > juengst && vertraegt(s.geraet, zuletzt.geraet));
+  const laeuft = dran ? [dran.key, t.offenBis] : (nochmal ? [nochmal] : zeit).filter((s) => t.warten.has(s.key)).map((s) => [s.key, t.warten.get(s.key)]).at(-1);
   return {
     teil: t.id, b: t.b, grad: zuletzt.geraet.grad, art: zuletzt.geraet.art, heizt: istVorheizen(zuletzt) || !!nochmal,
     key: laeuft?.[0] ?? null, ende: laeuft?.[1] ?? null,
