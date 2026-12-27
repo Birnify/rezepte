@@ -4,7 +4,7 @@
   "kurztitel": "Beurre blanc",
   "untertitel": "aufgeschlagene Buttersauce mit Weißwein und Schalotte",
   "kategorie": "Soßen",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 2,
   "zeiten": {
     "arbeit": 20,

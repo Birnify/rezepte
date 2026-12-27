@@ -18,6 +18,7 @@ import { sicherungsZeile, uebernehmenZeile, sicherungsBlatt, sicherungsAktionen,
 import { haltLinksFrisch, uebergabeAktionen, uebergabeEingaben } from './teile/uebergabe.js';
 
 let gewaehlterTag = null;
+let warnungenOffen = false;
 
 /** Punkt: hier wird gegessen. Ring: hier ist Vorbereitung offen. */
 function wochenLeiste(alle, datiert) {
@@ -48,7 +49,7 @@ function tagesKopf(rechnung) {
   return `${rechnung.arbeit ? `<p class="tagesarbeit">${arbeitText({ ...rechnung, danach: null }, true)}</p>` : ''}
       ${ende ? `<p class="neben">${fertig.begonnen ? ende[0].toUpperCase() + ende.slice(1) : `Jetzt begonnen ${ende}`}.</p>` : ''}
       ${danach ? `<p class="neben">${esc(danach)}</p>` : ''}
-      <div role="status">${warnFlaechen(warnungen)}</div>`;
+      <div role="status">${warnFlaechen(warnungen, { offen: warnungenOffen, aktion: 'planWarnungen' })}</div>`;
 }
 
 function tagesKarte(alle) {
@@ -132,7 +133,8 @@ export const plan = {
         ...blattAktionen(),
         ...sicherungsAktionen,
         ...uebergabeAktionen,
-        tagAnsehen: (el) => { gewaehlterTag = el.dataset.key; return true; },
+        tagAnsehen: (el) => { gewaehlterTag = el.dataset.key; warnungenOffen = false; return true; },
+        planWarnungen: () => { warnungenOffen = !warnungenOffen; return true; },
         terminAlle: () => { oeffneTermin(gliederung.offen.map((e) => e.rezept), true, tagOderHeute(gewaehlterTag)); return true; },
         teilAbhaken: (el) => {
           const [rid, bid] = el.dataset.key.split('/');
@@ -146,6 +148,7 @@ export const plan = {
   eingaben: { ...blattEingaben, ...uebergabeEingaben },
   zuruecksetzen() {
     gewaehlterTag = null;
+    warnungenOffen = false;
     const woche = document.querySelector('.woche');
     if (woche) woche.scrollLeft = 0;
     vergissRollstand('woche');

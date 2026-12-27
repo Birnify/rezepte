@@ -27,7 +27,7 @@ const aufzaehlung = (namen) => (namen.length < 2 ? namen.join('') : `${namen.sli
 function folgen(blatt) {
   const { tage, warnungen } = terminProbe([...blatt.an], blatt.datum, blatt.zeit || STANDARD_ZEIT);
   const satz = tage.length ? `<p class="neben">Am ${tagDatum(blatt.datum)} Die Vorbereitung verteilt sich auf ${aufzaehlung(tage.map(tagDatum))} Jeden Teil kannst du danach verschieben.</p>` : '';
-  return `${satz}${warnungen.length ? `${warnFlaechen(warnungen)}<p class="neben">Setzen geht trotzdem. Der Plan zeigt dann ${warnungen.length > 1 ? 'dieselben Warnungen' : 'dieselbe Warnung'}.</p>` : ''}`;
+  return `${satz}${warnungen.length ? `${warnFlaechen(warnungen, { offen: !!blatt.warnungenOffen, aktion: 'blattWarnungen' })}<p class="neben">Setzen geht trotzdem. Der Plan zeigt dann ${warnungen.length > 1 ? 'dieselben Warnungen' : 'dieselbe Warnung'}.</p>` : ''}`;
 }
 /** Die gewählte Marke in der Tagesreihe, ohne neu zu zeichnen (siehe `zeigeFolgen`). */
 function zeigeTag({ datum }) {
@@ -102,6 +102,7 @@ function herausnehmenHier() {
 /** `herausnehmen`: was „Aus dem Plan nehmen" auf dieser Seite tut, wenn es mehr ist als hier. */
 export const blattAktionen = ({ herausnehmen = herausnehmenHier } = {}) => ({
   blattDatum: (el) => { offenesBlatt().datum = el.dataset.key; return true; },
+  blattWarnungen: () => { const blatt = offenesBlatt(); blatt.warnungenOffen = !blatt.warnungenOffen; return true; },
   blattPortion: (el) => {
     const blatt = offenesBlatt();
     const { weniger, mehr } = wahl(blatt);

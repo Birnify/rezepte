@@ -90,7 +90,7 @@ test('Karussell: Jedes Dia zeigt das kleine Foto; das große lädt beim ersten s
   let bilder;
   try {
     Object.defineProperty(globalThis, 'navigator', { configurable: true, value: {} });
-    globalThis.document = { querySelectorAll: () => bilder.filter((b) => !b.klasse) };
+    globalThis.document = { querySelector: () => null, querySelectorAll: () => bilder.filter((b) => !b.klasse) };
     globalThis.IntersectionObserver = class { constructor(f) { melde = f; } observe(x) { beobachtet.push(x); } unobserve() {} disconnect() {} };
     const erste = zeichne();
     bilder = erste.bilder;

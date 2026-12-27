@@ -1,7 +1,6 @@
 // Rezeptdaten und das, was je Rezept auf diesem Gerät eingestellt oder abgehakt ist.
-import { anzahl, kurz } from '../helfer.js';
+import { anzahl } from '../helfer.js';
 import { z, speichern } from './stand.js';
-import { trefferRang } from './suche.js';
 
 /** `schrittnummern`: die eingefrorene Tabelle für alte Kochstände, siehe umwandlung.js. */
 export const daten = { stand: null, rezepte: [], vorrat: [], schrittnummern: {} };
@@ -70,12 +69,6 @@ export const haeltText = (n) => `hält ${anzahl(n, 'Tag', 'Tage')}`;
 
 /** Arbeitsminuten eines Bausteins; fehlt die Angabe, grob aus der Zahl der Handgriffe geschätzt. */
 export const arbeitVon = (b) => b.arbeit || Math.max(5, Math.round((b.schritte.filter((x) => !x.timer).length * 2) / 5) * 5);
-
-/** Die Treffer der Suche in der Kategorie (null: alle): Wortanfänge vor Treffern im Wortinneren, sonst nach Namen. */
-export const trefferListe = (suche, kategorie) => daten.rezepte
-  .filter((r) => !kategorie || r.kategorie === kategorie)
-  .map((r) => ({ r, rang: trefferRang(r, suche) })).filter((x) => x.rang != null)
-  .sort((a, b) => a.rang - b.rang || kurz(a.r).localeCompare(kurz(b.r), 'de')).map((x) => x.r);
 
 const lose = new Map();
 /** Eine Zufallszahl je Rezept, fest für die Sitzung. */

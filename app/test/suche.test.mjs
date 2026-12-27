@@ -3,7 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './umgebung.mjs';
 
-const { daten, trefferListe } = await import('../js/modell/rezepte.js');
+const { daten } = await import('../js/modell/rezepte.js');
+const { ALLES, trefferListe } = await import('../js/modell/finden.js');
 
 const rezept = (titel, mehr = {}, teile = []) => ({ id: titel, titel, untertitel: '', kategorie: 'Hauptgerichte', merkmale: [], bausteine: [], ...mehr,
   ...(teile.length && { bausteine: teile.map(([name, ...zutaten]) => ({ id: name, name, zutaten: zutaten.map((z) => ({ name: z })), schritte: [{ text: 'Paprika erwähnt' }] })) }) });
@@ -16,7 +17,7 @@ daten.rezepte = [
   rezept('Crème brûlée', { kategorie: 'Desserts' }, [['Creme', 'Eigelb', 'Sahne']]),
   rezept('Bœuf bourguignon', { kurztitel: 'Rindertopf' })
 ];
-const suche = (text, kategorie = null) => trefferListe(text, kategorie).map((r) => r.titel);
+const suche = (text, kategorie = null) => trefferListe({ ...ALLES, suche: text, kategorie }).map((r) => r.titel);
 
 test('Umlaute, Akzente und Großschreibung sind gleich', () => {
   for (const wort of ['Hahnchen', 'haehnchen', 'HÄHNCHEN']) assert.deepEqual(suche(wort), ['Schnelles Hähnchenfrikassee']);

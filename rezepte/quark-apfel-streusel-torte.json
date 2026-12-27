@@ -4,7 +4,7 @@
   "kurztitel": "Quark-Apfel-Torte",
   "untertitel": "Omas Torte mit Streuselboden, Quarkcreme und Äpfeln",
   "kategorie": "Backen",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 1,
   "ansatz": 1,
   "zeiten": {

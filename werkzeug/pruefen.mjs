@@ -10,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { vergibIds, nummer, TABELLE, ZAEHLER } from './schritt-ids.mjs';
 import { ohneKlammern } from './klammern.mjs';
 import { setzeKuerzel, setzeFarben } from './teilangaben.mjs';
+import { pruefeMerkmale } from './merkmale.mjs';
 import { pruefeFormat7, zaehlung, zeile, istHinweis, UMRECHNUNG } from './format7.mjs';
 
 const { rezeptZeiten } = await import('../app/js/modell/tagesrechnung.js');
@@ -199,6 +200,7 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
     });
   });
   pruefeBraucht(r.bausteine, datei, fehler);
+  if (istTextliste(r.merkmale)) pruefeMerkmale(r, datei, fehler, warnungen);
 }
 
 /** Der Zähler gegen Rezepte und Tabelle: Liegt er unter einer ID, käme sie beim nächsten Vergeben ein zweites Mal. */

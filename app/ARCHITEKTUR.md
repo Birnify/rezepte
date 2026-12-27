@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, tagesrechnung, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
+js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), einkauf, plan, tagesplan, tagesrechnung, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -140,6 +140,13 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
   Entferntes bleibt als `wert: null` stehen, damit es sich gegen eine ältere Sicherung durchsetzt. Eine Sicherung wird zusammengeführt (`fuehreZusammen`), eine Übergabe
   nimmt nichts davon mit und lässt es auf dem Ziel stehen. Mit `bewertung`, `gekocht` und `notizen` aus der Rezeptdatei hat das nichts zu tun.
   „Fertig" trägt den Tag ein, wenn der letzte Teil des Rezepts fertig ist oder das Gericht damit den Plan verlässt (`merkeGekocht`).
+
+## Rezepte finden
+
+`modell/finden.js` kennt die Auswahl { suche, kategorie, filter } und liefert Treffer, Reihenfolge und Trefferzeile; `modell/suche.js` nur, ob und wie gut ein
+Rezept zum Suchwort passt. Die Übersicht hält die Auswahl flüchtig, der Reiter setzt sie zurück. Sie zeichnet bei Suche und Kapseln nicht neu, sondern
+tauscht nur den Inhalt (`zeige`): Die Zeile mit `role="status"` muss dasselbe Element bleiben, sonst wird sie nicht vorgelesen.
+Die Zeit ist `zeiten.amTag`. Merkmale filtern über `r.merkmale`; Regeln und Wortliste für „vegetarisch" stehen in `werkzeug/merkmale.mjs`.
 
 ## Einkaufsauswahl
 

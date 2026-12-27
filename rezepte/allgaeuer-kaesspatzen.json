@@ -4,7 +4,7 @@
   "kurztitel": "Kässpatzen",
   "untertitel": "geschichtet mit Emmentaler, Bergkäse, Romadur und Röstzwiebeln",
   "kategorie": "Hauptspeise",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 2,
   "zeiten": {
     "arbeit": 50,

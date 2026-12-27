@@ -4,7 +4,7 @@
   "kurztitel": "Ofenkäse",
   "untertitel": "Camembert aus dem Ofen mit Feigen, Nüssen und Honig",
   "kategorie": "Vorspeise",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 2,
   "ansatz": 2,
   "zeiten": {

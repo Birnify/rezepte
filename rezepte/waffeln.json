@@ -4,7 +4,7 @@
   "kurztitel": "Waffeln",
   "untertitel": "aus Rührteig mit Vanillinzucker und Rum, heiß serviert",
   "kategorie": "Dessert",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 2,
   "zeiten": {
     "arbeit": 30,

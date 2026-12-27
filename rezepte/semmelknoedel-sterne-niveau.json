@@ -4,7 +4,7 @@
   "kurztitel": "Semmelknödel",
   "untertitel": "Locker, mit gerösteten Brotwürfeln und glatter Oberfläche",
   "kategorie": "Beilage",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 2,
   "zeiten": {
     "arbeit": 40,

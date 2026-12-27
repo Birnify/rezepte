@@ -1,15 +1,15 @@
-// Übersicht: Suche, Kategorien, Karussell und alle Rezepte.
-import { esc, dauer, tagKurz, kurz, anzahl, grossAnfang, kleinesFoto } from '../helfer.js';
+// Übersicht: Suche, Kategorien und Filter, Karussell und alle Rezepte.
+import { esc, dauer, tagKurz, kurz, grossAnfang, kleinesFoto } from '../helfer.js';
 import { adresse } from '../adressen.js';
-import { trefferListe, karussellWahl } from '../modell/rezepte.js';
+import { karussellWahl } from '../modell/rezepte.js';
+import { KATEGORIEN, FILTER, ALLES, schalteKategorie, schalteFilter, ohneFilter, gefiltert, tagesZeit, trefferListe, trefferZeile } from '../modell/finden.js';
 import { termin } from '../modell/plan.js';
 import { heuteDran } from '../modell/kochen.js';
-import { lupe } from '../ui/icons.js';
+import { lupe, kreuz } from '../ui/icons.js';
 import { foto, pfeil } from '../ui/bausteine.js';
+import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 
-const KATEGORIEN = ['Vorspeise', 'Hauptspeise', 'Dessert', 'Backen', 'Beilage', 'Soßen', 'Fonds'];
-let suche = '';
-let kategorie = null;
+let auswahl = ALLES;
 
 /** Zweite Zeile im Karussell: beim geplanten Rezept, was heute dran ist. */
 function heroZeile(r) {
@@ -56,59 +56,118 @@ function dia(r, i, geplantFuer) {
     </a>`;
 }
 
-/** Geplantes Rezept zuerst, dann zufällige (nicht während der Suche). */
+/** Geplantes Rezept zuerst, dann zufällige (nicht während der Suche). Filter wollen die Liste sehen: Dann steht hier nichts. */
 function karussell(liste) {
+  if (auswahl.filter.length) return '';
   const t = termin();
   const gross = liste.find((r) => r.id === t?.rezept);
-  const dias = karussellWahl(liste, gross, !suche.trim());
+  const dias = karussellWahl(liste, gross, !auswahl.suche.trim());
   if (!dias.length) return '';
   return `<div class="karussell" id="karussell" aria-label="Rezepte zum Durchblättern">${
     dias.map((r, i) => dia(r, i, r === gross ? t.datum : null)).join('')}</div>`;
 }
 
-const rezeptKarte = (r) => `<div class="karte"><a class="rezeptzeile" href="${esc(adresse.rezept(r.id))}">
-      ${foto(r, 'vorschau', 'width="84" height="84"')}
-      <span class="zeile-text"><b>${esc(kurz(r))}</b><small class="kurz">${esc(grossAnfang((r.untertitel || '').replace(/^mit /, '')))}</small>`
-  + `<small>${esc(r.kategorie)} · ${dauer(r.zeiten?.arbeit)} Arbeit</small></span>
-      ${pfeil}</a></div>`;
-
-function treffer() {
-  const liste = trefferListe(suche, kategorie);
-  if (!liste.length) return '<p class="leer">Nichts gefunden.</p>';
-  return karussell(liste) + liste.map(rezeptKarte).join('');
+/** „45 Min." oder „45 Min. · mit Vorbereitung", umbrochen wird hinter dem Punkt. */
+function zeitText(r) {
+  const { minuten, vorbereitung } = tagesZeit(r);
+  return vorbereitung ? `<span class="ganz">${dauer(minuten)} ·</span> <span class="ganz">mit Vorbereitung</span>` : dauer(minuten);
 }
 
-const chip = (k) =>
-  `<button type="button" class="chip" data-aktion="kategorie" data-key="${k || ''}" aria-pressed="${k === kategorie}">${k || 'Alle'}</button>`;
+/** „mit Petersilienkartoffeln" wird „Petersilienkartoffeln"; vor einem gebeugten Wort („mit cremigem …") bleibt das „Mit". */
+const unterzeile = (r) => grossAnfang((r.untertitel || '').replace(/^mit (?=\p{Lu})/u, ''));
 
-const suchfeld = () => `<label class="suchfeld">${lupe}<input type="search" data-eingabe="suche" `
-  + `aria-label="Rezepte durchsuchen" placeholder="Titel oder Zutat" value="${esc(suche)}"></label>`;
+const rezeptKarte = (r) => `<div class="karte"><a class="rezeptzeile" href="${esc(adresse.rezept(r.id))}">
+      ${foto(r, 'vorschau', 'width="84" height="84"')}
+      <span class="zeile-text"><b>${esc(kurz(r))}</b><small class="zweizeilig">${esc(unterzeile(r))}</small>`
+  + `<span class="klein">${zeitText(r)}</span></span>
+      ${pfeil}</a></div>`;
+
+const treffer = (liste) => (liste.length ? karussell(liste) + liste.map(rezeptKarte).join('') : '');
+
+/** Die Zeile über den Treffern; findet sich nichts, eine Karte mit dem Weg zurück. */
+function kopfInhalt(n) {
+  const zeile = trefferZeile(auswahl, n);
+  const text = zeile && esc(zeile.text).replace(/ (?=\d+ Min|Min\.|zuerst)/g, '&nbsp;');
+  return {
+    klasse: !zeile ? 'nur-vorlesen' : n ? 'trefferzahl' : 'karte nichts',
+    status: !zeile ? '' : n ? `${zeile.titel} · ${text}` : `<b>${zeile.titel}</b> <span>${text}</span>`,
+    knopf: !n && gefiltert(auswahl) ? '<button type="button" class="zeile knopfzeile" data-aktion="filterWeg">Filter entfernen</button>' : ''
+  };
+}
+
+const kapsel = (aktion, key, name, an) =>
+  `<button type="button" class="chip" data-aktion="${aktion}" data-key="${key}" aria-pressed="${an}">${name}</button>`;
+const kapselReihe = () => `<div class="chips" role="group" aria-label="Rezepte eingrenzen">${
+  [null, ...KATEGORIEN].map((k) => kapsel('kategorie', k || '', k || 'Alle', k === auswahl.kategorie)).join('')
+}<span class="trennstrich" aria-hidden="true"></span>${
+  FILTER.map((f) => kapsel('filter', f.id, f.name, auswahl.filter.includes(f.id))).join('')}</div>`;
+
+const suchfeld = () => `<label class="suchfeld">${lupe}<input type="search" id="suche" data-eingabe="suche" enterkeyhint="search" `
+  + `aria-label="Rezepte durchsuchen" placeholder="Titel oder Zutat" value="${esc(auswahl.suche)}">`
+  + `<button type="button" class="suche-leeren" data-aktion="sucheLeeren" aria-label="Suche löschen"${auswahl.suche ? '' : ' hidden'}>${kreuz}</button></label>`;
+
+/**
+ * Eine neue Auswahl zeigen, ohne die Seite neu zu zeichnen: Suchfeld und Fokus, die Rollstelle der Kapseln und die Zeile mit
+ * `role="status"` bleiben dieselben Elemente; eine neu eingesetzte Zeile läse der Bildschirmleser nicht vor.
+ */
+function zeige(neu) {
+  auswahl = neu;
+  const liste = trefferListe(auswahl);
+  const { klasse, status, knopf } = kopfInhalt(liste.length);
+  document.getElementById('trefferkopf').className = klasse;
+  document.getElementById('trefferzeile').innerHTML = status;
+  document.getElementById('trefferknopf').innerHTML = knopf;
+  document.getElementById('treffer').innerHTML = treffer(liste);
+  document.querySelector('.suche-leeren').hidden = !auswahl.suche;
+  for (const el of document.querySelectorAll('.chip')) {
+    const an = el.dataset.aktion === 'filter' ? auswahl.filter.includes(el.dataset.key) : (el.dataset.key || null) === auswahl.kategorie;
+    el.setAttribute('aria-pressed', an);
+  }
+  ladeScharfe();
+  return false;
+}
 
 export const uebersicht = {
   bereich: 'rezepte',
   titel: () => 'Rezepte',
-  zeichne: () => ({
-    html: `<div class="seite">
+  zeichne() {
+    merkeRollstand();
+    const liste = trefferListe(auswahl);
+    const { klasse, status, knopf } = kopfInhalt(liste.length);
+    return {
+      html: `<div class="seite">
       <h1>Rezepte</h1>
       ${suchfeld()}
-      <div class="chips">${[null, ...KATEGORIEN].map(chip).join('')}</div>
-      <p id="trefferzahl" class="nur-vorlesen" role="status"></p>
-      <div id="treffer" class="stapel">${treffer()}</div>
+      ${kapselReihe()}
+      <div id="trefferkopf" class="${klasse}"><p id="trefferzeile" role="status">${status}</p><div id="trefferknopf">${knopf}</div></div>
+      <div id="treffer" class="stapel">${treffer(liste)}</div>
     </div>`,
-    leiste: { reiter: true },
-    danach: ladeScharfe
-  }),
-  zuruecksetzen: () => { suche = ''; kategorie = null; },
-  aktionen: {
-    kategorie: (el) => { kategorie = el.dataset.key || null; return true; }
+      leiste: { reiter: true },
+      danach: () => { stelleRollstandHer(); ladeScharfe(); }
+    };
   },
-  eingaben: {
-    suche: (el) => {
-      suche = el.value;
-      document.getElementById('treffer').innerHTML = treffer();
-      ladeScharfe();
-      const n = trefferListe(suche, kategorie).length;
-      document.getElementById('trefferzahl').textContent = n ? anzahl(n, 'Rezept', 'Rezepte') : 'Nichts gefunden';
+  zuruecksetzen() {
+    auswahl = ALLES;
+    const reihe = document.querySelector('.chips');
+    if (reihe) reihe.scrollLeft = 0;
+    vergissRollstand('kapseln');
+  },
+  aktionen: {
+    kategorie: (el) => zeige(schalteKategorie(auswahl, el.dataset.key)),
+    filter: (el) => zeige(schalteFilter(auswahl, el.dataset.key)),
+    filterWeg() {
+      zeige(ohneFilter(auswahl));
+      const alle = document.querySelector('.chip');
+      alle.parentElement.scrollLeft = 0;
+      alle.focus({ preventScroll: true }); // der Knopf selbst ist weg
+      return false;
+    },
+    sucheLeeren() {
+      const feld = document.getElementById('suche');
+      feld.value = '';
+      feld.focus();
+      return zeige({ ...auswahl, suche: '' });
     }
-  }
+  },
+  eingaben: { suche: (el) => { zeige({ ...auswahl, suche: el.value }); } }
 };

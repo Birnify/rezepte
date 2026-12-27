@@ -4,7 +4,7 @@
   "kurztitel": "Ofengemüse",
   "untertitel": "Wurzelgemüse und Kürbis mit Nussbutter, Sherryessig und Honig",
   "kategorie": "Beilage",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 2,
   "zeiten": {
     "arbeit": 30,

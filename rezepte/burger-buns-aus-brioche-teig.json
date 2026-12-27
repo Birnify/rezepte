@@ -4,7 +4,7 @@
   "kurztitel": "Brioche-Buns",
   "untertitel": "Weiche Burger-Brötchen mit Tangzhong und Sesam",
   "kategorie": "Backen",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 6,
   "zeiten": {
     "arbeit": 55,

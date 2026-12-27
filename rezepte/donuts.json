@@ -4,7 +4,7 @@
   "kurztitel": "Donuts",
   "untertitel": "Frittierte Hefekringel mit Zuckerglasur und Perlen",
   "kategorie": "Backen",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 12,
   "zeiten": {
     "arbeit": 60,

@@ -4,7 +4,7 @@
   "kurztitel": "Röstkartoffeln",
   "untertitel": "Knusprige Würfel vom Blech mit Rosmarin und Kräutern der Provence",
   "kategorie": "Beilage",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 2,
   "zeiten": {
     "arbeit": 15,

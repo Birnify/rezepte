@@ -4,7 +4,7 @@
   "kurztitel": "Zimtschnecken",
   "untertitel": "Hefeschnecken mit Zimtbutter und Frischkäseglasur",
   "kategorie": "Backen",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 10,
   "ansatz": 10,
   "zeiten": {

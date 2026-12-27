@@ -4,7 +4,7 @@
   "kurztitel": "Kaiserschmarrn",
   "untertitel": "mit Rosinen und Puderzucker aus der zugedeckten Pfanne",
   "kategorie": "Dessert",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 2,
   "zeiten": {
     "arbeit": 25,

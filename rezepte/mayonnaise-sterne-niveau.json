@@ -4,7 +4,7 @@
   "kurztitel": "Mayonnaise",
   "untertitel": "Mit dem Stabmixer oder von Hand, mit Dijon-Senf",
   "kategorie": "Soßen",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 1,
   "zeiten": {
     "arbeit": 15,

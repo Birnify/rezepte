@@ -22,16 +22,6 @@ test('Portionen: begrenzt, Backen nur halb, einfach, doppelt', () => {
   assert.equal(r.naechstePortionen(kuchen, -1), 1);
 });
 
-test('trefferListe: sucht in Titel, Baustein und Zutat, Kategorie schränkt ein', () => {
-  const rezept = { ...probeRezept('Ravioli'), kategorie: 'Hauptspeise' };
-  rezept.bausteine[0].zutaten = [{ name: 'Champignons, braun' }];
-  r.daten.rezepte = [rezept];
-  assert.deepEqual(r.trefferListe('champ', null), [rezept]);
-  assert.deepEqual(r.trefferListe('teig', 'Hauptspeise'), [rezept]);
-  assert.deepEqual(r.trefferListe('', 'Dessert'), []);
-  assert.deepEqual(r.trefferListe('fisch', null), []);
-});
-
 test('portionenText: Einzahl und Mehrzahl', async () => {
   const { portionenText } = await import('../js/helfer.js');
   assert.equal(portionenText(1), '1 Portion');
