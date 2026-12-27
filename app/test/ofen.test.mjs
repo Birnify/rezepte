@@ -10,6 +10,7 @@ const { teilKey } = await import('../js/modell/vorgang.js');
 const { kochSchritte, oeffneVorgang } = await import('../js/modell/kochen.js');
 const { belegungVon, istVorheizen, belegtWarnung, belegtGrund } = await import('../js/modell/ofen.js');
 const { fertigGekocht, erledigeWartenden } = await import('../js/modell/abschluss.js');
+const { ordneKochstand } = await import('../js/modell/lebenslauf.js');
 const { laeuftGerade } = await import('../js/modell/laeuftgerade.js');
 const { laufAngabe } = await import('../js/modell/laufend.js');
 const f = await import('../js/modell/kochfolge.js');
@@ -221,7 +222,7 @@ test('Anderer Vorgang mit laufendem Ofen-Timer: Pause mit Uhrzeit, Gericht und T
   // Drüben herausgenommen: Hier kühlt er ab, ohne Warnung.
   a.weiter(60);
   fertigGekocht(a.r, a.r.bausteine, um(61));
-  assert.deepEqual(z.ofen, { grad: 220, art: OU, um: um(61) });
+  assert.deepEqual(z.ofen, { grad: 220, art: OU, um: um(61), gestellt: { grad: 220, art: OU, teil: 'gans/jus', um: um(15) } });
   assert.equal(b.bild(62).karte.warnung, null);
   assert.match(b.bild(62).karte.satz, /Tür offen lassen/);
 });
@@ -278,12 +279,16 @@ test('Liegengebliebenes und abgehakte Teile zählen nicht', () => {
   assert.equal(b2.bild(20).karte.warnung, null);
 });
 
-test('Das Ende rechnet bei Spannen mit dem oberen Wert, auch wenn der Timer schon läuft; verlängert nicht', () => {
+test('Restzeit und Ende rechnen bei Spannen mit dem Timer; das späteste Ende gibt es im Modell daneben', () => {
   const k = kunst('spanne', { a: [warte(60, { timerBis: 90 }), hand] });
-  assert.equal(k.bild(0).rest.minuten, 90);
+  assert.equal(k.bild(0).rest.minuten, 60);
+  assert.equal(f.folgeDauer(k.r, k.r.bausteine, START).minuten, 60);
+  const teile = [{ id: 'spanne/a', b: k.r.bausteine[0], schritte: kochSchritte(k.r, k.r.bausteine), braucht: [], erledigt: new Set(), warten: new Map(), offenBis: null }];
+  assert.equal(Math.round((f.spaetestesEnde(teile, null, {}, START) - START) / MIN), 91);
+  assert.equal(Math.round((f.vorausberechnung(teile, null, {}, START).ende - START) / MIN), 61);
   assert.equal(k.bild(0).haupt.text, '60 Min. starten');
   k.weiter(0);
-  assert.equal(k.bild(30).rest.minuten, 60);
+  assert.equal(k.bild(30).rest.minuten, 30);
   assert.equal(k.bild(60).rest.minuten, 5, 'nachgesehen wird jetzt');
 });
 
@@ -294,6 +299,258 @@ test('Der Ofen-Zustand im Stand ist entbehrlich: Ohne ihn und ohne das Feld am V
   for (const s of Object.values(z.kochen)) { assert.deepEqual(s.ofen, { 'alt/b/s01': 'kuehlt' }); delete s.ofen; }
   assert.equal(k.weiter(131), 'b2');
   z.ofen = {};
+});
+
+// ---------- vergessen und umgestellt ----------
+
+const STUNDE = 60;
+const TAGE = 24 * STUNDE;
+/** Ein wartender Teil, dessen Ofen-Timer in Minute 60 abläuft und nie quittiert wird; daneben ein neues Kochen. */
+function vergessen(letzter, neu, davor = [heize(220), backe(220, 45)]) {
+  const a = kunst('brot', { laib: letzter ? [...davor, letzter] : davor });
+  let m = 0;
+  while (a.bild(m).haupt.art !== 'fertig') { const { pause } = a.bild(m); if (pause && !pause.bereit) m = (pause.weiterUm - START) / MIN; a.weiter(m); }
+  fertigGekocht(a.r, a.r.bausteine, um(m));
+  const ende = Math.max(...z.timer.map((t) => (t.ende - START) / MIN));
+  return [a, kunst('ente', neu, { dazu: true }), ende];
+}
+
+test('Vergessener wartender Teil: Er belegt den Ofen bis 2 Stunden nach dem Ablauf, danach ist der Ofen frei', () => {
+  const [, b, ende] = vergessen(null, CONFIT);
+  assert.equal(ende, 60);
+  assert.ok(b.bild(59).pause, 'läuft noch');
+  const { karte } = b.bild(ende + STUNDE);
+  assert.match(karte.warnung, /^Der Ofen ist noch belegt \(BROT: LAIB, 220 °C\)/);
+  assert.match(karte.satz, /^Ofen auf \*\*90 °C\*\* Ober-\/Unterhitze vorheizen/, 'ob er noch heiß ist, weiß niemand');
+  for (const spaeter of [3 * STUNDE, 2 * TAGE, 30 * TAGE]) {
+    const bild = b.bild(ende + spaeter);
+    assert.equal(bild.karte.warnung, null, `${spaeter}`);
+    assert.match(bild.karte.satz, /vorheizen/);
+    assert.equal(bild.ablauf.ofen, null);
+  }
+});
+
+test('„Der Ofen läuft schon" sagt ein anderes Kochen nur bis 15 Minuten nach dem Ablauf; ebenso das Abkühlen', () => {
+  const [, gleich, ende] = vergessen(null, { b: [heize(210), backe(210, 20)] });
+  assert.match(gleich.bild(ende - 1).karte.satz, /^Der Ofen läuft schon bei \*\*220 °C/);
+  assert.match(gleich.bild(ende + 15).karte.satz, /^Der Ofen läuft schon/);
+  for (const m of [16, STUNDE, 3 * STUNDE, 2 * TAGE, 30 * TAGE]) assert.match(gleich.bild(ende + m).karte.satz, /vorheizen/, `${m}`);
+  const [, kalt, e2] = vergessen(null, CONFIT);
+  assert.match(kalt.bild(e2 + 15).karte.satz, /Tür offen lassen/);
+  assert.match(kalt.bild(e2 + 16).karte.satz, /vorheizen/);
+  const [brot, spaet, e3] = vergessen(null, CONFIT);
+  erledigeWartenden(brot.r, brot.r.bausteine[0], um(e3 + STUNDE));
+  assert.equal(z.ofen.um, um(e3 + 15), '„Erledigt" sagt nicht, wann der Ofen leer war');
+  assert.match(spaet.bild(e3 + STUNDE).karte.satz, /vorheizen/);
+});
+
+test('Vergessenes Auskühlen im abgeschalteten Ofen: gesperrt bis 2 Stunden nach dem Timer', () => {
+  const [, b, ende] = vergessen(warte(60, { text: 'Auskühlen lassen.', ...ofen(0, 'aus') }), CONFIT);
+  assert.equal(ende, 120);
+  assert.match(b.bild(ende + STUNDE).karte.warnung, /kühlt darin aus/);
+  for (const m of [3 * STUNDE, 2 * TAGE, 30 * TAGE]) { assert.equal(b.bild(ende + m).karte.warnung, null); assert.match(b.bild(ende + m).karte.satz, /vorheizen/); }
+});
+
+test('Nur vorgeheizt und liegen gelassen: mit Timer 2 Stunden nach dem Ablauf, ohne Timer nach der letzten Handlung', () => {
+  for (const [schritt, bis] of [[heize(220), 15 + 120], [{ text: 'Ofen auf **220 °C** vorheizen.', ...ofen(220) }, 120]]) {
+    const a = kunst('gans', { jus: [schritt, hand, backe(220, 45)] });
+    a.weiter(0);
+    const b = kunst('ente', CONFIT, { dazu: true });
+    assert.ok(b.bild(bis - 1).karte.warnung, `${bis}`);
+    assert.equal(b.bild(bis + 1).karte.warnung, null);
+    assert.match(b.bild(bis + 1).karte.satz, /vorheizen/);
+  }
+});
+
+test('Der Grund einer Pause reicht nie über die Frist hinaus: Danach wird der Schritt von selbst frei', () => {
+  const [, b, ende] = vergessen(null, { ...CONFIT, teig: [warte(600), hand] });
+  b.weiter(ende);
+  const { pause } = b.bild(ende + 5);
+  assert.equal(pause.weiterUm, um(ende + 120));
+  assert.notEqual(b.bild(ende + 5).ofenlage, b.bild(ende + 120).ofenlage);
+  assert.equal(b.bild(ende + 5).ofenlage, b.bild(ende + 60).ofenlage);
+  assert.ok(b.bild(ende + 120).pause.bereit);
+});
+
+test('Stand aus der Fassung vor Stufe 8 mit solchen Timern: nach dem Update richtig', () => {
+  for (const vorgang of [null, 'brot~alt']) {
+    const [, b, ende] = vergessen(null, CONFIT);
+    delete z.ofen;
+    z.timer[0].vorgang = vorgang;
+    ordneKochstand(um(ende + 2 * TAGE));
+    assert.equal(z.timer.length, 1, 'der wartende Teil bleibt');
+    assert.equal(b.bild(ende + 2 * TAGE).karte.warnung, null);
+    assert.match(b.bild(ende + 2 * TAGE).karte.satz, /vorheizen/);
+    assert.ok(b.bild(ende + STUNDE).karte.warnung);
+  }
+  // Zwei Vorgänge, die auf dem alten Code beide vorgeheizt haben: Wer zuletzt gestellt hat, ist nicht bekannt; beide warnen.
+  const a = kunst('gans', JUS);
+  a.weiter(0);
+  const b = kunst('ente', CONFIT, { dazu: true });
+  b.tu('schonWeiter', 1); b.weiter(1);
+  delete z.ofen;
+  for (const s of Object.values(z.kochen)) delete s.ofen;
+  const [ka] = Object.keys(z.kochen);
+  z.kochen[ka].fertig = ['gans/jus/s01'];
+  z.kochen[ka].jetzt = 'gans/jus/s02';
+  b.weiter(17);
+  delete z.ofen;
+  assert.match(a.bild(17).karte.warnung, /ENTE/);
+  assert.equal(b.jetzt(17), 'confit2');
+  assert.match(b.bild(17).karte.warnung, /GANS/);
+});
+
+test('Umgestellt, bevor etwas im Ofen war: Der andere heizt neu vor, sein Timer endet, und vorher wartet er', () => {
+  const a = kunst('gans', { jus: [heize(220), { waehrend: 'jus/s01' }, backe(220, 45), hand] });
+  const b = kunst('ente', CONFIT, { dazu: true });
+  f.beginneFolge(b.r, b.r.bausteine, um(0)); // die Vorheiz-Karte steht schon da
+  a.weiter(0);
+  assert.equal(a.jetzt(1), 'jus2');
+  assert.match(b.bild(1).karte.warnung, /GANS/);
+  b.weiter(1);
+  assert.deepEqual(z.ofen.gestellt, { grad: 90, art: OU, teil: 'ente/confit', um: um(1) });
+  assert.deepEqual(z.timer.map((t) => t.id), ['ente/confit/s01'], 'der Ofen wird keine 220 °C heiß');
+  const bild = a.bild(2);
+  assert.match(bild.pause.ofen.text, /^JUS: Ofen 220 °C\. ENTE \(CONFIT\) hält den Ofen/);
+  assert.equal(bild.erledigt, 0);
+  assert.equal(bild.gesamt, 4);
+  assert.equal(b.weiter(16), 'confit2');
+  assert.equal(b.bild(16).karte.warnung, null, 'sonst steht nichts im Ofen');
+  b.weiter(16);
+  a.tu('schonWeiter', 17);
+  assert.equal(a.jetzt(17), 'jus1', 'nie gleich das Garen');
+  assert.match(a.bild(17).karte.warnung, /ENTE: CONFIT, 90 °C/);
+  a.weiter(17); a.weiter(17);
+  assert.equal(a.weiter(32), 'jus3');
+  assert.match(a.bild(32).karte.warnung, /ENTE: CONFIT, 90 °C/, 'die Garkarte warnt auch nach dem eigenen Vorheizen');
+});
+
+test('Umgestellt, während etwas im Ofen steht: Beide Seiten warnen, und vor dem nächsten Garen wird neu vorgeheizt', () => {
+  const a = kunst('kuchen', { boden: [heize(175), backe(175, 45), hand, backe(175, 15), hand] });
+  a.weiter(0); a.weiter(15); a.weiter(15);
+  const b = kunst('ente', CONFIT, { dazu: true });
+  b.tu('schonWeiter', 20);
+  assert.match(b.bild(20).karte.warnung, /KUCHEN/);
+  b.weiter(20);
+  assert.equal(b.weiter(35), 'confit2');
+  assert.match(b.bild(35).karte.warnung, /KUCHEN: BODEN, 175 °C/);
+  b.weiter(35);
+  assert.equal(z.timer.length, 2, 'der Kuchen backt weiter');
+  assert.equal(a.weiter(60), 'boden3');
+  a.weiter(60);
+  assert.equal(a.jetzt(60), 'pause');
+  a.tu('schonWeiter', 60);
+  assert.equal(a.jetzt(60), 'boden1', 'erst wieder auf 175 °C');
+  assert.match(a.bild(60).karte.warnung, /ENTE: CONFIT, 90 °C/);
+  a.weiter(60);
+  assert.equal(a.weiter(75), 'boden4');
+  assert.match(a.bild(75).karte.warnung, /ENTE: CONFIT, 90 °C/);
+});
+
+test('Im selben Kochen umgestellt: Die Folge plant das Vorheizen noch einmal ein, jeder Schritt behält eine Nummer', () => {
+  const k = kunst('eins', { a: [heize(220), { waehrend: 'a/s01' }, backe(220, 60), hand], b: [heize(90), backe(90, 30), hand] });
+  k.weiter(0);
+  k.tu('jetztMachen', 1, 'eins/b/s01');
+  assert.match(k.bild(1).karte.warnung, /\(A, 220 °C\)/);
+  assert.equal(k.bild(1).folge.length, 7);
+  assert.equal(new Set(k.bild(1).folge.map((e) => e.key)).size, 7);
+  const vorher = k.bild(1).rest.minuten;
+  k.weiter(1);
+  assert.equal(k.bild(1).folge.length, 7);
+  assert.ok(Math.abs(k.bild(1).rest.minuten - vorher) <= 5, 'die Dauer war schon eingerechnet');
+  let m = 1;
+  const getan = [];
+  for (let n = 0; n < 40 && k.bild(m).haupt.art !== 'fertig'; n++) {
+    const { pause, karte } = k.bild(m);
+    if (karte) { getan.push(karte.key); assert.equal(karte.warnung, null, karte.key); }
+    if (pause && !pause.bereit) m = (pause.weiterUm - START) / MIN; else k.weiter(m);
+  }
+  assert.ok(getan.indexOf('eins/b/s03') < getan.indexOf('eins/a/s01'), 'a heizt neu vor, wenn b heraus ist');
+  assert.ok(getan.indexOf('eins/a/s01') < getan.indexOf('eins/a/s03'));
+});
+
+test('Geteilter Ofen: Wer mitbenutzt, stellt ihn nicht um, solange der andere ihn braucht', () => {
+  const GRILL = { text: 'Grill mit **250 °C** zuschalten.', timer: 2, frei: false, ...ofen(250, 'Grill') };
+  const a = kunst('lasagne', { form: [heize(180), backe(180, 30), GRILL, hand] });
+  a.weiter(0); a.weiter(15); a.weiter(15);
+  const b = kunst('zupf', { kuchen: [heize(180), backe(180, 60), hand] }, { dazu: true });
+  assert.match(b.bild(16).karte.satz, /^Der Ofen läuft schon/);
+  b.weiter(16); b.weiter(16); // im Ofen bis Minute 76
+  const { pause } = a.bild(50);
+  assert.equal(pause.ofen.text, 'FORM: Ofen 250 °C. ZUPF (KUCHEN) hält den Ofen bis ca. 13:16 bei 180 °C.');
+  assert.equal(pause.weiterUm, um(76));
+  const { karte } = a.bild(92);
+  assert.equal(karte ? karte.key : a.weiter(92) && a.bild(92).karte.key, 'lasagne/form/s03', 'Blockade: abgelaufen, aber nicht heraus');
+  assert.match(a.bild(92).karte.warnung, /ZUPF: KUCHEN, 180 °C/);
+  b.weiter(93); // herausgenommen
+  fertigGekocht(b.r, b.r.bausteine, um(94));
+  assert.equal(a.bild(94).karte.warnung, null);
+  // Der Timer des Grills stellt den Ofen, auch bevor der Schritt getan ist.
+  a.tu('starteSchrittTimer', 94, 'lasagne/form/s03');
+  assert.deepEqual([z.ofen.gestellt.grad, z.ofen.gestellt.art], [250, 'Grill']);
+});
+
+test('Zwei Kochen stellen sich den Ofen nicht endlos gegenseitig um: Wer vorgeheizt hat, bekommt 30 Minuten zum Einschieben', () => {
+  const OHNE = { text: 'Ofen auf **130 °C** Ober-/Unterhitze vorheizen.', ...ofen(130) }; // ohne eigenen Timer
+  const a = kunst('creme', { c: [warte(40), { ...OHNE, waehrend: 'c/s01' }, hand, backe(130, 30), hand] });
+  const b = kunst('gemuese', { g: [heize(200, 'Umluft'), backe(200, 15, 'Umluft'), hand] }, { dazu: true });
+  a.weiter(0); a.weiter(1);
+  assert.equal(b.bild(2).pause.weiterUm, um(31));
+  assert.equal(b.bild(30).karte, null);
+  assert.ok(b.bild(31).karte.warnung, 'dort tut sich nichts: frei, mit Warnung');
+  assert.ok(abwechselnd(a, b, 2) <= 3);
+});
+
+/** Beide im Wechsel zu Ende kochen, wer etwas tun kann; `erst`: wer bei Gleichstand vorgeht. Liefert die Zahl der Warnungen. */
+function abwechselnd(erst, dann, ab) {
+  let m = ab;
+  let warnungen = 0;
+  const offen = [erst, dann];
+  for (let n = 0; offen.length; n++) {
+    assert.ok(n < 100, 'kein Ende');
+    const k = offen.find((x) => { const { pause } = x.bild(m); return !pause || pause.bereit; });
+    if (!k) { m = Math.min(...offen.map((x) => (x.bild(m).pause.weiterUm - START) / MIN)); continue; }
+    warnungen += k.bild(m).karte?.warnung ? 1 : 0;
+    offen.splice(offen.indexOf(k), 1);
+    if (k.bild(m).haupt.art === 'fertig') fertigGekocht(k.r, k.r.bausteine, um(m)); else { k.weiter(m); offen.push(k); }
+    m += 0.5;
+  }
+  return warnungen;
+}
+
+test('Zwei Garzeiten, dazwischen stellt nebenan jemand um: Auch das zweite Vorheizen gilt als belegt, beide werden fertig', () => {
+  const zwei = (grad, art) => [heize(grad, art), backe(grad, 15, art), hand, backe(grad, 10, art), hand];
+  const a = kunst('gemuese', { g: zwei(200, 'Umluft') });
+  const b = kunst('schenkel', { s: zwei(200) }, { dazu: true });
+  a.weiter(0); a.weiter(15); a.weiter(15); a.weiter(30); a.weiter(30); // gegart und gewendet
+  b.tu('schonWeiter', 31); b.weiter(31);
+  assert.equal(a.jetzt(32), 'pause');
+  a.tu('schonWeiter', 32);
+  a.weiter(32); // noch einmal vorheizen, bis Minute 47
+  assert.equal(b.bild(33).pause.weiterUm, um(57), 'der zweite Vorheiz-Timer und die 10 Minuten danach');
+  assert.ok(abwechselnd(a, b, 33) <= 6);
+});
+
+test('Endet ein Teil im Ofen und ist der inzwischen verstellt, geht das Nachsehen trotzdem', () => {
+  const a = kunst('brot', { laib: [heize(220), backe(220, 45)] });
+  a.weiter(0); a.weiter(15); a.weiter(15);
+  const b = kunst('ente', CONFIT, { dazu: true });
+  b.tu('schonWeiter', 20); b.weiter(20); b.weiter(35); b.weiter(35);
+  assert.ok(a.bild(50).pause);
+  assert.ok(a.bild(61).pause.bereit);
+  a.weiter(61);
+  assert.equal(a.bild(61).karte.nachsehen, true);
+  assert.equal(a.bild(61).karte.warnung, null);
+});
+
+test('Unbrauchbares in `ofen` stört nicht', () => {
+  const k = kunst('kaputt', { a: [heize(180), backe(180, 20), hand] });
+  for (const x of [null, 5, 'x', { gestellt: 5 }, { grad: 'a', gestellt: { grad: 'x' } }, { gestellt: { grad: 250, art: 'Grill', um: 1 } }]) {
+    z.ofen = x;
+    z.kochen = {}; z.timer = [];
+    assert.equal(k.weiter(0), 'pause');
+    assert.equal(z.ofen.gestellt.grad, 180);
+  }
 });
 
 // ---------- alle Rezepte ----------
@@ -340,4 +597,40 @@ test('Jeder Vorheiz-Satz lässt sich anpassen: ersetzt oder mit Hinweis, nie lä
     if (/hineinstellen|mindestens/.test(s.text)) assert.equal(neu.text, s.text);
   }
   assert.ok(ersetzt > n * 0.6, `${ersetzt} von ${n}`);
+});
+
+test('Dauer beim Bereitstellen und im Kochmodus: Spannen zählen mit dem Timer', async () => {
+  const { timerBis } = await import('../js/modell/schrittangaben.js');
+  for (const [id, stunden] of [['gans-mit-rosa', 32], ['pizza-margherita', 32], ['pulled-pork', 22], ['apfelrotkohl', 15]]) {
+    const r = structuredClone(alle.find((x) => x.id.startsWith(id)));
+    for (const s of r.bausteine.flatMap((b) => b.schritte)) { const bis = timerBis(s); if (bis) s.timerBis = bis; }
+    leere();
+    daten.rezepte = [r];
+    assert.ok(Math.abs(f.folgeDauer(r, r.bausteine, START).minuten - stunden * 60) <= 30, id);
+    if (id !== 'gans-mit-rosa') continue;
+    // Über die Pökelpause hinweg bleibt das Ende, wo es war.
+    let jetzt = START;
+    let vorher = null;
+    for (let n = 0; n < 30; n++) {
+      const b = f.kochBild(r, r.bausteine, jetzt);
+      const { fertigUm } = f.folgeDauer(r, r.bausteine, jetzt);
+      if (vorher) assert.ok(Math.abs(fertigUm - vorher) < 90 * MIN, `${n}: ${(fertigUm - vorher) / MIN} Minuten Sprung`);
+      vorher = fertigUm;
+      if (b.pause && !b.pause.bereit) jetzt = b.pause.weiterUm; else f.weiter(r, r.bausteine, jetzt);
+    }
+  }
+});
+
+test('Baguette: Der Ofen gehört vom Vorheizen bis zum letzten Backen durchgehend dem Teil', () => {
+  const r = alle.find((x) => x.id.startsWith('weizenbaguette'));
+  const b = r.bausteine.find((x) => x.id === 'backen');
+  const schritte = kochSchritte(r, [b]);
+  const stand = (id) => {
+    const bis = schritte.findIndex((s) => s.id === id);
+    return belegungVon({ id: teilKey(r, b), b, schritte, erledigt: new Set(schritte.slice(0, bis + 1).map((s) => s.key)), warten: new Map(), offenBis: null });
+  };
+  assert.equal(stand('s04'), null);
+  for (const id of ['s05', 's16', 's17', 's18', 's19', 's20']) assert.equal(stand(id)?.grad, 250, id);
+  assert.deepEqual([stand('s16').heizt, stand('s17').heizt], [true, false], 'ab dann stehen die Baguettes darin');
+  assert.equal(stand('s21').grad, 230);
 });

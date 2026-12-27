@@ -6,7 +6,8 @@
 //           anlass: { art: 'gericht', rezept }; vorgesehen, noch nicht erzeugt: { art: 'menue', datum, zeit }
 //   timer   [{ id: 'rezept/teil/schritt', vorgang, ende, dauer (Minuten), still? }]
 //           Gibt es den Vorgang nicht mehr, ist der Timer von einem beendeten Kochen übrig und gehört zu keinem.
-//   ofen    { grad, art, um }   wie heiß der Ofen war, als er zuletzt leer oder umgestellt wurde (ofen.js)
+//   ofen    { grad, art, um, gestellt?: { grad, art, teil, um } }   wie heiß der Ofen war, als er zuletzt leer oder umgestellt
+//           wurde, und wer ihn zuletzt wie gestellt hat (ofen.js); alles darf fehlen
 //   laeuten { endlos }   die App läutet seit Stufe 6 ohne Zeitgrenze; siehe `stelleAlteStill` in timer.js
 //   sicherung { um }   wann dieses Gerät zuletzt eine Sicherung gespeichert hat. Ältere Fassungen reichen diese drei Felder durch.
 // Format 1 (Schrittnummern, Kochstand je Rezept und Teileliste) wandelt umwandlung.js um, sobald die Rezepte da sind.

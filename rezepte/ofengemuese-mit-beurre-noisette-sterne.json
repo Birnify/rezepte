@@ -178,7 +178,8 @@
           "text": "Sofort einlagig auf das heiße Blech geben, es soll zischen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Stücke berühren sich nicht"
+          "hinweis": "Stücke berühren sich nicht",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Umluft" }
         },
         {
           "id": "s06",

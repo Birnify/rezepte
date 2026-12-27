@@ -34,6 +34,7 @@ import { merkeFokuskarte, merkeTipp, vergissFokus, fokusZiel } from './teile/koc
 
 let offen = null; // was gerade gekocht wird: { r, bausteine }
 let resttakt = null;
+let ofenlage = ''; // was die gezeigte Karte vom Ofen sagt
 let tonDa = false; // steht die Ton-Zeile im Fuß?
 
 const nichtsOffen = (r, naechster) => ({
@@ -151,7 +152,10 @@ timer.beiTon(() => setTimeout(() => {
 
 function frischeRest() {
   const bild = offen && folge.kochBild(offen.r, offen.bausteine);
-  if (bild) zeigeRest(bild.rest);
+  if (!bild) return;
+  zeigeRest(bild.rest);
+  // Eine Frist am Ofen ist kein Timer: Die Warnung oder die Pause endet auch, ohne dass etwas läutet.
+  if (bild.ofenlage !== ofenlage && !document.querySelector('.schrittvorschau')) neuZeichnen();
 }
 
 export const kochen = {
@@ -172,6 +176,7 @@ export const kochen = {
     const { bausteine, naechster } = v || kochAuswahl(r, liste);
     const bild = folge.kochBild(r, bausteine);
     offen = v && bild && { r, bausteine };
+    ofenlage = bild?.ofenlage;
     if (!bild) return nichtsOffen(r, naechster);
     if (!v) return { html: '', danach: () => ersetze(adresse.kochen(oeffneVorgang(r, bausteine))) };
     const wo = lage();

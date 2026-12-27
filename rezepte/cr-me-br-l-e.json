@@ -173,7 +173,8 @@
           "id": "s13",
           "text": "Form auf den Rost stellen, heißes Wasser bis halbe Förmchenhöhe angießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "geraet": { "name": "ofen", "grad": 130, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s14",

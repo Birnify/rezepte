@@ -314,13 +314,15 @@
           "id": "s17",
           "text": "Das Backpapier mit den Baguettes zügig auf das heiße Blech ziehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "geraet": { "name": "ofen", "grad": 250, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s18",
           "text": "**80 ml** heißes Wasser in die Form am Boden gießen, Tür sofort schließen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "geraet": { "name": "ofen", "grad": 250, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s19",
@@ -335,7 +337,8 @@
           "id": "s20",
           "text": "Tür einmal weit öffnen, Dampf ablassen und die Wasserform herausnehmen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "geraet": { "name": "ofen", "grad": 250, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s21",

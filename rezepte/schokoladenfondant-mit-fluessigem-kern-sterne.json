@@ -243,7 +243,8 @@
           "id": "s03",
           "text": "Die Ringe mit dem Backpapier direkt auf das heiße Blech ziehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s04",

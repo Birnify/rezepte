@@ -215,11 +215,17 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - **Ofen** (`modell/ofen.js`, rein; Konzept 5.2): `belegungVon` sagt, ob ein Teil den Ofen belegt (vom ersten Schritt mit `geraet`, bis der erste Schritt
   nach der Ofenzeit getan ist; der abgelaufene Timer allein gibt ihn nicht frei). Regel 8, 9 und die Blockade stehen in `jetztDran`
   (`kochfolge.js`), `fremdeBelegungen` holt andere Vorgänge und wartende Teile dazu. Auf einen laufenden Ofen-Timer nebenan wird gewartet, auf
-  einen abgelaufenen nicht: Dann kommt die Karte mit `karte.warnung`. Den Grund einer Pause trägt `pause.ofen`, die Ofen-Zeile `ablauf.ofen`.
+  einen abgelaufenen nicht: Dann kommt die Karte mit `karte.warnung`. Wurde der Ofen nebenan eben gestellt und soll dort noch etwas hinein, gilt 30 Minuten Vorrang (`inArbeit`). Den Grund einer Pause trägt `pause.ofen`, die Ofen-Zeile `ablauf.ofen`.
+- **Vergessenes** (`alsFremde`): Eine Belegung nebenan zählt bis 2 Stunden nach dem Ablauf ihres Ofen-Timers, ohne Timer bis 2 Stunden nach der letzten
+  Handlung dort. „Läuft schon" und „Tür offen lassen" sagt die App wegen eines anderen Kochens nur bis 15 Minuten nach dem Ablauf.
+  Solche Fristen läuten nicht: `kochen.js` vergleicht alle 30 s `ofenlage` und zeichnet dann neu.
+- **Wer zuletzt gestellt hat**, steht in `z.ofen.gestellt`. Stellt ein Teil den Ofen um, macht `oeffneVorheizen` in allen Kochvorgängen das Vorheizen wieder
+  offen, auf das sich ein anderer verlassen hat (`neuZuHeizen`), und beendet dessen Timer. Wer den Ofen teilt, stellt ihn nicht um, solange der andere ihn braucht.
 - **Andere Vorheiz-Karte:** `passeAn` ersetzt den Schritt durch eine Abschrift mit gleichem `key` („Tür offen lassen …", „Der Ofen läuft schon …").
   Schritte deshalb immer über `key` vergleichen, nie als Objekt. Wie die Karte eines erledigten lautete, steht in `ofen` am Vorgang; wie heiß
   der Ofen zuletzt war, in `z.ofen`. Jede Handlung, die einen Ofen leeren kann, läuft in `mitOfen`. Beide Felder dürfen fehlen.
-- Die Reihenfolge der Vorausberechnung folgt den Timern (unterer Wert einer Spanne), ihr Ende rechnet mit `timerBis` (oberer Wert).
+- Vorausberechnung, Restzeit und Ende rechnen mit den Timern (unterer Wert einer Spanne). `spaetestesEnde` rechnet mit `timerBis` (oberer Wert) und wird
+  noch nirgends gezeigt.
 - Regel 5 (nichts beginnen, in das eine Wartezeit hineinliefe) entfällt nur für die Wartezeit, in die das Rezept den Schritt legt (`waehrend`).
 - Ein loser Timer (`istLose`) zählt für kein Kochen. Er endet mit „Erledigt", wenn derselbe Schritt neu startet oder, gehört er zu keinem
   wartenden Teil, wenn er quittiert und der Kochmodus verlassen ist (`raeumeQuittierte`).

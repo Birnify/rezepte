@@ -291,7 +291,7 @@ function vereint(neu, ohne) {
     ...hier, plan, erledigt, kochen, timer, einkauf,
     bereit: ohne.includes('bereit') ? eigene('bereit', beide) : neu.bereit,
     portionen: { ...uebrig('portionen'), ...neu.portionen },
-    laeuten: { endlos: true }
+    laeuten: { endlos: true }, ofen: {} // wie der Ofen dort zuletzt stand, ist nicht bekannt
   };
 }
 
