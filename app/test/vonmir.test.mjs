@@ -134,6 +134,17 @@ test('Alle Zutaten: über alle Teile zusammengezählt; die Vorbereitung nur, wo 
   assert.match(f.einkauf.herkunftText(zeilen[0]), /Jus.*Teller/);
 });
 
+test('Alle Zutaten: Steht eine Zutat zweimal im selben Teil mit verschiedener Verwendung, gilt keine für die Summe', async () => {
+  const f = await geraet();
+  const teil = f.r.bausteine[0];
+  teil.zutaten.push({ menge: 15, einheit: 'g', name: 'Mehl', vorbereitung: 'für das Kochstück' }, { menge: 255, einheit: 'g', name: 'Mehl' },
+    { menge: 5, einheit: 'g', name: 'Salz', vorbereitung: 'fein' }, { menge: 5, einheit: 'g', name: 'Salz', vorbereitung: 'fein' });
+  const zeilen = f.einkauf.alleZutaten(f.r);
+  const zeile = (name) => zeilen.find((x) => x.name === name);
+  assert.deepEqual([zeile('Mehl').menge, zeile('Mehl').vorbereitung], [270, undefined]);
+  assert.deepEqual([zeile('Salz').menge, zeile('Salz').vorbereitung], [10, 'fein']);
+});
+
 // ---------- Sterne, Notiz, Kochtage ----------
 
 test('Sterne und Notiz: setzen, ändern, entfernen; jeder Eintrag merkt sich, wann', async () => {

@@ -82,12 +82,16 @@ export function alleZutaten(r) {
   const zeilen = new Map();
   for (const b of r.bausteine) for (const zutat of b.zutaten) nimm(zeilen, zutat, b.name, faktor(r));
   const liste = [...zeilen.values()].map(beugeZeile);
+  // Steht dieselbe Zutat mehrmals im Teil (Mehl fürs Kochstück und für den Teig), gilt keine der Angaben für die Summe.
+  const angaben = new Map();
   for (const b of r.bausteine) {
     for (const zutat of b.zutaten) {
       const zeile = zeilen.get(postenVon(zutat.name, grundMenge(zutat, 1).einheit));
-      if (zeile.teile.length === 1) zeile.vorbereitung ??= zutat.vorbereitung;
+      if (!angaben.has(zeile)) angaben.set(zeile, new Set());
+      angaben.get(zeile).add(zutat.vorbereitung ?? null);
     }
   }
+  for (const [zeile, alle] of angaben) if (zeile.teile.length === 1 && alle.size === 1) zeile.vorbereitung ??= [...alle][0] ?? undefined;
   return liste;
 }
 
