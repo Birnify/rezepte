@@ -47,24 +47,32 @@ export function dauer(min) {
 
 export const zahl = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 2 });
 
-/** Menge mit Faktor umrechnen und küchentauglich runden. */
-export function skaliere(menge, faktor, einheit) {
+/**
+ * Menge mit Faktor umrechnen und küchentauglich runden, nie auf 0. Gezähltes (ohne Einheit, „Stück") wird ganz, mit einer
+ * Hälfte in `menge` oder `basis` (der Menge der Zutatenliste) halb. Kleine Mengen runden feiner, damit 0,25 g Hefe nicht 0,5 g werden.
+ */
+export function skaliere(menge, faktor, einheit, basis = menge) {
   if (menge == null) return null;
   if (faktor === 1) return menge;
   const x = menge * faktor;
   const e = (einheit || '').toLowerCase();
-  const raster = (s) => Math.max(s, Math.round(x / s) * s);
-  if (e === 'g' || e === 'ml') return x >= 250 ? raster(10) : x >= 50 ? raster(5) : x >= 10 ? raster(1) : raster(0.5);
-  if (e === 'kg' || e === 'l') return raster(0.05);
-  return x >= 10 ? raster(1) : raster(0.5);
+  // Die 1e-9: 0,15 / 0,05 ist im Rechner knapp unter 3.
+  const raster = (s) => Math.max(s, Math.round(x / s + 1e-9) * s);
+  if (e === 'g' || e === 'ml') return raster(x >= 250 ? 10 : x >= 50 ? 5 : x >= 10 ? 1 : x >= 3 ? 0.5 : x >= 1 ? 0.1 : x >= 0.1 ? 0.05 : 0.01);
+  if (e === 'kg' || e === 'l') return raster(x >= 0.25 ? 0.05 : x >= 0.05 ? 0.005 : 0.001);
+  if (x >= 10 || e === 'prise' || e === 'prisen') return raster(1);
+  if (e === 'el') return raster(x >= 1 ? 0.5 : x >= 0.5 ? 0.25 : 1 / 12);
+  if (e === 'tl') return raster(x >= 1 ? 0.5 : x >= 0.2 ? 0.25 : 0.125);
+  if (!e || e === 'stück') return raster([menge, basis].every(Number.isInteger) ? 1 : 0.5);
+  return raster(0.5);
 }
 
 /** Menge einer Zutat beim Umrechnen: „fest" bleibt, „ganz" wird auf ganze Stücke aufgerundet. */
 export function zutatMenge(zutat, faktor) {
-  const { menge, einheit, skalierung } = zutat;
+  const { menge, einheit, skalierung, basis } = zutat;
   if (menge == null || faktor === 1 || skalierung === 'fest') return menge ?? null;
   if (skalierung === 'ganz') return Math.max(1, Math.ceil(menge * faktor - 1e-9));
-  return skaliere(menge, faktor, einheit);
+  return skaliere(menge, faktor, einheit, basis);
 }
 
 /** Timerdauer in Minuten, Sekunden als Dezimalminute: 2.75 wird „2:45". */
@@ -79,12 +87,16 @@ export const timerDauer = (min) => (min >= 120 && min % 60 === 0 ? dauer(min) : 
 /** Für halbbreite Knöpfe am Telefon: „3:30 Std." statt „210 Min.", sonst wie `timerDauer`. */
 export const timerKurz = (min) => (min >= 120 && Number.isInteger(min) && min % 60 ? `${Math.floor(min / 60)}:${zwei(min % 60)} Std.` : timerDauer(min));
 
+/** „1,5 kg", „2 Zehen"; was in seiner Einheit unhandlich klein ist, in der nächstkleineren: „75 g", „0,5 TL", „1 Prise". */
 export function mengeText(menge, einheit) {
   if (menge == null) return einheit || '';
   let m = menge;
   let e = einheit || '';
   if (m >= 1000 && e === 'g') { m /= 1000; e = 'kg'; }
   if (m >= 1000 && e === 'ml') { m /= 1000; e = 'l'; }
+  if (m < 0.1 && (e === 'kg' || e === 'l')) { m *= 1000; e = e === 'kg' ? 'g' : 'ml'; }
+  if (m < 0.4 && e === 'EL') { m = Math.round(m * 12) / 4; e = 'TL'; }
+  if (m < 0.2 && e === 'TL') return '1 Prise';
   return e ? `${zahl(m)} ${e}` : zahl(m);
 }
 

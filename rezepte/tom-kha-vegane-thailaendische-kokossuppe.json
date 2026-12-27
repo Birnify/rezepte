@@ -26,6 +26,7 @@
     {
       "id": "tom-kha",
       "name": "Tom Kha",
+      "kuerzel": "Tk",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -42,7 +43,7 @@
           "menge": 1,
           "einheit": null,
           "name": "Zitronengras",
-          "vorbereitung": "1 Stängel, geviertelt",
+          "vorbereitung": "Stängel, geviertelt",
           "skalierung": "ganz"
         },
         {
@@ -56,7 +57,7 @@
           "menge": 1,
           "einheit": null,
           "name": "Thai-Chilis",
-          "vorbereitung": "1–2 Stück, gedrittelt",
+          "vorbereitung": "gedrittelt, für mehr Schärfe doppelt so viele",
           "skalierung": "ganz"
         },
         {
@@ -155,7 +156,7 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Pilze weich sind und die Suppe kräftig duftet."
+          "fertig": "die Pilze weich sind und die Suppe kräftig duftet"
         },
         {
           "id": "s08",

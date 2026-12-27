@@ -2,9 +2,10 @@
 // echten Telefon-Ansicht und misst sie. Die Module der App werden dafür geladen; in der App selbst gibt es keinen Schalter.
 async ({ faelle, nur }) => {
   const lade = (pfad) => import(new URL(pfad, document.baseURI).href);
-  const [{ daten }, { z }, { leererVorgang }, { kochSchritte }, { kochBild }, { timerZeile, ruecknahmeText }, { tonZeile }, { kochTelefon }, { zeigeRest }, { passeSchriftAn }, { vergissKarte }] = await Promise.all([
+  const [{ daten }, { z }, { leererVorgang }, { kochSchritte }, { kochBild }, { timerZeile, ruecknahmeText }, { tonZeile }, { kochTelefon }, { zeigeRest }, { passeSchriftAn }, { vergissKarte }, { fertigZeile, lagerZeile }] = await Promise.all([
     'js/modell/rezepte.js', 'js/modell/stand.js', 'js/modell/vorgang.js', 'js/modell/kochen.js', 'js/modell/kochfolge.js', 'js/modell/kochfuss.js', 'js/modell/unterezeile.js',
-    'js/ansichten/teile/kochtelefon.js', 'js/ansichten/teile/kochteile.js', 'js/ansichten/teile/kochanzeige.js', 'js/ansichten/teile/lesestand.js'
+    'js/ansichten/teile/kochtelefon.js', 'js/ansichten/teile/kochteile.js', 'js/ansichten/teile/kochanzeige.js', 'js/ansichten/teile/lesestand.js',
+    'js/modell/schrittangaben.js'
   ].map(lade));
   // Die App hängt sich erst an die Seite, wenn die Rezepte da sind; vorher gäbe es nichts zu messen.
   while (!daten.rezepte?.length || !document.querySelector('#ansicht h1')) await new Promise((r) => { setTimeout(r, 50); });
@@ -43,11 +44,11 @@ async ({ faelle, nur }) => {
   const tonzeilen = { aus: tonFuer(daten.rezepte[0], Date.now() + 3600000), um: tonFuer(daten.rezepte[0], 1) };
 
   /** `fall`: { zeile, viele, ton, aktion, voll, rueckgaengig, knopf, nachher }; siehe kartenprobe.mjs. */
-  function stelle({ s, davor, letzter, bild }, fall) {
+  function stelle({ r, s, davor, letzter, bild }, fall) {
     const { karte } = bild;
-    const { lagerung, hinweis } = s.b.vorab || {};
-    const lager = letzter && (lagerung || hinweis) ? [`Aufbewahren: ${[lagerung, hinweis].filter(Boolean).join(' · ')}`] : [];
-    const zeichen = davor?.timer && davor.frei && davor.hinweis ? [`Vorher prüfen: ${davor.hinweis}`] : [];
+    // Die Lagerzeile steht auch da, wo sie beim Kochen aller Teile entfiele oder erst beim Nachsehen käme.
+    const lager = letzter ? [lagerZeile(s.b)].filter((x) => x && !karte.hinweise.includes(x)) : [];
+    const zeichen = davor?.timer && davor.frei ? [fertigZeile(r, s.b, davor)].filter(Boolean) : [];
     const leisten = Array.from({ length: fall.viele || 0 }, (_, n) => timer(n, '+12:49', true));
     const kapseln = fall.zeile ? [timer(8, '1:12 Std.', false), timer(9, '1:20 Std.', false)] : [];
     const titel = `Wieder ${s.b.name}`;

@@ -41,6 +41,7 @@
     {
       "id": "panna-cotta",
       "name": "Panna cotta",
+      "kuerzel": "Pc",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -108,7 +109,7 @@
           "text": "**3,2 g** Blattgelatine auf der Feinwaage nachwiegen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Ein Blatt wiegt je nach Marke 1,7–2 g."
+          "hinweis": "Ein Blatt wiegt je nach Marke {=1,7–2} g."
         },
         {
           "id": "s02",
@@ -116,7 +117,7 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Blätter ganz weich und biegsam sind"
+          "fertig": "die Blätter ganz weich und biegsam sind"
         },
         {
           "id": "s03",
@@ -174,7 +175,7 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "leicht angedickt, Mark bleibt schweben"
+          "fertig": "die Sahne leicht andickt und das Vanillemark schwebt"
         },
         {
           "id": "s12",
@@ -188,14 +189,15 @@
           "timer": 360,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn sie fest ist und beim Rütteln nur sanft zittert"
+          "fertig": "sie fest ist und beim Rütteln nur sanft zittert"
         }
       ]
     },
     {
       "id": "sauce",
       "name": "Himbeersauce",
-      "farbe": "#F2C230",
+      "kuerzel": "Hi",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 1,
@@ -238,11 +240,11 @@
         },
         {
           "id": "s02",
-          "text": "**3 Minuten** auf **Stufe 5** erhitzen, bis die Beeren zerfallen.",
+          "text": "**3 Minuten** auf **Stufe 5** unter Rühren erhitzen.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Zucker ist gelöst"
+          "fertig": "die Beeren zerfallen und der Zucker gelöst ist"
         },
         {
           "id": "s03",
@@ -258,17 +260,18 @@
         },
         {
           "id": "s05",
-          "text": "Ca. **1 Stunde** kalt stellen. Es sollen ca. **110 ml** sein.",
+          "text": "Ca. **1 Stunde** kalt stellen.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Sauce gut durchgekühlt ist"
+          "hinweis": "Abgedeckt. Es sollen ca. {110} ml sein."
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {

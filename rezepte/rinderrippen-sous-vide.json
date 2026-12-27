@@ -9,9 +9,9 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 40,
+    "arbeit": 50,
     "gesamt": 1170,
-    "amTag": 60
+    "amTag": 70
   },
   "bild": "bilder/rinderrippen-sous-vide.jpg",
   "quelle": "https://twokooksinthekitchen.com/sous-vide-beef-ribs-mouthwatering/",
@@ -35,6 +35,7 @@
     {
       "id": "rippen",
       "name": "Rippen sous-vide",
+      "kuerzel": "Rs",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -85,7 +86,7 @@
         },
         {
           "id": "s04",
-          "text": "Ein ganzes Stück in **2–3** Abschnitte schneiden, damit es in die Beutel passt.",
+          "text": "Ein ganzes Stück in **{2–3}** Abschnitte schneiden, damit es in die Beutel passt.",
           "timer": null,
           "waehrend": null
         },
@@ -107,14 +108,16 @@
           "timer": 1080,
           "frei": true,
           "waehrend": null,
-          "hinweis": "höchstens 36 Stunden"
+          "hinweis": "Höchstens 36 Stunden. Zwischendurch den Wasserstand prüfen.",
+          "fertig": "sich das Fleisch durch den Beutel weich eindrücken lässt"
         }
       ]
     },
     {
       "id": "glasur",
       "name": "Glasur",
-      "farbe": "#F2C230",
+      "kuerzel": "Gl",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -170,15 +173,16 @@
           "id": "s02",
           "text": "**120 ml** Fleischsaft durch ein feines Sieb in einen kleinen Topf gießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Rippen abgedeckt beiseitestellen."
         },
         {
           "id": "s03",
           "text": "**30 Minuten** in Kühlschrank oder Gefrierfach stellen.",
-          "hinweis": "Fertig, wenn das Fett fest ist.",
           "timer": 30,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Fett oben fest ist"
         },
         {
           "id": "s04",
@@ -216,6 +220,7 @@
     {
       "id": "grillen",
       "name": "Grillen und Anrichten",
+      "kuerzel": "Ga",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -244,15 +249,17 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Den Gasgrill reinigen, den Rost ölen und auf hohe Hitze vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Den Rost reinigen und ölen, den Gasgrill **10–15 Minuten** auf hohe Hitze vorheizen.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Garraum mindestens 250 °C hat"
         },
         {
           "id": "s02",
           "text": "Die Rippen beidseitig mit Glasur bestreichen und leicht ölen.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "grillen/s01",
           "hinweis": "damit sie nicht kleben"
         },
         {

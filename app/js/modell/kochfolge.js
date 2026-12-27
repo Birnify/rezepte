@@ -25,12 +25,13 @@
 //   bekannt       alle Schritte der Teile in der Reihenfolge, mit der zuletzt gekocht wurde; daran erkennt umwandlung.js
 //                 nach einer Rezeptänderung neue und umgestellte Schritte. Fehlt an Vorgängen aus Stufe 2
 //   begonnen, um  Beginn und letzte Handlung (Ansehen zählt nicht)
-import { timerDauer, timerKurz, kurz, grossAnfang } from '../helfer.js';
+import { timerDauer, timerKurz, kurz, grossAnfang, zahl } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { arbeitVon, faktor } from './rezepte.js';
 import { teilKey, vorgang, vorgangFuer, neueKennung, leererVorgang } from './vorgang.js';
 import { kochSchritte, schrittText, gerundeteRestzeit, gegenText } from './kochen.js';
 import { zutatenImSchritt } from './schrittzutaten.js';
+import { hinweisZeile, fertigZeile, lagerZeile, nachsehZeilen } from './schrittangaben.js';
 import {
   findeTimer, timerListe, timerOrt, timerTeil, starteTimer, beendeTimer, setzeTimerZurueck, stelleTimerHer, verlaengereTimer, stelleStill,
   timerDesTeils, gehoertZu, raeumeVorgaenger, istLangeDauer, istLangerTimer,
@@ -173,7 +174,7 @@ const kopie = (teile) => teile.map((t) => ({ ...t, erledigt: new Set(t.erledigt)
 
 /**
  * Die Folge ab der aktuellen Karte (`start`: Schritt oder null für die Pause) vorausberechnen:
- * { eintraege: [{ schritt, nachsehen, nachPause, uebersprungen }], ende }. `nachsehen`: Der Schritt ist getan, nur seine
+ * { eintraege: [{ schritt, um, nachsehen, nachPause, uebersprungen }], ende }. `um`: wann er beginnt. `nachsehen`: Der Schritt ist getan, nur seine
  * Wartezeit am Ende des Teils war noch offen.
  */
 export function vorausberechnung(teile, start, merk = {}, jetzt = Date.now()) {
@@ -193,8 +194,8 @@ export function vorausberechnung(teile, start, merk = {}, jetzt = Date.now()) {
     }
     const t = teilVon(sim, schritt);
     // Übersprungenes desselben Teils gilt mit diesem Schritt als erledigt und steht deshalb davor.
-    for (const s of t.schritte) if (s.nr < schritt.nr && !t.erledigt.has(s.key)) eintraege.push({ schritt: s, uebersprungen: true });
-    eintraege.push({ schritt, nachsehen: t.erledigt.has(schritt.key), nachPause });
+    for (const s of t.schritte) if (s.nr < schritt.nr && !t.erledigt.has(s.key)) eintraege.push({ schritt: s, um, uebersprungen: true });
+    eintraege.push({ schritt, um, nachsehen: t.erledigt.has(schritt.key), nachPause });
     um = fuehreAus(sim, schritt, um);
     letzter = t.id;
     schritt = null;
@@ -609,17 +610,25 @@ const VORGAENGE = [
 /** Woher etwas kommt, ist nicht, wo es steht. */
 const HERKUNFT = /\b(aus|von|vom) (dem|der)?\s*[a-zäöüß]*(ofen|kühlschrank|tiefkühler|wasserbad|topf)/g;
 
+/** „im Ofen", „kühlt ab", „gart". Das Gerät im Rezept (`geraet`) sagt es sicherer als der Satz. */
 export function zustandText(schritt) {
   const text = schritt.text.replaceAll('**', '').toLocaleLowerCase('de').replace(HERKUNFT, '');
   if (/heizen/.test(text)) return 'wartet'; // der Ofen heizt, nicht der Teil
   const vorgang = VORGAENGE.find(([muster]) => muster.test(text))?.[1];
+  if (schritt.geraet && !/^(kühlt ab|ruht)$/.test(vorgang)) return 'im Ofen';
   const orte = ORTE.filter(([muster]) => muster.test(text));
   const ort = orte.length === 1 && vorgang !== 'kühlt ab' ? orte[0][1] : null;
   return ort || vorgang || 'wartet';
 }
 
+/** Für Timer: mit der Temperatur, „im Ofen · 90 °C". */
+export function zustandMitGrad(schritt) {
+  const text = zustandText(schritt);
+  return schritt.geraet?.grad && text === 'im Ofen' ? `${text} · ${schritt.geraet.grad} °C` : text;
+}
+
 /** Bei Dabeibleib-Timern „wartet" der Teil nicht: lieber nichts als ein falsches Wort. */
-const timerZustand = (s) => (istGebunden(s) && zustandText(s) === 'wartet' ? '' : zustandText(s));
+const timerZustand = (s) => (istGebunden(s) && zustandText(s) === 'wartet' ? '' : zustandMitGrad(s));
 
 const nackt = (r, s) => schrittText(r, s).replaceAll('**', '');
 
@@ -638,11 +647,19 @@ function rueckkehr({ schritte, teile, s, jetzt, timer }) {
   return letzte ? { timer: letzte, warteschritt: mitKey(schritte, letzte.id), abgelaufen: abgelaufen(letzte, jetzt), alle } : null;
 }
 
+/** Der Timer steht auf der kürzesten Zeit; nennt das Rezept eine Spanne, gehört ihr Ende dazu: „(20–30 Min.)". */
+const spanne = ({ timer, timerBis }) => {
+  if (!timerBis) return '';
+  const stunden = timer >= 60 && timer % 30 === 0 && timerBis % 30 === 0;
+  const [von, bis] = [timer, timerBis].map((x) => zahl(stunden ? x / 60 : x));
+  return ` (${von}–${bis} ${stunden ? 'Std.' : 'Min.'})`;
+};
+
 /** Der Block über dem Satz, wenn die App den Teil gewechselt hat oder zu ihm zurückkehrt. */
 function wechselBlock({ schritte, teile, s }, rueck) {
   const { b, teil } = mitKey(schritte, s.jetzt);
   if (rueck) {
-    return { art: 'rueckkehr', titel: `Wieder ${b.name}`, grund: rueck.abgelaufen ? 'Der Timer ist abgelaufen.' : 'Der Timer läuft noch.' };
+    return { art: 'rueckkehr', titel: `Wieder ${b.name}`, grund: rueck.abgelaufen ? `Der Timer ist abgelaufen${spanne(rueck.warteschritt)}.` : 'Der Timer läuft noch.' };
   }
   const vorher = teile.find((t) => t.id === s.vorher);
   if (!vorher || vorher.id === teil) return null;
@@ -743,7 +760,7 @@ function pausenBild(k) {
   const dann = nurNochWarten && !n.schritt ? null : {
     titel: `Dann ${schritt.b.name}`, b: schritt.b, schritt, nachsehen,
     // Der Schritt selbst ist längst getan; sein Satz läse sich wie eine neue Aufgabe.
-    satz: nachsehen ? schritt.hinweis || 'Kurz nachsehen.' : schrittText(r, schritt),
+    satz: nachsehen ? nachsehZeilen(r, schritt.b, schritt, false)[0] || 'Kurz nachsehen.' : schrittText(r, schritt),
     zutaten: nachsehen ? [] : zutatenVon(r, schritt)
   };
   const ausserdem = laufende(teile, jetzt).filter((w) => w.teil !== dann?.schritt.teil).map((w) => timerAngabe(timer(w.key), k, jetzt));
@@ -774,16 +791,37 @@ function weckerFuer({ s, jetzt, timer }, schritt) {
   return !s.fertig.includes(schritt.key) && istLangeDauer(schritt.timer) ? { minuten: schritt.timer } : null;
 }
 
-function schrittBild(k, schritt, rueck) {
+const LAGER_AB = 2 * 60 * MINUTE;
+/**
+ * Muss der Teil weggestellt werden? Nicht, wenn ein gewählter Teil, der ihn braucht, schon begonnen ist oder laut
+ * Vorausberechnung binnen 2 Stunden beginnt.
+ */
+function wirdGelagert({ teile, jetzt }, teil, voraus) {
+  const beginn = (t) => (t.erledigt.size ? jetzt : voraus.eintraege.find((e) => e.schritt.teil === t.id)?.um ?? Infinity);
+  return !teile.some((t) => t.braucht.includes(teil) && beginn(t) - jetzt <= LAGER_AB);
+}
+
+/**
+ * Alles, was man vor dem Handeln wissen muss, in fester Reihenfolge: das Fertig-Zeichen der abgelaufenen Wartezeit, die
+ * Warnung, das eigene Fertig-Zeichen, am Ende des Teils die Lagerzeile. Endet er mit einer Wartezeit, kommt sie beim Nachsehen.
+ */
+function hinweiseVon(k, schritt, rueck, nachsehen, voraus) {
+  const { r } = k;
+  const { b } = schritt;
+  const lager = schritt === teilVon(k.teile, schritt).schritte.at(-1) && (nachsehen || !istFrei(schritt)) && wirdGelagert(k, schritt.teil, voraus) && lagerZeile(b);
+  const eigene = nachsehen ? nachsehZeilen(r, b, schritt, false)
+    : [rueck && fertigZeile(r, b, rueck.warteschritt), hinweisZeile(r, b, schritt), fertigZeile(r, b, schritt)];
+  return [...eigene, lager].filter(Boolean);
+}
+
+function schrittBild(k, schritt, rueck, voraus) {
   const { r, s, teile } = k;
   const nachsehen = !s.ansicht && teilVon(teile, schritt).erledigt.has(schritt.key);
   const wechsel = s.ansicht ? null : wechselBlock(k, rueck);
-  const zeichen = rueck?.warteschritt.hinweis ? `Vorher prüfen: ${rueck.warteschritt.hinweis}` : null;
   return {
     schritt, b: schritt.b, key: schritt.key, nachsehen,
     satz: schrittText(r, schritt),
-    // Das Fertig-Zeichen zuerst; beim Nachsehen ist es der eigene Hinweis.
-    hinweise: [zeichen, nachsehen && zeichen ? null : schritt.hinweis].filter(Boolean),
+    hinweise: hinweiseVon(k, schritt, rueck, nachsehen, voraus),
     zutaten: zutatenVon(r, schritt),
     wechsel: ruecknahmeBlock(k, wechsel) || wechsel,
     timer: schrittTimer(k, schritt), wecker: weckerFuer(k, schritt)
@@ -857,7 +895,7 @@ export function kochBild(r, bausteine, jetzt = Date.now()) {
   const nummerVon = (key) => folge.find((e) => e.key === key)?.nummer ?? null;
   const schritt = mitKey(schritte, gezeigt(s));
   const rueck = s.ansicht ? null : rueckkehr(k);
-  const karte = schritt && schrittBild(k, schritt, rueck);
+  const karte = schritt && schrittBild(k, schritt, rueck, voraus);
   const pause = schritt ? null : pausenBild(k);
   // Beim Nachsehen ist der Schritt längst gezählt: Balken und Zähler bleiben beim Fortschritt.
   const nummer = schritt && !karte.nachsehen ? nummerVon(schritt.key) : null;

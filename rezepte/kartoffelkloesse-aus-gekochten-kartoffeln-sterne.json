@@ -12,12 +12,12 @@
   "zeiten": {
     "arbeit": 53,
     "gesamt": 165,
-    "amTag": 55
+    "amTag": 80
   },
   "bild": "bilder/kartoffelkloesse-aus-gekochten-kartoffeln-sterne.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt 4 Klöße",
+    "Ergibt 2 Klöße je Portion",
     "Gelingsicherer als halb und halb. Kalte Masse: 20 % Stärke und 1 Eigelb auf ca. 430 g.",
     "Weniger Stärke: zarter, aber empfindlicher. Mehr Stärke: gummiartig.",
     "Nur mehligkochende (Agria, Adretta, Bintje), am besten gelagerte. Neue sind zu nass, zu wenig Stärke.",
@@ -44,6 +44,7 @@
     {
       "id": "masse",
       "name": "Kartoffelmasse",
+      "kuerzel": "Ka",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -82,7 +83,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Kartoffeln waschen, ungeschält mit kaltem Wasser bedecken, salzen.",
+          "text": "Kartoffeln waschen, ungeschält in **1,5 l** kaltem Wasser mit **10 g** Salz aufsetzen.",
           "timer": null,
           "waehrend": null
         },
@@ -98,7 +99,7 @@
           "timer": 25,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Messer gleitet ohne Widerstand hinein"
+          "fertig": "ein Messer ohne Widerstand hineingleitet"
         },
         {
           "id": "s04",
@@ -119,14 +120,16 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Besser über Nacht im Kühlschrank"
+          "hinweis": "Besser über Nacht im Kühlschrank",
+          "fertig": "die Masse ganz kalt und außen trocken ist"
         }
       ]
     },
     {
       "id": "kern",
       "name": "Brotkern",
-      "farbe": "#F2C230",
+      "kuerzel": "Br",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -161,10 +164,11 @@
         },
         {
           "id": "s02",
-          "text": "Brotwürfel **4–5 Minuten** wendend goldbraun und knusprig rösten.",
+          "text": "Weißbrot ohne Rinde in Würfeln **4–5 Minuten** wendend rösten.",
           "timer": 4,
           "frei": false,
-          "waehrend": "masse/s06"
+          "waehrend": "masse/s06",
+          "fertig": "die Würfel rundum goldbraun und knusprig sind"
         },
         {
           "id": "s03",
@@ -172,13 +176,14 @@
           "timer": 5,
           "frei": true,
           "waehrend": "masse/s06",
-          "hinweis": "Fertig, wenn die Würfel nicht mehr warm sind"
+          "fertig": "die Würfel nicht mehr warm sind"
         }
       ]
     },
     {
       "id": "kloesse",
       "name": "Klöße und Anrichten",
+      "kuerzel": "Kl",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -207,12 +212,11 @@
           "vorbereitung": "plus etwas zum Formen"
         },
         {
-          "menge": 1,
-          "einheit": null,
+          "menge": 18,
+          "einheit": "g",
           "name": "Eigelb",
           "vorrat": true,
-          "vorbereitung": "Größe M",
-          "skalierung": "ganz"
+          "vorbereitung": "1 Eigelb Größe M wiegt ca. 18 g"
         },
         {
           "menge": 5,
@@ -254,11 +258,26 @@
       ],
       "schritte": [
         {
+          "id": "s04",
+          "text": "**3 l** Wasser mit **30 g** Salz auf **Stufe 9** aufkochen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
           "id": "s01",
-          "text": "Kalte Kartoffelmasse wiegen, es sollen ca. **430 g** sein.",
+          "text": "Kalte Kartoffelmasse wiegen, es sollen ca. **{430} g** sein.",
+          "timer": null,
+          "waehrend": "kloesse/s04",
+          "hinweis": "Stärke: 20 % der Masse"
+        },
+        {
+          "id": "s05",
+          "text": "Auf **Stufe 4** zurückschalten, das Wasser soll nur sieden.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Stärke: 20 % der Masse"
+          "fertig": "das Wasser ca. 90 °C hat und nur einzelne Bläschen aufsteigen"
         },
         {
           "id": "s02",
@@ -274,25 +293,12 @@
           "hinweis": "Länger: zäh und klebrig"
         },
         {
-          "id": "s04",
-          "text": "**3 l** Wasser mit **30 g** Salz auf **Stufe 9** aufkochen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s05",
-          "text": "Auf **Stufe 4** zurückschalten, das Wasser soll nur sieden.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "ca. 90 °C, einzelne Bläschen"
-        },
-        {
           "id": "s06",
           "text": "Walnussgroßen Probekloß rollen und **5 Minuten** sieden lassen.",
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn er oben schwimmt und glatt zusammenhält"
+          "fertig": "er oben schwimmt und glatt zusammenhält"
         },
         {
           "id": "s07",
@@ -303,13 +309,13 @@
         },
         {
           "id": "s08",
-          "text": "Teig in **4 Stücke** zu je ca. **135 g** teilen.",
+          "text": "Je Portion **2** Klöße: den Teig in Stücke zu je ca. **135 g** teilen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s09",
-          "text": "Mit bestärkten Händen flach drücken, **8–10** Brotwürfel in die Mitte.",
+          "text": "Mit bestärkten Händen flach drücken, je **8–10** Brotwürfel in die Mitte geben.",
           "timer": null,
           "waehrend": null
         },
@@ -326,7 +332,8 @@
           "timer": 18,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Steigen nach ca. 10 Min. auf. Nie kochen"
+          "hinweis": "Steigen nach ca. 10 Min. auf. Nie kochen",
+          "fertig": "sie oben schwimmen und ein Holzstäbchen trocken und heiß herauskommt"
         },
         {
           "id": "s12",
@@ -336,11 +343,11 @@
         },
         {
           "id": "s13",
-          "text": "Brösel **2–3 Minuten** rührend goldbraun rösten.",
+          "text": "Semmelbrösel **2–3 Minuten** rührend rösten.",
           "timer": 2,
           "frei": false,
           "waehrend": "kloesse/s11",
-          "hinweis": "Die Butter riecht nussig"
+          "fertig": "sie goldbraun sind und die Butter nussig riecht"
         },
         {
           "id": "s14",

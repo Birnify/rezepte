@@ -48,6 +48,7 @@
     {
       "id": "fuellung",
       "name": "Ricotta-Füllung",
+      "kuerzel": "Rf",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -105,18 +106,19 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Ricotta **2 Stunden** im Sieb abtropfen lassen.",
+          "text": "Ricotta **2 Stunden** im Sieb im Kühlschrank abtropfen lassen.",
           "timer": 120,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Ergibt ca. 220 g"
+          "fertig": "kaum noch Molke abtropft und ca. {220} g übrig sind"
         },
         {
           "id": "s02",
           "text": "Mit Parmesan, Zitronenschale, Salz, Muskat, Pfeffer glatt rühren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Kräftig würzen, Löffel steht"
+          "hinweis": "Kräftig würzen.",
+          "fertig": "die Masse so fest ist, dass ein Löffel darin steht"
         },
         {
           "id": "s03",
@@ -129,7 +131,8 @@
     {
       "id": "teig",
       "name": "Pastateig",
-      "farbe": "#F2C230",
+      "kuerzel": "Pa",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -151,20 +154,18 @@
           "vorrat": true
         },
         {
-          "menge": 1,
-          "einheit": null,
-          "name": "Ei, Größe M",
+          "menge": 50,
+          "einheit": "g",
+          "name": "Vollei",
           "vorrat": true,
-          "vorbereitung": "zimmerwarm",
-          "skalierung": "ganz"
+          "vorbereitung": "1 Ei Größe M wiegt ca. 50 g, zimmerwarm"
         },
         {
-          "menge": 3,
-          "einheit": null,
+          "menge": 54,
+          "einheit": "g",
           "name": "Eigelb",
           "vorrat": true,
-          "vorbereitung": "Größe M, mit dem Ei auf 110 g abgewogen",
-          "skalierung": "ganz"
+          "vorbereitung": "1 Eigelb Größe M wiegt ca. 18 g"
         },
         {
           "menge": 5,
@@ -182,14 +183,14 @@
         },
         {
           "id": "s02",
-          "text": "**1 Ei** und **3 Eigelb** verquirlen und auf **110 g** bringen.",
+          "text": "**50 g** Vollei und **54 g** Eigelb verquirlen und auf **{110} g** bringen.",
           "timer": null,
           "waehrend": "fuellung/s01",
-          "hinweis": "Fehlende Menge mit Wasser ergänzen"
+          "hinweis": "Fehlende Menge mit Wasser ergänzen."
         },
         {
           "id": "s03",
-          "text": "Ei und **5 ml** Olivenöl in die Mulde geben.",
+          "text": "Eimasse und **5 ml** Olivenöl in die Mulde geben.",
           "timer": null,
           "waehrend": "fuellung/s01"
         },
@@ -211,7 +212,7 @@
           "timer": 10,
           "frei": false,
           "waehrend": "fuellung/s01",
-          "hinweis": "Glatt, seidig, sattgelb, federt zurück"
+          "fertig": "der Teig glatt, seidig und sattgelb ist und zurückfedert"
         },
         {
           "id": "s07",
@@ -226,6 +227,7 @@
     {
       "id": "ravioli",
       "name": "Ravioli und Anrichten",
+      "kuerzel": "Ra",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -286,7 +288,7 @@
           "menge": 0.5,
           "einheit": null,
           "name": "Bio-Zitrone",
-          "vorbereitung": "1 TL Saft und etwas Schale"
+          "vorbereitung": "etwas Saft und Schale"
         },
         {
           "menge": null,
@@ -327,7 +329,7 @@
           "text": "**4–5 Mal** wiederholen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Glatt und fast walzenbreit"
+          "fertig": "der Teig glatt und fast walzenbreit ist"
         },
         {
           "id": "s05",
@@ -382,16 +384,32 @@
         },
         {
           "id": "s13",
-          "text": "Zwei weitere Viertel genauso verarbeiten.",
+          "text": "{=Zwei} weitere Viertel genauso verarbeiten.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "ca. 26 Stück, bis Füllung aufgebraucht"
+          "hinweis": "Ergibt ca. {26} Stück, bis die Füllung aufgebraucht ist."
         },
         {
           "id": "s14",
           "text": "**3 l** Wasser auf **Stufe 9** aufkochen und **30 g** Salz lösen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
+          "id": "s16",
+          "text": "**60 g** Butter **4–5 Minuten** auf **Stufe 5** bräunen, bis das Knistern vorbei und der Satz nussbraun ist.",
+          "timer": 4,
+          "frei": false,
+          "waehrend": "ravioli/s14",
+          "hinweis": "Helle, weite Pfanne. Schaum feinporig, Duft nach Röstnüssen"
+        },
+        {
+          "id": "s17",
+          "text": "Salbei **20 Sekunden** knusprig werden lassen, Pfanne wegziehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ravioli/s14"
         },
         {
           "id": "s15",
@@ -401,20 +419,6 @@
           "hinweis": "Sprudelt es, eine Stufe herunter"
         },
         {
-          "id": "s16",
-          "text": "**60 g** Butter **4–5 Minuten** auf **Stufe 5** bräunen, bis das Knistern vorbei und der Satz nussbraun ist.",
-          "timer": 4,
-          "frei": false,
-          "waehrend": null,
-          "hinweis": "Helle, weite Pfanne. Schaum feinporig, Duft nach Röstnüssen"
-        },
-        {
-          "id": "s17",
-          "text": "Salbei **20 Sekunden** knusprig werden lassen, Pfanne wegziehen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s18",
           "text": "Ravioli ins leise wallende Wasser gleiten lassen.",
           "timer": null,
@@ -422,11 +426,11 @@
         },
         {
           "id": "s19",
-          "text": "**3 Minuten** garen, bis sie oben schwimmen.",
+          "text": "**3 Minuten** garen.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Rand mit leichtem Biss"
+          "fertig": "sie oben schwimmen und der Rand noch leichten Biss hat"
         },
         {
           "id": "s20",
@@ -436,7 +440,7 @@
         },
         {
           "id": "s21",
-          "text": "**3 EL** Nudelwasser und **1 TL** Zitronensaft sämig einschwenken.",
+          "text": "**{3} EL** Nudelwasser und **{1} TL** Zitronensaft sämig einschwenken.",
           "timer": null,
           "waehrend": null
         },

@@ -1,5 +1,5 @@
 // Wiederverwendbare HTML-Bausteine ohne Fachlogik.
-import { esc, kleinesFoto, mengeText, zutatMenge, tagKurz, wochentag, alsDatum, portionenText } from '../helfer.js';
+import { esc, kleinesFoto, mengeText, zutatMenge, tagKurz, wochentag, alsDatum } from '../helfer.js';
 import { haken, pfeilRechts } from './icons.js';
 
 const geladen = new Set(); // diese Adressen hat der Browser schon gezeigt
@@ -17,22 +17,29 @@ export function merkeGeladenesFoto({ target }) {
 const ladeart = (adresse) => (geladen.has(adresse) ? 'decoding="sync"' : 'loading="lazy" decoding="async"');
 const grundfarbe = (x) => (x.bildfarbe ? `--foto:${esc(x.bildfarbe)}` : '');
 
-/** Foto mit Farbring; ohne Foto Kreis in der Farbe mit Anfangsbuchstabe. */
+/** Foto mit Farbring; ohne Foto Kreis in der Farbe mit dem Kürzel des Teils (`kuerzel`), sonst dem Anfangsbuchstaben. */
 export function punkt(b, groesse = 48, ring = 'ring') {
   const stil = `--g:${groesse}px;--farbe:${esc(b.farbe || '#6E7480')}`;
   const klasse = `punkt ${ring}`;
   const adresse = kleinesFoto(b);
+  const kuerzel = b.kuerzel || b.name[0];
   if (adresse && !fehlt(adresse)) {
-    return `<img class="${klasse}" style="${stil};${grundfarbe(b)}" ${ladeart(adresse)} src="${esc(adresse)}" alt="" data-buchstabe="${esc(b.name[0])}">`;
+    return `<img class="${klasse}" style="${stil};${grundfarbe(b)}" ${ladeart(adresse)} src="${esc(adresse)}" alt="" data-buchstabe="${esc(kuerzel)}">`;
   }
-  return ersatz(klasse, stil, b.name[0]);
+  return ersatz(klasse, stil, kuerzel);
+}
+
+/** Steht #111 auf dieser Farbe besser als Weiß? Verglichen wird der Kontrast nach WCAG. */
+export function schwarzAuf(farbe) {
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(farbe.slice(i + 1, i + 3), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+  const licht = 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
+  return licht / 0.0556 > 1.05 / licht;
 }
 
 export function ersatz(klasse, stil, buchstabe) {
-  const m = /--farbe:#([0-9a-f]{6})/i.exec(stil);
-  const [r, g, bl] = m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : [0, 0, 0];
-  const hell = 0.299 * r + 0.587 * g + 0.114 * bl > 160;
-  return `<span class="${klasse} buchstabe${hell ? ' hell' : ''}" style="${stil}" aria-hidden="true">${esc(buchstabe)}</span>`;
+  const farbe = /--farbe:(#[0-9a-f]{6})/i.exec(stil)?.[1];
+  const g = Number(/--g:(\d+)px/.exec(stil)?.[1]);
+  return `<span class="${klasse} buchstabe${farbe && schwarzAuf(farbe) ? ' hell' : ''}${g < 40 ? ' klein' : ''}" style="${stil}" aria-hidden="true">${g < 24 ? '' : esc(buchstabe)}</span>`; // darunter ist kein Platz für lesbare Schrift
 }
 
 /** Für das error-Ereignis eines Bildes, das nicht lädt. Beim Neuzeichnen steht dann gleich der Ersatz da, statt zu flackern. */
@@ -114,12 +121,6 @@ export function zutatZeile(x, faktor) {
   const vorbereitung = x.vorbereitung ? `<small>${esc(x.vorbereitung)}</small>` : '';
   return `<div class="zeile"><span class="zeile-text"><span>${esc(x.name)}</span>${vorbereitung}</span>`
     + `<span class="menge">${esc(mengeText(zutatMenge(x, faktor), x.einheit))}</span></div>`;
-}
-
-/** Bei anderer Portionszahl: Schritttexte und Gefäße werden nicht umgerechnet. */
-export function mengenHinweis(r, faktor, klasse = 'neben') {
-  if (faktor === 1) return '';
-  return `<p class="${klasse}">Mengen im Text gelten für ${portionenText(r.portionen)}.${faktor >= 2 ? ' Topf- und Pfannengröße prüfen.' : ''}</p>`;
 }
 
 /** Ein Tag in Wochenleiste oder Datumsauswahl. */

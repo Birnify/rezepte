@@ -43,6 +43,7 @@
     {
       "id": "veloute",
       "name": "Velouté",
+      "kuerzel": "Ve",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -135,7 +136,8 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Schäumt feinblasig, bleibt hell; sandig, duftet nach Butterkeks; keine Farbe"
+          "hinweis": "Keine Farbe nehmen lassen.",
+          "fertig": "die Schwitze feinblasig schäumt, hell ist und nach Butterkeks duftet"
         },
         {
           "id": "s05",
@@ -149,7 +151,7 @@
           "text": "Ein Drittel des Fonds angießen und sofort glatt rühren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Dicke, klümpchenfreie Paste"
+          "fertig": "eine dicke, klümpchenfreie Paste entstanden ist"
         },
         {
           "id": "s07",
@@ -175,14 +177,14 @@
           "timer": 40,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Bis ca. 500 ml übrig sind, kein Mehlgeschmack mehr"
+          "fertig": "ca. {500} ml übrig sind und nichts mehr nach Mehl schmeckt"
         },
         {
           "id": "s11",
           "text": "Nappe-Probe: Die Sauce überzieht den Löffelrücken dünn und gleichmäßig.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Fingerstrich bleibt stehen"
+          "fertig": "ein Fingerstrich auf dem Löffelrücken stehen bleibt"
         },
         {
           "id": "s12",

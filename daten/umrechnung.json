@@ -1,6 +1,7 @@
 {
   "Eigelb": { "gramm": { "Stück": 18 }, "kauf": "Ei" },
   "Eiweiß": { "gramm": { "Stück": 32 }, "kauf": "Ei" },
+  "Fladenbrot, türkisch": { "gramm": { "Stück": 500 } },
   "Karotten": { "gramm": { "Stück": 80 } },
   "Knoblauch": { "gramm": { "Zehe": 4 } },
   "Salatgurke": { "gramm": { "Stück": 400 } },

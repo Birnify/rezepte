@@ -10,9 +10,9 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 90,
-    "gesamt": 180,
-    "amTag": 45
+    "arbeit": 100,
+    "gesamt": 210,
+    "amTag": 65
   },
   "bild": "bilder/wildschweingulasch-aus-dem-schnellkochtopf-sterne.jpg",
   "quelle": "Claude",
@@ -41,13 +41,14 @@
     {
       "id": "gulasch",
       "name": "Schmorfleisch und Sud",
+      "kuerzel": "Ss",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "Sauce und Fleisch getrennt kalt stellen"
+        "hinweis": "Fleisch und Sauce getrennt abkühlen, binnen 2 Std. kalt"
       },
       "merkmale": [
         "einfrierbar"
@@ -132,7 +133,7 @@
           "menge": 100,
           "einheit": "ml",
           "name": "Demi-Glace",
-          "vorbereitung": "gefroren, 2 Würfel à 50 ml"
+          "vorbereitung": "gefroren, Würfel à 50 ml"
         },
         {
           "menge": 1,
@@ -166,7 +167,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "bis sie duften"
+          "fertig": "die Gewürze duften"
         },
         {
           "id": "s02",
@@ -192,11 +193,12 @@
           "text": "Trocken tupfen und **30 Minuten** Zimmertemperatur annehmen lassen.",
           "timer": 30,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Kaltes Fleisch zieht in der Pfanne Wasser und bräunt schlecht."
         },
         {
           "id": "s06",
-          "text": "Bräter oder unbeschichtete Pfanne mit **1 EL** Schmalz auf **Stufe 8** erhitzen.",
+          "text": "Bräter oder unbeschichtete Pfanne mit **1 EL** Schweineschmalz auf **Stufe 8** erhitzen.",
           "timer": null,
           "waehrend": null
         },
@@ -214,7 +216,7 @@
         },
         {
           "id": "s09",
-          "text": "Restliches Schmalz und Zwiebeln in dieselbe Pfanne auf **Stufe 5** geben.",
+          "text": "Restliches Schweineschmalz und Zwiebeln in dieselbe Pfanne auf **Stufe 5** geben.",
           "timer": null,
           "waehrend": null
         },
@@ -224,7 +226,8 @@
           "timer": 20,
           "frei": false,
           "waehrend": null,
-          "hinweis": "goldbraun; bei Ansatz Wasser zugeben"
+          "hinweis": "Setzen sie an, etwas Wasser zugeben.",
+          "fertig": "die Zwiebeln goldbraun sind"
         },
         {
           "id": "s11",
@@ -232,7 +235,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "bis das Mark dunkler wird"
+          "fertig": "das Mark dunkler wird"
         },
         {
           "id": "s12",
@@ -246,7 +249,7 @@
           "text": "Auf **Stufe 6** zurückstellen und fast ganz einkochen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "bis es sirupartig glänzt"
+          "fertig": "der Wein sirupartig glänzt"
         },
         {
           "id": "s14",
@@ -295,7 +298,8 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "so bleibt das Fleisch saftiger"
+          "hinweis": "so bleibt das Fleisch saftiger",
+          "fertig": "der Druckanzeiger ganz abgesunken ist"
         },
         {
           "id": "s21",
@@ -328,14 +332,15 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn das Fett als Schicht oben steht."
+          "fertig": "das Fett als Schicht oben steht"
         }
       ]
     },
     {
       "id": "garnitur",
       "name": "Garnitur",
-      "farbe": "#F2C230",
+      "kuerzel": "Ga",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -399,7 +404,7 @@
         },
         {
           "id": "s03",
-          "text": "Schalotten mit **10 g** Butter, Zucker und 3 EL Wasser in einen kleinen Topf geben.",
+          "text": "Schalotten mit **10 g** Butter, Zucker und **{3} EL** Wasser in einen kleinen Topf geben.",
           "timer": null,
           "waehrend": "gulasch/s19"
         },
@@ -409,14 +414,14 @@
           "timer": 10,
           "frei": true,
           "waehrend": "gulasch/s19",
-          "hinweis": "bis die Schalotten weich sind"
+          "fertig": "die Schalotten weich sind"
         },
         {
           "id": "s05",
           "text": "Dann offen glänzend glasieren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "bis sie glänzen"
+          "fertig": "die Schalotten glänzen"
         },
         {
           "id": "s06",
@@ -430,13 +435,15 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Erst am Ende salzen, beiseitestellen. Pilze sollen gebräunt sein"
+          "hinweis": "Erst am Ende salzen, dann beiseitestellen.",
+          "fertig": "die Champignons gebräunt sind"
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Sauce und Anrichten",
+      "kuerzel": "Sa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -502,7 +509,7 @@
           "text": "Sauce in einer breiten Pfanne offen auf **Stufe 5** einkochen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "bis sie den Löffelrücken überzieht"
+          "fertig": "die Sauce den Löffelrücken überzieht"
         },
         {
           "id": "s02",
@@ -528,14 +535,16 @@
           "text": "Das Fleisch **5 Minuten** in der Sauce erwärmen.",
           "timer": 5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Kalt vom Vortag: ca. 10 Minuten, nicht kochen",
+          "fertig": "das Fleisch bis in die Mitte heiß ist"
         },
         {
           "id": "s06",
           "text": "**25 g** Butter in großer Pfanne auf **Stufe 6** aufschäumen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "bis sie nussig riecht, hellbraun"
+          "fertig": "die Butter hellbraun ist und nussig riecht"
         },
         {
           "id": "s07",
@@ -549,7 +558,7 @@
           "timer": 6,
           "frei": false,
           "waehrend": null,
-          "hinweis": "heiß und stellenweise goldbraun"
+          "fertig": "die Spätzle heiß und stellenweise goldbraun sind"
         },
         {
           "id": "s09",

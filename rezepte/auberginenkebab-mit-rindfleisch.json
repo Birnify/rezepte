@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 50,
-    "gesamt": 150,
-    "amTag": 150
+    "gesamt": 125,
+    "amTag": 125
   },
   "bild": "bilder/auberginenkebab-mit-rindfleisch.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/3183991473924187/Auberginenkebab-mit-Rindfleisch.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
@@ -24,6 +24,7 @@
     {
       "id": "fleisch",
       "name": "Schmorfleisch",
+      "kuerzel": "Sc",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -66,24 +67,27 @@
         },
         {
           "id": "s02",
-          "text": "In einem Topf in Olivenöl auf **Stufe 8** anbraten.",
+          "text": "Rindfleisch in einem Topf in Olivenöl auf **Stufe 8** anbraten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Fleisch rundum gebräunt ist"
         },
         {
           "id": "s03",
-          "text": "Zugedeckt **60–90 Minuten** auf **Stufe 3** köcheln, bis es weich ist.",
+          "text": "Zugedeckt **60–90 Minuten** auf **Stufe 3** köcheln.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Bei Bedarf später ca. 35 ml kochendes Wasser zugeben"
+          "hinweis": "Wird es trocken: ca. **35 ml** kochendes Wasser zugeben.",
+          "fertig": "das Fleisch weich ist und leicht zerfällt"
         }
       ]
     },
     {
       "id": "auberginen",
       "name": "Ofenauberginen",
-      "farbe": "#F2C230",
+      "kuerzel": "Of",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -132,25 +136,29 @@
           "text": "**10 Minuten** in Salzwasser legen, damit die Bitterstoffe austreten.",
           "timer": 10,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Mit einem Teller beschweren, sonst schwimmen die Stücke oben."
         },
         {
           "id": "s04",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": "fleisch/s03"
+          "timer": 15,
+          "frei": true,
+          "waehrend": "fleisch/s03",
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s05",
           "text": "Aubergine aus dem Salzwasser in eine Auflaufform geben.",
           "timer": null,
-          "waehrend": "fleisch/s03"
+          "waehrend": "auberginen/s04"
         },
         {
           "id": "s06",
           "text": "Salzen und mit **1 EL** Öl beträufeln.",
           "timer": null,
-          "waehrend": "fleisch/s03"
+          "waehrend": "auberginen/s04"
         },
         {
           "id": "s07",
@@ -158,14 +166,17 @@
           "timer": 30,
           "frei": true,
           "waehrend": "fleisch/s03",
-          "hinweis": "Fertig, wenn die Stücke weich und leicht gebräunt sind"
+          "hinweis": "Danach herausnehmen und den Ofen anlassen.",
+          "fertig": "die Stücke weich und leicht gebräunt sind",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         }
       ]
     },
     {
       "id": "pfanne",
       "name": "Pfannenfleisch",
-      "farbe": "#E07B2E",
+      "kuerzel": "Pf",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -260,6 +271,7 @@
     {
       "id": "sauce",
       "name": "Tomatensauce",
+      "kuerzel": "To",
       "farbe": "#177E7E",
       "bild": null,
       "vorab": {
@@ -313,7 +325,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Tomaten- und Paprikamark in Olivenöl auf **Stufe 5** anbraten.",
+          "text": "Tomatenmark und Paprikamark in Olivenöl auf **Stufe 5** anbraten.",
           "timer": null,
           "waehrend": null
         },
@@ -334,6 +346,7 @@
     {
       "id": "anrichten",
       "name": "Ofen und Anrichten",
+      "kuerzel": "Oa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -361,28 +374,38 @@
       ],
       "schritte": [
         {
+          "id": "s06",
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Läuft er noch von den Auberginen, gleich weiter.",
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
+        },
+        {
           "id": "s01",
           "text": "Tomate in Scheiben schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s06"
         },
         {
           "id": "s02",
-          "text": "Auberginen aus dem Ofen nehmen und das Fleisch darauf verteilen.",
+          "text": "Das Fleisch auf den Auberginen in der Auflaufform verteilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s06"
         },
         {
           "id": "s03",
           "text": "Die Tomatensauce darübergießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s06"
         },
         {
           "id": "s04",
           "text": "Mit Tomaten- und Peperonischeiben belegen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s06"
         },
         {
           "id": "s05",
@@ -390,7 +413,8 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Sauce blubbert und die Tomatenscheiben weich sind"
+          "fertig": "die Sauce blubbert und die Tomatenscheiben weich sind",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         }
       ]
     }

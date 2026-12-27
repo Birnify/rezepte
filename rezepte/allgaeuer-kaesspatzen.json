@@ -30,6 +30,7 @@
     {
       "id": "spatzen",
       "name": "Kässpatzen",
+      "kuerzel": "Kä",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -62,11 +63,11 @@
           "vorbereitung": "am besten Spätzlemehl"
         },
         {
-          "menge": 3,
-          "einheit": null,
-          "name": "Ei, Größe M",
+          "menge": 150,
+          "einheit": "g",
+          "name": "Vollei",
           "vorrat": true,
-          "skalierung": "ganz"
+          "vorbereitung": "1 Ei Größe M wiegt ca. 50 g"
         },
         {
           "menge": 40,
@@ -106,15 +107,8 @@
           "waehrend": null
         },
         {
-          "id": "s02",
-          "text": "In einer Pfanne in reichlich Butter auf **Stufe 5** Farbe nehmen lassen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Nach Geschmack auch etwas dunkler"
-        },
-        {
           "id": "s03",
-          "text": "Mehl in eine Schüssel sieben. Eier, Mineralwasser und eine gute Prise Salz zugeben.",
+          "text": "Mehl in eine Schüssel sieben. **150 g** Vollei, Mineralwasser und eine gute Prise Salz zugeben.",
           "timer": null,
           "waehrend": null
         },
@@ -136,20 +130,30 @@
           "id": "s06",
           "text": "Den Backofen mit Auflaufform auf **80 °C** Ober-/Unterhitze vorwärmen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "spatzen/s05",
+          "geraet": { "name": "ofen", "grad": 80, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s07",
           "text": "Reichlich Wasser auf **Stufe 9** aufkochen, salzen und auf **Stufe 3–4** simmern lassen.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "spatzen/s05",
           "hinweis": "Im großen Topf"
+        },
+        {
+          "id": "s02",
+          "text": "Die Zwiebeln in einer Pfanne in reichlich Butter in ca. **15 Minuten** auf **Stufe 5** goldbraun braten, öfter wenden.",
+          "timer": 15,
+          "frei": false,
+          "waehrend": "spatzen/s05",
+          "hinweis": "Nach Geschmack auch etwas dunkler. Danach in der Pfanne warm halten.",
+          "fertig": "die Zwiebeln weich und goldbraun sind"
         },
         {
           "id": "s08",
           "text": "Emmentaler, Bergkäse und Romadur reiben und vermengen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "spatzen/s05"
         },
         {
           "id": "s09",
@@ -175,7 +179,9 @@
           "id": "s12",
           "text": "Eine Lage Käse darüberstreuen. Wiederholen, bis der Teig verbraucht ist.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Form zwischen den Lagen in den Ofen stellen.",
+          "geraet": { "name": "ofen", "grad": 80, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s13",

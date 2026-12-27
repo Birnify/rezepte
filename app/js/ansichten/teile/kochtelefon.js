@@ -7,7 +7,7 @@ import { kartenAktion } from '../../modell/kochfuss.js';
 import { punkt, pfeil } from '../../ui/bausteine.js';
 import { liste as listeSymbol, uhr, aktionsSymbol } from '../../ui/icons.js';
 import {
-  fortschritt, restAngabe, rueckText, umgerechnetZeile, restHtml, mitUhr, wechselBlock, farbBlock, kochKnoepfe, timerZeile
+  fortschritt, restAngabe, rueckText, umgerechnetZeile, gradFest, restHtml, mitUhr, wechselBlock, farbBlock, kochKnoepfe, timerZeile
 } from './kochteile.js';
 import { fussTimer } from './fusstimer.js';
 import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
@@ -40,7 +40,7 @@ function mengen(zutaten) {
 
 /** Alles, was man vor dem Handeln wissen muss, in einem Block. Die Reihenfolge bestimmt das Modell. */
 const hinweisBlock = (hinweise, wecker) => (hinweise.length || wecker ? `<div class="hinweisblock">${hinweise
-  .map((h) => `<p lang="de">${esc(h).replace(/^(Fertig, wenn|Vorher prüfen:|Aufbewahren:)/, '<b>$1</b>').replace(/(\d) °C/g, '$1&nbsp;°C')}</p>`).join('')}${wecker ? `<p>${weckerSatz(wecker)}</p>` : ''}</div>` : '');
+  .map((h) => `<p lang="de">${gradFest(fett(h))}</p>`).join('')}${wecker ? `<p>${weckerSatz(wecker)}</p>` : ''}</div>` : '');
 
 /** Gesperrt, bis die Karte gelesen ist; der Grund steht dann im Knopf. */
 const LESEZEILE = `<span class="erst-lesen">${aktionsSymbol('runter', true)}erst Rest lesen</span>`;

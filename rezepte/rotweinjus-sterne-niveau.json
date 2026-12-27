@@ -11,7 +11,7 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 35,
-    "gesamt": 50,
+    "gesamt": 65,
     "amTag": 10
   },
   "bild": "bilder/rotweinjus-sterne-niveau.jpg",
@@ -45,13 +45,14 @@
     {
       "id": "jus",
       "name": "Jus",
+      "kuerzel": "Ju",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 3,
         "text": "bis 3 Tage vorher",
         "lagerung": "Kühlschrank",
-        "hinweis": "passiert, ohne Butter"
+        "hinweis": "ohne Butter abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "merkmale": [
         "einfrierbar"
@@ -117,7 +118,7 @@
           "menge": 120,
           "einheit": "ml",
           "name": "Demi-Glace",
-          "vorbereitung": "nur Würfel-Variante: 2 Würfel à 60 ml"
+          "vorbereitung": "nur Würfel-Variante, Würfel à 60 ml"
         },
         {
           "menge": 80,
@@ -161,11 +162,12 @@
         },
         {
           "id": "s05",
-          "text": "**6–8 Minuten** auf **Stufe 7** auf ca. **3 EL** einkochen, nicht weiter.",
+          "text": "**6–8 Minuten** auf **Stufe 7** auf ca. **{3} EL** einkochen, nicht weiter.",
           "timer": 6,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Sirup, träge Blasen, Schalotten glänzen. Weiter eingekocht wird es bitter"
+          "hinweis": "Weiter eingekocht wird es bitter.",
+          "fertig": "der Wein sirupartig ist, träge Blasen wirft und die Schalotten glänzen"
         },
         {
           "id": "s06",
@@ -175,7 +177,7 @@
         },
         {
           "id": "s07",
-          "text": "Würfel-Variante: in **6–8 Minuten** auf ca. **100 ml** einkochen.",
+          "text": "Würfel-Variante: in **6–8 Minuten** auf ca. **{100} ml** einkochen.",
           "timer": 6,
           "frei": false,
           "waehrend": null
@@ -188,7 +190,7 @@
         },
         {
           "id": "s09",
-          "text": "Fond-Variante: **15–20 Minuten** auf **Stufe 7** auf ca. **100 ml** einkochen.",
+          "text": "Fond-Variante: **15–20 Minuten** auf **Stufe 7** auf ca. **{100} ml** einkochen.",
           "timer": 15,
           "frei": false,
           "waehrend": null,
@@ -206,13 +208,14 @@
           "text": "Durch ein feines Sieb in einen kleinen Topf passieren, Schalotten kräftig ausdrücken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Mit einer Kelle. Es sollen ca. 100 ml sein"
+          "hinweis": "Mit einer Kelle. Es sollen ca. {100} ml sein."
         }
       ]
     },
     {
       "id": "fertigstellen",
       "name": "Fertigstellen",
+      "kuerzel": "Fe",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -258,7 +261,8 @@
           "text": "**20 g** eiskalte Butter würfelweise einschwenken, danach unter **80 °C** halten.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Bis der Jus spiegelt. Nicht mehr kochen, sonst trennt sich die Butter"
+          "hinweis": "Nicht mehr kochen, sonst trennt sich die Butter.",
+          "fertig": "der Jus spiegelt"
         },
         {
           "id": "s03",

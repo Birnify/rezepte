@@ -6,6 +6,7 @@
   "kategorie": "Backen",
   "merkmale": [],
   "portionen": 1,
+  "ansatz": 1,
   "zeiten": {
     "arbeit": 40,
     "gesamt": 180,
@@ -27,6 +28,7 @@
     {
       "id": "muerbeteig",
       "name": "Mürbeteig",
+      "kuerzel": "Mü",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -38,9 +40,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
-      "geraete": [
-        "Springform 28 cm"
-      ],
+      "geraete": [],
       "zutaten": [
         {
           "menge": 65,
@@ -66,24 +66,17 @@
           "name": "Backpulver"
         },
         {
-          "menge": 1,
-          "einheit": null,
-          "name": "Ei",
+          "menge": 50,
+          "einheit": "g",
+          "name": "Vollei",
           "vorrat": true,
-          "skalierung": "ganz"
-        },
-        {
-          "menge": null,
-          "einheit": null,
-          "name": "Butter",
-          "vorrat": true,
-          "vorbereitung": "zum Fetten der Form"
+          "vorbereitung": "1 Ei Größe M wiegt ca. 50 g"
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Butter, Zucker, Mehl, Backpulver und Ei zu einem Mürbeteig kneten.",
+          "text": "Butter, Zucker, Mehl, Backpulver und Vollei zu einem Mürbeteig kneten.",
           "timer": null,
           "waehrend": null
         },
@@ -93,20 +86,15 @@
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Teig kühl und spürbar fester ist"
-        },
-        {
-          "id": "s03",
-          "text": "Backofen auf **175 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "fertig": "der Teig kühl und spürbar fester ist"
         }
       ]
     },
     {
       "id": "quarkmasse",
       "name": "Quarkmasse",
-      "farbe": "#F2C230",
+      "kuerzel": "Qu",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -116,13 +104,9 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 15,
-      "braucht": [
-        "muerbeteig"
-      ],
+      "arbeit": 10,
       "geraete": [
-        "Handrührgerät",
-        "Springform 28 cm"
+        "Handrührgerät"
       ],
       "zutaten": [
         {
@@ -169,33 +153,23 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Quark, **150 g** Zucker, Eigelbe, Schmand, Öl, Milch und Puddingpulver gut verrühren.",
+          "text": "Quark, **150 g** Zucker, Eigelbe, Schmand, Öl, Milch und Vanillepuddingpulver gut verrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "muerbeteig/s02"
         },
         {
           "id": "s02",
-          "text": "Ca. **150 ml** der Masse abnehmen und beiseitestellen.",
+          "text": "Ca. **{150} ml** der Masse abnehmen und beiseitestellen.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s03",
-          "text": "Die Springform fetten und den Mürbeteig gleichmäßig auf Boden und Rand verteilen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s04",
-          "text": "Die Quarkmasse auf den Teig geben.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": "muerbeteig/s02",
+          "hinweis": "kommt später unter den Eischnee"
         }
       ]
     },
     {
       "id": "backen",
       "name": "Backen und Baiser",
+      "kuerzel": "Bb",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -206,13 +180,14 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 15,
+      "arbeit": 20,
       "braucht": [
         "muerbeteig",
         "quarkmasse"
       ],
       "geraete": [
-        "Handrührgerät"
+        "Handrührgerät",
+        "Springform 28 cm"
       ],
       "zutaten": [
         {
@@ -229,24 +204,54 @@
           "vorrat": true
         },
         {
-          "menge": 3,
-          "einheit": "EL",
+          "menge": 45,
+          "einheit": "g",
           "name": "Zucker",
           "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "zum Fetten der Form"
         }
       ],
       "schritte": [
+        {
+          "id": "s06",
+          "text": "Backofen auf **175 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 175, "art": "Ober-/Unterhitze" }
+        },
+        {
+          "id": "s07",
+          "text": "Die Springform mit Butter fetten und den Mürbeteig gleichmäßig auf Boden und Rand verteilen.",
+          "timer": null,
+          "waehrend": "backen/s06"
+        },
+        {
+          "id": "s08",
+          "text": "Die Quarkmasse auf den Teig geben.",
+          "timer": null,
+          "waehrend": "backen/s06",
+          "hinweis": "die abgenommene Masse noch zurückhalten"
+        },
         {
           "id": "s01",
           "text": "Im vorgeheizten Ofen **45 Minuten** bei **175 °C** backen.",
           "timer": 45,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Rand fest ist und die Mitte nur leicht wackelt"
+          "fertig": "der Rand fest ist und die Mitte nur leicht wackelt",
+          "geraet": { "name": "ofen", "grad": 175, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
-          "text": "Eiweiße mit **1 Prise** Salz und **3 EL** Zucker steif schlagen.",
+          "text": "Eiweiße mit **1 Prise** Salz und **45 g** Zucker steif schlagen.",
           "timer": null,
           "waehrend": "backen/s01",
           "hinweis": "kurz vor Ende der Backzeit"
@@ -263,14 +268,18 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Creme gestockt und hellgolden ist"
+          "fertig": "die Creme gestockt und hellgolden ist",
+          "geraet": { "name": "ofen", "grad": 175, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s05",
-          "text": "Bei leicht geöffneter Ofentür langsam auskühlen lassen.",
-          "timer": null,
+          "text": "Hitze abschalten und bei leicht geöffneter Ofentür ca. **60 Minuten** langsam auskühlen lassen.",
+          "timer": 60,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "damit er nicht zusammenfällt"
+          "hinweis": "damit er nicht zusammenfällt",
+          "fertig": "die Form nur noch lauwarm ist",
+          "geraet": { "name": "ofen", "grad": 175, "art": "Ober-/Unterhitze" }
         }
       ]
     }

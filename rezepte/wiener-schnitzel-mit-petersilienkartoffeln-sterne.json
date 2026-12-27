@@ -42,6 +42,7 @@
     {
       "id": "kartoffeln",
       "name": "Salzkartoffeln",
+      "kuerzel": "Sa",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -92,7 +93,7 @@
           "timer": 18,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Messer gleitet ohne Widerstand hinein"
+          "fertig": "ein Messer ohne Widerstand hineingleitet"
         },
         {
           "id": "s04",
@@ -112,7 +113,8 @@
     {
       "id": "vorbereiten",
       "name": "Schnitzel klopfen",
-      "farbe": "#F2C230",
+      "kuerzel": "Sk",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -128,7 +130,7 @@
           "menge": 320,
           "einheit": "g",
           "name": "Kalbsoberschale",
-          "vorbereitung": "2 Schnitzel à 160 g, gegen die Faser"
+          "vorbereitung": "je Portion 1 Schnitzel à 160 g, gegen die Faser"
         },
         {
           "menge": 50,
@@ -158,7 +160,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Schnitzel einzeln zwischen Folie oder in einen aufgeschnittenen Gefrierbeutel legen.",
+          "text": "Schnitzel (Kalbsoberschale) einzeln zwischen Folie oder in einen aufgeschnittenen Gefrierbeutel legen.",
           "timer": null,
           "waehrend": "kartoffeln/s03"
         },
@@ -177,7 +179,7 @@
         },
         {
           "id": "s04",
-          "text": "Drei flache Teller mit Mehl, Eiern mit Sahne und Semmelbröseln füllen.",
+          "text": "{=Drei} flache Teller mit Mehl, Eiern mit Sahne und Semmelbröseln füllen.",
           "timer": null,
           "waehrend": "kartoffeln/s03"
         },
@@ -199,6 +201,7 @@
     {
       "id": "anrichten",
       "name": "Backen und Anrichten",
+      "kuerzel": "Ba",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -259,7 +262,8 @@
           "timer": 8,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn das Thermometer 170 °C zeigt. Nie allein lassen. Ab 3: Ofen auf 80 °C."
+          "hinweis": "Fett nie allein lassen. Ab {=3} Schnitzeln jetzt den Ofen auf 80 °C stellen.",
+          "fertig": "das Thermometer 170 °C zeigt"
         },
         {
           "id": "s01",
@@ -306,7 +310,7 @@
           "text": "Wieder **170 °C** abwarten, dann das zweite Schnitzel genauso salzen und panieren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Nur ein Schnitzel? Weiter bis zum Servieren. Ab 3: Fertige bei 80 °C warm halten."
+          "hinweis": "Nur ein Schnitzel? Weiter bis zum Servieren. Ab {=3}: Fertige bei 80 °C warm halten."
         },
         {
           "id": "s14",
@@ -325,7 +329,7 @@
         },
         {
           "id": "s15",
-          "text": "Mit Zitronenspalten und Kartoffeln sofort auf warmen Tellern servieren.",
+          "text": "Mit der Zitrone in Spalten und den Kartoffeln sofort auf warmen Tellern servieren.",
           "timer": null,
           "waehrend": null
         }

@@ -8,10 +8,11 @@
     "vorbereitbar"
   ],
   "portionen": 3,
+  "ansatz": 3,
   "zeiten": {
     "arbeit": 50,
     "gesamt": 1080,
-    "amTag": 180
+    "amTag": 135
   },
   "bild": "bilder/weizenbaguette-mit-kalter-uebernachtgare-sterne.jpg",
   "quelle": "Claude",
@@ -51,6 +52,7 @@
     {
       "id": "teig",
       "name": "Baguetteteig",
+      "kuerzel": "Ba",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -78,7 +80,7 @@
           "einheit": "ml",
           "name": "Wasser",
           "vorrat": true,
-          "vorbereitung": "ca. 24 °C, 15 ml davon für die Hefe"
+          "vorbereitung": "ca. 24 °C, einen kleinen Teil für die Hefe abnehmen"
         },
         {
           "menge": 2,
@@ -129,21 +131,21 @@
         },
         {
           "id": "s05",
-          "text": "**2 Minuten** auf zweiter Stufe kneten, bis sich der Teig zu lösen beginnt.",
+          "text": "**2 Minuten** auf zweiter Stufe kneten.",
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "glatt, 23–25 °C"
+          "fertig": "der Teig glatt ist, sich zu lösen beginnt und 23–25 °C hat"
         },
         {
           "id": "s06",
-          "text": "Teig in die geölte, rechteckige Wanne legen und abdecken.",
+          "text": "Teig in die mit Öl bestrichene, rechteckige Wanne legen und abdecken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s07",
-          "text": "**90 Minuten** bei Raumtemperatur gehen lassen; nach **30, 60 und 90 Minuten** jede der vier Seiten nass hochziehen und über die Mitte legen.",
+          "text": "**90 Minuten** bei Raumtemperatur gehen lassen; nach **30, 60 und 90 Minuten** jede der {=vier} Seiten nass hochziehen und über die Mitte legen.",
           "timer": 90,
           "frei": false,
           "waehrend": null,
@@ -155,13 +157,14 @@
           "timer": 720,
           "frei": true,
           "waehrend": null,
-          "hinweis": "um die Hälfte größer, große Blasen"
+          "fertig": "der Teig um die Hälfte größer ist und große Blasen hat"
         }
       ]
     },
     {
       "id": "backen",
       "name": "Formen und Backen",
+      "kuerzel": "Fb",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -196,6 +199,7 @@
         },
         {
           "menge": 80,
+          "skalierung": "fest",
           "einheit": "ml",
           "name": "Wasser",
           "vorrat": true,
@@ -211,7 +215,7 @@
         },
         {
           "id": "s02",
-          "text": "In **3 Stücke** à ca. **275 g** teilen und locker zu kurzen Zylindern einrollen.",
+          "text": "In **{3} Stücke** à ca. **275 g** teilen und locker zu kurzen Zylindern einrollen.",
           "timer": null,
           "waehrend": null
         },
@@ -230,10 +234,10 @@
         },
         {
           "id": "s05",
-          "text": "Ofen mindestens **40 Minuten** auf **250 °C** Ober-/Unterhitze vorheizen.",
-          "timer": 40,
-          "frei": false,
-          "waehrend": "backen/s03"
+          "text": "Ofen jetzt auf **250 °C** Ober-/Unterhitze vorheizen, er braucht mindestens **40 Minuten**.",
+          "timer": null,
+          "waehrend": "backen/s03",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s06",
@@ -280,7 +284,7 @@
         },
         {
           "id": "s13",
-          "text": "Die anderen beiden genauso formen und je durch eine Falte getrennt danebenlegen.",
+          "text": "Die übrigen genauso formen und je durch eine Falte getrennt danebenlegen.",
           "timer": null,
           "waehrend": null
         },
@@ -290,7 +294,7 @@
           "timer": 35,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Delle geht langsam, nicht ganz zurück"
+          "fertig": "eine Fingerdelle langsam und nicht ganz zurückgeht"
         },
         {
           "id": "s15",
@@ -324,7 +328,8 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Einschnitte aufgesprungen sind und die Kruste Farbe annimmt."
+          "fertig": "die Einschnitte aufgesprungen sind und die Kruste Farbe annimmt",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s20",
@@ -338,7 +343,8 @@
           "timer": 12,
           "frei": true,
           "waehrend": null,
-          "hinweis": "goldbraun bis kastanienbraun, hohl"
+          "fertig": "die Kruste goldbraun bis kastanienbraun ist und der Boden hohl klingt",
+          "geraet": { "name": "ofen", "grad": 230, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s22",

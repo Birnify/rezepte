@@ -28,6 +28,7 @@
     {
       "id": "fleisch",
       "name": "Mariniertes Fleisch",
+      "kuerzel": "Mf",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -56,7 +57,7 @@
           "menge": 10,
           "einheit": "g",
           "name": "Ingwer",
-          "vorbereitung": "1 Stück, fein gewürfelt"
+          "vorbereitung": "fein gewürfelt"
         },
         {
           "menge": 1,
@@ -105,11 +106,11 @@
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn nichts mehr tropft und das Fleisch abgekühlt ist"
+          "fertig": "nichts mehr tropft und das Fleisch abgekühlt ist"
         },
         {
           "id": "s05",
-          "text": "Chili in Scheiben schneiden, Ingwer und Knoblauch fein würfeln.",
+          "text": "Thai-Chilischote in Scheiben schneiden, Ingwer und Knoblauch fein würfeln.",
           "timer": null,
           "waehrend": null
         },
@@ -132,7 +133,8 @@
     {
       "id": "bohnen",
       "name": "Grüne Bohnen",
-      "farbe": "#F2C230",
+      "kuerzel": "Gb",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -160,11 +162,11 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Bohnen in Salzwasser ca. **10 Minuten** kochen.",
+          "text": "Bohnen in Wasser mit Salz ca. **10 Minuten** kochen.",
           "timer": 10,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Fast gar, aber noch bissfest"
+          "fertig": "die Bohnen fast gar, aber noch bissfest sind"
         },
         {
           "id": "s02",
@@ -172,13 +174,14 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn keine Tropfen mehr fallen"
+          "fertig": "keine Tropfen mehr fallen"
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Wok und Anrichten",
+      "kuerzel": "Wa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -235,7 +238,7 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn keine Marinade mehr vom Fleisch tropft"
+          "fertig": "keine Marinade mehr vom Fleisch tropft"
         },
         {
           "id": "s02",
@@ -247,7 +250,8 @@
           "id": "s03",
           "text": "Das Fleisch darin pfannenrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Fleisch heiß und am Rand gebräunt ist"
         },
         {
           "id": "s04",

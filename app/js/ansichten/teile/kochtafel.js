@@ -3,7 +3,7 @@ import { esc, fett } from '../../helfer.js';
 import { punkt } from '../../ui/bausteine.js';
 import { kreuz, uhr, aktionsSymbol, liste as listeSymbol } from '../../ui/icons.js';
 import {
-  fortschritt, restAngabe, rueckText, umgerechnetZeile, wechselBlock, farbBlock, mitUhr, kochKnoepfe
+  fortschritt, restAngabe, rueckText, umgerechnetZeile, gradFest, wechselBlock, farbBlock, mitUhr, kochKnoepfe
 } from './kochteile.js';
 import { kochAblage } from './kochablage.js';
 import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
@@ -16,7 +16,7 @@ const nebenKnopf = ({ neben }) => neben.filter((x) => !x.amSchritt).slice(0, 1)
   .map(({ art, text, bis }) => `<button type="button" class="tafelknopf neben-aktion${art === 'laenger' ? ' verschiebbar' : ''}" data-aktion="kochNeben" data-key="${art}">`
     + `<span>${mitUhr(esc(text), bis).replace(' · ', '<span class="trenner"> · </span>')}</span></button>`).join('');
 
-const hinweise = (texte, wecker) => texte.map((h) => `<p class="kochhinweis" lang="de">${esc(h)}</p>`).join('')
+const hinweise = (texte, wecker) => texte.map((h) => `<p class="kochhinweis" lang="de">${gradFest(fett(h))}</p>`).join('')
   + (wecker ? `<p class="kochhinweis">${weckerSatz(wecker)}</p>` : '');
 
 /** Satz mit Hinweisen; `zusatz` steht dazwischen. */

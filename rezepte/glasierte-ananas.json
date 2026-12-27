@@ -10,8 +10,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 40,
-    "gesamt": 85,
-    "amTag": 25
+    "gesamt": 280,
+    "amTag": 30
   },
   "bild": "bilder/glasierte-ananas.jpg",
   "quelle": "Claude",
@@ -35,13 +35,14 @@
     {
       "id": "creme",
       "name": "Schokoladencreme",
+      "kuerzel": "Sc",
       "farbe": "#6B4FA3",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "10 Minuten vor dem Servieren herausnehmen"
+        "hinweis": "Folie direkt auf die Creme"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -62,10 +63,11 @@
           "name": "Milch"
         },
         {
-          "menge": 1,
-          "einheit": null,
-          "name": "Eigelb, Größe L",
-          "vorrat": true
+          "menge": 20,
+          "einheit": "g",
+          "name": "Eigelb",
+          "vorrat": true,
+          "vorbereitung": "1 Eigelb Größe L wiegt ca. 20 g"
         },
         {
           "menge": 15,
@@ -83,7 +85,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Schokolade fein hacken und in einen hohen Becher geben.",
+          "text": "Edelbitterschokolade fein hacken und in einen hohen Becher geben.",
           "timer": null,
           "waehrend": null
         },
@@ -114,7 +116,7 @@
         },
         {
           "id": "s06",
-          "text": "Die Hälfte des Fleur de Sel zugeben und mit dem Stabmixer glatt mixen.",
+          "text": "**0,5 g** Fleur de Sel zugeben und mit dem Stabmixer glatt mixen.",
           "timer": null,
           "waehrend": null
         },
@@ -124,7 +126,7 @@
           "timer": 240,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Creme fest ist und sich zur Nocke formen lässt"
+          "fertig": "die Creme fest ist und sich zur Nocke formen lässt"
         }
       ],
       "arbeit": 10
@@ -132,13 +134,14 @@
     {
       "id": "sirup",
       "name": "Blutorangensirup",
-      "farbe": "#E07B2E",
+      "kuerzel": "Bl",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": null
+        "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -157,12 +160,14 @@
         {
           "menge": 1,
           "einheit": null,
-          "name": "Vanilleschote, längs aufgeschnitten"
+          "name": "Vanilleschote",
+          "vorbereitung": "längs aufgeschnitten"
         },
         {
           "menge": 0.2,
           "einheit": "g",
-          "name": "Kardamom, gemahlen (ca. 1 Prise)"
+          "name": "Kardamom, gemahlen",
+          "vorbereitung": "0,2 g sind ca. 1 Prise"
         },
         {
           "menge": 5,
@@ -173,13 +178,13 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**3** Blutorangen auspressen und **180 ml** Saft abmessen.",
+          "text": "**3** Blutorangen auspressen und **{180} ml** Saft abmessen.",
           "timer": null,
           "waehrend": "creme/s07"
         },
         {
           "id": "s02",
-          "text": "Mit **30 g** Zucker und der Vanilleschote auf **Stufe 6** in ca. **12 Minuten** auf ca. **80 ml** einkochen.",
+          "text": "Mit **30 g** Zucker und der Vanilleschote auf **Stufe 6** in ca. **12 Minuten** auf ca. **{80} ml** einkochen.",
           "timer": 12,
           "frei": false,
           "waehrend": "creme/s07"
@@ -209,13 +214,14 @@
     {
       "id": "broesel",
       "name": "Kakaobrösel",
+      "kuerzel": "Ka",
       "farbe": "#6E7480",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
-        "lagerung": "Zimmertemperatur",
-        "hinweis": "luftdicht lagern"
+        "lagerung": "Raumtemperatur luftdicht",
+        "hinweis": "vorher ganz auskühlen lassen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -254,29 +260,36 @@
         {
           "id": "s01",
           "text": "Ofen auf **160 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": "creme/s07"
+          "timer": 15,
+          "frei": true,
+          "waehrend": "creme/s07",
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
           "text": "Mehl, Backkakao, **25 g** Zucker, **30 g** kalte Butter und **1 Prise** Salz zu groben Streuseln reiben.",
           "timer": null,
-          "waehrend": "creme/s07"
+          "waehrend": "broesel/s01"
         },
         {
           "id": "s03",
-          "text": "**16 Minuten** backen, nach der Hälfte einmal wenden. Die Brösel werden erst beim Auskühlen knusprig.",
+          "text": "**16 Minuten** bei **160 °C** backen, nach der Hälfte einmal wenden.",
           "timer": 16,
           "frei": false,
-          "waehrend": "creme/s07"
+          "waehrend": "creme/s07",
+          "hinweis": "Knusprig werden sie erst beim Auskühlen",
+          "fertig": "die Brösel trocken sind und nach Kakao duften",
+          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
         }
       ],
       "arbeit": 5
     },
     {
       "id": "ananas",
-      "name": "Glasierte Ananas",
-      "farbe": "#F2C230",
+      "name": "Geschnittene Ananas",
+      "kuerzel": "Ga",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -290,52 +303,24 @@
         {
           "menge": 300,
           "einheit": "g",
-          "name": "Ananasfruchtfleisch, vollreif (ca. eine halbe kleine Ananas)"
-        },
-        {
-          "menge": 15,
-          "einheit": "g",
-          "name": "Butter",
-          "vorrat": true
+          "name": "Ananas, vollreif",
+          "vorbereitung": "nur Fruchtfleisch, 1 kleine Ananas ergibt ca. 600 g"
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Ananas ohne Strunk in **4** gleichmäßige Riegel schneiden (ca. **2,5 cm** dick) und trocken tupfen.",
+          "text": "Ananas ohne Strunk in **{4}** gleichmäßige Riegel schneiden (ca. **2,5 cm** dick) und trocken tupfen.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s02",
-          "text": "Ananas mit Abstand ohne Fett auf **Stufe 7** goldbraun braten, je Seite ca. **2 Minuten**, insgesamt **8 Minuten**.",
-          "timer": 8,
-          "frei": false,
-          "waehrend": null,
-          "hinweis": "Große beschichtete Pfanne; rundum kräftig bräunen"
-        },
-        {
-          "id": "s03",
-          "text": "Auf **Stufe 4** gehen, **15 g** Butter und den Sirup zugeben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s04",
-          "text": "Ananas **3–4 Minuten** ständig übergießen, bis sie glänzt und der Sirup leicht dickt.",
-          "timer": 4,
-          "frei": false,
           "waehrend": null
         }
       ],
-      "arbeit": 10,
-      "braucht": [
-        "sirup"
-      ]
+      "arbeit": 3
     },
     {
       "id": "anrichten",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -350,7 +335,7 @@
         {
           "menge": 1,
           "einheit": null,
-          "name": "Blutorange"
+          "name": "Blutorangen"
         },
         {
           "menge": 5,
@@ -362,14 +347,51 @@
           "einheit": "g",
           "name": "Fleur de Sel",
           "vorrat": true
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
         }
       ],
       "schritte": [
         {
+          "id": "s05",
+          "text": "Creme aus dem Kühlschrank nehmen und **10 Minuten** stehen lassen.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "So lässt sie sich glatt zur Nocke formen"
+        },
+        {
           "id": "s01",
-          "text": "Die vierte Blutorange filetieren.",
+          "text": "Die Blutorange filetieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s05"
+        },
+        {
+          "id": "s06",
+          "text": "Ananas mit Abstand ohne Fett auf **Stufe 7** goldbraun braten, je Seite ca. **2 Minuten**, insgesamt **8 Minuten**.",
+          "timer": 8,
+          "frei": false,
+          "waehrend": "anrichten/s05",
+          "hinweis": "Große beschichtete Pfanne",
+          "fertig": "die Riegel rundum kräftig gebräunt sind"
+        },
+        {
+          "id": "s07",
+          "text": "Auf **Stufe 4** gehen, **15 g** Butter und den Sirup zugeben.",
+          "timer": null,
+          "waehrend": "anrichten/s05"
+        },
+        {
+          "id": "s08",
+          "text": "Ananas **3–4 Minuten** ständig mit dem Sirup übergießen.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": "anrichten/s05",
+          "fertig": "sie glänzt und der Sirup leicht dickt"
         },
         {
           "id": "s02",
@@ -385,12 +407,12 @@
         },
         {
           "id": "s04",
-          "text": "Filets anlegen, Sirup in Punkten aufsetzen, mit Kakaonibs und dem restlichen Fleur de Sel bestreuen.",
+          "text": "Filets anlegen, Sirup aus der Pfanne in Punkten aufsetzen, mit Kakaonibs und Fleur de Sel bestreuen.",
           "timer": null,
           "waehrend": null
         }
       ],
-      "arbeit": 10,
+      "arbeit": 17,
       "braucht": [
         "creme",
         "sirup",

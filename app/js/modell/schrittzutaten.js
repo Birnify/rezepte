@@ -1,6 +1,7 @@
 // Zutaten eines Schritts erkennen und die fetten Mengen im Satz auf andere Portionen umrechnen.
 // Grundsatz: Im Zweifel nicht umrechnen und nichts raten.
-import { zutatMenge, mengeText, portionenText } from '../helfer.js';
+import { zutatMenge, portionenText } from '../helfer.js';
+import { beuge, loeseKlammern, maskiere, mengeSpanne } from './klammern.js';
 
 // Wörter, die in der Liste vor dem Komma stehen, im Satz aber anders heißen.
 const KURZFORMEN = {
@@ -17,15 +18,22 @@ const EINHEITEN = ['g', 'kg', 'ml', 'l', 'el', 'tl', 'stück', 'stücke', 'prise
   'zweigen', 'blatt', 'blätter', 'scheibe', 'scheiben', 'bund', 'dose', 'dosen', 'päckchen', 'glas', 'würfel'];
 const MENGENEINHEITEN = ['g', 'kg', 'ml', 'l', 'el', 'tl'];
 const NIE = /^(min\.?|minuten?|std\.?|stunden?|sekunden?|sek\.?|°c?|grad|cm|mm|%|portion(en)?|mal|umdrehungen?|tage?n?)$/i;
-const MEHRZAHL = [['Zweig', 'Zweige'], ['Zehe', 'Zehen'], ['Scheibe', 'Scheiben'], ['Blatt', 'Blätter'], ['Prise', 'Prisen'],
-  ['Dose', 'Dosen'], ['Ei', 'Eier'], ['Tomate', 'Tomaten'], ['Orange', 'Orangen'], ['Zitrone', 'Zitronen'],
-  ['Zwiebel', 'Zwiebeln'], ['Schalotte', 'Schalotten'], ['Karotte', 'Karotten'], ['Gurke', 'Gurken']];
 
 const BRUECKE = ['der', 'die', 'das', 'den', 'dem', 'des', 'vom', 'von'];
 const SPERRE = ['und', 'oder', 'mit', 'in', 'im', 'auf', 'zu', 'zum', 'zur', 'bis', 'aus', 'für', 'je', 'pro', 'à', 'bei', 'an', 'nach'];
 
-// „je Roulade", „pro Portion": alles danach im Satz gilt je Stück und wird nicht umgerechnet.
-const JE_STUECK = /(?<!\p{L})(je|pro|jede[nmrs]?)\s+(Roulade|Schale|Teller|Portion|Förmchen|Glas|Stück|Person|Teigling|Raviolo|Liter|Scheibe|Kugel|Nocke|Schicht)/iu;
+// Die „je"-Regel, auch für die Prüfung (werkzeug/mengenzahlen.mjs). „je Korn", „pro Keule": Jedes Hauptwort hinter „je" oder
+// „pro" ist ein Stück, und alles danach im Satz gilt je Stück. Zeiten und Seiten nicht; „je nach …" ist klein.
+const JE_HAUPTWORT = /(?<!\p{L})(?:[Jj]e|[Pp]ro)\s+(?!(?:Seite|Sekunde|Minute|Stunde|Tag|Woche)(?!\p{L}))\p{Lu}\p{L}+/u;
+const JEDES = /(?<!\p{L})jede[nmrs]?\s+(Roulade|Schale|Teller|Portion|Förmchen|Glas|Stück|Person|Teigling|Raviolo|Liter|Scheibe|Kugel|Nocke|Schicht)/iu;
+export const SATZENDE = /(?<!(?<!\p{L})ca)[.!?;:]\s+/u; // „ca. 135 g" endet nicht mit dem Punkt
+/** „2 Riegel pro Teller": „je" oder „pro" höchstens vier Wörter hinter der Zahl, im selben Satzteil: 'pro Teller', sonst ''. */
+export const jeDahinter = (danach) => /^(?:\s+[\p{L}-]+){1,4}\s+((?:pro|je)\s+\p{Lu}\p{L}*)/u.exec(danach.replaceAll('*', ''))?.[1] ?? '';
+/** Steht in diesem Satzanfang „je Schale", „jede Kugel"? */
+export const jeHauptwort = (davor) => {
+  const satz = davor.replaceAll('*', '').split(SATZENDE).at(-1);
+  return JE_HAUPTWORT.test(satz) || JEDES.test(satz);
+};
 
 const norm = (s) => s.toLocaleLowerCase('de').replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u');
 const gross = (s) => s[0] !== s[0].toLocaleLowerCase('de');
@@ -94,8 +102,8 @@ const alsZahl = (s) => Number(s.replace(',', '.'));
 
 /** Steht die Stelle in einem Satz, dessen Angaben je Stück gelten? */
 function jeStueck(text, von) {
-  const satz = text.slice(0, von).split(/[.!?;]\s+/).at(-1);
-  if (JE_STUECK.test(satz.replace(/\*\*/g, ''))) return true;
+  if (jeHauptwort(text.slice(0, von))) return true;
+  const satz = text.slice(0, von).split(SATZENDE).at(-1);
   // „Je **40 g** Nussbutter **2 TL** …": ein Verhältnis. Mit „und" oder Komma dazwischen ist es eine Aufzählung.
   const paar = /^Je\s+\*\*[^*]+\*\*([^*]*)\*\*/.exec(text.slice(von - satz.length));
   return !!paar && satz.includes('**') && !/,|\sund\s/.test(paar[1]);
@@ -127,6 +135,8 @@ function mengenStellen(text, zutaten) {
     if (letztes === 'stufe' || letztes === 'ring') stelle.nie = true;
     if (letztes === 'je' || letztes === 'à' || letztes === 'pro') stelle.je = 'davor';
     else if (/(^|\s)(je|pro|à)(\s|$)/.test(m[1])) stelle.je ||= 'darin';
+    const dahinter = jeDahinter(m[1].slice(m[1].length - schwanz.length) + text.slice(m.index + m[0].length));
+    if (dahinter && !stelle.je) Object.assign(stelle, { je: 'dahinter', jeText: dahinter });
     // Schnittangabe: „in 10 Scheiben schneiden"
     if ((letztes === 'in' || letztes === 'zu') && /^(scheiben?|stücke?n?|würfel)$/i.test(erstes)) stelle.nie = true;
     if (stelle.nie) continue;
@@ -197,27 +207,9 @@ function gemeinsame(kandidaten) {
   return kandidaten.every((z) => grundname(z) === name) ? { name, offen: true } : null;
 }
 
-/** Einzahl oder Mehrzahl eines Zähl- oder Hauptworts passend zur Zahl. */
-function beuge(wort, n) {
-  for (const [eins, viele] of MEHRZAHL) {
-    if (n > 1 && wort === eins) return viele;
-    if (n > 0 && n <= 1 && wort === viele) return eins;
-  }
-  return wort;
-}
-
-/** „2 Zweige", „1,5 kg", „2–3 EL" */
-function menge(zahlen, einheit) {
-  const hoch = zahlen.at(-1);
-  const e = beuge(einheit || '', hoch);
-  const texte = zahlen.map((n) => mengeText(n, e));
-  if (texte.length === 1) return texte[0];
-  const [a, b] = texte.map((t) => t.split(' '));
-  return a[1] === b[1] ? `${a[0]}–${texte[1]}` : `${texte[0]}–${texte[1]}`;
-}
-
+// Gerundet wie die Zutatenzeile: „**2** Knoblauchzehen" nach der Einheit „Zehen", Gezähltes nach der Menge der Liste.
 const umgerechnet = (stelle, faktor) => stelle.zahlen
-  .map((n) => zutatMenge({ menge: n, einheit: stelle.einheit, skalierung: stelle.zutat.skalierung }, faktor));
+  .map((n) => zutatMenge({ menge: n, einheit: stelle.einheit || stelle.zutat.einheit, skalierung: stelle.zutat.skalierung, basis: stelle.zutat.menge }, faktor));
 
 /** Teilmenge ohne Zahl vor dem Hauptwort: 'Rest', 'die Hälfte', 'ein Drittel', '' – oder null. */
 function teilmenge(woerter, i, laenge) {
@@ -261,7 +253,8 @@ function istVerbraucht(z, stelle, fundeVon) {
 }
 
 /** Zutat (oder ein gemeinsamer Name, siehe `gemeinsame`) → { menge, einheit, text, fett, je? } in Satzreihenfolge. `verbraucht(zutat)` sagt, was frühere Schritte genommen haben. */
-function findeZutaten(text, zutaten, faktor, verbraucht) {
+function findeZutaten(satz, zutaten, faktor, verbraucht) {
+  const text = maskiere(satz);
   const { woerter, stellen } = mengenStellen(text, zutaten);
   const lose = stellen.filter((s) => !s.zutat && !s.nie);
   const funde = new Map();
@@ -285,7 +278,7 @@ function findeZutaten(text, zutaten, faktor, verbraucht) {
       const zahlen = stelle.je ? stelle.zahlen : umgerechnet(z.offen ? stelle : { ...stelle, zutat: z }, faktor);
       // „die Hälfte der **3 g** Salz": die fette Zahl ist das Ganze, genommen wird nur der Teil.
       const anteil = /(Hälfte|Drittel)\s+(der|des|von)\s*$/.exec(text.slice(0, stelle.von));
-      let t = menge(zahlen, stelle.einheit);
+      let t = mengeSpanne(zahlen, stelle.einheit);
       if (stelle.je === 'davor') t = `je ${t}`;
       if (stelle.je === 'dahinter') t = `${t} ${stelle.jeText}`;
       eintrag = { menge: zahlen.length === 1 ? zahlen[0] : null, einheit: stelle.einheit, text: t, fett: true, je: !!stelle.je };
@@ -293,7 +286,7 @@ function findeZutaten(text, zutaten, faktor, verbraucht) {
     } else {
       const teil = teilmenge(woerter, ab, n.laenge);
       const m = teil === null && !z.offen ? zutatMenge(z, faktor) : null;
-      eintrag = { menge: m, einheit: z.einheit || '', fett: false, text: teil ?? (m === null ? z.einheit || '' : menge([m], z.einheit)) };
+      eintrag = { menge: m, einheit: z.einheit || '', fett: false, text: teil ?? (m === null ? z.einheit || '' : mengeSpanne([m], z.einheit)) };
     }
     const alt = funde.get(z);
     // Eine im Satz genannte Menge geht vor, die Stelle im Satz bleibt die der ersten Nennung.
@@ -327,12 +320,13 @@ export function zutatenImSchritt(schritt, baustein, faktor = 1) {
 }
 
 /**
- * Der Schritttext mit umgerechneten fetten Mengen. Eine fette Gramm- oder Löffelangabe, die zu keiner
- * Zutat gehört, bleibt stehen und bekommt „(für n Portionen)" (n = `grundPortionen`).
+ * Der Text eines Schritts (Satz, Hinweis, Fertig-Zeichen) für die gewählten Portionen: fette Mengen umgerechnet, Klammern
+ * aufgelöst. Eine fette Gramm- oder Löffelangabe, die zu keiner Zutat gehört und nicht als `{…}` oder `{=…}` ausgezeichnet
+ * ist, bleibt stehen und bekommt „(für n Portionen)" (n = `grundPortionen`).
  */
 export function satzUmgerechnet(text, baustein, faktor, grundPortionen) {
-  if (faktor === 1 || !text) return text;
-  const { stellen } = mengenStellen(text, baustein?.zutaten || []);
+  if (faktor === 1 || !text) return loeseKlammern(text);
+  const { stellen } = mengenStellen(maskiere(text), baustein?.zutaten || []);
   let neu = '';
   let bis = 0;
   for (const s of stellen) {
@@ -342,7 +336,10 @@ export function satzUmgerechnet(text, baustein, faktor, grundPortionen) {
       const zahlen = umgerechnet(s, faktor);
       if (zahlen.some((n, k) => n !== s.zahlen[k])) {
         const rest = s.rest.replace(/[\p{L}-]+$/u, (w) => w.replace(/[^-]+$/, (x) => beuge(x, zahlen.at(-1))));
-        ersatz = `**${s.ca}${menge(zahlen, s.einheit)}${rest}**`;
+        ersatz = `**${s.ca}${mengeSpanne(zahlen, s.einheit)}${rest}**`;
+        // „**1** Zwiebel": Das Hauptwort hinter der fetten Zahl richtet sich mit.
+        const [ganz, luecke, wort] = (!s.einheit && !rest && /^(\s+)(\p{Lu}\p{L}+)/u.exec(text.slice(s.bis))) || [''];
+        if (ganz) { ersatz += luecke + beuge(wort, zahlen.at(-1)); s.bis += ganz.length; }
       }
     } else if (grundPortionen && MENGENEINHEITEN.includes(s.einheit.toLocaleLowerCase('de'))) {
       ersatz += ` (für ${portionenText(grundPortionen)})`;
@@ -350,5 +347,5 @@ export function satzUmgerechnet(text, baustein, faktor, grundPortionen) {
     neu += text.slice(bis, s.von) + ersatz;
     bis = s.bis;
   }
-  return neu + text.slice(bis);
+  return loeseKlammern(neu + text.slice(bis), faktor);
 }

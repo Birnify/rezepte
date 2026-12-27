@@ -1,7 +1,7 @@
 // Bereitstellen: die Teile wählen, die jetzt gekocht werden, und ihre Zutaten abhaken.
 import { woher, ersetze, verlasse } from '../kern/router.js';
 import { adresse } from '../adressen.js';
-import { esc, kurz, dauer, mengeText, zutatMenge, tagKurz, tagPlus, heute } from '../helfer.js';
+import { esc, fett, kurz, dauer, mengeText, zutatMenge, tagKurz, tagPlus, heute } from '../helfer.js';
 import { rezept, baustein, faktor, arbeitVon } from '../modell/rezepte.js';
 import { kochAuswahl, kocheTeile, merkeStartort, wartetAufAngabe } from '../modell/kochen.js';
 import { vorgang } from '../modell/vorgang.js';
@@ -9,10 +9,12 @@ import { folgeDauer, LAENGER } from '../modell/kochfolge.js';
 import { laufAngabe } from '../modell/laufend.js';
 import { erledigeWartenden, verlaengereWartenden } from '../modell/abschluss.js';
 import { abgelaufen } from '../modell/timer.js';
+import { nachsehZeilen } from '../modell/schrittangaben.js';
 import {
-  bereitHaken, setzeBereit, bereitStand, bereitZaehler, fuerWann, teileZurWahl, geraeteFuer, geraetSchluessel, portionenHinweis, schonErledigt, losText
+  bereitHaken, setzeBereit, bereitStand, bereitZaehler, fuerWann, teileZurWahl, geraeteFuer, geraetSchluessel, portionenHinweis, groessereMenge, schonErledigt, losText
 } from '../modell/bereit.js';
 import { punkt, hakenZeile, teilHakenZeile, warteZeile, timerUnter, restHtml } from '../ui/bausteine.js';
+import { warnung } from '../ui/icons.js';
 import { mitRueckgaengig } from '../ui/hinweis.js';
 import { restAngabe } from './teile/kochteile.js';
 import { schliessen, elternSeite } from './teile/schliessen.js';
@@ -41,11 +43,11 @@ function unterzeile(teil) {
   return `<small>${!geplant ? arbeit : istGewaehlt(teil) ? `${arbeit} · ${geplant}` : geplant}</small>`;
 }
 
-/** Nachsehen: das Fertig-Zeichen, „5 Min. länger" nach dem Ablauf und „Erledigt". */
-function nachsehen({ b, wartet }) {
+/** Nachsehen: das Fertig-Zeichen und die Lagerzeile, „5 Min. länger" nach dem Ablauf und „Erledigt". */
+function nachsehen(r, { b, wartet }) {
   const knopf = (aktion, inhalt) => `<button type="button" class="umriss" data-aktion="${aktion}" data-key="${esc(b.id)}">${inhalt}</button>`;
-  const zeichen = wartet.schritt?.hinweis;
-  return `${zeichen ? `<p>${esc(zeichen)}</p>` : ''}<div class="warteknoepfe">`
+  const zeichen = nachsehZeilen(r, b, wartet.schritt);
+  return `${zeichen.map((x) => `<p>${fett(x)}</p>`).join('')}<div class="warteknoepfe">`
     + `${abgelaufen(wartet.timer) ? knopf('wartetLaenger', `<span>Noch nicht fertig</span> <span>${LAENGER} Min. länger</span>`) : ''}`
     + `${knopf('wartetErledigt', wartet.fertig ? 'Erledigt' : 'Timer beenden')}</div>`;
 }
@@ -59,7 +61,7 @@ function teilZeile(r, teil) {
   if (!wartet) return teilHakenZeile({ aktion: 'teil', key: b.id, an: istGewaehlt(teil), b, unter: unterzeile(teil), fest: !!laeuft });
   return warteZeile({
     aktion: 'wartetAuf', key: b.id, b, unter: wartetUnter(r, b), zeit: abgelaufen(wartet.timer) ? wartet.timer.id : null,
-    offen: istOffen(teil), inhalt: nachsehen(teil)
+    offen: istOffen(teil), inhalt: nachsehen(r, teil)
   });
 }
 
@@ -77,10 +79,16 @@ function dauerZeile(r, bausteine, lauf) {
   return `<p class="folgedauer"><b>${wie} ${dauer(rest.minuten)}</b><span>${restAngabe(rest).fertig}</span></p>`;
 }
 
-/** Läuft es schon, steht das zuerst; dann, was für die Timer der gewählten und wartenden Teile gilt. */
-function oben(teile, bausteine, lauf) {
+function mengenZeile(r) {
+  const [satz, ...weitere] = groessereMenge(r);
+  return satz ? `<div class="tonhinweis">${warnung}<div><p><b>Größere Menge:</b> ${satz}</p>${weitere.map((x) => `<p>${x}</p>`).join('')}</div></div>` : '';
+}
+
+/** Läuft es schon, steht das zuerst; dann, was für die Timer der gewählten und wartenden Teile und für größere Mengen gilt. */
+function oben(r, teile, bausteine, lauf) {
   const mitTimer = teile.some((t) => t.wartet) || bausteine.some((b) => b.schritte.some((s) => s.timer));
-  return lauf || mitTimer ? `<div class="bereitoben">${lauf ? laufKarte(lauf) : ''}${mitTimer ? tonhinweis() : ''}</div>` : '';
+  const inhalt = `${lauf ? laufKarte(lauf) : ''}${mitTimer ? tonhinweis() : ''}${bausteine.length ? mengenZeile(r) : ''}`;
+  return inhalt && `<div class="bereitoben">${inhalt}</div>`;
 }
 
 function teileWahl(r, teile, bausteine, lauf) {
@@ -183,7 +191,7 @@ export const bereit = {
     const teile = nichts ? [] : alle;
     const lauf = laufAngabe(r);
     const bausteine = teile.filter(istGewaehlt).map((t) => t.b);
-    const inhalt = nichts ? `${nichtsZuTun(r, auswahl.naechster)}${schonFertig(r)}` : oben(teile, bausteine, lauf) + teileWahl(r, teile, bausteine, lauf) + zutatenTeil(r, bausteine);
+    const inhalt = nichts ? `${nichtsZuTun(r, auswahl.naechster)}${schonFertig(r)}` : oben(r, teile, bausteine, lauf) + teileWahl(r, teile, bausteine, lauf) + zutatenTeil(r, bausteine);
     return {
       html: `${kopf(r, nichts ? null : fuerWann(r, auswahl), bausteine, eltern)}
       <div class="seite eng bereitseite${nichts ? '' : ' zweispaltig'}">${inhalt}</div>`,

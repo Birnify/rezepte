@@ -2,14 +2,17 @@
 // Aufruf: node werkzeug/bauen.mjs   (Basis-URL über SEITE_URL änderbar)
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { WURZEL, pruefe, melde } from './pruefen.mjs';
+import { WURZEL, pruefeAlles, melde } from './pruefen.mjs';
+import { ohneKlammern } from './klammern.mjs';
 import { schreibeFassung } from './fassung.mjs';
 
 const SEITE_URL = (process.env.SEITE_URL || 'https://birnify.github.io/rezepte/').replace(/\/*$/, '/');
 
 const html = (text) => String(text)
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const ohneMarken = (text) => text.replaceAll('**', '');
+const { timerBis } = await import('../app/js/modell/schrittangaben.js');
+
+const ohneMarken = (text) => ohneKlammern(text).replaceAll('**', '');
 const zahl = (n) => String(n).replace('.', ',');
 const zutatZeile = (z) => [z.menge === null ? null : zahl(z.menge), z.menge === null ? null : z.einheit, z.name]
   .filter(Boolean).join(' ');
@@ -81,7 +84,7 @@ ${schritte.map((s) => `<li>${html(s)}</li>`).join('\n')}
 `;
 }
 
-const ergebnis = pruefe();
+const ergebnis = pruefeAlles();
 melde(ergebnis);
 if (ergebnis.fehler.length) {
   console.error('Bau abgebrochen.');
@@ -102,9 +105,11 @@ for (const ordner of ['app', 'bilder']) {
 const aktive = ergebnis.rezepte.filter((r) => r.status === 'aktiv');
 /** Zu jedem Foto seine mittlere Farbe; sie sagt der App auch, dass es ein Vorschaubild gibt. */
 const mitFarbe = (x) => (ergebnis.bildfarben[x.bild] ? { ...x, bildfarbe: ergebnis.bildfarben[x.bild] } : x);
+/** `timerBis`: das obere Ende einer Zeitspanne im Satz, auf deren unteres der Timer gestellt ist. */
+const mitSpanne = (s) => { const bis = timerBis(s); return bis ? { ...s, timerBis: bis } : s; };
 writeFileSync(join(dist, 'daten.json'), JSON.stringify({
   stand: new Date().toISOString(),
-  rezepte: aktive.map((r) => ({ ...mitFarbe(r), bausteine: r.bausteine.map(mitFarbe) })),
+  rezepte: aktive.map((r) => ({ ...mitFarbe(r), bausteine: r.bausteine.map((b) => ({ ...mitFarbe(b), schritte: b.schritte.map(mitSpanne) })) })),
   vorrat: ergebnis.vorrat,
   schrittnummern: ergebnis.schrittnummern,
 }));

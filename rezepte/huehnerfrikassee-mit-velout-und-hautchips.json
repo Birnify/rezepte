@@ -8,6 +8,7 @@
     "vorbereitbar"
   ],
   "portionen": 2,
+  "ansatz": 3,
   "zeiten": {
     "arbeit": 100,
     "gesamt": 240,
@@ -39,13 +40,14 @@
     {
       "id": "fond",
       "name": "Geflügelfond",
+      "kuerzel": "Ge",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "Fond kalt stellen"
+        "hinweis": "Fond abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -150,7 +152,7 @@
         },
         {
           "id": "s05",
-          "text": "Bürzel und grobes Fett wegschneiden, Karkasse in 3–4 Stücke hacken.",
+          "text": "Bürzel und grobes Fett wegschneiden, Karkasse in {=3–4} Stücke hacken.",
           "timer": null,
           "waehrend": null
         },
@@ -163,7 +165,7 @@
         },
         {
           "id": "s07",
-          "text": "Alle Flügel an den Gelenken teilen, Knochen leicht anbrechen, Haut dranlassen.",
+          "text": "Alle Flügel, auch die **500 g** Hähnchenflügel, an den Gelenken teilen, Knochen leicht anbrechen, Haut dranlassen.",
           "timer": null,
           "waehrend": null
         },
@@ -177,7 +179,8 @@
           "id": "s09",
           "text": "Mit **1,8 l** kaltem Wasser bedecken, höchstens bis zur Zwei-Drittel-Markierung.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Doppelter Ansatz: in 2 Durchgängen kochen."
         },
         {
           "id": "s10",
@@ -194,7 +197,7 @@
         },
         {
           "id": "s12",
-          "text": "Zwiebel, Frühlingszwiebeln, Sellerie und Lorbeerblatt dazugeben.",
+          "text": "Zwiebel, Frühlingszwiebeln, Knollensellerie und Lorbeerblatt dazugeben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht mehr Sellerie nehmen"
@@ -210,7 +213,8 @@
           "text": "Deckel schließen, auf **Ring 2** bringen und **50 Minuten** auf **Stufe 5** halten.",
           "timer": 50,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Hitze so regeln, dass der Ring stehen bleibt."
         },
         {
           "id": "s15",
@@ -218,7 +222,8 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Nicht schnell ablassen: wird sonst trüb"
+          "hinweis": "Nicht schnell ablassen: wird sonst trüb",
+          "fertig": "der Druckanzeiger ganz abgesunken ist"
         },
         {
           "id": "s16",
@@ -238,7 +243,7 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn das Fett als klare Schicht oben steht"
+          "fertig": "das Fett als klare Schicht oben steht"
         },
         {
           "id": "s19",
@@ -248,14 +253,14 @@
         },
         {
           "id": "s20",
-          "text": "Fond in etwa **20 Minuten** auf ca. **600 ml** einkochen.",
+          "text": "Fond in etwa **20 Minuten** auf ca. **{600} ml** einkochen.",
           "timer": 20,
           "frei": false,
           "waehrend": null
         },
         {
           "id": "s21",
-          "text": "Restliche Fettaugen abschöpfen und leicht salzen.",
+          "text": "Restliche Fettaugen abschöpfen und mit wenig Salz würzen.",
           "timer": null,
           "waehrend": null
         }
@@ -264,7 +269,8 @@
     {
       "id": "huhn",
       "name": "Pochiertes Huhn",
-      "farbe": "#F2C230",
+      "kuerzel": "Ph",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -295,19 +301,21 @@
           "timer": 25,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Nach 10 Minuten kommt eine Brust dazu"
+          "hinweis": "Nach 10 Minuten kommt eine Brust dazu",
+          "fertig": "das Keulenfleisch zart ist und im Kern 75 °C hat"
         },
         {
           "id": "s03",
-          "text": "Nach **10 Minuten** eine Brust dazugeben und bis **65 °C** Kern pochieren.",
+          "text": "Nach **10 Minuten** je Hähnchen eine Brust dazugeben und bis **65 °C** Kern pochieren.",
           "timer": 10,
           "frei": false,
           "waehrend": "huhn/s02",
-          "hinweis": "Brust braucht ca. 12–15 Minuten"
+          "hinweis": "Braucht ca. 12–15 Minuten. Ab 3 Portionen beide Brüste je Hähnchen.",
+          "fertig": "die Brust im Kern 65 °C hat"
         },
         {
           "id": "s04",
-          "text": "Fleisch in eine Schüssel geben und **3–4 EL** Fond darübergeben.",
+          "text": "Fleisch in eine Schüssel geben und **{3–4} EL** Fond darübergeben.",
           "timer": null,
           "waehrend": null
         },
@@ -329,7 +337,8 @@
     {
       "id": "reis",
       "name": "Basmatireis",
-      "farbe": "#E07B2E",
+      "kuerzel": "Ba",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -354,20 +363,22 @@
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Körner gar sind und kein Wasser mehr steht"
+          "fertig": "die Körner gar sind und kein Wasser mehr steht"
         },
         {
           "id": "s02",
           "text": "Danach ca. **5 Minuten** zugedeckt ruhen lassen.",
           "timer": 5,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Deckel bis zum Anrichten geschlossen lassen."
         }
       ]
     },
     {
       "id": "hautchips",
       "name": "Hautchips",
+      "kuerzel": "Ha",
       "farbe": "#177E7E",
       "bild": null,
       "vorab": {
@@ -395,14 +406,17 @@
         {
           "id": "s01",
           "text": "Ofen auf **190 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 190, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
           "text": "Keulenhaut flach auf Backpapier legen, mit zweitem Papier und Blech beschweren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "hautchips/s01"
         },
         {
           "id": "s03",
@@ -410,11 +424,12 @@
           "timer": 18,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Goldbraun und knusprig"
+          "fertig": "die Haut goldbraun und knusprig ist",
+          "geraet": { "name": "ofen", "grad": 190, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s04",
-          "text": "Auf Küchenpapier abtropfen lassen und leicht salzen.",
+          "text": "Auf Küchenpapier abtropfen lassen und mit etwas Salz bestreuen.",
           "timer": null,
           "waehrend": null
         }
@@ -423,6 +438,7 @@
     {
       "id": "garnitur",
       "name": "Pilze und Schalotten",
+      "kuerzel": "Ps",
       "farbe": "#6E7480",
       "bild": null,
       "vorab": {
@@ -471,7 +487,7 @@
         },
         {
           "id": "s02",
-          "text": "Schalotten mit **10 g** Butter, **0,5 TL** Zucker und **3 EL** Fond ansetzen.",
+          "text": "Schalotten mit **10 g** Butter, **0,5 TL** Zucker und **{3} EL** Fond ansetzen.",
           "timer": null,
           "waehrend": null
         },
@@ -481,7 +497,7 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Messer sticht leicht ein"
+          "fertig": "ein Messer leicht hineingleitet"
         },
         {
           "id": "s04",
@@ -500,6 +516,7 @@
     {
       "id": "sauce",
       "name": "Velouté",
+      "kuerzel": "Ve",
       "farbe": "#6B4FA3",
       "bild": null,
       "vorab": {
@@ -552,11 +569,11 @@
           "name": "Sahne"
         },
         {
-          "menge": 1,
-          "einheit": null,
+          "menge": 18,
+          "einheit": "g",
           "name": "Eigelb",
           "vorrat": true,
-          "skalierung": "ganz"
+          "vorbereitung": "1 Eigelb Größe M wiegt ca. 18 g"
         },
         {
           "menge": 20,
@@ -611,7 +628,7 @@
         },
         {
           "id": "s05",
-          "text": "Nach und nach **500 ml** heißen Pochierfond einrühren.",
+          "text": "Nach und nach **{500} ml** heißen Pochierfond einrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -624,9 +641,10 @@
         },
         {
           "id": "s07",
-          "text": "Sahne bis auf **2 EL** zugeben.",
+          "text": "Sahne bis auf **{2} EL** zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Rest Sahne für das Eigelb aufheben."
         },
         {
           "id": "s08",
@@ -683,6 +701,7 @@
     {
       "id": "anrichten",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {

@@ -20,7 +20,7 @@ const um = (m) => T + m * 60000;
 const TAG = 24 * 60;
 const teil = (id, schritte) => ({ id, name: id.toUpperCase(), arbeit: 10, zutaten: [], schritte: mitIds(schritte).map((s, i) => ({ text: `${id}${i + 1}`, waehrend: null, ...s })) });
 const gericht = (id) => ({ id, titel: id, portionen: 2, bausteine: [
-  teil('oel', [{}, { timer: 30, frei: true, hinweis: 'Fertig, wenn es klar ist.' }]),
+  teil('oel', [{}, { timer: 30, frei: true, fertig: 'es klar ist' }]),
   teil('teig', [{ timer: 45, frei: true }, {}]), teil('teller', [{}, {}])
 ] });
 const [eins, zwei] = ['eins', 'zwei'].map(gericht);
@@ -131,7 +131,7 @@ test('Blatt: Knöpfe je Timer; „Erledigt" ist nach dem Ablauf die Hauptaktion'
   neu();
   oelWartet();
   const vor = laeuftGerade(um(1)).timer[0];
-  assert.deepEqual([knoepfe(vor), vor.zeichen], [['erledigt', 'zumTeil'], 'Fertig, wenn es klar ist.']);
+  assert.deepEqual([knoepfe(vor), vor.zeichen], [['erledigt', 'zumTeil'], ['**Fertig, wenn** es klar ist.']]);
   const nach = laeuftGerade(um(31)).timer[0];
   assert.deepEqual([knoepfe(nach), nach.knoepfe[1].haupt], [['laenger', 'erledigt'], true]);
   koche(zwei, [zwei.bausteine[1]], 1);

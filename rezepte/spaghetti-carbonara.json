@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 20,
-    "gesamt": 25,
-    "amTag": 25
+    "gesamt": 30,
+    "amTag": 30
   },
   "bild": "bilder/spaghetti-carbonara.jpg",
   "quelle": "https://www.foodundco.de/original-italienische-spaghetti-carbonara/",
@@ -26,6 +26,7 @@
     {
       "id": "carbonara",
       "name": "Carbonara",
+      "kuerzel": "Ca",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -88,39 +89,43 @@
           "einheit": "ml",
           "name": "Nudelwasser",
           "vorrat": true,
-          "vorbereitung": "100–200 ml, aus dem Topf"
+          "vorbereitung": "aus dem Topf, bei Bedarf bis zur doppelten Menge"
         }
       ],
       "schritte": [
         {
           "id": "s01",
           "text": "Reichlich Wasser auf **Stufe 9** aufkochen und salzen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s02",
-          "text": "Die Spaghetti nach Packungsangabe al dente kochen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s03",
-          "text": "Sobald die Nudeln drin sind, Guanciale auf **Stufe 5** in der Pfanne braten.",
-          "timer": null,
+          "timer": 10,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "teils goldbraun, nicht ganz knusprig"
+          "fertig": "das Wasser sprudelnd kocht"
         },
         {
           "id": "s04",
           "text": "Eigelb, Eier, Pecorino und etwas Pfeffer in einer Schüssel verrühren.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "carbonara/s01",
           "hinweis": "sparsam, wenn am Teller nachgewürzt wird"
         },
         {
+          "id": "s02",
+          "text": "Die Spaghetti nach Packungsangabe al dente kochen, ca. **9 Minuten**.",
+          "timer": 9,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "sie weich sind, innen aber noch leichten Biss haben"
+        },
+        {
+          "id": "s03",
+          "text": "Sobald die Nudeln drin sind, Guanciale auf **Stufe 5** in der Pfanne braten.",
+          "timer": null,
+          "waehrend": "carbonara/s02",
+          "fertig": "der Guanciale teils goldbraun, aber nicht ganz knusprig ist"
+        },
+        {
           "id": "s05",
-          "text": "Spaghetti mit der Zange sofort zum Speck in die Pfanne heben, das Nudelwasser aufbewahren.",
+          "text": "Spaghetti mit der Zange sofort zum Guanciale in die Pfanne heben, das Nudelwasser aufbewahren.",
           "timer": null,
           "waehrend": null
         },
@@ -129,7 +134,8 @@
           "text": "Herd aus, sofort Ei-Pecorino-Mischung zugeben und zügig mit **100–200 ml** Nudelwasser rühren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "cremig, haftet an den Spaghetti"
+          "hinweis": "Nicht mehr erhitzen, sonst stockt das Ei.",
+          "fertig": "die Sauce cremig ist und an den Spaghetti haftet"
         },
         {
           "id": "s07",

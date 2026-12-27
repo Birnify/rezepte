@@ -10,7 +10,7 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 30,
-    "gesamt": 40,
+    "gesamt": 35,
     "amTag": 5
   },
   "bild": "bilder/gruener-salat-mit-hausdressing-sterne.jpg",
@@ -42,6 +42,7 @@
     {
       "id": "dressing",
       "name": "Hausdressing",
+      "kuerzel": "Ha",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -151,7 +152,7 @@
           "text": "**20–30 Sekunden** mixen, dabei langsam hochziehen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Hell, cremig, überzieht den Löffel dünn"
+          "fertig": "das Dressing hell und cremig ist und den Löffel dünn überzieht"
         },
         {
           "id": "s06",
@@ -171,7 +172,8 @@
     {
       "id": "salat",
       "name": "Blattsalat",
-      "farbe": "#F2C230",
+      "kuerzel": "Bl",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 1,
@@ -220,7 +222,7 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn sich der Sand am Boden abgesetzt hat"
+          "fertig": "sich der Sand am Boden abgesetzt hat"
         },
         {
           "id": "s05",
@@ -231,7 +233,7 @@
         },
         {
           "id": "s06",
-          "text": "In 2 Portionen ins Küchentuch schlagen und kräftig ausschwenken.",
+          "text": "Portionsweise ins Küchentuch schlagen und kräftig ausschwenken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Oder in die Salatschleuder"
@@ -247,6 +249,7 @@
     {
       "id": "anrichten",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -286,7 +289,7 @@
         },
         {
           "id": "s02",
-          "text": "**40 ml** Dressing am Schüsselrand angießen, nicht auf die Blätter.",
+          "text": "**{40} ml** Dressing am Schüsselrand angießen, nicht auf die Blätter.",
           "timer": null,
           "waehrend": null
         },
@@ -295,17 +298,17 @@
           "text": "Mit den Händen von unten locker durchheben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Dünn glänzend, keine Pfütze"
+          "fertig": "die Blätter dünn glänzen, ohne Pfütze in der Schüssel"
         },
         {
           "id": "s04",
-          "text": "Schnittlauch und Fleur de Sel aufstreuen, sofort servieren.",
+          "text": "Schnittlauch und Fleur de Sel aufstreuen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s05",
-          "text": "Locker und hoch mittig auf kalte Teller setzen, Herzblätter oben.",
+          "text": "Locker und hoch mittig auf kalte Teller setzen, Herzblätter oben, sofort servieren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht andrücken"

@@ -10,7 +10,7 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 60,
-    "gesamt": 135,
+    "gesamt": 200,
     "amTag": 15
   },
   "bild": "bilder/rote-bete-salzkruste.jpg",
@@ -38,13 +38,14 @@
     {
       "id": "salzbete",
       "name": "Bete in Salzkruste",
+      "kuerzel": "Bs",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": null
+        "hinweis": "abkühlen lassen, binnen 2 Std. abgedeckt kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -73,7 +74,8 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Ofen die Temperatur erreicht hat."
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
@@ -93,7 +95,8 @@
           "timer": 75,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Kern 92–95 °C hat (Fühler durch die Kruste)."
+          "fertig": "der Kern 92–95 °C hat (Fühler durch die Kruste)",
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s05",
@@ -101,11 +104,11 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn man die Bete gut anfassen kann und sich die Schale löst."
+          "fertig": "man die Bete gut anfassen kann und sich die Schale löst"
         },
         {
           "id": "s06",
-          "text": "Salz abbürsten, Bete schälen und in dicke Segmente schneiden.",
+          "text": "Kruste abbürsten, Bete schälen und in dicke Segmente schneiden.",
           "timer": null,
           "waehrend": null
         }
@@ -115,7 +118,8 @@
     {
       "id": "espuma",
       "name": "Meerrettich-Espuma",
-      "farbe": "#F2C230",
+      "kuerzel": "Me",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 1,
@@ -196,11 +200,11 @@
           "timer": 30,
           "frei": true,
           "waehrend": "salzbete/s04",
-          "hinweis": "Fertig, wenn die Sahne durch und durch kalt ist."
+          "fertig": "die Sahne durch und durch kalt ist"
         },
         {
           "id": "s05",
-          "text": "Die kalte Meerrettichsahne mit Frischkäse, Crème fraîche, Zitronensaft und **1 g** Salz glatt rühren.",
+          "text": "Die kalte Meerrettichsahne mit Doppelrahm-Frischkäse, Crème fraîche, Zitronensaft und **1 g** Salz glatt rühren.",
           "timer": null,
           "waehrend": null
         },
@@ -209,7 +213,7 @@
           "text": "Durch ein feines Sieb in den Siphon füllen, eine Sahnekapsel aufschrauben und kräftig schütteln.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Ein 0,5-l-Siphon fasst 3 Portionen. Ab 4: zweite Füllung mit einer zweiten Kapsel."
+          "hinweis": "Ein 0,5-l-Siphon fasst 3 Portionen. Ab 4 Portionen: zweite Füllung mit zweiter Kapsel."
         },
         {
           "id": "s07",
@@ -217,7 +221,8 @@
           "timer": 120,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn er überall eiskalt ist. Ein zweiter Durchgang kühlt wieder 2 Stunden."
+          "hinweis": "Ein zweiter Durchgang kühlt wieder 2 Stunden.",
+          "fertig": "der Siphon überall eiskalt ist"
         }
       ],
       "arbeit": 15
@@ -225,13 +230,14 @@
     {
       "id": "eingelegt",
       "name": "Eingelegte Bete",
-      "farbe": "#E07B2E",
+      "kuerzel": "Eb",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": null
+        "hinweis": "im Sud abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -284,7 +290,7 @@
           "timer": 60,
           "frei": true,
           "waehrend": "salzbete/s04",
-          "hinweis": "Fertig, wenn die Scheiben biegsam sind, süß-sauer schmecken und noch Biss haben."
+          "fertig": "die Scheiben biegsam sind, süß-sauer schmecken und noch Biss haben"
         }
       ],
       "arbeit": 5
@@ -292,6 +298,7 @@
     {
       "id": "dilloel",
       "name": "Dillöl",
+      "kuerzel": "Di",
       "farbe": "#177E7E",
       "bild": null,
       "vorab": {
@@ -322,7 +329,7 @@
           "timer": 5,
           "frei": true,
           "waehrend": "salzbete/s04",
-          "hinweis": "Fertig, wenn das Wasser kocht."
+          "fertig": "das Wasser kocht"
         },
         {
           "id": "s01",
@@ -349,7 +356,7 @@
           "timer": 30,
           "frei": true,
           "waehrend": "salzbete/s04",
-          "hinweis": "Fertig, wenn kaum noch Öl aus dem Tuch nachtropft."
+          "fertig": "kaum noch Öl aus dem Tuch nachtropft"
         }
       ],
       "arbeit": 10
@@ -357,13 +364,14 @@
     {
       "id": "lack",
       "name": "Lack",
+      "kuerzel": "La",
       "farbe": "#6B4FA3",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": null
+        "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -382,11 +390,12 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Rote-Bete-Saft und Balsamico auf **Stufe 6** in ca. **15 Minuten** auf ca. **40 ml** sirupartig einkochen.",
+          "text": "Rote-Bete-Saft und Balsamico auf **Stufe 6** in ca. **15 Minuten** auf ca. **{40} ml** sirupartig einkochen.",
           "timer": 15,
           "frei": false,
           "waehrend": "salzbete/s04",
-          "hinweis": "Gegen Ende auf Stufe 3 gehen, der Lack brennt schnell an"
+          "hinweis": "Gegen Ende auf Stufe 3 gehen, der Lack brennt schnell an",
+          "fertig": "der Lack den Löffelrücken glänzend überzieht"
         }
       ],
       "arbeit": 5
@@ -394,6 +403,7 @@
     {
       "id": "crunch",
       "name": "Pumpernickel-Crunch",
+      "kuerzel": "Pc",
       "farbe": "#6E7480",
       "bild": null,
       "vorab": {
@@ -429,7 +439,8 @@
           "text": "In der Butter **8 Minuten** auf **Stufe 5** knusprig rösten und auf Küchenpapier auskühlen lassen.",
           "timer": 8,
           "frei": false,
-          "waehrend": "salzbete/s04"
+          "waehrend": "salzbete/s04",
+          "fertig": "die Brösel knusprig sind und nussig duften"
         }
       ],
       "arbeit": 5
@@ -437,6 +448,7 @@
     {
       "id": "anrichten",
       "name": "Glasieren und Anrichten",
+      "kuerzel": "Ga",
       "farbe": "#111111",
       "bild": null,
       "vorab": {

@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 15,
-    "gesamt": 60,
-    "amTag": 60
+    "gesamt": 45,
+    "amTag": 45
   },
   "bild": "bilder/quetschkartoffeln-aus-dem-ofen.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/2304051367676997/Quetschkartoffeln-vom-Backblech-Crushed-Potatoes.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
@@ -30,6 +30,7 @@
     {
       "id": "kartoffeln",
       "name": "Quetschkartoffeln",
+      "kuerzel": "Qu",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -100,13 +101,15 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Je nach Größe"
+          "hinweis": "Dauer je nach Größe",
+          "fertig": "ein Messer mit leichtem Widerstand hineingleitet"
         },
         {
           "id": "s03",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
-          "waehrend": "kartoffeln/s02"
+          "waehrend": "kartoffeln/s02",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s04",
@@ -135,17 +138,18 @@
         },
         {
           "id": "s08",
-          "text": "Nach Belieben Thymian- oder Rosmarinzweige darauflegen.",
+          "text": "Nach Belieben Thymian oder Rosmarin in Zweigen darauflegen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s09",
-          "text": "Auf der zweiten Schiene von oben **20–25 Minuten** backen.",
+          "text": "Auf der zweiten Schiene von oben **20–25 Minuten** bei **200 °C** backen.",
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "200 °C Ober-/Unterhitze"
+          "fertig": "die Kartoffeln goldbraun und an den Rändern knusprig sind",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         }
       ]
     }

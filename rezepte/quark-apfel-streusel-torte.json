@@ -6,10 +6,11 @@
   "kategorie": "Backen",
   "merkmale": [],
   "portionen": 1,
+  "ansatz": 1,
   "zeiten": {
     "arbeit": 45,
-    "gesamt": 150,
-    "amTag": 150
+    "gesamt": 125,
+    "amTag": 125
   },
   "bild": "bilder/quark-apfel-streusel-torte.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/1961291319015581/Omas-Quark-Apfel-Streusel-Torte.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
@@ -30,6 +31,7 @@
     {
       "id": "streusel",
       "name": "Streuselboden",
+      "kuerzel": "St",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -86,7 +88,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Backofen auf **180 °C** Ober-/Unterhitze vorheizen und die Springform fetten.",
+          "text": "Die Springform mit Butter fetten.",
           "timer": null,
           "waehrend": null
         },
@@ -108,7 +110,8 @@
     {
       "id": "fuellung",
       "name": "Quarkfüllung",
-      "farbe": "#F2C230",
+      "kuerzel": "Qu",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -167,7 +170,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Sahne, Quark, Zucker, Eier, Stärke, Vanillezucker und Zitronensaft glatt verrühren.",
+          "text": "Sahne, Magerquark, Zucker, Eier, Speisestärke, Vanillezucker und Zitronensaft glatt verrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -182,6 +185,7 @@
     {
       "id": "backen",
       "name": "Äpfel und Backen",
+      "kuerzel": "Äb",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -207,16 +211,25 @@
       ],
       "schritte": [
         {
+          "id": "s05",
+          "text": "Backofen auf **180 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
+        },
+        {
           "id": "s01",
           "text": "Äpfel schälen und in Spalten schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "backen/s05"
         },
         {
           "id": "s02",
           "text": "Die Spalten auf der Quarkmasse verteilen und die restlichen Streusel darüberstreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "backen/s05"
         },
         {
           "id": "s03",
@@ -224,7 +237,8 @@
           "timer": 50,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Streusel goldbraun sind und die Mitte kaum wackelt"
+          "fertig": "die Streusel goldbraun sind und die Mitte kaum wackelt",
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s04",
@@ -232,7 +246,7 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Form nur noch lauwarm ist"
+          "fertig": "die Form nur noch lauwarm ist"
         }
       ]
     }

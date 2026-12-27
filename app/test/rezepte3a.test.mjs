@@ -53,8 +53,8 @@ for (const ids of [['jus', 'keulen'], ['poekeln', 'jus', 'keulen', 'anrichten']]
   });
 }
 
-test('Gans: Jus und Keulen dauern 286 Minuten, Keulen allein laufen durch', () => {
-  assert.equal(folge(GANS, ['jus', 'keulen']).minuten, 286);
+test('Gans: Jus und Keulen dauern 291 Minuten, Keulen allein laufen durch', () => {
+  assert.equal(folge(GANS, ['jus', 'keulen']).minuten, 291);
   assert.deepEqual(folge(GANS, ['keulen']).namen, teil(GANS, 'keulen').schritte.map((s) => `keulen/${s.id}`));
 });
 

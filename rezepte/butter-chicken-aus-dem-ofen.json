@@ -11,7 +11,7 @@
   "zeiten": {
     "arbeit": 40,
     "gesamt": 120,
-    "amTag": 45
+    "amTag": 90
   },
   "bild": "bilder/butter-chicken-aus-dem-ofen.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/2766911428603391/Indisches-Butter-Chicken-aus-dem-Ofen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
@@ -29,6 +29,7 @@
     {
       "id": "marinade",
       "name": "Mariniertes Hähnchen",
+      "kuerzel": "Mh",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -68,7 +69,7 @@
           "menge": 150,
           "einheit": "g",
           "name": "Joghurt",
-          "vorbereitung": "1 Becher"
+          "vorbereitung": "1 kleiner Becher hat ca. 150 g"
         },
         {
           "menge": 1,
@@ -102,30 +103,31 @@
         },
         {
           "id": "s02",
-          "text": "Mit Joghurt, Limettensaft, Salz und Gewürzen zur Marinade rühren.",
+          "text": "Mit Joghurt, Limettensaft, Salz, Paprikapulver, Cayennepfeffer und Garam Masala zur Marinade rühren.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Hähnchenstücke mit der Marinade mischen.",
+          "text": "Hähnchenbrust in Stücken mit der Marinade mischen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "Mindestens **1 Stunde** durchziehen lassen.",
+          "text": "Mindestens **1 Stunde** im Kühlschrank durchziehen lassen.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Besser über Nacht im Kühlschrank"
+          "hinweis": "Besser über Nacht."
         }
       ]
     },
     {
       "id": "sauce",
       "name": "Butter-Sauce",
-      "farbe": "#F2C230",
+      "kuerzel": "Bs",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -237,6 +239,7 @@
     {
       "id": "anrichten",
       "name": "Ofen und Anrichten",
+      "kuerzel": "Oa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -264,16 +267,20 @@
         {
           "id": "s01",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
-          "text": "Fleisch in einer Auflaufform **25 Minuten** garen.",
+          "text": "Fleisch samt Marinade in einer Auflaufform **25 Minuten** garen.",
           "timer": 25,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Ziel: 65 °C Kerntemperatur"
+          "fertig": "das Fleisch im Kern 65 °C hat",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s03",

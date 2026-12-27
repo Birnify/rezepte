@@ -47,6 +47,9 @@ export function rueckText(rid, merke) {
 export const umgerechnetZeile = (r, klasse) => (faktor(r) === 1 ? ''
   : `<p class="${klasse}">Mengen für ${portionenText(portionen(r))} umgerechnet</p>`);
 
+/** „70 °C" bricht nie auseinander. */
+export const gradFest = (html) => html.replace(/(\d) °C/g, '$1&nbsp;°C');
+
 /** Die Uhrzeit in einem fertigen HTML-Text läuft bis zum Zeitpunkt `bis` weiter; ohne `bis` bleibt der Text. */
 export const mitUhr = (html, bis) => (bis == null ? html : html.replace(/\d+(:\d\d)+/, `<span data-bis="${bis}">$&</span>`));
 

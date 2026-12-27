@@ -40,6 +40,7 @@
     {
       "id": "vinaigrette",
       "name": "Vinaigrette",
+      "kuerzel": "Vi",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -132,7 +133,8 @@
           "text": "Neutrales Öl mit dem Stabmixer auf höchster Stufe dünn einlaufen lassen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "ca. 20 Sek., bis hell und cremig"
+          "hinweis": "Dauert ca. 20 Sekunden.",
+          "fertig": "die Vinaigrette hell und cremig ist"
         },
         {
           "id": "s04",

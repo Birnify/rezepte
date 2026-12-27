@@ -41,6 +41,7 @@
     {
       "id": "mousse",
       "name": "Schokoladenmousse",
+      "kuerzel": "Sc",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -71,11 +72,10 @@
           "vorbereitung": "65–70 % Kakao, fein gehackt"
         },
         {
-          "menge": 2,
-          "einheit": null,
+          "menge": 36,
+          "einheit": "g",
           "name": "Eigelb",
-          "vorbereitung": "Größe M, ca. 36 g",
-          "skalierung": "ganz",
+          "vorbereitung": "1 Eigelb Größe M wiegt ca. 18 g",
           "vorrat": true
         },
         {
@@ -103,7 +103,7 @@
           "text": "**180 g** kalte Sahne halbsteif schlagen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "weiche, umkippende, glänzende Spitzen"
+          "fertig": "die Spitzen weich umkippen und glänzen"
         },
         {
           "id": "s02",
@@ -113,7 +113,7 @@
         },
         {
           "id": "s03",
-          "text": "Wasser **3 cm** hoch auf **Stufe 9** aufkochen, auf **Stufe 3** schalten.",
+          "text": "Ein Wasserbad **3 cm** hoch auf **Stufe 9** aufkochen, auf **Stufe 3** schalten.",
           "timer": null,
           "waehrend": null
         },
@@ -145,18 +145,20 @@
         },
         {
           "id": "s08",
-          "text": "**3–4 Minuten** darüber aufschlagen, bis **78 °C** und dickschaumig.",
-          "timer": 3,
-          "frei": false,
-          "waehrend": null
-        },
-        {
-          "id": "s09",
-          "text": "Vom Wasserbad nehmen, **3–4 Minuten** mit dem Handrührer kalt schlagen: hell, dick, fällt im Band, ca. **28–30 °C**.",
+          "text": "Eigelbmasse **3–4 Minuten** darüber aufschlagen.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "höchste Geschwindigkeit"
+          "fertig": "sie 78 °C hat und dickschaumig ist"
+        },
+        {
+          "id": "s09",
+          "text": "Vom Wasserbad nehmen und **3–4 Minuten** mit dem Handrührer kalt schlagen.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "höchste Geschwindigkeit",
+          "fertig": "die Masse hell und dick ist, im Band fällt und ca. 28–30 °C hat"
         },
         {
           "id": "s10",
@@ -179,7 +181,7 @@
         },
         {
           "id": "s13",
-          "text": "Die restliche kalte Sahne (**135 g**) einmal kurz durchrühren.",
+          "text": "Die übrigen **135 g** kalte Sahne einmal kurz durchrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -207,13 +209,14 @@
           "timer": 360,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Mousse fest ist und beim Rütteln nicht wabbelt"
+          "fertig": "die Mousse fest ist und beim Rütteln nicht wabbelt"
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {

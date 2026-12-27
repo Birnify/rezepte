@@ -27,6 +27,7 @@
     {
       "id": "teig",
       "name": "Teig",
+      "kuerzel": "Te",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -83,16 +84,19 @@
         },
         {
           "id": "s03",
-          "text": "Abgedeckt ruhen lassen, bis Sauce und Füllung fertig sind.",
-          "timer": null,
-          "waehrend": null
+          "text": "Abgedeckt mindestens **30 Minuten** ruhen lassen, bis Sauce und Füllung fertig sind.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Er lässt sich danach viel dünner ausrollen."
         }
       ]
     },
     {
       "id": "tomatensauce",
       "name": "Tomatensauce",
-      "farbe": "#F2C230",
+      "kuerzel": "To",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -178,7 +182,7 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Sauce leicht eingedickt ist"
+          "fertig": "die Sauce leicht eingedickt ist"
         },
         {
           "id": "s06",
@@ -198,7 +202,8 @@
     {
       "id": "fuellung",
       "name": "Fleischfüllung",
-      "farbe": "#E07B2E",
+      "kuerzel": "Fl",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -269,13 +274,15 @@
           "id": "s03",
           "text": "Mehrere Minuten sehr gründlich kneten, bis alles gleichmäßig verbunden ist.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Rohes Hackfleisch: bis zum Füllen abgedeckt kalt stellen."
         }
       ]
     },
     {
       "id": "joghurtsauce",
       "name": "Joghurtsauce",
+      "kuerzel": "Jo",
       "farbe": "#177E7E",
       "bild": null,
       "vorab": {
@@ -323,6 +330,7 @@
     {
       "id": "anrichten",
       "name": "Falten und Anrichten",
+      "kuerzel": "Fa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -349,7 +357,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Den Teig in **2 Portionen** teilen.",
+          "text": "Den Teig in **{2} Portionen** teilen.",
           "timer": null,
           "waehrend": null
         },
@@ -358,7 +366,7 @@
           "text": "Jede Portion mit der Nudelmaschine zu einer großen, sehr dünnen Platte ausrollen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Teig beinahe durchsichtig"
+          "fertig": "der Teig beinahe durchsichtig ist"
         },
         {
           "id": "s03",
@@ -385,16 +393,20 @@
           "waehrend": null
         },
         {
+          "id": "s08",
+          "text": "Wasser im Topf auf **Stufe 9** aufkochen.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Das Wasser darf den Dämpfeinsatz nicht berühren.",
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
           "id": "s07",
           "text": "Einen Dämpfeinsatz leicht einfetten und die Teigtaschen hineinsetzen.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s08",
-          "text": "Wasser im Topf auf **Stufe 9** aufkochen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s08",
+          "hinweis": "Mit Abstand, sonst kleben sie zusammen."
         },
         {
           "id": "s09",
@@ -402,7 +414,8 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Teig weich und die Füllung nicht mehr rosa ist"
+          "hinweis": "Verdampft zu viel Wasser, heißes nachgießen.",
+          "fertig": "der Teig weich und die Füllung nicht mehr rosa ist"
         },
         {
           "id": "s10",

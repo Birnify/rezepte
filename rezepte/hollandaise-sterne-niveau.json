@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 30,
-    "gesamt": 35,
-    "amTag": 35
+    "gesamt": 45,
+    "amTag": 45
   },
   "bild": "bilder/hollandaise-sterne-niveau.jpg",
   "quelle": "Claude",
@@ -44,6 +44,7 @@
     {
       "id": "hollandaise",
       "name": "Hollandaise",
+      "kuerzel": "Ho",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -135,14 +136,14 @@
           "timer": 6,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Molke liegt unten, Fett ist goldklar"
+          "fertig": "die Molke unten liegt und das Fett goldklar ist"
         },
         {
           "id": "s03",
           "text": "Schaum abschöpfen und das klare Fett vom Satz abgießen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Ergibt ca. 100 g"
+          "hinweis": "Ergibt ca. {100} g."
         },
         {
           "id": "s04",
@@ -152,11 +153,11 @@
         },
         {
           "id": "s05",
-          "text": "Schalotte, Pfeffer, Wein, Essig und Wasser in **4–5 Minuten** auf **Stufe 6** einkochen.",
+          "text": "Schalotte, Pfeffer, Wein, Essig und Wasser in **4–5 Minuten** auf **Stufe 6** auf ca. **{2} EL** einkochen.",
           "timer": 4,
           "frei": false,
           "waehrend": "hollandaise/s02",
-          "hinweis": "Auf 2 EL (30 ml) einkochen"
+          "hinweis": "Das sind ca. {30} ml."
         },
         {
           "id": "s06",
@@ -180,17 +181,18 @@
         },
         {
           "id": "s09",
-          "text": "Eigelbe mit 1 Prise Salz zur Reduktion geben und sofort verrühren.",
+          "text": "Eigelbe mit **1 Prise** Salz zur Reduktion geben und sofort verrühren.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s10",
-          "text": "Im Wasserbad **3–4 Minuten** in Achten auf **65–70 °C** schlagen: hell, dickschaumig, dreifach, Band bleibt **2–3 Sekunden**, Besenspur zeigt Boden.",
+          "text": "Im Wasserbad **3–4 Minuten** in Achten auf **65–70 °C** aufschlagen, bis die Besenspur den Boden zeigt.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Nie über 75 °C, sonst stockt es. Wird der Rand zu heiß: abheben, weiterschlagen"
+          "hinweis": "Nie über 75 °C, sonst stockt es. Wird der Rand zu heiß: abheben, weiterschlagen",
+          "fertig": "die Masse hell, dickschaumig und dreifach ist und ein Band 2–3 Sekunden hält"
         },
         {
           "id": "s11",
@@ -210,13 +212,15 @@
           "text": "Mit Zitronensaft, Cayennepfeffer und Salz abschmecken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Dick, glatt, wie flüssige Mayonnaise. Zu fest: 1 TL warmes Wasser einrühren"
+          "hinweis": "Zu fest: **1 TL** warmes Wasser einrühren.",
+          "fertig": "die Sauce dick und glatt wie flüssige Mayonnaise ist"
         },
         {
           "id": "s14",
           "text": "Sofort servieren oder warm halten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Höchstens 45 Minuten bei 55–60 °C. Reste nicht aufheben (Eigelb)."
         }
       ]
     }

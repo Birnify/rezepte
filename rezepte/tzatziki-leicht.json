@@ -25,6 +25,7 @@
     {
       "id": "tzatziki",
       "name": "Tzatziki",
+      "kuerzel": "Tz",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -97,27 +98,29 @@
         },
         {
           "id": "s03",
-          "text": "Das Küchenpapier um die Raspel schlagen und kurz ziehen lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Das Küchenpapier um die Raspel schlagen und **5 Minuten** ziehen lassen.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Papier sich vollgesogen hat"
         },
         {
           "id": "s04",
           "text": "Joghurt und Quark in einer Schüssel cremig rühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "tzatziki/s03"
         },
         {
           "id": "s05",
           "text": "Knoblauch pressen oder fein hacken und dazugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "tzatziki/s03"
         },
         {
           "id": "s06",
           "text": "Zitronensaft unterrühren und mit Salz und Pfeffer abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "tzatziki/s03"
         },
         {
           "id": "s07",

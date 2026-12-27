@@ -1,5 +1,5 @@
 // Prüfregeln für das Rezeptformat der Stufe 7 (konzept-verbesserung.md 1.8, 4.2, 4.3, 5.1 bis 5.3, 15).
-// Eingeschaltet mit: node werkzeug/pruefen.mjs --format7 [--streng] [--zaehlen]. Schreibregeln: konzept-rezeptformat.md, Abschnitt 8.
+// Sie gelten bei jedem Lauf von werkzeug/pruefen.mjs und beim Bauen; ein Verstoß ist ein Fehler. Schreibregeln: konzept-rezeptformat.md, Abschnitt 8.
 import { ohneKlammern } from './klammern.mjs';
 import { mengenzahlen } from './mengenzahlen.mjs';
 import { fehlendeKuerzel, TEILFARBEN } from './teilangaben.mjs';
@@ -37,7 +37,7 @@ export const REGELN = {
   umrechnung: `${UMRECHNUNG} ist richtig gebaut`,
 };
 
-/** Diese bleiben auch mit --streng Hinweise: Ob etwas zu ändern ist, entscheidet der Blick ins Rezept. */
+/** Diese sind nur Hinweise, keine Fehler: Ob etwas zu ändern ist, entscheidet der Blick ins Rezept. */
 export const HINWEISE = ['zahl-vorbereitung', 'bruchteil', 'brat-ende', 'eier-teig', 'zeiten', 'einheiten'];
 /** `fertig-im-hinweis` ist beides: ohne das Wort „Fertig" nur ein Verdacht, die Meldung trägt dann `hinweis`. */
 export const istHinweis = (m) => HINWEISE.includes(m.regel) || m.hinweis === true;
@@ -430,7 +430,7 @@ export function zaehlung(meldungen) {
   const fest = summe('regel', meldungen.filter((m) => !istHinweis(m)));
   const hinweise = summe('regel', meldungen.filter(istHinweis));
   const zeilen = ['Je Regel:', ...jeZeile(Object.keys(REGELN).filter((r) => !HINWEISE.includes(r)), fest),
-    'Hinweise, auch mit --streng kein Fehler:', ...jeZeile(Object.keys(REGELN).filter((r) => HINWEISE.includes(r) || hinweise.has(r)), hinweise)];
+    'Hinweise, kein Fehler:', ...jeZeile(Object.keys(REGELN).filter((r) => HINWEISE.includes(r) || hinweise.has(r)), hinweise)];
   zeilen.push('Je Rezept, ohne Hinweise:', ...[...summe('rezept', meldungen.filter((m) => !istHinweis(m)))].sort((a, b) => b[1] - a[1]).map(([r, n]) => `${String(n).padStart(5)}  ${r ?? '(über alle Rezepte)'}`));
   return zeilen;
 }

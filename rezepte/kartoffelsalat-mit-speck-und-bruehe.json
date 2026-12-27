@@ -26,6 +26,7 @@
     {
       "id": "salat",
       "name": "Kartoffelsalat",
+      "kuerzel": "Ka",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -109,7 +110,7 @@
           "timer": 25,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn ein Messer ohne Widerstand hineingleitet"
+          "fertig": "ein Messer ohne Widerstand hineingleitet"
         },
         {
           "id": "s03",
@@ -123,7 +124,7 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Kartoffeln nur noch lauwarm sind"
+          "fertig": "die Kartoffeln nur noch lauwarm sind"
         },
         {
           "id": "s05",
@@ -145,7 +146,7 @@
         },
         {
           "id": "s08",
-          "text": "Senf, **2 TL** Rapsöl und Essig mit dem Schneebesen unterrühren.",
+          "text": "Senf, **2 TL** Öl und Essig mit dem Schneebesen unterrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -157,11 +158,20 @@
         },
         {
           "id": "s10",
-          "text": "Speck mit **2 TL** Rapsöl auf **Stufe 5** goldgelb auslassen, Schalotte die letzten **2 Minuten** glasig mitdünsten.",
+          "text": "Speck mit **2 TL** Öl auf **Stufe 5** auslassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "nicht dunkel werden lassen",
+          "fertig": "der Speck goldgelb ist und Fett abgegeben hat"
+        },
+        {
+          "id": "s14",
+          "text": "Schalotte zugeben und **2 Minuten** mitdünsten.",
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Speck und Schalotte nicht dunkel werden lassen"
+          "hinweis": "nicht dunkel werden lassen",
+          "fertig": "die Schalotte glasig ist"
         },
         {
           "id": "s11",
@@ -181,7 +191,7 @@
           "timer": 120,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Bis die Marinade ganz eingezogen ist"
+          "fertig": "die Marinade ganz eingezogen ist"
         }
       ]
     }

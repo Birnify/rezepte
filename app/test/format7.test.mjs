@@ -2,17 +2,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import './umgebung.mjs';
-import { WURZEL } from '../../werkzeug/pruefen.mjs';
+import { WURZEL, pruefeAlles } from '../../werkzeug/pruefen.mjs';
 import { mengenzahlen } from '../../werkzeug/mengenzahlen.mjs';
 import { pruefeRezept7, pruefeFormat7, pruefeUmrechnung, kontrast, zaehlung, zeile, istHinweis, REGELN } from '../../werkzeug/format7.mjs';
 import { kuerzelVorschlag, fehlendeKuerzel, setzeKuerzel, setzeFarben, TEILFARBEN } from '../../werkzeug/teilangaben.mjs';
 import { vergibIds, ZAEHLER } from '../../werkzeug/schritt-ids.mjs';
 
 const { satzUmgerechnet, zutatenImSchritt } = await import('../js/modell/schrittzutaten.js');
+const { maskiere } = await import('../js/modell/klammern.js');
 
 const zutat = ([menge, einheit, name]) => ({ menge, einheit, name });
 const teil = (mehr = {}) => ({ id: 'a', name: 'Jus', farbe: '#1F4E9C', bild: null, kuerzel: 'Ju', vorab: { tage: 0, text: 'am Tag', lagerung: null, hinweis: null }, zutaten: [], ...mehr,
@@ -102,8 +103,10 @@ test('dieselbe Zuordnung wie im Kochmodus, über alle Rezepte', () => {
       const zahlen = mengenzahlen(s.text, b).filter((z) => z.art === 'zutat');
       // Was der Kochmodus bei dreifacher Menge ändert, sind genau diese Stellen, bis auf die festen Zutaten.
       const stellen = (t) => [...t.matchAll(/\*\*(.+?)\*\*/g)];
-      const neu = stellen(satzUmgerechnet(s.text, b, 3, null));
-      const anders = stellen(s.text).filter((m, i) => m[1] !== neu[i][1]).map((m) => m.index);
+      // Klammern gehören zu keiner Zutat und sind hier unkenntlich.
+      const text = maskiere(s.text);
+      const neu = stellen(satzUmgerechnet(text, b, 3, null));
+      const anders = stellen(text).filter((m, i) => m[1] !== neu[i][1]).map((m) => m.index);
       const erwartet = zahlen.filter((z) => z.zutat.skalierung !== 'fest').map((z) => stellen(s.text).find((m) => z.von > m.index && z.von < m.index + m[0].length).index);
       assert.deepEqual(erwartet, anders, wo);
       const namen = zutatenImSchritt(s, b).map((x) => x.name.split(',')[0]);
@@ -379,21 +382,25 @@ test('Ausgabe: Zeile und Zählung', () => {
   for (const regel of Object.keys(REGELN)) assert.ok(z.includes(regel), regel);
 });
 
-test('Schalter: ohne --format7 bleibt alles wie bisher, --streng lässt den Lauf scheitern', () => {
+test('Das Format gilt bei jedem Lauf: Verstöße sind Fehler, Hinweise nicht', () => {
   const lauf = (...schalter) => spawnSync(process.execPath, [join(WURZEL, 'werkzeug', 'pruefen.mjs'), ...schalter], { encoding: 'utf8' });
-  const ohne = lauf();
-  assert.equal(ohne.status, 0, ohne.stderr);
-  assert.doesNotMatch(ohne.stdout + ohne.stderr, /Format 7/);
-  const mit = lauf('--format7', '--zaehlen');
-  assert.equal(mit.status, 0);
-  assert.equal(mit.stderr, ohne.stderr);
-  const [, zahl, hinweise] = /Format 7: \d+ Rezepte, (\d+) Warnungen, (\d+) Hinweise/.exec(mit.stdout).map(Number);
-  const streng = lauf('--format7', '--streng');
-  assert.equal(streng.status, zahl ? 1 : 0);
-  assert.equal(streng.stderr.split('\n').filter((x) => x.startsWith('Fehler, Format 7: [')).length, zahl);
-  assert.equal(streng.stderr.split('\n').filter((x) => x.startsWith('Hinweis, Format 7: [')).length, hinweise);
-  const eins = lauf('--format7', '--nur', 'waffeln');
+  const alle = lauf('--hinweise', '--zaehlen');
+  assert.equal(alle.status, 0, alle.stderr);
+  assert.match(alle.stdout, /Prüfung: \d+ Rezepte, 0 Fehler, 0 Warnungen/);
+  assert.ok(alle.stdout.includes('Je Regel:') && alle.stdout.includes('Hinweis: ['));
+  const eins = lauf('--nur', 'waffeln');
   assert.equal(eins.status, 0, eins.stderr);
   assert.match(eins.stdout, /^Prüfung: 1 Rezepte/m);
-  for (const falsch of [['--nur'], ['--nur', 'gibt-es-nicht'], ['--nur', '--format7']]) assert.equal(lauf(...falsch).status, 1, String(falsch));
+  for (const falsch of [['--nur'], ['--nur', 'gibt-es-nicht'], ['--nur', '--ids']]) assert.equal(lauf(...falsch).status, 1, String(falsch));
+
+  const ort = mkdtempSync(join(tmpdir(), 'format7-'));
+  try {
+    for (const d of ['rezepte', 'daten']) mkdirSync(join(ort, d));
+    for (const d of ['vorrat.json', 'umrechnung.json', 'schritt-ids.json', 'schrittnummern-v1.json']) cpSync(join(WURZEL, 'daten', d), join(ort, 'daten', d));
+    const r = JSON.parse(readFileSync(join(WURZEL, 'rezepte', 'waffeln.json'), 'utf8'));
+    const schreibe = () => { writeFileSync(join(ort, 'rezepte', 'waffeln.json'), JSON.stringify(r)); return pruefeAlles(ort, ['waffeln.json']).fehler; };
+    assert.deepEqual(schreibe(), []);
+    r.bausteine[0].schritte[0].hinweis = 'Ergibt 120 ml.';
+    assert.match(schreibe().join(), /^\[zahl\] waffeln\.json/);
+  } finally { rmSync(ort, { recursive: true, force: true }); }
 });

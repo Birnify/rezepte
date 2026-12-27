@@ -30,6 +30,7 @@
     {
       "id": "marinade",
       "name": "Mariniertes Huhn",
+      "kuerzel": "Mh",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -47,7 +48,7 @@
           "einheit": "g",
           "name": "Eiweiß",
           "vorrat": true,
-          "vorbereitung": "etwa ¼ Eiweiß"
+          "vorbereitung": "1 Eiweiß wiegt ca. 32 g"
         },
         {
           "menge": 250,
@@ -115,7 +116,8 @@
           "text": "Mindestens **15 Minuten** marinieren.",
           "timer": 15,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Dauert es länger, abgedeckt kalt stellen."
         },
         {
           "id": "s05",
@@ -128,6 +130,7 @@
     {
       "id": "anrichten",
       "name": "Wok und Anrichten",
+      "kuerzel": "Wa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -214,14 +217,14 @@
           "id": "s06",
           "text": "**1,5 TL** Reiswein am Rand eingießen und weitere **30 Sekunden** rühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Fleisch rundum hell ist und sich samtig anfühlt"
         },
         {
           "id": "s07",
           "text": "Fleisch ins Sieb geben.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "Soll hell sein und sich samtig anfühlen"
+          "waehrend": null
         },
         {
           "id": "s08",
@@ -234,7 +237,7 @@
           "text": "Knoblauch und weiße Zwiebelteile unter Rühren etwa **30 Sekunden** braten.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Bis sie duften"
+          "fertig": "der Knoblauch duftet"
         },
         {
           "id": "s10",
@@ -246,7 +249,8 @@
           "id": "s11",
           "text": "Fleisch zurück in den Wok geben und Cashewkerne hinzufügen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Fleisch glasiert, heiß und innen nicht mehr rosa ist"
         },
         {
           "id": "s12",

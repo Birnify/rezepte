@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 25,
-    "gesamt": 30,
-    "amTag": 30
+    "gesamt": 35,
+    "amTag": 35
   },
   "bild": "bilder/philly-cheese-steak-sandwich.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/2220831355433935/Philly-Cheese-Steak-Sandwich.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
@@ -27,6 +27,7 @@
     {
       "id": "sandwich",
       "name": "Cheese Steak",
+      "kuerzel": "Cs",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -142,14 +143,14 @@
         },
         {
           "id": "s06",
-          "text": "Steakscheiben auf die freie Fläche geben, höchstens **2 Minuten** braten, dann alles vermischen.",
+          "text": "Das Rindersteak in Scheiben auf die freie Fläche geben, höchstens **2 Minuten** braten, dann alles vermischen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
         },
         {
           "id": "s07",
-          "text": "Die Mischung in der Pfanne in **2 Portionen** teilen und mit dem Käse belegen.",
+          "text": "Die Mischung in der Pfanne in Portionen teilen, je Brötchen eine, und mit dem Provolone belegen.",
           "timer": null,
           "waehrend": null
         },

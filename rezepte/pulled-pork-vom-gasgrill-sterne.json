@@ -8,8 +8,9 @@
     "vorbereitbar"
   ],
   "portionen": 8,
+  "ansatz": 8,
   "zeiten": {
-    "arbeit": 90,
+    "arbeit": 105,
     "gesamt": 1440,
     "amTag": 660
   },
@@ -44,6 +45,7 @@
     {
       "id": "salzen",
       "name": "Fleisch salzen",
+      "kuerzel": "Fs",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -93,14 +95,16 @@
           "text": "Offen auf einem Gitter **12–24 Stunden** in den Kühlschrank stellen.",
           "timer": 720,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nicht abdecken, die Oberfläche soll trocknen."
         }
       ]
     },
     {
       "id": "rub",
       "name": "Rub und Senf",
-      "farbe": "#F2C230",
+      "kuerzel": "Rs",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -169,13 +173,20 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Alle Zutaten für den Rub mischen, das ergibt **54 g**.",
+          "text": "Zucker, edelsüßes Paprikapulver, geräuchertes Paprikapulver, Pfeffer und Knoblauchgranulat in einer Schüssel mischen.",
           "timer": null,
           "waehrend": null
         },
         {
+          "id": "s06",
+          "text": "Zwiebelgranulat, Senfpulver, Kreuzkümmel und Cayennepfeffer untermischen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Das ergibt {54} g Rub. Der Senf kommt später dazu."
+        },
+        {
           "id": "s02",
-          "text": "**5 g** Rub für die Sauce beiseitestellen.",
+          "text": "**{5} g** Rub für die Sauce beiseitestellen.",
           "timer": null,
           "waehrend": null
         },
@@ -187,7 +198,7 @@
         },
         {
           "id": "s04",
-          "text": "Die übrigen **49 g** Rub rundum gleichmäßig aufstreuen und andrücken.",
+          "text": "Die übrigen **{49} g** Rub rundum gleichmäßig aufstreuen und andrücken.",
           "timer": null,
           "waehrend": null
         },
@@ -202,7 +213,8 @@
     {
       "id": "grillen",
       "name": "Räuchern und Garen",
-      "farbe": "#E07B2E",
+      "kuerzel": "Rg",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -276,11 +288,11 @@
         },
         {
           "id": "s04",
-          "text": "Brenner voll aufdrehen, Deckel zu, bis die Chips nach ca. **10 Minuten** rauchen.",
-          "hinweis": "Fertig, wenn die Chips rauchen.",
+          "text": "Brenner voll aufdrehen und den Deckel schließen, ca. **10 Minuten**.",
           "timer": 10,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Chips rauchen"
         },
         {
           "id": "s05",
@@ -311,7 +323,8 @@
           "text": "Deckel schließen und **1 Stunde** bei **110–120 °C** nicht öffnen.",
           "timer": 60,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Jedes Öffnen kostet Hitze und verlängert die Garzeit."
         },
         {
           "id": "s10",
@@ -324,7 +337,8 @@
           "text": "Den Deckel weitere **2 Stunden** geschlossen lassen.",
           "timer": 120,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Garraumfühler im Blick behalten: 110–120 °C."
         },
         {
           "id": "s12",
@@ -344,18 +358,19 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Plateauphase: abwarten"
+          "hinweis": "Plateauphase: abwarten",
+          "fertig": "der Kern 70–72 °C hat und die Kruste mahagonifarben und fest ist"
         },
         {
           "id": "s15",
           "text": "Bei **70–72 °C** Kern und dunkler, fester Kruste einwickeln.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "mahagonifarben, nach ca. 4,5–5,5 Std."
+          "hinweis": "Meist nach ca. 4,5–5,5 Std. so weit"
         },
         {
           "id": "s16",
-          "text": "Zwei Bahnen Butcher Paper überlappend auslegen und das Fleisch daraufsetzen.",
+          "text": "**{2}** Bahnen Butcher Paper überlappend auslegen und das Fleisch daraufsetzen.",
           "timer": null,
           "waehrend": null
         },
@@ -383,13 +398,14 @@
           "timer": 180,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fühler gleitet wie in weiche Butter"
+          "fertig": "der Kern 92–95 °C hat und der Fühler wie in weiche Butter gleitet"
         }
       ]
     },
     {
       "id": "sauce",
       "name": "Grillsauce",
+      "kuerzel": "Gr",
       "farbe": "#177E7E",
       "bild": null,
       "vorab": {
@@ -443,13 +459,13 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Ketchup, **60 ml** Apfelessig, **50 ml** Apfelsaft und **30 g** braunen Zucker in einen Topf geben.",
+          "text": "Tomatenketchup, **60 ml** Apfelessig, **50 ml** Apfelsaft und **30 g** braunen Zucker in einen Topf geben.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Worcestershiresauce, Dijonsenf und die **5 g** Rub unterrühren.",
+          "text": "Worcestershiresauce, Dijonsenf und die **{5} g** Rub unterrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -461,7 +477,7 @@
         },
         {
           "id": "s04",
-          "text": "**10 Minuten** auf **Stufe 3** köcheln lassen, bis ca. **200 ml** übrig sind.",
+          "text": "**10 Minuten** auf **Stufe 3** köcheln lassen, bis ca. **{200} ml** übrig sind.",
           "timer": 10,
           "frei": false,
           "waehrend": null
@@ -477,6 +493,7 @@
     {
       "id": "anrichten",
       "name": "Zupfen und Anrichten",
+      "kuerzel": "Za",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -497,7 +514,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Das Paket ungeöffnet in zwei Handtücher wickeln.",
+          "text": "Das Paket ungeöffnet in **{2}** Handtücher wickeln.",
           "timer": null,
           "waehrend": null
         },
@@ -507,7 +524,7 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Saft verteilt sich, Bindegewebe geliert"
+          "hinweis": "Der Saft verteilt sich. Den Kern nicht unter 65 °C fallen lassen."
         },
         {
           "id": "s03",
@@ -523,7 +540,7 @@
         },
         {
           "id": "s05",
-          "text": "Das Fleisch mit zwei Gabeln in grobe Fasern zupfen.",
+          "text": "Das Fleisch mit {=zwei} Gabeln in grobe Fasern zupfen.",
           "timer": null,
           "waehrend": null
         },
@@ -535,7 +552,7 @@
         },
         {
           "id": "s07",
-          "text": "Fleisch mit dem entfetteten Saft und **100 ml** Sauce mischen.",
+          "text": "Fleisch mit dem entfetteten Saft und **{100} ml** Sauce mischen.",
           "timer": null,
           "waehrend": null
         },

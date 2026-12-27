@@ -10,7 +10,7 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 35,
-    "gesamt": 45,
+    "gesamt": 60,
     "amTag": 10
   },
   "bild": "bilder/pfeffersauce-sterne-niveau.jpg",
@@ -46,13 +46,14 @@
     {
       "id": "basis",
       "name": "Pfefferbasis",
+      "kuerzel": "Pf",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 2,
         "text": "bis 2 Tage vorher",
         "lagerung": "Kühlschrank",
-        "hinweis": "vor dem Fertigstellen erwärmen"
+        "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -72,7 +73,7 @@
           "menge": 100,
           "einheit": "ml",
           "name": "Demi-Glace",
-          "vorbereitung": "2 Würfel à 50 ml; alternativ Fond"
+          "vorbereitung": "Würfel à 50 ml; alternativ Fond"
         },
         {
           "menge": 300,
@@ -101,7 +102,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Schwarzen Pfeffer im Mörser grob zerstoßen, je Korn **3–4** Stücke.",
+          "text": "Schwarze Pfefferkörner im Mörser grob zerstoßen, ca. **3–4** Stücke je Korn.",
           "timer": null,
           "waehrend": null
         },
@@ -118,15 +119,17 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Bis er duftet, dann beiseite"
+          "hinweis": "Danach beiseitestellen.",
+          "fertig": "der Pfeffer duftet"
         },
         {
           "id": "s04",
-          "text": "Fond-Weg: **300 ml** Fond **12–15 Minuten** auf **Stufe 7** auf 100 ml einkochen.",
+          "text": "Fond-Weg: **300 ml** Fond **12–15 Minuten** auf **Stufe 7** auf **{100} ml** einkochen.",
           "timer": 12,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Leicht sirupartig. Demi-Glace-Weg: 2 Würfel auftauen oder gefroren verwenden"
+          "hinweis": "Demi-Glace-Weg: entfällt, die Würfel auftauen oder gefroren verwenden.",
+          "fertig": "der Fond leicht sirupartig ist"
         },
         {
           "id": "s05",
@@ -159,7 +162,7 @@
           "timer": 4,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Fingerstrich auf dem Löffel bleibt"
+          "fertig": "ein Fingerstrich auf dem Löffel stehen bleibt"
         },
         {
           "id": "s10",
@@ -172,6 +175,7 @@
     {
       "id": "fertigstellen",
       "name": "Fertigstellen",
+      "kuerzel": "Fe",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -253,7 +257,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Bratensatz hat sich gelöst"
+          "fertig": "der Bratensatz gelöst ist"
         },
         {
           "id": "s05",
@@ -279,7 +283,8 @@
           "text": "Auf **Stufe 2** die kalte Butter in zwei Portionen einschwenken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Glänzt. Danach nicht mehr kochen"
+          "hinweis": "Danach nicht mehr kochen.",
+          "fertig": "die Sauce glänzt"
         },
         {
           "id": "s09",

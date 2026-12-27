@@ -24,6 +24,7 @@
     {
       "id": "suppe",
       "name": "Lauchcremesuppe",
+      "kuerzel": "La",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -111,7 +112,8 @@
           "id": "s02",
           "text": "Hackfleisch in einem zweiten Topf auf **Stufe 7** gut anbraten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Fleisch krümelig und gebräunt ist"
         },
         {
           "id": "s03",
@@ -137,7 +139,7 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Käse ganz geschmolzen und die Suppe sämig ist"
+          "fertig": "der Käse ganz geschmolzen und die Suppe sämig ist"
         },
         {
           "id": "s07",

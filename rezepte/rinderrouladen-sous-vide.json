@@ -27,6 +27,7 @@
     {
       "id": "rouladen",
       "name": "Rouladen sous-vide",
+      "kuerzel": "Rs",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -158,17 +159,18 @@
         },
         {
           "id": "s09",
-          "text": "Die Rouladen **10 Stunden** sous-vide garen, bis sie butterzart sind.",
+          "text": "Die Rouladen **10 Stunden** sous-vide garen.",
           "timer": 600,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn eine Gabel leicht eindringt und das Fleisch mürbe nachgibt."
+          "fertig": "das Fleisch im Beutel auf Druck mürbe nachgibt"
         }
       ]
     },
     {
       "id": "sauce",
       "name": "Sauce und Anrichten",
+      "kuerzel": "Sa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -216,13 +218,15 @@
           "id": "s04",
           "text": "Auf **Stufe 6–7** einkochen lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "der Wein etwa um die Hälfte eingekocht ist"
         },
         {
           "id": "s05",
           "text": "Die Rinderbrühe zugeben und alles zu einer Sauce reduzieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Sauce den Löffelrücken überzieht"
         },
         {
           "id": "s06",

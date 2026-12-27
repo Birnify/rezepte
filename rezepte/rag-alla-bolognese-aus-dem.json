@@ -10,8 +10,8 @@
   "portionen": 6,
   "zeiten": {
     "arbeit": 70,
-    "gesamt": 135,
-    "amTag": 15
+    "gesamt": 180,
+    "amTag": 25
   },
   "bild": "bilder/rag-alla-bolognese-aus-dem.jpg",
   "quelle": "Claude",
@@ -34,13 +34,14 @@
     {
       "id": "ragu",
       "name": "Ragù",
+      "kuerzel": "Ra",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "schmeckt am nächsten Tag noch besser"
+        "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "arbeit": 60,
       "merkmale": [
@@ -149,6 +150,12 @@
           "name": "Lorbeerblatt",
           "vorrat": true,
           "skalierung": "fest"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
         }
       ],
       "schritte": [
@@ -174,11 +181,12 @@
         },
         {
           "id": "s04",
-          "text": "Auf **Stufe 8** Hack in zwei Portionen anbraten: flach drücken, **3–4 Minuten** nicht bewegen.",
+          "text": "Auf **Stufe 8** Hackfleisch in zwei Portionen anbraten: flach drücken, **3–4 Minuten** nicht bewegen.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Bis eine braune Kruste entsteht; insgesamt ca. 8 Minuten"
+          "hinweis": "Insgesamt ca. 8 Minuten.",
+          "fertig": "unten eine braune Kruste entstanden ist"
         },
         {
           "id": "s05",
@@ -188,17 +196,17 @@
         },
         {
           "id": "s06",
-          "text": "Zwiebel, Möhre und Sellerie mit einer Prise Salz auf **Stufe 5** anschwitzen.",
+          "text": "Zwiebeln, Karotten und Knollensellerie mit **1 Prise** Salz auf **Stufe 5** anschwitzen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s07",
-          "text": "Ca. **10 Minuten** garen, bis alles weich und leicht goldig ist.",
+          "text": "Ca. **10 Minuten** garen, bis alles leicht goldig ist.",
           "timer": 10,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Sellerie soll wirklich weich sein"
+          "fertig": "auch der Sellerie wirklich weich ist"
         },
         {
           "id": "s08",
@@ -213,7 +221,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "dunkelrot, setzt am Boden leicht an"
+          "fertig": "das Tomatenmark dunkelrot ist und am Boden leicht ansetzt"
         },
         {
           "id": "s10",
@@ -231,7 +239,7 @@
         },
         {
           "id": "s12",
-          "text": "Hack und Bacon zurück in den Topf geben.",
+          "text": "Hackfleisch und Bacon zurück in den Topf geben.",
           "timer": null,
           "waehrend": null
         },
@@ -250,7 +258,7 @@
         },
         {
           "id": "s15",
-          "text": "Tomaten, Kalbsfond, Demi-Glace, Parmesanrinde und Lorbeer einrühren.",
+          "text": "Tomatenfruchtfleisch, Kalbsfond, Demi-Glace, Parmesanrinde und Lorbeer einrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -264,7 +272,8 @@
           "id": "s17",
           "text": "Deckel schließen und auf **Stufe 8** bis zum **zweiten Ring** aufheizen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ab 10 Portionen in zwei Durchgängen: Topf höchstens zu zwei Dritteln füllen."
         },
         {
           "id": "s18",
@@ -279,7 +288,8 @@
           "text": "Herd ausschalten und den Druck **10 Minuten** von selbst abbauen lassen.",
           "timer": 10,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nicht früher abdampfen, sonst spritzt Sauce aus dem Ventil."
         },
         {
           "id": "s20",
@@ -299,13 +309,15 @@
           "timer": 20,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Gelegentlich rühren, bis die Sauce dick ist und glänzt"
+          "hinweis": "Gelegentlich rühren.",
+          "fertig": "die Sauce dick ist und glänzt"
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -338,14 +350,42 @@
           "name": "Pfeffer",
           "vorrat": true,
           "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pasta",
+          "vorbereitung": "z. B. Tagliatelle, ca. 100 g je Portion"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Parmigiano Reggiano",
+          "vorbereitung": "frisch gerieben, zum Servieren"
         }
       ],
       "schritte": [
         {
+          "id": "s06",
+          "text": "Reichlich Wasser für die Pasta auf **Stufe 9** aufkochen und salzen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
           "id": "s01",
-          "text": "Kaltes Ragù vom Vortag langsam heiß werden lassen.",
+          "text": "Kaltes Ragù vom Vortag auf **Stufe 3** langsam heiß werden lassen, ab und zu rühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s06",
+          "fertig": "es durch und durch dampft und leise blubbert"
+        },
+        {
+          "id": "s07",
+          "text": "Pasta **1 Minute** kürzer kochen, als die Packung angibt, etwas Nudelwasser aufheben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Sie gart in der Sauce nach."
         },
         {
           "id": "s02",

@@ -27,6 +27,7 @@
     {
       "id": "pfeffersauce",
       "name": "Pfeffersauce",
+      "kuerzel": "Pf",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -136,7 +137,7 @@
           "text": "Zwiebelwürfel und Knoblauch zugeben und kurz anschwitzen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Bis es duftet"
+          "fertig": "die Zwiebel und der Knoblauch duften"
         },
         {
           "id": "s03",
@@ -174,7 +175,7 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Bis die Sauce sämig ist"
+          "fertig": "die Sauce sämig ist"
         },
         {
           "id": "s09",

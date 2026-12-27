@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 25,
-    "gesamt": 55,
-    "amTag": 55
+    "gesamt": 65,
+    "amTag": 65
   },
   "bild": "bilder/dal-makhani-veganes-linsen-curry.jpg",
   "quelle": "https://biancazapatka.com/de/beluga-linsen-curry-indisches-dal-makhani/",
@@ -25,6 +25,7 @@
     {
       "id": "dal",
       "name": "Dal Makhani",
+      "kuerzel": "Dm",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -121,7 +122,7 @@
           "menge": 20,
           "einheit": "g",
           "name": "Babyspinat",
-          "vorbereitung": "1 kleine Handvoll"
+          "vorbereitung": "1 kleine Handvoll wiegt ca. 20 g"
         },
         {
           "menge": 1,
@@ -204,7 +205,8 @@
           "timer": 15,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Weich; Curry dick und cremig. Zu dick? Etwas Wasser zugeben"
+          "hinweis": "Zu dick? Etwas Wasser zugeben.",
+          "fertig": "die Linsen und Süßkartoffeln weich sind und das Curry dick und cremig ist"
         },
         {
           "id": "s10",

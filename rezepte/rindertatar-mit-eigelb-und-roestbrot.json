@@ -7,9 +7,9 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 45,
-    "gesamt": 50,
-    "amTag": 50
+    "arbeit": 49,
+    "gesamt": 60,
+    "amTag": 60
   },
   "bild": "bilder/rindertatar-mit-eigelb-und-roestbrot.jpg",
   "quelle": "Claude",
@@ -28,7 +28,7 @@
   ],
   "geraete": [
     "Metallschüssel",
-    "2 Dessertringe (8 cm)",
+    "Dessertringe (8 cm), je Portion einer",
     "scharfes Messer"
   ],
   "bewertung": null,
@@ -38,6 +38,7 @@
     {
       "id": "fleisch",
       "name": "Fleisch",
+      "kuerzel": "Fl",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -51,7 +52,7 @@
       "arbeit": 20,
       "geraete": [
         "Metallschüssel",
-        "2 Dessertringe (8 cm)",
+        "Dessertringe (8 cm), je Portion einer",
         "scharfes Messer"
       ],
       "zutaten": [
@@ -59,7 +60,7 @@
           "menge": 200,
           "einheit": "g",
           "name": "Rinderfilet",
-          "vorbereitung": "Mittelstück am Stück, pariert ca. 180 g"
+          "vorbereitung": "Mittelstück am Stück, 100 g ergeben pariert ca. 90 g"
         }
       ],
       "schritte": [
@@ -72,7 +73,7 @@
         },
         {
           "id": "s02",
-          "text": "Metallschüssel, zwei Teller und zwei Dessertringe (**8 cm**) kalt stellen.",
+          "text": "Metallschüssel, **{2}** Teller und **{2}** Dessertringe (**8 cm**) kalt stellen.",
           "timer": null,
           "waehrend": null
         },
@@ -84,7 +85,7 @@
         },
         {
           "id": "s04",
-          "text": "Sehnen, Silberhaut und Fett entfernen, es bleiben ca. **180 g**.",
+          "text": "Sehnen, Silberhaut und Fett vom Rinderfilet entfernen, es bleiben ca. **{180} g**.",
           "timer": null,
           "waehrend": null
         },
@@ -94,7 +95,7 @@
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Außen fest, aber nicht gefroren"
+          "fertig": "das Fleisch außen fest, aber nicht gefroren ist"
         },
         {
           "id": "s06",
@@ -113,14 +114,16 @@
           "id": "s08",
           "text": "Sofort in die kalte Schüssel geben, abdecken und kalt stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Geschnitten höchstens 2 Stunden aufheben"
         }
       ]
     },
     {
       "id": "wuerze",
       "name": "Würze und Sauce",
-      "farbe": "#F2C230",
+      "kuerzel": "Ws",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -192,7 +195,7 @@
           "menge": null,
           "einheit": null,
           "name": "Tabasco",
-          "vorbereitung": "4 Tropfen"
+          "vorbereitung": "je Portion 2 Tropfen"
         },
         {
           "menge": 10,
@@ -229,14 +232,14 @@
         },
         {
           "id": "s05",
-          "text": "**3** Eier trennen, **2** Eigelb unbeschädigt einzeln kalt stellen.",
+          "text": "**{3}** Eier trennen. Je Portion **1** Eigelb unbeschädigt einzeln kalt stellen.",
           "timer": null,
           "waehrend": "fleisch/s05",
           "hinweis": "Achtung: Eigelb bleibt roh"
         },
         {
           "id": "s06",
-          "text": "Drittes Eigelb mit Senf, Worcester, Zitronensaft und Tabasco glatt rühren.",
+          "text": "**1** Eigelb mit Dijonsenf, Worcestershiresauce, Zitronensaft und Tabasco glatt rühren.",
           "timer": null,
           "waehrend": "fleisch/s05"
         },
@@ -257,7 +260,8 @@
     {
       "id": "roestbrot",
       "name": "Röstbrot",
-      "farbe": "#E07B2E",
+      "kuerzel": "Rö",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -268,6 +272,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 6,
+      "braucht": ["fleisch", "wuerze"],
       "geraete": [],
       "zutaten": [
         {
@@ -314,6 +319,7 @@
     {
       "id": "anrichten",
       "name": "Anmachen und Anrichten",
+      "kuerzel": "Aa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -367,14 +373,14 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Erst kurz vor dem Servieren Würfel und Sauce zum Fleisch geben.",
+          "text": "Erst kurz vor dem Servieren Schalotten, Cornichons, Kapern, Kräuter und Würzsauce zum Fleisch geben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Angemachtes Tatar sofort essen"
         },
         {
           "id": "s02",
-          "text": "Mit **1 g** Meersalz und **6–8 Umdrehungen** Pfeffer würzen.",
+          "text": "Mit **1 g** feinem Salz und **{6–8} Umdrehungen** Pfeffer würzen.",
           "timer": null,
           "waehrend": null
         },

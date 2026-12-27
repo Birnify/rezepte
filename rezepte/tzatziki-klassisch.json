@@ -27,6 +27,7 @@
     {
       "id": "tzatziki",
       "name": "Tzatziki",
+      "kuerzel": "Tz",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -67,8 +68,8 @@
           "vorrat": true
         },
         {
-          "menge": 0.25,
-          "einheit": null,
+          "menge": 100,
+          "einheit": "g",
           "name": "Salatgurke"
         },
         {

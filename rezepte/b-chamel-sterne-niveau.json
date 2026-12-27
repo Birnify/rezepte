@@ -44,6 +44,7 @@
     {
       "id": "bechamel",
       "name": "Béchamel",
+      "kuerzel": "Bé",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -132,7 +133,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Lorbeerblatt mit den 2 Nelken an der Zwiebel feststecken.",
+          "text": "Lorbeerblatt mit **2** Gewürznelken an der Zwiebel feststecken.",
           "timer": null,
           "waehrend": null
         },
@@ -141,7 +142,7 @@
           "text": "Milch und Zwiebel unter Rühren auf **Stufe 5** auf ca. **90 °C** erhitzen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Am Rand steigen Bläschen auf"
+          "fertig": "am Rand Bläschen aufsteigen"
         },
         {
           "id": "s03",
@@ -162,7 +163,8 @@
           "timer": 3,
           "frei": false,
           "waehrend": "bechamel/s03",
-          "hinweis": "Weiß, sandig, riecht nach Butterkeks"
+          "hinweis": "Sie soll weiß bleiben.",
+          "fertig": "die Schwitze sandig ist und nach Butterkeks riecht"
         },
         {
           "id": "s06",
@@ -179,7 +181,7 @@
         },
         {
           "id": "s08",
-          "text": "Ein Drittel der heißen Milch sofort zu einer glatten, dicken Paste rühren.",
+          "text": "Ein Drittel der heißen Milch zur Mehlschwitze gießen und sofort zu einer glatten, dicken Paste rühren.",
           "timer": null,
           "waehrend": null
         },
@@ -194,7 +196,7 @@
           "text": "Unter ständigem Rühren auf **Stufe 5** aufkochen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Bis die Sauce kocht"
+          "fertig": "die Sauce kocht"
         },
         {
           "id": "s11",
@@ -208,14 +210,14 @@
           "timer": 25,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Setzt schnell an (Teigschaber). Fertig: nimmt Löffel deckend, Strich bleibt"
+          "hinweis": "Setzt schnell an: mit dem Teigschaber rühren.",
+          "fertig": "nichts mehr nach Mehl schmeckt und ein Strich auf dem Löffel stehen bleibt"
         },
         {
           "id": "s13",
           "text": "Zwiebel entfernen und die Sauce durch ein feines Sieb passieren.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "Kein Mehlgeschmack, seidig glänzend"
+          "waehrend": null
         },
         {
           "id": "s14",

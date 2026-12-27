@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 15,
-    "gesamt": 70,
-    "amTag": 70
+    "gesamt": 60,
+    "amTag": 60
   },
   "bild": "bilder/haehnchenschenkel-aus-dem-ofen.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/3330831494533000/Haehnchenschenkel-superzart-aus-dem-Backofen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
@@ -25,6 +25,7 @@
     {
       "id": "schenkel",
       "name": "Hähnchenschenkel",
+      "kuerzel": "Hä",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -74,44 +75,48 @@
         {
           "id": "s01",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
           "text": "Eine Auflaufform oder ein tiefes Backblech bereitstellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schenkel/s01"
         },
         {
           "id": "s03",
-          "text": "Schenkel waschen und mit Küchenpapier trocken tupfen.",
+          "text": "Hähnchenschenkel mit Küchenpapier trocken tupfen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schenkel/s01",
+          "hinweis": "Nicht waschen: Spritzwasser verteilt Keime. Danach Hände waschen."
         },
         {
           "id": "s04",
-          "text": "Kräftig salzen, pfeffern und mit dem Paprikapulver gut einreiben.",
+          "text": "Kräftig mit Salz, Pfeffer und Paprikapulver einreiben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schenkel/s01"
         },
         {
           "id": "s05",
           "text": "Die Schenkel in die Form legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schenkel/s01"
         },
         {
           "id": "s06",
           "text": "Das Kokosöl in einer kleinen Pfanne auf **Stufe 3** kurz schmelzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schenkel/s01"
         },
         {
           "id": "s07",
           "text": "Die Oberseite der Schenkel mit etwas Öl bepinseln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schenkel/s01"
         },
         {
           "id": "s08",
@@ -119,7 +124,8 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die obere Seite leicht gebräunt ist"
+          "fertig": "die obere Seite leicht gebräunt ist",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s09",
@@ -127,7 +133,8 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die jetzt obere Seite leicht gebräunt ist"
+          "fertig": "die jetzt obere Seite leicht gebräunt ist",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s10",
@@ -141,7 +148,8 @@
           "timer": 15,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Gar bei 80 °C Kerntemperatur"
+          "fertig": "die Schenkel im Kern 80 °C haben",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         }
       ]
     }

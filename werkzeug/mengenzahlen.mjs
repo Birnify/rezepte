@@ -1,13 +1,9 @@
 // Welche Zahl in einem Rezepttext ist was? (konzept-verbesserung.md 4.2, Regeln in konzept-rezeptformat.md, Abschnitt 8)
 // Welche Zutat zu einer Zahl gehört und was „je Stück" gilt, entscheidet die App selbst: Hier wird `satzUmgerechnet` befragt,
 // nichts nachgebaut. So kann die Prüfung nie etwas anderes für eine Zutatenmenge halten als der Kochmodus.
-import { register } from 'node:module';
+import './app-module.mjs';
 
-// Die App hat keine package.json; ohne den Hinweis hielte Node ihre ES-Module für CommonJS.
-register(`data:text/javascript,${encodeURIComponent(`export function load(url, kontext, weiter) {
-  return weiter(url, url.includes('/app/js/') ? { ...kontext, format: 'module' } : kontext);
-}`)}`);
-const { satzUmgerechnet } = await import('../app/js/modell/schrittzutaten.js');
+const { satzUmgerechnet, jeHauptwort, jeDahinter, SATZENDE } = await import('../app/js/modell/schrittzutaten.js');
 
 const ZAHL = String.raw`\d+(?:[.,:]\d+)?`;
 const BEREICH = String.raw`${ZAHL}(?:\s*[–-]\s*${ZAHL})?`;
@@ -36,7 +32,6 @@ const FUELLWORT = /(ca\.|etwa|rund|knapp|gut|höchstens|mindestens|genau|zuerst|
 
 // „n Portionen" bleibt nur als Schwelle oder Bezug und als Arbeitsgang („in zwei Portionen einrühren"). Was dabei herauskommt
 // („in 4 Portionen teilen", „ergibt 10 Portionen", „reicht für 4 Portionen"), wächst mit.
-const SATZENDE = /(?<!(?<!\p{L})ca)[.!?;:]\s+/u; // „ca. 135 g" endet nicht mit dem Punkt
 const PORTIONEN = /^\s*portion(en)?(?!\p{L})/iu;
 const PORTION_SCHWELLE = /(?<!\p{L})(ab|bei|für|bis|bis zu|über|unter|höchstens|mindestens|maximal|fasst)\s*$/iu;
 const PORTION_ERGEBNIS = /(?<!\p{L})(reich(t|en)|genug|ergibt)\s+(ca\.\s*|etwa\s+)?für\s*$/iu;
@@ -68,22 +63,17 @@ export function zutatenDerStellen(text, zutaten) {
   return treffer;
 }
 
-// „je Korn 3–4 Stücke", „pro Keule": Jedes Hauptwort hinter „je" oder „pro" ist ein Stück. Zeiten und Seiten nicht; „je nach …" ist klein.
-const JE_HAUPTWORT = /(?<!\p{L})(?:[Jj]e|[Pp]ro)\s+(?!(?:Seite|Sekunde|Minute|Stunde|Tag|Woche)(?!\p{L}))\p{Lu}\p{L}+/u;
-
 /**
  * Gilt eine Zahl hinter diesem Satzanfang „je Stück"? Die App hängt an eine Menge ohne Zutat „(für …)" an, außer nach „je".
  * „je" direkt vor einer Zahl gilt nur für diese Zahl, „je Schale" für den ganzen Rest des Satzes.
  */
 function jeDavor(davor) {
-  if (JE_HAUPTWORT.test(davor.replaceAll('*', '').split(SATZENDE).at(-1))) return true;
+  if (jeHauptwort(davor)) return true;
   let t = davor.replace(/\*\*$/, '');
   if (fetteStellen(t).length * 2 !== t.split('**').length - 1) t = t.replace(/\*\*(?!.*\*\*)/s, '');
   while (FUELLWORT.test(t)) t = t.replace(FUELLWORT, '');
   return !satzUmgerechnet(`${t}**5 g**`, { zutaten: [] }, 2, 2).includes('(für');
 }
-/** „2 Riegel pro Teller": „je" oder „pro" höchstens vier Wörter hinter der Zahl, im selben Satzteil. */
-const jeDahinter = (danach) => /^(\s+[\p{L}-]+){1,4}\s+(pro|je)\s+\p{Lu}/u.test(danach);
 
 /** „Je **150 g** Sellerie und Fenchel": „je" verteilt die Menge auf mehrere Zutaten des Teils. Sie wächst mit, die App lässt sie stehen. */
 function jeVerteilt(davor, zahl, danach, zutaten) {

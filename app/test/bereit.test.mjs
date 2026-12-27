@@ -56,13 +56,14 @@ test('Teile zur Wahl: mit `braucht` nur, wenn das Gebrauchte erledigt, gekauft o
   assert.deepEqual(vorgewaehlt(r), ['jus', 'teller']);
 });
 
-test('Portionszeile: nur bei anderer Zahl, ab doppelter Menge mit Gefäßhinweis', () => {
+test('Portionszeile nur bei anderer Zahl; „Größere Menge" ab der anderthalbfachen, Gefäße ab der doppelten', () => {
   const r = probeRezept('portionen');
-  assert.equal(b.portionenHinweis(r), '');
-  setzePortionen(r, 3);
-  assert.equal(b.portionenHinweis(r), 'für 3 Portionen');
-  setzePortionen(r, 4);
-  assert.equal(b.portionenHinweis(r), 'für 4 Portionen · Topf- und Pfannengröße prüfen');
-  setzePortionen(r, 1);
-  assert.equal(b.portionenHinweis(r), 'für 1 Portion');
+  const bei = (n) => { setzePortionen(r, n); return [b.portionenHinweis(r), b.groessereMenge(r).length]; };
+  assert.deepEqual(bei(2), ['', 0]);
+  assert.deepEqual(bei(3), ['für 3 Portionen', 1]);
+  assert.deepEqual(bei(4), ['für 4 Portionen', 2]);
+  assert.deepEqual(bei(1), ['für 1 Portion', 0]);
+  r.ansatz = 6;
+  assert.deepEqual(bei(6), ['für 6 Portionen', 0], 'ein Ansatz ist die einfache Menge');
+  assert.deepEqual(bei(7), ['für 7 Portionen', 2]);
 });

@@ -32,6 +32,7 @@
     {
       "id": "pueree",
       "name": "Apfelpüree",
+      "kuerzel": "Ap",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -61,7 +62,7 @@
           "menge": 600,
           "einheit": "g",
           "name": "Äpfel, Granny Smith",
-          "vorbereitung": "4 Stück, halbiert und entkernt, mit Schale"
+          "vorbereitung": "1 Apfel wiegt ca. 150 g; halbiert, entkernt, mit Schale"
         },
         {
           "menge": 15,
@@ -85,8 +86,7 @@
           "menge": 0.5,
           "einheit": null,
           "name": "Vanilleschote",
-          "vorbereitung": "nach Wunsch, nur das Mark",
-          "skalierung": "fest"
+          "vorbereitung": "nach Wunsch, nur das Mark"
         },
         {
           "menge": 20,
@@ -105,37 +105,41 @@
         {
           "id": "s01",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen und ein Blech mit Backpapier belegen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
           "text": "**20 g** Butter in einem kleinen Topf **3–4 Minuten** auf **Stufe 5** nussig bräunen.",
           "timer": 3,
           "frei": false,
-          "waehrend": null,
-          "hinweis": "Fertig, wenn sie still wird, bernsteinfarben ist und nussig duftet"
+          "waehrend": "pueree/s01",
+          "fertig": "sie still wird, bernsteinfarben ist und nussig duftet"
         },
         {
           "id": "s03",
           "text": "Äpfel waschen, halbieren und das Kerngehäuse ausstechen.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "pueree/s01",
           "hinweis": "Die Schale bleibt dran"
         },
         {
           "id": "s04",
-          "text": "Apfelhälften mit Nussbutter, **15 g** Zucker und 1 Prise Salz mischen und mit der Schnittfläche nach unten auf das Blech legen.",
+          "text": "Apfelhälften mit Nussbutter, **15 g** Zucker und **1 Prise** Salz mischen und mit der Schnittfläche nach unten auf das Blech legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "pueree/s01"
         },
         {
           "id": "s05",
-          "text": "**35–40 Minuten** auf mittlerer Schiene rösten.",
+          "text": "Äpfel **35–40 Minuten** bei **200 °C** auf mittlerer Schiene rösten.",
           "timer": 35,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig: Schnittfläche tiefbraun, Schale faltig, Messer gleitet ohne Widerstand"
+          "fertig": "die Schnittfläche tiefbraun und die Schale faltig ist und ein Messer leicht hineingleitet",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s06",
@@ -143,11 +147,11 @@
           "timer": 8,
           "frei": false,
           "waehrend": "pueree/s05",
-          "hinweis": "Fertig bei etwa 2 EL, die den Löffel überziehen"
+          "fertig": "ca. {2} EL übrig sind, die den Löffel überziehen"
         },
         {
           "id": "s07",
-          "text": "Heiße Äpfel mit dem Bratensatz vom Papier, Sirup und nach Wunsch Vanillemark **2 Minuten** auf höchster Stufe glatt mixen.",
+          "text": "Heiße Äpfel mit Bratensatz, Sirup und nach Wunsch dem Mark der Vanilleschote **2 Minuten** auf höchster Stufe glatt mixen.",
           "timer": 2,
           "frei": false,
           "waehrend": null,
@@ -159,7 +163,7 @@
           "timer": 0.5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Fertig, wenn das Püree glänzt"
+          "fertig": "das Püree glänzt"
         },
         {
           "id": "s09",
@@ -174,13 +178,14 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Fertig, wenn ein Löffelstrich am Topfboden kurz stehen bleibt"
+          "fertig": "ein Löffelstrich am Topfboden kurz stehen bleibt"
         },
         {
           "id": "s11",
-          "text": "Folie direkt auf das Püree legen und warm servieren oder kalt stellen.",
+          "text": "Warm servieren oder Folie direkt auf das Püree legen und kalt stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Zum Aufheben abkühlen lassen, binnen 2 Stunden kalt stellen"
         }
       ]
     }

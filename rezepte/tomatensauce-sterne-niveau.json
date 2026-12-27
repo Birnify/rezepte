@@ -44,13 +44,14 @@
     {
       "id": "sauce",
       "name": "Tomatensauce",
+      "kuerzel": "To",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 5,
         "text": "bis 5 Tage vorher",
         "lagerung": "Kühlschrank",
-        "hinweis": "ohne Butter kühlen"
+        "hinweis": "ohne Butter abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "merkmale": [
         "einfrierbar"
@@ -160,7 +161,8 @@
           "timer": 8,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Ohne Farbe, riecht süß, brutzelt nicht"
+          "hinweis": "Keine Farbe nehmen lassen, es soll nicht brutzeln.",
+          "fertig": "die Schalotten glasig sind und süß riechen"
         },
         {
           "id": "s05",
@@ -168,7 +170,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Etwas dunkler, setzt leicht an"
+          "fertig": "das Mark etwas dunkler ist und leicht ansetzt"
         },
         {
           "id": "s06",
@@ -194,7 +196,8 @@
           "timer": 90,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Fertig: ⅓ weniger, sämig, dunkelrot, oranger Ölfilm am Rand; rund, nicht spitz-sauer"
+          "hinweis": "Sie schmeckt dann rund, nicht spitz-sauer.",
+          "fertig": "ein Drittel verkocht ist und am Rand der dunkelroten, sämigen Sauce oranges Öl steht"
         },
         {
           "id": "s10",
@@ -227,6 +230,7 @@
     {
       "id": "fertigstellen",
       "name": "Fertigstellen",
+      "kuerzel": "Fe",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -277,7 +281,7 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Deckt den Löffel, kein Wasserrand"
+          "fertig": "die Sauce den Löffel deckt und keinen Wasserrand mehr zieht"
         },
         {
           "id": "s03",

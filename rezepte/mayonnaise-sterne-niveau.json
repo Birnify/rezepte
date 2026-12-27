@@ -45,6 +45,7 @@
     {
       "id": "mayonnaise",
       "name": "Mayonnaise",
+      "kuerzel": "Ma",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -138,7 +139,7 @@
         },
         {
           "id": "s03",
-          "text": "Stabmixer: 1 ganzes Ei und Senf zugeben, Eigelb nicht verletzen.",
+          "text": "Stabmixer: **1 Ei** aufschlagen und mit dem Senf zugeben, den Dotter nicht verletzen.",
           "timer": null,
           "waehrend": null
         },
@@ -147,11 +148,11 @@
           "text": "Stabmixer: **180 g** Öl darübergießen und **30 Sekunden** stehen lassen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Bis das Öl sich oben abgesetzt hat"
+          "fertig": "sich das Öl oben abgesetzt hat"
         },
         {
           "id": "s05",
-          "text": "Stabmixer bis zum Boden über das Eigelb setzen, höchste Stufe, **10–15 Sekunden** nicht bewegen.",
+          "text": "Stabmixer bis zum Boden über den Dotter setzen, höchste Stufe, **10–15 Sekunden** nicht bewegen.",
           "timer": null,
           "waehrend": null
         },
@@ -169,7 +170,7 @@
         },
         {
           "id": "s08",
-          "text": "Von Hand: 2 Eigelb, Wasser, Senf, Salz, **4 g** Zitronensaft, Essig verrühren.",
+          "text": "Von Hand: **2** Eigelb, Wasser, Senf, Salz, **4 g** Zitronensaft, Essig verrühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "30 Sekunden mit dem Schneebesen"
@@ -195,10 +196,10 @@
         },
         {
           "id": "s12",
-          "text": "Mit 1 Prise Cayenne und bei Bedarf Zitronensaft und Salz abschmecken.",
+          "text": "Mit **1 Prise** Cayennepfeffer und bei Bedarf Zitronensaft und Salz abschmecken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Dick, glänzend, steht am Löffel"
+          "fertig": "die Mayonnaise dick glänzt und am Löffel stehen bleibt"
         },
         {
           "id": "s13",
@@ -209,7 +210,7 @@
         },
         {
           "id": "s14",
-          "text": "Vor dem Servieren **30 Minuten** durchziehen lassen.",
+          "text": "Vor dem Servieren **30 Minuten** im Kühlschrank durchziehen lassen.",
           "timer": 30,
           "frei": true,
           "waehrend": null

@@ -9,8 +9,8 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 35,
-    "gesamt": 75,
+    "arbeit": 44,
+    "gesamt": 60,
     "amTag": 60
   },
   "bild": "bilder/burrata-mit-tomaten-tomatenvinaigrette-und.jpg",
@@ -41,6 +41,7 @@
     {
       "id": "basilikumoel",
       "name": "Basilikumöl",
+      "kuerzel": "Ba",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -71,7 +72,7 @@
           "menge": 40,
           "einheit": "g",
           "name": "Basilikum",
-          "vorbereitung": "nur Blätter, von 2 großen Bund"
+          "vorbereitung": "nur Blätter, 1 großes Bund ergibt ca. 20 g"
         },
         {
           "menge": 120,
@@ -112,7 +113,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Bis tiefgrün und handwarm"
+          "fertig": "das Öl tiefgrün und handwarm ist"
         },
         {
           "id": "s05",
@@ -127,7 +128,8 @@
     {
       "id": "tomaten",
       "name": "Tomaten, Vinaigrette",
-      "farbe": "#F2C230",
+      "kuerzel": "Tv",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -180,7 +182,7 @@
           "id": "s01",
           "text": "Burrata **45 Minuten** vor dem Servieren in der Lake aus dem Kühlschrank holen.",
           "timer": 45,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Raumtemperatur, kalt fehlt Geschmack"
         },
@@ -188,45 +190,45 @@
           "id": "s02",
           "text": "Große Tomaten in **1 cm** dicke Scheiben oder Spalten schneiden.",
           "timer": null,
-          "waehrend": "basilikumoel/s05"
+          "waehrend": "tomaten/s01"
         },
         {
           "id": "s03",
           "text": "Mittlere Tomaten vierteln, Kirschtomaten halbieren, Stielansatz entfernen.",
           "timer": null,
-          "waehrend": "basilikumoel/s05"
+          "waehrend": "tomaten/s01"
         },
         {
           "id": "s04",
           "text": "In einer Lage auf eine große Platte legen.",
           "timer": null,
-          "waehrend": "basilikumoel/s05"
+          "waehrend": "tomaten/s01"
         },
         {
           "id": "s05",
-          "text": "Gleichmäßig mit **4 g** Meersalz und **1 Prise** Zucker bestreuen.",
+          "text": "Gleichmäßig mit **4 g** Salz und **1 Prise** Zucker bestreuen.",
           "timer": null,
-          "waehrend": "basilikumoel/s05"
+          "waehrend": "tomaten/s01"
         },
         {
           "id": "s06",
           "text": "**20 Minuten** bei Raumtemperatur ziehen lassen.",
           "timer": 20,
           "frei": true,
-          "waehrend": null,
-          "hinweis": "Fertig, wenn die Tomaten glänzen und Saft auf der Platte steht"
+          "waehrend": "tomaten/s01",
+          "fertig": "die Tomaten glänzen und Saft auf der Platte steht"
         },
         {
           "id": "s07",
-          "text": "Ausgetretenen Saft in eine Schüssel gießen, es sollen ca. **2 EL** sein.",
+          "text": "Ausgetretenen Saft in eine Schüssel gießen, es sollen ca. **{2} EL** sein.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "tomaten/s01"
         },
         {
           "id": "s08",
           "text": "Mit Sherryessig verrühren, Olivenöl mit einer Gabel unterschlagen und abschmecken.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "tomaten/s01",
           "hinweis": "Deutlich nach Tomate, frisch und leicht salzig"
         }
       ]
@@ -234,7 +236,8 @@
     {
       "id": "roestbrot",
       "name": "Röstbrot",
-      "farbe": "#E07B2E",
+      "kuerzel": "Rö",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -245,6 +248,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 6,
+      "braucht": [
+        "tomaten"
+      ],
       "geraete": [],
       "zutaten": [
         {
@@ -292,6 +298,7 @@
     {
       "id": "anrichten",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -340,7 +347,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Tomaten locker, nach Farben gemischt, auf zwei flache Teller legen.",
+          "text": "Tomaten locker, nach Farben gemischt, auf **{2}** flache Teller legen.",
           "timer": null,
           "waehrend": null
         },

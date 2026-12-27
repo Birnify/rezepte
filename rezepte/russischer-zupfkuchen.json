@@ -6,10 +6,11 @@
   "kategorie": "Backen",
   "merkmale": [],
   "portionen": 1,
+  "ansatz": 1,
   "zeiten": {
     "arbeit": 45,
-    "gesamt": 150,
-    "amTag": 150
+    "gesamt": 240,
+    "amTag": 240
   },
   "bild": "bilder/russischer-zupfkuchen.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/2636361414129018/Russischer-Zupfkuchen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
@@ -32,6 +33,7 @@
     {
       "id": "teig",
       "name": "Kakaoteig",
+      "kuerzel": "Ka",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -77,11 +79,11 @@
           "name": "Vanillezucker"
         },
         {
-          "menge": 1,
-          "einheit": null,
-          "name": "Ei",
+          "menge": 50,
+          "einheit": "g",
+          "name": "Vollei",
           "vorrat": true,
-          "skalierung": "ganz"
+          "vorbereitung": "1 Ei Größe M wiegt ca. 50 g"
         },
         {
           "menge": 150,
@@ -93,13 +95,13 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Mehl, Kakao und Backpulver in einer Rührschüssel mischen.",
+          "text": "Mehl, Backkakao und Backpulver in einer Rührschüssel mischen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Zucker, Vanillezucker, Ei und Butter zugeben und zu einem Teig verarbeiten.",
+          "text": "Zucker, Vanillezucker, Vollei und Butter zugeben und zu einem Teig verarbeiten.",
           "timer": null,
           "waehrend": null
         },
@@ -115,7 +117,8 @@
     {
       "id": "fuellung",
       "name": "Quarkfüllung",
-      "farbe": "#F2C230",
+      "kuerzel": "Qu",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -157,7 +160,7 @@
           "einheit": null,
           "name": "Vanilleschote",
           "vorbereitung": "Mark auskratzen",
-          "skalierung": "fest"
+          "skalierung": "ganz"
         },
         {
           "menge": 3,
@@ -180,11 +183,11 @@
           "timer": 15,
           "frei": true,
           "waehrend": "teig/s03",
-          "hinweis": "Fertig, wenn die Butter noch flüssig, aber nur noch lauwarm ist."
+          "fertig": "die Butter noch flüssig, aber nur noch lauwarm ist"
         },
         {
           "id": "s02",
-          "text": "Quark, Zucker, Vanillezucker, Vanillemark, Eier und Puddingpulver in eine Schüssel geben.",
+          "text": "Magerquark, Zucker, Vanillezucker, Mark der Vanilleschote, Eier und Vanillepuddingpulver in eine Schüssel geben.",
           "timer": null,
           "waehrend": null
         },
@@ -199,6 +202,7 @@
     {
       "id": "backen",
       "name": "Schichten und Backen",
+      "kuerzel": "Sb",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -228,27 +232,30 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Backofen auf **180 °C** Ober-/Unterhitze vorheizen und den Formboden fetten.",
-          "timer": null,
-          "waehrend": null
+          "text": "Backofen auf **180 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
-          "text": "Die **Hälfte** des Teigs ausrollen und die Form mit ca. **2 cm** Rand auskleiden.",
+          "text": "Den Formboden mit Butter fetten, die **Hälfte** des Teigs ausrollen und die Form mit ca. **2 cm** Rand auskleiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "backen/s01"
         },
         {
           "id": "s03",
           "text": "Die Quarkfüllung in die Form geben und glatt streichen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "backen/s01"
         },
         {
           "id": "s04",
           "text": "Den restlichen Teig in kleine Stücke zupfen und auf der Füllung verteilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "backen/s01"
         },
         {
           "id": "s05",
@@ -256,13 +263,16 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Füllung am Rand fest ist und die Mitte nur leicht wackelt."
+          "fertig": "die Füllung am Rand fest ist und die Mitte nur leicht wackelt",
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s06",
-          "text": "Den Kuchen in der Form auf einem Kuchengitter erkalten lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Den Kuchen in der Form auf einem Kuchengitter ca. **2 Stunden** erkalten lassen.",
+          "timer": 120,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "die Form sich nicht mehr warm anfühlt"
         }
       ]
     }

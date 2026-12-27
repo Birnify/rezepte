@@ -11,7 +11,7 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 55,
-    "gesamt": 130,
+    "gesamt": 150,
     "amTag": 75
   },
   "bild": "bilder/frischer-pastateig-mit-ei-fuer.jpg",
@@ -45,6 +45,7 @@
     {
       "id": "teig",
       "name": "Pastateig",
+      "kuerzel": "Pa",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -73,12 +74,11 @@
           "name": "Semola rimacinata"
         },
         {
-          "menge": 2,
-          "einheit": null,
-          "name": "Ei, Größe M",
+          "menge": 100,
+          "einheit": "g",
+          "name": "Vollei",
           "vorrat": true,
-          "vorbereitung": "zimmerwarm, verquirlt, auf 115 g abgewogen",
-          "skalierung": "ganz"
+          "vorbereitung": "1 Ei Größe M wiegt ca. 50 g, zimmerwarm"
         }
       ],
       "schritte": [
@@ -90,14 +90,14 @@
         },
         {
           "id": "s02",
-          "text": "**2 Eier** verquirlen und auf genau **115 g** bringen.",
+          "text": "**100 g** Vollei verquirlen und auf genau **{115} g** bringen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Zu wenig: Wasser. Zu viel: abnehmen."
         },
         {
           "id": "s03",
-          "text": "Ei in die Mulde gießen und mit der Gabel zu dickem Brei rühren.",
+          "text": "Eimasse in die Mulde gießen und mit der Gabel zu dickem Brei rühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Von innen nach außen"
@@ -115,7 +115,8 @@
           "timer": 10,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Die ersten 3 Min. kein Wasser. Delle federt zurück, Schnitt ohne Nester und Blasen"
+          "hinweis": "Die ersten 3 Min. kein Wasser zugeben.",
+          "fertig": "eine Delle zurückfedert und der Schnitt keine Nester und Blasen zeigt"
         },
         {
           "id": "s06",
@@ -130,6 +131,7 @@
     {
       "id": "pasta",
       "name": "Walzen und Anrichten",
+      "kuerzel": "Wa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -174,7 +176,7 @@
           "id": "s01",
           "text": "Gekühlten Teig **30 Minuten** vor dem Walzen herausnehmen.",
           "timer": 30,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Nur, wenn er vom Vortag ist"
         },
@@ -195,7 +197,7 @@
           "text": "Durch die dickste Stufe drehen, dreifach falten, um ein Viertel drehen; **5–6 Mal** wiederholen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Glatt, rechteckig, fast walzenbreit"
+          "fertig": "der Teig glatt, rechteckig und fast walzenbreit ist"
         },
         {
           "id": "s05",
@@ -233,9 +235,15 @@
           "id": "s10",
           "text": "Auf bestäubtem Tuch **10–15 Minuten** antrocknen, einmal wenden.",
           "timer": 10,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "Lederartig trocken, noch biegsam"
+          "fertig": "die Bahnen lederartig trocken, aber noch biegsam sind"
+        },
+        {
+          "id": "s15",
+          "text": "**3 l** Wasser auf **Stufe 9** sprudelnd aufkochen, **30 g** Salz lösen.",
+          "timer": null,
+          "waehrend": "pasta/s10"
         },
         {
           "id": "s11",
@@ -262,12 +270,6 @@
           "waehrend": null
         },
         {
-          "id": "s15",
-          "text": "**3 l** Wasser auf **Stufe 9** sprudelnd aufkochen, **30 g** Salz lösen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s16",
           "text": "Pasta einlegen und sofort umrühren.",
           "timer": null,
@@ -279,7 +281,7 @@
           "timer": 1.5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Biss, innen nicht mehr mehlig weiß"
+          "fertig": "sie Biss hat und innen nicht mehr mehlig weiß ist"
         },
         {
           "id": "s18",
@@ -296,11 +298,11 @@
         },
         {
           "id": "s20",
-          "text": "Mit **2–3 EL** Nudelwasser **30–60 Sekunden** auf **Stufe 5** schwenken.",
+          "text": "Mit **{2–3} EL** Nudelwasser **30–60 Sekunden** auf **Stufe 5** schwenken.",
           "timer": 0.5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Sauce haftet cremig an der Pasta"
+          "fertig": "die Sauce cremig an der Pasta haftet"
         },
         {
           "id": "s21",

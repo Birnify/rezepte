@@ -10,8 +10,8 @@
   "portionen": 1,
   "zeiten": {
     "arbeit": 15,
-    "gesamt": 40,
-    "amTag": 40
+    "gesamt": 45,
+    "amTag": 45
   },
   "bild": "bilder/beurre-noisette-nussbutter-sterne-niveau.jpg",
   "quelle": "Claude",
@@ -45,6 +45,7 @@
     {
       "id": "nussbutter",
       "name": "Nussbutter",
+      "kuerzel": "Nu",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -121,7 +122,8 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Feiner Schaum steigt, Hitze klettert; nussbraun, duftet; 145–150 °C"
+          "hinweis": "Feiner Schaum steigt auf, die Hitze klettert jetzt schnell.",
+          "fertig": "der Bodensatz nussbraun ist, es nussig duftet und das Fett 145–150 °C hat"
         },
         {
           "id": "s07",
@@ -157,7 +159,7 @@
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn sie nur noch lauwarm, aber noch flüssig ist"
+          "fertig": "sie nur noch lauwarm, aber noch flüssig ist"
         },
         {
           "id": "s12",

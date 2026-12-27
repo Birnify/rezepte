@@ -24,6 +24,7 @@
     {
       "id": "pfanne",
       "name": "Frühlingspfanne",
+      "kuerzel": "Fr",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -126,9 +127,10 @@
         },
         {
           "id": "s06",
-          "text": "Bärlauch- oder Kräuterbutter in der großen Pfanne auf **Stufe 5** schmelzen.",
+          "text": "Bärlauchbutter in der großen Pfanne auf **Stufe 5** schmelzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Kräuterbutter geht auch."
         },
         {
           "id": "s07",
@@ -136,7 +138,7 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Bis der Spargel etwas weicher ist"
+          "fertig": "der Spargel etwas weicher ist, aber noch Biss hat"
         },
         {
           "id": "s08",

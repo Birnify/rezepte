@@ -22,6 +22,7 @@
     {
       "id": "eriste",
       "name": "Joghurtnudeln",
+      "kuerzel": "Jo",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -111,51 +112,56 @@
         {
           "id": "s01",
           "text": "Salzwasser für die Nudeln auf **Stufe 9** aufkochen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht"
         },
         {
           "id": "s02",
-          "text": "Die Tomaten enthäuten und würfeln.",
+          "text": "Die Fleischtomaten enthäuten und würfeln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "eriste/s01",
+          "hinweis": "Kurz mit kochendem Wasser aus dem Wasserkocher überbrühen, dann löst sich die Haut."
         },
         {
           "id": "s03",
-          "text": "Die Nudeln nach Packungsanleitung kochen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Die Nudeln nach Packungsanleitung kochen, ca. **10 Minuten**.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "die Nudeln al dente sind"
         },
         {
           "id": "s04",
           "text": "Etwas Öl in einer Pfanne auf **Stufe 7** erhitzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "eriste/s03"
         },
         {
           "id": "s05",
-          "text": "Hackfleisch mit der Zwiebel darin anbraten.",
+          "text": "Rinderhackfleisch mit der Zwiebel darin anbraten.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "bis es gebräunt ist"
+          "waehrend": "eriste/s03",
+          "fertig": "das Hackfleisch gebräunt ist"
         },
         {
           "id": "s06",
-          "text": "Die Würfel von **1 Tomate** zugeben und weiterbraten.",
+          "text": "Die Hälfte der Fleischtomaten zugeben und weiterbraten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "eriste/s03"
         },
         {
           "id": "s07",
           "text": "Mit Salz und Pfeffer würzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "eriste/s03"
         },
         {
           "id": "s08",
           "text": "Den Joghurt mit dem Knoblauch verrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "eriste/s03"
         },
         {
           "id": "s09",
@@ -184,7 +190,7 @@
         },
         {
           "id": "s13",
-          "text": "Mit restlichen Tomatenwürfeln und Petersilie garnieren.",
+          "text": "Mit den restlichen Fleischtomaten und Petersilie garnieren.",
           "timer": null,
           "waehrend": null
         }

@@ -28,6 +28,7 @@
     {
       "id": "fleisch",
       "name": "Mariniertes Fleisch",
+      "kuerzel": "Mf",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -117,23 +118,25 @@
         },
         {
           "id": "s03",
-          "text": "Fleisch mit Paprika, Zwiebel, Knoblauch, Olivenöl, Kräutern, Salz und Pfeffer mischen.",
+          "text": "Kalbfleisch mit Paprika, Zwiebel, Knoblauch, Olivenöl, Thymian, Oregano, Minze, Salz und Pfeffer mischen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "Zugedeckt mindestens **2 Stunden** marinieren.",
+          "text": "Zugedeckt im Kühlschrank mindestens **2 Stunden** marinieren.",
           "timer": 120,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Je länger, desto kräftiger, zum Beispiel schon morgens ansetzen."
         }
       ]
     },
     {
       "id": "tomatensauce",
       "name": "Tomatensauce",
-      "farbe": "#F2C230",
+      "kuerzel": "To",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -195,7 +198,8 @@
     {
       "id": "kaesesauce",
       "name": "Schafskäsesauce",
-      "farbe": "#E07B2E",
+      "kuerzel": "Sc",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -293,6 +297,7 @@
     {
       "id": "anrichten",
       "name": "Backen und Anrichten",
+      "kuerzel": "Ba",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -315,9 +320,10 @@
       ],
       "zutaten": [
         {
-          "menge": 0.25,
-          "einheit": null,
-          "name": "Fladenbrot, türkisch"
+          "menge": 125,
+          "einheit": "g",
+          "name": "Fladenbrot, türkisch",
+          "vorbereitung": "ein ganzes wiegt ca. 500 g"
         },
         {
           "menge": null,
@@ -342,28 +348,33 @@
         {
           "id": "s01",
           "text": "Den Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
           "text": "Fladenbrot in ca. **2 cm** dicke Streifen schneiden und mit Olivenöl bepinseln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s03",
-          "text": "Im Ofen in **6–8 Minuten** rösten.",
+          "text": "Die Brotstreifen auf einem Blech im Ofen **6–8 Minuten** rösten.",
           "timer": 6,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Knusprig goldgelb"
+          "fertig": "das Brot knusprig und goldgelb ist",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s04",
           "text": "Fleisch mit Gemüse in der Edelstahlpfanne auf **Stufe 7–8** kurz anbraten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Fleisch leicht gebräunt ist"
         },
         {
           "id": "s05",
@@ -383,7 +394,8 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Sauce am Rand blubbert und leicht bräunt"
+          "fertig": "die Sauce am Rand blubbert und leicht bräunt",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s08",

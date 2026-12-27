@@ -28,6 +28,7 @@
     {
       "id": "blumenkohl",
       "name": "Blumenkohl",
+      "kuerzel": "Bl",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -68,23 +69,26 @@
         },
         {
           "id": "s02",
-          "text": "Blumenkohl darin auf **Stufe 5** bissfest kochen, nach Belieben mit **1 Prise** Salz.",
-          "timer": null,
+          "text": "Blumenkohlröschen darin **5–7 Minuten** auf **Stufe 5** bissfest kochen, nach Belieben mit **1 Prise** Salz.",
+          "timer": 5,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "Nicht zu lange, er gart noch nach"
+          "hinweis": "Nicht zu lange, er gart noch nach",
+          "fertig": "ein Messer mit leichtem Widerstand in den Stiel gleitet"
         },
         {
           "id": "s03",
           "text": "Abgießen und das Kochwasser auffangen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "300 ml werden für die Sauce gebraucht"
+          "hinweis": "**{300} ml** Kochwasser werden für die Sauce gebraucht"
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Sauce und Anrichten",
+      "kuerzel": "Sa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -163,14 +167,15 @@
         },
         {
           "id": "s02",
-          "text": "Mehl darüberstäuben und mit dem Schneebesen rührend hell anschwitzen.",
-          "timer": null,
+          "text": "Mehl darüberstäuben und mit dem Schneebesen rührend **2 Minuten** hell anschwitzen.",
+          "timer": 2,
+          "frei": false,
           "waehrend": null,
           "hinweis": "Das Mehl soll hell bleiben"
         },
         {
           "id": "s03",
-          "text": "**300 ml** Kochwasser unter ständigem Rühren angießen.",
+          "text": "**{300} ml** Kochwasser unter ständigem Rühren angießen.",
           "timer": null,
           "waehrend": null
         },
@@ -182,10 +187,12 @@
         },
         {
           "id": "s05",
-          "text": "Sauce auf **Stufe 3** unter Rühren einige Minuten köcheln.",
-          "timer": null,
+          "text": "Sauce auf **Stufe 3** unter Rühren **5 Minuten** köcheln.",
+          "timer": 5,
+          "frei": false,
           "waehrend": null,
-          "hinweis": "weiterrühren, damit nichts ansetzt"
+          "hinweis": "weiterrühren, damit nichts ansetzt",
+          "fertig": "sie sämig ist und nicht mehr nach Mehl schmeckt"
         },
         {
           "id": "s06",
@@ -215,9 +222,10 @@
           "id": "s10",
           "text": "Deckel auflegen, je nach Eigröße **10–15 Minuten** auf **Stufe 2** ziehen lassen.",
           "timer": 10,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "bis die Eier gestockt sind"
+          "hinweis": "Ab 10 Minuten prüfen, sonst wird das Eigelb fest",
+          "fertig": "das Eiweiß fest gestockt und das Eigelb noch weich ist"
         }
       ]
     }

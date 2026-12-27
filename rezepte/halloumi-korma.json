@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 40,
-    "gesamt": 50,
-    "amTag": 50
+    "gesamt": 40,
+    "amTag": 40
   },
   "bild": "bilder/halloumi-korma.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/4105011646125003/Halloumi-Korma.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
@@ -25,6 +25,7 @@
     {
       "id": "reis",
       "name": "Basmatireis",
+      "kuerzel": "Ba",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -58,23 +59,27 @@
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "Den Reis nach Packungsangabe zubereiten.",
+          "id": "s02",
+          "text": "Reiswasser aufkochen, nach Wunsch etwas Currypulver und Kurkumapulver hineingeben.",
           "timer": null,
           "waehrend": null
         },
         {
-          "id": "s02",
-          "text": "Nach Wunsch etwas Curry- und Kurkumapulver ins Kochwasser geben.",
-          "timer": null,
-          "waehrend": null
+          "id": "s01",
+          "text": "Den Basmatireis darin zugedeckt nach Packungsangabe garen, ca. **12 Minuten**.",
+          "timer": 12,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Danach bis zum Anrichten zugedeckt stehen lassen.",
+          "fertig": "die Körner gar sind und kein Wasser mehr steht"
         }
       ]
     },
     {
       "id": "korma",
       "name": "Korma",
-      "farbe": "#F2C230",
+      "kuerzel": "Ko",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -178,7 +183,7 @@
           "menge": null,
           "einheit": null,
           "name": "Zitronensaft",
-          "vorbereitung": "1 kleiner Schuss, oder Limettensaft"
+          "vorbereitung": "wenig, nach Geschmack, oder Limettensaft"
         },
         {
           "menge": 50,
@@ -200,7 +205,7 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn sich die Kerne leicht zerdrücken lassen"
+          "fertig": "sich die Kerne leicht zerdrücken lassen"
         },
         {
           "id": "s03",
@@ -217,7 +222,7 @@
         },
         {
           "id": "s05",
-          "text": "Die Zwiebeln in der Pfanne auf **Stufe 4–5** dünsten.",
+          "text": "Die Zwiebeln in der Pfanne auf **Stufe 4–5** glasig dünsten.",
           "timer": null,
           "waehrend": "korma/s02"
         },
@@ -247,19 +252,19 @@
         },
         {
           "id": "s10",
-          "text": "Mit Salz, Pfeffer, Cayenne, Chiliflocken und Ras el Hanout würzen.",
+          "text": "Mit Salz, Pfeffer, Cayennepfeffer, Chiliflocken und Ras el Hanout würzen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s11",
-          "text": "Mit Curry, Kurkuma, Garam Masala, Tikka-Paste und Zitronensaft abschmecken.",
+          "text": "Mit Currypulver, Kurkumapulver, Garam Masala, Tikka-Masala-Paste und Zitronensaft abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s12",
-          "text": "Zum Binden den Joghurt einrühren.",
+          "text": "Zum Binden den Naturjoghurt einrühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht mehr kochen, sonst trennt das Fett"
@@ -269,6 +274,7 @@
     {
       "id": "anrichten",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {

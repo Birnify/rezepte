@@ -10,7 +10,7 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 40,
-    "gesamt": 300,
+    "gesamt": 615,
     "amTag": 40
   },
   "bild": "bilder/gruenkohl-mit-kasseler-mettwuerstchen-und.jpg",
@@ -28,13 +28,14 @@
     {
       "id": "gruenkohl",
       "name": "Grünkohl",
+      "kuerzel": "Gr",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "über Nacht durchziehen lassen"
+        "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -129,7 +130,7 @@
           "timer": 45,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Kohl weich und dunkelgrün ist"
+          "fertig": "der Kohl weich und dunkelgrün ist"
         },
         {
           "id": "s06",
@@ -137,21 +138,22 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Kohl zart und die Würste durch und durch heiß sind"
+          "fertig": "der Kohl zart ist und die Würste durch und durch heiß sind"
         },
         {
           "id": "s07",
-          "text": "Vom Herd nehmen und am besten über Nacht ziehen lassen.",
+          "text": "Vom Herd nehmen, abkühlen lassen und am besten über Nacht im Kühlschrank ziehen lassen.",
           "timer": 480,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Mindestens einige Stunden"
+          "hinweis": "Binnen 2 Stunden kalt stellen, mindestens einige Stunden ziehen lassen."
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Kasseler und Anrichten",
+      "kuerzel": "Ka",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -211,7 +213,8 @@
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "So bleibt es saftig, und nichts brennt an"
+          "hinweis": "So bleibt es saftig, und nichts brennt an",
+          "fertig": "das Kasseler im Kern 65 °C hat"
         },
         {
           "id": "s03",
@@ -225,7 +228,7 @@
           "timer": 20,
           "frei": true,
           "waehrend": "anrichten/s02",
-          "hinweis": "Fertig, wenn ein Messer leicht in die Kartoffeln gleitet"
+          "fertig": "ein Messer leicht in die Kartoffeln gleitet"
         },
         {
           "id": "s05",

@@ -8,6 +8,7 @@
     "vorbereitbar"
   ],
   "portionen": 3,
+  "ansatz": 4,
   "zeiten": {
     "arbeit": 40,
     "gesamt": 420,
@@ -46,6 +47,7 @@
     {
       "id": "creme",
       "name": "Creme und Biskuits",
+      "kuerzel": "Cb",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -62,21 +64,20 @@
           "menge": 150,
           "einheit": "ml",
           "name": "Espresso",
-          "vorbereitung": "frisch gebrüht, ca. 5 einfache Espressi"
+          "vorbereitung": "frisch gebrüht, 1 einfacher Espresso hat ca. 30 ml"
         },
         {
           "menge": 50,
           "einheit": "ml",
           "name": "Marsala secco",
-          "vorbereitung": "davon 20 ml für den Espresso"
+          "vorbereitung": "für Espresso und Sabayon"
         },
         {
-          "menge": 3,
-          "einheit": null,
+          "menge": 55,
+          "einheit": "g",
           "name": "Eigelb",
           "vorrat": true,
-          "vorbereitung": "Größe M, ca. 55 g",
-          "skalierung": "ganz"
+          "vorbereitung": "1 Eigelb Größe M wiegt ca. 18 g"
         },
         {
           "menge": 55,
@@ -107,82 +108,84 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**150 ml** Espresso brühen, mit **20 ml** Marsala in eine flache Schale gießen und vollständig abkühlen lassen.",
-          "timer": null,
+          "text": "**150 ml** Espresso brühen, mit **20 ml** Marsala in eine flache Schale gießen und ca. **30 Minuten** abkühlen lassen.",
+          "timer": 30,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "Nicht süßen, später kalt verwenden"
+          "hinweis": "Nicht süßen. Er muss ganz kalt sein, sonst weichen die Biskuits durch."
         },
         {
           "id": "s02",
           "text": "Im Topf **3 cm** hoch Wasser auf **Stufe 9** aufkochen, dann auf **Stufe 4** leise simmern lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "creme/s01"
         },
         {
           "id": "s03",
-          "text": "3 Eigelb, **55 g** Zucker und **30 ml** Marsala in einer Metallschüssel verrühren.",
+          "text": "**55 g** Eigelb, **55 g** Zucker und **30 ml** Marsala in einer Metallschüssel verrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "creme/s01"
         },
         {
           "id": "s04",
           "text": "Die Schüssel auf den Topf setzen.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "creme/s01",
           "hinweis": "Schüssel darf das Wasser nicht berühren"
         },
         {
           "id": "s05",
-          "text": "Mit Handrührer oder Schneebesen **4–6 Minuten** auf **78 °C** schlagen, bis ein breites Band fällt und die Spur **3 Sekunden** bleibt.",
+          "text": "Mit Handrührer oder Schneebesen **4–6 Minuten** auf **78 °C** schlagen.",
           "timer": 4,
           "frei": false,
-          "waehrend": null,
-          "hinweis": "hell, dick, dreifaches Volumen"
+          "waehrend": "creme/s01",
+          "hinweis": "Das Volumen verdreifacht sich",
+          "fertig": "das Sabayon dick ist, in breitem Band fällt und die Spur 3 Sekunden bleibt"
         },
         {
           "id": "s06",
           "text": "Die Schüssel sofort in ein kaltes Wasserbad stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "creme/s01"
         },
         {
           "id": "s07",
           "text": "Das Sabayon **3–4 Minuten** weiterschlagen, bis es unter **25 °C** hat.",
           "timer": 3,
           "frei": false,
-          "waehrend": null,
+          "waehrend": "creme/s01",
           "hinweis": "Warm verflüssigt es die Mascarpone"
         },
         {
           "id": "s08",
           "text": "**250 g** Mascarpone in großer Schüssel mit dem Teigschaber **10–15 Sekunden** glatt rühren.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "creme/s01",
           "hinweis": "Nicht schlagen, sonst wird sie körnig"
         },
         {
           "id": "s09",
           "text": "Ein Drittel des Sabayons unter die Mascarpone rühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "creme/s01"
         },
         {
           "id": "s10",
           "text": "Den Rest in zwei Portionen locker unterheben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "creme/s01"
         },
         {
           "id": "s11",
           "text": "**100 ml** kalte Sahne halbsteif schlagen, bis sie weiche Spitzen bildet.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "creme/s01"
         },
         {
           "id": "s12",
           "text": "Die Sahne mit dem Teigschaber unter die Mascarponecreme heben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "creme/s01"
         },
         {
           "id": "s13",
@@ -199,7 +202,7 @@
         },
         {
           "id": "s15",
-          "text": "Die Hälfte der Creme (ca. **240 g**) darauf verstreichen.",
+          "text": "Die Hälfte der Creme (ca. **{240} g**) darauf verstreichen.",
           "timer": null,
           "waehrend": null
         },
@@ -221,13 +224,14 @@
           "timer": 360,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Creme fest ist und beim Rütteln nicht mehr wackelt."
+          "fertig": "die Creme fest ist und beim Rütteln nicht mehr wackelt"
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -253,7 +257,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**10 g** Kakaopulver durch ein feines Sieb gleichmäßig über die Oberfläche stäuben.",
+          "text": "**10 g** Backkakao durch ein feines Sieb gleichmäßig über die Oberfläche stäuben.",
           "timer": null,
           "waehrend": null
         }

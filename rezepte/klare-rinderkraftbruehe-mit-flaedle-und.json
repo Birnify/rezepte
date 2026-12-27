@@ -9,8 +9,8 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 60,
-    "gesamt": 140,
+    "arbeit": 68,
+    "gesamt": 100,
     "amTag": 25
   },
   "bild": "bilder/klare-rinderkraftbruehe-mit-flaedle-und.jpg",
@@ -47,13 +47,14 @@
     {
       "id": "bruehe",
       "name": "Kraftbrühe",
+      "kuerzel": "Kr",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 2,
         "text": "bis 2 Tage vorher",
         "lagerung": "Kühlschrank",
-        "hinweis": "abgedeckt, hält 3 Tage"
+        "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen; hält 3 Tage"
       },
       "merkmale": [
         "einfrierbar"
@@ -145,7 +146,7 @@
           "text": "Hackfleisch, Karotten, Lauch, Sellerie und Tomaten im Topf mischen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Hoch und schmal, ca. 3 l"
+          "hinweis": "Hoch und schmal, ca. {3} l"
         },
         {
           "id": "s02",
@@ -172,7 +173,8 @@
           "timer": 15,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Holzspatel über den Boden. Schluss, wenn graue Flocken aufsteigen"
+          "hinweis": "Mit dem Holzspatel über den Boden fahren.",
+          "fertig": "graue Flocken aufsteigen"
         },
         {
           "id": "s06",
@@ -192,7 +194,8 @@
           "timer": 45,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Nur leise wallen, nie sprudeln"
+          "hinweis": "Nur leise wallen, nie sprudeln",
+          "fertig": "die Brühe im Loch glasklar ist"
         },
         {
           "id": "s09",
@@ -205,7 +208,7 @@
           "text": "Brühe vorsichtig durch das Loch schöpfen und durchlaufen lassen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Nicht drücken; ca. 750 ml, glasklar"
+          "hinweis": "Nicht drücken; ca. {750} ml, glasklar"
         },
         {
           "id": "s11",
@@ -218,7 +221,8 @@
     {
       "id": "flaedle",
       "name": "Flädle",
-      "farbe": "#F2C230",
+      "kuerzel": "Fl",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 1,
@@ -234,11 +238,11 @@
       ],
       "zutaten": [
         {
-          "menge": 1,
-          "einheit": null,
-          "name": "Ei, Größe M",
-          "vorrat": true,
-          "skalierung": "ganz"
+          "menge": 50,
+          "einheit": "g",
+          "name": "Vollei",
+          "vorbereitung": "1 Ei Größe M wiegt ca. 50 g",
+          "vorrat": true
         },
         {
           "menge": 80,
@@ -280,7 +284,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Ei, Milch, Mehl, Salz und Muskat mit dem Schneebesen glatt rühren.",
+          "text": "Vollei, Milch, Mehl, Salz und Muskat mit dem Schneebesen glatt rühren.",
           "timer": null,
           "waehrend": "bruehe/s08"
         },
@@ -302,11 +306,11 @@
           "text": "Pfanne (**24 cm**) auf **Stufe 5** erhitzen und dünn mit Butter ausstreichen.",
           "timer": null,
           "waehrend": "bruehe/s08",
-          "hinweis": "Butter reicht für 3 Pfannkuchen"
+          "hinweis": "Butter reicht für {3} Pfannkuchen"
         },
         {
           "id": "s05",
-          "text": "Ein Drittel des Teigs eingießen und hauchdünn verschwenken.",
+          "text": "Für jeden Pfannkuchen je ca. **55 ml** Teig eingießen und hauchdünn verschwenken.",
           "timer": null,
           "waehrend": "bruehe/s08"
         },
@@ -319,7 +323,7 @@
         },
         {
           "id": "s07",
-          "text": "Zwei weitere Pfannkuchen ebenso backen.",
+          "text": "Den übrigen Teig in der Pfanne ebenso backen, zusammen **{3}** Pfannkuchen.",
           "timer": null,
           "waehrend": "bruehe/s08"
         },
@@ -329,14 +333,15 @@
           "timer": 10,
           "frei": true,
           "waehrend": "bruehe/s08",
-          "hinweis": "Fertig, wenn kalt und nicht klebrig – dann aufrollen und schneiden"
+          "fertig": "sie kalt sind und nicht mehr kleben"
         }
       ]
     },
     {
       "id": "gemuese",
       "name": "Gemüsewürfel",
-      "farbe": "#E07B2E",
+      "kuerzel": "Ge",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -413,6 +418,7 @@
     {
       "id": "anrichten",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -460,19 +466,19 @@
         },
         {
           "id": "s02",
-          "text": "Mit **10 ml** Sherry und **4 g** Salz abschmecken, dann grammweise bis höchstens **6 g** nachsalzen.",
+          "text": "Mit **10 ml** Sherry und **4 g** Salz abschmecken, dann grammweise nachsalzen: höchstens **6 g** Salz insgesamt.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Zwei tiefe Teller mit heißem Wasser vorwärmen und abtrocknen.",
+          "text": "**{2}** tiefe Teller mit heißem Wasser vorwärmen und abtrocknen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "Je die Hälfte der Gemüsewürfel in die Teller geben.",
+          "text": "Die Gemüsewürfel gleichmäßig auf die Teller verteilen.",
           "timer": null,
           "waehrend": null
         },
@@ -481,7 +487,7 @@
           "text": "Je eine kleine Handvoll Flädle dazugeben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Zusammen ca. 1,5 Pfannkuchen"
+          "hinweis": "Zusammen ca. {1,5} Pfannkuchen"
         },
         {
           "id": "s06",

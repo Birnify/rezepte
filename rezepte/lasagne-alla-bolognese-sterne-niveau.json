@@ -8,6 +8,7 @@
     "einfrierbar"
   ],
   "portionen": 2,
+  "ansatz": 3,
   "zeiten": {
     "arbeit": 80,
     "gesamt": 140,
@@ -43,6 +44,7 @@
     {
       "id": "bechamel",
       "name": "Béchamel",
+      "kuerzel": "Bé",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -100,14 +102,15 @@
           "text": "Milch mit Lorbeerblatt unter gelegentlichem Rühren auf **Stufe 5** erhitzen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "bis kurz vor den Siedepunkt"
+          "fertig": "am Rand kleine Bläschen aufsteigen, kurz vor dem Kochen"
         },
         {
           "id": "s02",
           "text": "Vom Kochfeld ziehen und **10 Minuten** ziehen lassen.",
           "timer": 10,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Deckel auflegen, sonst bildet sich eine Haut."
         },
         {
           "id": "s03",
@@ -121,7 +124,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": "bechamel/s02",
-          "hinweis": "feinblasig, riecht nach Butterkeks"
+          "fertig": "die Mehlschwitze feinblasig ist und nach Butterkeks riecht"
         },
         {
           "id": "s05",
@@ -152,21 +155,23 @@
           "text": "**20 Minuten** auf **Stufe 2–3** leise simmern, alle 2–3 Minuten am Boden rühren.",
           "timer": 20,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Béchamel den Löffelrücken deckt und nicht mehr mehlig schmeckt"
         },
         {
           "id": "s10",
           "text": "Mit Muskat abschmecken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "ca. 400 ml, deckt einen Löffelrücken"
+          "hinweis": "Es sollen ca. {400} ml sein."
         }
       ]
     },
     {
       "id": "ragu",
       "name": "Ragù erwärmen",
-      "farbe": "#F2C230",
+      "kuerzel": "Re",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -189,7 +194,7 @@
           "einheit": null,
           "name": "Wasser",
           "vorrat": true,
-          "vorbereitung": "2–3 EL bei Bedarf"
+          "vorbereitung": "nur bei Bedarf, esslöffelweise"
         }
       ],
       "schritte": [
@@ -199,14 +204,15 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Ist es sehr fest, 2–3 EL Wasser einrühren"
+          "hinweis": "Ist es sehr fest, **2–3 EL** Wasser einrühren."
         }
       ]
     },
     {
       "id": "pasta",
       "name": "Pastaplatten",
-      "farbe": "#E07B2E",
+      "kuerzel": "Pa",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -255,33 +261,36 @@
       ],
       "schritte": [
         {
+          "id": "s04",
+          "text": "**3 l** Wasser mit **30 g** Salz auf **Stufe 9** aufkochen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
           "id": "s01",
           "text": "Teig mit der Nudelmaschine bis zur vorletzten Stufe ausrollen (ca. **1 mm**).",
           "timer": null,
-          "waehrend": null
+          "waehrend": "pasta/s04"
         },
         {
           "id": "s02",
-          "text": "In **5 Platten** von 20 × 15 cm schneiden, passend zur Form.",
+          "text": "In **{5} Platten** von 20 × 15 cm schneiden, passend zur Form.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "pasta/s04"
         },
         {
           "id": "s03",
           "text": "Reste zu einer weiteren Lage zusammensetzen.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s04",
-          "text": "**3 l** Wasser mit **30 g** Salz auf **Stufe 9** aufkochen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": "pasta/s04"
         },
         {
           "id": "s05",
           "text": "Die Platten einzeln **30 Sekunden** kochen und in kaltes Wasser heben.",
-          "timer": null,
+          "timer": 0.5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -295,6 +304,7 @@
     {
       "id": "anrichten",
       "name": "Backen und Anrichten",
+      "kuerzel": "Ba",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -335,72 +345,80 @@
         {
           "id": "s01",
           "text": "Den Ofen auf **180 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
           "text": "Die Auflaufform mit **10 g** Butter ausstreichen.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "anrichten/s01",
           "hinweis": "gekaufte Platten nur zuschneiden"
         },
         {
           "id": "s03",
-          "text": "**2 EL** Béchamel (30 ml) und **2 EL** Ragù (30 g) auf dem Boden verstreichen.",
+          "text": "**{2} EL** Béchamel ({30} ml) und **{2} EL** Ragù ({30} g) auf dem Boden verstreichen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s04",
-          "text": "Vier Schichten bauen, je zuerst 1 Pastaplatte und **110 g** Ragù, dünn verstrichen.",
+          "text": "Je Form {=vier} Schichten bauen: je Schicht zuerst 1 Pastaplatte, darauf **110 g** Ragù, dünn verstrichen.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "anrichten/s01",
           "hinweis": "Platten nicht andrücken"
         },
         {
           "id": "s05",
-          "text": "Darauf **60 ml** Béchamel (4 EL) in Klecksen und **8 g** Parmesan (1 gehäufter EL).",
+          "text": "Darauf je Schicht **60 ml** Béchamel (4 EL) in Klecksen und **8 g** Parmesan (1 gehäufter EL).",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s06",
           "text": "Mit der fünften Pastaplatte abschließen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s07",
-          "text": "Die übrige Béchamel (ca. **130 ml**) bis in die Ecken darauf verstreichen.",
+          "text": "Die übrige Béchamel (ca. **{130} ml**) bis in die Ecken darauf verstreichen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s08",
-          "text": "Das übrige Ragù (**30 g**) in kleinen Tupfen daraufsetzen.",
+          "text": "Das übrige Ragù (**{30} g**) in kleinen Tupfen daraufsetzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s09",
-          "text": "Mit dem übrigen Parmesan (ca. **28 g**) bestreuen, **10 g** Butter in Flöckchen.",
+          "text": "Mit dem übrigen Parmesan (ca. **{28} g**) bestreuen, **10 g** Butter in Flöckchen daraufsetzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s10",
-          "text": "**30–35 Minuten** auf der mittleren Schiene backen, bis die Mitte mindestens **75 °C** Kerntemperatur hat.",
+          "text": "**30–35 Minuten** bei **180 °C** auf der mittleren Schiene backen.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "blubbert am Rand, goldbraun gefleckt"
+          "hinweis": "Fühler in die Mitte der Lasagne stecken.",
+          "fertig": "die Mitte mindestens 75 °C hat, der Rand blubbert und sie goldbraun gefleckt ist",
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s11",
-          "text": "Für mehr Kruste am Ende **2–3 Minuten** grillen und dabeibleiben.",
-          "timer": null,
-          "waehrend": null
+          "text": "Für mehr Kruste den Grill mit **250 °C** zuschalten, **2–3 Minuten** grillen und dabeibleiben.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Oberfläche kräftig goldbraun ist",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         },
         {
           "id": "s12",

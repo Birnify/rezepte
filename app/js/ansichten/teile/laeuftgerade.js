@@ -4,7 +4,7 @@ import { registriereAktion, registriereBlatt, nachDemZeichnen, neuZeichnen } fro
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../../kern/blatt.js';
 import { gehe, ersetze } from '../../kern/router.js';
 import { adresse, lies, istKochablauf } from '../../adressen.js';
-import { esc } from '../../helfer.js';
+import { esc, fett } from '../../helfer.js';
 import { vorgang, gerichtAus } from '../../modell/vorgang.js';
 import { findeTimer, timerOrt } from '../../modell/timer.js';
 import { zeigeTimer } from '../../modell/kochfolge.js';
@@ -24,7 +24,7 @@ const knopf = ({ aktion, key, text, unter, haupt, klasse = '' }) => `<button typ
 const AKTION = { laenger: 'laeuftLaenger', erledigt: 'laeuftErledigt', beenden: 'laeuftBeenden', zumTeil: 'laeuftZumTeil' };
 
 function aufgeklappt(t) {
-  const text = [t.zeichen && `<span>${esc(t.zeichen)}</span>`, t.gericht && `<span class="leise">${esc(t.gericht)}</span>`, t.wecker && `<span>${weckerSatz(t.wecker)}</span>`].filter(Boolean);
+  const text = [...t.zeichen.map((x) => `<span>${fett(x)}</span>`), t.gericht && `<span class="leise">${esc(t.gericht)}</span>`, t.wecker && `<span>${weckerSatz(t.wecker)}</span>`].filter(Boolean);
   return `<div class="warteinhalt">${text.length ? `<p class="spalte">${text.join('')}</p>` : ''}
       <div class="warteknoepfe">${t.knoepfe.map((k) => knopf({ ...k, aktion: AKTION[k.art], key: t.id })).join('')}</div></div>`;
 }

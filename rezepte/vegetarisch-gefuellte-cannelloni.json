@@ -27,13 +27,14 @@
     {
       "id": "sauce",
       "name": "Tomaten-Sahne-Sauce",
+      "kuerzel": "Ts",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "abgedeckt im Kühlschrank"
+        "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -99,7 +100,7 @@
           "text": "Zwiebel und Knoblauch darin anschwitzen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "bis sie glasig sind"
+          "fertig": "beide glasig sind"
         },
         {
           "id": "s03",
@@ -113,7 +114,7 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Sauce leicht eingedickt ist."
+          "fertig": "die Sauce leicht eingedickt ist"
         },
         {
           "id": "s05",
@@ -126,7 +127,8 @@
     {
       "id": "fuellung",
       "name": "Spinatfüllung",
-      "farbe": "#F2C230",
+      "kuerzel": "Sp",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -174,7 +176,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Spinat mit wenig Wasser im Topf auf **Stufe 7** aufkochen.",
+          "text": "Blattspinat mit wenig Wasser im Topf auf **Stufe 7** aufkochen.",
           "timer": null,
           "waehrend": "sauce/s04"
         },
@@ -201,6 +203,7 @@
     {
       "id": "anrichten",
       "name": "Backen und Anrichten",
+      "kuerzel": "Ba",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -234,32 +237,42 @@
         {
           "id": "s01",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
+        },
+        {
+          "id": "s08",
+          "text": "Die Sauce auf **Stufe 3** unter Rühren erwärmen, bis sie dampft.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01",
+          "hinweis": "Nur, wenn sie aus dem Kühlschrank kommt."
         },
         {
           "id": "s02",
           "text": "Den abgetropften Mozzarella würfeln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s03",
           "text": "Cannelloni mit einem Teelöffel mit der Spinatmischung füllen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s04",
           "text": "Die Cannelloni nebeneinander in eine Auflaufform legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s05",
           "text": "Sauce gleichmäßig darüber verteilen, Mozzarellawürfel darüberstreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s06",
@@ -267,15 +280,18 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Sauce am Rand blubbert und ein Messer leicht durch die Nudeln geht."
+          "fertig": "die Sauce am Rand blubbert und ein Messer leicht durch die Nudeln geht",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s07",
-          "text": "Zum Schluss **1–2 Minuten** unter dem Grill bräunen.",
+          "text": "Zum Schluss den Grill mit **250 °C** zuschalten und **1–2 Minuten** bräunen.",
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "hinweis": "bis goldbraun"
+          "hinweis": "Dabeibleiben, das geht schnell.",
+          "fertig": "der Käse goldbraun ist",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         }
       ]
     }

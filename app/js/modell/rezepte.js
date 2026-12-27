@@ -13,15 +13,37 @@ export function uebernimmDaten({ stand, rezepte, vorrat, schrittnummern }) {
 export const rezept = (id) => daten.rezepte.find((r) => r.id === id);
 export const baustein = (r, id) => r?.bausteine.find((b) => b.id === id);
 
-export const portionen = (r) => z.portionen[r.id] || r.portionen;
-export const faktor = (r) => portionen(r) / r.portionen;
+/** Backen: nur halbe, einfache, doppelte Menge; einen Ansatz (die Springform) gibt es nicht halb. */
+const backstufen = (r) => [...(r.ansatz ? [] : [r.portionen / 2]), r.portionen, r.portionen * 2];
 
-/** Nächste Portionszahl; richtung ist -1 oder 1. Backen: nur halbe, einfache, doppelte Menge. */
+/** Eine früher eingestellte halbe Menge gilt nicht mehr, wenn das Rezept inzwischen in Ansätzen rechnet. */
+export function portionen(r) {
+  const n = z.portionen[r.id] || r.portionen;
+  return r.ansatz && r.kategorie === 'Backen' && n < r.portionen ? r.portionen : n;
+}
+
+/** Wie viele ganze Ansätze diese Portionszahl braucht (`ansatz`: für wie viele einer reicht). */
+const ansaetze = (r, n) => Math.max(1, Math.ceil(n / r.ansatz - 1e-9));
+/** Womit alle Mengen malgenommen werden: Mit `ansatz` nur ganze Vielfache, denn eine Gans gibt es nicht anderthalbmal. */
+export const faktor = (r) => (r.ansatz ? ansaetze(r, portionen(r)) : portionen(r) / r.portionen);
+
+const MAL = { 2: 'verdoppelt', 3: 'verdreifacht' };
+/** Der Satz am Portionsregler, wenn das Rezept in Ansätzen rechnet, sonst leer: was die nächste Portion auslöst oder gerade gilt. */
+export function ansatzHinweis(r) {
+  if (!r.ansatz) return '';
+  const { ansatz } = r;
+  const n = ansaetze(r, portionen(r));
+  if (n === 1) return `${ansatz === 1 ? '1 Portion ist das ganze Rezept.' : `Das Rezept reicht bis ${ansatz} Portionen.`} Ab ${ansatz + 1} wird alles verdoppelt.`;
+  const [von, bis] = [ansatz * (n - 1) + 1, ansatz * n];
+  return `Für ${von === bis ? von : `${von} bis ${bis}`} Portionen wird alles ${MAL[n] ?? `mal ${n} genommen`}.`;
+}
+
+/** Nächste Portionszahl; richtung ist -1 oder 1. */
 export function naechstePortionen(r, richtung) {
   const n = portionen(r);
   if (r.kategorie !== 'Backen') return Math.min(48, Math.max(1, n + richtung));
-  const stufen = [r.portionen / 2, r.portionen, r.portionen * 2];
-  return stufen[Math.min(2, Math.max(0, stufen.indexOf(n) + richtung))];
+  const stufen = backstufen(r);
+  return stufen[Math.min(stufen.length - 1, Math.max(0, stufen.indexOf(n) + richtung))];
 }
 export function setzePortionen(r, n) {
   z.portionen[r.id] = n;

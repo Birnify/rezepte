@@ -22,6 +22,7 @@
     {
       "id": "curryreis",
       "name": "Curryreis",
+      "kuerzel": "Cu",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -100,7 +101,7 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Reis gar und die Brühe aufgesogen ist"
+          "fertig": "der Reis gar und die Brühe aufgesogen ist"
         },
         {
           "id": "s06",

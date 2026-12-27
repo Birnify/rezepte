@@ -3,11 +3,11 @@
 import { heute, isoTag, tagPlus, tagKurz, wochentag } from '../helfer.js';
 import { adresse, istKochablauf, lies } from '../adressen.js';
 import { z, speichern } from './stand.js';
-import { erledigt, faktor } from './rezepte.js';
+import { erledigt } from './rezepte.js';
 import { teilKey, schrittKey, vorgang, vorgaengeVon, vorgangFuer, neueKennung, leererVorgang, setzeTeile } from './vorgang.js';
 import { aktiverVorgang, begonneneTeile, hatBegonnen, liegtGeblieben, wartet, wartenderTeil } from './lebenslauf.js';
 import { raeumeVorgaenger, abgelaufen } from './timer.js';
-import { satzUmgerechnet } from './schrittzutaten.js';
+import { schrittSatz } from './schrittangaben.js';
 import { geplant, terminFuer, tagVon, termin } from './plan.js';
 
 /** Was noch zu tun ist. Ein wartender Teil gehört nicht dazu: Seine Schritte sind getan. */
@@ -72,7 +72,7 @@ export function kochSchritte(r, bausteine) {
 }
 
 /** Der Satz eines Schritts mit den Mengen für die eingestellten Portionen (fette Stellen in **…**). */
-export const schrittText = (r, schritt) => satzUmgerechnet(schritt.text, schritt.b, faktor(r), r.portionen);
+export const schrittText = (r, schritt) => schrittSatz(r, schritt.b, schritt);
 
 /**
  * Der Vorgang für diese Teile; liefert die Kennung. Wird das Gericht schon gekocht, kommen sie dort dazu: Jedes Gericht hat

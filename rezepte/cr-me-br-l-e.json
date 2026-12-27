@@ -11,7 +11,7 @@
   "zeiten": {
     "arbeit": 30,
     "gesamt": 480,
-    "amTag": 40
+    "amTag": 30
   },
   "bild": "bilder/cr-me-br-l-e.jpg",
   "quelle": "Claude",
@@ -28,7 +28,7 @@
     "Bild: https://commons.wikimedia.org/wiki/File:2014_0531_Cr%C3%A8me_br%C3%BBl%C3%A9e_Doi_Mae_Salong_(cropped).jpg (CC BY-SA 3.0, Wikimedia Commons)"
   ],
   "geraete": [
-    "2 flache Förmchen",
+    "flache Förmchen (150–180 ml), je Portion eines",
     "Auflaufform",
     "feines Sieb",
     "Küchenthermometer"
@@ -40,6 +40,7 @@
     {
       "id": "creme",
       "name": "Vanillecreme",
+      "kuerzel": "Va",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -52,7 +53,7 @@
       "zukaufen": null,
       "arbeit": 20,
       "geraete": [
-        "2 flache Förmchen",
+        "flache Förmchen (150–180 ml), je Portion eines",
         "Auflaufform",
         "feines Sieb",
         "Küchenthermometer"
@@ -67,8 +68,7 @@
           "menge": 0.5,
           "einheit": null,
           "name": "Vanilleschote",
-          "vorbereitung": "längs aufgeschlitzt, Mark ausgekratzt",
-          "skalierung": "fest"
+          "vorbereitung": "längs aufgeschlitzt, Mark ausgekratzt"
         },
         {
           "menge": 1,
@@ -77,11 +77,10 @@
           "vorrat": true
         },
         {
-          "menge": 3,
-          "einheit": null,
+          "menge": 55,
+          "einheit": "g",
           "name": "Eigelb",
-          "vorbereitung": "Größe M, ca. 55 g",
-          "skalierung": "ganz",
+          "vorbereitung": "1 Eigelb Größe M wiegt ca. 18 g",
           "vorrat": true
         },
         {
@@ -116,23 +115,24 @@
           "id": "s04",
           "text": "Ofen auf **130 °C** Ober-/Unterhitze vorheizen, Rost mittig.",
           "timer": null,
-          "waehrend": "creme/s03"
+          "waehrend": "creme/s03",
+          "geraet": { "name": "ofen", "grad": 130, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s05",
-          "text": "**2** Förmchen (je **150–180 ml**, 2,5–3 cm hoch) in eine Auflaufform stellen.",
+          "text": "Je Portion **1** flaches Förmchen (**150–180 ml**, 2,5–3 cm hoch) in eine Auflaufform stellen.",
           "timer": null,
           "waehrend": "creme/s03"
         },
         {
           "id": "s06",
-          "text": "Etwa **1 l** Wasser auf **Stufe 9** aufkochen und vom Herd nehmen.",
+          "text": "Etwa **{1} l** Wasser auf **Stufe 9** aufkochen und vom Herd nehmen.",
           "timer": null,
           "waehrend": "creme/s03"
         },
         {
           "id": "s07",
-          "text": "**3 Eigelb** mit **35 g** Zucker nur glatt verrühren.",
+          "text": "**55 g** Eigelb mit **35 g** Zucker nur glatt verrühren.",
           "timer": null,
           "waehrend": "creme/s03",
           "hinweis": "nicht schaumig schlagen"
@@ -161,7 +161,7 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn Schaum und Bläschen oben gesammelt sind"
+          "hinweis": "Bläschen hinterlassen sonst Löcher in der Oberfläche"
         },
         {
           "id": "s12",
@@ -177,11 +177,13 @@
         },
         {
           "id": "s14",
-          "text": "**30–40 Minuten** bei **130 °C** garen, bis der Kern **80 °C** hat und sie wie Pudding wackelt.",
+          "text": "Im Wasserbad **30–40 Minuten** bei **130 °C** garen.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Als Ganzes, ohne flüssige Wellen; ab 25 Min. alle 5 Min. prüfen"
+          "hinweis": "Ab 25 Minuten alle 5 Minuten prüfen",
+          "fertig": "der Kern 80 °C hat und die Creme wie Pudding wackelt, ohne flüssige Wellen",
+          "geraet": { "name": "ofen", "grad": 130, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s15",
@@ -195,7 +197,7 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Förmchen nur noch lauwarm sind"
+          "hinweis": "Erst abdecken, wenn sie lauwarm ist, sonst tropft Kondenswasser auf die Creme"
         },
         {
           "id": "s17",
@@ -210,6 +212,7 @@
     {
       "id": "karamell",
       "name": "Karamell und Anrichten",
+      "kuerzel": "Ka",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -250,20 +253,22 @@
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Creme oben eiskalt und fest, aber nicht gefroren ist"
+          "fertig": "die Creme oben eiskalt und fest, aber nicht gefroren ist"
+        },
+        {
+          "id": "s03",
+          "text": "Den Rost weit oben einschieben: Die Creme soll **5–7 cm** unter den Heizstäben stehen.",
+          "timer": null,
+          "waehrend": "karamell/s01"
         },
         {
           "id": "s02",
           "text": "Ofen **10 Minuten** mit Grill auf **250–275 °C** vorheizen.",
           "timer": 10,
-          "frei": false,
-          "waehrend": "karamell/s01"
-        },
-        {
-          "id": "s03",
-          "text": "Rost weit oben, Oberfläche **5–7 cm** unter den Heizstäben.",
-          "timer": null,
-          "waehrend": "karamell/s01"
+          "frei": true,
+          "waehrend": "karamell/s01",
+          "fertig": "die Heizstäbe glühen",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         },
         {
           "id": "s04",
@@ -289,7 +294,9 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Raus, wenn Zucker geschmolzen, bernsteinfarben; dunkle Punkte gut, schwarz bitter"
+          "hinweis": "Dunkle Punkte sind gut, schwarz schmeckt bitter",
+          "fertig": "der Zucker geschmolzen und bernsteinfarben ist",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         },
         {
           "id": "s08",

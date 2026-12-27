@@ -32,6 +32,7 @@
     {
       "id": "moehren",
       "name": "Glasierte Möhren",
+      "kuerzel": "Gm",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -52,7 +53,7 @@
           "menge": 300,
           "einheit": "g",
           "name": "Bundmöhren",
-          "vorbereitung": "mit Grün, ca. 8 kleine"
+          "vorbereitung": "mit Grün, kleine, je ca. 40 g"
         },
         {
           "menge": 150,
@@ -113,7 +114,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Möhren dünn schälen, das Grün bis auf ca. **1 cm** abschneiden.",
+          "text": "Bundmöhren dünn schälen, das Grün bis auf ca. **1 cm** abschneiden.",
           "timer": null,
           "waehrend": null
         },
@@ -139,16 +140,15 @@
         },
         {
           "id": "s05",
-          "text": "Möhren in einer Lage in die Edelstahlpfanne legen.",
+          "text": "Bundmöhren in einer Lage in die Edelstahlpfanne legen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s06",
-          "text": "Saft, Fond (optional), **20 g** Butter, Zucker und Salz zugeben.",
+          "text": "Möhrensaft, Fond (optional), **20 g** Butter, **0,25 TL** Zucker und **0,25 TL** Salz zugeben.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "Je 0,25 TL Zucker und Salz"
+          "waehrend": null
         },
         {
           "id": "s07",
@@ -162,7 +162,7 @@
           "timer": 11,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Messer dringt leicht ein, noch Biss"
+          "fertig": "ein Messer leicht eindringt, die Möhren aber noch Biss haben"
         },
         {
           "id": "s09",
@@ -170,7 +170,7 @@
           "timer": 4,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Rundum glänzend, nicht braun"
+          "fertig": "die Möhren rundum glänzen, aber nicht bräunen"
         },
         {
           "id": "s10",

@@ -27,6 +27,7 @@
     {
       "id": "waffeln",
       "name": "Waffeln",
+      "kuerzel": "Wa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -40,12 +41,11 @@
       "arbeit": 30,
       "zutaten": [
         {
-          "menge": 1,
-          "einheit": null,
-          "name": "Ei",
+          "menge": 50,
+          "einheit": "g",
+          "name": "Vollei",
           "vorrat": true,
-          "vorbereitung": "verquirlt",
-          "skalierung": "ganz"
+          "vorbereitung": "verquirlt, 1 Ei Größe M wiegt ca. 50 g"
         },
         {
           "menge": 50,
@@ -63,13 +63,13 @@
           "menge": 2,
           "einheit": "g",
           "name": "Vanillinzucker",
-          "vorbereitung": "ca. 0,5 TL"
+          "vorbereitung": "1 TL wiegt ca. 4 g"
         },
         {
           "menge": null,
           "einheit": null,
           "name": "Rum",
-          "vorbereitung": "1 kleiner Schuss"
+          "vorbereitung": "kleiner Schuss, nach Geschmack"
         },
         {
           "menge": 100,
@@ -81,7 +81,7 @@
           "menge": 1.5,
           "einheit": "g",
           "name": "Backpulver",
-          "vorbereitung": "knapp 0,5 TL"
+          "vorbereitung": "1 TL wiegt ca. 4 g"
         },
         {
           "menge": 100,
@@ -99,7 +99,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Das Ei mit **50 g** Zucker und Margarine mit dem Handrührgerät glatt und schaumig rühren.",
+          "text": "Vollei mit **50 g** Zucker und Margarine mit dem Handrührgerät glatt und schaumig rühren.",
           "timer": null,
           "waehrend": null
         },
@@ -132,7 +132,8 @@
           "id": "s06",
           "text": "Den Teig portionsweise zu Waffeln backen und heiß servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Waffeln goldbraun sind"
         }
       ]
     }

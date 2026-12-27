@@ -36,6 +36,7 @@
     {
       "id": "teig",
       "name": "Hefeteig",
+      "kuerzel": "He",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -82,11 +83,11 @@
           "vorrat": true
         },
         {
-          "menge": 1,
-          "einheit": null,
-          "name": "Ei",
+          "menge": 50,
+          "einheit": "g",
+          "name": "Vollei",
           "vorrat": true,
-          "skalierung": "ganz"
+          "vorbereitung": "1 Ei Größe M wiegt ca. 50 g"
         },
         {
           "menge": 1,
@@ -117,7 +118,7 @@
         },
         {
           "id": "s03",
-          "text": "Zucker, Ei, Salz und die warme Milch-Butter-Mischung zugeben.",
+          "text": "Zucker, Vollei, Salz und die warme Milch-Butter-Mischung zugeben.",
           "timer": null,
           "waehrend": null
         },
@@ -134,7 +135,7 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Teig deutlich aufgegangen, fast verdoppelt ist"
+          "fertig": "der Teig deutlich aufgegangen, fast verdoppelt ist"
         },
         {
           "id": "s06",
@@ -154,13 +155,14 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Ringe sichtbar aufgegangen und luftig sind"
+          "fertig": "die Ringe sichtbar aufgegangen und luftig sind"
         }
       ]
     },
     {
       "id": "ausbacken",
       "name": "Ausbacken und Glasur",
+      "kuerzel": "Ag",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -213,14 +215,16 @@
           "text": "Pflanzenöl in einem Topf auf **180 °C** erhitzen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Bläschen am Holzstiel"
+          "hinweis": "Fett nie allein lassen, Topf höchstens halb voll.",
+          "fertig": "am Holzstiel Bläschen aufsteigen"
         },
         {
           "id": "s02",
           "text": "Die Donuts im heißen Öl je Seite **2 Minuten** ausbacken.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "beide Seiten goldbraun sind"
         },
         {
           "id": "s03",
@@ -230,7 +234,7 @@
         },
         {
           "id": "s04",
-          "text": "Entweder in gesiebtem Puderzucker wälzen oder in eine Glasur aus **15 ml** Milch und Puderzucker tauchen und Perlen aufstreuen.",
+          "text": "Entweder in gesiebtem Puderzucker wälzen oder in eine Glasur aus **15 ml** Milch und Puderzucker tauchen und Zuckerperlen aufstreuen.",
           "timer": null,
           "waehrend": null
         }

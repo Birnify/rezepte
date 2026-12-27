@@ -33,10 +33,13 @@ export function bereitZaehler(r, bausteine) {
 }
 
 /** Bei anderer Portionszahl der Satz unter dem Titel, sonst leer. */
-export function portionenHinweis(r) {
+export const portionenHinweis = (r) => (portionen(r) === r.portionen ? '' : `für ${portionenText(portionen(r))}`);
+
+/** Was bei größerer Menge anders ist, ab der anderthalbfachen: Sätze für die graue Zeile „Größere Menge". */
+export function groessereMenge(r) {
   const f = faktor(r);
-  if (f === 1) return '';
-  return `für ${portionenText(portionen(r))}${f >= 2 ? ' · Topf- und Pfannengröße prüfen' : ''}`;
+  if (f < 1.5) return [];
+  return ['Aufkochen und Einkochen dauern länger. Es gilt das Fertig-Zeichen, nicht die Zeit.', ...(f >= 2 ? ['Topf- und Pfannengröße prüfen.'] : [])];
 }
 
 /** Für welchen Tag: ohne genannte Liste heute; bei einer Liste ihr gemeinsamer Plantag, falls er nicht heute ist. */

@@ -11,7 +11,7 @@
   "zeiten": {
     "arbeit": 50,
     "gesamt": 2600,
-    "amTag": 25
+    "amTag": 15
   },
   "bild": "bilder/graved-lachs-mit-senf-dill.jpg",
   "quelle": "Claude",
@@ -44,6 +44,7 @@
     {
       "id": "beizlachs",
       "name": "Gebeizter Lachs",
+      "kuerzel": "Gl",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -115,7 +116,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Lachs kalt abspülen und sehr gründlich trocken tupfen.",
+          "text": "Lachsfilet kalt abspülen und sehr gründlich trocken tupfen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: wird roh gegessen"
@@ -142,7 +143,7 @@
         },
         {
           "id": "s05",
-          "text": "Pfeffer, Koriandersaat und Wacholder im Mörser grob zerstoßen.",
+          "text": "Pfefferkörner, Koriandersaat und Wacholderbeeren im Mörser grob zerstoßen.",
           "timer": null,
           "waehrend": null
         },
@@ -177,14 +178,14 @@
           "timer": 2160,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Unterstes Kühlschrankfach. Beim Wenden die Lake durch den Beutel einmassieren"
+          "hinweis": "Unterstes Kühlschrankfach. Beim Wenden die Lake durch den Beutel einmassieren",
+          "fertig": "der Lachs fest, dunkler und leicht glasig ist"
         },
         {
           "id": "s11",
           "text": "Nach dem Beizen den Lachs aus dem Beutel nehmen.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "Fest, dunkler, leicht glasig"
+          "waehrend": null
         },
         {
           "id": "s12",
@@ -210,14 +211,16 @@
           "timer": 360,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Bis matt und leicht klebrig. So verteilt sich das Salz, er lässt sich hauchdünn schneiden"
+          "hinweis": "So verteilt sich das Salz, und er lässt sich hauchdünn schneiden",
+          "fertig": "die Oberfläche matt und leicht klebrig ist"
         }
       ]
     },
     {
       "id": "sauce",
       "name": "Senf-Dill-Sauce",
-      "farbe": "#F2C230",
+      "kuerzel": "Sd",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 2,
@@ -283,7 +286,7 @@
         },
         {
           "id": "s03",
-          "text": "Dillspitzen unterrühren und **30 Minuten** kalt stellen.",
+          "text": "Dill unterrühren und **30 Minuten** kalt stellen.",
           "timer": 30,
           "frei": true,
           "waehrend": null
@@ -293,6 +296,7 @@
     {
       "id": "anrichten",
       "name": "Lachs und Anrichten",
+      "kuerzel": "La",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -360,7 +364,7 @@
         },
         {
           "id": "s04",
-          "text": "Brotscheiben mit der Butter dünn bestreichen.",
+          "text": "Roggenbrot mit der Butter dünn bestreichen.",
           "timer": null,
           "waehrend": null
         },
@@ -379,7 +383,7 @@
         },
         {
           "id": "s07",
-          "text": "Mit den Dillspitzen bestreuen.",
+          "text": "Mit dem Dill bestreuen.",
           "timer": null,
           "waehrend": null
         },

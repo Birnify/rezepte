@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 35,
-    "gesamt": 40,
-    "amTag": 40
+    "gesamt": 60,
+    "amTag": 60
   },
   "bild": "bilder/risotto-alla-parmigiana-sterne-niveau.jpg",
   "quelle": "Claude",
@@ -39,6 +39,7 @@
     {
       "id": "risotto",
       "name": "Risotto",
+      "kuerzel": "Ri",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -73,7 +74,7 @@
           "menge": 30,
           "einheit": "g",
           "name": "Schalotten",
-          "vorbereitung": "1 Stück, sehr fein gewürfelt"
+          "vorbereitung": "1 Schalotte wiegt ca. 30 g, sehr fein gewürfelt"
         },
         {
           "menge": 140,
@@ -159,11 +160,11 @@
         },
         {
           "id": "s06",
-          "text": "Reis **2 Minuten** auf **Stufe 6** unter ständigem Rühren rösten, ohne zu bräunen.",
+          "text": "Risottoreis **2 Minuten** auf **Stufe 6** unter ständigem Rühren rösten, ohne zu bräunen.",
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Körner am Rand glasig, leises Knistern"
+          "fertig": "die Körner am Rand glasig sind und leise knistern"
         },
         {
           "id": "s07",
@@ -177,7 +178,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "hinweis": "kein Alkoholgeruch mehr"
+          "fertig": "es nicht mehr nach Alkohol riecht"
         },
         {
           "id": "s09",
@@ -187,7 +188,7 @@
         },
         {
           "id": "s10",
-          "text": "**3 g** Salz und Fond zugeben, bis der Reis knapp bedeckt ist (ca. **150 ml**).",
+          "text": "**3 g** Salz und Fond zugeben, bis der Reis knapp bedeckt ist (ca. **{150} ml**).",
           "timer": null,
           "waehrend": null
         },
@@ -203,7 +204,7 @@
           "timer": 15,
           "frei": false,
           "waehrend": null,
-          "hinweis": "500–600 ml Fond gesamt; beim letzten etwas flüssiger lassen"
+          "hinweis": "**500–600 ml** Fond gesamt; beim letzten etwas flüssiger lassen"
         },
         {
           "id": "s13",
@@ -221,7 +222,7 @@
         },
         {
           "id": "s15",
-          "text": "Eiskalte Butter (**35 g**) und Parmesan zugeben.",
+          "text": "**35 g** eiskalte Butter und Parmesan zugeben.",
           "timer": null,
           "waehrend": null
         },

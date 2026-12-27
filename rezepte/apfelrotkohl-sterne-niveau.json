@@ -45,6 +45,7 @@
     {
       "id": "marinade",
       "name": "Marinierter Rotkohl",
+      "kuerzel": "Mr",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -110,7 +111,7 @@
         },
         {
           "id": "s02",
-          "text": "**500 g** geputzten Kohl in **2 mm** feine Streifen hobeln oder schneiden.",
+          "text": "**500 g** geputzten Rotkohl in **2 mm** feine Streifen hobeln oder schneiden.",
           "timer": null,
           "waehrend": null
         },
@@ -126,7 +127,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "glänzt und zieht Saft"
+          "fertig": "der Kohl glänzt und Saft zieht"
         },
         {
           "id": "s05",
@@ -146,13 +147,14 @@
           "timer": 720,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Kohl deutlich mürbe und durchgehend violettrot ist"
+          "fertig": "der Kohl deutlich mürbe und durchgehend violettrot ist"
         }
       ]
     },
     {
       "id": "schmoren",
       "name": "Schmoren und Anrichten",
+      "kuerzel": "Sa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -292,7 +294,8 @@
           "timer": 75,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Weich, leichter Biss. Ohne Flüssigkeit am Boden 2–3 EL Wasser zugeben"
+          "hinweis": "Keine Flüssigkeit am Boden: **{2–3} EL** Wasser zugeben",
+          "fertig": "der Kohl weich ist, aber noch leichten Biss hat"
         },
         {
           "id": "s08",
@@ -300,7 +303,7 @@
           "timer": 10,
           "frei": false,
           "waehrend": null,
-          "hinweis": "sirupartig, kaum Saft am Boden"
+          "fertig": "der Saft sirupartig ist und kaum noch am Boden steht"
         },
         {
           "id": "s09",
@@ -319,7 +322,7 @@
           "text": "Mit **1 TL** Essig, Salz und Pfeffer deutlich süß-sauer abschmecken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Fehlt Frische: tropfenweise Essig. Fehlt Rundung: 1 TL Gelee dazu"
+          "hinweis": "Fehlt Frische: tropfenweise Essig. Fehlt Rundung: **{1} TL** Gelee dazu"
         }
       ]
     }

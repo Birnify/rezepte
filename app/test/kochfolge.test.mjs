@@ -66,7 +66,7 @@ test('Regel 1: Begonnen wird mit der längsten restlichen Wartezeit, bei Gleichs
 });
 
 test('Regel 2 und 4: Warten heißt wechseln, Abgelaufenes geht vor, der laufende Schritt bleibt stehen', () => {
-  const k = kunst('wechsel', { a: [warte(30, { text: 'Im Ofen backen.', hinweis: 'Goldbraun.' }), hand], b: [hand, hand, hand] });
+  const k = kunst('wechsel', { a: [warte(30, { text: 'Im Ofen backen.', fertig: 'er goldbraun ist' }), hand], b: [hand, hand, hand] });
   assert.deepEqual(k.bild(0).haupt, { art: 'starten', text: '30 Min. starten', dunkel: true });
   assert.equal(k.bild(0).danach.wechselZu, 'B');
   assert.equal(k.weiter(0), 'b1');
@@ -81,7 +81,7 @@ test('Regel 2 und 4: Warten heißt wechseln, Abgelaufenes geht vor, der laufende
   assert.equal(k.weiter(30.5), 'a2');
   const { karte, leisten, neben } = k.bild(30.5);
   assert.deepEqual(karte.wechsel, { art: 'rueckkehr', titel: 'Wieder A', grund: 'Der Timer ist abgelaufen.' });
-  assert.deepEqual(karte.hinweise, ['Vorher prüfen: Goldbraun.']);
+  assert.deepEqual(karte.hinweise, ['**Fertig, wenn** er goldbraun ist.']);
   assert.equal(leisten.length, 0, 'auf der Rückkehrkarte steht der Timer nicht mehr');
   assert.equal(neben[0].text, 'Noch nicht fertig · 5 Min. länger');
   assert.ok(!t.laeutet(um(30.5)), 'das Läuten endet');
@@ -153,7 +153,7 @@ test('Regel 6: `braucht` wartet auf fertige Teile samt Wartezeit; nicht Gewählt
 
 test('waehrend: Schritte in der Wartezeit des eigenen Teils kommen gleich, erst der Schritt danach wartet', () => {
   const k = kunst('ruhe', {
-    teig: [hand, warte(25, { hinweis: 'Entspannt.' }), { waehrend: 1 }, dabei(40, { waehrend: 1 }), { waehrend: 1 }, hand],
+    teig: [hand, warte(25, { fertig: 'er entspannt ist' }), { waehrend: 1 }, dabei(40, { waehrend: 1 }), { waehrend: 1 }, hand],
     sosse: [hand]
   });
   assert.equal(folge(k.bild(0)), 'teig1 teig2 teig3 teig4 teig5 teig6 sosse1');
@@ -169,7 +169,7 @@ test('waehrend: Schritte in der Wartezeit des eigenen Teils kommen gleich, erst 
   assert.equal(k.weiter(2), 'pause');
   assert.equal(k.bild(2).pause.weiterUm, um(25), 'nur die Ruhezeit zählt');
   assert.equal(k.weiter(25), 'teig6');
-  assert.deepEqual(k.bild(25).karte.hinweise, ['Vorher prüfen: Entspannt.']);
+  assert.deepEqual(k.bild(25).karte.hinweise, ['**Fertig, wenn** er entspannt ist.']);
 });
 
 test('waehrend: ohne laufenden Warteschritt ändert es nichts; Regel 5 entfällt nur für die Wartezeit, in die er gelegt ist', () => {
@@ -212,7 +212,7 @@ test('Rote Bete, zügig weiter: Kein Dabeibleib-Schritt beginnt, wenn eine fremd
 });
 
 test('waehrend: läuft die Zeit vorher ab, ist schon der gelegte Schritt die Rückkehr', () => {
-  const k = kunst('spaet', { a: [warte(10, { hinweis: 'Fest.' }), { waehrend: 0 }, { waehrend: 0 }, hand], b: [hand] });
+  const k = kunst('spaet', { a: [warte(10, { fertig: 'er fest ist' }), { waehrend: 0 }, { waehrend: 0 }, hand], b: [hand] });
   k.weiter(0);
   k.weiter(1);
   assert.equal(k.bild(11).leisten.length, 1, 'die Karte bleibt, die Leiste erscheint');
@@ -222,7 +222,7 @@ test('waehrend: läuft die Zeit vorher ab, ist schon der gelegte Schritt die Rü
   assert.equal(k.bild(5).erledigt, 1);
   assert.equal(k.weiter(5), 'a3');
   assert.equal(k.weiter(16), 'a4');
-  assert.deepEqual(k.bild(16).karte.hinweise, ['Vorher prüfen: Fest.']);
+  assert.deepEqual(k.bild(16).karte.hinweise, ['**Fertig, wenn** er fest ist.']);
 });
 
 test('„5 Min. länger" stellt den Timer neu, es geht anderswo weiter und läutet wieder', () => {
@@ -515,20 +515,20 @@ test('stelleText nennt die Karte wie der Kochmodus; Nachsehen lässt Balken und 
 });
 
 test('Gelegter Schritt nach Ablauf: keine Rückkehr, kein „länger"; beides nur auf dem ersten wartenden Schritt', () => {
-  const k = kunst('gelegt', { a: [warte(10, { hinweis: 'Fest.' }), { waehrend: 0 }, hand, hand] });
+  const k = kunst('gelegt', { a: [warte(10, { fertig: 'er fest ist' }), { waehrend: 0 }, hand, hand] });
   assert.equal(k.weiter(0), 'a2');
   assert.equal(k.bild(11).leisten.length, 1);
   assert.deepEqual(k.bild(11).karte.hinweise, []);
   assert.equal(k.tu('laenger', 11), false);
   assert.equal(k.weiter(12), 'a3');
-  assert.deepEqual(k.bild(12).karte.hinweise, ['Vorher prüfen: Fest.']);
+  assert.deepEqual(k.bild(12).karte.hinweise, ['**Fertig, wenn** er fest ist.']);
   assert.equal(k.bild(12).leisten.length, 0);
   assert.equal(k.weiter(13), 'a4');
   assert.deepEqual(k.bild(13).karte.hinweise, [], 'nie auf zwei Karten nacheinander');
 });
 
 test('„Ton aus" lässt die Karte, wie sie ist; die Leiste bleibt ohne Knopf', () => {
-  const k = kunst('ton', { a: [warte(10, { hinweis: 'Fest.' }), { waehrend: 0 }, hand] });
+  const k = kunst('ton', { a: [warte(10, { fertig: 'er fest ist' }), { waehrend: 0 }, hand] });
   k.weiter(0);
   const vorher = k.bild(11);
   t.stelleStill('ton/a/s01');

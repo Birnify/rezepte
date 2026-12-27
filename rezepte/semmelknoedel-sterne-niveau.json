@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 40,
-    "gesamt": 90,
-    "amTag": 90
+    "gesamt": 100,
+    "amTag": 100
   },
   "bild": "bilder/semmelknoedel-sterne-niveau.jpg",
   "quelle": "Claude",
@@ -36,6 +36,7 @@
     {
       "id": "knoedel",
       "name": "Semmelknödel",
+      "kuerzel": "Se",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -56,7 +57,7 @@
           "menge": 200,
           "einheit": "g",
           "name": "Brötchen, altbacken",
-          "vorbereitung": "ca. 4 Stück, 2–3 Tage alt, 1 cm Würfel"
+          "vorbereitung": "1 Brötchen wiegt ca. 50 g, 2–3 Tage alt, 1 cm Würfel"
         },
         {
           "menge": 35,
@@ -68,7 +69,7 @@
           "menge": 40,
           "einheit": "g",
           "name": "Zwiebeln",
-          "vorbereitung": "1 kleine, sehr fein gewürfelt"
+          "vorbereitung": "1 kleine Zwiebel wiegt ca. 40 g, sehr fein gewürfelt"
         },
         {
           "menge": 170,
@@ -113,13 +114,13 @@
           "menge": 2,
           "einheit": "EL",
           "name": "Semmelbrösel",
-          "vorbereitung": "1–2 EL, nur bei Bedarf"
+          "vorbereitung": "nur bei Bedarf"
         },
         {
           "menge": 30,
           "einheit": "g",
           "name": "Salz, fein",
-          "vorbereitung": "für 3 l Kochwasser",
+          "vorbereitung": "für das Kochwasser, 10 g je Liter",
           "vorrat": true
         }
       ],
@@ -138,14 +139,14 @@
         },
         {
           "id": "s03",
-          "text": "Die **50 g** Würfel darin **3–4 Minuten** rundum goldbraun rösten.",
+          "text": "Die **50 g** Brötchenwürfel darin **3–4 Minuten** rundum goldbraun rösten.",
           "timer": 3,
           "frei": false,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "Mit den übrigen **150 g** Würfeln in eine große Schüssel geben.",
+          "text": "Mit den übrigen **150 g** Brötchenwürfeln in eine große Schüssel geben.",
           "timer": null,
           "waehrend": null
         },
@@ -167,7 +168,8 @@
           "text": "**170 ml** Milch angießen und auf **Stufe 5** lauwarm werden lassen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "ca. 40 °C, dann vom Herd ziehen"
+          "hinweis": "Dann vom Herd ziehen, sonst stocken später die Eier",
+          "fertig": "die Milch ca. 40 °C hat"
         },
         {
           "id": "s08",
@@ -194,17 +196,11 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Masse feucht ist und keine Milch am Schüsselboden steht."
-        },
-        {
-          "id": "s12",
-          "text": "Fertig: feucht, hält beim Drücken, keine Milch am Schüsselboden.",
-          "timer": null,
-          "waehrend": null
+          "fertig": "die Masse feucht ist, beim Drücken hält und keine Milch am Schüsselboden steht"
         },
         {
           "id": "s13",
-          "text": "**3 l** Wasser im breiten Topf auf **Stufe 9** aufkochen.",
+          "text": "**{3} l** Wasser im breiten Topf auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": "knoedel/s11"
         },
@@ -230,10 +226,11 @@
         },
         {
           "id": "s17",
-          "text": "Franst er aus: **1–2 EL** Brösel untermischen, **5 Minuten** quellen lassen.",
+          "text": "Franst er aus: **1–2 EL** Semmelbrösel untermischen, **5 Minuten** quellen lassen.",
           "timer": 5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach noch einen Probeknödel garen."
         },
         {
           "id": "s18",
@@ -243,9 +240,10 @@
         },
         {
           "id": "s19",
-          "text": "Die Masse in **4 Portionen** von je ca. **135 g** teilen.",
+          "text": "Die Masse in Portionen von je ca. **135 g** teilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ergibt {4} Knödel."
         },
         {
           "id": "s20",
@@ -265,14 +263,8 @@
           "timer": 18,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Sinken erst ab, steigen dann auf. Vorsichtig wenden"
-        },
-        {
-          "id": "s23",
-          "text": "Gar: Sie drehen sich beim Anheben leicht, innen locker, nicht teigig.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Kerntemperatur ca. 85 °C"
+          "hinweis": "Sinken erst ab, steigen dann auf. Vorsichtig wenden",
+          "fertig": "der Kern ca. 85 °C hat und sie innen locker, nicht teigig sind"
         },
         {
           "id": "s24",

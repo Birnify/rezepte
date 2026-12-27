@@ -42,6 +42,7 @@
     {
       "id": "pueree",
       "name": "Kartoffelpüree",
+      "kuerzel": "Ka",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -127,7 +128,7 @@
           "timer": 25,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Kartoffel rutscht vom Messer"
+          "fertig": "die Kartoffel vom Messer rutscht"
         },
         {
           "id": "s04",
@@ -161,7 +162,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Kein Dampf, heller Film am Boden"
+          "fertig": "kein Dampf mehr aufsteigt und am Boden ein heller Film liegt"
         },
         {
           "id": "s09",
@@ -187,7 +188,7 @@
           "text": "Heiße Milch in dünnem Strahl einrühren, bis es cremig fällt.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Je nach Kartoffel 80–100 ml"
+          "hinweis": "Je nach Kartoffel {80–100} ml"
         },
         {
           "id": "s13",
@@ -202,7 +203,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Glänzt seidig"
+          "fertig": "das Püree seidig glänzt"
         },
         {
           "id": "s15",

@@ -10,7 +10,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 35,
+    "arbeit": 38,
     "gesamt": 75,
     "amTag": 15
   },
@@ -42,13 +42,14 @@
     {
       "id": "suppe",
       "name": "Kürbissuppe",
+      "kuerzel": "Kü",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 2,
         "text": "bis 2 Tage vorher",
         "lagerung": "Kühlschrank",
-        "hinweis": "abgedeckt, hält 3 Tage"
+        "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen, hält 3 Tage"
       },
       "merkmale": [
         "einfrierbar"
@@ -119,63 +120,78 @@
         {
           "id": "s01",
           "text": "Ofen auf **200 °C** Umluft vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Umluft" }
         },
         {
           "id": "s02",
           "text": "Kürbisspalten mit Olivenöl und **2 g** Salz mischen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "suppe/s01"
         },
         {
           "id": "s03",
           "text": "Mit einer Schnittfläche nach unten auf Backpapier auf dem Blech verteilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "suppe/s01"
         },
         {
           "id": "s04",
-          "text": "**25–30 Minuten** rösten, nach **15 Minuten** wenden, bis der Kürbis weich ist.",
-          "timer": 25,
-          "frei": false,
+          "text": "Kürbis **15 Minuten** bei **200 °C** rösten.",
+          "timer": 15,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "Kanten dunkel, aber nicht schwarz"
+          "fertig": "die Unterseite gebräunt ist",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Umluft" }
         },
         {
           "id": "s05",
           "text": "**10 g** der Butter auf **Stufe 4** aufschäumen lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "suppe/s04"
         },
         {
           "id": "s06",
           "text": "Schalotten und Ingwer **5 Minuten** glasig und weich schwitzen.",
           "timer": 5,
           "frei": false,
-          "waehrend": null,
+          "waehrend": "suppe/s04",
           "hinweis": "Ohne Farbe"
         },
         {
           "id": "s07",
           "text": "Mit Weißwein ablöschen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "suppe/s04"
         },
         {
           "id": "s08",
           "text": "**2 Minuten** auf **Stufe 6** fast vollständig einkochen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": "suppe/s04",
+          "hinweis": "Danach den Topf vom Herd ziehen"
         },
         {
           "id": "s09",
           "text": "**30 g** Butter im hellen Topf **4–5 Minuten** auf **Stufe 5** schwenken, sofort fein absieben.",
           "timer": 4,
           "frei": false,
+          "waehrend": "suppe/s04",
+          "hinweis": "In ein Schälchen sieben",
+          "fertig": "der Schaum fällt und die Molke nussbraun riecht"
+        },
+        {
+          "id": "s17",
+          "text": "Kürbis wenden und weitere **10–15 Minuten** bei **200 °C** rösten.",
+          "timer": 10,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig: Schaum fällt, Molke riecht nussbraun. In ein Schälchen sieben"
+          "fertig": "der Kürbis weich ist und die Kanten dunkel, aber nicht schwarz sind",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Umluft" }
         },
         {
           "id": "s10",
@@ -189,7 +205,7 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Kürbis beim Andrücken zerfällt"
+          "fertig": "der Kürbis beim Andrücken zerfällt"
         },
         {
           "id": "s12",
@@ -206,10 +222,11 @@
         },
         {
           "id": "s14",
-          "text": "Niedrig starten, **90 Sekunden** auf höchster Stufe seidig mixen, in den letzten **10 Sekunden** **15 g** Beurre noisette zugeben.",
+          "text": "Niedrig starten, **90 Sekunden** auf höchster Stufe seidig mixen, in den letzten **10 Sekunden** **{15} g** Beurre noisette zugeben.",
           "timer": 1.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die restliche Beurre noisette fürs Anrichten aufheben"
         },
         {
           "id": "s15",
@@ -222,13 +239,14 @@
           "text": "Die Suppe soll dickflüssig vom Löffel laufen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Zu dick: 2–4 EL Fond oder Wasser"
+          "hinweis": "Zu dick: **2–4 EL** Gemüsefond oder Wasser"
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Würzen und Anrichten",
+      "kuerzel": "Wa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -286,7 +304,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Bis sie sich aufblähen und knacken"
+          "fertig": "sie sich aufblähen und knacken"
         },
         {
           "id": "s02",
@@ -302,7 +320,7 @@
         },
         {
           "id": "s04",
-          "text": "Mit **1 Prise** Cayenne, **1 Prise** Muskat und Salz würzen.",
+          "text": "Mit **1 Prise** Cayennepfeffer, **1 Prise** Muskat und Salz würzen.",
           "timer": null,
           "waehrend": null
         },
@@ -314,7 +332,7 @@
         },
         {
           "id": "s06",
-          "text": "Restlichen **0,5 TL** tropfenweise zugeben.",
+          "text": "Restlichen **0,5 TL** Apfelessig tropfenweise zugeben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Süße soll frisch, nicht flach wirken"
@@ -327,9 +345,10 @@
         },
         {
           "id": "s08",
-          "text": "Restliche Beurre noisette (ca. **10 g**) in Tropfen aufsetzen.",
+          "text": "Restliche Beurre noisette (ca. **{10} g**) in Tropfen aufsetzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Fest geworden: kurz auf Stufe 2 schmelzen"
         },
         {
           "id": "s09",

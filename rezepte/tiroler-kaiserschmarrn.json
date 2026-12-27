@@ -27,6 +27,7 @@
     {
       "id": "schmarrn",
       "name": "Kaiserschmarrn",
+      "kuerzel": "Ka",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -111,10 +112,12 @@
         },
         {
           "id": "s04",
-          "text": "Mit Rosinen bestreuen und zugedeckt auf beiden Seiten goldgelb backen.",
-          "timer": null,
+          "text": "Mit Rosinen bestreuen und zugedeckt je Seite ca. **4 Minuten** backen.",
+          "timer": 4,
+          "frei": false,
           "waehrend": null,
-          "hinweis": "Ist er zu schwer: vorher vierteln"
+          "hinweis": "Zu schwer zum Wenden: vorher vierteln.",
+          "fertig": "beide Seiten goldgelb sind und der Teig gestockt ist"
         },
         {
           "id": "s05",

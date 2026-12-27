@@ -47,6 +47,7 @@
     {
       "id": "masse",
       "name": "Sorbetmasse",
+      "kuerzel": "So",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -68,7 +69,7 @@
           "menge": 600,
           "einheit": "g",
           "name": "Himbeeren",
-          "vorbereitung": "frisch oder aufgetaut, ergibt ca. 450 g Püree"
+          "vorbereitung": "frisch oder aufgetaut, 100 g ergeben ca. 75 g Püree"
         },
         {
           "menge": 80,
@@ -116,7 +117,7 @@
         },
         {
           "id": "s03",
-          "text": "**450 g** Püree abwiegen.",
+          "text": "**{450} g** Püree abwiegen.",
           "timer": null,
           "waehrend": null
         },
@@ -139,7 +140,7 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Topf außen nicht mehr warm ist."
+          "hinweis": "Der Topf soll außen nicht mehr warm sein"
         },
         {
           "id": "s07",
@@ -156,7 +157,7 @@
         },
         {
           "id": "s09",
-          "text": "In einen Gefrierbeutel (**3 l**) füllen, Luft herausstreichen, verschließen.",
+          "text": "In einen Gefrierbeutel (3 l) füllen, Luft herausstreichen, verschließen.",
           "timer": null,
           "waehrend": null
         },
@@ -172,19 +173,20 @@
           "timer": 360,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Platte durchgehend hart gefroren ist."
+          "fertig": "die Platte durchgehend hart gefroren ist"
         },
         {
           "id": "s12",
-          "text": "Einen flachen Behälter mit Deckel (ca. **1 l**) in den Tiefkühler stellen.",
+          "text": "Einen flachen Behälter mit Deckel (ca. **{1} l**) in den Tiefkühler stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "masse/s11"
         }
       ]
     },
     {
       "id": "mixen",
       "name": "Mixen und Anrichten",
+      "kuerzel": "Ma",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -215,7 +217,8 @@
           "text": "Stücke im Thermomix **30–40 Sekunden** auf **Stufe 8** mixen, einmal vom Rand nach unten schaben, **10–20 Sekunden** weitermixen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Spatel nutzen. Fertig: hell, glatt, wie Softeis, ohne Eis. Länger mixen: es schmilzt"
+          "hinweis": "Spatel nutzen. Zu lange gemixt schmilzt es. Über 8 Portionen: in zwei Durchgängen.",
+          "fertig": "es hell und glatt wie Softeis ist, ohne Eisstücke"
         },
         {
           "id": "s03",
@@ -225,11 +228,11 @@
         },
         {
           "id": "s04",
-          "text": "**30–60 Minuten** nachfrieren, bis es sich abstechen lässt.",
+          "text": "Für Kugeln oder Nocken **30–60 Minuten** nachfrieren.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "für Kugeln oder Nocken"
+          "fertig": "es sich sauber abstechen lässt"
         }
       ]
     }

@@ -9,7 +9,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 30,
+    "arbeit": 35,
     "gesamt": 150,
     "amTag": 80
   },
@@ -39,6 +39,7 @@
     {
       "id": "salzen",
       "name": "Steaks salzen",
+      "kuerzel": "Ss",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -55,7 +56,7 @@
           "menge": 600,
           "einheit": "g",
           "name": "Entrecôte oder Rumpsteak",
-          "vorbereitung": "2 Stück à 300 g, 3–4 cm dick"
+          "vorbereitung": "Stücke à 300 g, 3–4 cm dick"
         },
         {
           "menge": 6,
@@ -90,14 +91,15 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Oberfläche trocken und dunkler"
+          "fertig": "die Oberfläche trocken und dunkler ist"
         }
       ]
     },
     {
       "id": "ofen",
       "name": "Ofen und Pfanne",
-      "farbe": "#F2C230",
+      "kuerzel": "Op",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -146,28 +148,32 @@
         {
           "id": "s01",
           "text": "Den Ofen auf **100 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 100, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
-          "text": "Steaks kalt auf einem Gitter über einem Blech auf die mittlere Schiene schieben.",
+          "text": "Steaks kalt auf ein Gitter über einem Blech legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ofen/s01"
         },
         {
           "id": "s03",
-          "text": "Thermometer seitlich waagerecht bis in die Mitte des dickeren Steaks stecken.",
+          "text": "Thermometer seitlich waagerecht bis in die Mitte des dicksten Steaks stecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ofen/s01"
         },
         {
           "id": "s04",
-          "text": "**40–50 Minuten** bis zur gewünschten Kerntemperatur garen, ab **35 Minuten** kontrollieren.",
-          "timer": 40,
+          "text": "Steaks auf der mittleren Schiene **40–50 Minuten** bis zur gewünschten Kerntemperatur garen, ab **35 Minuten** kontrollieren.",
+          "timer": 35,
           "frei": true,
           "waehrend": null,
-          "hinweis": "44 °C rare, 48 medium rare, 53 medium"
+          "fertig": "der Kern 44 °C (rare), 48 °C (medium rare) oder 53 °C (medium) hat",
+          "geraet": { "name": "ofen", "grad": 100, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s05",
@@ -189,7 +195,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Wassertropfen tanzt als Perle"
+          "fertig": "ein Wassertropfen als Perle tanzt"
         },
         {
           "id": "s08",
@@ -230,13 +236,15 @@
           "timer": 0.75,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Butter nussbraun, nicht schwarz"
+          "hinweis": "Die Butter darf nicht schwarz werden",
+          "fertig": "die Butter nussbraun ist"
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Ruhen und Anrichten",
+      "kuerzel": "Ra",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -273,13 +281,14 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Kern: 50–52 / 54–56 / 59–61 °C"
+          "fertig": "der Kern 50–52 °C (rare), 54–56 °C (medium rare) oder 59–61 °C (medium) hat"
         },
         {
           "id": "s02",
-          "text": "Die Pfeffersauce in der Steakpfanne fertigstellen.",
+          "text": "Falls es Pfeffersauce gibt: in der Steakpfanne fertigstellen.",
           "timer": null,
-          "waehrend": "anrichten/s01"
+          "waehrend": "anrichten/s01",
+          "hinweis": "Die Basis muss dafür vorab gekocht sein."
         },
         {
           "id": "s03",

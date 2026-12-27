@@ -11,7 +11,7 @@
   "portionen": 10,
   "zeiten": {
     "arbeit": 90,
-    "gesamt": 420,
+    "gesamt": 1090,
     "amTag": 15
   },
   "bild": "bilder/demi-glace.jpg",
@@ -39,6 +39,7 @@
     {
       "id": "demi",
       "name": "Demi-Glace",
+      "kuerzel": "Dg",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -135,27 +136,33 @@
         {
           "id": "s01",
           "text": "Ofen auf **220 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 220, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
-          "text": "**640 g** Knochen und **550 g** Flügel mit Öl auf dem Blech **20 Minuten** rösten.",
+          "text": "**640 g** Rindermarkknochen und **550 g** Hähnchenflügel mit Öl auf dem Blech **20 Minuten** bei **220 °C** rösten.",
           "timer": 20,
-          "frei": false,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "fertig": "die Knochen und Flügel hellbraun sind",
+          "geraet": { "name": "ofen", "grad": 220, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s03",
           "text": "Zwiebel, Karotten und Sellerie zugeben, weitere **30 Minuten** rösten.",
           "timer": 30,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "Tiefbraun, aber nicht verbrannt"
+          "fertig": "alles tiefbraun, aber nichts verbrannt ist",
+          "geraet": { "name": "ofen", "grad": 220, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s04",
-          "text": "Knochen, Flügel und Gemüse in einen Topf mit mindestens **6 l** geben.",
+          "text": "Knochen, Flügel und Gemüse in einen Topf mit mindestens **{6} l** geben.",
           "timer": null,
           "waehrend": null
         },
@@ -171,7 +178,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Dunkelrot, riecht leicht säuerlich"
+          "fertig": "das Mark dunkelrot ist und leicht säuerlich riecht"
         },
         {
           "id": "s07",
@@ -217,11 +224,11 @@
         },
         {
           "id": "s13",
-          "text": "Im breiten Topf auf **Stufe 3–4** in ca. **80 Minuten** auf **600 ml** einkochen.",
+          "text": "Im breiten Topf auf **Stufe 3–4** in ca. **80 Minuten** auf **{600} ml** einkochen.",
           "timer": 80,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Überzieht den Löffel (nappiert)"
+          "fertig": "die Sauce den Löffel überzieht (nappiert)"
         },
         {
           "id": "s14",
@@ -229,7 +236,7 @@
           "timer": 480,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Sauce geliert ist und obenauf festes Fett liegt"
+          "fertig": "die Sauce geliert ist und obenauf festes Fett liegt"
         },
         {
           "id": "s15",
@@ -243,7 +250,7 @@
           "timer": 240,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Ergibt ca. 10 Portionen"
+          "hinweis": "Ergibt ca. {10} Würfel."
         },
         {
           "id": "s17",
@@ -256,6 +263,7 @@
     {
       "id": "servieren",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -307,10 +315,9 @@
         },
         {
           "id": "s02",
-          "text": "**1 EL** Madeira oder Portwein separat auf die Hälfte einkochen.",
+          "text": "Pro Portion **10 ml** Madeira oder Portwein separat auf die Hälfte einkochen.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "1 EL entspricht hier 10 ml"
+          "waehrend": null
         },
         {
           "id": "s03",
@@ -320,7 +327,7 @@
         },
         {
           "id": "s04",
-          "text": "**1 TL** kalte Butter (5 g) einrühren, erst jetzt salzen.",
+          "text": "Pro Portion **5 g** kalte Butter einrühren, erst jetzt salzen.",
           "timer": null,
           "waehrend": null
         }

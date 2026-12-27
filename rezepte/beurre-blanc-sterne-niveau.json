@@ -41,6 +41,7 @@
     {
       "id": "beurre-blanc",
       "name": "Beurre blanc",
+      "kuerzel": "Bb",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -112,11 +113,11 @@
         },
         {
           "id": "s03",
-          "text": "**6–8 Minuten** auf **Stufe 6** auf ca. **2 EL** einkochen, nicht trocken, ohne Farbe.",
+          "text": "**6–8 Minuten** auf **Stufe 6** auf ca. **{2} EL** einkochen, nicht trocken, ohne Farbe.",
           "timer": 6,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Löffelspur läuft nur langsam zu"
+          "fertig": "die Löffelspur nur langsam zuläuft"
         },
         {
           "id": "s04",
@@ -124,34 +125,29 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "hinweis": "ca. 70 °C"
+          "fertig": "die Reduktion nur noch ca. 70 °C hat"
         },
         {
           "id": "s05",
-          "text": "**20 g** Butter (3 Würfel) einrühren oder kreisend einschwenken.",
+          "text": "**20 g** Butter ({3} Würfel) einrühren oder kreisend einschwenken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "bis sie fast geschmolzen sind"
+          "fertig": "die Würfel fast geschmolzen sind"
         },
         {
           "id": "s06",
           "text": "Übrige Butter in **4–5** Portionen einmontieren, Sauce bei **50–58 °C**, nie über **60 °C**; stockt es, kurz **Stufe 2**.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Nachlegen, wenn fast aufgenommen. Am Rand glasig: vom Herd, kalte Butter"
-        },
-        {
-          "id": "s07",
-          "text": "Fertig, wenn cremig, hellgelb, matt und den Löffelrücken dünn überzieht.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "keine klaren Fettaugen"
+          "hinweis": "Nachlegen, wenn fast aufgenommen. Am Rand glasig: vom Herd, kalte Butter",
+          "fertig": "die Sauce cremig, hellgelb und matt ist und den Löffelrücken dünn überzieht"
         },
         {
           "id": "s08",
           "text": "Mit Salz, weißem Pfeffer und wenig Zitronensaft abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Es sollen keine klaren Fettaugen zu sehen sein."
         },
         {
           "id": "s09",

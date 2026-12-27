@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 20,
-    "gesamt": 30,
-    "amTag": 30
+    "gesamt": 25,
+    "amTag": 25
   },
   "bild": "bilder/schnelles-haehnchenfrikassee.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/611271161077473/Schnelles-Haehnchenfrikassee.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
@@ -27,6 +27,7 @@
     {
       "id": "frikassee",
       "name": "Frikassee",
+      "kuerzel": "Fr",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -76,19 +77,19 @@
           "menge": 0.5,
           "einheit": "Dose",
           "name": "Champignons, Dose",
-          "vorbereitung": "ca. 60 g Abtropfgewicht, abgetropft"
+          "vorbereitung": "1 kleine Dose hat ca. 120 g Abtropfgewicht, abgetropft"
         },
         {
           "menge": 0.5,
           "einheit": "Dose",
           "name": "Erbsen mit Möhren",
-          "vorbereitung": "ca. 65 g Abtropfgewicht, abgetropft"
+          "vorbereitung": "1 kleine Dose hat ca. 130 g Abtropfgewicht, abgetropft"
         },
         {
           "menge": 0.5,
           "einheit": "Glas",
           "name": "Spargel in Stücken",
-          "vorbereitung": "ca. 100 g Abtropfgewicht, abgetropft"
+          "vorbereitung": "1 Glas hat ca. 200 g Abtropfgewicht, abgetropft"
         },
         {
           "menge": 200,
@@ -111,7 +112,7 @@
         },
         {
           "id": "s02",
-          "text": "Die Hähnchenbrust würfeln und mit Salz und Pfeffer würzen.",
+          "text": "Das Hähnchenbrustfilet würfeln und mit Salz und Pfeffer würzen.",
           "timer": null,
           "waehrend": null
         },
@@ -133,7 +134,7 @@
           "timer": 8,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Kerntemperatur 65 °C"
+          "fertig": "das Fleisch im Kern 65 °C hat"
         },
         {
           "id": "s06",
@@ -158,7 +159,7 @@
           "text": "Die Stärkemilch zugeben und unter Rühren auf **Stufe 5** aufkochen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "bis die Konsistenz passt"
+          "fertig": "die Sauce sämig ist"
         },
         {
           "id": "s10",

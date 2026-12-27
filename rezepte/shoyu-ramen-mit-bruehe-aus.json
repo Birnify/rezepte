@@ -11,7 +11,7 @@
   "zeiten": {
     "arbeit": 150,
     "gesamt": 540,
-    "amTag": 45
+    "amTag": 65
   },
   "bild": "bilder/shoyu-ramen-mit-bruehe-aus.jpg",
   "quelle": "Claude",
@@ -45,13 +45,14 @@
     {
       "id": "bruehe",
       "name": "Brühe und Bauchrolle",
+      "kuerzel": "Bb",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "abgedeckt kalt stellen"
+        "hinweis": "abkühlen lassen, binnen 2 Std. abgedeckt kalt stellen"
       },
       "arbeit": 50,
       "merkmale": [
@@ -119,7 +120,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Flügel und Schweinefuß im großen Topf mit kaltem Wasser bedecken.",
+          "text": "Hähnchenflügel und Schweinefuß im großen Topf mit kaltem Wasser bedecken.",
           "timer": null,
           "waehrend": null
         },
@@ -151,22 +152,23 @@
         },
         {
           "id": "s06",
-          "text": "Flügel, Schweinefuß und Bauchrolle in den Schnellkochtopf legen.",
+          "text": "Hähnchenflügel, Schweinefuß und Bauchrolle in den Schnellkochtopf legen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s07",
-          "text": "Zwiebel, Ingwer, Knoblauch und Frühlingszwiebelgrün zugeben.",
+          "text": "Zwiebel, Ingwer, Knoblauch und das Grün der Frühlingszwiebeln zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Das Weiße aufheben, es kommt ins Aromaöl."
         },
         {
           "id": "s08",
           "text": "**1,8 l** kaltes Wasser angießen, höchstens bis zur **Zwei-Drittel-Markierung** (4 l) füllen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Sonst etwas Wasser abnehmen"
+          "hinweis": "Sonst etwas Wasser weglassen. Größere Mengen in zwei Durchgängen kochen."
         },
         {
           "id": "s09",
@@ -195,7 +197,8 @@
           "timer": 25,
           "frei": true,
           "waehrend": null,
-          "hinweis": "nicht abdampfen, sonst trüb"
+          "hinweis": "nicht abdampfen, sonst trüb",
+          "fertig": "der Druckanzeiger ganz abgesunken ist"
         },
         {
           "id": "s13",
@@ -215,27 +218,28 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn das Fett als klare Schicht oben steht."
+          "fertig": "das Fett als klare Schicht oben steht"
         },
         {
           "id": "s16",
-          "text": "Fettfrei abgießen, Fett auffangen und **40 g** abwiegen.",
+          "text": "Brühe fettfrei abgießen, das Fett auffangen und **{40} g** davon abwiegen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "es bleiben ca. 1,6 l Brühe"
+          "hinweis": "Das Fett wird zum Aromaöl. Es bleiben ca. {1,6} l Brühe, genug für {4} Schalen."
         }
       ]
     },
     {
       "id": "tare",
       "name": "Tare",
-      "farbe": "#F2C230",
+      "kuerzel": "Ta",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "hält gekühlt 4 Wochen"
+        "hinweis": "abkühlen lassen, kalt stellen; hält gekühlt 4 Wochen"
       },
       "arbeit": 10,
       "merkmale": [],
@@ -302,14 +306,15 @@
           "text": "Vom Herd durch ein feines Sieb gießen und die Shiitake ausdrücken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "ergibt ca. 150 ml"
+          "hinweis": "ergibt ca. {150} ml"
         }
       ]
     },
     {
       "id": "chashu",
       "name": "Chashu und Eier",
-      "farbe": "#E07B2E",
+      "kuerzel": "Ce",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 1,
@@ -378,7 +383,7 @@
           "timer": 10,
           "frei": false,
           "waehrend": null,
-          "hinweis": "bis rundum dunkel glasiert"
+          "fertig": "die Rolle rundum dunkel glasiert ist"
         },
         {
           "id": "s03",
@@ -418,7 +423,7 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Eier durch und durch kalt sind."
+          "hinweis": "Sonst garen sie nach und der Dotter wird fest."
         },
         {
           "id": "s09",
@@ -444,13 +449,14 @@
           "timer": 240,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn Rolle und Eier außen gleichmäßig braun durchgefärbt sind."
+          "hinweis": "Eier höchstens 12 Stunden, sonst werden sie salzig und fest."
         }
       ]
     },
     {
       "id": "aromaoel",
       "name": "Aromaöl",
+      "kuerzel": "Ar",
       "farbe": "#177E7E",
       "bild": null,
       "vorab": {
@@ -480,7 +486,7 @@
           "menge": null,
           "einheit": null,
           "name": "Frühlingszwiebeln",
-          "vorbereitung": "Weißes der 4 aus der Brühe, 2 cm"
+          "vorbereitung": "Weißes der Stangen aus der Brühe, 2 cm"
         },
         {
           "menge": 2,
@@ -498,7 +504,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Fett, Frühlingszwiebelweiß, Knoblauch und Ingwer in einen kleinen Topf geben.",
+          "text": "Brühefett, das Weiße der Frühlingszwiebeln, Knoblauch und Ingwer in einen kleinen Topf geben.",
           "timer": null,
           "waehrend": null
         },
@@ -520,6 +526,7 @@
     {
       "id": "anrichten",
       "name": "Schalen und Anrichten",
+      "kuerzel": "Sa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -570,45 +577,47 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**700 ml** Brühe auf **Stufe 7** aufkochen, zugedeckt auf **Stufe 2** heiß halten.",
+          "text": "**{700} ml** Brühe auf **Stufe 7** aufkochen, zugedeckt auf **Stufe 2** heiß halten.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Einen großen Topf Wasser ohne Salz auf **Stufe 9** aufkochen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Einen großen Topf Wasser ohne Salz auf **Stufe 9** aufkochen, ca. **12 Minuten**.",
+          "timer": 12,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht"
         },
         {
           "id": "s03",
-          "text": "Zwei Schalen mit kochendem Wasser füllen und vorwärmen.",
+          "text": "Je Portion eine Schale mit heißem Wasser aus dem Wasserkocher füllen und so vorwärmen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s02"
         },
         {
           "id": "s04",
-          "text": "Das Küchengarn entfernen und **6 Scheiben** von **5 mm** abschneiden.",
+          "text": "Das Küchengarn von der Rolle entfernen und je Portion **3 Scheiben** von **5 mm** abschneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s02"
         },
         {
           "id": "s05",
           "text": "Scheiben mit **1 TL** Öl je Seite **30–40 Sekunden** auf **Stufe 6** anrösten.",
           "timer": 0.5,
           "frei": false,
-          "waehrend": null,
-          "hinweis": "bis die Ränder bräunen"
+          "waehrend": "anrichten/s02",
+          "fertig": "die Ränder bräunen"
         },
         {
           "id": "s06",
           "text": "Die Eier längs halbieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s02"
         },
         {
           "id": "s07",
-          "text": "Die Nudeln nach Packungsangabe garen, meist **1,5–2 Minuten**.",
+          "text": "Die Ramen-Nudeln nach Packungsangabe garen, meist **1,5–2 Minuten**.",
           "timer": 1.5,
           "frei": false,
           "waehrend": null
@@ -645,14 +654,14 @@
         },
         {
           "id": "s13",
-          "text": "Je **3 Scheiben** Chashu und **2** Eihälften auflegen.",
+          "text": "Je Schale **3 Scheiben** Chashu und **2** Eihälften auflegen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Chashu an den Rand, Schnittfläche oben"
         },
         {
           "id": "s14",
-          "text": "Frühlingszwiebelringe und ein halbes Blatt Nori auflegen, sofort servieren.",
+          "text": "Je Schale Frühlingszwiebeln in Ringen und ein halbes Blatt Nori auflegen, sofort servieren.",
           "timer": null,
           "waehrend": null
         }

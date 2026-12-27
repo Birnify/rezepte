@@ -36,6 +36,7 @@
     {
       "id": "ente",
       "name": "Entenbrust",
+      "kuerzel": "En",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -67,52 +68,54 @@
           "id": "s01",
           "text": "Entenbrüste **30 Minuten** vor dem Braten aus dem Kühlschrank nehmen.",
           "timer": 30,
-          "frei": false,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "So gart das Fleisch gleichmäßig."
         },
         {
           "id": "s02",
           "text": "Silberhaut und Sehnen auf der Fleischseite abziehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ente/s01"
         },
         {
           "id": "s03",
           "text": "Überstehende Hautränder bündig abschneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ente/s01"
         },
         {
           "id": "s04",
           "text": "Die Haut mit Küchenpapier sehr gründlich trocken tupfen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ente/s01"
         },
         {
           "id": "s05",
           "text": "Die Haut im Abstand von **5 mm** rautenförmig einschneiden.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "ente/s01",
           "hinweis": "Nicht ins Fleisch, sonst läuft Saft aus"
         },
         {
           "id": "s06",
           "text": "Beide Seiten mit **4,5 g** Salz würzen.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "ente/s01",
           "hinweis": "1 Prozent des Fleischgewichts"
         },
         {
           "id": "s07",
           "text": "Ofen auf **140 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ente/s01",
+          "geraet": { "name": "ofen", "grad": 140, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s08",
           "text": "Ein Gitter mit Blech darunter auf die mittlere Schiene setzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ente/s01"
         },
         {
           "id": "s09",
@@ -127,7 +130,8 @@
           "timer": 12,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Leise brutzeln, nicht spritzen. Fertig: Fett ca. 2 mm, Haut tief goldbraun und fest"
+          "hinweis": "Es soll leise brutzeln, nicht spritzen.",
+          "fertig": "das Fett nur noch ca. 2 mm dick und die Haut tief goldbraun und fest ist"
         },
         {
           "id": "s11",
@@ -144,7 +148,7 @@
         },
         {
           "id": "s13",
-          "text": "Herd aus, Fett bis auf ca. **1 EL** abgießen und aufheben.",
+          "text": "Herd aus, Fett bis auf ca. **{=1} EL** abgießen und aufheben.",
           "timer": null,
           "waehrend": null
         },
@@ -152,13 +156,15 @@
           "id": "s14",
           "text": "Mit der Haut nach oben auf das Gitter im Ofen legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "geraet": { "name": "ofen", "grad": 140, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s15",
           "text": "Thermometer seitlich in die Mitte der dicksten Stelle stecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "geraet": { "name": "ofen", "grad": 140, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s16",
@@ -166,7 +172,9 @@
           "timer": 8,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Medium: 57 °C. Über 62 °C wird grau"
+          "hinweis": "Medium: 57 °C. Über 62 °C wird grau",
+          "fertig": "die Brust im Kern 53 °C hat",
+          "geraet": { "name": "ofen", "grad": 140, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s17",
@@ -181,7 +189,8 @@
     {
       "id": "jus",
       "name": "Portwein-Orangen-Jus",
-      "farbe": "#F2C230",
+      "kuerzel": "Po",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -226,7 +235,7 @@
           "menge": 60,
           "einheit": "ml",
           "name": "Orangensaft",
-          "vorbereitung": "frisch gepresst, ca. 1 Orange"
+          "vorbereitung": "frisch gepresst, 1 Orange ergibt ca. 60 ml"
         },
         {
           "menge": 300,
@@ -263,7 +272,7 @@
         },
         {
           "id": "s05",
-          "text": "In **5–6 Minuten** auf ca. **2 EL** sirupartig auf **Stufe 7** einkochen.",
+          "text": "In **5–6 Minuten** auf ca. **{2} EL** sirupartig auf **Stufe 7** einkochen.",
           "timer": 5,
           "frei": false,
           "waehrend": null
@@ -276,7 +285,7 @@
         },
         {
           "id": "s07",
-          "text": "In **10–12 Minuten** auf ca. **80 ml** auf **Stufe 7** einkochen.",
+          "text": "In **10–12 Minuten** auf ca. **{80} ml** auf **Stufe 7** einkochen.",
           "timer": 10,
           "frei": false,
           "waehrend": null,
@@ -287,6 +296,7 @@
     {
       "id": "anrichten",
       "name": "Jus und Anrichten",
+      "kuerzel": "Ja",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -349,7 +359,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Restliches Fett (ca. **1 EL**) aus der Pfanne abgießen.",
+          "text": "Restliches Fett (ca. **{=1} EL**) aus der Pfanne abgießen.",
           "timer": null,
           "waehrend": "ente/s17"
         },
@@ -361,7 +371,7 @@
         },
         {
           "id": "s03",
-          "text": "Orangenschale zugeben und **2 Minuten** auf **Stufe 3** ziehen lassen.",
+          "text": "Schale der Bio-Orange zugeben und **2 Minuten** auf **Stufe 3** ziehen lassen.",
           "timer": 2,
           "frei": false,
           "waehrend": "ente/s17"
@@ -376,7 +386,8 @@
           "id": "s05",
           "text": "Jus auf **Stufe 4** bis zum Aufwallen erhitzen, dann auf **Stufe 2**.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Zu dünn? Jetzt noch einkochen, nach der Butter nicht mehr."
         },
         {
           "id": "s06",
@@ -389,14 +400,14 @@
           "text": "**15 g** eiskalte Butter würfelweise einschwenken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Jus glänzt und überzieht den Löffel"
+          "fertig": "der Jus glänzt und den Löffel überzieht"
         },
         {
           "id": "s08",
           "text": "Mit **0,5 TL** Sherryessig und Salz abschmecken, nicht mehr kochen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Dünn: vorher mehr. Dick: 1–2 EL Wasser"
+          "hinweis": "Zu dick: **1–2 EL** Wasser einrühren."
         },
         {
           "id": "s09",
@@ -413,13 +424,13 @@
         },
         {
           "id": "s11",
-          "text": "Püree als Nocke links auf vorgewärmte Teller setzen.",
+          "text": "Beilage, z. B. Püree als Nocke, links auf vorgewärmte Teller setzen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s12",
-          "text": "**5–6** Scheiben Ente leicht gefächert, Haut oben, anlegen.",
+          "text": "Je Teller **5–6** Scheiben Ente leicht gefächert, Haut oben, anlegen.",
           "timer": null,
           "waehrend": null
         },

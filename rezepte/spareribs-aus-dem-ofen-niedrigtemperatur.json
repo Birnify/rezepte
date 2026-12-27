@@ -9,7 +9,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 45,
+    "arbeit": 60,
     "gesamt": 720,
     "amTag": 270
   },
@@ -34,6 +34,7 @@
     {
       "id": "rippchen",
       "name": "Rippchen würzen",
+      "kuerzel": "Rw",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -98,13 +99,13 @@
         },
         {
           "id": "s02",
-          "text": "Alle Zutaten für die Gewürzmischung vermengen.",
+          "text": "Zucker, Salz, Paprikapulver, Pfeffer, Chilipulver und Thymian zur Gewürzmischung vermengen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Die Rippchen kräftig damit einmassieren.",
+          "text": "Die Rippchen kräftig damit einreiben.",
           "timer": null,
           "waehrend": null
         },
@@ -114,14 +115,15 @@
           "timer": 480,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Gewürze feucht am Fleisch haften und sich Flüssigkeit gesammelt hat."
+          "hinweis": "Abgedeckt. Die Flüssigkeit, die sich sammelt, aufheben: Sie kommt in die Sauce."
         }
       ]
     },
     {
       "id": "sauce",
       "name": "Würzsauce",
-      "farbe": "#F2C230",
+      "kuerzel": "Wü",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 1,
@@ -174,7 +176,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Alle Zutaten für die Sauce vermengen.",
+          "text": "Weißwein, Weißweinessig, Tabasco, Honig, Knoblauch, Worcestershiresauce und Sojasauce verrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -183,14 +185,16 @@
           "text": "Ebenfalls über Nacht im Kühlschrank ziehen lassen.",
           "timer": 480,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Abgedeckt, neben den Rippchen."
         }
       ]
     },
     {
       "id": "garen",
       "name": "Garen im Schlauch",
-      "farbe": "#E07B2E",
+      "kuerzel": "Gs",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -226,32 +230,35 @@
         {
           "id": "s03",
           "text": "Den Backofen auf **100 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 100, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s04",
-          "text": "**1–2** Schlauchstücke in Blechlänge abschneiden, an einem Ende verknoten.",
+          "text": "**{1–2}** Schlauchstücke in Blechlänge abschneiden, an einem Ende verknoten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "garen/s03"
         },
         {
           "id": "s05",
           "text": "Die Rippchen nebeneinander einfüllen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "garen/s03"
         },
         {
           "id": "s06",
           "text": "Die Rippchen im Schlauch mit der Sauce begießen und den Schlauch zubinden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "garen/s03"
         },
         {
           "id": "s07",
           "text": "Mit der Naht nach oben aufs Blech legen und oben **1 cm** breit einschneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "garen/s03"
         },
         {
           "id": "s08",
@@ -259,7 +266,8 @@
           "timer": 150,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn das Fleisch durchgegart ist, aber noch fest am Knochen sitzt."
+          "fertig": "das Fleisch gar ist, aber noch fest am Knochen sitzt",
+          "geraet": { "name": "ofen", "grad": 100, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s09",
@@ -267,13 +275,15 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Knochen sichtbar, Fleisch löst sich"
+          "fertig": "die Knochenenden frei liegen und sich das Fleisch leicht löst",
+          "geraet": { "name": "ofen", "grad": 130, "art": "Ober-/Unterhitze" }
         }
       ]
     },
     {
       "id": "glasieren",
       "name": "Glasur und Anrichten",
+      "kuerzel": "Ga",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -301,13 +311,21 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Schlauch zusammengefallen ist und kaum noch dampft."
+          "hinweis": "Der Schlauch fällt zusammen und dampft kaum noch."
+        },
+        {
+          "id": "s07",
+          "text": "Den Ofen auf **250 °C** Grill stellen.",
+          "timer": null,
+          "waehrend": "glasieren/s01",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         },
         {
           "id": "s02",
           "text": "Aufschneiden und die Sauce in einem Topf auffangen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Vorsicht, heißer Dampf."
         },
         {
           "id": "s03",
@@ -318,24 +336,28 @@
         },
         {
           "id": "s04",
-          "text": "Die Sauce auf **Stufe 8** unter häufigem Rühren sirupartig einkochen.",
+          "text": "Die Sauce **5–8 Minuten** auf **Stufe 8** unter häufigem Rühren sirupartig einkochen.",
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "ca. 5–8 Minuten"
+          "fertig": "die Sauce den Löffelrücken überzieht"
         },
         {
           "id": "s05",
-          "text": "Die Rippchen beidseitig mit Sauce bepinseln, aufs Backpapierblech legen.",
+          "text": "Die Rippchen beidseitig mit Sauce bepinseln und auf ein Blech mit Alufolie legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Kein Backpapier: Es kann unter dem Grill Feuer fangen."
         },
         {
           "id": "s06",
-          "text": "Unter dem Backofengrill grillen, bis die Glasur dunkel ist.",
-          "timer": null,
+          "text": "Unter dem Backofengrill **3–5 Minuten** grillen, bis die Glasur dunkel ist.",
+          "timer": 3,
+          "frei": false,
           "waehrend": null,
-          "hinweis": "dabeibleiben, geht sehr schnell"
+          "hinweis": "Dabeibleiben, der Honig verbrennt schnell.",
+          "fertig": "die Glasur dunkel glänzt und Blasen wirft",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         }
       ]
     }

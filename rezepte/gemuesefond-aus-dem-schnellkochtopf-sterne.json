@@ -10,8 +10,8 @@
   "portionen": 2.2,
   "zeiten": {
     "arbeit": 35,
-    "gesamt": 90,
-    "amTag": 90
+    "gesamt": 135,
+    "amTag": 135
   },
   "bild": "bilder/gemuesefond-aus-dem-schnellkochtopf-sterne.jpg",
   "quelle": "Claude",
@@ -43,6 +43,7 @@
     {
       "id": "fond",
       "name": "Gemüsefond",
+      "kuerzel": "Ge",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -72,7 +73,7 @@
           "menge": 200,
           "einheit": "g",
           "name": "Zwiebeln",
-          "vorbereitung": "2 Stück, 1 cm groß gewürfelt"
+          "vorbereitung": "1 große Zwiebel wiegt ca. 100 g, 1 cm groß gewürfelt"
         },
         {
           "menge": 200,
@@ -125,7 +126,7 @@
           "menge": 200,
           "einheit": "g",
           "name": "Tomaten",
-          "vorbereitung": "2 Stück, geviertelt"
+          "vorbereitung": "1 Tomate wiegt ca. 100 g, geviertelt"
         },
         {
           "menge": 2,
@@ -168,7 +169,7 @@
         },
         {
           "id": "s03",
-          "text": "Je **150 g** Sellerie und Fenchel und **200 g** Champignons klein schneiden.",
+          "text": "**150 g** Knollensellerie, **150 g** Fenchel und **200 g** Champignons klein schneiden.",
           "timer": null,
           "waehrend": null
         },
@@ -246,7 +247,8 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Nicht abdampfen"
+          "hinweis": "Nicht abdampfen",
+          "fertig": "die Kochanzeige am Deckel ganz abgesenkt ist"
         },
         {
           "id": "s14",
@@ -264,7 +266,7 @@
         },
         {
           "id": "s16",
-          "text": "Für Saucen und Risotto auf **Stufe 6** offen auf **1,2 l** einkochen (ca. **40 Minuten**).",
+          "text": "Für Saucen und Risotto auf **Stufe 6** offen auf **{1,2} l** einkochen (ca. **40 Minuten**).",
           "timer": 40,
           "frei": false,
           "waehrend": null,

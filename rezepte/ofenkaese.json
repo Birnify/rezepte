@@ -6,10 +6,11 @@
   "kategorie": "Vorspeise",
   "merkmale": [],
   "portionen": 2,
+  "ansatz": 2,
   "zeiten": {
     "arbeit": 10,
-    "gesamt": 25,
-    "amTag": 25
+    "gesamt": 35,
+    "amTag": 35
   },
   "bild": "bilder/ofenkaese.jpg",
   "quelle": "https://www.gaumenfreundin.de/ofenkaese-selber-machen/",
@@ -26,6 +27,7 @@
     {
       "id": "ofenkaese",
       "name": "Ofenkäse",
+      "kuerzel": "Of",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -83,26 +85,29 @@
         {
           "id": "s01",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
           "text": "Nüsse grob zerkleinern.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ofenkaese/s01"
         },
         {
           "id": "s03",
           "text": "Feigen waschen und vierteln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ofenkaese/s01"
         },
         {
           "id": "s04",
           "text": "Thymian und Rosmarin klein hacken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ofenkaese/s01"
         },
         {
           "id": "s05",
@@ -110,7 +115,8 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Käse weich nachgibt, aber die Form hält"
+          "fertig": "der Käse weich nachgibt, aber die Form hält",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s06",
@@ -130,7 +136,8 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Käse innen cremig-flüssig ist"
+          "fertig": "der Käse innen cremig-flüssig ist",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s09",

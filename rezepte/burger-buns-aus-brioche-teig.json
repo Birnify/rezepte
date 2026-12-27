@@ -46,6 +46,7 @@
     {
       "id": "teig",
       "name": "Teig",
+      "kuerzel": "Te",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -92,12 +93,11 @@
           "vorbereitung": "kalt, für den Teig"
         },
         {
-          "menge": 1,
-          "einheit": null,
-          "name": "Ei, Größe M",
+          "menge": 50,
+          "einheit": "g",
+          "name": "Vollei",
           "vorrat": true,
-          "vorbereitung": "kalt, ca. 50 g",
-          "skalierung": "ganz"
+          "vorbereitung": "kalt, 1 Ei Größe M wiegt ca. 50 g"
         },
         {
           "menge": 8,
@@ -145,7 +145,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "bis Pudding, Schneebesen zieht Spuren"
+          "fertig": "es wie Pudding bindet und der Schneebesen Spuren zieht"
         },
         {
           "id": "s03",
@@ -159,11 +159,11 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn es sich höchstens handwarm anfühlt"
+          "fertig": "es sich höchstens handwarm anfühlt"
         },
         {
           "id": "s05",
-          "text": "Kochstück, **255 g** Mehl, **60 ml** kalte Milch, Ei, Hefe, Zucker und Salz in die Schüssel geben.",
+          "text": "Kochstück, **255 g** Mehl, **60 ml** kalte Milch, Vollei, Hefe, Zucker und Salz in die Schüssel geben.",
           "timer": null,
           "waehrend": null
         },
@@ -176,14 +176,15 @@
         },
         {
           "id": "s07",
-          "text": "**6 Minuten** auf zweiter Stufe kneten, bis sich der Teig vom Schüsselrand löst.",
+          "text": "**6 Minuten** auf zweiter Stufe kneten.",
           "timer": 6,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "sich der Teig vom Schüsselrand löst"
         },
         {
           "id": "s08",
-          "text": "Butter in **4 Stücken** zugeben, jedes erst vollständig einkneten.",
+          "text": "Butter in {=4} Stücken zugeben, jedes erst vollständig einkneten.",
           "timer": null,
           "waehrend": null
         },
@@ -193,14 +194,14 @@
           "timer": 6,
           "frei": false,
           "waehrend": null,
-          "hinweis": "glatt, glänzend, elastisch; 24–26 °C"
+          "fertig": "der Teig glatt, glänzend und elastisch ist und 24–26 °C hat"
         },
         {
           "id": "s10",
           "text": "Fenstertest: ein walnussgroßes Stück mit bemehlten Fingern langsam dünn ziehen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "durchscheinende Haut, ohne zu reißen"
+          "fertig": "er eine durchscheinende Haut bildet, ohne zu reißen"
         },
         {
           "id": "s11",
@@ -211,23 +212,25 @@
         },
         {
           "id": "s12",
-          "text": "Teig rund wirken, in die geölte Schüssel legen und abdecken.",
+          "text": "Teig rund wirken, in die mit Öl bestrichene Schüssel legen und abdecken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s13",
-          "text": "**60 Minuten** (bis 75) bei **24–26 °C** gehen lassen, bis er knapp verdoppelt ist.",
+          "text": "**60 Minuten** (bis 75) bei **24–26 °C** gehen lassen.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Stockgare"
+          "hinweis": "Stockgare",
+          "fertig": "der Teig knapp verdoppelt ist"
         }
       ]
     },
     {
       "id": "backen",
       "name": "Formen und Backen",
+      "kuerzel": "Fb",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -280,7 +283,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Teig auf unbemehlter Fläche flach drücken und in **6 Stücke** à ca. **87 g** teilen.",
+          "text": "Teig auf unbemehlter Fläche flach drücken und in **{6} Stücke** à ca. **87 g** teilen.",
           "timer": null,
           "waehrend": null
         },
@@ -289,7 +292,8 @@
           "text": "Jedes Stück unter der hohlen Hand mit leichtem Druck rund schleifen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "straff und glatt, Schluss unten"
+          "hinweis": "Der Schluss liegt unten",
+          "fertig": "die Kugel straff und glatt ist"
         },
         {
           "id": "s03",
@@ -309,13 +313,14 @@
           "timer": 45,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Delle geht nur langsam zurück"
+          "fertig": "eine Fingerdelle nur langsam zurückgeht"
         },
         {
           "id": "s06",
           "text": "Ofen auf **190 °C** Ober-/Unterhitze vorheizen, Rost mittig.",
           "timer": null,
-          "waehrend": "backen/s05"
+          "waehrend": "backen/s05",
+          "geraet": { "name": "ofen", "grad": 190, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s07",
@@ -329,7 +334,7 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Oberfläche nicht mehr nass ist"
+          "fertig": "die Oberfläche nicht mehr nass ist"
         },
         {
           "id": "s09",
@@ -339,17 +344,20 @@
         },
         {
           "id": "s10",
-          "text": "**14 Minuten** (bis 16) bei **190 °C** backen, bis die Buns tief goldbraun sind.",
+          "text": "**14 Minuten** (bis 16) bei **190 °C** backen.",
           "timer": 14,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Kern 94–96 °C"
+          "fertig": "die Buns tief goldbraun sind und der Kern 94–96 °C hat",
+          "geraet": { "name": "ofen", "grad": 190, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s11",
-          "text": "Auf einem Gitter vollständig auskühlen lassen, erst dann aufschneiden.",
-          "timer": null,
-          "waehrend": null
+          "text": "Auf einem Gitter mindestens **30 Minuten** auskühlen lassen, erst dann aufschneiden.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "die Buns auch unten nicht mehr warm sind"
         }
       ]
     }

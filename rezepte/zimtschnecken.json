@@ -6,6 +6,7 @@
   "kategorie": "Backen",
   "merkmale": [],
   "portionen": 10,
+  "ansatz": 10,
   "zeiten": {
     "arbeit": 40,
     "gesamt": 150,
@@ -30,6 +31,7 @@
     {
       "id": "teig",
       "name": "Hefeteig",
+      "kuerzel": "He",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -112,14 +114,15 @@
           "timer": 45,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn sich das Teigvolumen etwa verdoppelt hat."
+          "fertig": "sich das Teigvolumen etwa verdoppelt hat"
         }
       ]
     },
     {
       "id": "fuellung",
       "name": "Zimtfüllung",
-      "farbe": "#F2C230",
+      "kuerzel": "Zi",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -156,7 +159,7 @@
           "menge": 2,
           "einheit": "TL",
           "name": "Zimt",
-          "vorbereitung": "nach Geschmack bis 3 TL"
+          "vorbereitung": "nach Geschmack bis zur Hälfte mehr"
         },
         {
           "menge": null,
@@ -176,7 +179,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Die runde Auflaufform mit Butter fetten.",
+          "text": "Je Teigrolle eine runde Auflaufform mit Butter fetten.",
           "timer": null,
           "waehrend": "teig/s04"
         },
@@ -188,7 +191,7 @@
         },
         {
           "id": "s03",
-          "text": "Teig auf leicht bemehlter Fläche durchkneten und zu ca. **40 × 30 cm** ausrollen.",
+          "text": "Teig auf leicht bemehlter Fläche durchkneten und je Form zu ca. **40 × 30 cm** ausrollen.",
           "timer": null,
           "waehrend": null
         },
@@ -206,7 +209,7 @@
         },
         {
           "id": "s06",
-          "text": "Mit scharfem Messer in **10 Scheiben** schneiden und in die Form legen.",
+          "text": "Jede Rolle mit scharfem Messer in **{=10} Scheiben** schneiden und in ihre Form legen.",
           "timer": null,
           "waehrend": null
         },
@@ -216,13 +219,14 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Schnecken sichtbar aufgegangen und aneinandergerückt sind."
+          "fertig": "die Schnecken sichtbar aufgegangen und aneinandergerückt sind"
         }
       ]
     },
     {
       "id": "backen",
       "name": "Backen und Glasur",
+      "kuerzel": "Bg",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -248,8 +252,8 @@
           "name": "Frischkäse"
         },
         {
-          "menge": 1,
-          "einheit": "EL",
+          "menge": 15,
+          "einheit": "g",
           "name": "Butter",
           "vorrat": true,
           "vorbereitung": "weich"
@@ -266,7 +270,8 @@
           "id": "s01",
           "text": "Backofen auf **180 °C** Ober-/Unterhitze (oder **160 °C** Umluft) vorheizen.",
           "timer": null,
-          "waehrend": "fuellung/s07"
+          "waehrend": "fuellung/s07",
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
@@ -274,7 +279,8 @@
           "timer": 25,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Schnecken goldbraun sind."
+          "fertig": "die Schnecken goldbraun sind",
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s03",
@@ -282,13 +288,13 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Schnecken nur noch lauwarm sind."
+          "fertig": "die Schnecken nur noch lauwarm sind"
         },
         {
           "id": "s04",
           "text": "Für die Glasur Frischkäse, weiche Butter und Puderzucker aufschlagen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "backen/s03"
         },
         {
           "id": "s05",

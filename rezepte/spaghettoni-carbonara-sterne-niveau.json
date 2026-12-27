@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 40,
-    "gesamt": 45,
-    "amTag": 45
+    "gesamt": 65,
+    "amTag": 65
   },
   "bild": "bilder/spaghettoni-carbonara-sterne-niveau.jpg",
   "quelle": "Claude",
@@ -36,6 +36,7 @@
     {
       "id": "carbonara",
       "name": "Carbonara",
+      "kuerzel": "Ca",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -131,15 +132,10 @@
         },
         {
           "id": "s03",
-          "text": "Die Eier trennen.",
+          "text": "Für **4** Eigelb die Eier trennen, das ganze Ei beiseitelegen.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s04",
-          "text": "Zwei tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Das Eiweiß hält 3 Tage im Kühlschrank oder lässt sich einfrieren."
         },
         {
           "id": "s05",
@@ -147,7 +143,7 @@
           "timer": 1.5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "bis sie duften"
+          "fertig": "die Körner duften"
         },
         {
           "id": "s06",
@@ -158,53 +154,62 @@
         {
           "id": "s07",
           "text": "**2 l** Wasser mit **15 g** grobem Salz auf **Stufe 9** aufkochen.",
-          "timer": null,
+          "timer": 10,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "wenig Wasser: stärkereicher"
+          "hinweis": "Wenig Wasser, so wird es stärkereicher. Kocht es zu früh, eine Stufe herunter.",
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
+          "id": "s04",
+          "text": "**{2}** tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen.",
+          "timer": null,
+          "waehrend": "carbonara/s07",
+          "geraet": { "name": "ofen", "grad": 60, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s08",
           "text": "Guanciale in eine kalte Edelstahlpfanne geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "carbonara/s07"
         },
         {
           "id": "s09",
           "text": "Ca. **12 Minuten** auf **Stufe 4** auslassen, gelegentlich wenden.",
           "timer": 12,
           "frei": false,
-          "waehrend": null,
-          "hinweis": "goldbraun, außen knusprig"
+          "waehrend": "carbonara/s07",
+          "fertig": "der Guanciale goldbraun und außen knusprig ist"
         },
         {
           "id": "s10",
           "text": "Ein Drittel der knusprigsten Stücke zur Garnitur auf Küchenpapier legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "carbonara/s07"
         },
         {
           "id": "s11",
           "text": "Herd aus, die Hälfte des Pfeffers ins heiße Fett geben und ziehen lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "carbonara/s07"
         },
         {
           "id": "s12",
           "text": "Eigelbe, das ganze Ei und den Großteil des Pecorino in die Metallschüssel geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "carbonara/s07"
         },
         {
           "id": "s13",
-          "text": "Parmigiano, restlichen Pfeffer und **1 EL** Guanciale-Fett dazugeben.",
+          "text": "Parmigiano, restlichen Pfeffer und **{1} EL** Guanciale-Fett dazugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "carbonara/s07"
         },
         {
           "id": "s14",
           "text": "Alles zu einer dicken, glatten Paste verrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "carbonara/s07"
         },
         {
           "id": "s15",
@@ -216,10 +221,10 @@
         },
         {
           "id": "s16",
-          "text": "**2–3 EL** heißes Nudelwasser nach und nach in die Eiercreme rühren.",
+          "text": "**{2–3} EL** heißes Nudelwasser nach und nach in die Eiercreme rühren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "glänzend, wie dicke Sahne"
+          "fertig": "die Creme glänzt und wie dicke Sahne fließt"
         },
         {
           "id": "s17",
@@ -239,7 +244,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Pasta al dente, Fett glänzt"
+          "fertig": "die Pasta al dente ist und das Fett glänzt"
         },
         {
           "id": "s20",
@@ -262,11 +267,12 @@
         },
         {
           "id": "s23",
-          "text": "Ca. **2 Minuten** ununterbrochen kräftig schwenken, bis die Sauce cremig haftet; mit Thermometer **62–65 °C** ist perfekt.",
+          "text": "Ca. **2 Minuten** ununterbrochen kräftig schwenken, bis die Sauce cremig haftet.",
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Achtung: ab ca. 70 °C stockt das Ei. Zu dick: löffelweise Nudelwasser zugeben"
+          "hinweis": "Achtung: ab ca. 70 °C stockt das Ei. Zu dick: löffelweise Nudelwasser zugeben",
+          "fertig": "die Sauce 62–65 °C hat und cremig an der Pasta haftet"
         },
         {
           "id": "s24",

@@ -2,9 +2,7 @@
 // Aufruf: node werkzeug/pruefen.mjs
 //         node werkzeug/pruefen.mjs --ids   vergibt vorher fehlende Schritt-IDs
 //         node werkzeug/pruefen.mjs --kuerzel   trägt fehlende Kürzel der Teile ein, --farben ersetzt alte Teilfarben
-//         node werkzeug/pruefen.mjs --format7   prüft zusätzlich das Rezeptformat der Stufe 7 (Regeln in format7.mjs)
-//           --streng    macht aus diesen Warnungen Fehler (Hinweise bleiben Hinweise)
-//           --zaehlen   zeigt nur die Zahl je Regel und je Rezept
+//         --hinweise  zeigt auch, was kein Fehler ist, aber einen Blick ins Rezept lohnt; --zaehlen die Zahl je Regel und je Rezept
 //         --nur <datei,…>   beschränkt alles auf diese Rezepte; andere Dateien werden weder gelesen noch geschrieben
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -12,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { vergibIds, nummer, TABELLE, ZAEHLER } from './schritt-ids.mjs';
 import { ohneKlammern } from './klammern.mjs';
 import { setzeKuerzel, setzeFarben } from './teilangaben.mjs';
+import { pruefeFormat7, zaehlung, zeile, istHinweis, UMRECHNUNG } from './format7.mjs';
 
 export const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -187,7 +186,7 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
       if (s.frei !== undefined && typeof s.frei !== 'boolean') fehler.push(`${swo}: „frei" muss true oder false sein.`);
       if (s.frei !== undefined && !hatTimer) fehler.push(`${swo}: „frei" steht nur an Schritten mit Timer.`);
       if (s.frei === undefined && hatTimer) fehler.push(`${swo}: Timer ohne „frei".`);
-      if (s.frei === true && !istText(s.hinweis) && !istText(s.fertig) && !reineWartezeit(s.text)) warnungen.push(`${swo}: „frei" ohne Fertig-Zeichen im „hinweis".`);
+      if (s.frei === true && !istText(s.hinweis) && !istText(s.fertig) && !reineWartezeit(s.text)) warnungen.push(`${swo}: „frei" ohne Fertig-Zeichen in „fertig".`);
       if (s.waehrend !== null) {
         const ziel = typeof s.waehrend === 'string' ? fruehere.get(s.waehrend) : undefined;
         if (!ziel) fehler.push(`${swo}: „waehrend" muss null sein oder einen früheren Schritt als „teil/schritt" nennen.`);
@@ -263,22 +262,18 @@ export function melde({ fehler, warnungen, rezepte }) {
   console.log(`Prüfung: ${rezepte.length} Rezepte, ${fehler.length} Fehler, ${warnungen.length} Warnungen.`);
 }
 
-/** Die Prüfung mit --format7; liefert, ob sie den Lauf scheitern lässt. Nur dann geladen: Der Bau braucht sie nicht. */
-async function format7({ fehler, rezepte }, { streng, zaehlen, auswahl }) {
-  if (fehler.length) {
-    console.log('Format 7: nicht geprüft, erst die Fehler oben beheben.');
-    return false;
-  }
-  const { pruefeFormat7, zaehlung, zeile, istHinweis, UMRECHNUNG } = await import('./format7.mjs');
+/**
+ * Alle Regeln, wie sie für den Bau und den Aufruf gelten: `pruefe` und, wenn die Dateien an sich stimmen, das Rezeptformat aus
+ * format7.mjs. Dessen Verstöße stehen in `fehler`; `hinweise` nennt, was nur der Blick ins Rezept entscheidet.
+ */
+export function pruefeAlles(wurzel = WURZEL, nur = null) {
+  const ergebnis = pruefe(wurzel, nur);
+  if (ergebnis.fehler.length) return { ...ergebnis, meldungen: [], hinweise: [] };
   // Fehlt die Datei, meldet das die Regel „umrechnung".
-  const umrechnung = liesJson(join(WURZEL, UMRECHNUNG), UMRECHNUNG, []);
-  const meldungen = pruefeFormat7(rezepte, umrechnung, auswahl);
-  const hinweise = meldungen.filter(istHinweis).length;
-  const zahl = meldungen.length - hinweise;
-  if (zaehlen) for (const z of zaehlung(meldungen)) console.log(z);
-  else for (const m of meldungen) console.error(`${istHinweis(m) ? 'Hinweis' : streng ? 'Fehler' : 'Warnung'}, Format 7: ${zeile(m)}`);
-  console.log(`Format 7: ${rezepte.length} Rezepte, ${zahl} ${streng ? 'Fehler' : 'Warnungen'}, ${hinweise} Hinweise.`);
-  return streng && zahl > 0;
+  const meldungen = pruefeFormat7(ergebnis.rezepte, liesJson(join(wurzel, UMRECHNUNG), UMRECHNUNG, []), !!nur);
+  return {
+    ...ergebnis, meldungen, fehler: meldungen.filter((m) => !istHinweis(m)).map(zeile), hinweise: meldungen.filter(istHinweis).map(zeile)
+  };
 }
 
 /** Die Dateien hinter --nur (mit oder ohne „.json", durch Komma getrennt), sonst null. */
@@ -309,8 +304,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.log(`Teilfarben: ${gesetzt} ersetzt.`);
     for (const x of unbekannt) console.log(`Teilfarbe unbekannt, nicht geändert: ${x}`);
   }
-  const ergebnis = pruefe(WURZEL, nur);
+  const ergebnis = pruefeAlles(WURZEL, nur);
+  if (an('--zaehlen')) for (const z of zaehlung(ergebnis.meldungen)) console.log(z);
+  if (an('--hinweise')) for (const h of ergebnis.hinweise) console.log(`Hinweis: ${h}`);
   melde(ergebnis);
-  const gescheitert = an('--format7') && await format7(ergebnis, { streng: an('--streng'), zaehlen: an('--zaehlen'), auswahl: !!nur });
-  process.exitCode = ergebnis.fehler.length || gescheitert ? 1 : 0;
+  if (ergebnis.hinweise.length && !an('--hinweise')) console.log(`Dazu ${ergebnis.hinweise.length} Hinweise zum Ansehen (--hinweise); sie sind keine Fehler.`);
+  process.exitCode = ergebnis.fehler.length ? 1 : 0;
 }

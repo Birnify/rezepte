@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 50,
-    "gesamt": 50,
-    "amTag": 50
+    "gesamt": 70,
+    "amTag": 70
   },
   "bild": "bilder/lachs-auf-der-haut-gebraten.jpg",
   "quelle": "Claude",
@@ -41,6 +41,7 @@
     {
       "id": "lachs",
       "name": "Gesalzener Lachs",
+      "kuerzel": "Gl",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -60,7 +61,7 @@
           "menge": 320,
           "einheit": "g",
           "name": "Lachsfilet mit Haut",
-          "vorbereitung": "geschuppt, 2 Mittelstücke à 160 g"
+          "vorbereitung": "geschuppt, Mittelstücke à 160 g"
         },
         {
           "menge": 3,
@@ -72,7 +73,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Die Filets mit der Pinzette auf Gräten prüfen.",
+          "text": "Das Lachsfilet mit der Pinzette auf Gräten prüfen.",
           "timer": null,
           "waehrend": null
         },
@@ -93,14 +94,16 @@
           "text": "**20 Minuten** mit der Haut nach oben offen in den Kühlschrank legen.",
           "timer": 20,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Haut trocknet dabei und wird später kross."
         }
       ]
     },
     {
       "id": "lauch",
       "name": "Glasierter Lauch",
-      "farbe": "#F2C230",
+      "kuerzel": "Gs",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -116,7 +119,7 @@
           "menge": 300,
           "einheit": "g",
           "name": "Lauch",
-          "vorbereitung": "2 dünne Stangen"
+          "vorbereitung": "1 dünne Stange wiegt ca. 150 g"
         },
         {
           "menge": 15,
@@ -140,7 +143,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Vom Lauch Wurzeln und dunkelgrüne Blätter abschneiden, es bleiben ca. **200 g**.",
+          "text": "Vom Lauch Wurzeln und dunkelgrüne Blätter abschneiden, es bleiben ca. **{200} g**.",
           "timer": null,
           "waehrend": "lachs/s04"
         },
@@ -168,7 +171,7 @@
           "timer": 6,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Lauch fast weich und noch leuchtend grün ist"
+          "fertig": "der Lauch fast weich und noch leuchtend grün ist"
         },
         {
           "id": "s06",
@@ -176,7 +179,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "weich, aber noch leuchtend grün"
+          "fertig": "der Lauch glänzend überzogen, weich und noch leuchtend grün ist"
         },
         {
           "id": "s07",
@@ -189,7 +192,8 @@
     {
       "id": "beurre-blanc",
       "name": "Beurre blanc",
-      "farbe": "#E07B2E",
+      "kuerzel": "Bb",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -269,7 +273,7 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "bis ca. 1,5 EL Sirup bleiben"
+          "fertig": "noch ca. {1,5} EL Sirup übrig sind"
         },
         {
           "id": "s04",
@@ -300,13 +304,15 @@
           "id": "s08",
           "text": "Durch ein feines Sieb passieren und neben dem Kochfeld warm stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Höchstens 30 Min. bei 50–55 °C."
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Braten und Anrichten",
+      "kuerzel": "Ba",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -369,14 +375,14 @@
           "timer": 6,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Haut goldbraun und hart"
+          "fertig": "die Haut goldbraun und hart ist"
         },
         {
           "id": "s05",
           "text": "Filets wenden, Pfanne vom Kochfeld ziehen, **30–60 Sekunden** nachziehen lassen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Kerntemperatur 46–48 °C"
+          "fertig": "der Lachs im Kern 46–48 °C hat"
         },
         {
           "id": "s06",

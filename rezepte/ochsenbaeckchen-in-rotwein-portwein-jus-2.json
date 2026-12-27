@@ -38,6 +38,7 @@
     {
       "id": "marinade",
       "name": "Marinierte Bäckchen",
+      "kuerzel": "Mb",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -163,7 +164,8 @@
           "id": "s04",
           "text": "Zwiebeln, Karotten, Sellerie und Petersilienwurzel in ca. **2 cm** Würfel schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Fleisch und Abschnitte abgedeckt kalt stellen, bis die Reduktion kalt ist."
         },
         {
           "id": "s05",
@@ -171,7 +173,7 @@
           "timer": 90,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn ganz kalt; im kalten Wasserbad geht es schneller"
+          "hinweis": "Erst ganz kalt über das Fleisch gießen. Im kalten Wasserbad geht es schneller."
         },
         {
           "id": "s06",
@@ -192,14 +194,15 @@
           "timer": 1440,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn das Fleisch außen tief weinrot gefärbt ist"
+          "fertig": "das Fleisch außen tief weinrot gefärbt ist"
         }
       ]
     },
     {
       "id": "schmorfleisch",
       "name": "Geschmorte Bäckchen",
-      "farbe": "#F2C230",
+      "kuerzel": "Gb",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 1,
@@ -273,17 +276,10 @@
           "waehrend": null
         },
         {
-          "id": "s03",
-          "text": "Den Ofen auf **140 °C** Ober-/Unterhitze vorheizen, mit dem Ofenthermometer prüfen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s04",
           "text": "Die Marinade auf **Stufe 8** aufkochen.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "läuft parallel zum Anbraten"
+          "waehrend": null
         },
         {
           "id": "s05",
@@ -291,17 +287,17 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn das Eiweiß in Flocken ausgefällt ist"
-        },
-        {
-          "id": "s06",
-          "text": "Ausgeflocktes Eiweiß abschöpfen und alles durch das Passiertuch gießen.",
-          "timer": null,
-          "waehrend": null
+          "fertig": "das Eiweiß in Flocken ausgefällt ist"
         },
         {
           "id": "s07",
           "text": "Die Bäckchen mit **40 g** Salz salzen.",
+          "timer": null,
+          "waehrend": "schmorfleisch/s05"
+        },
+        {
+          "id": "s06",
+          "text": "Ausgeflocktes Eiweiß abschöpfen und alles durch das Passiertuch gießen.",
           "timer": null,
           "waehrend": null
         },
@@ -313,7 +309,7 @@
         },
         {
           "id": "s09",
-          "text": "Bäckchen zu höchstens **4–5** je ca. **7 Minuten** tiefbraun braten, Abschnitte mitbraten, alles herausnehmen.",
+          "text": "Bäckchen zu höchstens **{=4–5}** je ca. **7 Minuten** tiefbraun braten, Abschnitte mitbraten, alles herausnehmen.",
           "timer": 7,
           "frei": false,
           "waehrend": null,
@@ -321,7 +317,7 @@
         },
         {
           "id": "s10",
-          "text": "Das Fett bis auf etwa **2 EL** abgießen.",
+          "text": "Das Fett bis auf etwa **{2} EL** abgießen.",
           "timer": null,
           "waehrend": null
         },
@@ -331,7 +327,7 @@
           "timer": 11,
           "frei": false,
           "waehrend": null,
-          "hinweis": "bis die Kanten dunkel karamellisiert"
+          "fertig": "die Kanten dunkel karamellisiert sind"
         },
         {
           "id": "s12",
@@ -339,54 +335,68 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "bis es rostbraun ist und süßlich riecht"
+          "fertig": "das Mark rostbraun ist und süßlich riecht"
+        },
+        {
+          "id": "s03",
+          "text": "Den Ofen auf **140 °C** Ober-/Unterhitze vorheizen, mit dem Ofenthermometer prüfen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 140, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s13",
           "text": "Geklärte Marinade in drei Portionen auf **Stufe 8** zugießen, je fast ganz einkochen (ca. **20 Minuten**).",
           "timer": 20,
           "frei": false,
-          "waehrend": null,
-          "hinweis": "Erst dann die nächste. Gemüse glänzt; gibt der Jus Tiefe"
+          "waehrend": "schmorfleisch/s03",
+          "hinweis": "Erst wenn eine fast eingekocht ist, die nächste. Das gibt der Jus Tiefe.",
+          "fertig": "das Gemüse glänzend überzogen ist"
         },
         {
           "id": "s14",
           "text": "Bäckchen und Abschnitte zurück zum Gemüse geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schmorfleisch/s03"
         },
         {
           "id": "s15",
-          "text": "Ist der Bräter zu klein, auf zwei ofenfeste Töpfe verteilen.",
+          "text": "Ist der Bräter zu klein, auf mehrere ofenfeste Töpfe verteilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schmorfleisch/s03"
         },
         {
           "id": "s16",
           "text": "Mit dem Kalbsfond auffüllen, bis das Fleisch knapp bedeckt ist, sonst Wasser ergänzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schmorfleisch/s03"
         },
         {
           "id": "s17",
           "text": "Aufkochen, Backpapier direkt auf die Oberfläche legen und den Deckel auflegen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schmorfleisch/s03"
         },
         {
           "id": "s18",
           "text": "Die Bäckchen **2 Stunden** bei **140 °C** Ober-/Unterhitze schmoren.",
           "timer": 120,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "der Sud leise siedet und das Fleisch beim Einstechen noch Widerstand hat",
+          "geraet": { "name": "ofen", "grad": 140, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s19",
-          "text": "Bäckchen wenden, noch **90 Minuten** schmoren, bis eine Rouladennadel widerstandslos hineingleitet.",
+          "text": "Bäckchen wenden und noch **90 Minuten** schmoren.",
           "timer": 90,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Insgesamt 3,5–4,5 Stunden. Fleisch soll noch nicht zerfallen"
+          "hinweis": "Insgesamt 3,5–4,5 Stunden. Noch fest: je 15 Minuten weiter schmoren.",
+          "fertig": "eine Rouladennadel widerstandslos hineingleitet, das Fleisch aber nicht zerfällt",
+          "geraet": { "name": "ofen", "grad": 140, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s20",
@@ -394,7 +404,7 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Bräter nur noch lauwarm ist"
+          "hinweis": "Lauwarm in den Kühlschrank. Im kalten Wasserbad geht es schneller."
         },
         {
           "id": "s21",
@@ -409,7 +419,8 @@
     {
       "id": "jus",
       "name": "Rotwein-Jus",
-      "farbe": "#E07B2E",
+      "kuerzel": "Rj",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -431,7 +442,7 @@
           "menge": 300,
           "einheit": "ml",
           "name": "Demi-Glace",
-          "vorbereitung": "optional, 6 Würfel"
+          "vorbereitung": "optional, Würfel à 50 ml"
         }
       ],
       "schritte": [
@@ -472,13 +483,15 @@
           "timer": 45,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Fertig: überzieht den Löffelrücken (ca. ein Viertel), erst dann abschmecken"
+          "hinweis": "Erst dann abschmecken.",
+          "fertig": "die Jus den Löffelrücken überzieht (auf ca. ein Viertel eingekocht)"
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Glasur und Anrichten",
+      "kuerzel": "Ga",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -523,29 +536,38 @@
       ],
       "schritte": [
         {
+          "id": "s11",
+          "text": "Ofen auf **160 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
+        },
+        {
           "id": "s01",
           "text": "Die kalten Bäckchen mit dem Kiritsuke sauber zuschneiden.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "anrichten/s11",
           "hinweis": "Kalt schneidet es sich am saubersten."
         },
         {
           "id": "s02",
           "text": "Lose Fasern und Fett entfernen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s11"
         },
         {
           "id": "s03",
           "text": "Die Bäckchen nebeneinander in Bräter oder Auflaufform legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s11"
         },
         {
           "id": "s04",
           "text": "Die Bäckchen in der Form mit etwa **einem Drittel** der Jus übergießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s11"
         },
         {
           "id": "s05",
@@ -553,7 +575,8 @@
           "timer": 25,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Ziel: Kerntemperatur 65 °C, die Bäckchen glänzen tief"
+          "fertig": "der Kern 65 °C hat und die Bäckchen tief glänzen",
+          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s06",

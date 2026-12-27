@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
+js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -247,6 +247,18 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - Knopftexte: `haupt.text`, am Telefon `haupt.kurz`, wo das Modell eine Kurzform nennt. Knöpfe schneiden Text nie ab.
 - **Maßprobe:** Nach Änderungen an Kochkarte, Rezepttexten oder Schriftgrößen `node werkzeug/kartenprobe.mjs --dist <gebaute App>`. Sie zeichnet jeden Schritt
   aller Rezepte mit der echten Ansicht in sieben Fenstern und nennt die Schritte mit „Rest lesen". Braucht Python mit Playwright und Chrome, läuft nur lokal.
+
+## Rezeptfelder in der Anzeige
+
+- **Texte nie roh zeigen:** `text`, `hinweis` und `fertig` können `{…}` (wächst mit) und `{=…}` (bleibt) enthalten. Ansichten holen sie über
+  `schrittSatz`, `hinweisZeile`, `fertigZeile` (`modell/schrittangaben.js`); aufgelöst wird in `modell/klammern.js`. Dieselbe Funktion und dieselbe
+  „je"-Regel (`jeDahinter`) nutzen `pruefen.mjs` und `bauen.mjs`, damit App und Prüfung nie auseinanderlaufen.
+- „Aufbewahren: …" (`lagerZeile`) steht am letzten Schritt eines Teils, nur mit `vorab.lagerung`; `wirdGelagert` (`kochfolge.js`) lässt sie weg,
+  wenn der Teil binnen 2 Stunden gebraucht wird. `nachsehZeilen` gilt für Nachsehen, Bereitstellen und „Läuft gerade".
+- **Runden** steht allein in `skaliere` und `mengeText` (`helfer.js`), nach Einheit und Größe; nie 0. Der Satz rundet wie die Zutatenliste.
+- **`ansatz`:** `faktor(r)` liefert ganze Ansätze, `ansatzHinweis(r)` den Satz am Regler. Wer Mengen braucht, nimmt `faktor`, nie Portionen durch Portionen.
+- `timerBis` schreibt der Bau in `daten.json` (oberes Ende der Spanne); der Timer steht auf der unteren Grenze. `geraet` kann fehlen oder `null` sein.
+- `test/alle-portionen.test.mjs` prüft alle Texte aller Rezepte bei 1 bis 12 Portionen.
 
 ## Tablet-Modus und Kochmodus
 

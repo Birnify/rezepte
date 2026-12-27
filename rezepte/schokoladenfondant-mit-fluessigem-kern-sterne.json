@@ -28,7 +28,7 @@
     "Bild: https://commons.wikimedia.org/wiki/File:Chocolate_Fondant.jpg (CC BY-SA 2.0, Wikimedia Commons)"
   ],
   "geraete": [
-    "2 Dessertringe 7–7,5 cm",
+    "Dessertringe (7–7,5 cm), je Portion einer",
     "Backpapier",
     "Handrührgerät",
     "Metallschüssel",
@@ -41,6 +41,7 @@
     {
       "id": "fondants",
       "name": "Fondant-Masse",
+      "kuerzel": "Fm",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -55,7 +56,7 @@
       "zukaufen": null,
       "arbeit": 25,
       "geraete": [
-        "2 Dessertringe 7–7,5 cm",
+        "Dessertringe (7–7,5 cm), je Portion einer",
         "Backpapier",
         "Handrührgerät",
         "Metallschüssel"
@@ -88,18 +89,17 @@
           "vorrat": true
         },
         {
-          "menge": 1,
-          "einheit": null,
-          "name": "Ei, Größe M",
-          "skalierung": "ganz",
+          "menge": 50,
+          "einheit": "g",
+          "name": "Vollei",
+          "vorbereitung": "1 Ei Größe M wiegt ca. 50 g",
           "vorrat": true
         },
         {
-          "menge": 1,
-          "einheit": null,
+          "menge": 18,
+          "einheit": "g",
           "name": "Eigelb",
-          "vorbereitung": "Größe M",
-          "skalierung": "ganz",
+          "vorbereitung": "1 Eigelb Größe M wiegt ca. 18 g",
           "vorrat": true
         },
         {
@@ -125,14 +125,14 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**2** Ringe innen mit **10 g** Butter in senkrechten Strichen dick auspinseln.",
+          "text": "**{2}** Ringe innen mit **10 g** Butter in senkrechten Strichen dick auspinseln.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Ringe 7–7,5 cm, mind. 4,5 cm hoch"
         },
         {
           "id": "s02",
-          "text": "Mit Kakao ausstäuben und drehen, bis die Wand lückenlos bedeckt ist.",
+          "text": "Mit Backkakao ausstäuben und drehen, bis die Wand lückenlos bedeckt ist.",
           "timer": null,
           "waehrend": null
         },
@@ -158,11 +158,11 @@
         },
         {
           "id": "s06",
-          "text": "Ei, Eigelb, Zucker und Salz **3 Minuten** auf höchster Stufe aufschlagen.",
+          "text": "Vollei, Eigelb, Zucker und Salz **3 Minuten** auf höchster Stufe aufschlagen.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "hell, dickcremig, fällt im Band"
+          "fertig": "die Masse hell und dickcremig ist und im Band fällt"
         },
         {
           "id": "s07",
@@ -182,7 +182,7 @@
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "bis die Masse dick wie Pudding ist"
+          "fertig": "die Masse dick wie Pudding ist"
         },
         {
           "id": "s10",
@@ -203,6 +203,7 @@
     {
       "id": "backen",
       "name": "Backen und Anrichten",
+      "kuerzel": "Ba",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -228,7 +229,9 @@
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "mindestens 20 Minuten"
+          "hinweis": "mindestens 20 Minuten, auch das Blech muss heiß sein",
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
@@ -244,11 +247,13 @@
         },
         {
           "id": "s04",
-          "text": "Gekühlt **10 Minuten** bei **200 °C** backen (gefroren **14 Minuten**), bis matt mit feinen Rissen, Rand ca. 1 cm fest und vom Ring gelöst.",
+          "text": "Gekühlt **10 Minuten** bei **200 °C** backen, gefroren **14 Minuten**.",
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Ofentür zu. Mitte gibt noch deutlich nach; glänzt sie feucht: 1 Minute länger"
+          "hinweis": "Ofentür zu. Mitte gibt noch deutlich nach; glänzt sie feucht: 1 Minute länger",
+          "fertig": "die Oberfläche matt und feinrissig ist und sich der feste Rand (ca. 1 cm) vom Ring löst",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s05",
@@ -274,7 +279,8 @@
           "id": "s08",
           "text": "Sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Achtung: Das Ei im flüssigen Kern ist nicht durchgegart"
         }
       ]
     }

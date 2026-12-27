@@ -11,7 +11,7 @@
   "zeiten": {
     "arbeit": 95,
     "gesamt": 165,
-    "amTag": 35
+    "amTag": 45
   },
   "bild": "bilder/coq-au-vin-aus-dem.jpg",
   "quelle": "Claude",
@@ -38,13 +38,14 @@
     {
       "id": "schmorhuhn",
       "name": "Schmorhuhn und Sauce",
+      "kuerzel": "Ss",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "Fleisch in der Sauce kalt stellen"
+        "hinweis": "in der Sauce abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -61,7 +62,7 @@
           "menge": 2,
           "einheit": null,
           "name": "Hähnchenkeulen, mit Haut",
-          "vorbereitung": "zus. ca. 600 g, im Gelenk geteilt",
+          "vorbereitung": "je ca. 300 g, im Gelenk geteilt",
           "skalierung": "ganz"
         },
         {
@@ -86,7 +87,7 @@
           "menge": 80,
           "einheit": "g",
           "name": "Zwiebeln",
-          "vorbereitung": "1 Stück, grob gewürfelt"
+          "vorbereitung": "1 Zwiebel wiegt ca. 80 g, grob gewürfelt"
         },
         {
           "menge": 60,
@@ -192,7 +193,7 @@
         },
         {
           "id": "s04",
-          "text": "In **10–12 Minuten** auf **200 ml** einkochen und abmessen.",
+          "text": "In **10–12 Minuten** auf **{200} ml** einkochen und abmessen.",
           "timer": 10,
           "frei": false,
           "waehrend": null,
@@ -240,7 +241,7 @@
         },
         {
           "id": "s11",
-          "text": "Das Fett bis auf ca. **1 EL** abgießen.",
+          "text": "Das Fett bis auf ca. **{1} EL** abgießen.",
           "timer": null,
           "waehrend": null
         },
@@ -249,7 +250,8 @@
           "text": "Zwiebel und Karotte **4 Minuten** auf **Stufe 5** anrösten.",
           "timer": 4,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Gemüse an den Kanten braun wird"
         },
         {
           "id": "s13",
@@ -257,7 +259,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Bis das Mark dunkelrot ist"
+          "fertig": "das Mark dunkelrot ist"
         },
         {
           "id": "s14",
@@ -301,7 +303,7 @@
           "timer": 12,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Keulen über 350 g: 14 Minuten"
+          "hinweis": "Einzelne Keulen über {=350} g: 14 Minuten"
         },
         {
           "id": "s21",
@@ -309,7 +311,8 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Länger garen macht faserig"
+          "hinweis": "Länger garen macht faserig",
+          "fertig": "der Druckanzeiger ganz abgesunken ist"
         },
         {
           "id": "s22",
@@ -335,7 +338,7 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn das Fett als klare Schicht oben steht"
+          "fertig": "das Fett als klare Schicht oben steht"
         },
         {
           "id": "s26",
@@ -346,7 +349,7 @@
         },
         {
           "id": "s27",
-          "text": "Sauce in **8–10 Minuten** auf ca. **250 ml** auf **Stufe 8** einkochen.",
+          "text": "Sauce in **8–10 Minuten** auf ca. **{250} ml** auf **Stufe 8** einkochen.",
           "timer": 8,
           "frei": false,
           "waehrend": null
@@ -359,25 +362,26 @@
         },
         {
           "id": "s29",
-          "text": "**3 Minuten** leise köcheln, bis die Sauce einen Löffelrücken überzieht.",
+          "text": "**3 Minuten** leise köcheln.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Darf nicht mehr nach Mehl schmecken"
+          "fertig": "die Sauce den Löffelrücken überzieht und nicht mehr nach Mehl schmeckt"
         },
         {
           "id": "s30",
           "text": "Mit **1 TL** Essig, Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Zu sauer? 1 Prise Zucker"
+          "hinweis": "Zu sauer? {1} Prise Zucker"
         }
       ]
     },
     {
       "id": "perlzwiebeln",
       "name": "Glasierte Perlzwiebeln",
-      "farbe": "#F2C230",
+      "kuerzel": "Gp",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -446,7 +450,7 @@
           "timer": 8,
           "frei": true,
           "waehrend": "schmorhuhn/s20",
-          "hinweis": "Fertig, wenn ein Messer leicht in die Zwiebeln gleitet"
+          "fertig": "ein Messer leicht in die Zwiebeln gleitet"
         },
         {
           "id": "s05",
@@ -454,14 +458,47 @@
           "timer": 4,
           "frei": false,
           "waehrend": "schmorhuhn/s20",
-          "hinweis": "Fertig, wenn goldbraun glasiert"
+          "fertig": "die Zwiebeln goldbraun glasiert sind"
         }
       ]
     },
     {
       "id": "champignons",
       "name": "Champignons",
-      "farbe": "#E07B2E",
+      "kuerzel": "Ch",
+      "farbe": "#C05500",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Champignons, braun",
+          "vorbereitung": "klein, geviertelt"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "Champignons vierteln.",
+          "timer": null,
+          "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "kuerzel": "An",
+      "farbe": "#111111",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -472,12 +509,17 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "braucht": [
+        "schmorhuhn",
+        "perlzwiebeln",
+        "champignons"
+      ],
       "zutaten": [
         {
-          "menge": 150,
-          "einheit": "g",
-          "name": "Champignons, braun",
-          "vorbereitung": "klein, geviertelt"
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "fein geschnitten"
         },
         {
           "menge": 1,
@@ -501,79 +543,45 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Champignons vierteln.",
+          "text": "Hähnchen, Speck und Perlzwiebeln in die Sauce legen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "**1 EL** Öl in einer Edelstahlpfanne auf **Stufe 7** erhitzen.",
-          "timer": null,
-          "waehrend": "schmorhuhn/s20"
-        },
-        {
-          "id": "s03",
-          "text": "Pilze in einer Lage **2 Minuten** unbewegt braten.",
-          "timer": 2,
-          "frei": false,
-          "waehrend": "schmorhuhn/s20"
-        },
-        {
-          "id": "s04",
-          "text": "**2–3 Minuten** unter Schwenken goldbraun braten.",
-          "timer": 2,
-          "frei": false,
-          "waehrend": "schmorhuhn/s20"
+          "text": "Zugedeckt **5 Minuten** auf **Stufe 3** erwärmen, dabei mehrmals übergießen.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Vom Vortag: 10 Minuten aufwärmen",
+          "fertig": "das Fleisch am Knochen heiß ist (mind. 70 °C)"
         },
         {
           "id": "s05",
-          "text": "**10 g** Butter durchschwenken, erst jetzt salzen und beiseitestellen.",
+          "text": "**1 EL** Öl in einer Edelstahlpfanne auf **Stufe 7** erhitzen.",
           "timer": null,
-          "waehrend": "schmorhuhn/s20"
-        }
-      ]
-    },
-    {
-      "id": "anrichten",
-      "name": "Anrichten",
-      "farbe": "#111111",
-      "bild": null,
-      "vorab": {
-        "tage": 0,
-        "text": "am Tag",
-        "lagerung": null,
-        "hinweis": null
-      },
-      "merkmale": [],
-      "zukaufen": null,
-      "arbeit": 5,
-      "braucht": [
-        "schmorhuhn",
-        "perlzwiebeln",
-        "champignons"
-      ],
-      "zutaten": [
-        {
-          "menge": 1,
-          "einheit": "EL",
-          "name": "Petersilie, glatt",
-          "vorbereitung": "fein geschnitten"
-        }
-      ],
-      "schritte": [
-        {
-          "id": "s01",
-          "text": "Hähnchen, Speck, Perlzwiebeln und Champignons in die Sauce legen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s02"
         },
         {
-          "id": "s02",
-          "text": "**5 Minuten** auf **Stufe 3** erwärmen, dabei mehrmals übergießen.",
-          "timer": 5,
+          "id": "s06",
+          "text": "Champignons in einer Lage **2 Minuten** unbewegt braten.",
+          "timer": 2,
           "frei": false,
-          "waehrend": null,
-          "hinweis": "Vom Vortag: 10 Minuten aufwärmen"
+          "waehrend": "anrichten/s02"
+        },
+        {
+          "id": "s07",
+          "text": "**2–3 Minuten** unter Schwenken braten.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": "anrichten/s02",
+          "fertig": "die Champignons goldbraun sind"
+        },
+        {
+          "id": "s08",
+          "text": "**10 g** Butter durchschwenken und erst jetzt salzen.",
+          "timer": null,
+          "waehrend": "anrichten/s02"
         },
         {
           "id": "s03",
@@ -583,7 +591,7 @@
         },
         {
           "id": "s04",
-          "text": "Mit Sauce überziehen, Garnitur darum, Petersilie zuletzt.",
+          "text": "Mit Sauce überziehen, Garnitur und Champignons darum, Petersilie zuletzt.",
           "timer": null,
           "waehrend": null
         }

@@ -8,6 +8,7 @@
     "vorbereitbar"
   ],
   "portionen": 4,
+  "ansatz": 6,
   "zeiten": {
     "arbeit": 110,
     "gesamt": 1900,
@@ -20,7 +21,7 @@
     "Rosa Gänsebrust ist in der gehobenen Küche Standard, genau wie bei der Ente.",
     "Für durchgegarte Brust bis 68–70 °C Kerntemperatur garen; das Fleisch wird dann merklich trockener.",
     "Dazu: Rotkohl mit Apfel und Zimt, Kartoffelknödel oder Schupfnudeln, glasierte Maronen, karamellisierte Äpfel.",
-    "Das übrige Gänsefett aufheben: Darin werden Bratkartoffeln hervorragend.",
+    "Das übrige Gänsefett aufheben: Darin werden Bratkartoffeln hervorragend. Confierte Keulen halten im Fett gekühlt mehrere Tage.",
     "Bild: https://commons.wikimedia.org/wiki/File:Christmas-goose-(Weihnachtsgans)_1.jpg (CC BY-SA 2.0 de)"
   ],
   "geraete": [
@@ -37,6 +38,7 @@
     {
       "id": "poekeln",
       "name": "Gans pökeln",
+      "kuerzel": "Gp",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -188,13 +190,14 @@
     {
       "id": "jus",
       "name": "Gänsejus",
-      "farbe": "#F2C230",
+      "kuerzel": "Gä",
+      "farbe": "#A87900",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen; vorm Servieren aufkochen"
+        "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -250,7 +253,8 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Ofen die Temperatur erreicht hat."
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 220, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s01",
@@ -258,18 +262,19 @@
           "timer": 45,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Knochen tiefbraun sind."
+          "fertig": "die Knochen tiefbraun sind",
+          "geraet": { "name": "ofen", "grad": 220, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
-          "text": "Parallel das Bauchfett langsam auslassen und durch ein Sieb gießen.",
+          "text": "Das Bauchfett langsam auslassen und durch ein Sieb gießen.",
           "timer": null,
           "waehrend": "jus/s01",
           "hinweis": "Fett aufheben, es kommt zu den Keulen."
         },
         {
           "id": "s03",
-          "text": "Zwiebeln, Karotten und Sellerie in etwas Gänsefett kräftig anrösten.",
+          "text": "Zwiebeln, Karotten und Knollensellerie in etwas Gänsefett kräftig anrösten.",
           "timer": null,
           "waehrend": "jus/s01"
         },
@@ -307,24 +312,26 @@
         },
         {
           "id": "s09",
-          "text": "Jus auf ca. **250 ml** einkochen, ca. **30 Minuten**.",
+          "text": "Jus auf ca. **{250} ml** einkochen, ca. **30 Minuten**.",
           "timer": 30,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Fertig, wenn sie den Löffelrücken überzieht. Abkühlen lassen, binnen 2 Std. kalt stellen."
+          "hinweis": "Abkühlen lassen, binnen 2 Std. kalt stellen.",
+          "fertig": "die Jus den Löffelrücken überzieht"
         }
       ]
     },
     {
       "id": "keulen",
       "name": "Confierte Keulen",
-      "farbe": "#E07B2E",
+      "kuerzel": "Ck",
+      "farbe": "#C05500",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "im Fett kalt lagern, hält mehrere Tage"
+        "hinweis": "im Fett abkühlen lassen, binnen 2 Std. kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -355,42 +362,54 @@
       ],
       "schritte": [
         {
+          "id": "s06",
+          "text": "Sind die Knochen aus dem Ofen: Ofen auf **90 °C** Ober-/Unterhitze stellen. Ist er noch heiß, die Tür offen lassen, ca. **15 Minuten**.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": "jus/s07",
+          "fertig": "der Ofen 90 °C hat, höchstens 100 °C",
+          "geraet": { "name": "ofen", "grad": 90, "art": "Ober-/Unterhitze" }
+        },
+        {
           "id": "s01",
           "text": "Salz von den Keulen abwischen.",
           "timer": null,
-          "waehrend": "jus/s07"
+          "waehrend": "keulen/s06"
         },
         {
           "id": "s02",
           "text": "Keulen mit **4 Zehen** Knoblauch und **4 Zweigen** Thymian in einen Bräter legen.",
           "timer": null,
-          "waehrend": "jus/s07"
+          "waehrend": "keulen/s06"
         },
         {
           "id": "s03",
           "text": "Mit **500 g** Gänseschmalz bedecken.",
           "timer": null,
-          "waehrend": "jus/s07"
+          "waehrend": "keulen/s06"
         },
         {
           "id": "s05",
           "text": "Das ausgelassene Gänsefett dazugießen (oder mehr Schmalz), bis die Keulen bedeckt sind.",
           "timer": null,
-          "waehrend": "jus/s07"
+          "waehrend": "keulen/s06"
         },
         {
           "id": "s04",
-          "text": "Wenn die Knochen aus dem Ofen sind: Ofen auf **90 °C** Ober-/Unterhitze stellen; ist er noch heiß, die Tür **15 Minuten** offen lassen. Dann Keulen **3–4 Stunden** garen.",
+          "text": "Den Bräter in den Ofen stellen und die Keulen bei **90 °C** **3–4 Stunden** garen.",
           "timer": 180,
           "frei": true,
           "waehrend": "jus/s07",
-          "hinweis": "Fertig, wenn das Fleisch sich leicht löst. Im Fett abkühlen, binnen 2 Std. kalt stellen."
+          "hinweis": "Danach im Fett abkühlen lassen, binnen 2 Std. kalt stellen.",
+          "fertig": "sich das Fleisch leicht vom Knochen löst",
+          "geraet": { "name": "ofen", "grad": 90, "art": "Ober-/Unterhitze" }
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Brust und Anrichten",
+      "kuerzel": "Ba",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -422,7 +441,8 @@
           "timer": 40,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn das Schmalz weich ist."
+          "fertig": "das Schmalz weich ist",
+          "geraet": { "name": "ofen", "grad": 80, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s01",
@@ -455,20 +475,24 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die dickste Stelle der Brust 56 °C hat (Fühler nicht an den Knochen)."
+          "hinweis": "Fühler in die dickste Stelle der Brust, nicht an den Knochen.",
+          "fertig": "die Brust im Kern 56 °C hat",
+          "geraet": { "name": "ofen", "grad": 80, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s05",
           "text": "Krone und Keulen herausnehmen und **15 Minuten** ruhen lassen.",
           "timer": 15,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nicht abdecken, sonst wird die Haut weich."
         },
         {
           "id": "s06",
           "text": "Den Ofen auf **250 °C** Grill stellen.",
           "timer": null,
-          "waehrend": "anrichten/s05"
+          "waehrend": "anrichten/s05",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         },
         {
           "id": "s07",
@@ -476,7 +500,9 @@
           "timer": 6,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Fertig, wenn die Haut knusprig ist und die Keule am Knochen 70 °C hat; Brust 58–60 °C."
+          "hinweis": "Die Brust soll im Kern bei 58–60 °C bleiben.",
+          "fertig": "die Haut knusprig ist und die Keule am Knochen mind. 70 °C hat",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         },
         {
           "id": "s08",

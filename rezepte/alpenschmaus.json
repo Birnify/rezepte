@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 25,
-    "gesamt": 25,
-    "amTag": 25
+    "gesamt": 35,
+    "amTag": 35
   },
   "bild": "bilder/alpenschmaus.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/1349381239709719/Alpenschmaus.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
@@ -25,6 +25,7 @@
     {
       "id": "alpenschmaus",
       "name": "Alpenschmaus",
+      "kuerzel": "Al",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -91,54 +92,60 @@
         {
           "id": "s01",
           "text": "Backofen auf **250 °C** Grillfunktion vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         },
         {
           "id": "s02",
           "text": "Appenzeller grob reiben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "alpenschmaus/s01"
         },
         {
           "id": "s03",
           "text": "**1 EL** Butter in der beschichteten Pfanne auf **Stufe 6** erhitzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "alpenschmaus/s01"
         },
         {
           "id": "s04",
-          "text": "Gnocchi darin goldbraun braten.",
+          "text": "Gnocchi darin rundum braten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "alpenschmaus/s01",
+          "fertig": "sie goldbraun und außen knusprig sind"
         },
         {
           "id": "s05",
           "text": "Mit Salz, Pfeffer und Muskat würzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "alpenschmaus/s01"
         },
         {
           "id": "s06",
-          "text": "In einer flachen Auflaufform verteilen und den Käse darüberstreuen.",
+          "text": "In einer flachen Auflaufform verteilen und den Appenzeller darüberstreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "alpenschmaus/s01"
         },
         {
           "id": "s07",
-          "text": "Im Ofen ca. **5 Minuten** überbacken, bis der Käse zerlaufen ist.",
+          "text": "Im Ofen unter dem Grill ca. **5 Minuten** überbacken.",
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Käse ganz geschmolzen ist und Blasen wirft"
+          "fertig": "der Käse ganz geschmolzen ist und Blasen wirft",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         },
         {
           "id": "s08",
-          "text": "Speckscheiben darauflegen und noch einmal ca. **3 Minuten** in den Ofen geben.",
+          "text": "Speck in Scheiben darauflegen und noch einmal ca. **3 Minuten** in den Ofen geben.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Fertig, wenn der Speck glasig ist und an den Rändern knusprig wird"
+          "fertig": "der Speck glasig ist und an den Rändern knusprig wird",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         },
         {
           "id": "s09",

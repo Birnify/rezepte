@@ -8,6 +8,7 @@
     "vorbereitbar"
   ],
   "portionen": 1,
+  "ansatz": 1,
   "zeiten": {
     "arbeit": 35,
     "gesamt": 330,
@@ -35,6 +36,7 @@
     {
       "id": "kuchen",
       "name": "Käsekuchen",
+      "kuerzel": "Kä",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
@@ -97,7 +99,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**2 Bögen** Backpapier leicht versetzt über Boden und Rand in die Form drücken.",
+          "text": "**{2} Bögen** Backpapier leicht versetzt über Boden und Rand in die Form drücken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Knittern ist gewollt"
@@ -114,14 +116,16 @@
           "text": "Ofen auf **200 °C** Ober-/Unterhitze mindestens **20 Minuten** vorheizen.",
           "timer": 20,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s04",
           "text": "Frischkäse und Zucker mit dem Flachrührer auf niedriger bis mittlerer Stufe verrühren.",
           "timer": null,
           "waehrend": "kuchen/s03",
-          "hinweis": "glatt, Zucker gelöst"
+          "fertig": "die Masse glatt und der Zucker gelöst ist"
         },
         {
           "id": "s05",
@@ -140,7 +144,7 @@
           "text": "Mehl dazusieben und nur so lange rühren, bis es gerade eingearbeitet ist.",
           "timer": null,
           "waehrend": "kuchen/s03",
-          "hinweis": "glatt und glänzend"
+          "fertig": "die Masse glatt und glänzend ist"
         },
         {
           "id": "s08",
@@ -166,14 +170,17 @@
           "timer": 40,
           "frei": true,
           "waehrend": null,
-          "hinweis": "goldbraun, Rand fest, Mitte wackelt"
+          "fertig": "die Oberfläche goldbraun und der Rand fest ist, die Mitte aber noch wackelt",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s12",
-          "text": "Ist er zu hell, **1–2 Minuten** mit Grill nachbräunen und gut beobachten.",
+          "text": "Ist er zu hell, **1–2 Minuten** unter dem Grill bei **250 °C** nachbräunen und gut beobachten.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Form tief stellen: Das Papier darf nicht an die Grillstäbe kommen.",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         },
         {
           "id": "s13",
@@ -181,13 +188,14 @@
           "timer": 240,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn Form und Boden nicht mehr warm sind."
+          "fertig": "der Boden und der Rand der Form nicht mehr warm sind"
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {

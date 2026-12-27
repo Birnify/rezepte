@@ -8,8 +8,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 35,
-    "gesamt": 35,
-    "amTag": 35
+    "gesamt": 45,
+    "amTag": 45
   },
   "bild": "bilder/bifteki-mit-feta.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/3695611557864693/Bifteki-mit-Feta.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
@@ -22,6 +22,7 @@
     {
       "id": "bifteki",
       "name": "Bifteki",
+      "kuerzel": "Bi",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -114,9 +115,11 @@
         },
         {
           "id": "s02",
-          "text": "In etwas Öl auf **Stufe 5** anschwitzen.",
+          "text": "Zwiebel in etwas Öl auf **Stufe 5** anschwitzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Kurz abkühlen lassen, bevor sie zum Fleisch kommt.",
+          "fertig": "die Zwiebel glasig ist"
         },
         {
           "id": "s03",
@@ -132,7 +135,7 @@
         },
         {
           "id": "s05",
-          "text": "Hackfleisch, Zwiebel, Petersilie und Gewürze in eine Schüssel geben.",
+          "text": "Rinderhackfleisch, Zwiebel, Petersilie, Oregano, Salz, Pfeffer und Kreuzkümmel in eine Schüssel geben.",
           "timer": null,
           "waehrend": null
         },
@@ -166,7 +169,7 @@
           "timer": 10,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Fertig bei 70 °C Kerntemperatur"
+          "fertig": "der Kern 70 °C hat und die Rollen rundum braun sind"
         }
       ]
     }

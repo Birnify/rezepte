@@ -10,8 +10,8 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 35,
-    "gesamt": 100,
-    "amTag": 30
+    "gesamt": 135,
+    "amTag": 50
   },
   "bild": "bilder/kartoffelgratin-gratin-dauphinois-sterne-niveau.jpg",
   "quelle": "Claude",
@@ -40,13 +40,14 @@
     {
       "id": "gratin",
       "name": "Gratin",
+      "kuerzel": "Gr",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "abgedeckt kühlen"
+        "hinweis": "abkühlen lassen, binnen 2 Std. abgedeckt kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -75,7 +76,7 @@
           "menge": 400,
           "einheit": "g",
           "name": "Kartoffeln, vorwiegend fest",
-          "vorbereitung": "geschält gewogen, ca. 480 g ungeschält"
+          "vorbereitung": "geschält gewogen, 100 g sind ca. 120 g ungeschält"
         },
         {
           "menge": 150,
@@ -121,103 +122,111 @@
         {
           "id": "s01",
           "text": "Ofen auf **160 °C** Ober-/Unterhitze vorheizen, Rost in die Mitte.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
           "text": "Auflaufform mit der Schnittfläche einer Knoblauchhälfte ausreiben.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "ca. 18 × 12 cm, 0,8 l"
+          "waehrend": "gratin/s01",
+          "hinweis": "Form mit ca. {0,8} l (für {=2} Portionen ca. 18 × 12 cm), später 3 cm hoch gefüllt"
         },
         {
           "id": "s03",
           "text": "Die Form mit **5 g** Butter ausstreichen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "gratin/s01"
         },
         {
           "id": "s04",
           "text": "Kartoffeln schälen, kurz abspülen und trocken tupfen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "gratin/s01"
         },
         {
           "id": "s05",
           "text": "In gleichmäßige Scheiben von **2–3 mm** hobeln oder schneiden.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "gratin/s01",
           "hinweis": "Nicht mehr waschen: Stärke bindet"
         },
         {
           "id": "s06",
           "text": "Sahne, Milch, Salz, Muskat, Pfeffer in einen breiten Topf geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "gratin/s01"
         },
         {
           "id": "s07",
           "text": "Thymian und Knoblauch zugeben, unter Rühren auf **Stufe 5** simmern.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "gratin/s01"
         },
         {
           "id": "s08",
           "text": "Kartoffeln zugeben, **8 Minuten** auf **Stufe 4** leise köcheln, alle **1–2 Minuten** vom Boden lösen.",
           "timer": 8,
           "frei": false,
-          "waehrend": null,
-          "hinweis": "Teigschaber. Biegsam, noch nicht gar; Flüssigkeit wird leicht sämig"
+          "waehrend": "gratin/s01",
+          "hinweis": "Am besten mit dem Teigschaber lösen",
+          "fertig": "die Scheiben biegsam, aber noch nicht gar sind und die Flüssigkeit leicht sämig ist"
         },
         {
           "id": "s09",
           "text": "Knoblauch und Thymian herausnehmen und abschmecken.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "gratin/s01",
           "hinweis": "Deutlich gesalzen ist richtig"
         },
         {
           "id": "s10",
           "text": "Kartoffeln mit der Schaumkelle flach in die Form schichten.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "gratin/s01",
           "hinweis": "Oberste Lage dachziegelartig"
         },
         {
           "id": "s11",
           "text": "Flüssigkeit angießen, bis sie die oberste Lage gerade erreicht.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "gratin/s01",
           "hinweis": "Nicht bedecken"
         },
         {
           "id": "s12",
           "text": "Restliche **10 g** Butter in Flöckchen darauf verteilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "gratin/s01"
         },
         {
           "id": "s13",
-          "text": "Form auf ein Blech stellen und **45–50 Minuten** backen, bis ein Messer widerstandslos durchgleitet.",
+          "text": "Form auf ein Blech stellen und **45–50 Minuten** bei **160 °C** backen.",
           "timer": 45,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Goldbraun, Rand blubbert träge"
+          "fertig": "ein Messer widerstandslos durchgleitet, die Kruste goldbraun ist und der Rand blubbert",
+          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s14",
-          "text": "Ist es noch blass, **2–3 Minuten** unter dem Grill bräunen.",
+          "text": "Ist es noch blass, **2–3 Minuten** unter dem Grill (**250 °C**) bräunen.",
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Dabei stehen bleiben"
+          "hinweis": "Dabei stehen bleiben",
+          "fertig": "die Kruste goldbraun ist",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Erwärmen und Anrichten",
+      "kuerzel": "Ea",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -239,12 +248,24 @@
       "zutaten": [],
       "schritte": [
         {
+          "id": "s05",
+          "text": "Ofen auf **150 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Frisch gebacken: Schritt entfällt",
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 150, "art": "Ober-/Unterhitze" }
+        },
+        {
           "id": "s01",
-          "text": "Gratin vom Vortag bei **150 °C** Ober-/Unterhitze **20–25 Minuten** wärmen.",
+          "text": "Gratin vom Vortag bei **150 °C** Ober-/Unterhitze **20–30 Minuten** wärmen.",
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Frisch gebacken: Schritt entfällt"
+          "hinweis": "Frisch gebacken: Schritt entfällt",
+          "fertig": "es am Rand leise blubbert und die Mitte mindestens 70 °C hat",
+          "geraet": { "name": "ofen", "grad": 150, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
@@ -256,7 +277,7 @@
         },
         {
           "id": "s03",
-          "text": "Ein Stück mit Dessertring oder scharfem Messer ausstechen.",
+          "text": "Je Portion ein Stück mit Dessertring oder scharfem Messer ausstechen.",
           "timer": null,
           "waehrend": null
         },

@@ -10,7 +10,7 @@
   "portionen": 2,
   "zeiten": {
     "arbeit": 30,
-    "gesamt": 30,
+    "gesamt": 40,
     "amTag": 5
   },
   "bild": "bilder/suesse-auberginen-mit-knoblauch.jpg",
@@ -26,13 +26,14 @@
     {
       "id": "auberginen",
       "name": "Süße Auberginen",
+      "kuerzel": "Sa",
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 2,
         "text": "bis 2 Tage vorher",
         "lagerung": "Kühlschrank",
-        "hinweis": "abgedeckt im Kühlschrank"
+        "hinweis": "abkühlen lassen, binnen 2 Std. abgedeckt kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -107,7 +108,7 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "bis gebräunt und Öl aufgesogen"
+          "fertig": "die Stücke gebräunt sind und das Öl aufgesogen ist"
         },
         {
           "id": "s05",
@@ -133,13 +134,14 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "bis die Sauce aufgenommen ist"
+          "fertig": "die Auberginen die Sauce aufgenommen haben"
         }
       ]
     },
     {
       "id": "anrichten",
       "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -161,7 +163,7 @@
           "text": "Die Auberginen bei Zimmertemperatur servieren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Gekühlte rechtzeitig herausnehmen"
+          "hinweis": "Gekühlte ca. 30 Minuten vorher aus dem Kühlschrank nehmen."
         }
       ]
     }

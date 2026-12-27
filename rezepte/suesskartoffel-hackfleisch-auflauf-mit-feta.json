@@ -24,6 +24,7 @@
     {
       "id": "auflauf",
       "name": "Süßkartoffel-Auflauf",
+      "kuerzel": "Sa",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -118,20 +119,21 @@
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn ein Messer leicht in die Süßkartoffeln gleitet."
+          "fertig": "ein Messer leicht in die Süßkartoffeln gleitet"
         },
         {
           "id": "s04",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
-          "waehrend": "auflauf/s03"
+          "waehrend": "auflauf/s03",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s05",
-          "text": "Hackfleisch in einer Pfanne auf **Stufe 7** krümelig braten.",
+          "text": "Hackfleisch in einer Pfanne auf **Stufe 7** braten.",
           "timer": null,
           "waehrend": "auflauf/s03",
-          "hinweis": "bis es krümelig und gebräunt ist"
+          "fertig": "es krümelig und gebräunt ist"
         },
         {
           "id": "s06",
@@ -181,7 +183,8 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "bis der Käse goldbraun ist"
+          "fertig": "der Käse goldbraun ist",
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         }
       ]
     }
