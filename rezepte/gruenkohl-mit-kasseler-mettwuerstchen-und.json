@@ -142,11 +142,11 @@
         },
         {
           "id": "s07",
-          "text": "Vom Herd nehmen, abkühlen lassen und am besten über Nacht im Kühlschrank ziehen lassen.",
+          "text": "Vom Herd nehmen, abkühlen lassen und am besten über Nacht kalt stellen.",
           "timer": 480,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Binnen 2 Stunden kalt stellen, mindestens einige Stunden ziehen lassen."
+          "hinweis": "Binnen 2 Stunden kalt stellen. Mindestens einige Stunden."
         }
       ]
     },

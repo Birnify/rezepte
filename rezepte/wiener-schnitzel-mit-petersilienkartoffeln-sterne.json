@@ -258,11 +258,11 @@
       "schritte": [
         {
           "id": "s04",
-          "text": "Butterschmalz in der Pfanne auf **Stufe 6** schmelzen, **1 cm** hoch, und auf **170 °C** erhitzen, ca. **8 Minuten**. Die Pfanne darf höchstens halb voll sein.",
+          "text": "Butterschmalz in der Pfanne auf **Stufe 6** schmelzen, **1 cm** hoch, und auf **170 °C** erhitzen, ca. **8 Minuten**. Pfanne höchstens halb voll.",
           "timer": 8,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fett nie allein lassen. Ab {=3} Schnitzeln jetzt den Ofen auf 80 °C stellen.",
+          "hinweis": "Fett nie allein lassen. Ab {=3} Schnitzeln: Ofen auf 80 °C.",
           "fertig": "das Thermometer 170 °C zeigt"
         },
         {

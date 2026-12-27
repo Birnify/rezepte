@@ -153,11 +153,11 @@
         },
         {
           "id": "s08",
-          "text": "Die geschlossene Box **24–48 Stunden** bei **4–6 °C** in den Kühlschrank stellen.",
+          "text": "Die geschlossene Box **24–48 Stunden** bei **4–6 °C** kalt stellen.",
           "timer": 1440,
           "frei": true,
           "waehrend": null,
-          "fertig": "der Teig sichtbar gewachsen ist und einige Bläschen hat"
+          "fertig": "der Teig gewachsen ist und Bläschen hat"
         }
       ]
     },
