@@ -10,6 +10,7 @@ import { z, speichern, ersetze, FORM } from './stand.js';
 import { daten, rezept } from './rezepte.js';
 import { istBegonnen } from './vorgang.js';
 import { abgelaufen } from './timer.js';
+import { ordneKochstand } from './lebenslauf.js';
 import { inFormat2, gleicheRezepteAb } from './umwandlung.js';
 
 const ART = 'rezepte-stand';
@@ -116,6 +117,7 @@ export function ladeSicherung({ stand, vom }, jetzt = Date.now()) {
   const stelleHer = () => ersetze(structuredClone(vorher), { aufheben: false });
   try {
     gleicheRezepteAb(); // die Sicherung kann älter sein als die Rezepte
+    ordneKochstand(jetzt);
   } catch (fehler) {
     if (fehler instanceof Veraltet || fehler instanceof Gesperrt) throw fehler;
     console.error(fehler);

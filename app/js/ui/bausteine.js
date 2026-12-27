@@ -85,12 +85,29 @@ export function fotoHakenZeile({ aktion, key, an, r, name, unter }) {
         <span class="box" aria-hidden="true">${haken}</span></label>`;
 }
 
-/** Ein Teil zum Wählen: Foto mit Farbring und runder Haken rechts. `b`: { name, farbe, bild }. */
-export function teilHakenZeile({ aktion, key, an, b, unter }) {
-  return `<label class="zeile gross-zeile teilzeile">${punkt(b)}
-        <span class="zeile-text"><b>${esc(b.name)}</b><small>${esc(unter)}</small></span>
-        ${kaestchen(aktion, key, an)}
+/** Restzeit eines Timers im Fließtext; der Takt schreibt sie fort. */
+export const restHtml = (id) => `<span data-rest="${esc(id)}"></span>`;
+
+/** Unterzeile, die von einem Timer spricht (17 px); `um`: abgelaufen, rot. Der Inhalt ist HTML. */
+export const timerUnter = (html, um) => `<small class="timerunter${um ? ' um' : ''}">${html}</small>`;
+
+/**
+ * Ein Teil zum Wählen: Foto mit Farbring und runder Haken rechts. `b`: { name, farbe, bild }; `unter`: HTML der Unterzeile;
+ * `fest`: gewählt und nicht abzuwählen.
+ */
+export function teilHakenZeile({ aktion, key, an, b, unter, fest }) {
+  return `<label class="zeile gross-zeile teilzeile${fest ? ' fest' : ''}">${punkt(b)}
+        <span class="zeile-text"><b>${esc(b.name)}</b>${unter}</span>
+        ${kaestchen(aktion, key, an, fest ? ' disabled' : '')}
         <span class="box kreis" aria-hidden="true">${haken}</span></label>`;
+}
+
+/** Ein wartender Teil: eine Zeile, die sich aufklappen lässt. `zeit`: Kennung des abgelaufenen Timers; `inhalt`: HTML darunter. */
+export function warteZeile({ aktion, key, b, unter, zeit, offen, inhalt }) {
+  return `<div class="wartezeile"><button type="button" class="zeile gross-zeile teilzeile aufklappen" data-aktion="${aktion}" data-key="${esc(key)}" aria-expanded="${offen}">
+        ${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>${unter}</span>
+        ${zeit ? `<span class="wartezeit" data-rest="${esc(zeit)}"></span>` : ''}<span class="pfeil">${pfeilRechts}</span></button>
+        ${offen ? `<div class="warteinhalt">${inhalt}</div>` : ''}</div>`;
 }
 
 export function zutatZeile(x, faktor) {

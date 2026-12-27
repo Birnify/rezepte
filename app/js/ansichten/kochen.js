@@ -4,12 +4,13 @@ import { neuZeichnen } from '../kern/buehne.js';
 import { ersetze, zurueck, verlasse, nameVon } from '../kern/router.js';
 import { adresse } from '../adressen.js';
 import { rezept } from '../modell/rezepte.js';
-import { kochAuswahl, oeffneVorgang, schrittText, zurGemerktenStelle } from '../modell/kochen.js';
+import { kochAuswahl, oeffneVorgang, schrittText, zurGemerktenStelle, zielNachFertig } from '../modell/kochen.js';
+import { planEintrag } from '../modell/plan.js';
 import { vorgang } from '../modell/vorgang.js';
 import * as folge from '../modell/kochfolge.js';
 import { erstLesen } from '../modell/gesehen.js';
 import { stelleStill, stelleAlleStill, raeumeQuittierte } from '../modell/timer.js';
-import { fertigGekocht, abschlussText } from '../modell/abschluss.js';
+import { fertigGekocht } from '../modell/abschluss.js';
 import { tonFreigeben } from '../dienste/ton.js';
 import { wachhalten, wachBeenden } from '../dienste/wach.js';
 import { herkunftName } from '../ui/leisten.js';
@@ -39,10 +40,9 @@ const nichtsOffen = (r, naechster) => ({
 
 /** Abschluss: abhaken, zurück zum Startort, mit „Rückgängig". */
 function fertig(r, bausteine, eltern, von) {
-  const abschluss = fertigGekocht(r, bausteine);
-  const text = abschlussText(abschluss);
-  if (text) mitRueckgaengig(text, abschluss.rueckgaengig);
-  if (von) verlasse(von); else zurueck(eltern);
+  const { text, rueckgaengig } = fertigGekocht(r, bausteine);
+  if (text) mitRueckgaengig(text, rueckgaengig);
+  if (von) verlasse(zielNachFertig(r, bausteine, von, planEintrag(r) ? adresse.gericht(r.id) : adresse.rezept(r.id))); else zurueck(eltern);
 }
 
 /** Die Handlung hinter dem rechten Knopf, nach `haupt.art`; „Fertig" verlässt den Kochmodus. */

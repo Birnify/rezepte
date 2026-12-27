@@ -14,10 +14,9 @@ richteRoutenEin(tabelle);
 daten.rezepte.push(probeRezept('huhn'));
 const plan = await import('../js/modell/plan.js');
 const k = await import('../js/modell/kochen.js');
-const { verwerfeKochen } = await import('../js/modell/vorgang.js');
 const folge = await import('../js/modell/kochfolge.js');
 const blaettern = (r, bausteine, n) => { for (let i = 0; i < n; i++) folge.weiter(r, bausteine); };
-const { fertigGekocht } = await import('../js/modell/abschluss.js');
+const { fertigGekocht, verwirf } = await import('../js/modell/abschluss.js');
 
 test('Bereich: Hauptansichten setzen ihn, Rezept und Kochen behalten ihn', () => {
   assert.equal(bereichVon('#/', 'plan'), 'rezepte');
@@ -67,11 +66,11 @@ test('laufendes Kochen: erst nach dem Blättern, das neueste, nicht wenn beendet
   hakeAb(b, 'jus', true);
   assert.equal(k.laufendesKochen().r.id, 'lauf-a', 'alles abgehakt zählt nicht');
   const { id } = k.laufendesKochen();
-  const zurueck = verwerfeKochen(id);
+  const zurueck = verwirf(id);
   assert.equal(k.laufendesKochen(), null);
-  zurueck();
+  zurueck.rueckgaengig();
   assert.equal(k.laufendesKochen().i, 3);
   fertigGekocht(a, a.bausteine);
   assert.equal(k.laufendesKochen(), null, 'nach „Fertig"');
-  assert.equal(verwerfeKochen(id), null);
+  assert.equal(verwirf(id), null);
 });

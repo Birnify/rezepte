@@ -16,7 +16,7 @@
 //   ausPause      die Karte kam mit „Jetzt schon weiter", „Zurück" führt wieder in die Pause
 //   erschienen    Timer, deren Rückkehrkarte dasteht: Auf ihr entfällt ihre Leiste
 //   platz         { key, stelle } die Stelle der angesehenen Karte in der Folge, damit ihre Nummer nicht springt
-//   nurTimer      nur angelegt, um einen Timer nach „Fertig" noch zu zeigen; mit dem Weiterkochen entfällt es
+//   nurTimer      aus Fassungen vor Stufe 6: nur angelegt, um einen Timer nach „Fertig" zu zeigen. Der Start räumt es weg
 //   ruecknahme    { art?, key, stand, timer } für „Rückgängig", bis zum nächsten Kartenwechsel: der Stand und der Timer vor
 //                 „Timer beenden" oder (art 'laenger') vor „5 Min. länger"; `key`: der Schritt des Timers. Ältere
 //                 Fassungen lesen es und zeigen nach „5 Min. länger" kein „Rückgängig"
@@ -28,7 +28,7 @@
 import { timerDauer, timerKurz, kurz, grossAnfang } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { arbeitVon, faktor } from './rezepte.js';
-import { teilKey, vorgang, vorgangFuer, vorgaengeVon, neueKennung, leererVorgang } from './vorgang.js';
+import { teilKey, vorgang, vorgangFuer, neueKennung, leererVorgang } from './vorgang.js';
 import { kochSchritte, schrittText, gerundeteRestzeit, gegenText } from './kochen.js';
 import { zutatenImSchritt } from './schrittzutaten.js';
 import {
@@ -40,7 +40,8 @@ import { nachRang, timerZeile, ruecknahmeText } from './kochfuss.js';
 
 const MINUTE = 60000;
 const PAUSE = 'pause';
-const LAENGER = 5;
+/** Minuten hinter „Noch nicht fertig". */
+export const LAENGER = 5;
 
 // ---------- Regeln ----------
 // Ein Teil: { id, b, schritte, braucht, erledigt, warten, offenBis }. `id` und `braucht` sind Schlüssel „rezept/teil",
@@ -523,29 +524,6 @@ export const zuruecknehmen = (r, bausteine, jetzt = Date.now()) => handle(r, bau
   return true;
 });
 
-/**
- * Wohin ein Tipp auf einen übrigen Timer führt: zum offenen, sonst zum zuletzt benutzten Vorgang mit seinem Teil. Dort wird
- * der Schritt nur gezeigt. Gibt es keinen, entsteht einer aus diesem Teil allein, und der Timer gehört dazu.
- */
-function zeigeUebrigen(timer, { r, b, schritt }, offen, jetzt) {
-  if (!schritt) {
-    if (abgelaufen(timer, jetzt)) beendeTimer(timer.id);
-    return null;
-  }
-  const mitTeil = vorgaengeVon(r).filter((v) => v.bausteine.includes(b));
-  const neuer = mitTeil.find((v) => v.id === offen) || mitTeil[0];
-  if (neuer) {
-    if (abgelaufen(timer, jetzt)) stelleStill(timer.id);
-    ansehen(r, neuer.bausteine, timer.id, jetzt);
-    return neuer.id;
-  }
-  const id = neueKennung(r.id, jetzt);
-  const bis = b.schritte.indexOf(schritt) + 1;
-  z.kochen[id] = { ...leererVorgang(r, [b], jetzt), fertig: kochSchritte(r, [b]).slice(0, bis).map((s) => s.key), nurTimer: true };
-  timer.vorgang = id;
-  return zeigeEigenen(timer, { r, b, schritt }, id, jetzt);
-}
-
 /** Laufendes ansehen, Abgelaufenes vorholen; einen Schritt, den es nicht mehr gibt, vertritt die aktuelle Karte. */
 function zeigeEigenen(timer, { r, b, schritt }, id, jetzt) {
   const { bausteine } = vorgang(id);
@@ -556,20 +534,50 @@ function zeigeEigenen(timer, { r, b, schritt }, id, jetzt) {
 
 /**
  * Tipp auf eine Timer-Kapsel oder -Leiste, auch aus einem anderen Gericht. `offen`: der gerade gezeigte Vorgang oder null;
- * führt der Tipp hinaus, wird er für `zurGemerktenStelle` gemerkt. Liefert den Vorgang, zu dem es geht, oder null, wenn es
- * den Schritt nicht mehr gibt.
+ * führt der Tipp hinaus, wird er für `zurGemerktenStelle` gemerkt. Liefert, wohin es geht: { vorgang }, beim Timer eines
+ * wartenden Teils { wartend: Gericht } (er öffnet nie den Kochmodus und verstummt, wenn er abgelaufen ist), sonst null: Den
+ * Teil gibt es nicht mehr, und ein abgelaufener Timer ist damit beendet.
  */
 export function zeigeTimer(id, offen, jetzt = Date.now()) {
   const timer = findeTimer(id);
   const ort = timer ? timerOrt(timer) : {};
   if (!ort.r) return null;
+  if (!ort.b) {
+    if (abgelaufen(timer, jetzt)) beendeTimer(timer.id);
+    return null;
+  }
   const eigener = vorgang(timer.vorgang);
-  const ziel = eigener?.bausteine.includes(ort.b) ? zeigeEigenen(timer, ort, eigener.id, jetzt) : zeigeUebrigen(timer, ort, offen, jetzt);
-  if (ziel && offen && offen !== ziel) {
+  if (!eigener?.bausteine.includes(ort.b)) {
+    if (abgelaufen(timer, jetzt)) stelleStill(timer.id);
+    return { wartend: ort.r.id };
+  }
+  const ziel = zeigeEigenen(timer, ort, eigener.id, jetzt);
+  if (offen && offen !== ziel) {
     z.kochen[ziel].merke = offen;
     speichern();
   }
-  return ziel;
+  return { vorgang: ziel };
+}
+
+/**
+ * Was „Fertig" auf der jetzigen Karte bedeutet: { fertig, wartend }. `fertig`: Teile, deren Schritte getan sind; `wartend`:
+ * [{ b, timer }] mit den Kennungen der Timer, auf die der Teil an seinem Ende noch wartet. Ändert nichts.
+ */
+export function abschlussStand(r, bausteine, jetzt = Date.now()) {
+  const k = lies(r, bausteine, jetzt);
+  const teile = kopie(k.teile);
+  const schritt = mitKey(k.schritte, k.s.jetzt);
+  if (schritt && istLetzte(k.teile, schritt)) fuehreAus(teile, schritt, jetzt);
+  return {
+    fertig: bausteine.filter((b) => teile.every((t) => t.b !== b || teilFertig(t))),
+    wartend: teile.filter((t) => !offener(t) && t.warten.size).map((t) => ({ b: t.b, timer: [...t.warten.keys()] }))
+  };
+}
+
+/** Hängt alles, was noch offen ist, an einer Wartezeit? */
+export function wartetAlles(r, bausteine, jetzt = Date.now()) {
+  const { teile, s } = lies(r, bausteine, jetzt);
+  return s.jetzt === PAUSE && !naechsterSchritt(teile, merkVon(s), jetzt).schritt;
 }
 
 // ---------- Bild ----------
@@ -860,8 +868,11 @@ export function stelleText(r, bausteine, jetzt = Date.now()) {
   return bild?.karte.nachsehen ? 'Nachsehen' : `Schritt ${bild?.nummer ?? 1}`;
 }
 
-/** Für das Bereitstellen: wie lange die Folge der gewählten Teile dauert ({ minuten, fertigUm }); null ohne Schritte. */
-export function folgeDauer(r, bausteine, jetzt = Date.now()) {
-  const k = lies(r, bausteine, jetzt);
+/**
+ * Für das Bereitstellen: wie lange die Folge der gewählten Teile noch dauert ({ minuten, fertigUm }); null ohne Schritte.
+ * `id`: der laufende Vorgang des Gerichts, auch wenn er noch nicht alle diese Teile hat.
+ */
+export function folgeDauer(r, bausteine, jetzt = Date.now(), id = vorgangFuer(r, bausteine)) {
+  const k = lies(r, bausteine, jetzt, id);
   return k.schritte.length ? restVon(vorausVon(k), jetzt) : null;
 }

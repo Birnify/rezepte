@@ -257,7 +257,7 @@ test('„Rückgängig" auf veraltetem Stand nimmt nichts zurück', async () => {
     const b = await oeffne();
     a.plan.inDenPlan('eins');
     const weg = a.plan.ausDemPlan('eins');
-    mitRueckgaengig('Aus dem Plan genommen', () => a.plan.zurueckInDenPlan(weg));
+    mitRueckgaengig('Aus dem Plan genommen', () => weg.rueckgaengig());
     const knopf = teile.get('hinweis').kinder.at(-1);
     b.stand.neuLesen();
     b.plan.setzeTermin(['eins'], '2099-05-05', '18:00'); // B plant dasselbe Gericht neu

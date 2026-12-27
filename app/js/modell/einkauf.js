@@ -2,6 +2,7 @@
 import { heute, tagPlus, zutatMenge, mengeText, kurz } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { daten, faktor, erledigt } from './rezepte.js';
+import { wartet } from './lebenslauf.js';
 
 // Einkaufsentscheidungen je Liste (Rezept-ID oder '*' für den ganzen Plan). Lesen legt nichts an.
 const eintragFuer = (rid) => (z.einkauf[rid] ||= { zukauf: {}, auswahl: {} });
@@ -19,7 +20,7 @@ export function setzeZukauf(rid, bid, kaufen) {
 
 /** Alle Bausteine, bei denen die Wahl „selbst machen oder zukaufen" besteht. */
 export const zukaufbare = (rezepte) => rezepte
-  .flatMap((r) => r.bausteine.filter((b) => b.zukaufen && !erledigt(r, b)).map((b) => ({ r, b })));
+  .flatMap((r) => r.bausteine.filter((b) => b.zukaufen && !schonGemacht(r, b)).map((b) => ({ r, b })));
 
 export function istVorrat(zutat) {
   if (zutat.vorrat) return true;
@@ -62,7 +63,10 @@ function nimm(zeilen, zutat, woher, f) {
   else if (teil.menge != null && menge != null) teil.menge = runde(teil.menge + menge);
 }
 
-/** Einkaufszeilen für ein oder mehrere Rezepte: gleiche Zutaten zusammengefasst, erledigte Bausteine ausgenommen. */
+/** Ein wartender Teil im Plan ist gekocht: Seine Zutaten sind verbraucht. */
+const schonGemacht = (r, b) => erledigt(r, b) || (z.plan.some((e) => e.rezept === r.id) && wartet(r, b));
+
+/** Einkaufszeilen für ein oder mehrere Rezepte: gleiche Zutaten zusammengefasst, gemachte Bausteine ausgenommen. */
 export function einkaufsListe(rezepte) {
   const liste = [].concat(rezepte);
   const mehrere = liste.length > 1;
@@ -73,7 +77,7 @@ export function einkaufsListe(rezepte) {
     for (const b of r.bausteine) {
       // Bei mehreren Gerichten steht je Gericht eine Herkunft, sonst je Baustein.
       const woher = mehrere ? kurz(r) : b.name;
-      if (erledigt(r, b)) continue;
+      if (schonGemacht(r, b)) continue;
       if (wirdGekauft(r, b)) { nimm(kaufen, b.zukaufen, woher, f); continue; }
       for (const zutat of b.zutaten) nimm(istVorrat(zutat) ? vorrat : kaufen, zutat, woher, f);
     }
@@ -95,17 +99,6 @@ export function leereAuswahl(rid) {
   z.einkauf[rid].auswahl = {};
   speichern();
 }
-/** Abschrift der Auswahl mehrerer Listen und das Gegenstück, das sie wiederherstellt. */
-export const merkeAuswahl = (listen) => listen.map((id) => [id, z.einkauf[id] ? { ...z.einkauf[id].auswahl } : null]);
-export function stelleAuswahlHer(gemerkt) {
-  for (const [id, auswahl] of gemerkt) {
-    if (auswahl || z.einkauf[id]) eintragFuer(id).auswahl = { ...auswahl };
-    // Vorher gab es keinen Eintrag: Nur eine Wahl „selbst machen oder zukaufen" hält ihn noch.
-    if (!auswahl && z.einkauf[id] && !Object.keys(z.einkauf[id].zukauf).length) delete z.einkauf[id];
-  }
-  speichern();
-}
-
 /**
  * Der Plan hat sich geändert: Die Auswahl geht von der Liste `von` auf `nach` über (null: es gab keine). Zeilen, die kein
  * Gericht mehr braucht, werden vergessen. Was die Gerichte `neu` brauchen, steht wieder offen da: Abgehakt war nur der alte

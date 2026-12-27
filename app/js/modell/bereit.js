@@ -3,6 +3,9 @@ import { heute, portionenText } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { erledigt, faktor, portionen } from './rezepte.js';
 import { terminFuer, tagVon, geplant } from './plan.js';
+import { teilKey } from './vorgang.js';
+import { aktiverVorgang, begonneneTeile, timerVon, wartenderTeil } from './lebenslauf.js';
+import { timerOrt } from './timer.js';
 
 export const bereitHaken = (r) => z.bereit[r.id] || {};
 export function setzeBereit(r, key, an) {
@@ -44,9 +47,9 @@ export function fuerWann(r, { bausteine, genannt }) {
   return tage.length === 1 && tage[0] > heute() ? tage[0] : null;
 }
 
-/** Teile, die etwas brauchen, nur, wenn das Gebrauchte erledigt, gekauft oder mitgewählt ist. */
+/** Teile, die etwas brauchen, nur, wenn das Gebrauchte erledigt, gekauft oder mitgewählt ist oder nur noch wartet. */
 function ohneUnfertige(r, bausteine) {
-  const zuMachen = geplant(r).filter((b) => !erledigt(r, b));
+  const zuMachen = geplant(r).filter((b) => !erledigt(r, b) && !wartenderTeil(r, b));
   let wahl = bausteine;
   for (;;) {
     const bleibt = wahl.filter((b) => !zuMachen.some((x) => x !== b && b.braucht?.includes(x.id) && !wahl.includes(x)));
@@ -56,18 +59,31 @@ function ohneUnfertige(r, bausteine) {
 }
 
 /**
- * Die Teile zum Wählen in der Reihenfolge des Rezepts: [{ b, vorgewaehlt, erledigt, tag }]. Vorgewählt ist, was laut
- * Auswahl (`kochAuswahl`) dran ist; was der Koch selbst ausgesucht hat, bleibt ganz. `tag`: für einen späteren Tag geplant.
+ * Die Teile zum Wählen in der Reihenfolge des Rezepts: [{ b, vorgewaehlt, erledigt, tag, laeuft, wartet }]. Vorgewählt ist,
+ * was laut Auswahl (`kochAuswahl`) dran ist; was der Koch selbst ausgesucht hat, bleibt ganz. `tag`: für einen späteren Tag
+ * geplant. `laeuft` ({ timer }): begonnen im laufenden Kochen und deshalb fest gewählt; `timer` endet als nächster oder ist
+ * null. `wartet`: siehe `wartenderTeil`; der Teil lässt sich nicht wählen.
  */
 export function teileZurWahl(r, { bausteine, ausgesucht }) {
   const vorgewaehlt = ausgesucht ? bausteine : ohneUnfertige(r, bausteine);
   const selbst = geplant(r);
   const t = terminFuer(r);
-  return r.bausteine.filter((b) => selbst.includes(b) || bausteine.includes(b)).map((b) => {
+  const aktiv = aktiverVorgang(r);
+  const begonnen = aktiv ? begonneneTeile(aktiv.id) : new Set();
+  const eigene = aktiv ? timerVon(aktiv.id).sort((x, y) => x.ende - y.ende) : [];
+  const wartende = new Map(r.bausteine.filter((b) => !begonnen.has(teilKey(r, b))).map((b) => [b, wartenderTeil(r, b)]));
+  return r.bausteine.filter((b) => selbst.includes(b) || bausteine.includes(b) || wartende.get(b)).map((b) => {
+    const laeuft = begonnen.has(teilKey(r, b)) ? { timer: eigene.find((x) => timerOrt(x).b === b) || null } : null;
     const fertig = erledigt(r, b);
     const tag = t && !fertig ? tagVon(t, b) : null;
-    return { b, vorgewaehlt: vorgewaehlt.includes(b), erledigt: fertig, tag: tag > heute() ? tag : null };
+    return { b, vorgewaehlt: vorgewaehlt.includes(b), erledigt: fertig, tag: tag > heute() ? tag : null, laeuft, wartet: wartende.get(b) || null };
   });
+}
+
+/** Der Hauptknopf: `laufend` sind die Teile des laufenden Kochens (null ohne). */
+export function losText(laufend, bausteine) {
+  if (!laufend) return 'Los geht\'s';
+  return bausteine.every((b) => laufend.includes(b)) ? 'Weiterkochen' : 'Dazunehmen und weiterkochen';
 }
 
 /** Zähler am Telefon: nur die Zutaten. */

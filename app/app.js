@@ -3,6 +3,7 @@
 import { uebernimmDaten } from './js/modell/rezepte.js';
 import { neuLesen, gesperrt, beschaedigt } from './js/modell/stand.js';
 import { wandleAltenStand, gleicheRezepteAb, kochstandMeldung } from './js/modell/umwandlung.js';
+import { ordneKochstand } from './js/modell/lebenslauf.js';
 import { richteRoutenEin, finde } from './js/kern/router.js';
 import { richteEinstiegEin, schaueNach, sicher } from './js/kern/einstieg.js';
 import { verteileEreignisse, starteBuehne, nachDemZeichnen, neuZeichnen, takten } from './js/kern/buehne.js';
@@ -57,7 +58,11 @@ async function ladeDaten() {
 function beobachteStand() {
   window.addEventListener('storage', schaueNach);
   window.addEventListener('pageshow', schaueNach);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') schaueNach(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    schaueNach();
+    sicher(() => { if (!gesperrt() && ordneKochstand()) neuZeichnen(); }, { still: true });
+  });
 }
 
 async function starte() {
@@ -72,7 +77,7 @@ async function starte() {
   }
   // Erst jetzt: Ein Stand im alten Format braucht die Rezepte. Bis hierher hat ihn nichts angefasst.
   wandleAltenStand();
-  if (!gesperrt()) sicher(gleicheRezepteAb, { still: true });
+  if (!gesperrt()) sicher(() => { gleicheRezepteAb(); ordneKochstand(); }, { still: true });
   if (gesperrt()) { appStart.zeige('sperre'); return; }
   const [, , , unbekannt] = finde(location.hash);
   if (unbekannt && await sucheUnbekanntesRezept() === 'spaeter') statt = 'Dieses Rezept ist noch nicht geladen. Bitte später noch einmal öffnen.';

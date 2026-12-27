@@ -43,7 +43,7 @@ test('in den Plan legen, herausnehmen, rückgängig', () => {
   const weg = m.ausDemPlan('c');
   assert.equal(m.planEintrag(r.rezept('c')), null);
   assert.equal(z.erledigt.c, undefined);
-  m.zurueckInDenPlan(weg);
+  assert.equal(weg.rueckgaengig(), true);
   assert.equal(z.plan.findIndex((e) => e.rezept === 'c'), stelle);
   assert.deepEqual(m.planEintrag(r.rezept('c')).tage, { jus: '2099-03-31' });
   assert.deepEqual(z.erledigt.c, { teig: true });
@@ -145,7 +145,7 @@ test('Zutaten-Auswahl des Plans: Abgehaktes bleibt; offen wird, was das neue Ger
   setzeAuswahl('*', 'lauch|g', false);
   const weg = m.ausDemPlan('p');
   assert.deepEqual(auswahl(), { 'lauch|g': false }, 'Mehl braucht keiner mehr');
-  m.zurueckInDenPlan(weg);
+  assert.equal(weg.rueckgaengig(), true);
   assert.deepEqual(auswahl(), { 'mehl|g': false, 'lauch|g': false });
   m.ausDemPlan('p');
   m.ausDemPlan('s');

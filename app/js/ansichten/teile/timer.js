@@ -84,7 +84,7 @@ function offenerVorgang() {
   return (seite === 'kochen' && vorgang(rid)?.id) || null;
 }
 
-/** Zum Schritt eines laufenden Timers oder zum Teil eines abgelaufenen, auch in ein anderes Kochen. */
+/** Zum Schritt eines laufenden Timers oder zum Teil eines abgelaufenen, auch in ein anderes Kochen; ein wartender Teil öffnet nie den Kochmodus. */
 export function springe(id) {
   if (!timer.findeTimer(id)) return;
   const wohin = zeigeTimer(id, offenerVorgang());
@@ -92,11 +92,19 @@ export function springe(id) {
     neuZeichnen(); // ein abgelaufener ist damit beendet
     return hinweis('Den Schritt gibt es nicht mehr.');
   }
-  const hin = adresse.kochen(wohin);
+  if (wohin.wartend) {
+    // Bis zum Blatt „Läuft gerade" ist das Bereitstellen des Gerichts der Ort für einen wartenden Teil. Mit neuem Eintrag:
+    // Ein Schritt zurück führt wieder zum Kochen.
+    const hier = lies(location.hash);
+    if (hier.seite === 'bereit' && hier.rid === wohin.wartend) neuZeichnen(); else gehe(adresse.bereit(wohin.wartend));
+    return undefined;
+  }
+  const hin = adresse.kochen(wohin.vorgang);
   if (location.hash === hin) neuZeichnen();
   // Aus Kochen oder Bereitstellen ohne neuen Eintrag, damit ein Schritt zurück hinausführt.
   else if (istKochablauf(location.hash)) ersetze(hin);
   else gehe(hin);
+  return undefined;
 }
 
 /** Tipp auf eine Kapsel. Beendet wird ein Timer nur im Kochmodus, damit kein wartender Teil verloren geht. */

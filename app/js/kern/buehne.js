@@ -145,8 +145,8 @@ export const merkeRolle = () => history.replaceState({ ...history.state, rolle: 
 /** Nach Änderungen außerhalb einer Ansichts-Aktion (Wischen, Rückgängig). */
 export const neuZeichnen = () => window.dispatchEvent(new Event('neuzeichnen'));
 
-/** Im Sekundentakt: nur Ansichten mit `takt` zeichnen sich neu. */
-export const takten = () => { if (ansicht?.takt) zeichne(); };
+/** Ein Timer ist abgelaufen: Nur Ansichten mit `takt` zeichnen sich neu, unter einem Blatt nur der Kochmodus (es nähme die Eingabe weg). */
+export const takten = () => { if (ansicht?.takt && (ansicht.vollbild || !offenesBlatt())) zeichne(); };
 
 // Gelten in jeder Ansicht: Blatt schließen, und Zurück-Knöpfe (Verweise mit der Elternseite als Rückfall).
 registriereAktion('blattZu', () => { schliesseBlatt(); return true; });

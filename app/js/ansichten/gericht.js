@@ -3,8 +3,9 @@ import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../kern/blatt.js';
 import { verlasse } from '../kern/router.js';
 import { adresse } from '../adressen.js';
 import { esc, dauer, tagKurz, heute, wochentag, portionenText, kurz } from '../helfer.js';
-import { rezept, baustein, erledigt, hakeAb, portionen, arbeitVon, haeltText } from '../modell/rezepte.js';
+import { rezept, baustein, erledigt, portionen, arbeitVon, haeltText } from '../modell/rezepte.js';
 import { terminFuer, tagVon, setzeTag } from '../modell/plan.js';
+import { wartet } from '../modell/lebenslauf.js';
 import { teileNachTag } from '../modell/tagesplan.js';
 import { punkt, foto, pfeil, hakenKnopf } from '../ui/bausteine.js';
 import { zurueckZeile } from '../ui/leisten.js';
@@ -12,6 +13,7 @@ import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/roll
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
 import { tagBlatt } from './teile/tagblatt.js';
 import { entfernen } from './teile/entfernen.js';
+import { hakeTeilAb, wartetUnter } from './teile/teilstand.js';
 
 function kopfKarte(r, t) {
   const wann = t ? `${tagKurz(t.datum)} · ${esc(t.zeit)} · ${portionenText(portionen(r))}` : 'Noch ohne Termin';
@@ -30,9 +32,10 @@ function tagWahlKnopf(t, b) {
 
 function bausteinZeile(r, t, b) {
   const tage = b.vorab?.tage || 0;
+  const unter = wartet(r, b) ? wartetUnter(r, b) : `<small>${tage ? haeltText(tage) : 'frisch'} · ${dauer(arbeitVon(b))}</small>`;
   return `<div class="zeile gross-zeile">
           <a class="zeile-ziel" href="${esc(adresse.baustein(r.id, b.id))}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>`
-    + `<small>${tage ? haeltText(tage) : 'frisch'} · ${dauer(arbeitVon(b))}</small></span></a>
+    + `${unter}</span></a>
           ${t ? tagWahlKnopf(t, b) : ''}
           ${hakenKnopf({ aktion: 'teilAbhaken', key: b.id, an: erledigt(r, b), label: `${b.name} erledigt`, gross: true })}</div>`;
 }
@@ -61,11 +64,12 @@ const aktionen = (r) => ({
     schliesseBlatt();
     return true;
   },
-  teilAbhaken: (el) => { hakeAb(r, el.dataset.key, el.checked); return true; }
+  teilAbhaken: (el) => { hakeTeilAb(r, el.dataset.key, el.checked); return true; }
 });
 
 export const gericht = {
   bereich: 'plan',
+  takt: true,
   titel: (id) => kurz(rezept(id)),
   zeichne(id) {
     merkeRollstand();

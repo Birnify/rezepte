@@ -1,21 +1,25 @@
 // Was an welchem Tag zu tun ist: Posten, Tagesliste, nächste Schritte und mögliche Tage.
 import { heute, tagMinus, tagPlus, tagKurz, uhrMinus } from '../helfer.js';
 import { rezept, erledigt, arbeitVon } from './rezepte.js';
+import { wartet } from './lebenslauf.js';
 import { planListe, nachDatum, terminFuer, geplant, tagVon, vorschlagTag, moeglicheTage } from './plan.js';
 
 export { moeglicheTage };
 
-/** Alle geplanten Bausteine aller Gerichte mit Termin, je mit ihrem Tag. */
+/** Alle geplanten Bausteine aller Gerichte mit Termin, je mit ihrem Tag. `wartet`: Nur sein letzter Timer ist noch offen. */
 export const posten = () => planListe().filter((e) => e.datum).flatMap((e) => {
   const r = rezept(e.rezept);
-  return geplant(r).map((b) => ({ e, r, b, tag: tagVon(e, b), fertig: erledigt(r, b) }));
+  return geplant(r).map((b) => ({ e, r, b, tag: tagVon(e, b), fertig: erledigt(r, b), wartet: wartet(r, b) }));
 });
 export const arbeit = (liste) => liste.reduce((n, p) => n + arbeitVon(p.b), 0);
 
-/** Posten eines Tages; heute stehen offene, überfällige davor und sind mit `alt` markiert. */
+/** Ist an dem Posten noch zu arbeiten? */
+const zuTun = (p) => !p.fertig && !p.wartet;
+
+/** Posten eines Tages; heute stehen offene von früher davor und sind mit `alt` markiert (überfällig), außer sie warten nur. */
 export function postenAmTag(alle, tag) {
   const ueberfaellig = tag === heute()
-    ? alle.filter((p) => p.tag < tag && !p.fertig).sort((a, b) => a.tag.localeCompare(b.tag)).map((p) => ({ ...p, alt: true }))
+    ? alle.filter((p) => p.tag < tag && !p.fertig).sort((a, b) => a.tag.localeCompare(b.tag)).map((p) => ({ ...p, alt: !p.wartet }))
     : [];
   return [...ueberfaellig, ...alle.filter((p) => p.tag === tag)];
 }
@@ -23,7 +27,7 @@ export function postenAmTag(alle, tag) {
 /** Die Liste eines Tages und die Minuten, die darin noch offen sind. */
 export function tagesListe(alle, tag) {
   const liste = postenAmTag(alle, tag);
-  return { liste, minuten: arbeit(liste.filter((p) => !p.fertig)) };
+  return { liste, minuten: arbeit(liste.filter(zuTun)) };
 }
 
 /** Der angetippte Tag; ohne Wahl oder wenn er vorbei ist: heute. */
@@ -32,7 +36,7 @@ export const tagOderHeute = (tag) => (tag > heute() ? tag : heute());
 /** Markierung in der Wochenleiste: 'essen', 'vorab' (Vorbereitung offen) oder null. */
 export function tagArt(iso, alle, eintraege) {
   if (eintraege.some((e) => e.datum === iso)) return 'essen';
-  return alle.some((p) => p.tag === iso && !p.fertig) ? 'vorab' : null;
+  return alle.some((p) => p.tag === iso && zuTun(p)) ? 'vorab' : null;
 }
 
 /** Der Plan gegliedert: Gerichte mit Termin je Tag (mit erster Uhrzeit) und die ohne Termin. */
@@ -55,8 +59,9 @@ export function fortschritt(r) {
 /** Was bei einem Gericht als Nächstes dran ist. */
 export function naechstes(e, r) {
   const alle = geplant(r);
-  const offen = alle.filter((b) => !erledigt(r, b));
-  if (!offen.length) return 'alles erledigt';
+  const wartend = alle.filter((b) => wartet(r, b));
+  const offen = alle.filter((b) => !erledigt(r, b) && !wartend.includes(b));
+  if (!offen.length) return wartend.length ? `${wartend.length > 1 ? 'warten' : 'wartet'} noch: ${wartend.map((b) => b.name).join(', ')}` : 'alles erledigt';
   if (alle.every((b) => tagVon(e, b) === e.datum)) return 'alles am Tag';
   const tag = offen.map((b) => tagVon(e, b)).sort()[0];
   const wann = tag < heute() ? 'überfällig' : tag === heute() ? 'heute' : tag === tagPlus(heute(), 1) ? 'morgen' : tagKurz(tag);
@@ -91,7 +96,7 @@ function zuFrueh(t, b) {
 /** Alles für die Wahl des Tages eines Bausteins: je Tag Vorschlag, Esstag oder was dort schon liegt. */
 export function tagesWahl(r, b) {
   const t = terminFuer(r);
-  const andere = posten().filter((p) => !p.fertig && !(p.r.id === r.id && p.b.id === b.id));
+  const andere = posten().filter((p) => zuTun(p) && !(p.r.id === r.id && p.b.id === b.id));
   const tage = moeglicheTage(t, b).map((iso) => ({
     iso,
     gewaehlt: iso === tagVon(t, b),

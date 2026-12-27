@@ -1,44 +1,85 @@
 // Bereitstellen: die Teile wählen, die jetzt gekocht werden, und ihre Zutaten abhaken.
-import { woher, ersetze } from '../kern/router.js';
+import { woher, ersetze, verlasse } from '../kern/router.js';
 import { adresse } from '../adressen.js';
 import { esc, kurz, dauer, mengeText, zutatMenge, tagKurz, tagPlus, heute } from '../helfer.js';
-import { rezept, faktor, arbeitVon } from '../modell/rezepte.js';
-import { kochAuswahl, oeffneVorgang, merkeStartort } from '../modell/kochen.js';
-import { folgeDauer } from '../modell/kochfolge.js';
+import { rezept, baustein, faktor, arbeitVon } from '../modell/rezepte.js';
+import { kochAuswahl, kocheTeile, merkeStartort } from '../modell/kochen.js';
+import { vorgang } from '../modell/vorgang.js';
+import { folgeDauer, LAENGER } from '../modell/kochfolge.js';
+import { laufAngabe } from '../modell/laufend.js';
+import { erledigeWartenden, verlaengereWartenden } from '../modell/abschluss.js';
+import { abgelaufen } from '../modell/timer.js';
 import {
-  bereitHaken, setzeBereit, bereitStand, bereitZaehler, fuerWann, teileZurWahl, geraeteFuer, geraetSchluessel, portionenHinweis, schonErledigt
+  bereitHaken, setzeBereit, bereitStand, bereitZaehler, fuerWann, teileZurWahl, geraeteFuer, geraetSchluessel, portionenHinweis, schonErledigt, losText
 } from '../modell/bereit.js';
 import { wachhalten, wachBeenden } from '../dienste/wach.js';
-import { punkt, hakenZeile, teilHakenZeile } from '../ui/bausteine.js';
+import { punkt, hakenZeile, teilHakenZeile, warteZeile, timerUnter, restHtml } from '../ui/bausteine.js';
+import { mitRueckgaengig } from '../ui/hinweis.js';
 import { restAngabe } from './teile/kochteile.js';
 import { schliessen, elternSeite } from './teile/schliessen.js';
 import { nichtsZuTun } from './teile/erledigt.js';
+import { wartetUnter } from './teile/teilstand.js';
 
 let gewaehlt = null; // IDs der gewählten Teile; null: die Vorauswahl gilt
 let von = null; // von wo aus Bereitstellen geöffnet wurde
+const aufgeklappt = new Map(); // wartende Teile (`stufe` → offen); ohne Eintrag steht ein abgelaufener offen da
 
-const istGewaehlt = (teil) => (gewaehlt ? gewaehlt.has(teil.b.id) : teil.vorgewaehlt);
+/** Begonnenes ist fest gewählt; ein wartender Teil lässt sich nicht wählen. */
+const istGewaehlt = (teil) => !!teil.laeuft || (!teil.wartet && (gewaehlt ? gewaehlt.has(teil.b.id) : teil.vorgewaehlt));
 
-function unterzeile({ b, erledigt, tag }) {
-  if (erledigt) return `erledigt${b.vorab?.lagerung ? ` · ${b.vorab.lagerung}` : ''}`;
-  if (tag) return `${tag === tagPlus(heute(), 1) ? 'morgen' : tagKurz(tag)} geplant`;
-  return `${dauer(arbeitVon(b))} Arbeit`;
+function unterzeile(teil) {
+  const { b, erledigt, tag, laeuft } = teil;
+  if (laeuft?.timer) {
+    const um = abgelaufen(laeuft.timer);
+    return timerUnter(um ? 'läuft · Timer abgelaufen' : `läuft · <span class="nur-breit">Timer </span>noch ${restHtml(laeuft.timer.id)}`, um);
+  }
+  if (laeuft) return '<small>läuft</small>';
+  if (erledigt) return `<small>erledigt${b.vorab?.lagerung ? ` · ${esc(b.vorab.lagerung)}` : ''}</small>`;
+  const geplant = tag && `${tag === tagPlus(heute(), 1) ? 'morgen' : tagKurz(tag)} geplant`;
+  const arbeit = `${dauer(arbeitVon(b))} Arbeit`;
+  return `<small>${!geplant ? arbeit : istGewaehlt(teil) ? `${arbeit} · ${geplant}` : geplant}</small>`;
 }
+
+/** Nachsehen: das Fertig-Zeichen, „5 Min. länger" nach dem Ablauf und „Erledigt". */
+function nachsehen({ b, wartet }) {
+  const knopf = (aktion, inhalt) => `<button type="button" class="umriss" data-aktion="${aktion}" data-key="${esc(b.id)}">${inhalt}</button>`;
+  const zeichen = wartet.schritt?.hinweis;
+  return `${zeichen ? `<p>${esc(zeichen)}</p>` : ''}<div class="warteknoepfe">`
+    + `${abgelaufen(wartet.timer) ? knopf('wartetLaenger', `<span>Noch nicht fertig</span> <span>${LAENGER} Min. länger</span>`) : ''}`
+    + `${knopf('wartetErledigt', wartet.fertig ? 'Erledigt' : 'Timer beenden')}</div>`;
+}
+
+/** Zugeklappt vor dem Ablauf gilt danach nicht mehr. */
+const stufe = (id, um) => `${id}:${um}`;
+const istOffen = ({ b, wartet }) => { const um = abgelaufen(wartet.timer); return aufgeklappt.get(stufe(b.id, um)) ?? um; };
+
+function teilZeile(r, teil) {
+  const { b, wartet, laeuft } = teil;
+  if (!wartet) return teilHakenZeile({ aktion: 'teil', key: b.id, an: istGewaehlt(teil), b, unter: unterzeile(teil), fest: !!laeuft });
+  return warteZeile({
+    aktion: 'wartetAuf', key: b.id, b, unter: wartetUnter(r, b), zeit: abgelaufen(wartet.timer) ? wartet.timer.id : null,
+    offen: istOffen(teil), inhalt: nachsehen(teil)
+  });
+}
+
+/** Das Gericht wird schon gekocht (oder ist liegen geblieben): wo es steht, und „Verwerfen". */
+const laufKarte = ({ id, titel, stelle, verwerfen }) => `<div class="karte laufkarte"><div class="laufort"><b>${esc(titel)}</b><small>${esc(stelle)}</small></div>
+        <button type="button" class="umriss" data-aktion="verwerfen" data-key="${esc(id)}"><span>Verwerfen</span>${verwerfen ? ` <span class="verwirft">${esc(verwerfen)}</span>` : ''}</button></div>`;
 
 const abschnitt = (titel, rechts, klasse = '') => `<div class="abschnitt bereitabschnitt ${klasse}"><h2>${titel}</h2><span>${rechts}</span></div>`;
 
 /** Wie lange die Folge der gewählten Teile dauert; bei einem einzigen Teil wechselt nichts. */
-function dauerZeile(r, bausteine) {
-  const rest = folgeDauer(r, bausteine);
+function dauerZeile(r, bausteine, lauf) {
+  const rest = lauf ? folgeDauer(r, bausteine, Date.now(), lauf.id) : folgeDauer(r, bausteine);
   if (!rest) return '';
-  const wie = bausteine.length > 1 ? 'Im Wechsel ca.' : 'Ca.';
+  const wie = lauf ? 'Noch ca.' : bausteine.length > 1 ? 'Im Wechsel ca.' : 'Ca.';
   return `<p class="folgedauer"><b>${wie} ${dauer(rest.minuten)}</b><span>${restAngabe(rest).fertig}</span></p>`;
 }
 
-function teileWahl(r, teile, bausteine) {
-  const zeilen = teile.map((t) => teilHakenZeile({ aktion: 'teil', key: t.b.id, an: istGewaehlt(t), b: t.b, unter: unterzeile(t) }));
-  return `<div class="bereitteile">${abschnitt('Teile', `${bausteine.length} gewählt`)}
-        <div class="karte">${zeilen.join('')}</div>${dauerZeile(r, bausteine)}</div>`;
+function teileWahl(r, teile, bausteine, lauf) {
+  const zeilen = teile.map((t) => teilZeile(r, t));
+  return `<div class="bereitteile">${lauf ? laufKarte(lauf) : ''}${abschnitt('Teile', `${bausteine.length} gewählt`)}
+        <div class="karte">${zeilen.join('')}</div>${dauerZeile(r, bausteine, lauf)}</div>`;
 }
 
 function bausteinKarte(b, haken, f) {
@@ -93,15 +134,36 @@ function kopf(r, fuer, bausteine, eltern) {
 
 /** Der Kochmodus nimmt den Platz von Bereitstellen ein: beides zusammen ist ein Schritt zurück. */
 function losGehts(r, bausteine) {
-  merkeStartort(r, bausteine, von);
-  ersetze(adresse.kochen(oeffneVorgang(r, bausteine)));
+  const id = kocheTeile(r, bausteine);
+  merkeStartort(r, vorgang(id).bausteine, von);
+  ersetze(adresse.kochen(id));
   return false;
+}
+
+/** „Erledigt" am wartenden Teil. War es der letzte des Gerichts im Plan, gibt es hier nichts mehr zu tun. */
+function erledige(r, b, eltern) {
+  const getan = erledigeWartenden(r, b);
+  if (!getan) return true;
+  mitRueckgaengig(getan.text, getan.rueckgaengig);
+  if (!getan.ausDemPlan) return true;
+  verlasse(von ?? eltern);
+  return false;
+}
+
+/** Ein Knopf, der mit seinem Tipp verschwindet, gibt den Fokus an die Zeile seines Teils weiter. */
+function fokusNachbar(vorher) {
+  if (!vorher || document.activeElement !== document.body) return null;
+  const { aktion, key } = vorher;
+  const zeile = ['wartetErledigt', 'wartetLaenger'].includes(aktion) ? `:is([data-aktion="wartetAuf"], [data-aktion="teil"])[data-key="${CSS.escape(key)}"]` : null;
+  return (zeile && document.querySelector(zeile)) || (zeile || aktion === 'verwerfen' ? document.querySelector('[data-aktion="teil"]:not(:disabled), [data-aktion="losGehts"]') : null);
 }
 
 export const bereit = {
   titel: () => 'Bereitstellen',
+  takt: true,
   betreten() {
     gewaehlt = null;
+    aufgeklappt.clear();
     von = woher();
     wachhalten();
   },
@@ -109,16 +171,18 @@ export const bereit = {
   zeichne(id, liste) {
     const r = rezept(id);
     const auswahl = kochAuswahl(r, liste);
-    const eltern = elternSeite(r, auswahl.genannt ? auswahl.bausteine : []);
-    // Nichts vorgesehen: das sagen und den nächsten Tag anbieten.
-    const nichts = !auswahl.bausteine.length;
-    const teile = nichts ? [] : teileZurWahl(r, auswahl);
+    const eltern = elternSeite(r, auswahl.liste);
+    const alle = teileZurWahl(r, auswahl);
+    // Nichts vorgesehen, und es wartet auch nichts: das sagen und den nächsten Tag anbieten.
+    const nichts = !auswahl.bausteine.length && !alle.some((t) => t.wartet);
+    const teile = nichts ? [] : alle;
+    const lauf = laufAngabe(r);
     const bausteine = teile.filter(istGewaehlt).map((t) => t.b);
-    const inhalt = nichts ? `${nichtsZuTun(r, auswahl.naechster)}${schonFertig(r)}` : teileWahl(r, teile, bausteine) + zutatenTeil(r, bausteine);
+    const inhalt = nichts ? `${nichtsZuTun(r, auswahl.naechster)}${schonFertig(r)}` : teileWahl(r, teile, bausteine, lauf) + zutatenTeil(r, bausteine);
     return {
       html: `${kopf(r, nichts ? null : fuerWann(r, auswahl), bausteine, eltern)}
       <div class="seite eng bereitseite${nichts ? '' : ' zweispaltig'}">${inhalt}</div>`,
-      leiste: nichts ? null : { aktionen: [{ text: 'Los geht\'s', symbol: 'kochen', aktion: 'losGehts', aus: !bausteine.length, haupt: true }] },
+      leiste: nichts ? null : { aktionen: [{ text: losText(lauf && vorgang(lauf.id).bausteine, bausteine), symbol: 'kochen', aktion: 'losGehts', aus: !bausteine.length, haupt: true }] },
       aktionen: {
         bereit: (el) => { setzeBereit(r, el.dataset.key, el.checked); return true; },
         teil: (el) => {
@@ -126,8 +190,16 @@ export const bereit = {
           if (el.checked) gewaehlt.add(el.dataset.key); else gewaehlt.delete(el.dataset.key);
           return true;
         },
+        wartetAuf: (el) => {
+          const teil = alle.find((t) => t.b.id === el.dataset.key);
+          if (teil?.wartet) aufgeklappt.set(stufe(teil.b.id, abgelaufen(teil.wartet.timer)), el.getAttribute('aria-expanded') !== 'true');
+          return true;
+        },
+        wartetLaenger: (el) => { aufgeklappt.clear(); verlaengereWartenden(r, baustein(r, el.dataset.key)); return true; },
+        wartetErledigt: (el) => erledige(r, baustein(r, el.dataset.key), eltern),
         losGehts: () => losGehts(r, bausteine)
-      }
+      },
+      fokus: fokusNachbar
     };
   }
 };

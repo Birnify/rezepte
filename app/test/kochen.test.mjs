@@ -49,11 +49,8 @@ test('Auswahl: ein begonnenes Kochen geht mit seinen Teilen vor, auch wenn der P
   assert.deepEqual([ids(a.bausteine), a.ausgesucht], [['teig', 'teller'], true]);
   k.merkeStartort(r, a.bausteine, '#/plan');
   assert.equal(folge.kochBild(r, a.bausteine).erledigt, 1, '„Los geht\'s" führt an die Stelle zurück');
-  assert.deepEqual(ids(k.kochAuswahl(r, 'jus').bausteine), ['jus'], 'ausdrücklich genannt');
-  const jus = k.kochAuswahl(r, 'jus').bausteine;
-  folge.weiter(r, jus, Date.now() + 1000);
-  assert.deepEqual(ids(k.kochAuswahl(r).bausteine), ['jus'], 'das zuletzt begonnene');
-  fertigGekocht(r, jus);
+  const mitJus = k.kochAuswahl(r, 'jus');
+  assert.deepEqual([ids(mitJus.bausteine), ids(mitJus.liste)], [['jus', 'teig', 'teller'], ['jus']], 'ausdrücklich Genanntes kommt dazu');
   fertigGekocht(r, wahl);
   assert.equal(k.kochAuswahl(r).ausgesucht, false, 'nach „Fertig" gilt wieder der Plan');
 });
@@ -76,23 +73,24 @@ test('Kochstand bleibt bei gleicher Bausteinliste, auch nach Abhaken im Plan', (
   assert.deepEqual(ids(weiter.bausteine), ['jus', 'teig', 'teller'], 'begonnenes Kochen geht weiter');
   assert.equal(weiter.ausgesucht, true);
   assert.equal(folge.kochBild(r, weiter.bausteine).erledigt, 3);
-  assert.equal(folge.kochBild(r, k.kochAuswahl(r, 'teig').bausteine).erledigt, 0, 'anderer Umfang, eigener Stand');
+  assert.equal(folge.kochBild(r, k.kochAuswahl(r, 'teig').bausteine).erledigt, 3, 'jedes Gericht hat nur einen Kochvorgang');
 });
 
 test('Fertig hakt die gekochten Bausteine ab, leert den Stand; Rückgängig stellt beides her', () => {
   const r = vorbereitet('ab', 0);
   hakeAb(r, 'jus', true);
   const bausteine = k.kochAuswahl(r, 'jus,teig').bausteine;
-  blaettern(r, bausteine, 2);
+  blaettern(r, bausteine, 3); // die letzte Karte schließt „Fertig" ab
   const vorher = structuredClone(gespeichert(r, bausteine));
   const abschluss = fertigGekocht(r, bausteine);
   assert.equal(abschluss.anzahl, 1, 'schon Abgehaktes zählt nicht');
   assert.deepEqual(z.erledigt.ab, { jus: true, teig: true });
   assert.equal(gespeichert(r, bausteine), undefined);
   abschluss.rueckgaengig();
-  assert.deepEqual(z.erledigt.ab, { jus: true, teig: false });
+  assert.deepEqual(z.erledigt.ab, { jus: true });
   assert.deepEqual(gespeichert(r, bausteine), vorher);
   const frei = vorbereitet('ohne', null);
+  blaettern(frei, frei.bausteine, 5);
   assert.equal(fertigGekocht(frei, frei.bausteine).anzahl, 0, 'nicht im Plan: nichts abhaken');
   assert.equal(z.erledigt.ohne, undefined);
 });
@@ -101,7 +99,7 @@ test('Fertig mit allem erledigt nimmt das Gericht aus dem Plan; Rückgängig ste
   const r = vorbereitet('ganz', 0);
   hakeAb(r, 'jus', true);
   const rest = k.kochAuswahl(r, 'teig,teller').bausteine;
-  blaettern(r, rest, 2);
+  blaettern(r, rest, 3);
   z.bereit.ganz = { 'teig:0': true };
   const eintrag = plan.planEintrag(r);
   const abschluss = fertigGekocht(r, rest);
@@ -110,9 +108,9 @@ test('Fertig mit allem erledigt nimmt das Gericht aus dem Plan; Rückgängig ste
   assert.deepEqual(v.vorgaengeVon(r), []);
   assert.equal(z.bereit.ganz, undefined);
   abschluss.rueckgaengig();
-  assert.equal(plan.planEintrag(r), eintrag);
-  assert.deepEqual(z.erledigt.ganz, { jus: true, teig: false, teller: false });
-  assert.equal(gespeichert(r, rest).fertig.length, 2);
+  assert.deepEqual(plan.planEintrag(r), eintrag);
+  assert.deepEqual(z.erledigt.ganz, { jus: true });
+  assert.equal(gespeichert(r, rest).fertig.length, 3);
   assert.deepEqual(z.bereit.ganz, { 'teig:0': true });
 });
 

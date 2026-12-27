@@ -2,8 +2,9 @@
 import { heute, tagMinus, tagPlus, tageZwischen, tagDatum, wochentag } from '../helfer.js';
 import { z, speichern, STANDARD_ZEIT } from './stand.js';
 import { rezept, erledigt } from './rezepte.js';
-import { istBegonnen } from './vorgang.js';
-import { wirdGekauft, wirdEingekauft, leereAuswahl, uebertrageAuswahl, merkeAuswahl, stelleAuswahlHer } from './einkauf.js';
+import { hatBegonnen, nurBegonnenes } from './lebenslauf.js';
+import { mitRuecknahme } from './ruecknahme.js';
+import { wirdGekauft, wirdEingekauft, leereAuswahl, uebertrageAuswahl } from './einkauf.js';
 
 /** Plan-Einträge, die zu einem vorhandenen Rezept gehören. */
 export const planListe = () => z.plan.filter((e) => rezept(e.rezept));
@@ -52,7 +53,7 @@ function neuBeginnen(rid) {
   delete z.erledigt[rid];
   delete z.bereit[rid];
   for (const [id, s] of Object.entries(z.kochen)) {
-    if (s.anlass.rezept === rid && !(s.um && istBegonnen(s))) delete z.kochen[id];
+    if (s.anlass.rezept === rid && !hatBegonnen(id)) delete z.kochen[id];
   }
   leereAuswahl(rid);
 }
@@ -84,26 +85,21 @@ export function einplanStand(rid) {
 /** Gegen den ungewollten Doppeltipp: kurz nach dem Ablegen löst derselbe Knopf nichts aus. */
 export const zuSchnell = (abgelegtUm, jetzt = Date.now()) => jetzt - abgelegtUm < 600;
 
-/** Aus dem Plan nehmen. Liefert, was zum Rückgängigmachen nötig ist. */
+/**
+ * Aus dem Plan nehmen. Begonnene Teile eines laufenden Kochens bleiben in ihm, die übrigen verlassen es. Liefert null, wenn
+ * das Gericht nicht im Plan war, sonst { rueckgaengig } (siehe `mitRuecknahme`).
+ */
 export function ausDemPlan(rid) {
   const stelle = z.plan.findIndex((e) => e.rezept === rid);
   if (stelle < 0) return null;
-  const eintrag = z.plan[stelle];
-  const auswahl = merkeAuswahl(['*', ...z.plan.map((e) => e.rezept)]);
-  mitAuswahl(() => z.plan.splice(stelle, 1));
-  leereAuswahl(rid);
-  const stand = z.erledigt[rid];
-  delete z.erledigt[rid];
-  speichern();
-  return { eintrag, stelle, stand, auswahl };
-}
-
-export function zurueckInDenPlan({ eintrag, stelle, stand, auswahl }) {
-  z.plan = z.plan.filter((e) => e.rezept !== eintrag.rezept);
-  z.plan.splice(stelle, 0, eintrag);
-  if (stand) z.erledigt[eintrag.rezept] = stand;
-  stelleAuswahlHer(auswahl);
-  speichern();
+  const { rueckgaengig } = mitRuecknahme(() => {
+    mitAuswahl(() => z.plan.splice(stelle, 1));
+    leereAuswahl(rid);
+    delete z.erledigt[rid];
+    if (rezept(rid)) nurBegonnenes(rezept(rid));
+    speichern();
+  });
+  return { rueckgaengig };
 }
 
 /** Tage, an denen der Teil gemacht werden kann: ab heute, nicht länger vorher als er hält, spätestens am Esstag. */
@@ -135,42 +131,25 @@ function legeTageNeu(e, war) {
   return umgelegt;
 }
 
-/** Abbild von allem, was das Einplanen oder Umlegen dieser Gerichte ändert; liefert, wie man genau dorthin zurückkommt. */
-function merkeStand(ids) {
-  const betrifft = (s) => ids.includes(s.anlass.rezept);
-  const eintraege = ids.map((rid) => structuredClone(z.plan.find((e) => e.rezept === rid)));
-  const felder = ['erledigt', 'bereit'].flatMap((feld) => ids.map((rid) => [feld, rid, structuredClone(z[feld][rid])]));
-  const kochen = structuredClone(Object.entries(z.kochen).filter(([, s]) => betrifft(s)));
-  const auswahl = merkeAuswahl([...new Set(['*', ...z.plan.map((e) => e.rezept), ...ids])]);
-  return () => {
-    z.plan = z.plan.flatMap((e) => (ids.includes(e.rezept) ? eintraege[ids.indexOf(e.rezept)] || [] : e));
-    for (const [feld, rid, wert] of felder) {
-      if (wert) z[feld][rid] = wert; else delete z[feld][rid];
-    }
-    // Ein Kochen, das es noch gibt, kann inzwischen weiter sein.
-    for (const [id, s] of kochen) z.kochen[id] ||= s;
-    stelleAuswahlHer(auswahl);
-    speichern();
-  };
-}
-
 /**
  * Essenstermin setzen (datum null: entfernen). Häkchen bleiben. Bei neuem Datum werden die Vorschläge neu berechnet und
  * von Hand gelegte Tage mitgenommen. Liefert die umgelegten Teile und wie man alles zurücknimmt.
  */
 export function setzeTermin(ids, datum, zeit) {
-  const rueckgaengig = merkeStand(ids);
-  const umgelegt = mitAuswahl(() => ids.flatMap((rid) => {
-    const e = eintragOderNeu(rid);
-    const war = e.datum;
-    e.datum = datum;
-    if (zeit) e.zeit = zeit;
-    if (war === datum) return [];
-    e.ab = heute();
-    return datum ? legeTageNeu(e, war) : [];
-  }));
-  speichern();
-  return { umgelegt, rueckgaengig };
+  const { ergebnis, rueckgaengig } = mitRuecknahme(() => {
+    const umgelegt = mitAuswahl(() => ids.flatMap((rid) => {
+      const e = eintragOderNeu(rid);
+      const war = e.datum;
+      e.datum = datum;
+      if (zeit) e.zeit = zeit;
+      if (war === datum) return [];
+      e.ab = heute();
+      return datum ? legeTageNeu(e, war) : [];
+    }));
+    speichern();
+    return umgelegt;
+  });
+  return { umgelegt: ergebnis, rueckgaengig };
 }
 
 /** Die Meldung nach dem Setzen: „Termin Mo 28.12. · Jus neu gelegt auf Sa". */

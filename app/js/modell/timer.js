@@ -1,11 +1,12 @@
 // Mehrere Timer, als Endzeit gespeichert: Sie laufen über Ansichtswechsel und Neuladen weiter. Ein Timer heißt wie sein
-// Schritt („rezept/teil/schritt") und nennt den Kochvorgang, aus dem er stammt. Ist der beendet, ist der Timer übrig: Er
-// läuft für sich weiter und zählt für kein anderes Kochen, auch wenn sein Teil neu begonnen wird.
+// Schritt („rezept/teil/schritt") und nennt den Kochvorgang, aus dem er stammt. Ist der beendet, ist der Timer lose
+// (`vorgang: null`, in älteren Ständen eine Kennung, die es nicht mehr gibt): Er gehört zu einem wartenden Teil (lebenslauf.js)
+// und zählt für kein anderes Kochen.
 // `still`: Es wird nicht mehr geläutet („Ton aus", oder die Karte des Teils ist erschienen).
 import { kurz, anzahl } from '../helfer.js';
 import { z, speichern } from './stand.js';
-import { rezept, baustein } from './rezepte.js';
-import { ausKey, schrittKey } from './vorgang.js';
+import { rezept, baustein, erledigt } from './rezepte.js';
+import { ausKey } from './vorgang.js';
 
 /** Wohin ein Timer gehört: { r, b, schritt }; was es im Rezept nicht mehr gibt, ist undefined. */
 export function timerOrt(t) {
@@ -54,6 +55,14 @@ export function beendeTimer(id) {
   return () => setzeTimerZurueck(weg);
 }
 
+/** Gehört der Timer zu keinem Kochvorgang (mehr)? */
+export const istLose = (t) => t.vorgang == null || !Object.hasOwn(z.kochen, t.vorgang);
+/** Endet mit diesem losen Timer sein Teil? Eine alte Kennung sagt es nicht; dann muss es der letzte Schritt sein. */
+export function amEnde(t) {
+  const { b, schritt } = timerOrt(t);
+  return t.vorgang === null || (!!schritt && schritt === b.schritte.at(-1));
+}
+
 /** Stammt der Timer aus diesem Kochvorgang? */
 export const gehoertZu = (t, vorgang) => vorgang != null && t.vorgang === vorgang;
 const vomTeil = (t, r, b) => { const { rid, bid } = ausKey(t.id); return rid === r.id && bid === b.id; };
@@ -94,17 +103,6 @@ export function verlaengereTimer(id, minuten, jetzt = Date.now()) {
   speichern();
 }
 
-/**
- * „Fertig": Die Timer der gekochten Teile enden, wenn sie abgelaufen sind oder ihr Teil schon weiter war. Was am Ende
- * eines Teils noch läuft (kalt stellen), läuft weiter. Liefert, wie man sie zurückholt.
- */
-export function beendeGekochteTimer(r, bausteine, vorgang, jetzt = Date.now()) {
-  const weg = bausteine.flatMap((b) => timerDesTeils(r, b, vorgang)
-    .filter((t) => abgelaufen(t, jetzt) || t.id !== schrittKey(r, b, b.schritte.at(-1))));
-  weg.forEach((t) => beendeTimer(t.id));
-  return () => weg.forEach(setzeTimerZurueck);
-}
-
 /** Beim Start: Timer aussortieren, deren Rezept es nicht mehr gibt oder die abgelaufen sind und deren Teil fehlt. */
 export function raeumeTimer(jetzt = Date.now()) {
   const da = timerListe().filter((t) => timerOrt(t).b || !abgelaufen(t, jetzt));
@@ -123,14 +121,13 @@ export function raeumeVorgaenger(r, bausteine, jetzt = Date.now()) {
   speichern();
 }
 
-/** Beim Verlassen des Kochmodus: Abgelaufene Timer ohne laufendes Kochen enden, wenn sie bemerkt wurden. */
+/**
+ * Beim Verlassen des Kochmodus: Abgelaufene Timer ohne laufendes Kochen enden, wenn sie bemerkt wurden. Der eines wartenden
+ * Teils bleibt: Erst „Erledigt" sagt, dass der Teil getan ist.
+ */
 export function raeumeQuittierte(jetzt = Date.now()) {
-  const lose = (t) => {
-    const stand = z.kochen[t.vorgang];
-    // `nurTimer` ohne `um`: Der Vorgang entstand nur beim Ansehen dieses Timers.
-    return !stand || (stand.nurTimer && !stand.um);
-  };
-  const bleibt = z.timer.filter((t) => !(quittiert(t, jetzt) && lose(t)));
+  const offenerTeil = (t) => { const { r, b } = timerOrt(t); return !!b && amEnde(t) && !erledigt(r, b); };
+  const bleibt = z.timer.filter((t) => !(quittiert(t, jetzt) && istLose(t) && !offenerTeil(t)));
   if (bleibt.length === z.timer.length) return;
   z.timer = bleibt;
   speichern();

@@ -2,7 +2,8 @@
 import { neuZeichnen } from '../kern/buehne.js';
 import { adresse } from '../adressen.js';
 import { esc, dauer, tagKurz, heute, vierzehnTage, gerichte, kurz } from '../helfer.js';
-import { rezept, hakeAb, arbeitVon } from '../modell/rezepte.js';
+import { rezept, arbeitVon } from '../modell/rezepte.js';
+import { hakeTeilAb, wartetUnter } from './teile/teilstand.js';
 import { posten, tagesListe, tagOderHeute, tagArt, planGliederung, fortschritt, naechstes } from '../modell/tagesplan.js';
 import { punkt, foto, pfeil, hakenKnopf, tagKnopf, LEERER_PLAN } from '../ui/bausteine.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
@@ -23,11 +24,12 @@ function wochenLeiste(alle, datiert) {
   return `<div class="karte"><div class="woche">${tage.join('')}</div></div>`;
 }
 
-function postenZeile({ r, b, alt, fertig }) {
+function postenZeile({ r, b, alt, fertig, wartet }) {
   const unter = `${alt ? 'überfällig · ' : ''}${esc(kurz(r))}`;
+  const minuten = wartet ? '' : `<span class="neben minuten">${dauer(arbeitVon(b))}</span>`;
   return `<div class="zeile gross-zeile">
       <a class="zeile-ziel" href="${esc(adresse.baustein(r.id, b.id))}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>`
-    + `<small>${unter}</small></span><span class="neben minuten">${dauer(arbeitVon(b))}</span></a>
+    + `${wartet ? wartetUnter(r, b) : ''}<small>${unter}</small></span>${minuten}</a>
       ${hakenKnopf({ aktion: 'teilAbhaken', key: `${r.id}/${b.id}`, an: fertig, label: `${b.name} erledigt` })}</div>`;
 }
 
@@ -88,6 +90,7 @@ function nachZeichnen() {
 
 export const plan = {
   bereich: 'plan',
+  takt: true,
   titel: () => 'Plan',
   betreten: zeigeGemerktes,
   zeichne() {
@@ -109,7 +112,7 @@ export const plan = {
         terminAlle: () => { oeffneTermin(gliederung.offen.map((e) => e.rezept), true, tagOderHeute(gewaehlterTag)); return true; },
         teilAbhaken: (el) => {
           const [rid, bid] = el.dataset.key.split('/');
-          hakeAb(rezept(rid), bid, el.checked);
+          hakeTeilAb(rezept(rid), bid, el.checked);
           return true;
         }
       },

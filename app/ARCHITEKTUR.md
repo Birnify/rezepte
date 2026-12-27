@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, kochen, kochfolge, kochfuss, bereit, abschluss, timer, fassung, umwandlung, sicherung, fotos
+js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, kochen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, fassung, dauerspeicher, datei, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -101,7 +101,7 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
 Die Haken der Plan-Liste stehen in `z.einkauf` unter `planSchluessel()`: bei einem Gericht unter dessen ID, sonst unter `*`.
 Ändert sich der Plan (`mitAuswahl` in `plan.js`), nimmt `uebertrageAuswahl()` sie mit: Was keiner mehr braucht, wird vergessen; was
 ein Gericht braucht, das neu in die Einkaufsliste kommt, steht wieder offen da. Die Liste des einzelnen Gerichts bleibt daneben stehen,
-„Kaufen <Gericht>" zeigt sie. „Rückgängig" am Termin stellt das Abbild aus `merkeStand()` wieder her.
+„Kaufen <Gericht>" zeigt sie. „Rückgängig" am Termin nimmt auch das zurück (`mitRuecknahme`).
 
 ## Fassung und Service Worker
 
@@ -142,7 +142,9 @@ an `app/` ist nichts nachzuziehen.
 
 **Neue Aktion:** in der Ansicht (oder `ansichten/teile/`) Knopf bzw. Eintrag in `leiste.aktionen` und in `aktionen`;
 für alle Seiten `registriereAktion` aus `kern/buehne.js`. Ändert sie Daten: Funktion im Modell mit Test.
-Meldung mit Rückgängig: `mitRueckgaengig(text, zuruecknehmen)` aus `ui/hinweis.js`.
+Meldung mit Rückgängig: `mitRueckgaengig(text, zuruecknehmen)` aus `ui/hinweis.js`. Den Rückweg liefert im Modell
+`mitRuecknahme(tun)` (`modell/ruecknahme.js`): Er nimmt nur zurück, was die Handlung selbst geändert hat; später Gesetztes bleibt.
+Geht beides nicht zusammen (neuer Termin, neu begonnenes Kochen), ändert er nichts, liefert `false`, und die Meldung sagt es.
 
 **Neuer Einkaufsdienst:** `js/dienste/name.js` (`{ id, name, symbol, art, hinweis?, haupt?, uebergeben }`), Eintrag in
 `dienste/einkaufsdienste.js`, Symbol in `ui/icons.js`. Aktionsreihe und Blatt entstehen daraus.
@@ -163,15 +165,22 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - **Kochvorgang** (`modell/vorgang.js`): ein Eintrag in `z.kochen` unter einer einmaligen Kennung (`huhn~mjk3x1`), Adresse `kochen/<Kennung>`.
   Er nennt `anlass`, `teile`, `fertig`, `jetzt`, `begonnen`, `um`; alle Felder beschreibt der Kopf von `kochfolge.js`. Schritte heißen überall
   `rezept/teil/schritt` (`key` aus `kochSchritte`), Teile `rezept/teil`; `nr` ist nur die Reihenfolge und wird nie gespeichert.
-  `oeffneVorgang(r, teile)` findet oder beginnt ihn. Adressen von früher (`kochen/<rezept>/<teile>`) führen über `routen.js` dorthin; die Adresse eines
+  Jedes Gericht hat höchstens einen: `oeffneVorgang(r, teile)` findet oder beginnt ihn oder nimmt die Teile dazu, `kocheTeile` (Bereitstellen)
+  nimmt auch nicht Begonnenes heraus. Adressen von früher (`kochen/<rezept>/<teile>`) führen über `routen.js` dorthin; die Adresse eines
   beendeten Vorgangs führt zum Bereitstellen und beginnt nichts.
+- **Lebenslauf** (`modell/lebenslauf.js`): begonnen, nach 24 Stunden ohne Handlung und laufenden Timer liegen geblieben (nicht mehr in der
+  Kapsel, beim Bereitstellen fortsetzbar), nach 7 Tagen verworfen. `ordneKochstand` räumt beim Start und beim Zurückkehren auf und bringt
+  Stände früherer Fassungen in diese Form. Den Zustand samt „läuft" und „ruht" nennt `vorgangsZustand` (`laufend.js`).
+- **Wartender Teil:** „Fertig" hakt nur getane Teile ab. Läuft am Ende eines Teils noch eine Wartezeit, bleibt er offen und sein Timer läuft mit
+  `vorgang: null` weiter (`wartenderTeil`). Er ist nie vorgewählt oder überfällig und öffnet nie den Kochmodus; „Erledigt" beendet ihn
+  (`abschluss.js`, dort auch „Verwerfen" und der Haken im Plan). Format 2 bleibt: Fassung 8dd1794 liest `null`, `lebenslauf.test.mjs` prüft es.
 - `modell/kochfolge.js` legt die Schritte aller gewählten Teile in eine Folge (Konzept `konzept-kochfolge.md`). `kochBild(r, teile, jetzt)`
   beschreibt den ganzen Bildschirm: Karte oder Pause, Hauptknopf, Nebenaktionen, Timer, Balken, Ablauf. Die Ansichten zeigen es nur an;
   Texte und Knopfarten kommen aus dem Modell. Eine neue Knopfart: im Modell `{ art, text }`, in `ansichten/kochen.js` die Funktion dazu.
 - Ansehen (Balken, Ablauf, Zurück) ändert nur die Anzeige; erledigt wird allein über den Hauptknopf und „Diesen jetzt machen".
 - Regel 5 (nichts beginnen, in das eine Wartezeit hineinliefe) entfällt nur für die Wartezeit, in die das Rezept den Schritt legt (`waehrend`).
-- Beginnt ein Teil neu, während aus dem vorigen Kochgang noch ein Timer läuft, bleibt dieser sichtbar, zählt aber für kein
-  Kochen: Er nennt einen Vorgang, den es nicht mehr gibt. Er endet, wenn derselbe Schritt neu startet oder er quittiert und der Kochmodus verlassen ist (`raeumeQuittierte`).
+- Ein loser Timer (`istLose`) zählt für kein Kochen. Er endet mit „Erledigt", wenn derselbe Schritt neu startet oder, gehört er zu keinem
+  wartenden Teil, wenn er quittiert und der Kochmodus verlassen ist (`raeumeQuittierte`).
 - Wo außerhalb der Karte eine Stelle genannt wird („Weiterkochen", „Wieder zu …"), kommt sie aus `stelleText`, nie aus der Zahl der erledigten Schritte.
 - Ändert sich `kennung`, sperrt `teile/tippsperre.js` Knöpfe 1 s lang, damit kein Doppeltipp die nächste Karte trifft (`tippsperre` am Kochmodus,
   `aria-disabled`). Nach „Rest lesen" gilt die Sperre nur für „Weiter" und Knöpfe mit `data-erst-lesen` (`neueSperre` in `modell/gesehen.js`).
@@ -183,7 +192,8 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - `teile/kochtelefon.js` (Telefon), `kochtafel.js` und `kochablage.js` (Tablet), `kochteile.js` (Gemeinsames),
   `kochblatt.js` (Blatt „Zutaten | Ablauf" und „Alle Timer", alle Geräte).
 - Bereitstellen: `teileZurWahl` (`modell/bereit.js`) schlägt vor, was heute dran ist und wofür alles Gebrauchte (`braucht`) da ist.
-  Ein begonnenes Kochen des Gerichts geht vor (`kochAuswahl`): seine Teile sind vorgewählt, „Los geht's" führt an die Stelle zurück.
+  Ein begonnenes Kochen des Gerichts geht vor (`kochAuswahl`): seine begonnenen Teile sind fest gewählt, und der Knopf
+  heißt „Weiterkochen" oder „Dazunehmen und weiterkochen" (`losText`).
   Die Auswahl ist flüchtig; erst „Los geht's" legt den Kochvorgang für diese Teile an.
 
 ## Kochkarte am Telefon

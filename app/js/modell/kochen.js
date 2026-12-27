@@ -1,15 +1,17 @@
 // Was gekocht wird, die Schritte dazu, Beginn und Rückweg eines Kochvorgangs. Die Reihenfolge bestimmt kochfolge.js, dort
 // stehen auch die Felder des Vorgangs.
 import { heute, isoTag, tagPlus, tagKurz, wochentag } from '../helfer.js';
-import { adresse, istKochablauf } from '../adressen.js';
+import { adresse, istKochablauf, lies } from '../adressen.js';
 import { z, speichern } from './stand.js';
 import { erledigt, faktor } from './rezepte.js';
-import { teilKey, schrittKey, vorgang, vorgaengeVon, vorgangFuer, neueKennung, leererVorgang, istBegonnen } from './vorgang.js';
-import { raeumeVorgaenger } from './timer.js';
+import { teilKey, schrittKey, vorgang, vorgaengeVon, vorgangFuer, neueKennung, leererVorgang, setzeTeile } from './vorgang.js';
+import { aktiverVorgang, begonneneTeile, hatBegonnen, liegtGeblieben, wartet, wartenderTeil } from './lebenslauf.js';
+import { raeumeVorgaenger, abgelaufen } from './timer.js';
 import { satzUmgerechnet } from './schrittzutaten.js';
 import { geplant, terminFuer, tagVon, termin } from './plan.js';
 
-const offene = (r) => geplant(r).filter((b) => !erledigt(r, b));
+/** Was noch zu tun ist. Ein wartender Teil gehört nicht dazu: Seine Schritte sind getan. */
+const offene = (r) => geplant(r).filter((b) => !erledigt(r, b) && !wartet(r, b));
 /** Die Bausteine einer Liste („jus,teig", so in Adressen) in der Reihenfolge des Rezepts. */
 const ausListe = (r, liste) => {
   const ids = new Set(liste.split(','));
@@ -42,25 +44,18 @@ function naechsterTag(r) {
 }
 
 /**
- * Die Teile des zuletzt begonnenen Kochens dieses Gerichts, das noch Offenes hat, sonst null. Es gilt, was der Koch
- * gewählt hat, auch wenn der Plan für heute anderes vorsieht: Sonst ginge die Stelle verloren.
- */
-function begonnen(r) {
-  const letztes = vorgaengeVon(r).find(({ s, bausteine }) => istBegonnen(s) && !s.nurTimer && bausteine.some((b) => !erledigt(r, b)));
-  return letztes ? letztes.bausteine : null;
-}
-
-/**
- * Was gekocht wird: die genannte Liste (auch Abgehaktes), sonst das begonnene Kochen oder das heute Fällige.
- * `ausgesucht`: Die Teile hat der Koch selbst bestimmt (genannt oder schon begonnen), nicht der Plan.
+ * Was gekocht wird: das begonnene Kochen samt den genannten Teilen (auch Abgehaktem), sonst die genannten oder das heute
+ * Fällige. Beim begonnenen gilt, was der Koch gewählt hat, auch wenn der Plan für heute anderes vorsieht. Ein wartender Teil
+ * gehört nie dazu. `ausgesucht`: Die Teile hat der Koch selbst bestimmt, nicht der Plan. `liste`: die genannten Teile.
  */
 export function kochAuswahl(r, liste) {
   const genannt = liste ? ausListe(r, liste) : [];
-  if (genannt.length) return { bausteine: genannt, genannt: true, ausgesucht: true, naechster: null };
-  const faellig = faelligHeute(r);
-  const laufend = begonnen(r);
-  const bausteine = laufend || faellig;
-  return { bausteine, genannt: false, ausgesucht: !!laufend, naechster: bausteine.length ? null : naechsterTag(r) };
+  const laufend = aktiverVorgang(r)?.bausteine || [];
+  const ausgesucht = genannt.length + laufend.length > 0;
+  const gewollt = ausgesucht ? r.bausteine.filter((b) => laufend.includes(b) || (genannt.includes(b) && !wartenderTeil(r, b))) : faelligHeute(r);
+  return {
+    bausteine: gewollt, genannt: genannt.length > 0, liste: genannt, ausgesucht, naechster: gewollt.length || genannt.length ? null : naechsterTag(r)
+  };
 }
 
 /**
@@ -79,15 +74,45 @@ export function kochSchritte(r, bausteine) {
 /** Der Satz eines Schritts mit den Mengen für die eingestellten Portionen (fette Stellen in **…**). */
 export const schrittText = (r, schritt) => satzUmgerechnet(schritt.text, schritt.b, faktor(r), r.portionen);
 
-/** Der Vorgang für diese Teile; gibt es noch keinen, beginnt einer. Liefert die Kennung. */
+/**
+ * Der Vorgang für diese Teile; liefert die Kennung. Wird das Gericht schon gekocht, kommen sie dort dazu: Jedes Gericht hat
+ * höchstens einen. Sonst beginnt einer, und was von diesem Gericht nur geöffnet oder ganz abgehakt war, entfällt.
+ */
 export function oeffneVorgang(r, bausteine, jetzt = Date.now()) {
   const da = vorgangFuer(r, bausteine);
   if (da) return da;
+  const aktiv = aktiverVorgang(r);
+  if (aktiv) {
+    setzeTeile(aktiv.id, r, [...aktiv.bausteine, ...bausteine]);
+    speichern();
+    return aktiv.id;
+  }
   raeumeVorgaenger(r, bausteine, jetzt);
+  for (const { id } of vorgaengeVon(r)) delete z.kochen[id];
   const id = neueKennung(r.id, jetzt);
   z.kochen[id] = leererVorgang(r, bausteine, jetzt);
   speichern();
   return id;
+}
+
+/**
+ * „Los geht's", „Weiterkochen" und „Dazunehmen und weiterkochen": genau diese Teile kochen. Begonnenes bleibt immer im
+ * Vorgang, nicht Begonnenes lässt sich so auch herausnehmen. Liefert die Kennung.
+ */
+export function kocheTeile(r, bausteine, jetzt = Date.now()) {
+  const aktiv = aktiverVorgang(r);
+  if (!aktiv) return oeffneVorgang(r, bausteine, jetzt);
+  const begonnen = begonneneTeile(aktiv.id);
+  setzeTeile(aktiv.id, r, r.bausteine.filter((b) => begonnen.has(teilKey(r, b)) || bausteine.includes(b)));
+  speichern();
+  return aktiv.id;
+}
+
+/** Wohin „Fertig" führt: zur Herkunft; war das die Seite eines Teils, der nicht gekocht wurde, zu `gericht`. */
+export function zielNachFertig(r, bausteine, von, gericht) {
+  const { seite, rid, rest } = lies(von);
+  const fremderTeil = seite === 'rezept' && rid === r.id && rest && !bausteine.some((b) => b.id === rest);
+  return fremderTeil ? gericht : von;
 }
 
 /** Den Startort festhalten: Kreuz und „Fertig" führen dorthin zurück. Kochseiten selbst sind kein Startort. */
@@ -114,17 +139,18 @@ export function zurGemerktenStelle(r, bausteine) {
 }
 
 /**
- * Das zuletzt geblätterte, noch nicht beendete Kochen ({ id, r, bausteine, i }), sonst null. Beendet ist es nach „Fertig"
- * (Vorgang weg) oder wenn alle Teile abgehakt sind; auf Schritt 1 ist noch nichts begonnen.
+ * Das zuletzt benutzte, noch nicht beendete Kochen ({ id, r, bausteine, i }), sonst null. Beendet ist es nach „Fertig"
+ * (Vorgang weg) oder wenn alle Teile abgehakt sind; auf Schritt 1 ist noch nichts begonnen, und liegen Gebliebenes zählt nicht.
  */
-export function laufendesKochen() {
+export function laufendesKochen(jetzt = Date.now()) {
   let beste = null;
   for (const [id, s] of Object.entries(z.kochen)) {
-    if (!s.um || !istBegonnen(s) || (beste && s.um < beste.um)) continue;
+    const um = s.um ?? s.begonnen ?? 0;
+    if (s.nurTimer || !hatBegonnen(id) || liegtGeblieben(id, jetzt) || (beste && um < beste.um)) continue;
     const v = vorgang(id);
     if (!v || v.bausteine.every((b) => erledigt(v.r, b))) continue;
     const schritte = kochSchritte(v.r, v.bausteine).length;
-    if (schritte) beste = { ...v, i: Math.min(s.fertig.length, schritte - 1), um: s.um };
+    if (schritte) beste = { ...v, i: Math.min(s.fertig.length, schritte - 1), um };
   }
   return beste;
 }
@@ -137,6 +163,12 @@ export function gegenText(um, jetzt = Date.now()) {
   if (tag === jetztTag) return uhr;
   if (tag === tagPlus(jetztTag, 1)) return `morgen ${uhr}`;
   return `${tag < tagPlus(jetztTag, 7) ? `${wochentag(tag)}.` : tagKurz(tag)} ${uhr}`;
+}
+
+/** Ein wartender Teil (`wartenderTeil`) in Worten: { text: „wartet · fertig gegen 18:40", um }; `um`: abgelaufen. */
+export function wartetAngabe({ timer, fertig }, jetzt = Date.now()) {
+  if (abgelaufen(timer, jetzt)) return { text: 'abgelaufen', um: true };
+  return { text: `${fertig ? 'wartet · fertig' : 'Timer läuft bis'} ${gegenText(timer.ende, jetzt)}`, um: false };
 }
 
 /**

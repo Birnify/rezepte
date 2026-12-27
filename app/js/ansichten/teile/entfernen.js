@@ -1,5 +1,5 @@
 // Gericht aus dem Plan nehmen, mit „Rückgängig".
-import { ausDemPlan, zurueckInDenPlan } from '../../modell/plan.js';
+import { ausDemPlan } from '../../modell/plan.js';
 import { lesung } from '../../kern/einstieg.js';
 import { mitRueckgaengig } from '../../ui/hinweis.js';
 
@@ -15,9 +15,10 @@ function anbieten(text) {
 
 function zurueckholen() {
   const weg = stapel.pop();
-  if (!weg) return;
-  zurueckInDenPlan(weg);
+  if (!weg) return true;
+  if (!weg.rueckgaengig()) { stapel.length = 0; return false; }
   if (stapel.length) anbieten(`Zurückgeholt · noch ${stapel.length} entfernt`);
+  return true;
 }
 
 export function entfernen(rid) {

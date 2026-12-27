@@ -1,8 +1,8 @@
-// Kochvorgänge im gespeicherten Stand finden, anlegen und verwerfen. Was darin geschieht, steht in kochfolge.js.
+// Kochvorgänge im gespeicherten Stand finden, anlegen und ihre Teile ändern. Wann einer läuft, ruht oder verfällt, steht in lebenslauf.js. Was darin geschieht, steht in kochfolge.js.
 //
 // Die Kennung („huhn~mjk3x1") ist einmalig und sagt nichts über die gekochten Teile; vor dem ~ steht das Gericht, damit
 // eine Adresse auch dann noch zu ihm führt, wenn der Vorgang beendet ist.
-import { z, speichern } from './stand.js';
+import { z } from './stand.js';
 import { rezept } from './rezepte.js';
 
 export const teilKey = (r, b) => `${r.id}/${b.id}`;
@@ -60,14 +60,24 @@ export const leererVorgang = (r, bausteine, jetzt = Date.now()) => ({
 /** Ist ein Schritt getan? Nur geöffnet zählt nicht. */
 export const istBegonnen = (s) => s.fertig?.length > 0;
 
-/** Ein begonnenes Kochen wegwerfen. Liefert, wie man es zurückholt, oder null. */
-export function verwerfeKochen(id) {
-  const stand = z.kochen[id];
-  if (!stand) return null;
-  delete z.kochen[id];
-  speichern();
-  return () => {
-    z.kochen[id] = stand;
-    speichern();
-  };
+const teilVon = (key) => key.slice(0, key.lastIndexOf('/'));
+
+/**
+ * Ein Vorgang bekommt andere Teile: Neue kommen dazu, fehlende verlassen ihn samt ihren Schritten. Die Karte bleibt, wenn es
+ * sie noch gibt; aus der Pause geht es mit einem neuen Teil weiter. Speichert nicht.
+ */
+export function setzeTeile(id, r, bausteine) {
+  const s = z.kochen[id];
+  const gewaehlt = r.bausteine.filter((b) => bausteine.includes(b));
+  const teile = gewaehlt.map((b) => teilKey(r, b));
+  if (teile.length === s.teile.length && teile.every((t) => s.teile.includes(t))) return;
+  const dazu = teile.some((t) => !s.teile.includes(t));
+  const da = (karte) => (karte === 'pause' ? !dazu : teile.includes(teilVon(karte)));
+  s.teile = teile;
+  s.fertig = s.fertig.filter(da);
+  s.bekannt = schrittKeys(r, gewaehlt);
+  if (s.verlauf) s.verlauf = s.verlauf.filter(da);
+  for (const feld of ['vorher', 'unterbrochen']) if (s[feld] && !teile.includes(s[feld])) delete s[feld];
+  for (const feld of ['ansicht', 'platz', 'ruecknahme', 'ausPause']) delete s[feld];
+  if (s.jetzt != null && !da(s.jetzt)) delete s.jetzt; // die Kochfolge bestimmt die nächste Karte
 }

@@ -58,7 +58,7 @@ export function untereLeiste({ aktionen = [], reiter }) {
   return reihe + orte;
 }
 
-/** Schmale Kapsel zum laufenden Kochen; das Kreuz verwirft es. */
-export const weiterKapsel = ({ titel, stelle, href, key }) => `<div class="weiterkapsel">`
+/** Schmale Kapsel zum laufenden Kochen; das Kreuz verwirft es samt seinen Timern (`timer`: wie viele). */
+export const weiterKapsel = ({ titel, stelle, href, key, timer }) => `<div class="weiterkapsel">`
   + `<a href="${esc(href)}" aria-label="Weiterkochen: ${esc(titel)}, ${esc(stelle)}"><span class="weiter-wort">Weiterkochen ·</span><span class="weiter-titel">${esc(titel)}</span><span>· ${esc(stelle)}</span></a>`
-  + `<button type="button" data-aktion="weiterWeg" data-key="${esc(key)}" aria-label="Weiterkochen verwerfen">${kreuz}</button></div>`;
+  + `<button type="button" data-aktion="verwerfen" data-key="${esc(key)}" aria-label="Weiterkochen verwerfen${timer ? `, beendet ${timer} Timer` : ''}">${kreuz}</button></div>`;

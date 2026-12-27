@@ -1,52 +1,112 @@
-// „Fertig" am Ende des Kochens.
-import { anzahl } from '../helfer.js';
+// Wie ein Kochvorgang, ein wartender Teil und ein Timer enden: „Fertig", „Erledigt", „Verwerfen" und der Haken im Plan.
+// Jede Handlung liefert { text, rueckgaengig, … }: die Meldung (null: nichts zu sagen) und den Rückweg (`mitRuecknahme`).
+import { anzahl, dauer } from '../helfer.js';
 import { z, speichern } from './stand.js';
-import { erledigt, hakeAb } from './rezepte.js';
-import { planEintrag, geplant, ausDemPlan, zurueckInDenPlan } from './plan.js';
+import { baustein, erledigt, hakeAb } from './rezepte.js';
+import { planEintrag, geplant, ausDemPlan } from './plan.js';
 import { vorgangFuer, vorgaengeVon } from './vorgang.js';
-import { beendeGekochteTimer } from './timer.js';
+import { timerVon, wartenderTeil } from './lebenslauf.js';
+import { mitRuecknahme } from './ruecknahme.js';
+import { abschlussStand, LAENGER } from './kochfolge.js';
+import { timerOrt, abgelaufen, stelleStill, verlaengereTimer } from './timer.js';
+
+const beende = (timer) => { z.timer = z.timer.filter((t) => !timer.includes(t)); };
+
+/** Ist alles erledigt, verlässt das Gericht den Plan, und es bleibt kein Kochvorgang von ihm übrig. */
+function verlassePlanWennErledigt(r) {
+  const teile = planEintrag(r) ? geplant(r) : [];
+  if (!teile.length || !teile.every((b) => erledigt(r, b))) return false;
+  for (const { id } of vorgaengeVon(r)) delete z.kochen[id];
+  ausDemPlan(r.id);
+  return true;
+}
+
+function abschlussText({ neu, wartend, ausDemPlan: weg }, jetzt) {
+  if (weg) return 'Gekocht · aus dem Plan genommen';
+  const saetze = [];
+  if (neu.length) saetze.push(`${neu.length === 1 ? neu[0].name : anzahl(neu.length, 'Teil', 'Teile')} erledigt`);
+  if (wartend.length > 1) saetze.push(`${wartend.length} Teile warten noch`);
+  for (const { b, ende } of wartend.length === 1 ? wartend : []) {
+    saetze.push(ende > jetzt ? `${b.name} wartet noch ${dauer(Math.ceil((ende - jetzt) / 60000))}` : `${b.name} abgelaufen`);
+  }
+  return saetze.join(' · ') || null;
+}
 
 /**
- * Kochstand und Bereitstellen leeren, erledigte Timer beenden und, wenn das Gericht im Plan ist, die gekochten Bausteine abhaken.
- * Ist damit alles erledigt, verlässt das Gericht den Plan. Liefert die Zahl der neu abgehakten, ob es den Plan
- * verlassen hat und wie man alles zurücknimmt.
+ * „Fertig": Der Vorgang endet, das Bereitstellen wird geleert. Teile, deren Schritte getan sind, werden abgehakt, wenn das
+ * Gericht im Plan ist, und ihre Timer enden. Läuft am Ende eines Teils noch eine Wartezeit, wird er ein wartender Teil: Er
+ * bleibt offen, sein Timer läuft ohne Vorgang weiter. Liefert dazu `anzahl` (neu abgehakt) und `ausDemPlan`.
  */
 export function fertigGekocht(r, bausteine, jetzt = Date.now()) {
   const id = vorgangFuer(r, bausteine);
-  const beendet = id ? { [id]: z.kochen[id] } : {};
-  delete z.kochen[id];
-  const timerZurueck = beendeGekochteTimer(r, bausteine, id, jetzt);
-  const bereit = z.bereit[r.id];
-  delete z.bereit[r.id];
-  const imPlan = !!planEintrag(r);
-  const neu = imPlan ? bausteine.filter((b) => !erledigt(r, b)) : [];
-  neu.forEach((b) => hakeAb(r, b.id, true));
-  const teile = imPlan ? geplant(r) : [];
-  let weg = null;
-  if (teile.length && teile.every((b) => erledigt(r, b))) {
-    for (const v of vorgaengeVon(r)) {
-      beendet[v.id] = v.s;
-      delete z.kochen[v.id];
-    }
-    weg = ausDemPlan(r.id);
-  }
-  speichern();
-  return {
-    anzahl: neu.length,
-    ausDemPlan: !!weg,
-    rueckgaengig() {
-      if (weg) zurueckInDenPlan(weg);
-      Object.assign(z.kochen, beendet);
-      neu.forEach((b) => hakeAb(r, b.id, false));
-      timerZurueck();
-      if (bereit) z.bereit[r.id] = bereit;
-      speichern();
-    }
-  };
+  const stand = abschlussStand(r, bausteine, jetzt);
+  const { ergebnis, rueckgaengig } = mitRuecknahme(() => {
+    const eigene = id ? timerVon(id) : [];
+    // Der Timer eines Teils, den es im Rezept nicht mehr gibt, läuft unter dem Namen des Gerichts weiter.
+    const bleiben = eigene.filter((t) => stand.wartend.some((w) => w.timer.includes(t.id)) || (!timerOrt(t).b && !abgelaufen(t, jetzt)));
+    beende(eigene.filter((t) => !bleiben.includes(t)));
+    bleiben.forEach((t) => { t.vorgang = null; });
+    if (id) delete z.kochen[id];
+    delete z.bereit[r.id];
+    const neu = planEintrag(r) ? stand.fertig.filter((b) => !erledigt(r, b)) : [];
+    neu.forEach((b) => hakeAb(r, b.id, true));
+    const weg = verlassePlanWennErledigt(r);
+    speichern();
+    return { neu, ausDemPlan: weg };
+  });
+  const wartend = stand.wartend.map(({ b }) => ({ b, ende: wartenderTeil(r, b)?.timer.ende ?? 0 }));
+  return { anzahl: ergebnis.neu.length, ausDemPlan: ergebnis.ausDemPlan, text: abschlussText({ ...ergebnis, wartend }, jetzt), rueckgaengig };
 }
 
-/** Die Meldung zum Abschluss; null, wenn sich am Plan nichts geändert hat. */
-export function abschlussText({ anzahl: teile, ausDemPlan: weg }) {
-  if (weg) return 'Gekocht · aus dem Plan genommen';
-  return teile ? `${anzahl(teile, 'Teil', 'Teile')} erledigt` : null;
+const WOHIN = { Kühlschrank: 'in den Kühlschrank', Tiefkühler: 'in den Tiefkühler', Zimmertemperatur: 'bei Zimmertemperatur aufbewahren' };
+
+/**
+ * „Erledigt" am wartenden Teil: Sein Timer endet, und im Plan ist der Teil abgehakt. Ist der Timer mitten im Teil übrig
+ * geblieben (aus einer früheren Fassung), endet nur er. null, wenn der Teil nicht mehr wartet.
+ */
+export function erledigeWartenden(r, b) {
+  const w = wartenderTeil(r, b);
+  if (!w) return null;
+  const { ergebnis: weg, rueckgaengig } = mitRuecknahme(() => {
+    beende(w.alle);
+    if (w.fertig && planEintrag(r)) hakeAb(r, b.id, true);
+    const verlassen = w.fertig && verlassePlanWennErledigt(r);
+    speichern();
+    return verlassen;
+  });
+  const wohin = weg ? 'aus dem Plan genommen' : WOHIN[b.vorab?.lagerung];
+  const text = w.fertig ? [`${b.name} erledigt`, wohin].filter(Boolean).join(' · ') : `Timer ${b.name} beendet`;
+  return { text, ausDemPlan: weg, rueckgaengig };
+}
+
+/** „Noch nicht fertig · 5 Min. länger" am wartenden Teil: Er wartet ab jetzt weiter und läutet dann wieder. */
+export function verlaengereWartenden(r, b, jetzt = Date.now()) {
+  const w = wartenderTeil(r, b);
+  if (!w) return;
+  w.alle.filter((t) => t !== w.timer && abgelaufen(t, jetzt)).forEach((t) => stelleStill(t.id));
+  verlaengereTimer(w.timer.id, LAENGER, jetzt);
+}
+
+/** Der Haken an einem Teil im Plan. Ein erledigter Teil hat keinen Timer mehr; nur dann gibt es etwas zu sagen. */
+export function setzeHaken(r, bid, an) {
+  const { ergebnis: beendet, rueckgaengig } = mitRuecknahme(() => {
+    const timer = an ? z.timer.filter((t) => timerOrt(t).b === baustein(r, bid)) : [];
+    beende(timer);
+    hakeAb(r, bid, an);
+    return timer.length > 0;
+  });
+  return { text: beendet ? `Timer ${baustein(r, bid).name} beendet` : null, rueckgaengig };
+}
+
+/** Den Vorgang samt seinen Timern wegwerfen; null, wenn es ihn nicht gibt. */
+export function verwirf(id) {
+  if (!z.kochen[id]) return null;
+  const { ergebnis: n, rueckgaengig } = mitRuecknahme(() => {
+    const timer = timerVon(id);
+    beende(timer);
+    delete z.kochen[id];
+    speichern();
+    return timer.length;
+  });
+  return { text: n ? `Verworfen · ${n} Timer beendet` : 'Verworfen', rueckgaengig };
 }

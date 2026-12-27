@@ -1,17 +1,16 @@
 // Wann die App auf eine neue Fassung wechseln darf und wann sie nach einer fragt.
 import { z } from './stand.js';
 import { istBegonnen } from './vorgang.js';
+import { liegtGeblieben } from './lebenslauf.js';
 import { abgelaufen, klingelt } from './timer.js';
 
 const STUNDE = 3600000;
 /** So lange muss die App verdeckt gewesen sein, damit sie beim Fortsetzen wechselt. */
 const VERDECKT = STUNDE / 2;
-/** Danach gilt ein Kochvorgang ohne Timer als liegen geblieben und hält keine neue Fassung mehr auf. */
-const LIEGEN_GEBLIEBEN = 24 * STUNDE;
 
-/** Was auf diesem Gerät gerade läuft; braucht keine Rezeptdaten und gilt deshalb schon vor dem Laden. */
+/** Was auf diesem Gerät gerade läuft (liegen Gebliebenes hält keine neue Fassung auf); braucht keine Rezeptdaten und gilt deshalb schon vor dem Laden. */
 export const kochLage = (jetzt = Date.now()) => ({
-  kochvorgang: Object.values(z.kochen).some((s) => istBegonnen(s) && jetzt - (s.um ?? -Infinity) < LIEGEN_GEBLIEBEN),
+  kochvorgang: Object.entries(z.kochen).some(([id, s]) => istBegonnen(s) && !liegtGeblieben(id, jetzt)),
   timer: z.timer.some((t) => !abgelaufen(t, jetzt)) || klingelt(jetzt)
 });
 

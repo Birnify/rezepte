@@ -183,7 +183,7 @@ test('Rezept geändert, der Warteschritt fehlt: Sein Timer läuft unter dem Name
   const [timer] = t.timerListe();
   assert.equal(t.timerTeil(timer).name, 'Soße');
   assert.equal(bild(['a', 'b']).kapseln[0].name, 'Soße');
-  assert.equal(f.zeigeTimer(timer.id, null, T), v.vorgangFuer(r, r.bausteine));
+  assert.deepEqual(f.zeigeTimer(timer.id, null, T), { vorgang: v.vorgangFuer(r, r.bausteine) });
   // Abgelaufen führt er zum Teil; mit dessen nächstem Schritt endet er.
   const spaeter = T + 21 * MIN;
   f.zeigeTimer(timer.id, null, spaeter);
