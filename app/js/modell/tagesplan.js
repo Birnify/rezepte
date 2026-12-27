@@ -1,6 +1,6 @@
 // Was an welchem Tag zu tun ist: Posten, Tagesliste, nächste Schritte und mögliche Tage.
 import { heute, tagMinus, tagPlus, tagKurz, uhrMinus } from '../helfer.js';
-import { rezept, erledigt, arbeitVon } from './rezepte.js';
+import { rezept, erledigt, arbeitVon, portionen } from './rezepte.js';
 import { wartet } from './lebenslauf.js';
 import { planListe, nachDatum, terminFuer, geplant, tagVon, vorschlagTag, moeglicheTage } from './plan.js';
 
@@ -39,13 +39,14 @@ export function tagArt(iso, alle, eintraege) {
   return alle.some((p) => p.tag === iso && zuTun(p)) ? 'vorab' : null;
 }
 
-/** Der Plan gegliedert: Gerichte mit Termin je Tag (mit erster Uhrzeit) und die ohne Termin. */
+/** Der Plan gegliedert: Gerichte mit Termin je Tag (mit erster Uhrzeit; `zahl`: Portionen, wenn alle gleich viele haben) und die ohne Termin. */
 export function planGliederung() {
   const liste = planListe();
   const datiert = liste.filter((e) => e.datum).sort(nachDatum);
   const tage = [...new Set(datiert.map((e) => e.datum))].map((datum) => {
     const gerichte = datiert.filter((e) => e.datum === datum);
-    return { datum, zeit: gerichte[0].zeit, gerichte };
+    const zahlen = new Set(gerichte.map((e) => portionen(rezept(e.rezept))));
+    return { datum, zeit: gerichte[0].zeit, zahl: zahlen.size === 1 ? [...zahlen][0] : null, gerichte };
   });
   return { liste, datiert, tage, offen: liste.filter((e) => !e.datum) };
 }

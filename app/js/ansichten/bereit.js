@@ -2,7 +2,7 @@
 import { woher, ersetze, verlasse } from '../kern/router.js';
 import { adresse } from '../adressen.js';
 import { esc, fett, kurz, dauer, tagKurz, tagPlus, heute } from '../helfer.js';
-import { rezept, baustein, faktor, arbeitVon } from '../modell/rezepte.js';
+import { rezept, baustein, faktor, arbeitVon, portionenHinweis } from '../modell/rezepte.js';
 import { kochAuswahl, kocheTeile, merkeStartort, wartetAufAngabe } from '../modell/kochen.js';
 import { vorgang } from '../modell/vorgang.js';
 import { folgeDauer, LAENGER } from '../modell/kochfolge.js';
@@ -12,7 +12,7 @@ import { abgelaufen } from '../modell/timer.js';
 import { zutatAngabe } from '../modell/beugung.js';
 import { nachsehZeilen } from '../modell/schrittangaben.js';
 import {
-  bereitHaken, setzeBereit, bereitStand, bereitZaehler, fuerWann, teileZurWahl, geraeteFuer, geraetSchluessel, portionenHinweis, groessereMenge, schonErledigt, losText
+  bereitHaken, setzeBereit, bereitStand, bereitZaehler, fuerWann, teileZurWahl, geraeteFuer, geraetSchluessel, groessereMenge, schonErledigt, losText
 } from '../modell/bereit.js';
 import { punkt, hakenZeile, teilHakenZeile, warteZeile, timerUnter, restHtml } from '../ui/bausteine.js';
 import { warnung } from '../ui/icons.js';

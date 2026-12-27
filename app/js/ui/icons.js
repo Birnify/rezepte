@@ -46,4 +46,6 @@ export const liste = svg(18, 15, '0 0 22 18', '<path d="M7 3h13M7 9h13M7 15h13M2
 export const uhr = svg(20, 20, '0 0 22 22', '<circle cx="11" cy="12" r="8"/><path d="M11 8v4l3 2M8 1.5h6"/>', 2.2);
 export const teilenSymbol = svg(18, 20, '0 0 20 22', '<path d="M10 14V2M5.5 6L10 1.5 14.5 6M4 10H3a1 1 0 00-1 1v8a1 1 0 001 1h14a1 1 0 001-1v-8a1 1 0 00-1-1h-1"/>', 2);
 export const tonAn = svg(22, 22, '0 0 24 24', '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>', 1.8);
+export const stern = '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.8l2.6 5.2 5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>'; // Farben: app.css
+export const stift = svg(22, 22, '0 0 24 24', '<path d="M5 19l1-4L16.5 4.5l3 3L9 18z"/>', 1.8);
 export const haken = svg(16, 12, '0 0 18 14', '<path d="M2 7l5 5L16 2"/>', 2.6, '#FFFFFF');

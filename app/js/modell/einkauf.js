@@ -74,8 +74,31 @@ function nimm(zeilen, zutat, woher, f) {
   else if (teil.menge != null && menge != null) teil.menge = runde(teil.menge + menge);
 }
 
+/**
+ * Alle Zutaten des Gerichts über alle Teile, in der Reihenfolge des Rezepts: gleiche zusammengezählt, auch Vorrat und Erledigtes.
+ * `vorbereitung` nur, wo es eine einzige gibt; sonst nennt `herkunftText` die Teile.
+ */
+export function alleZutaten(r) {
+  const zeilen = new Map();
+  for (const b of r.bausteine) for (const zutat of b.zutaten) nimm(zeilen, zutat, b.name, faktor(r));
+  const liste = [...zeilen.values()].map(beugeZeile);
+  for (const b of r.bausteine) {
+    for (const zutat of b.zutaten) {
+      const zeile = zeilen.get(postenVon(zutat.name, grundMenge(zutat, 1).einheit));
+      if (zeile.teile.length === 1) zeile.vorbereitung ??= zutat.vorbereitung;
+    }
+  }
+  return liste;
+}
+
 /** Ein wartender Teil im Plan ist gekocht: Seine Zutaten sind verbraucht. */
 const schonGemacht = (r, b) => erledigt(r, b) || (z.plan.some((e) => e.rezept === r.id) && wartet(r, b));
+
+function beugeZeile(zeile) {
+  for (const x of [zeile, ...zeile.teile]) x.einheit = gebeugt(x.menge, x.einheit);
+  zeile.name = beugeName(zeile.name, zeile.menge, zeile.einheit);
+  return zeile;
+}
 
 /** Einkaufszeilen für ein oder mehrere Rezepte: gleiche Zutaten zusammengefasst, gemachte Bausteine ausgenommen. */
 export function einkaufsListe(rezepte) {
@@ -93,11 +116,7 @@ export function einkaufsListe(rezepte) {
       for (const zutat of b.zutaten) nimm(istVorrat(zutat) ? vorrat : kaufen, zutat, woher, f);
     }
   }
-  const beuge = (x) => { x.einheit = gebeugt(x.menge, x.einheit); };
-  for (const zeile of [...kaufen.values(), ...vorrat.values()]) {
-    [zeile, ...zeile.teile].forEach(beuge);
-    zeile.name = beugeName(zeile.name, zeile.menge, zeile.einheit);
-  }
+  [...kaufen.values(), ...vorrat.values()].forEach(beugeZeile);
   return { kaufen: [...kaufen.values()], vorrat: [...vorrat.values()] };
 }
 

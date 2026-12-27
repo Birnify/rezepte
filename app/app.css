@@ -134,9 +134,34 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .umschalter { display: flex; background: var(--flaeche); border-radius: var(--radius); padding: 4px; }
 .umschalter button { flex: 1; min-height: 44px; border-radius: 16px; }
 .umschalter button[aria-pressed="true"] { font-weight: 600; background: #FFFFFF; }
-.portionen { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 6px 0 16px; }
-.portionen b { flex: 1; }
-.portionen .rund:disabled { opacity: .35; }
+.portionen { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 8px 4px 16px; }
+.portionen b { min-width: 32px; font-size: 20px; text-align: center; }
+.portionen .rund[aria-disabled="true"] { background: #E6E6E6; color: #5C5C5C; }
+.zeile + .portionen { border-top: 1px solid var(--linie); }
+.portionenkarte .aufklappen { min-height: 52px; }
+.portionenkarte .aufklappen small, .portionenzeile small { flex: none; }
+/* „Von mir": Sterne, zuletzt gekocht, eigene Notiz */
+.vonmir { padding: 0 4px; }
+.sternzeile { min-height: 60px; padding: 8px; display: flex; align-items: center; justify-content: space-between; }
+.sterne { display: flex; }
+.stern { position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.stern input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.stern svg { fill: none; stroke: #8A8A85; }
+.stern.voll svg { fill: var(--schrift); stroke: var(--schrift); }
+.stern:has(:focus-visible) { outline: 2px solid var(--schrift); outline-offset: -2px; border-radius: 12px; }
+.gekochtzeile { justify-content: space-between; flex-wrap: wrap; gap: 0 14px; }
+.sternzeile + * { border-top: 1px solid var(--linie); }
+.gekochtzeile + .notizfeld { border-top: 1px solid var(--linie); }
+.notizzeile { width: 100%; min-height: 64px; padding-top: 10px; padding-bottom: 10px; text-align: left; }
+.notizzeile svg { flex: none; }
+.notiztext { white-space: pre-line; overflow-wrap: anywhere; }
+.notizzeile:focus-visible, .portionenzeile:focus-visible, .portionenkarte .aufklappen:focus-visible { outline-offset: -4px; }
+.notizfeld { padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.notizfeld textarea { width: 100%; padding: 10px 12px; border: 2px solid #8A8A85; border-radius: 16px; background: #FFFFFF; font: inherit; color: var(--schrift); resize: none; }
+.notizfeld textarea:focus { border-color: var(--schrift); outline: 0; }
+.notizfeld div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.notizfeld small { color: var(--neben); }
+.notizfeld .umriss { flex: none; padding: 6px 20px; }
 .ansatzsatz { padding: 0 16px 12px; font-size: 14px; line-height: 1.35; color: var(--neben); }
 .schritt { align-items: baseline; padding-top: 12px; padding-bottom: 12px; hyphens: auto; -webkit-hyphens: auto; }
 .schritt strong { white-space: nowrap; }
@@ -360,6 +385,7 @@ body:has(.kochmodus) .unterzone { display: none; }
 .ofenziel .zeile-text > span { color: var(--neben); }
 .mengen, .mengenfluss { border-top: 1px solid var(--linie); padding-top: 6px; }
 .mengen p { min-height: 36px; padding: 6px 0; display: flex; align-items: baseline; gap: 12px; }
+.mengen .schritttitel { margin: 0; padding-top: 4px; font-size: 17px; font-weight: 400; line-height: 1.3; }
 .mengen b { flex: none; min-width: 76px; white-space: nowrap; }
 .mengen span { min-width: 0; overflow-wrap: break-word; }
 .mengenfluss { display: none; padding-top: 10px; line-height: 1.4; }
@@ -370,7 +396,7 @@ body:has(.kochmodus) .unterzone { display: none; }
 .farbblock { flex: none; padding-left: 12px; border-left: 4px solid var(--farbe); display: flex; flex-direction: column; gap: 2px; }
 .farbblock b { font-size: 20px; line-height: 1.2; }
 .farbblock span { font-size: 17px; line-height: 1.3; color: var(--neben); }
-.kochmodus:not([data-stufe="0"]) :is(.kochkarte-innen > .farbblock:first-child:not(.mitknopf) span, .umgerechnet) { display: none; }
+.kochmodus:not([data-stufe="0"]) :is(.kochkarte-innen > .farbblock:first-child:not(.mitknopf) span, .schritttitel) { display: none; }
 /* „Rückgängig" nach „5 Min. länger" und „Timer beenden": neben dem Grund, der sagt, was es zurücknimmt */
 .farbblock.mitknopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; }
 .farbblock.mitknopf b { grid-column: 1 / -1; }

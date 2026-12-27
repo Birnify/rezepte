@@ -1,7 +1,7 @@
 // Bereitstellen: welche Teile, abzuhakende Zutaten, Geräte und für welchen Tag.
-import { heute, portionenText } from '../helfer.js';
+import { heute } from '../helfer.js';
 import { z, speichern } from './stand.js';
-import { erledigt, faktor, portionen } from './rezepte.js';
+import { erledigt, faktor } from './rezepte.js';
 import { terminFuer, tagVon, geplant } from './plan.js';
 import { teilKey, schrittKey } from './vorgang.js';
 import { aktiverVorgang, begonneneTeile, timerVon, wartenderTeil } from './lebenslauf.js';
@@ -31,9 +31,6 @@ export function bereitZaehler(r, bausteine) {
   const zeilen = [...bereitSchluessel(bausteine), ...geraeteFuer(r, bausteine).map(geraetSchluessel)];
   return { fertig: zeilen.filter((k) => haken[k]).length, gesamt: zeilen.length };
 }
-
-/** Bei anderer Portionszahl der Satz unter dem Titel, sonst leer. */
-export const portionenHinweis = (r) => (portionen(r) === r.portionen ? '' : `für ${portionenText(portionen(r))}`);
 
 /** Was bei größerer Menge anders ist, ab der anderthalbfachen: Sätze für die graue Zeile „Größere Menge". */
 export function groessereMenge(r) {

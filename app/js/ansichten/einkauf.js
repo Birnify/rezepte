@@ -2,7 +2,7 @@
 import { offenesBlatt, oeffneBlatt } from '../kern/blatt.js';
 import { adresse } from '../adressen.js';
 import { esc, tagKurz, tagDatum, mengeText, gerichte, portionenText, kurz } from '../helfer.js';
-import { rezept, portionen } from '../modell/rezepte.js';
+import { rezept, portionen, andereZahl } from '../modell/rezepte.js';
 import { planEintrag, terminFuer, waehleFuerEinkauf } from '../modell/plan.js';
 import {
   einkaufsListe, gewaehlt, ausgewaehlt, einkaufsWahl, erstSpaeter, wirdGekauft, setzeZukauf, setzeAuswahl, zukaufbare,
@@ -24,7 +24,7 @@ function gerichtListe(eintraege) {
   const wahl = einkaufsWahl(eintraege);
   const zeilen = eintraege.map((e) => {
     const r = rezept(e.rezept);
-    const unter = erstSpaeter(e) && !wahl.includes(e) ? `erst ${tagDatum(e.datum)} · später einkaufen`
+    const unter = erstSpaeter(e) && !wahl.includes(e) ? `erst ${tagDatum(e.datum)} · später einkaufen${andereZahl(r) ? ` · ${portionenText(portionen(r))}` : ''}`
       : `${e.datum ? tagKurz(e.datum) : 'ohne Termin'} · ${portionenText(portionen(r))}`;
     return fotoHakenZeile({ aktion: 'gerichtWahl', key: r.id, an: wahl.includes(e), r, name: kurz(r), unter });
   });

@@ -72,7 +72,7 @@ test('ein Stand von früher wird ohne Verlust übernommen: erst die Abschrift, d
   const a = await oeffne();
   const { format, nr, kochen, timer, ...rest } = gespeichert();
   const { kochen: _, timer: __, ...restAlt } = alt;
-  assert.deepEqual(rest, { ...restAlt, sicherung: {}, laeuten: {}, ofen: {} });
+  assert.deepEqual(rest, { ...restAlt, sicherung: {}, laeuten: {}, ofen: {}, vonMir: {}, auslaufend: {} });
   assert.equal(format, 2);
   assert.ok(nr >= 1);
   assert.equal(speicher[`${PLATZ}.v1`], text, 'die Abschrift ist Zeichen für Zeichen der alte Stand');

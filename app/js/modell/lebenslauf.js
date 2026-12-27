@@ -45,6 +45,25 @@ export function nurBegonnenes(r) {
   }
 }
 
+/**
+ * Eine Portionszahl gehört zum Gericht im Plan; verlässt es ihn, gilt wieder die des Rezepts. Wird noch daran gekocht, bleiben
+ * die Mengen bis zum Ende, wie sie sind: Solange steht es in `z.auslaufend`. Speichert nicht.
+ */
+export function gibPortionenFrei(rid) {
+  z.auslaufend[rid] = true;
+  raeumePortionen();
+}
+/** Nach allem, was ein Kochen oder einen Timer beendet. Speichert nicht. */
+export function raeumePortionen() {
+  for (const rid of Object.keys(z.auslaufend)) {
+    const imPlan = z.plan.some((e) => e.rezept === rid);
+    const laeuft = z.timer.some((t) => ausKey(t.id).rid === rid) || Object.entries(z.kochen).some(([id, s]) => s.anlass.rezept === rid && hatBegonnen(id));
+    if (laeuft && !imPlan) continue;
+    if (!imPlan) delete z.portionen[rid];
+    delete z.auslaufend[rid];
+  }
+}
+
 // ---------- wartende Teile ----------
 
 /** Alle Timer ohne Kochvorgang, deren Teil es in diesem Gericht gibt. */
@@ -104,7 +123,8 @@ const verfaelltLose = (t, jetzt) => istLose(t) && jetzt - t.ende >= VERFALLEN &&
  * Fassungen auf „ein Vorgang je Gericht" und „wartender Teil" bringen. Liefert, ob sich etwas geändert hat.
  */
 export function ordneKochstand(jetzt = Date.now()) {
-  const vorher = JSON.stringify([z.kochen, z.timer]);
+  const bild = () => JSON.stringify([z.kochen, z.timer, z.auslaufend]);
+  const vorher = bild();
   for (const id of Object.keys(z.kochen)) {
     if (!verfallen(id, jetzt)) continue;
     const eigene = timerVon(id);
@@ -122,7 +142,8 @@ export function ordneKochstand(jetzt = Date.now()) {
     if (frisch.length > 1) fuehreZusammen(r, frisch);
   }
   for (const t of z.timer) if (istLose(t) && t.vorgang != null && amEnde(t)) t.vorgang = null;
-  if (JSON.stringify([z.kochen, z.timer]) === vorher) return false;
+  raeumePortionen();
+  if (bild() === vorher) return false;
   speichern();
   return true;
 }

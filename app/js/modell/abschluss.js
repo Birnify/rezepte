@@ -5,19 +5,25 @@ import { z, speichern } from './stand.js';
 import { baustein, erledigt, hakeAb } from './rezepte.js';
 import { planEintrag, geplant, ausDemPlan } from './plan.js';
 import { vorgang, vorgangFuer, vorgaengeVon } from './vorgang.js';
-import { timerVon, hatBegonnen, wartenderTeil } from './lebenslauf.js';
+import { timerVon, hatBegonnen, wartenderTeil, raeumePortionen } from './lebenslauf.js';
+import { merkeGekocht } from './vonmir.js';
 import { mitRuecknahme } from './ruecknahme.js';
 import { abschlussStand, timerBeenden, mitOfen, LAENGER } from './kochfolge.js';
 import { timerOrt, timerTeil, findeTimer, abgelaufen, stelleStill, verlaengereTimer, beendeTimer } from './timer.js';
 
 const beende = (timer) => { z.timer = z.timer.filter((t) => !timer.includes(t)); };
 
-/** Ist alles erledigt, verlässt das Gericht den Plan, und es bleibt kein Kochvorgang von ihm übrig. */
-function verlassePlanWennErledigt(r) {
+/** Die Teile `fertige` sind fertig geworden. Ist damit alles erledigt, verlässt das Gericht den Plan, und es bleibt kein Kochvorgang von ihm übrig. */
+function schliesseAb(r, fertige, jetzt) {
+  const ganz = verlaesstPlan(r);
+  merkeGekocht(r, fertige, ganz, jetzt); // braucht den Termin
+  if (ganz) ausDemPlan(r.id);
+  return ganz;
+}
+function verlaesstPlan(r) {
   const teile = planEintrag(r) ? geplant(r) : [];
   if (!teile.length || !teile.every((b) => erledigt(r, b))) return false;
   for (const { id } of vorgaengeVon(r)) delete z.kochen[id];
-  ausDemPlan(r.id);
   return true;
 }
 
@@ -50,7 +56,8 @@ export function fertigGekocht(r, bausteine, jetzt = Date.now()) {
     delete z.bereit[r.id];
     const neu = planEintrag(r) ? stand.fertig.filter((b) => !erledigt(r, b)) : [];
     neu.forEach((b) => hakeAb(r, b.id, true));
-    const weg = verlassePlanWennErledigt(r);
+    const weg = schliesseAb(r, stand.fertig, jetzt);
+    raeumePortionen();
     speichern();
     return { neu, ausDemPlan: weg };
   }, jetzt, () => stand.zuletzt));
@@ -70,7 +77,8 @@ export function erledigeWartenden(r, b, jetzt = Date.now()) {
   const { ergebnis: weg, rueckgaengig } = mitRuecknahme(() => mitOfen(() => {
     beende(w.alle);
     if (w.fertig && planEintrag(r)) hakeAb(r, b.id, true);
-    const verlassen = w.fertig && verlassePlanWennErledigt(r);
+    const verlassen = w.fertig && schliesseAb(r, [b], jetzt);
+    raeumePortionen();
     speichern();
     return verlassen;
   }, jetzt));
@@ -97,7 +105,7 @@ export function beendeEinzeln(id, jetzt = Date.now()) {
   const { rueckgaengig } = mitRuecknahme(() => {
     const v = vorgang(timer.vorgang);
     const eigener = v?.bausteine.includes(timerOrt(timer).b) && timerBeenden(v.r, v.bausteine, id, jetzt);
-    if (!eigener) { beendeTimer(id); return; }
+    if (!eigener) { beendeTimer(id); raeumePortionen(); speichern(); return; }
     delete z.kochen[v.id].ruecknahme; // zurück geht es über die Meldung, nicht auch noch auf der Karte
     speichern();
   });
@@ -122,6 +130,7 @@ export function beendeAlles() {
   const { rueckgaengig } = mitRuecknahme(() => {
     z.kochen = {};
     z.timer = [];
+    raeumePortionen();
     speichern();
   });
   const was = [vorgaenge && anzahl(vorgaenge, 'Kochvorgang', 'Kochvorgänge'), timer && `${timer} Timer`].filter(Boolean).join(' und ');
@@ -135,6 +144,7 @@ export function verwirf(id, jetzt = Date.now()) {
     const timer = timerVon(id);
     beende(timer);
     delete z.kochen[id];
+    raeumePortionen();
     speichern();
     return timer.length;
   }, jetzt));

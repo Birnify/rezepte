@@ -90,13 +90,13 @@ test('Übernehmen lässt Notizen, Sterne und fremde Gerichte des Zielgeräts ste
   const { link } = await links(await vollesGeraet());
   const b = await geraet();
   b.plan.inDenPlan('zwei');
-  Object.assign(b.stand.z, { portionen: { r: 7, zwei: 3 }, eigenes: { stern: 2 }, einkauf: { zwei: { zukauf: { a: true }, auswahl: { mehl: false } }, r: { zukauf: { a: true }, auswahl: {} } } });
+  Object.assign(b.stand.z, { portionen: { r: 7, zwei: 3, [IDS[3]]: 5 }, eigenes: { stern: 2 }, einkauf: { zwei: { zukauf: { a: true }, auswahl: { mehl: false } }, r: { zukauf: { a: true }, auswahl: {} } } });
   b.stand.speichern();
   const vorher = structuredClone(b.stand.z);
   const { rueckgaengig } = b.uebergabe.uebernimm(await lies(b, link.url), T);
   assert.deepEqual(b.stand.z.plan.map((e) => e.rezept), ['r', 'eins']);
   assert.deepEqual(b.stand.z.eigenes, { stern: 2 });
-  assert.deepEqual(b.stand.z.portionen, { r: 4, zwei: 3 });
+  assert.deepEqual(b.stand.z.portionen, { r: 4, [IDS[3]]: 5 }, 'wer den Plan verlässt, hat wieder die Zahl des Rezepts');
   assert.deepEqual(b.stand.z.einkauf.zwei, { zukauf: { a: true }, auswahl: {} }, 'wer den Plan verlässt, verliert seine Haken');
   assert.deepEqual(b.stand.z.einkauf.r, { zukauf: { b: true }, auswahl: {} });
   assert.ok(speicher['rezepte.zustand.ersetzt'], 'die Kopie liegt da');

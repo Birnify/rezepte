@@ -1,5 +1,5 @@
 // Rezeptdaten und das, was je Rezept auf diesem Gerät eingestellt oder abgehakt ist.
-import { anzahl, kurz } from '../helfer.js';
+import { anzahl, kurz, portionenText } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { trefferRang } from './suche.js';
 
@@ -28,23 +28,28 @@ const ansaetze = (r, n) => Math.max(1, Math.ceil(n / r.ansatz - 1e-9));
 export const faktor = (r) => (r.ansatz ? ansaetze(r, portionen(r)) : portionen(r) / r.portionen);
 
 const MAL = { 2: 'verdoppelt', 3: 'verdreifacht' };
+/** Weicht die Zahl von der des Rezepts ab? Dann steht sie überall, wo Mengen stehen. */
+export const andereZahl = (r) => portionen(r) !== r.portionen;
+/** „für 6 Portionen" bei anderer Zahl, sonst leer. */
+export const portionenHinweis = (r) => (andereZahl(r) ? `für ${portionenText(portionen(r))}` : '');
+
 /** Der Satz am Portionsregler, wenn das Rezept in Ansätzen rechnet, sonst leer: was die nächste Portion auslöst oder gerade gilt. */
-export function ansatzHinweis(r) {
+export function ansatzHinweis(r, zahl = portionen(r)) {
   if (!r.ansatz) return '';
   const { ansatz } = r;
-  const n = ansaetze(r, portionen(r));
+  const n = ansaetze(r, zahl);
   if (n === 1) return `${ansatz === 1 ? '1 Portion ist das ganze Rezept.' : `Das Rezept reicht bis ${ansatz} Portionen.`} Ab ${ansatz + 1} wird alles verdoppelt.`;
   const [von, bis] = [ansatz * (n - 1) + 1, ansatz * n];
   return `Für ${von === bis ? von : `${von} bis ${bis}`} Portionen wird alles ${MAL[n] ?? `mal ${n} genommen`}.`;
 }
 
-/** Nächste Portionszahl; richtung ist -1 oder 1. */
-export function naechstePortionen(r, richtung) {
-  const n = portionen(r);
+/** Nächste Portionszahl nach `n`; richtung ist -1 oder 1. */
+export function naechstePortionen(r, richtung, n = portionen(r)) {
   if (r.kategorie !== 'Backen') return Math.min(48, Math.max(1, n + richtung));
   const stufen = backstufen(r);
   return stufen[Math.min(stufen.length - 1, Math.max(0, stufen.indexOf(n) + richtung))];
 }
+/** Gilt für alle Teile, für Plan, Einkauf und Kochen. Der Regler geht über portionen.js. */
 export function setzePortionen(r, n) {
   z.portionen[r.id] = n;
   speichern();

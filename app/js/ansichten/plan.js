@@ -1,8 +1,8 @@
 // Plan-Seite: Wochenleiste, gewählter Tag, Gerichte nach Termin.
 import { neuZeichnen } from '../kern/buehne.js';
 import { adresse } from '../adressen.js';
-import { esc, dauer, tagKurz, heute, vierzehnTage, gerichte, kurz } from '../helfer.js';
-import { rezept, arbeitVon } from '../modell/rezepte.js';
+import { esc, dauer, tagKurz, heute, vierzehnTage, gerichte, kurz, portionenText } from '../helfer.js';
+import { rezept, arbeitVon, portionen, andereZahl } from '../modell/rezepte.js';
 import { hakeTeilAb, wartetUnter } from './teile/teilstand.js';
 import { posten, tagesListe, tagOderHeute, tagArt, planGliederung, fortschritt, naechstes } from '../modell/tagesplan.js';
 import { punkt, foto, pfeil, hakenKnopf, tagKnopf, LEERER_PLAN } from '../ui/bausteine.js';
@@ -44,14 +44,17 @@ function tagesKarte(alle) {
   </div>`;
 }
 
-function gerichtZeile(e) {
+/** `mitZahl`: Die Portionen stehen in der Zeile, weil die Überschrift sie nicht für alle nennen kann. */
+function gerichtZeile(e, mitZahl) {
   const r = rezept(e.rezept);
   const { fertig, von } = fortschritt(r);
+  const zahl = mitZahl ? portionenText(portionen(r)) : '';
+  const unter = e.datum ? [zahl, esc(naechstes(e, r))] : ['ohne Termin', zahl];
   const stand = e.datum ? `<small>${fertig} von ${von}</small>` : '';
   return `<div class="wisch" data-wisch="${esc(r.id)}"><span class="wisch-flaeche" aria-hidden="true">Aus dem Plan</span>
     <a class="zeile gross-zeile wisch-zeile" href="${esc(adresse.gericht(r.id))}" draggable="false">
       ${foto(r, 'zeilenbild', 'width="48" height="48" draggable="false"')}
-      <span class="zeile-text"><b class="kurz">${esc(kurz(r))}</b><small class="kurz">${e.datum ? esc(naechstes(e, r)) : 'ohne Termin'}</small></span>
+      <span class="zeile-text"><b class="kurz">${esc(kurz(r))}</b><small class="kurz">${unter.filter(Boolean).join(' · ')}</small></span>
       ${stand}
       ${pfeil}</a></div>`;
 }
@@ -61,15 +64,15 @@ const leererPlan = () => `<div class="karte">`
   + `<a class="zeile" href="${esc(adresse.rezepte())}">${zeilenSymbol('rezepte')}<span class="zeile-text">Zu den Rezepten</span>${pfeil}</a>`
   + `${uebernehmenZeile('auf dem anderen Gerät „Kopieren“, dann hier tippen')}</div>`;
 
-const terminAbschnitt = ({ datum, zeit, gerichte: amTag }) =>
-  `<div class="abschnitt"><h2>${tagKurz(datum)}</h2><span class="neben">Essen um ${esc(zeit)}</span></div>
-          <div class="karte">${amTag.map(gerichtZeile).join('')}</div>`;
+const terminAbschnitt = ({ datum, zeit, zahl, gerichte: amTag }) =>
+  `<div class="abschnitt"><h2>${tagKurz(datum)}</h2><span class="neben">Essen ${esc(zeit)}${zahl == null ? '' : ` · ${portionenText(zahl)}`}</span></div>
+          <div class="karte">${amTag.map((e) => gerichtZeile(e, zahl == null)).join('')}</div>`;
 
 function ohneTermin(offen, hatDatierte) {
   if (!offen.length) return '';
   const erklaerung = '<p class="neben">Ohne Termin bleiben die Gerichte hier liegen, bis du einen Termin setzt oder sie aus dem Plan nimmst.</p>';
   return `<div class="abschnitt"><h2>Noch ohne Termin</h2><span class="neben">${gerichte(offen.length)}</span></div>
-          <div class="karte">${offen.map(gerichtZeile).join('')}</div>
+          <div class="karte">${offen.map((e) => gerichtZeile(e, andereZahl(rezept(e.rezept)))).join('')}</div>
           <button type="button" class="gross-knopf" data-aktion="terminAlle">Termin setzen</button>
           ${hatDatierte ? '' : erklaerung}`;
 }

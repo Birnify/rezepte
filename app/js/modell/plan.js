@@ -1,9 +1,10 @@
 // Der Plan: welche Gerichte, wann gegessen und an welchem Tag welcher Baustein gemacht wird.
-import { heute, tagMinus, tagPlus, tageZwischen, tagDatum, wochentag } from '../helfer.js';
+import { heute, tagMinus, tagPlus, tageZwischen, tagDatum, wochentag, portionenText } from '../helfer.js';
 import { z, speichern, STANDARD_ZEIT } from './stand.js';
-import { rezept, erledigt } from './rezepte.js';
-import { hatBegonnen, nurBegonnenes, wartendeTimer } from './lebenslauf.js';
+import { rezept, erledigt, portionen, setzePortionen } from './rezepte.js';
+import { hatBegonnen, nurBegonnenes, wartendeTimer, gibPortionenFrei } from './lebenslauf.js';
 import { mitRuecknahme } from './ruecknahme.js';
+import { portionenSperre } from './portionen.js';
 import { wirdGekauft, wirdEingekauft, leereAuswahl, uebertrageAuswahl } from './einkauf.js';
 
 /** Plan-Einträge, die zu einem vorhandenen Rezept gehören. */
@@ -93,8 +94,8 @@ export const zuSchnell = (abgelegtUm, jetzt = Date.now()) => jetzt - abgelegtUm 
 
 /**
  * Aus dem Plan nehmen. Begonnene Teile eines laufenden Kochens bleiben in ihm, die übrigen verlassen es; die Timer wartender
- * Teile enden, neu eingeplant beginnt das Gericht von vorn. Liefert null, wenn das Gericht nicht im Plan war, sonst
- * { timer (wie viele endeten), rueckgaengig } (siehe `mitRuecknahme`).
+ * Teile enden, neu eingeplant beginnt das Gericht von vorn. Es gilt wieder die Portionszahl des Rezepts (`gibPortionenFrei`).
+ * Liefert null, wenn das Gericht nicht im Plan war, sonst { timer (wie viele endeten), rueckgaengig } (siehe `mitRuecknahme`).
  */
 export function ausDemPlan(rid) {
   const stelle = z.plan.findIndex((e) => e.rezept === rid);
@@ -106,6 +107,7 @@ export function ausDemPlan(rid) {
     const wartend = rezept(rid) ? wartendeTimer(rezept(rid)) : [];
     z.timer = z.timer.filter((t) => !wartend.includes(t));
     if (rezept(rid)) nurBegonnenes(rezept(rid));
+    gibPortionenFrei(rid);
     speichern();
     return wartend.length;
   });
@@ -143,10 +145,12 @@ function legeTageNeu(e, war) {
 
 /**
  * Essenstermin setzen (datum null: entfernen). Häkchen bleiben. Bei neuem Datum werden die Vorschläge neu berechnet und
- * von Hand gelegte Tage mitgenommen; auf einen anderen Tag gelegt, verlassen nicht begonnene Teile das laufende Kochen. Liefert die umgelegten Teile und wie man alles zurücknimmt.
+ * von Hand gelegte Tage mitgenommen; auf einen anderen Tag gelegt, verlassen nicht begonnene Teile das laufende Kochen. `zahl`:
+ * für wie viele (null: bleibt); wird gerade gekocht, bleiben die Mengen. Liefert { umgelegt, zahl (nur, wenn sie sich geändert hat), rueckgaengig }.
  */
-export function setzeTermin(ids, datum, zeit) {
+export function setzeTermin(ids, datum, zeit, zahl = null) {
   const { ergebnis, rueckgaengig } = mitRuecknahme(() => {
+    const anders = zahl == null ? [] : ids.map(rezept).filter((r) => portionen(r) !== zahl && !portionenSperre(r));
     const umgelegt = mitAuswahl(() => ids.flatMap((rid) => {
       const e = eintragOderNeu(rid);
       const war = e.datum;
@@ -157,18 +161,19 @@ export function setzeTermin(ids, datum, zeit) {
       if (war && datum) nurBegonnenes(rezept(rid));
       return datum ? legeTageNeu(e, war) : [];
     }));
+    anders.forEach((r) => setzePortionen(r, zahl));
     speichern();
-    return umgelegt;
+    return { umgelegt, zahl: anders.length ? zahl : null };
   });
-  return { umgelegt: ergebnis, rueckgaengig };
+  return { ...ergebnis, rueckgaengig };
 }
 
-/** Die Meldung nach dem Setzen: „Termin Mo 28.12. · Jus neu gelegt auf Sa". */
-export function terminText(datum, umgelegt) {
+/** Die Meldung nach dem Setzen: „Termin Mo 28.12. · 6 Portionen · Jus neu gelegt auf Sa". */
+export function terminText(datum, umgelegt, zahl = null) {
   const wann = (tag) => (tag < tagPlus(heute(), 7) ? wochentag(tag) : tagDatum(tag));
   const teile = umgelegt.length > 2 ? `${umgelegt.length} Teile neu gelegt`
     : umgelegt.map(({ name, tag }) => `${name} neu gelegt auf ${wann(tag)}`).join(' · ');
-  return [`Termin ${tagDatum(datum)}`, teile].filter(Boolean).join(' · ');
+  return [`Termin ${tagDatum(datum)}`, zahl != null && portionenText(zahl).replace(' ', '\u00a0'), teile].filter(Boolean).join(' · ');
 }
 
 export function setzeTag(r, b, datum) {

@@ -1,11 +1,11 @@
 // Die Ablage neben (quer) oder unter (hoch) der Kochkarte am Tablet: Timer, Zutaten des Schritts, Danach.
 import { offenesBlatt } from '../../kern/blatt.js';
-import { esc, portionenText } from '../../helfer.js';
-import { faktor, portionen } from '../../modell/rezepte.js';
+import { esc } from '../../helfer.js';
+import { faktor } from '../../modell/rezepte.js';
 import { zutatAngabe } from '../../modell/beugung.js';
 import { punkt, zutatZeile, pfeil } from '../../ui/bausteine.js';
 import { kreuz, uhr } from '../../ui/icons.js';
-import { zeit, ofenFlaeche } from './kochteile.js';
+import { zeit, ofenFlaeche, schrittTitel } from './kochteile.js';
 import { tonzeile } from './fusstimer.js';
 
 /** Läutend rot mit eigenem „Ton aus", danach weiß mit rotem Rand, bis der Teil dran war (entwurf-vorschau/V-A35, V-A43). */
@@ -64,8 +64,7 @@ const zutatenZeilen = (zutaten) => zutaten.map((x) => `<div class="schrittzutat"
 function schrittBlock(r, { b, zutaten }) {
   const n = b.zutaten.length;
   if (!n) return '';
-  const titel = `Dieser Schritt${faktor(r) === 1 ? '' : ` · ${portionenText(portionen(r))}`}`;
-  return `<div class="schrittteil">${zutaten.length ? `<h2>${titel}</h2>` : ''}
+  return `<div class="schrittteil">${zutaten.length ? `<h2>${schrittTitel(r)}</h2>` : ''}
       <div class="schrittzutaten${zutaten.length ? '' : ' ohne'}">${zutatenZeilen(zutaten)}
         <button type="button" class="alle" data-aktion="alleZutaten" aria-label="Alle ${n} Zutaten">
           <span class="allewort"><span id="weitere" hidden></span><span>Alle ${n}<span class="zutatenwort"> ${n === 1 ? 'Zutat' : 'Zutaten'}</span></span></span>${pfeil}</button>

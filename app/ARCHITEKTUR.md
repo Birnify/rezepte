@@ -121,7 +121,7 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
   `ersetze()` alles auf einmal aus; der alte Text liegt danach 30 Tage unter `rezepte.zustand.ersetzt`. Ohne Platz dafür wird nicht geladen. Oberste Felder, die diese
   Fassung nicht kennt, bleiben auf beiden Seiten erhalten. „Rückgängig“ nimmt nur zurück, solange seit dem Laden nichts geändert wurde. Neue Felder in `LEER` werden ersetzt; soll eines zusammengeführt werden, gehört das in `vereint`.
 - **Fremde Eingabe** (`modell/pruefung.js`, für Link und Datei): `zuGross` lehnt vor allem anderen ab, was über den `GRENZEN` liegt; `bereinigt` lässt an
-  Einträgen nur Felder durch, die dort mit ihrer Art stehen. Ein neues Feld an Plan, Timer oder Vorgang gehört deshalb auch dorthin.
+  Einträgen nur Felder durch, die dort mit ihrer Art stehen. Ein neues Feld an Plan, Timer, Vorgang oder `vonMir` gehört deshalb auch dorthin.
 - **Übergabe per Link und QR-Code** (`modell/uebergabe.js`, Aufbau des Pakets steht dort im Kopf): Der Stand steckt im Link hinter `#/uebernahme/`, kein Server
   ist beteiligt. Jedes neue oberste Feld des Stands, das mit soll, gehört dort hinein. Ändert sich der Aufbau unverträglich, zählt `FASSUNG` hoch. `macheLinks` lässt Haken weg, bis der Link passt, und nennt sie dem Absender und im Paket (`o`) dem Empfänger;
   dort bleiben die eigenen stehen (`vereint`). Solange das Blatt offen ist, packt `haltLinksFrisch` alle 30 s neu: Kopieren und Teilen gehen am iPhone nur sofort im Tipp.
@@ -129,6 +129,17 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
   der geöffnete Link `ansichten/uebernahme.js`. Die Route nimmt das Paket sofort aus der Adresse; bis zur Entscheidung liegt es am Verlaufseintrag
   (`legeAb`, `kern/router.js`). `dienste/qr.js` erzeugt den Code selbst; `qr.test.mjs` vergleicht mit festen Mustern aus python-qrcode.
 - **Dauerhaft:** Nach dem Einplanen bittet `dienste/dauerspeicher.js` den Browser einmal je Start um dauerhaften Speicher.
+
+## Portionen und „Von mir"
+
+- **Portionen:** eine Zahl je Gericht in `z.portionen` (fehlt: die des Rezepts). Gestellt wird sie nur auf der Rezeptseite und im Termin-Blatt, beide über
+  `portionenWahl` (`modell/portionen.js`) und `teile/portionswahl.js`; überall sonst steht sie nur da, wenn `andereZahl(r)`. Während gekocht wird, ist sie gesperrt.
+  Verlässt ein Gericht den Plan, gilt wieder die Zahl des Rezepts (`gibPortionenFrei`, `lebenslauf.js`); wird noch daran gekocht, erst am Ende (`z.auslaufend`).
+  Eine neue Handlung, die einen Vorgang oder Timer beendet, ruft deshalb `raeumePortionen()` auf.
+- **Von mir** (`modell/vonmir.js`, Aufbau im Kopf; Anzeige `teile/vonmir.js`): Sterne, Notiz und Kochtage je Rezept in `z.vonMir`, jeder Eintrag mit `um`.
+  Entferntes bleibt als `wert: null` stehen, damit es sich gegen eine ältere Sicherung durchsetzt. Eine Sicherung wird zusammengeführt (`fuehreZusammen`), eine Übergabe
+  nimmt nichts davon mit und lässt es auf dem Ziel stehen. Mit `bewertung`, `gekocht` und `notizen` aus der Rezeptdatei hat das nichts zu tun.
+  „Fertig" trägt den Tag ein, wenn der letzte Teil des Rezepts fertig ist oder das Gericht damit den Plan verlässt (`merkeGekocht`).
 
 ## Einkaufsauswahl
 

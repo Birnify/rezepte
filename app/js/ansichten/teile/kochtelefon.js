@@ -3,11 +3,12 @@
 // `data-stufe` an `.kochmodus`; gewählt wird sie in kochanzeige.js.
 import { esc, fett } from '../../helfer.js';
 import { erstLesen } from '../../modell/gesehen.js';
+import { andereZahl } from '../../modell/rezepte.js';
 import { kartenAktion } from '../../modell/kochfuss.js';
 import { punkt, pfeil } from '../../ui/bausteine.js';
 import { liste as listeSymbol, uhr, aktionsSymbol } from '../../ui/icons.js';
 import {
-  fortschritt, restAngabe, rueckText, umgerechnetZeile, gradFest, restHtml, mitUhr, wechselBlock, farbBlock, kochKnoepfe, timerZeile, warnZeile, ofenZiel
+  fortschritt, restAngabe, rueckText, schrittTitel, gradFest, restHtml, mitUhr, wechselBlock, farbBlock, kochKnoepfe, timerZeile, warnZeile, ofenZiel
 } from './kochteile.js';
 import { fussTimer } from './fusstimer.js';
 import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
@@ -30,12 +31,12 @@ const rueckZeile = (rid, merke) => (merke
   ? `<button type="button" class="rueckzeile" data-aktion="zurStelle">${rueckText(rid, merke)}</button>` : '');
 
 /** Mengen als Zeilen und als Fließzeile; zu sehen ist je nach Stufe eine davon. Ausgelassen wird nie etwas. */
-function mengen(zutaten) {
+function mengen(zutaten, titel = '') {
   if (!zutaten.length) return '';
   const menge = (x) => (x.text ? `<b>${esc(x.text)}</b>` : '');
   const zeilen = zutaten.map((x) => `<p>${menge(x)}<span>${esc(x.name)}</span></p>`).join('');
   const fluss = zutaten.map((x) => `<span>${menge(x)}${x.text ? '&nbsp;' : ''}${esc(x.name)}</span>`).join(' · ');
-  return `<div class="mengen">${zeilen}</div><p class="mengenfluss">${fluss}</p>`;
+  return `<div class="mengen">${titel}${zeilen}</div><p class="mengenfluss">${fluss}</p>`;
 }
 
 /** Alles, was man vor dem Handeln wissen muss, in einem Block. Die Reihenfolge bestimmt das Modell. */
@@ -56,7 +57,7 @@ function aktionsKnopf({ art, text, bis }, inKarte) {
 }
 
 const schrittInhalt = (r, karte, verdraengt) => `${wechselBlock(karte)}<div class="satzteil"><p id="satz" lang="de">${fett(karte.satz)}</p>`
-  + `${umgerechnetZeile(r, 'umgerechnet')}${hinweisBlock(karte.hinweise, karte.wecker, karte.warnung)}</div>${mengen(karte.zutaten)}${verdraengt.map((x) => aktionsKnopf(x, true)).join('')}`;
+  + `${hinweisBlock(karte.hinweise, karte.wecker, karte.warnung)}</div>${mengen(karte.zutaten, andereZahl(r) ? `<h2 class="kleintitel schritttitel">${schrittTitel(r)}</h2>` : '')}${verdraengt.map((x) => aktionsKnopf(x, true)).join('')}`;
 
 function pausenInhalt({ wechsel, satz, uhrBis, ofen, dann, zurueckgestellt, ausserdem, offenLassen, wecker }) {
   const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');

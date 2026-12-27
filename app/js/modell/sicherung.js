@@ -12,6 +12,7 @@ import { daten, rezept } from './rezepte.js';
 import { abgelaufen } from './timer.js';
 import { teilKey, ausKey } from './vorgang.js';
 import { ordneKochstand, bleibtBeimOrdnen } from './lebenslauf.js';
+import { fuehreZusammen } from './vonmir.js';
 import { inFormat2, gleicheRezepteAb } from './umwandlung.js';
 import { zuGross, bereinigt } from './pruefung.js';
 
@@ -113,7 +114,7 @@ export function standUebersicht(stand = z, jetzt = Date.now()) {
 
 /**
  * Alles, was diese Fassung kennt, kommt aus der Sicherung. Felder, die sie nicht kennt, gehen auf keiner Seite verloren:
- * Was hier steht, bleibt; was nur die Sicherung hat, kommt dazu.
+ * Was hier steht, bleibt; was nur die Sicherung hat, kommt dazu. Sterne, Notizen und Kochtage werden je Rezept zusammengeführt.
  */
 function vereint(neu, vom, jetzt) {
   const hier = structuredClone(z);
@@ -122,6 +123,7 @@ function vereint(neu, vom, jetzt) {
     if (feld in FORM.leer || !(feld in hier)) ergebnis[feld] = wert;
     else if (istObjekt(wert) && istObjekt(hier[feld])) ergebnis[feld] = { ...wert, ...hier[feld] };
   }
+  ergebnis.vonMir = fuehreZusammen(hier.vonMir, neu.vonMir ?? {}, jetzt);
   ergebnis.sicherung = { ...hier.sicherung, um: Math.max(hier.sicherung.um || 0, Math.min(vom, jetzt)) };
   return ergebnis;
 }

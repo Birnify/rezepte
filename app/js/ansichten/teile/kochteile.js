@@ -1,6 +1,6 @@
 // Teile des Kochmodus, die Telefon und Tablet gemeinsam haben. `bild` ist überall `kochBild` aus modell/kochfolge.js.
 import { esc, dauer, kurz, portionenText } from '../../helfer.js';
-import { faktor, portionen } from '../../modell/rezepte.js';
+import { faktor, portionen, andereZahl } from '../../modell/rezepte.js';
 import { vorgang } from '../../modell/vorgang.js';
 import { stelleText } from '../../modell/kochfolge.js';
 import { punkt, foto, pfeil } from '../../ui/bausteine.js';
@@ -43,7 +43,10 @@ export function rueckText(rid, merke) {
   return `Wieder ${{ Pause: 'zur Pause', Nachsehen: 'zum Nachsehen' }[ort] || `zu ${ort}`}`;
 }
 
-/** Bei anderer Portionszahl: Die Mengen im Satz sind schon umgerechnet. */
+/** Über den Zutaten des Schritts: für wie viele, wenn es nicht die Zahl des Rezepts ist. */
+export const schrittTitel = (r) => `Dieser Schritt${andereZahl(r) ? ` · ${portionenText(portionen(r))}` : ''}`;
+
+/** Am Tablet, bei anderer Portionszahl: Die Mengen im Satz sind schon umgerechnet. */
 export const umgerechnetZeile = (r, klasse) => (faktor(r) === 1 ? ''
   : `<p class="${klasse}">Mengen für ${portionenText(portionen(r))} umgerechnet</p>`);
 

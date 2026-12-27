@@ -1,6 +1,7 @@
 // Gegenüberstellung vor dem Ersetzen: was von außen kommt und was dieses Gerät hat. Für die Sicherung und die Übergabe.
 import { esc, kurz, anzahl, gerichte } from '../../helfer.js';
 import { standUebersicht } from '../../modell/sicherung.js';
+import { hatVonMir } from '../../modell/vonmir.js';
 import { foto } from '../../ui/bausteine.js';
 import { zeilenSymbol, warnung } from '../../ui/icons.js';
 
@@ -29,6 +30,12 @@ function mitFotos(da, unter = '') {
   return `<p>${zeilenSymbol('plan')}<span class="mitfotos"><span>${gerichteText(da.geplant)}</span>`
     + `${bilder ? `<span class="fotostapel">${bilder}</span>` : ''}${unter ? `<small>${unter}</small>` : ''}</span></p>`;
 }
+
+const BLEIBT = 'Deine Notizen und Sterne bleiben.';
+/** Beim Laden einer Sicherung: Was mit Notizen und Sternen geschieht, wenn es welche gibt. */
+export const vonMirSatz = ({ stand }) => (hatVonMir(stand)
+  ? '<p class="neben">Notizen und Sterne werden nicht ersetzt: Von beiden Seiten bleibt der neuere Eintrag.</p>'
+  : hatVonMir() ? `<p class="neben">${BLEIBT}</p>` : '');
 
 const karte = (titel, rechts, inhalt) => `<div class="karte gegenueber"><div><h3>${titel}</h3>${rechts ? `<b>${rechts}</b>` : ''}</div>
     ${inhalt}</div>`;
@@ -80,5 +87,6 @@ export function wirdErsetzt(titel = 'Dieses Gerät') {
   const laeuft = [hier.vorgaenge ? anzahl(hier.vorgaenge, 'Kochvorgang', 'Kochvorgänge') : '', hier.timer ? `${hier.timer} Timer` : ''].filter(Boolean).join(' und ');
   const eines = hier.vorgaenge + hier.timer === 1;
   return karte(titel, nichts ? '' : 'wird ersetzt', angabe('plan', n ? gerichte(n) : 'Noch nichts geplant', namen(hier))
-    + (laeuft ? angabe('kochen', laeuft, `${eines ? 'endet' : 'enden'} mit dem Übernehmen`) : ''));
+    + (laeuft ? angabe('kochen', laeuft, `${eines ? 'endet' : 'enden'} mit dem Übernehmen`) : '')
+    + (hatVonMir() ? `<p>${BLEIBT}</p>` : ''));
 }

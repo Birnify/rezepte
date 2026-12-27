@@ -24,8 +24,8 @@ export const wochentag = (iso) => TAGE[alsDatum(iso).getDay()].slice(0, 2);
 export const tagPlus = (iso, n) => tagMinus(iso, -n);
 /** Wie viele Tage `bis` nach `von` liegt. */
 export const tageZwischen = (von, bis) => Math.round((alsDatum(bis) - alsDatum(von)) / 86400000);
-/** Mit Jahr, aus einem Zeitpunkt: „26.12.2026" */
-export const datumMitJahr = (ms) => { const d = new Date(ms); return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`; };
+/** Mit Jahr, aus einem Zeitpunkt oder Datum: „26.12.2026" */
+export const datumMitJahr = (zeit) => { const d = new Date(zeit); return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`; };
 /** „Sa 2.1." */
 export const tagDatum = (iso) => { const d = alsDatum(iso); return `${wochentag(iso)} ${d.getDate()}.${d.getMonth() + 1}.`; };
 /** Für enge Knöpfe: „Sa 27." in den nächsten 7 Tagen, sonst mit Monat „Sa 2.1." */
@@ -105,6 +105,9 @@ export const anzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
 /** „1 Gericht" / „3 Gerichte"; `viele` für andere Fälle („von 3 Gerichten"). */
 export const gerichte = (n, viele = 'Gerichte') => anzahl(n, 'Gericht', viele);
+
+/** So lang darf „Meine Notiz" sein, in Zeichen. */
+export const NOTIZ_HOECHSTENS = 280;
 
 export const portionenText = (n) => `${zahl(n)} ${n === 1 ? 'Portion' : 'Portionen'}`;
 

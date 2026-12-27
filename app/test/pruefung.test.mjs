@@ -38,7 +38,8 @@ const heil = () => ({
   erledigt: { eins: { a: true } }, einkauf: { '*': { zukauf: {}, auswahl: { 'salz|g': false } } }, bereit: { r: { 'a:0': true, 'geraet:Topf': true } },
   kochen: { 'r~1': { ...vorgang(), ruecknahme: { key: 'r/a/s02', stand: vorgang(), timer: { id: 'r/a/s02', vorgang: 'r~1', ende: T, dauer: 30 } } } },
   timer: [{ id: 'r/a/s02', vorgang: 'r~1', ende: T + 20 * MIN, dauer: 30 }, { id: 'eins/a/s02', vorgang: null, ende: T - MIN, dauer: 30, still: true }],
-  sicherung: { um: T }, laeuten: { endlos: true }, ofen: { grad: 220, art: 'Umluft', um: T }
+  sicherung: { um: T }, laeuten: { endlos: true }, ofen: { grad: 220, art: 'Umluft', um: T },
+  vonMir: { r: { sterne: { wert: 4, um: T }, notiz: { wert: 'x'.repeat(280), um: T }, gekocht: ['2026-12-24', '2026-12-26'] }, eins: { sterne: { wert: null, um: T } } }, auslaufend: { eins: true }
 });
 const TIEF = '['.repeat(5000) + ']'.repeat(5000);
 const link = async (paket) => `1${await packe(JSON.stringify({ f: 2, v: T, ...paket }).replace('"TIEF"', TIEF))}`;

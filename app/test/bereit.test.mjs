@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { probeRezept } from './umgebung.mjs';
 
 const b = await import('../js/modell/bereit.js');
-const { daten, setzePortionen, hakeAb } = await import('../js/modell/rezepte.js');
+const { daten, setzePortionen, portionenHinweis, hakeAb } = await import('../js/modell/rezepte.js');
 const { z } = await import('../js/modell/stand.js');
 const { kochAuswahl } = await import('../js/modell/kochen.js');
 const plan = await import('../js/modell/plan.js');
@@ -58,7 +58,7 @@ test('Teile zur Wahl: mit `braucht` nur, wenn das Gebrauchte erledigt, gekauft o
 
 test('Portionszeile nur bei anderer Zahl; „Größere Menge" ab der anderthalbfachen, Gefäße ab der doppelten', () => {
   const r = probeRezept('portionen');
-  const bei = (n) => { setzePortionen(r, n); return [b.portionenHinweis(r), b.groessereMenge(r).length]; };
+  const bei = (n) => { setzePortionen(r, n); return [portionenHinweis(r), b.groessereMenge(r).length]; };
   assert.deepEqual(bei(2), ['', 0]);
   assert.deepEqual(bei(3), ['für 3 Portionen', 1]);
   assert.deepEqual(bei(4), ['für 4 Portionen', 2]);

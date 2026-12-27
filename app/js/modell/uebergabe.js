@@ -9,7 +9,7 @@
 // Leeres fehlt. Was hier keinen kurzen Namen hat, steht mit „_" davor unter seinem vollen. Der Empfänger nimmt davon, was seine
 // Prüfung (pruefung.js) kennt; alles andere lässt er fallen.
 //
-// Nie im Paket: Felder des Stands, die oben nicht stehen (Notizen, Sterne, Kochdaten, letzte Sicherung). Das Übernehmen fasst
+// Nie im Paket: Felder des Stands, die oben nicht stehen (`vonMir`: Notizen, Sterne, Kochtage; letzte Sicherung). Das Übernehmen fasst
 // sie nicht an. Auch „Rückgängig" auf der Kochkarte und nur geöffnete Vorgänge bleiben zurück.
 import { z, FORM } from './stand.js';
 import { gerichtAus, ausKey } from './vorgang.js';
@@ -267,7 +267,8 @@ export async function liesPaket(paket, entpacke, jetzt = Date.now()) {
 
 /**
  * Plan, Erledigtes, Bereitstellen, Kochen und Timer werden ersetzt; Portionen und „selbst machen oder zukaufen" nur bei den
- * Gerichten, die kommen. Wer hier den Plan verlässt, verliert wie sonst auch seine Haken im Einkauf. Alles andere bleibt.
+ * Gerichten, die kommen. Wer hier den Plan verlässt, verliert wie sonst auch seine Haken im Einkauf und seine Portionszahl.
+ * Alles andere bleibt, auch Sterne und Notizen.
  *
  * Bei Gerichten, die es hier schon gab, bleiben auch die Haken, die das Paket nicht mitbringt: im Einkauf immer (sonst kaufte man
  * doppelt), beim Bereitstellen nur, wenn der Absender sie weglassen musste (`ohne`); sonst ist dort nichts bereitgestellt.
@@ -279,6 +280,7 @@ function vereint(neu, ohne) {
   const uebrig = (feld) => Object.fromEntries(Object.entries(hier[feld]).filter(([rid]) => rid !== '*' && !kommt.has(rid)));
   const einkauf = uebrig('einkauf');
   for (const rid of Object.keys(einkauf)) if (geht.has(rid)) einkauf[rid].auswahl = {};
+  const hierGeplant = new Set(hier.plan.map((e) => e.rezept));
   const beide = [...kommt].filter((rid) => geht.has(rid));
   const eigene = (feld, namen) => Object.fromEntries(namen.filter((k) => hier[feld][k]).map((k) => [k, hier[feld][k]]));
   const { plan, erledigt, kochen, timer } = neu;
@@ -290,7 +292,8 @@ function vereint(neu, ohne) {
   return {
     ...hier, plan, erledigt, kochen, timer, einkauf,
     bereit: ohne.includes('bereit') ? eigene('bereit', beide) : neu.bereit,
-    portionen: { ...uebrig('portionen'), ...neu.portionen },
+    portionen: { ...Object.fromEntries(Object.entries(uebrig('portionen')).filter(([rid]) => !hierGeplant.has(rid) && !hier.auslaufend[rid])), ...neu.portionen },
+    auslaufend: {},
     laeuten: { endlos: true }, ofen: {} // wie der Ofen dort zuletzt stand, ist nicht bekannt
   };
 }

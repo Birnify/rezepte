@@ -2,9 +2,10 @@
 //
 // `zuGross` steht vorn und lehnt ab, was kein Gerät je hätte, bevor etwas damit rechnet. `bereinigt` geht danach jedes Feld
 // durch, das die App kennt: Unbekannte Felder an Einträgen fallen weg, ein falsch gebauter Eintrag kostet nur sich selbst. Neue
-// Felder an Plan, Timer oder Vorgang gehören auch hierher, sonst kommen sie auf keinem anderen Gerät an. Unbekannte oberste
+// Felder an Plan, Timer, Vorgang oder `vonMir` gehören auch hierher, sonst kommen sie auf keinem anderen Gerät an. Unbekannte oberste
 // Felder bleiben unberührt; was mit ihnen geschieht, entscheidet der Aufrufer.
 import { istAdresse } from '../adressen.js';
+import { NOTIZ_HOECHSTENS } from '../helfer.js';
 
 /**
  * Reichlich über allem Echten: Heute gibt es 111 Rezepte mit höchstens 57 Schritten und 30 je Teil; ein ganz gekochtes Gericht
@@ -114,6 +115,13 @@ const vorgang = objekt({
   ...VORGANG, ruecknahme: objekt({ art: name, key: schritt, stand: vorgangsStand, timer: oderNull(timerEintrag) }, ['key', 'stand'])
 }, NOETIG);
 
+const angabe = (pruefe) => objekt({ wert: oderNull(pruefe), um: zeitpunkt }, ['wert', 'um']);
+const kochtage = (x) => liste(tag)(x)?.sort();
+/** Sterne, Notiz und Kochtage (vonmir.js) */
+const vonMir = objekt({
+  sterne: angabe(ganz(1, 5)), notiz: angabe((x) => (typeof x === 'string' && x.length <= NOTIZ_HOECHSTENS ? x : undefined)), gekocht: kochtage
+});
+
 /** Die Einträge, die sich brauchen lassen, je Kennung (`feld`) einer. */
 const einmal = (eintraege, feld) => eintraege.filter((e, i) => e && eintraege.findIndex((x) => x?.[feld] === e[feld]) === i);
 
@@ -136,7 +144,9 @@ export function bereinigt(stand) {
       bereit: jeName(jeName(janein))(stand.bereit),
       einkauf: jeName((x) => (istObjekt(x) ? { zukauf: {}, auswahl: {}, ...objekt({ zukauf: jeName(janein), auswahl: jeName(janein) })(x) } : undefined))(stand.einkauf),
       kochen,
-      timer
+      timer,
+      vonMir: jeName(vonMir)(stand.vonMir ?? {}),
+      auslaufend: jeName(janein)(stand.auslaufend ?? {})
     },
     verloren: timer.length < stand.timer.length || Object.keys(kochen).length < Object.keys(stand.kochen).length
   };

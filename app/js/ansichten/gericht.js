@@ -16,7 +16,7 @@ import { entfernen } from './teile/entfernen.js';
 import { hakeTeilAb, wartetUnter } from './teile/teilstand.js';
 
 function kopfKarte(r, t) {
-  const wann = t ? `${tagKurz(t.datum)} · ${esc(t.zeit)} · ${portionenText(portionen(r))}` : 'Noch ohne Termin';
+  const wann = t ? `${tagKurz(t.datum)} · ${esc(t.zeit)} · ${portionenText(portionen(r))}` : `Noch ohne Termin · ${portionenText(portionen(r))}`;
   return `<a class="karte zeile gross-zeile" href="${esc(adresse.rezept(r.id))}">
           ${foto(r, 'zeilenbild', 'width="48" height="48"')}
           <span class="zeile-text"><b>Rezept ansehen</b><small>${wann}</small></span>

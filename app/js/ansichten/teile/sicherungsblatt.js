@@ -18,7 +18,7 @@ import { ladeGeplanteFotos } from '../../dienste/fotos.js';
 import { bogen, blattlage, pfeil } from '../../ui/bausteine.js';
 import { kreuz, pfeilLinks, warnung, zeilenSymbol } from '../../ui/icons.js';
 import { hinweis, mitRueckgaengig } from '../../ui/hinweis.js';
-import { ausDerSicherung, diesesGeraet, vomAnderenGeraet, wirdErsetzt, kenntNichtAlles, unbekanntHinweis } from './gegenueber.js';
+import { ausDerSicherung, diesesGeraet, vomAnderenGeraet, wirdErsetzt, vonMirSatz, kenntNichtAlles, unbekanntHinweis } from './gegenueber.js';
 import { ABGELEHNT, KOPIE, sendeKarte, qrSeite, einfuegenSeite } from './uebergabe.js';
 
 const NAME = 'Sichern und übertragen';
@@ -66,13 +66,13 @@ function startSeite({ dauerhaft, neue, heraus, ohne }) {
     <h3 class="abschnittsname">Übertragen</h3>
     ${sendeKarte({ heraus, ohne })}
     <div class="karte">${uebernehmenZeile('dort „Kopieren“, dann hier tippen')}</div>
-    <p class="neben">Kein Abgleich: Nach der Übergabe laufen beide Geräte getrennt weiter.</p>
+    <p class="neben">Kein Abgleich: Nach der Übergabe laufen beide Geräte getrennt weiter. Notizen und Sterne gehen nicht mit.</p>
     <h3 class="abschnittsname">Sicherung</h3>
     <div class="karte">
       ${knopfZeile({ aktion: 'sicherungSpeichern', symbol: 'speichern', text: 'Sicherung speichern', unter: sicherungsName() })}
       ${knopfZeile({ aktion: 'sicherungLaden', symbol: 'ordner', text: 'Sicherung laden', unter: 'erst ansehen, dann ersetzen' })}
     </div>
-    <p class="neben">Enthält alles: Plan, Einkauf und Kochstand.</p>
+    <p class="neben">Enthält alles: Plan, Einkauf, Kochstand, Notizen und Sterne. Beim Laden bleibt von Notizen und Sternen der neuere Eintrag.</p>
     <h3 class="abschnittsname">Status</h3>
     <div class="karte">
       ${statusZeile('Letzte Sicherung', tag(letzteSicherung()) || 'noch keine')}
@@ -86,6 +86,7 @@ const ladeSeite = ({ gelesen }) => seite('Sicherung laden?', zurueck, `<h2>Siche
     ${kenntNichtAlles(gelesen) ? unbekanntHinweis(gelesen, 'Danach die Datei noch einmal wählen. ') : ''}
     ${ausDerSicherung(`Sicherung vom ${tag(gelesen.vom)}`, gelesen)}
     ${diesesGeraet('enden mit dem Ersetzen')}
+    ${vonMirSatz(gelesen)}
     <p class="neben">${KOPIE}</p>`,
   kenntNichtAlles(gelesen) ? fussMitNeuLaden('neuLaden', 'sicherungErsetzen', 'Trotzdem ersetzen') : fuss('sicherungErsetzen', 'Ersetzen'));
 

@@ -1,17 +1,35 @@
-// Ein Rezept: Kopfbild, Zeiten, Vorabgruppen, Bausteine, Notizen.
-import { esc, dauer, anzahl, kurz } from '../helfer.js';
+// Ein Rezept: Kopfbild, Zeiten, Portionen mit der Gesamtliste, Vorabgruppen, Bausteine, Notizen, „Von mir".
+import { esc, dauer, anzahl, kurz, mengeText } from '../helfer.js';
 import { rezept, erledigt, tageText } from '../modell/rezepte.js';
+import { portionenWahl, stellePortionen } from '../modell/portionen.js';
+import { alleZutaten, herkunftText } from '../modell/einkauf.js';
 import { adresse } from '../adressen.js';
-import { punkt, titelfoto, pfeil } from '../ui/bausteine.js';
+import { punkt, titelfoto, pfeil, zutatZeile } from '../ui/bausteine.js';
 import { zurueckKnopf, teilenKnopf } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
 import { rezeptAktionsreihe, rezeptAktionen } from './teile/rezeptleiste.js';
+import { portionenRegler } from './teile/portionswahl.js';
+import { vonMirAbschnitt, vonMirAktionen, vonMirEingaben, vonMirWahlen, vonMirFokus, sichereEntwurf } from './teile/vonmir.js';
 import { terminBlatt, blattEingaben } from './teile/terminblatt.js';
+
+let zutatenOffen = false;
+let offenFuer = null;
 
 const ZEITEN = [['arbeit', 'Arbeit'], ['gesamt', 'gesamt'], ['amTag', 'am Tag selbst']];
 
 const zeiten = (r) =>
   `<div class="zeiten">${ZEITEN.map(([k, t]) => `<div><b>${dauer(r.zeiten?.[k])}</b><small>${t}</small></div>`).join('')}</div>`;
+
+/** Eine Zahl für das ganze Gericht, darunter die Gesamtliste über alle Teile (V-C01 bis V-C03). */
+function portionenKarte(r) {
+  const alle = alleZutaten(r);
+  const zeilen = zutatenOffen ? alle.map((x) => zutatZeile({
+    name: x.name, menge: mengeText(x.menge, x.einheit), vorbereitung: herkunftText(x) || x.vorbereitung
+  })).join('') : '';
+  return `<div class="karte portionenkarte">${portionenRegler(portionenWahl(r, { mitTermin: true }), 'portion')}
+          <button type="button" class="zeile aufklappen" data-aktion="alleZutaten" aria-expanded="${zutatenOffen}"><b class="zeile-text">Alle Zutaten</b>`
+    + `<small>${anzahl(alle.length, 'Zutat', 'Zutaten')}</small>${pfeil}</button>${zeilen}</div>`;
+}
 
 /** Ein Feld je Vorlauf, das früheste zuerst. */
 function vorabGruppen(r) {
@@ -60,6 +78,11 @@ function kopf(r) {
 
 export const rezeptSeite = {
   titel: (id) => kurz(rezept(id)),
+  betreten(id) {
+    sichereEntwurf();
+    if (offenFuer !== id) { offenFuer = id; zutatenOffen = false; }
+  },
+  verlassen: sichereEntwurf,
   zeichne(id) {
     merkeRollstand();
     const r = rezept(id);
@@ -68,16 +91,25 @@ export const rezeptSeite = {
       <div class="blattseite">
         ${kopf(r)}
         ${zeiten(r)}
+        ${portionenKarte(r)}
         ${vorabGruppen(r)}
         <div class="karte">${r.bausteine.map((b) => bausteinZeile(r, b)).join('')}</div>
         ${notizen(r)}
+        ${vonMirAbschnitt(r)}
         ${quelle(r.quelle)}
       </div>`,
       leiste: { reiter: true, aktionen: rezeptAktionsreihe(r) },
       blatt: terminBlatt(),
-      aktionen: rezeptAktionen(r),
+      aktionen: {
+        ...rezeptAktionen(r),
+        ...vonMirAktionen(r),
+        portion: (el) => { stellePortionen(r, Number(el.dataset.key)); return true; },
+        alleZutaten: () => { zutatenOffen = !zutatenOffen; return true; }
+      },
+      wahlen: vonMirWahlen(r),
+      fokus: vonMirFokus,
       danach: stelleRollstandHer
     };
   },
-  eingaben: blattEingaben
+  eingaben: { ...blattEingaben, ...vonMirEingaben }
 };
