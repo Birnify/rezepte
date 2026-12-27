@@ -60,7 +60,7 @@ function tagesKopf(rechnung, essen) {
 function tagesKarte(alle, tag, rechnung, essen) {
   const liste = postenAmTag(alle, tag);
   const nichts = `<p>${tag === heute() ? 'Heute' : 'An diesem Tag'} ist nichts zu tun.</p>`;
-  return `<div class="karte"><div class="tageskopf"><h2>${tag === heute() ? 'Heute' : tagKurz(tag)}</h2>${liste.length ? tagesKopf(rechnung, essen) : nichts}</div>
+  return `<div class="karte tageskarte"><div class="tageskopf"><h2>${tag === heute() ? 'Heute' : tagKurz(tag)}</h2>${liste.length ? tagesKopf(rechnung, essen) : nichts}</div>
     ${nachGericht(liste).map((x) => gerichtTeile(x, tag)).join('')}
   </div>`;
 }
@@ -99,11 +99,12 @@ function ohneTermin(offen, hatDatierte) {
 }
 
 function seitenInhalt({ liste, datiert, tage, offen }, alle, ...heutiges) {
-  if (!liste.length) return leererPlan();
+  if (!liste.length) return leererPlan() + sicherungsZeile();
   return `${wochenLeiste(alle, datiert)}
         ${tagesKarte(alle, ...heutiges)}
-        ${tage.map(terminAbschnitt).join('')}
-        ${ohneTermin(offen, !!datiert.length)}`;
+        <div class="planliste">${tage.map(terminAbschnitt).join('')}
+        ${ohneTermin(offen, !!datiert.length)}
+        ${sicherungsZeile()}</div>`;
 }
 
 /**
@@ -143,10 +144,9 @@ export const plan = {
     const essen = esstage(alle, tag, rechnung?.warnungen ?? []);
     const kopfKnopf = gliederung.liste.length ? `<a class="pille" href="${esc(adresse.rezepte())}">Rezept hinzufügen</a>` : '';
     return {
-      html: `<div class="seite">
+      html: `<div class="seite planseite${gliederung.liste.length ? '' : ' leerseite'}">
         <div class="planskopf"><h1>Plan</h1>${kopfKnopf}</div>
         ${seitenInhalt(gliederung, alle, tag, rechnung, essen)}
-        ${sicherungsZeile()}
       </div>`,
       leiste: { reiter: true, aktionen: kochAktion(tag, essen) },
       blatt: terminBlatt() || sicherungsBlatt(),

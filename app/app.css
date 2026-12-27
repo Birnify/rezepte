@@ -115,6 +115,10 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .suchfeld:has(input:focus) { outline: 2px solid var(--schrift); }
 .chips { display: flex; gap: 8px; overflow-x: auto; margin-right: -16px; padding-right: 16px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
+/* Rechts kommt noch etwas (ui/kapselreihe.js): Die Reihe läuft dort aus */
+.chips.mehr { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+/* Mit der Maus gibt es kein Wischen: dort ein schmaler Rollbalken */
+@media (hover: hover) and (pointer: fine) { .chips { scrollbar-width: thin; scrollbar-color: #8A8A85 transparent; padding-bottom: 6px; } }
 .chip { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #FFFFFF; }
 .chip[aria-pressed="true"] { font-weight: 600; background: var(--schrift); color: #FFFFFF; }
 .trennstrich { flex: none; align-self: center; width: 1px; height: 28px; margin: 0 4px; background: rgba(17,17,17,.25); }
@@ -134,6 +138,11 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .hero-fuss .gross { font-size: 28px; font-weight: 600; line-height: 1.2; }
 .zweizeilig { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .rezeptzeile .zeile-text { line-height: 1.3; }
+@media (max-width: 359px) { .rezeptzeile .zeile-text > b { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; } }
+/* Damit die Karte 100 px hoch bleibt (ui/kartenhoehe.js) */
+.knapp > small { -webkit-line-clamp: 1; }
+.ohneunter > small { display: none; }
+.ohneunter > b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .rezeptzeile { min-height: 100px; display: flex; gap: 14px; align-items: center; padding: 8px 16px 8px 8px; }
 .vorschau { flex: none; width: 84px; height: 84px; border-radius: 14px; object-fit: cover; }
 
@@ -144,6 +153,9 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .blattseite { margin-top: -24px; position: relative; background: var(--grund); border-radius: var(--radius) var(--radius) 0 0; padding: 20px 16px 0; display: flex; flex-direction: column; gap: 16px; }
 .zeiten { display: flex; flex-wrap: wrap; gap: 8px; }
 .zeiten > div { flex: 1; display: flex; flex-direction: column; }
+/* „vorbereitbar“, eine eigene Zeile über den Zeiten */
+.zeiten > .markenzeile { flex: 0 0 100%; align-items: flex-start; }
+.marke { padding: 4px 12px; border-radius: 14px; background: var(--flaeche); font-size: 14px; line-height: 1.35; }
 .zeiten b { font-size: 20px; line-height: 1.3; white-space: nowrap; }
 .gruppen { display: flex; flex-wrap: wrap; gap: 8px; }
 .gruppe { flex: 1 1 0; min-width: 100px; min-height: 88px; border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 8px; background: #FFFFFF; }
@@ -189,6 +201,7 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .nr { flex: none; min-width: 20px; color: var(--neben); }
 
 /* Plan */
+.planliste { display: contents; }
 .planskopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .pille { min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--flaeche); display: flex; align-items: center; font-weight: 600; }
 .woche, .tagreihe { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -286,6 +299,7 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .terminneben { display: flex; gap: 8px; }
 .terminneben .umriss { flex: 1 1 auto; white-space: nowrap; background: #FFFFFF; }
 /* Die Hauptaktion bleibt zu sehen, wenn das Blatt höher ist als das Fenster */
+.terminblatt { scroll-padding: 80px 0 calc(64px + var(--unten)); }
 .terminblatt > .umriss.haupt { position: sticky; z-index: 1; bottom: 0; }
 .terminblatt > .umriss.haupt::before { content: ''; position: absolute; z-index: -1; left: -16px; right: -16px; top: -12px; bottom: calc(-1 * var(--unten)); background: linear-gradient(to bottom, rgba(250,250,247,0), var(--grund) 12px); }
 .terminblatt > .umriss.haupt::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--schrift); }
@@ -318,8 +332,8 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .aktion { pointer-events: auto; flex: 0 0 auto; min-width: 44px; height: 52px; padding: 0 12px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; font-size: 17px; font-weight: 400; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(17,17,17,.14); box-shadow: 0 4px 16px rgba(0,0,0,.1); }
 .aktion svg { flex: none; }
 .aktion.haupt { flex: 1 0 auto; font-weight: 600; color: #FFFFFF; background: var(--schrift); border-color: var(--schrift); }
-.aktion:disabled { opacity: .35; cursor: default; }
-.aktion.haupt:disabled { opacity: 1; background: #E6E6E6; border-color: #E6E6E6; color: #5C5C5C; }
+/* Gesperrt sieht überall gleich aus (Kochmodus und Pille: bei ihren Regeln) */
+.aktion:disabled { background: #E6E6E6; border-color: #E6E6E6; color: #5C5C5C; box-shadow: none; cursor: default; }
 .leistenhinweis { text-align: center; }
 .wort-lang { display: none; }
 @media (min-width: 470px) { .wort-lang { display: inline; } .wort-kurz { display: none; } }
@@ -542,7 +556,7 @@ body:has(.kochmodus) .unterzone { display: none; }
 .schrittknopf svg { flex: none; }
 .schrittknopf.haupt { background: var(--schrift); box-shadow: none; color: #FFFFFF; font-weight: 600; }
 .schrittknopf.restlesen { box-shadow: inset 0 0 0 2px var(--schrift); font-weight: 600; }
-.schrittknopf:disabled { opacity: .35; cursor: default; }
+.schrittknopf:disabled { background: #E6E6E6; box-shadow: none; color: #5C5C5C; cursor: default; }
 .kochmodus.ungelesen .schrittknopf[data-aktion="kochHaupt"], .kochmodus:not(.ungelesen) .restlesen { display: none; }
 /* Tippsperre: 1 s nach jeder Änderung; was bis zum Lesen gesperrt ist, bleibt grau und nennt den Grund */
 .tippsperre :is(.schrittknopf:not(:disabled), .breitknopf, .tonaus > span, .tafelknopf:not(:disabled), .aus, .eigener.start, .beenden) { opacity: .4; }
@@ -755,7 +769,7 @@ body:has(.kochtafel) .ofenflaeche svg { width: 28px; height: 28px; }
 .tafelknopf svg { flex: none; width: 24px; height: 24px; }
 .tafelknopf.haupt { border-color: var(--schrift); background: var(--schrift); color: #FFFFFF; font-weight: 600; }
 .tafelknopf.rand { border: 2px solid var(--schrift); font-weight: 600; }
-.tafelknopf:disabled { opacity: .35; cursor: default; }
+.tafelknopf:disabled { border-color: #E6E6E6; background: #E6E6E6; color: #5C5C5C; cursor: default; }
 /* Reicht der Platz auch beim kleinsten Satz nicht (`waehleQuer`), rückt alles andere zusammen; zuletzt weichen Restzeit und Wechselblock. */
 .kochtafel:is([data-eng="1"], [data-eng="2"], [data-eng="3"]) > .kochkarte { gap: 12px; padding-top: calc(12px + var(--oben)); padding-bottom: max(12px, calc(env(safe-area-inset-bottom) + 6px)); }
 .kochtafel:is([data-eng="1"], [data-eng="2"], [data-eng="3"]) .fortschritt { margin: 8px 0; }
@@ -1089,7 +1103,7 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
 .linkfeld textarea::placeholder { color: var(--neben); }
 .gegenueber .mitfotos { flex-wrap: wrap; row-gap: 2px; }
 .gegenueber .mitfotos small { flex: 1 0 100%; }
-.pille:disabled { color: var(--neben); font-weight: 400; cursor: default; }
+.pille:disabled { background: #E6E6E6; color: #5C5C5C; font-weight: 400; cursor: default; }
 .statuszeile .pille { flex: none; }
 .staende { display: flex; flex-direction: column; gap: 12px; }
 .staende .stapel > p { padding: 0 4px; }
@@ -1158,13 +1172,81 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
   .meldungskarte { font-size: 20px; }
 }
 
-/* Einkauf am Tablet (V-D28, V-D29, V-D35): zwei Spalten, Schrift wie am Telefon */
+/* Die Seiten am Tablet (V-D23 bis V-D40): Platz für zwei Spalten, Schrift und Zeilenhöhen wie am Telefon */
 @media (min-width: 700px) and (orientation: portrait), (min-width: 900px) and (min-height: 700px) and (orientation: landscape) {
-  body:has(.einkaufseite) { max-width: 1180px; }
-  .einkaufseite, .einkaufseite.eng { padding-left: 32px; padding-right: 32px; }
+  body:has(.uebersicht, .planseite, .einkaufseite, .zweispalter) { max-width: 1180px; }
+  :is(.uebersicht, .planseite, .einkaufseite, .teilseite) { padding-left: 32px; padding-right: 32px; }
+  .seite:is(.uebersicht, .planseite, .einkaufseite):not(.eng) { padding-top: calc(32px + var(--oben)); }
+  .kopfzeile:has(+ :is(.teilseite, .einkaufseite)) { padding: calc(32px + var(--oben)) 32px 0; }
+  body:has(.uebersicht, .planseite, .einkaufseite, .zweispalter) .unterzone::before { left: calc(50% - 50vw); right: calc(50% - 50vw); }
+  .leerseite > .karte { width: 100%; max-width: 480px; }
+
+  /* Rezepte: Suche neben dem Titel, das Karussell in voller Breite, die Karten im Raster */
+  .uebersicht { --ueber: 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 16px 24px; align-items: center; }
+  .uebersicht > :not(h1, .suchfeld) { grid-column: 1 / -1; min-width: 0; }
+  .uebersicht .chips { margin-right: calc(-1 * var(--ueber)); padding-right: var(--ueber); }
+  #treffer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+  #treffer > .karussell { grid-column: 1 / -1; margin-right: calc(-1 * var(--ueber)); padding-right: var(--ueber); border-radius: var(--radius) 0 0 var(--radius); }
+  .karussell .hero { flex-basis: calc(100% - 64px); }
+  .karussell .hero:only-child { flex-basis: 100%; }
+  .hero-fuss { right: auto; max-width: min(480px, calc(100% - 24px)); }
+
+  /* Rezept, Gericht, Teil: links Foto und Zutaten, rechts Teile und Schritte */
+  .zweispalter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .spaltenteil { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .zweispalter:is(.rezeptseite, .gerichtseite) { padding: calc(32px + var(--oben)) 32px 0; }
+  .spaltenteil .kopf { height: 300px; border-radius: var(--radius); }
+  .spaltenteil .schwebt { top: 16px; }
+  .spaltenteil .zeiten { gap: 8px 24px; }
+  .spaltenteil .zeiten > div:not(.markenzeile) { flex: none; }
+  .gruppe { gap: 10px; padding: 14px 16px 16px; }
+  .gruppe .klein { font-size: 17px; font-weight: 600; }
+  .gruppe .klein::first-letter { text-transform: uppercase; }
+  .haufen { gap: 14px; padding: 4px; }
+  .gerichtseite { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .gerichtseite .kopf { height: 240px; }
+  /* Der Tag eines Teils steht neben dem Text statt darunter */
+  .gerichtseite .planteil-mitte { flex-direction: row; align-items: center; gap: 12px; }
+  .gerichtseite .planteil .ganz { display: inline-block; max-width: 100%; white-space: normal; }
+  .gerichtseite .tagkapsel { flex: none; align-self: center; margin: 0; padding: 0 14px; }
+
+  /* Plan: links Wochenleiste und Gerichte, rechts der gewählte Tag */
+  .planseite:not(.leerseite) { display: grid; grid-template: auto auto 1fr / repeat(2, minmax(0, 1fr)); gap: 12px 24px; align-items: start; }
+  .planseite > .planskopf { grid-column: 1 / -1; margin-bottom: 8px; }
+  .planseite > .tageskarte { grid-area: 2 / 2 / span 2; }
+  .planseite > .planliste { grid-area: 3 / 1; }
+  .planseite .woche .tag { min-width: 44px; }
+  .planliste { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+}
+@media (min-width: 700px) and (orientation: portrait) {
+  /* Schmale Spalte: die Vorlaufgruppen als Zeilen untereinander, der Tag ohne Symbol */
+  .gruppen { flex-direction: column; gap: 0; border-radius: var(--radius); background: #FFFFFF; overflow: hidden; }
+  .gruppe { flex: none; min-height: 64px; flex-direction: row; align-items: center; padding: 4px 16px; border-radius: 0; background: none; }
+  .gruppe + .gruppe { border-top: 1px solid var(--linie); }
+  .gruppe .klein { flex: none; }
+  .haufen { flex: 1; justify-content: flex-end; }
+  .gerichtseite .tagkapsel svg { display: none; }
+  .spaltenteil .zeiten { column-gap: 16px; }
+  .spaltenteil .zeiten b { font-size: 17px; }
+}
+/* iPad mini hochkant: neben dem Tag bliebe zu wenig Platz für den Text */
+@media (min-width: 700px) and (max-width: 799px) and (orientation: portrait) {
+  .gerichtseite .planteil-mitte { flex-direction: column; align-items: stretch; gap: 0; }
+  .gerichtseite .tagkapsel { align-self: flex-start; margin: 4px 0 8px; }
+}
+@media (min-width: 900px) and (min-height: 700px) and (orientation: landscape) {
+  .uebersicht { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+  .zweispalter, .planseite:not(.leerseite) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+}
+/* Drei Karten nebeneinander erst, wenn lange Namen in eine Zeile passen */
+@media (min-width: 1000px) and (min-height: 700px) and (orientation: landscape) { #treffer { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Breiter als der Inhalt: Nichts läuft über den rechten Rand der Seite hinaus */
+@media (min-width: 1181px) and (min-height: 700px) and (orientation: landscape) { .uebersicht { --ueber: 0px; } #treffer > .karussell { border-radius: var(--radius); } }
+
+/* Einkauf am Tablet (V-D28, V-D29, V-D35): zwei Spalten */
+@media (min-width: 700px) and (orientation: portrait), (min-width: 900px) and (min-height: 700px) and (orientation: landscape) {
   .einkaufskopf { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
   .ansichtswahl { flex: 0 0 320px; }
-  body:has(.einkaufseite) .unterzone::before { left: calc(50% - 50vw); right: calc(50% - 50vw); }
   :is(.bestellen, .laden):not(:has(> .ladenliste:empty)) { display: grid; grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); gap: 12px 24px; align-items: start; }
   :is(.einkaufswahl, .ladenliste) { grid-column: 1; }
   .einkaufswahl { grid-row: 1; }

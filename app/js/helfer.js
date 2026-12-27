@@ -9,6 +9,19 @@ export const kleinesFoto = (x) => (x.bild && x.bildfarbe
   ? `${x.bild.replace(/^bilder\//, 'bilder/klein/')}?${x.bildfarbe.slice(1)}`
   : x.bild || null);
 
+/** Kontrast zweier Farben #RRGGBB nach WCAG, 1 bis 21. */
+export function kontrast(a, b) {
+  const licht = (farbe) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => parseInt(farbe.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl + 0.05;
+  };
+  return Math.max(licht(a), licht(b)) / Math.min(licht(a), licht(b));
+}
+const SCHWARZ = '#111111';
+const WEISS = '#FFFFFF';
+/** Die Schrift, die auf dieser Farbe besser zu lesen ist: Schwarz oder Weiß. Danach richten sich App und `pruefen.mjs`. */
+export const schriftAuf = (farbe) => (kontrast(farbe, SCHWARZ) > kontrast(farbe, WEISS) ? SCHWARZ : WEISS);
+
 /** **…** wird halbfett und nicht umbrochen. */
 export const fett = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 

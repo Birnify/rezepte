@@ -3,7 +3,9 @@
 import { unvereinbareEinheiten } from './waren.mjs';
 import { ohneKlammern } from './klammern.mjs';
 import { mengenzahlen } from './mengenzahlen.mjs';
-import { fehlendeKuerzel, TEILFARBEN } from './teilangaben.mjs';
+import { fehlendeKuerzel } from './teilangaben.mjs';
+
+export const { kontrast, schriftAuf } = await import('../app/js/helfer.js');
 
 export const UMRECHNUNG = 'daten/umrechnung.json';
 export const LAENGEN = { text: 160, hinweis: 90, fertig: 90, 'vorab.hinweis': 60 };
@@ -34,7 +36,7 @@ export const REGELN = {
   'gezaehlt-bruch': 'gezählte Zutaten: ganze oder halbe Stück',
   ansatz: '„ansatz" ist eine ganze Zahl und nicht kleiner als „portionen"',
   kuerzel: 'Teil ohne Foto hat ein eigenes Kürzel aus zwei Zeichen',
-  farbkontrast: 'Teilfarbe 3:1 zu Weiß, Schrift darauf 4,5:1',
+  farbkontrast: 'Teilfarbe 3:1 zu Karte und Seitengrund, Schrift darauf 4,5:1',
   zeiten: '„zeiten" und „arbeit" passen zu den Teilen und ihren Schritten',
   einheiten: 'gleicher Zutatenname, gleiche Einheit in allen Rezepten',
   umrechnung: `${UMRECHNUNG} ist richtig gebaut`,
@@ -316,21 +318,14 @@ function pruefeKuerzel(rezept, melde) {
   }
 }
 
-/** Kontrast zweier Farben #RRGGBB nach WCAG. */
-export function kontrast(a, b) {
-  const hell = (farbe) => {
-    const [r, g, bl] = [1, 3, 5].map((i) => parseInt(farbe.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
-    return 0.2126 * r + 0.7152 * g + 0.0722 * bl + 0.05;
-  };
-  return Math.max(hell(a), hell(b)) / Math.min(hell(a), hell(b));
-}
-
-/** Ring gegen Weiß 3:1, Buchstaben auf der Fläche 4,5:1. Auf Gelb steht Schwarz, auf den übrigen Weiß. */
+/** Worauf Kreise und Ringe liegen: Karte und Seitengrund (`--grund` in app.css). */
+const GRUND = ['#FFFFFF', '#FAFAF7'];
+/** Ring gegen beides 3:1, Buchstaben auf der Fläche 4,5:1; ihre Farbe wählt die App selbst (`schriftAuf`). */
 function pruefeFarbe(b, melde) {
   const zahl = (n) => n.toFixed(2).replace('.', ',');
-  const ring = kontrast(b.farbe, '#FFFFFF');
-  if (ring < 3) return melde(`${b.farbe} hat ${zahl(ring)}:1 zu Weiß, nötig 3:1 (ersetzen: node werkzeug/pruefen.mjs --farben)`);
-  const schrift = Object.values(TEILFARBEN).find((x) => x.farbe === b.farbe.toUpperCase())?.schrift ?? '#FFFFFF';
+  const ring = Math.min(...GRUND.map((grund) => kontrast(b.farbe, grund)));
+  if (ring < 3) return melde(`${b.farbe} hat ${zahl(ring)}:1 zum Grund, nötig 3:1 (ersetzen: node werkzeug/pruefen.mjs --farben)`);
+  const schrift = schriftAuf(b.farbe);
   const buchstabe = kontrast(b.farbe, schrift);
   if (buchstabe < 4.5) melde(`${b.farbe}: Schrift ${schrift} hat darauf ${zahl(buchstabe)}:1, nötig 4,5:1`);
 }

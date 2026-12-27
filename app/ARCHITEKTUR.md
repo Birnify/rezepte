@@ -346,6 +346,9 @@ Lesen und Ändern als Funktionen im passenden Modell.
 ## Tablet-Modus und Kochmodus
 
 - `ui/lage.js` liest die Lage (`telefon`, `hoch`, `quer`) aus der CSS-Variable `--lage`; die Grenzwerte stehen nur in `app.css`.
+- **Seiten am Tablet:** Übersicht, Plan und Einkauf ordnet allein `app.css` um. Rezept, Gericht und Teil haben je einen Aufbau für eine und für zwei Spalten (`breit()` aus `ui/lage.js`) und tragen `data-lage`: Wechselt beim Drehen die Lage, zeichnet `app.js` sie neu.
+- **Übersicht:** `ui/kartenhoehe.js` hält jede Rezeptkarte bei 100 px (Untertitel eine Zeile, zur Not keine), `ui/kapselreihe.js` lässt die Kapselreihe rechts auslaufen, solange dort noch Kapseln kommen.
+- **Teilfarben:** Ob Schwarz oder Weiß darauf steht, entscheidet `schriftAuf` (`helfer.js`) nach dem Kontrast; `werkzeug/format7.mjs` prüft mit derselben Funktion.
 - `modell/schrittzutaten.js`: Zutaten eines Schritts aus dem Satz, Mengen im Satz umrechnen. `modell/rangfolge.js`: was bei vollem Bildschirm weicht (`data-weg`: Ablage, `data-eng`: Kopf, Abstände, Knöpfe). Beide rein und getestet.
 - `ansichten/teile/kochtafel.js` (Karte mit Satz), `kochablage.js` (Timer, Zutaten des Schritts, „Danach"); `kochen.js` setzt sie je Lage zusammen.
 - Teilen: Adresse über `adresse.teilen`, Weitergabe über `dienste/teilen.js`; die Zielseiten `r/<id>/` erzeugt `werkzeug/bauen.mjs`.

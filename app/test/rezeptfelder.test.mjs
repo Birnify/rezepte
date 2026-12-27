@@ -10,7 +10,8 @@ const { daten, faktor, portionen, setzePortionen, naechstePortionen, ansatzHinwe
 const { timerBis, nachsehZeilen, lagerZeile, fertigZeile } = await import('../js/modell/schrittangaben.js');
 const { kochBild, weiter, zustandText, zustandMitGrad } = await import('../js/modell/kochfolge.js');
 const { z } = await import('../js/modell/stand.js');
-const { punkt, schwarzAuf } = await import('../js/ui/bausteine.js');
+const { punkt } = await import('../js/ui/bausteine.js');
+const { schriftAuf } = await import('../js/helfer.js');
 
 const MIN = 60000;
 const zutat = (menge, einheit, name, mehr) => ({ menge, einheit, name, ...mehr });
@@ -194,5 +195,5 @@ test('Kreis ohne Foto: das Kürzel, sonst der Anfangsbuchstabe; Schwarz auf Gelb
   assert.match(punkt({ name: 'Gänsejus', kuerzel: 'Gj', farbe: '#A87900' }), /class="punkt ring buchstabe hell"[^>]*>Gj</);
   assert.match(punkt({ name: 'Gänsejus', farbe: '#1F4E9C' }, 32), /class="punkt ring buchstabe klein"[^>]*>G</);
   assert.match(punkt({ name: 'Jus', kuerzel: 'Ju', bild: 'x.jpg' }), /data-buchstabe="Ju"/);
-  assert.deepEqual(['#A87900', '#1F4E9C', '#C05500', '#177E7E', '#6B4FA3', '#6E7480', '#111111'].map(schwarzAuf), [true, false, false, false, false, false, false]);
+  assert.deepEqual(['#A87900', '#1F4E9C', '#C05500', '#177E7E', '#6B4FA3', '#6E7480', '#111111'].map((f) => schriftAuf(f) === '#111111'), [true, false, false, false, false, false, false]);
 });

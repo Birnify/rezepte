@@ -6,13 +6,18 @@ export function lage() {
   return gelesen;
 }
 
+/** Ab der Tablet-Grenze stehen die Seiten in zwei Spalten. */
+export const breit = () => lage() !== 'telefon';
+
 /** Zu niedrig für eine Kochkarte mit festem Fuß (Telefon quer, 200 % Zoom)? */
 export const istNiedrig = () => getComputedStyle(document.documentElement).getPropertyValue('--niedrig').trim() === '1';
 
 /** Ruft `tun()`, sobald die Lage nicht mehr die zuletzt gezeichnete ist (Drehen, Fenstergröße). */
+const horcher = [];
 export function beiLagewechsel(tun) {
+  if (horcher.push(tun) > 1) return;
   window.addEventListener('resize', () => {
     const vorher = gelesen;
-    if (vorher && lage() !== vorher) tun();
+    if (vorher && lage() !== vorher) horcher.forEach((x) => x());
   });
 }

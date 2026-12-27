@@ -7,6 +7,8 @@ import { termin } from '../modell/plan.js';
 import { heuteDran } from '../modell/kochen.js';
 import { lupe, kreuz } from '../ui/icons.js';
 import { foto, pfeil } from '../ui/bausteine.js';
+import { zeigeObMehr } from '../ui/kapselreihe.js';
+import { passeKartenAn, beobachteKarten } from '../ui/kartenhoehe.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 
 let auswahl = ALLES;
@@ -118,6 +120,7 @@ function zeige(neu) {
   document.getElementById('trefferzeile').innerHTML = status;
   document.getElementById('trefferknopf').innerHTML = knopf;
   document.getElementById('treffer').innerHTML = treffer(liste);
+  passeKartenAn();
   document.querySelector('.suche-leeren').hidden = !auswahl.suche;
   for (const el of document.querySelectorAll('.chip')) {
     const an = el.dataset.aktion === 'filter' ? auswahl.filter.includes(el.dataset.key) : (el.dataset.key || null) === auswahl.kategorie;
@@ -135,7 +138,7 @@ export const uebersicht = {
     const liste = trefferListe(auswahl);
     const { klasse, status, knopf } = kopfInhalt(liste.length);
     return {
-      html: `<div class="seite">
+      html: `<div class="seite uebersicht">
       <h1>Rezepte</h1>
       ${suchfeld()}
       ${kapselReihe()}
@@ -143,7 +146,7 @@ export const uebersicht = {
       <div id="treffer" class="stapel">${treffer(liste)}</div>
     </div>`,
       leiste: { reiter: true },
-      danach: () => { stelleRollstandHer(); ladeScharfe(); }
+      danach: () => { stelleRollstandHer(); ladeScharfe(); zeigeObMehr(); beobachteKarten(); }
     };
   },
   zuruecksetzen() {

@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import './umgebung.mjs';
 import { WURZEL, pruefeAlles } from '../../werkzeug/pruefen.mjs';
 import { mengenzahlen } from '../../werkzeug/mengenzahlen.mjs';
-import { pruefeRezept7, pruefeFormat7, pruefeUmrechnung, kontrast, zaehlung, zeile, istHinweis, REGELN } from '../../werkzeug/format7.mjs';
+import { pruefeRezept7, pruefeFormat7, pruefeUmrechnung, kontrast, schriftAuf, zaehlung, zeile, istHinweis, REGELN } from '../../werkzeug/format7.mjs';
 import { kuerzelVorschlag, fehlendeKuerzel, setzeKuerzel, setzeFarben, TEILFARBEN } from '../../werkzeug/teilangaben.mjs';
 import { vergibIds, ZAEHLER } from '../../werkzeug/schritt-ids.mjs';
 
@@ -280,7 +280,12 @@ test('ansatz, kuerzel und farbkontrast', () => {
   assert.deepEqual(regeln(rezept(teil({ kuerzel: undefined, bild: 'bilder/x.jpg' }))), []);
   assert.ok(Math.abs(kontrast('#000000', '#FFFFFF') - 21) < 0.01);
   for (const alt of ['#F2C230', '#E07B2E']) assert.deepEqual(regeln(rezept(teil({ farbe: alt }))), ['farbkontrast']);
-  for (const { farbe } of Object.values(TEILFARBEN)) assert.deepEqual(regeln(rezept(teil({ farbe }))), [], farbe);
+  for (const { farbe, schrift } of Object.values(TEILFARBEN)) {
+    assert.deepEqual(regeln(rezept(teil({ farbe }))), [], farbe);
+    assert.equal(schriftAuf(farbe), schrift, farbe);
+    for (const grund of ['#FFFFFF', '#FAFAF7']) assert.ok(kontrast(farbe, grund) >= 3, `Ring ${farbe} auf ${grund}`);
+  }
+  assert.deepEqual(regeln(rezept(teil({ farbe: '#949494' }))), ['farbkontrast'], 'auf Weiß gerade noch 3:1 reicht nicht, wenn der Seitengrund dunkler ist');
   assert.ok(kontrast('#A87900', '#FFFFFF') < 4.5, 'deshalb Schwarz auf Gelb');
 });
 

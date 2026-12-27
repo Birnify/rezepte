@@ -14,6 +14,7 @@ import { wechsleBeimStart, sucheUnbekanntesRezept, beobachteFassung } from './js
 import { beobachteFotos } from './js/dienste/fotos.js';
 import { ersetzeFehlendesFoto, merkeGeladenesFoto } from './js/ui/bausteine.js';
 import { hinweis, pruefeMeldung, geradeGemeldet, schliesseMeldungMitEscape, beiTipp } from './js/ui/hinweis.js';
+import { beiLagewechsel } from './js/ui/lage.js';
 import { unterzone, messeZone, beobachteZone } from './js/ui/unterzone.js';
 import { takt, schreibeZeiten } from './js/ansichten/teile/timer.js';
 import { ladeVonDatei } from './js/ansichten/teile/sicherungsblatt.js';
@@ -48,6 +49,8 @@ nachDemZeichnen((_, meldung) => {
   else if (meldung && !geradeGemeldet()) hinweis(statt || meldung);
   statt = '';
 });
+// Seiten, die am Tablet anders aufgebaut sind (`data-lage`); der Kochmodus sorgt für sich selbst.
+beiLagewechsel(() => { if (document.querySelector('[data-lage]')) neuZeichnen(); });
 window.addEventListener('keydown', schliesseMeldungMitEscape);
 window.addEventListener('click', beiTipp, true);
 // Fehlende Fotos ersetzen

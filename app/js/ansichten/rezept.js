@@ -1,13 +1,14 @@
 // Ein Rezept: Kopfbild, Zeiten, Portionen mit der Gesamtliste, Vorabgruppen, Bausteine, Notizen, „Von mir".
-import { esc, dauer, anzahl, kurz, mengeText } from '../helfer.js';
+import { esc, dauer, anzahl, kurz } from '../helfer.js';
 import { rezept, erledigt, tageText } from '../modell/rezepte.js';
 import { portionenWahl, stellePortionen } from '../modell/portionen.js';
-import { alleZutaten, herkunftText } from '../modell/einkauf.js';
 import { adresse } from '../adressen.js';
-import { punkt, titelfoto, pfeil, zutatZeile } from '../ui/bausteine.js';
+import { punkt, titelfoto, pfeil } from '../ui/bausteine.js';
+import { breit } from '../ui/lage.js';
 import { zurueckKnopf, teilenKnopf } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
 import { rezeptAktionsreihe, rezeptAktionen } from './teile/rezeptleiste.js';
+import { zutatenListe, zutatenKarte } from './teile/allezutaten.js';
 import { portionenRegler } from './teile/portionswahl.js';
 import { vonMirAbschnitt, vonMirAktionen, vonMirEingaben, vonMirWahlen, vonMirFokus, sichereEntwurf } from './teile/vonmir.js';
 import { terminBlatt, blattEingaben } from './teile/terminblatt.js';
@@ -17,18 +18,20 @@ let offenFuer = null;
 
 const ZEITEN = [['arbeit', 'Arbeit'], ['gesamt', 'gesamt'], ['amTag', 'am Tag selbst']];
 
-const zeiten = (r) =>
-  `<div class="zeiten">${ZEITEN.map(([k, t]) => `<div><b>${dauer(r.zeiten?.[k])}</b><small>${t}</small></div>`).join('')}</div>`;
+const VORBEREITBAR = 'vorbereitbar';
+
+/** Arbeit, gesamt, am Tag; darüber die Marke „vorbereitbar". */
+const zeiten = (r) => `<div class="zeiten">${r.merkmale?.includes(VORBEREITBAR) ? `<div class="markenzeile"><span class="marke">${VORBEREITBAR}</span></div>` : ''}`
+  + `${ZEITEN.map(([k, t]) => `<div><b>${dauer(r.zeiten?.[k])}</b><small>${t}</small></div>`).join('')}</div>`;
+
+const regler = (r) => portionenRegler(portionenWahl(r, { mitTermin: true }), 'portion');
 
 /** Eine Zahl für das ganze Gericht, darunter die Gesamtliste über alle Teile (V-C01 bis V-C03). */
 function portionenKarte(r) {
-  const alle = alleZutaten(r);
-  const zeilen = zutatenOffen ? alle.map((x) => zutatZeile({
-    name: x.name, menge: mengeText(x.menge, x.einheit), vorbereitung: herkunftText(x) || x.vorbereitung
-  })).join('') : '';
-  return `<div class="karte portionenkarte">${portionenRegler(portionenWahl(r, { mitTermin: true }), 'portion')}
+  const { zahl, zeilen } = zutatenListe(r);
+  return `<div class="karte portionenkarte">${regler(r)}
           <button type="button" class="zeile aufklappen" data-aktion="alleZutaten" aria-expanded="${zutatenOffen}"><b class="zeile-text">Alle Zutaten</b>`
-    + `<small>${anzahl(alle.length, 'Zutat', 'Zutaten')}</small>${pfeil}</button>${zeilen}</div>`;
+    + `<small>${zahl}</small>${pfeil}</button>${zutatenOffen ? zeilen : ''}</div>`;
 }
 
 /** Ein Feld je Vorlauf, das früheste zuerst. */
@@ -41,7 +44,7 @@ function vorabGruppe(r, n) {
   const liste = r.bausteine.filter((b) => (b.vorab?.tage || 0) === n);
   const label = `${tageText(n)}: ${esc(liste.map((b) => b.name).join(', '))}`;
   return `<a class="gruppe" href="${esc(adresse.baustein(r.id, liste[0].id))}" aria-label="${label}">
-      <span class="klein">${tageText(n)}</span><span class="haufen">${liste.map((b) => punkt(b, 32, 'weiss')).join('')}</span></a>`;
+      <span class="klein">${tageText(n)}</span><span class="haufen">${liste.map((b) => (breit() ? punkt(b) : punkt(b, 32, 'weiss'))).join('')}</span></a>`;
 }
 
 const marke = (b) => (b.merkmale?.includes('einfrierbar')
@@ -68,13 +71,40 @@ function quelle(text) {
 function notizen(r) {
   if (!r.notizen?.length) return '';
   const zeilen = r.notizen.map((n) => `<p class="zeile notiz">${esc(n)}</p>`).join('');
+  if (breit()) return `<div class="stapel"><h2 class="vonmir">Notizen</h2><div class="karte">${zeilen}</div></div>`;
   return `<details class="karte"><summary class="zeile aufklappen"><b class="zeile-text">Notizen</b>${pfeil}</summary>${zeilen}</details>`;
 }
 
 function kopf(r) {
-  const merkmale = r.merkmale?.length ? `<small>${esc(r.merkmale.join(' · '))}</small>` : '';
+  const uebrige = (r.merkmale ?? []).filter((m) => m !== VORBEREITBAR);
+  const merkmale = uebrige.length ? `<small>${esc(uebrige.join(' · '))}</small>` : '';
   return `<div class="kopftext"><h1>${esc(kurz(r))}</h1><p class="neben">${esc(r.untertitel)}</p>${merkmale}</div>`;
 }
+
+const titelbild = (r) => `<div class="kopfbild">${titelfoto(r, 'kopf')}${zurueckKnopf(adresse.rezepte(), 'glas schwebt')}${teilenKnopf('Rezept', 'glas schwebt rechts')}</div>`;
+
+const teile = (r) => `${vorabGruppen(r)}
+        <div class="karte">${r.bausteine.map((b) => bausteinZeile(r, b)).join('')}</div>
+        ${notizen(r)}
+        ${vonMirAbschnitt(r)}
+        ${quelle(r.quelle)}`;
+
+const eineSpalte = (r) => `${titelbild(r)}
+      <div class="blattseite" data-lage>
+        ${kopf(r)}
+        ${zeiten(r)}
+        ${portionenKarte(r)}
+        ${teile(r)}
+      </div>`;
+
+/** Am Tablet: Foto und Zutaten links, Teile rechts (V-D24, V-D31, V-D37). */
+const zweiSpalten = (r) => `<div class="zweispalter rezeptseite" data-lage>
+      <div class="spaltenteil">${titelbild(r)}<div class="karte">${regler(r)}</div>${zutatenKarte(r)}</div>
+      <div class="spaltenteil">
+        ${kopf(r)}
+        ${zeiten(r)}
+        ${teile(r)}
+      </div></div>`;
 
 export const rezeptSeite = {
   titel: (id) => kurz(rezept(id)),
@@ -87,17 +117,7 @@ export const rezeptSeite = {
     merkeRollstand();
     const r = rezept(id);
     return {
-      html: `<div class="kopfbild">${titelfoto(r, 'kopf')}${zurueckKnopf(adresse.rezepte(), 'glas schwebt')}${teilenKnopf('Rezept', 'glas schwebt rechts')}</div>
-      <div class="blattseite">
-        ${kopf(r)}
-        ${zeiten(r)}
-        ${portionenKarte(r)}
-        ${vorabGruppen(r)}
-        <div class="karte">${r.bausteine.map((b) => bausteinZeile(r, b)).join('')}</div>
-        ${notizen(r)}
-        ${vonMirAbschnitt(r)}
-        ${quelle(r.quelle)}
-      </div>`,
+      html: breit() ? zweiSpalten(r) : eineSpalte(r),
       leiste: { reiter: true, aktionen: rezeptAktionsreihe(r) },
       blatt: terminBlatt(),
       aktionen: {

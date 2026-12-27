@@ -28,9 +28,16 @@ const zeitVon = (blatt) => blatt.zeit || STANDARD_ZEIT;
 /** Das Menü, das mit den gewählten Gerichten entsteht, samt denen, die schon an diesem Termin gegessen werden; null bei einem. */
 const menueIm = (blatt) => (blatt.an.size ? menueMit([...blatt.an], blatt.datum, zeitVon(blatt)) : null);
 
+/** Im niedrigen Fenster läge eine neue Warnung unter dem festen Knopf: Das Blatt rollt gerade so weit, dass sie zu sehen ist. */
+const zeigeWarnung = () => document.querySelector('#terminfolgen .planwarnung')?.scrollIntoView({ block: 'nearest' });
+
 /** Worauf sich die Vorbereitung verteilt, und ob der Termin so zu halten ist. */
 function folgen(blatt) {
   const { tage, anfang, warnungen } = terminProbe([...blatt.an], blatt.datum, zeitVon(blatt));
+  // Je Tag und Uhrzeit einmal, nach dem Zeichnen; beim Stellen der Portionen bliebe sonst der Knopf nicht unter dem Finger.
+  const gewarnt = warnungen.length ? `${blatt.datum} ${zeitVon(blatt)}` : '';
+  if (gewarnt && gewarnt !== blatt.gewarnt) setTimeout(zeigeWarnung);
+  blatt.gewarnt = gewarnt;
   const beginn = anfangAngabe(anfang, blatt.datum, warnungen.length > 0, Date.now(), 'gegen');
   const satz = tage.length ? `<p class="neben">Am ${tagDatum(blatt.datum)} Die Vorbereitung verteilt sich auf ${aufzaehlung(tage.map(tagDatum))} Jeden Teil kannst du danach verschieben.</p>` : '';
   return `${beginn ? `<p class="terminanfang"><b>${esc(beginn.text)}</b></p>` : ''}${satz}${warnungen.length ? `${warnFlaechen(warnungen, { offen: !!blatt.warnungenOffen, aktion: 'blattWarnungen' })}<p class="neben">Setzen geht trotzdem. Der Plan zeigt dann ${warnungen.length > 1 ? 'dieselben Warnungen' : 'dieselbe Warnung'}.</p>` : ''}`;

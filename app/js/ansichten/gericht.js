@@ -6,21 +6,24 @@ import { esc, tagDatum, heute, portionenText, kurz } from '../helfer.js';
 import { rezept, baustein, erledigt, portionen } from '../modell/rezepte.js';
 import { terminFuer, tagVon, setzeTag, planEintrag } from '../modell/plan.js';
 import { wartet } from '../modell/lebenslauf.js';
-import { teileNachTag } from '../modell/tagesplan.js';
-import { foto, pfeil } from '../ui/bausteine.js';
+import { teileNachTag, fortschritt } from '../modell/tagesplan.js';
+import { foto, titelfoto, pfeil } from '../ui/bausteine.js';
+import { breit } from '../ui/lage.js';
 import { aktionsSymbol, zeilenSymbol } from '../ui/icons.js';
-import { zurueckZeile } from '../ui/leisten.js';
+import { zurueckZeile, zurueckKnopf } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
 import { tagBlatt } from './teile/tagblatt.js';
 import { entfernen } from './teile/entfernen.js';
 import { hakeTeilAb } from './teile/teilstand.js';
 import { planTeil } from './teile/planteil.js';
+import { zutatenKarte } from './teile/allezutaten.js';
 
-function kopfKarte(r, t) {
+/** `bild`: Foto oder Symbol vorn. */
+function kopfKarte(r, t, bild) {
   const wann = t ? `${tagDatum(t.datum)} · ${esc(t.zeit)}` : 'ohne Termin';
   return `<a class="karte zeile gross-zeile" href="${esc(adresse.rezept(r.id))}">
-          ${foto(r, 'zeilenbild', 'width="48" height="48"')}
+          ${bild}
           <span class="zeile-text"><b>Rezept ansehen</b><small>${wann} · <span class="ganz">${portionenText(portionen(r))}</span></small></span>
           ${pfeil}</a>`;
 }
@@ -52,6 +55,31 @@ function blattHtml(r, t) {
   return offenerBaustein ? tagBlatt(r, offenerBaustein) : terminBlatt();
 }
 
+const teile = (r, t) => `${t ? '' : '<p class="neben">Mit einem Termin verteilt die App die Teile auf Tage.</p>'}
+        <div class="karte">${teileNachTag(r, t).map((b) => teilZeile(r, t, b)).join('')}</div>
+        ${planEintrag(r) ? herausZeile : ''}`;
+
+const eineSpalte = (r, t) => `${zurueckZeile(adresse.plan())}
+      <div class="seite eng" data-lage>
+        <h1>${esc(kurz(r))}</h1>
+        ${kopfKarte(r, t, foto(r, 'zeilenbild', 'width="48" height="48"'))}
+        ${teile(r, t)}
+      </div>`;
+
+/** Am Tablet: Foto und Zutaten links, die Teile mit ihren Tagen rechts (V-D25, V-D32). */
+function zweiSpalten(r, t) {
+  const { fertig, von } = fortschritt(r);
+  const wann = t ? `Essen ${tagDatum(t.datum)} um ${esc(t.zeit)}` : 'ohne Termin';
+  return `<div class="zweispalter gerichtseite" data-lage>
+      <div class="spaltenteil"><div class="kopfbild">${titelfoto(r, 'kopf')}${zurueckKnopf(adresse.plan(), 'glas schwebt')}</div>
+        ${kopfKarte(r, t, zeilenSymbol('rezepte'))}
+        ${zutatenKarte(r)}</div>
+      <div class="spaltenteil">
+        <div class="kopftext"><h1>${esc(kurz(r))}</h1><p class="neben">${wann} · ${fertig} von ${von} Teilen erledigt</p></div>
+        ${teile(r, t)}
+      </div></div>`;
+}
+
 // Aus dem Termin-Blatt; erst wenn das Blatt aus dem Verlauf ist, die Seite verlassen.
 const herausnehmen = (r) => () => { schliesseBlatt(() => { entfernen(r.id); verlasse(adresse.plan()); }); };
 
@@ -77,14 +105,7 @@ export const gericht = {
     const r = rezept(id);
     const t = terminFuer(r);
     return {
-      html: `${zurueckZeile(adresse.plan())}
-      <div class="seite eng">
-        <h1>${esc(kurz(r))}</h1>
-        ${kopfKarte(r, t)}
-        ${t ? '' : '<p class="neben">Mit einem Termin verteilt die App die Teile auf Tage.</p>'}
-        <div class="karte">${teileNachTag(r, t).map((b) => teilZeile(r, t, b)).join('')}</div>
-        ${planEintrag(r) ? herausZeile : ''}
-      </div>`,
+      html: breit() ? zweiSpalten(r, t) : eineSpalte(r, t),
       leiste: { reiter: true, aktionen: aktionsreihe(r) },
       blatt: blattHtml(r, t),
       aktionen: aktionen(r),

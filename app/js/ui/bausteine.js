@@ -1,5 +1,5 @@
 // Wiederverwendbare HTML-Bausteine ohne Fachlogik.
-import { esc, kleinesFoto, tagKurz, wochentag, alsDatum } from '../helfer.js';
+import { esc, kleinesFoto, schriftAuf, tagKurz, wochentag, alsDatum } from '../helfer.js';
 import { haken, pfeilRechts, warnung } from './icons.js';
 
 const geladen = new Set(); // diese Adressen hat der Browser schon gezeigt
@@ -29,17 +29,10 @@ export function punkt(b, groesse = 48, ring = 'ring') {
   return ersatz(klasse, stil, kuerzel);
 }
 
-/** Steht #111 auf dieser Farbe besser als Weiß? Verglichen wird der Kontrast nach WCAG. */
-export function schwarzAuf(farbe) {
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(farbe.slice(i + 1, i + 3), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
-  const licht = 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
-  return licht / 0.0556 > 1.05 / licht;
-}
-
 export function ersatz(klasse, stil, buchstabe) {
   const farbe = /--farbe:(#[0-9a-f]{6})/i.exec(stil)?.[1];
   const g = Number(/--g:(\d+)px/.exec(stil)?.[1]);
-  return `<span class="${klasse} buchstabe${farbe && schwarzAuf(farbe) ? ' hell' : ''}${g < 40 ? ' klein' : ''}" style="${stil}" aria-hidden="true">${g < 24 ? '' : esc(buchstabe)}</span>`; // darunter ist kein Platz für lesbare Schrift
+  return `<span class="${klasse} buchstabe${farbe && schriftAuf(farbe) !== '#FFFFFF' ? ' hell' : ''}${g < 40 ? ' klein' : ''}" style="${stil}" aria-hidden="true">${g < 24 ? '' : esc(buchstabe)}</span>`; // darunter ist kein Platz für lesbare Schrift
 }
 
 /** Für das error-Ereignis eines Bildes, das nicht lädt. Beim Neuzeichnen steht dann gleich der Ersatz da, statt zu flackern. */

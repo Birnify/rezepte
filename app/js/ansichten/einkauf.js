@@ -148,7 +148,7 @@ const aktionen = ({ rezepte, stand }, bild) => ({
 // ---------- Seiten ----------
 
 const nichtsGeplant = () => ({
-  html: `<div class="seite"><h1>Einkauf</h1><div class="karte"><p class="leer">Noch nichts einzukaufen. Die Liste entsteht aus den Gerichten im Plan.</p>`
+  html: `<div class="seite einkaufseite leerseite"><h1>Einkauf</h1><div class="karte"><p class="leer">Noch nichts einzukaufen. Die Liste entsteht aus den Gerichten im Plan.</p>`
     + `<a class="zeile" href="${esc(adresse.plan())}"><span class="zeile-text">Zum Plan</span>${pfeil}</a></div></div>`,
   leiste: { reiter: true }
 });
