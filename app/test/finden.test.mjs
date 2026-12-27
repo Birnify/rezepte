@@ -84,13 +84,22 @@ test('Die Sammlung: Suche nach 9.1, Filter treffen, Kategorien bekannt', () => {
   assert.ok(echte.every((r) => f.KATEGORIEN.includes(r.kategorie)));
 });
 
+test('Suche: Ein Merkmal zählt nur als ganzes Wort; nur Satzzeichen finden nichts', async () => {
+  const { trefferRang } = await import('../js/modell/suche.js');
+  const r = { titel: 'Nussbutter', kurztitel: 'Nussbutter', untertitel: '', kategorie: 'Sauce', merkmale: ['einfrierbar', 'vorbereitbar'], bausteine: [{ name: 'Butter', zutaten: [{ name: 'Butter' }] }] };
+  assert.deepEqual(['ei', 'ein', 'vor', 'frier'].map((w) => trefferRang(r, w)), [null, null, null, null]);
+  assert.deepEqual(['einfrierbar', 'vorbereitbar', 'butter'].map((w) => trefferRang(r, w)), [0, 0, 0]);
+  assert.deepEqual(['%', '-', '!!!'].map((w) => trefferRang(r, w)), [null, null, null]);
+  assert.equal(trefferRang(r, '  '), 0);
+});
+
 test('Merkmal „vegetarisch": Fleisch, Fisch, Fond, Gelatine, Schmalz, Worcestersauce und Parmesan nicht; pflanzlicher Ersatz schon', () => {
   const tier = (...namen) => vomTier(rezept('x', 'Beilage', 5, [], [0], namen));
   const nein = ['Speck, Südtiroler', 'Hühnerfond, hell', 'Kalbsfond', 'Brühe', 'Fleischbrühe', 'Blattgelatine', 'Gänseschmalz', 'Worcestershiresauce', 'Fischsauce',
-    'Parmesan', 'Parmigiano Reggiano', 'Pecorino Romano DOP', 'Demi-Glace', 'Entenbrust, Barbarie', 'Mettenden', 'Brühefett, abgeschöpft', 'Garnelen, roh, mit Kopf', 'Kalbsoberschale'];
+    'Parmesan', 'Parmigiano Reggiano', 'Pecorino Romano DOP', 'Demi-Glace', 'Entenbrust, Barbarie', 'Mettenden', 'Brühefett, abgeschöpft', 'Garnelen, roh, mit Kopf', 'Kalbsoberschale', 'Bergkäse', 'Emmentaler, Allgäuer', 'Austernsauce', 'Matjes'];
   assert.deepEqual(tier(...nein), nein);
   assert.deepEqual(tier('Gemüsebrühe', 'Gemüsefond', 'Gemüsebrühepulver', 'Fischsauce, vegan', 'Butterschmalz', 'Weißbrot ohne Rinde', 'Tomatenfruchtfleisch', 'Fleischtomaten',
-    'Mozzarella', 'Bergkäse', 'Vollei', 'Honig', 'Pflanzenöl', 'Polenta', 'Fondant'), []);
+    'Mozzarella', 'Emmentaler', 'Vollei', 'Honig', 'Pflanzenöl', 'Polenta', 'Fondant'), []);
 });
 
 test('Merkmale prüfen: höchstens drei, bekannte, „vorbereitbar" passend zu den Teilen, „vegetarisch" passend zu den Zutaten', () => {

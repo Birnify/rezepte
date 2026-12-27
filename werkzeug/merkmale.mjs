@@ -17,10 +17,12 @@ const TIER = new RegExp([
   'huhn', 'hühner', 'hähnchen', 'geflügel', '(?<!\\p{L})(gans|gänse|ente|enten|pute|puten)(?!ei)', 'wachtel(?!ei)',
   // Fisch und Meeresfrüchte
   'fisch', 'lachs', 'forelle', 'kabeljau', 'garnele', 'krabbe', 'hummer', 'muschel(?!nudel)', 'tintenfisch', 'sardelle', 'anchovi', 'bonito', 'dashi', 'worcester',
+  'austern', 'shrimp', 'scampi', 'oktopus', 'calamar', 'kaviar', 'matjes', 'hering', 'makrele', 'zander', 'dorade', 'saibling', 'thunfisch', 'krebs',
+  'lardo', 'coppa', 'mortadella', 'leberkäse', 'leberwurst',
   // Was daraus gekocht ist
   '(?<!gemüse|pilz)(brühe|fond)(?!ant)', 'demi-glace', 'knochen', '(?<!butter|pflanzen)schmalz', 'gelatine',
   // Käse nur mit tierischem Lab
-  'parmesan', 'parmigiano', 'grana padano', 'pecorino', 'appenzeller'
+  'parmesan', 'parmigiano', 'grana padano', 'pecorino', 'appenzeller', 'emmentaler, allgäuer', 'allgäuer emmentaler', 'bergkäse', 'gruyère', 'comté'
 ].join('|'), 'iu');
 const ERSATZ = /vegan|vegetarisch|pflanzlich/i;
 

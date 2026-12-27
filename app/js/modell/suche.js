@@ -24,11 +24,11 @@ const INNEN_AB = 3;
  */
 function wortliste(r) {
   const geraete = new Set([...(r.geraete || []), ...r.bausteine.flatMap((b) => b.geraete || [])].flatMap(worte));
-  const alle = [r.titel, r.kurztitel, r.untertitel, r.kategorie, ...(r.merkmale || []),
+  const alle = [r.titel, r.kurztitel, r.untertitel, r.kategorie,
     ...r.bausteine.flatMap((b) => [b.name, ...b.zutaten.map((x) => x.name)])].flatMap(worte);
   const stuecke = [r.untertitel, ...r.bausteine.map((b) => b.name)].flatMap(worte).filter(istStueck);
   for (const b of r.bausteine) for (const x of b.zutaten) stuecke.push(...stueckWorte(x.name));
-  return { worte: alle.filter((w) => !geraete.has(w)), geraete: alle.filter((w) => geraete.has(w)), titel: [r.titel, r.kurztitel].flatMap(worte), stuecke };
+  return { worte: alle.filter((w) => !geraete.has(w)), geraete: alle.filter((w) => geraete.has(w)), titel: [r.titel, r.kurztitel].flatMap(worte), stuecke, merkmale: (r.merkmale || []).flatMap(worte) };
 }
 const gemerkt = new WeakMap();
 function wortlisteVon(r) {
@@ -47,7 +47,8 @@ function rangAlsStueck(wort, { titel, stuecke }) {
 function rangVon(wort, liste) {
   if (STUECK.has(wort)) return rangAlsStueck(wort, liste);
   const beginnt = (x) => liste.worte.some((w) => w.startsWith(x));
-  if (beginnt(wort) || liste.geraete.includes(wort) || BEGRIFFE.get(wort)?.some(beginnt)) return 0;
+  // Ein Merkmal zählt nur als ganzes Wort, sonst fände „Ei" alles Einfrierbare.
+  if (beginnt(wort) || liste.geraete.includes(wort) || liste.merkmale.includes(wort) || BEGRIFFE.get(wort)?.some(beginnt)) return 0;
   if (wort.length < INNEN_AB) return null;
   return liste.worte.some((w) => w.includes(wort)) || liste.geraete.some((w) => w.endsWith(wort)) ? 1 : null;
 }
@@ -56,6 +57,7 @@ function rangVon(wort, liste) {
 export function trefferRang(r, suche) {
   const liste = wortlisteVon(r);
   let rang = 0;
+  if (suche.trim() && !worte(suche).length) return null; // nur Satzzeichen: nichts gefunden
   for (const wort of worte(suche)) {
     const x = rangVon(wort, liste);
     if (x == null) return null;
