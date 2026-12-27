@@ -77,6 +77,16 @@ export async function ladeNeu() {
   location.reload();
 }
 
+/** Wartet eine geladene neue Fassung auf den Wechsel? */
+export const wartetNeue = async () => !!dienst?.controller && !!(await anmeldung())?.waiting;
+/** Erlauben die Regeln „Jetzt wechseln"? */
+export const darfWechseln = () => darf('wunsch');
+/** Die wartende Fassung übernehmen; das Neuladen löst `controllerchange` aus. */
+export async function wechsleJetzt() {
+  const wartend = (await anmeldung())?.waiting;
+  if (wartend && darfWechseln()) uebernimm(wartend);
+}
+
 function ladeNach() {
   if (!abgeloest || !darf('fremd')) return;
   merkeRolle();

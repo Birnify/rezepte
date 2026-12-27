@@ -3,7 +3,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './umgebung.mjs';
 
-const { adresse, adressTeile, lies, istKochablauf } = await import('../js/adressen.js');
+const { adresse, adressTeile, lies, istKochablauf, istAdresse, paketAus } = await import('../js/adressen.js');
+
+test('das Paket einer Übergabe: aus jedem Text herausgelesen, sonst nichts', () => {
+  assert.equal(adresse.uebernahme('1pAb-_9'), '#/uebernahme/1pAb-_9');
+  assert.equal(adresse.uebernahme(), '#/uebernahme');
+  assert.equal(paketAus('Hier: https://x.example/rezepte/#/uebernahme/1pAb-_9, Gruß'), '1pAb-_9');
+  for (const text of [null, '', 'Hallo', '#/uebernahme/', 'https://x.example/?uebernahme=1p']) assert.equal(paketAus(text), null);
+  assert.deepEqual(['#/plan', '#plan', 'javascript:1', undefined].map(istAdresse), [true, false, false, false]);
+});
 
 test('jede Adresse hat die gewohnte Form', () => {
   assert.equal(adresse.rezepte(), '#/');

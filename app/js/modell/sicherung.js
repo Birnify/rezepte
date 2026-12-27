@@ -1,4 +1,5 @@
-// Sicherung als Datei: den ganzen Stand hinausgeben, eine Datei prüfen, vergleichen und übernehmen.
+// Sicherung als Datei: den ganzen Stand hinausgeben, eine Datei prüfen, vergleichen und übernehmen. Prüfen, Vergleichen und
+// Austauschen gelten auch für die Übergabe per Link (uebergabe.js).
 //
 // Datei: { art: 'rezepte-stand', format, fassung, zeitpunkt, stand }. `format` wie im Speicher (stand.js), `fassung` der
 // Bauzeitpunkt der App, `zeitpunkt` wann gesichert wurde (beide ISO). `stand` ist `z`, ohne Auswahl: Neue Felder gehen von selbst mit.
@@ -9,6 +10,7 @@ import { isoTag } from '../helfer.js';
 import { z, speichern, ersetze, FORM } from './stand.js';
 import { daten, rezept } from './rezepte.js';
 import { abgelaufen } from './timer.js';
+import { teilKey } from './vorgang.js';
 import { ordneKochstand, bleibtBeimOrdnen } from './lebenslauf.js';
 import { inFormat2, gleicheRezepteAb } from './umwandlung.js';
 
@@ -38,11 +40,26 @@ const passtTermin = ({ datum, zeit, tage }) => (datum == null || istTag(datum))
 const passtPortion = (n) => Number.isFinite(n) && n > 0;
 
 /** Was beim Sichern lief und inzwischen abgelaufen ist, gilt als bemerkt: Sonst läutete beim Laden alles auf einmal. */
-function quittiereAbgelaufene(stand, jetzt) {
+export function quittiereAbgelaufene(stand, jetzt) {
   const still = (t) => (t && t.ende <= jetzt ? { ...t, still: true } : t);
   stand.timer = stand.timer.map(still);
   for (const s of Object.values(stand.kochen)) if (s.ruecknahme?.timer) s.ruecknahme.timer = still(s.ruecknahme.timer);
   stand.laeuten = { endlos: true };
+}
+
+/**
+ * Einen fremden Stand im Format `format` prüfen und auf das heutige bringen: { stand, verloren }; null, wenn er nicht zu brauchen ist.
+ */
+export function pruefeStand(fremd, format, jetzt = Date.now()) {
+  if (!istObjekt(fremd) || !Array.isArray(fremd.plan)) return null;
+  let heil = true;
+  let verloren = false;
+  const { format: _, nr, ...gelesen } = ausText(JSON.stringify({ ...fremd, format }), FORM,
+    () => { heil = false; }, () => { verloren = true; });
+  if (!heil || !gelesen.plan.every(passtTermin) || !Object.values(gelesen.portionen).every(passtPortion)) return null;
+  if (format >= FORM.format) return { stand: gelesen, verloren };
+  const neu = inFormat2(gelesen, jetzt);
+  return { stand: neu.stand, verloren: verloren || neu.verloren };
 }
 
 /**
@@ -56,23 +73,21 @@ export function liesSicherung(text, jetzt = Date.now()) {
   if (!istObjekt(datei) || datei.art !== ART || !Number.isInteger(datei.format) || datei.format < 1) return unlesbar;
   if (datei.format > FORM.format) return { art: 'neuer' };
   const vom = Date.parse(datei.zeitpunkt);
-  if (!Number.isFinite(vom) || !istObjekt(datei.stand) || !Array.isArray(datei.stand.plan)) return unlesbar;
-
-  let heil = true;
-  let verloren = false;
-  const { format, nr, ...gelesen } = ausText(JSON.stringify({ ...datei.stand, format: datei.format }), FORM,
-    () => { heil = false; }, () => { verloren = true; });
-  if (!heil || !gelesen.plan.every(passtTermin) || !Object.values(gelesen.portionen).every(passtPortion)) return unlesbar;
-  let stand = gelesen;
-  if (format < FORM.format) {
-    const neu = inFormat2(gelesen, jetzt);
-    stand = neu.stand;
-    verloren ||= neu.verloren;
-  }
-  return { art: 'gut', stand, vom, verloren };
+  const geprueft = Number.isFinite(vom) && pruefeStand(datei.stand, datei.format, jetzt);
+  return geprueft ? { art: 'gut', ...geprueft, vom } : unlesbar;
 }
 
-/** Für die Gegenüberstellung: { gerichte (Rezepte), unbekannt, vorgaenge, timer, abgelaufen } als Rezepte und Zahlen. Gezählt wird nur, was nach dem Laden bleibt. */
+/** Die Stelle in einem Kochvorgang, wie sie im Kochmodus heißt; aus dem Stand allein, denn er gehört noch nicht diesem Gerät. */
+function stelleIn(s, r) {
+  if (s.jetzt === 'pause') return 'Pause';
+  const gesamt = r.bausteine.filter((b) => s.teile.includes(teilKey(r, b))).reduce((n, b) => n + b.schritte.length, 0);
+  return s.fertig.length < gesamt ? `Schritt ${s.fertig.length + 1} von ${gesamt}` : `${gesamt} von ${gesamt} erledigt`;
+}
+
+/**
+ * Für die Gegenüberstellung: { gerichte (Rezepte), unbekannt, vorgaenge, timer, abgelaufen, kochen } als Rezepte und Zahlen;
+ * `kochen`: [{ r, stelle, liegt }]. Gezählt wird nur, was nach dem Laden bleibt.
+ */
 export function standUebersicht(stand = z, jetzt = Date.now()) {
   const gerichte = stand.plan.map((e) => rezept(e.rezept)).filter(Boolean);
   const bleibt = bleibtBeimOrdnen(stand, jetzt);
@@ -80,7 +95,12 @@ export function standUebersicht(stand = z, jetzt = Date.now()) {
   return {
     gerichte,
     unbekannt: stand.plan.length - gerichte.length,
-    vorgaenge: bleibt.vorgaenge,
+    vorgaenge: bleibt.vorgaenge.length,
+    kochen: bleibt.vorgaenge.map(({ id, liegt }) => {
+      const s = stand.kochen[id];
+      const r = rezept(s.anlass.rezept);
+      return { r, stelle: stelleIn(s, r), liegt };
+    }),
     timer: timer.length,
     abgelaufen: timer.filter((t) => abgelaufen(t, jetzt)).length
   };
@@ -109,25 +129,23 @@ function unveraendert(damals) {
 }
 
 /**
- * Den Stand dieses Geräts durch eine gelesene Sicherung (`art: 'gut'`) ersetzen. Liefert { art: 'geladen', rueckgaengig },
+ * Den Stand dieses Geräts durch `neu` ersetzen und an die heutigen Rezepte anpassen. Liefert { art: 'geladen', rueckgaengig },
  * { art: 'voll' } (kein Platz für die Kopie des alten Stands) oder { art: 'unlesbar' }; bei den letzten beiden ist alles wie zuvor.
  * `rueckgaengig()` liefert 'zurueck', 'geaendert' (seit dem Laden ist etwas geschehen, das verloren ginge) oder 'voll'; bei den
  * letzten beiden bleibt alles, wie es ist, und der alte Stand liegt weiter als Kopie da.
  */
-export function ladeSicherung({ stand, vom }, jetzt = Date.now()) {
+export function tauscheAus(neu, jetzt = Date.now()) {
   const vorher = structuredClone(z);
-  const neu = vereint(structuredClone(stand), vom, jetzt);
-  quittiereAbgelaufene(neu, jetzt);
   if (!ersetze(neu)) return { art: 'voll' };
   const stelleHer = () => ersetze(structuredClone(vorher), { aufheben: false });
   try {
-    gleicheRezepteAb(); // die Sicherung kann älter sein als die Rezepte
+    gleicheRezepteAb(); // der Stand kann älter sein als die Rezepte
     ordneKochstand(jetzt);
   } catch (fehler) {
     if (fehler instanceof Veraltet || fehler instanceof Gesperrt) throw fehler;
     console.error(fehler);
     if (stelleHer()) return { art: 'unlesbar' };
-    // Kein Platz für den Rückweg: Dann ist die Sicherung geladen, und genau das wird gesagt.
+    // Kein Platz für den Rückweg: Dann gilt der neue Stand, und genau das wird gesagt.
   }
   const geladen = structuredClone(z);
   return {
@@ -139,4 +157,11 @@ export function ladeSicherung({ stand, vom }, jetzt = Date.now()) {
       return stelleHer() ? 'zurueck' : 'voll';
     }
   };
+}
+
+/** Eine gelesene Sicherung (`art: 'gut'`) übernehmen; Ergebnis wie `tauscheAus`. */
+export function ladeSicherung({ stand, vom }, jetzt = Date.now()) {
+  const neu = vereint(structuredClone(stand), vom, jetzt);
+  quittiereAbgelaufene(neu, jetzt);
+  return tauscheAus(neu, jetzt);
 }

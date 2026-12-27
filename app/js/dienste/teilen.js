@@ -13,20 +13,31 @@ export async function teilen(text, { kopiert = 'Text kopiert.', frage = 'Text zu
   }
 }
 
+/** In die Zwischenablage; geht das nicht, zum Abschreiben anzeigen. Liefert, ob kopiert ist. */
+export async function kopiere(url) {
+  try {
+    await navigator.clipboard.writeText(url);
+    return true;
+  } catch {
+    window.prompt('Link zum Kopieren:', url);
+    return false;
+  }
+}
+
+/** Der Text aus der Zwischenablage; null, wenn der Browser oder der Nutzer es nicht erlaubt. */
+export async function ausZwischenablage() {
+  try { return await navigator.clipboard.readText(); } catch { return null; }
+}
+
 /**
- * Einen Verweis weitergeben: Teilen-Menü mit Titel; ohne das in die Zwischenablage.
+ * Einen Verweis weitergeben: Teilen-Menü mit Titel; ohne das in die Zwischenablage. `still`: „Link kopiert." sagt der Aufrufer.
  * Liefert 'geteilt', 'abgebrochen', 'kopiert' oder 'gezeigt'.
  */
-export async function teileLink(titel, url) {
+export async function teileLink(titel, url, { still } = {}) {
   if (navigator.share) {
     try { await navigator.share({ title: titel, url }); return 'geteilt'; } catch (e) { if (e.name === 'AbortError') return 'abgebrochen'; }
   }
-  try {
-    await navigator.clipboard.writeText(url);
-    hinweis('Link kopiert.');
-    return 'kopiert';
-  } catch {
-    window.prompt('Link zum Kopieren:', url);
-    return 'gezeigt';
-  }
+  if (!await kopiere(url)) return 'gezeigt';
+  if (!still) hinweis('Link kopiert.');
+  return 'kopiert';
 }

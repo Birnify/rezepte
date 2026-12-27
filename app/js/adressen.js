@@ -25,6 +25,8 @@ export const adresse = {
   bereit: (id, teile) => mitListe(seite('bereit', id), teile),
   /** `vorgang`: die Kennung des Kochvorgangs. Adressen von früher („rezept/teile") führt `routen.js` ans Ziel. */
   kochen: (vorgang) => seite('kochen', vorgang),
+  /** Der Plan eines anderen Geräts; das Paket (modell/uebergabe.js) steht hinter „#" und geht an keinen Server. */
+  uebernahme: (paket) => seite('uebernahme', paket),
   /** Seite zum Weitergeben, relativ zur App: Sie trägt die Vorschau (Foto, Name) und leitet in die App weiter. */
   teilen: (id, teil) => `r/${encodeURIComponent(id)}/${teil ? `?teil=${encodeURIComponent(teil)}` : ''}`
 };
@@ -34,6 +36,12 @@ export function lies(hash) {
   const [name, rid, rest] = adressTeile(hash);
   return { seite: name, rid, rest };
 }
+
+/** Führt der Text in die App? Fremde Eingabe kann sonst wohin zeigen. */
+export const istAdresse = (text) => typeof text === 'string' && text.startsWith('#/');
+
+/** Das Paket aus einem eingefügten Text, auch mitten aus einer Nachricht; sonst null. Vom Rest wird nichts verwendet. */
+export const paketAus = (text) => /#\/uebernahme\/([\w-]+)/.exec(text ?? '')?.[1] ?? null;
 
 /** Bereitstellen oder Kochmodus. */
 export const istKochablauf = (hash) => ['bereit', 'kochen'].includes(lies(hash).seite);

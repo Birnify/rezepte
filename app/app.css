@@ -895,6 +895,34 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
 .sicherfuss .aktion { padding: 0 20px; box-shadow: none; }
 .sicherblatt:has(.sicherfuss) .sicherinhalt { padding-bottom: 12px; }
 
+/* Übertragen (V-B23 bis V-B28) */
+.sendekarte { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.sendekarte > div:first-child { display: flex; flex-direction: column; }
+.sendekarte h3 { font-size: 17px; }
+.knopfpaar { display: flex; flex-wrap: wrap; gap: 10px; }
+:is(.sicherblatt, .uebernahme) .umriss { flex: 1 1 auto; flex-direction: row; gap: 8px; padding: 6px 16px; }
+:is(.sicherblatt, .uebernahme) .umriss svg { flex: none; }
+.sicherinhalt > .umriss { flex: none; }
+.heraus { padding-top: 14px; border-top: 1px solid var(--linie); display: flex; flex-direction: column; gap: 10px; }
+.qrkarte { align-self: center; width: 100%; max-width: 420px; }
+.qrbild { display: block; width: 100%; aspect-ratio: 1; }
+.sicherfuss.stapel { gap: 8px; }
+/* Der Code muss ganz zu sehen sein: Im niedrigen Fenster rollen die Knöpfe mit, statt ihn zu verdecken */
+@media (max-height: 700px) { .sicherblatt:has(.qrkarte) { display: block; overflow-y: auto; } .sicherblatt:has(.qrkarte) .sicherinhalt { overflow: visible; } }
+.sicherfuss .umriss { background: #FFFFFF; }
+.linkfeld { padding-top: 6px; display: flex; flex-direction: column; gap: 8px; }
+.linkfeld b { padding: 0 4px; }
+.linkfeld textarea { width: 100%; padding: 12px 16px; border: 1px solid #8A8A85; border-radius: var(--radius); background: #FFFFFF; font: inherit; color: var(--schrift); resize: none; overflow-wrap: anywhere; }
+.linkfeld textarea::placeholder { color: var(--neben); }
+.gegenueber .mitfotos { flex-wrap: wrap; row-gap: 2px; }
+.gegenueber .mitfotos small { flex: 1 0 100%; }
+.pille:disabled { color: var(--neben); font-weight: 400; cursor: default; }
+.statuszeile .pille { flex: none; }
+.staende { display: flex; flex-direction: column; gap: 12px; }
+.staende .stapel > p { padding: 0 4px; }
+.inapp ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 6px; }
+.inapp .umriss.haupt { flex-grow: 2; }
+
 /* „Läuft gerade" (V-B14 bis V-B16, V-B40); Rahmen und Kopf wie „Sichern und übertragen" */
 .laeuftblatt { min-height: min(420px, 60dvh); }
 .sicherinhalt .laeufttitel { padding: 6px 4px 0; display: flex; justify-content: space-between; font-size: 14px; color: var(--neben); }
@@ -944,6 +972,8 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
   :is(#zeile, .blattlage) .fussunten > * { line-height: 46px; }
   :is(#zeile, .blattlage) .tonaus { min-width: 144px; padding: 8px; font-size: 24px; }
   :is(#zeile, .blattlage) .tonaus > span { border-radius: 36px; }
+  body:has(.uebernahme) { max-width: 792px; }
+  .staende { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .laeuftblatt { max-width: 600px; font-size: 20px; }
   .laeuftblatt :is(small, .laeufttitel, .laeufttitel h3) { font-size: 20px; }
   .laeuftblatt :is(h2, .zeile-text b, .vorgangskopf b) { font-size: 24px; }

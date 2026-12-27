@@ -13,6 +13,9 @@ test('Tabelle: Start, Fortsetzen, zweites Fenster', () => {
   const faelle = [
     ['start', ruhig, true],
     ['start', { ...ruhig, kochvorgang: true }, false],
+    ['wunsch', ruhig, true],
+    ['wunsch', { ...ruhig, kochvorgang: true }, false],
+    ['wunsch', { ...ruhig, timer: true }, false],
     ['start', { ...ruhig, timer: true }, false],
     ['start', { ...ruhig, imKochablauf: true }, false],
     ['fortsetzen', vorn, true],

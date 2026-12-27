@@ -15,7 +15,7 @@ export const kochLage = (jetzt = Date.now()) => ({
 });
 
 /**
- * anlass: 'start' (nichts ist zu sehen), 'fortsetzen' (die App kommt nach vorn) oder 'fremd' (ein anderes Fenster hat
+ * anlass: 'start' (nichts ist zu sehen), 'wunsch' („Jetzt wechseln"), 'fortsetzen' (die App kommt nach vorn) oder 'fremd' (ein anderes Fenster hat
  * gewechselt; dieses läuft noch mit altem Code und wechselt, sobald es den Kochablauf verlässt).
  * lage: { imKochablauf, kochvorgang, timer }, beim Fortsetzen dazu { verdeckt (ms), reiter, blatt }.
  */
@@ -23,7 +23,7 @@ export function sollWechseln(anlass, { imKochablauf, kochvorgang, timer, verdeck
   if (imKochablauf || timer) return false;
   if (anlass === 'fremd') return true;
   if (kochvorgang) return false;
-  return anlass === 'start' || (verdeckt > VERDECKT && !!reiter && !blatt);
+  return anlass === 'start' || anlass === 'wunsch' || (verdeckt > VERDECKT && !!reiter && !blatt);
 }
 
 /**

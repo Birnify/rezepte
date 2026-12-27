@@ -11,9 +11,9 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, fotos
+js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
-js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, fotos
+js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
 test/           node --test app/test/
 ```
@@ -119,6 +119,12 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
   hinaus, `liesSicherung` prüft eine Datei mit `ausText` und `inFormat2`, also wie den Stand beim Laden, und ändert nichts. `ladeSicherung` tauscht mit
   `ersetze()` alles auf einmal aus; der alte Text liegt danach 30 Tage unter `rezepte.zustand.ersetzt`. Ohne Platz dafür wird nicht geladen. Felder, die diese
   Fassung nicht kennt, bleiben auf beiden Seiten erhalten. „Rückgängig“ nimmt nur zurück, solange seit dem Laden nichts geändert wurde. Neue Felder in `LEER` werden ersetzt; soll eines zusammengeführt werden, gehört das in `vereint`.
+- **Übergabe per Link und QR-Code** (`modell/uebergabe.js`, Aufbau des Pakets steht dort im Kopf): Der Stand steckt im Link hinter `#/uebernahme/`, kein Server
+  ist beteiligt. Jedes neue Feld des Stands, das mit soll, gehört dort hinein: Unbekannte Felder in Plan, Timer und Vorgang gehen von selbst mit, neue
+  oberste Felder nicht. Ändert sich der Aufbau unverträglich, zählt `FASSUNG` hoch. `macheLinks` lässt Haken weg, bis der Link passt, und nennt sie.
+  Gelesen wird mit `pruefeStand`, übernommen mit `tauscheAus`, beides aus `sicherung.js`. Seiten im Blatt und Aktionen: `teile/uebergabe.js`, die Gegenüberstellung `teile/gegenueber.js`,
+  der geöffnete Link `ansichten/uebernahme.js`. Die Route nimmt das Paket sofort aus der Adresse; bis zur Entscheidung liegt es am Verlaufseintrag
+  (`legeAb`, `kern/router.js`). `dienste/qr.js` erzeugt den Code selbst; `qr.test.mjs` vergleicht mit festen Mustern aus python-qrcode.
 - **Dauerhaft:** Nach dem Einplanen bittet `dienste/dauerspeicher.js` den Browser einmal je Start um dauerhaften Speicher.
 
 ## Einkaufsauswahl
@@ -138,7 +144,7 @@ an `app/` ist nichts nachzuziehen.
   ganz, rechnet die Kennung nach und verwirft sie, wenn etwas fehlt oder nicht zusammengehört. Bilder: siehe Fotos.
   Fehlt etwas im Speicher, kommt die ganze Seite aus dem Netz; ohne Netz gilt der Rest, und Fehlendes kommt nur über das geprüfte Nachfüllen.
 - **Wechseln:** Die neue Fassung wartet. `dienste/fassung.js` fragt nach und übernimmt, `sollWechseln` (`modell/fassung.js`) entscheidet:
-  beim Start, beim Fortsetzen nach über 30 Minuten auf einer Reiterseite ohne Blatt, nie beim Kochen oder mit Timer.
+  beim Start, beim Fortsetzen nach über 30 Minuten auf einer Reiterseite ohne Blatt, nie beim Kochen oder mit Timer. „Jetzt wechseln“ im Blatt „Sichern und übertragen“ (`wechsleJetzt`) fragt dieselbe Regel.
   Führt der Start zu einem unbekannten Rezept, fragt `sucheUnbekanntesRezept()` erst nach einer neuen Fassung (höchstens 5 s) und
   wechselt an derselben Adresse; `beiUnbekanntemRezept` entscheidet.
 - **Startskript** in `index.html` (`appStart`): zeigt die Fehlerseiten, wenn der Start scheitert oder 10 s nichts vorangeht. Es braucht

@@ -6,11 +6,13 @@ import { rezept, arbeitVon } from '../modell/rezepte.js';
 import { hakeTeilAb, wartetUnter } from './teile/teilstand.js';
 import { posten, tagesListe, tagOderHeute, tagArt, planGliederung, fortschritt, naechstes } from '../modell/tagesplan.js';
 import { punkt, foto, pfeil, hakenKnopf, tagKnopf, LEERER_PLAN } from '../ui/bausteine.js';
+import { zeilenSymbol } from '../ui/icons.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import { wischbar } from '../ui/wischen.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
 import { entfernen } from './teile/entfernen.js';
-import { sicherungsZeile, sicherungsBlatt, sicherungsAktionen, zeigeGemerktes } from './teile/sicherungsblatt.js';
+import { sicherungsZeile, uebernehmenZeile, sicherungsBlatt, sicherungsAktionen, zeigeGemerktes } from './teile/sicherungsblatt.js';
+import { haltLinksFrisch, uebergabeAktionen, uebergabeEingaben } from './teile/uebergabe.js';
 
 let gewaehlterTag = null;
 
@@ -56,7 +58,8 @@ function gerichtZeile(e) {
 
 const leererPlan = () => `<div class="karte">`
   + `<p class="leer">${LEERER_PLAN}</p>`
-  + `<a class="zeile" href="${esc(adresse.rezepte())}"><span class="zeile-text">Zu den Rezepten</span>${pfeil}</a></div>`;
+  + `<a class="zeile" href="${esc(adresse.rezepte())}">${zeilenSymbol('rezepte')}<span class="zeile-text">Zu den Rezepten</span>${pfeil}</a>`
+  + `${uebernehmenZeile('auf dem anderen Gerät „Kopieren“, dann hier tippen')}</div>`;
 
 const terminAbschnitt = ({ datum, zeit, gerichte: amTag }) =>
   `<div class="abschnitt"><h2>${tagKurz(datum)}</h2><span class="neben">Essen um ${esc(zeit)}</span></div>
@@ -82,6 +85,7 @@ function seitenInhalt({ liste, datiert, tage, offen }) {
 
 function nachZeichnen() {
   stelleRollstandHer();
+  haltLinksFrisch();
   document.querySelectorAll('.wisch').forEach((huelle) => wischbar(huelle, () => {
     entfernen(huelle.dataset.wisch);
     neuZeichnen();
@@ -108,6 +112,7 @@ export const plan = {
       aktionen: {
         ...blattAktionen(),
         ...sicherungsAktionen,
+        ...uebergabeAktionen,
         tagAnsehen: (el) => { gewaehlterTag = el.dataset.key; return true; },
         terminAlle: () => { oeffneTermin(gliederung.offen.map((e) => e.rezept), true, tagOderHeute(gewaehlterTag)); return true; },
         teilAbhaken: (el) => {
@@ -119,7 +124,7 @@ export const plan = {
       danach: nachZeichnen
     };
   },
-  eingaben: blattEingaben,
+  eingaben: { ...blattEingaben, ...uebergabeEingaben },
   zuruecksetzen() {
     gewaehlterTag = null;
     const woche = document.querySelector('.woche');

@@ -71,6 +71,10 @@ export function erfasse() {
 /** Adresse des vorigen Eintrags; null, wenn die App auf dieser Seite begonnen hat. */
 export const woher = () => history.state?.von ?? null;
 
+/** Etwas am Verlaufseintrag dieser Seite ablegen: Es übersteht ein Neuladen, steht in keiner Adresse und geht mit `ersetze`. */
+export const legeAb = (wert) => history.replaceState({ ...history.state, ablage: wert }, '');
+export const abgelegt = () => history.state?.ablage ?? null;
+
 export const gehe = (hash) => { location.hash = hash; };
 
 /** Die Adresse tauschen, ohne einen Verlaufseintrag anzulegen. */

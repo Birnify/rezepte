@@ -1,25 +1,27 @@
-// Blatt „Sichern und übertragen" am Ende der Planseite: Sicherung speichern und laden, Zustand des Speichers.
-// Vier Seiten in einem Blatt (`seite`): 'start', 'laden' (Gegenüberstellung), 'unlesbar', 'neuer'.
+// Blatt „Sichern und übertragen" am Ende der Planseite: Plan übertragen, Sicherung speichern und laden, Zustand von Speicher und App.
+// Mehrere Seiten in einem Blatt (`seite`): 'start'; für die Datei 'laden' (Gegenüberstellung), 'unlesbar', 'neuer'; für die
+// Übergabe 'qr', 'einfuegen', 'uebernehmen' (Gegenüberstellung), 'abgelehnt' (Inhalt und Aktionen: uebergabe.js).
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../../kern/blatt.js';
 import { neuZeichnen } from '../../kern/buehne.js';
 import { schaueNach } from '../../kern/einstieg.js';
 import { gehe } from '../../kern/router.js';
 import { adresse, lies } from '../../adressen.js';
-import { esc, kurz, anzahl, gerichte, datumMitJahr } from '../../helfer.js';
+import { esc, datumMitJahr } from '../../helfer.js';
 import { gesperrt } from '../../modell/stand.js';
 import { daten } from '../../modell/rezepte.js';
-import { alsSicherung, sicherungsName, merkeSicherung, letzteSicherung, liesSicherung, standUebersicht, ladeSicherung } from '../../modell/sicherung.js';
+import { alsSicherung, sicherungsName, merkeSicherung, letzteSicherung, liesSicherung, ladeSicherung } from '../../modell/sicherung.js';
 import { kochstandMeldung } from '../../modell/umwandlung.js';
 import { gibDatei, waehleDatei } from '../../dienste/datei.js';
 import { bitteUmDauerspeicher, istDauerhaft, nutztSafari } from '../../dienste/dauerspeicher.js';
-import { ladeNeu } from '../../dienste/fassung.js';
+import { ladeNeu, wartetNeue, darfWechseln, wechsleJetzt } from '../../dienste/fassung.js';
 import { ladeGeplanteFotos } from '../../dienste/fotos.js';
-import { bogen, blattlage, foto, pfeil } from '../../ui/bausteine.js';
+import { bogen, blattlage, pfeil } from '../../ui/bausteine.js';
 import { kreuz, pfeilLinks, warnung, zeilenSymbol } from '../../ui/icons.js';
 import { hinweis, mitRueckgaengig } from '../../ui/hinweis.js';
+import { ausDerSicherung, diesesGeraet, vomAnderenGeraet, wirdErsetzt } from './gegenueber.js';
+import { ABGELEHNT, KOPIE, sendeKarte, qrSeite, einfuegenSeite } from './uebergabe.js';
 
 const NAME = 'Sichern und übertragen';
-const FOTOS = 5; // so viele passen auch bei 320 px neben „12 Gerichte"
 
 const knopfZeile = ({ aktion, symbol, text, unter }) => `<button type="button" class="zeile knopfzeile${unter ? ' gross-zeile' : ''}" data-aktion="${aktion}">
     ${zeilenSymbol(symbol)}<span class="zeile-text"><span>${text}</span>${unter ? `<small>${esc(unter)}</small>` : ''}</span>${pfeil}</button>`;
@@ -27,6 +29,9 @@ const knopfZeile = ({ aktion, symbol, text, unter }) => `<button type="button" c
 /** Die Zeile auf der Planseite. */
 export const sicherungsZeile = () =>
   `<div class="karte sicherzeile">${knopfZeile({ aktion: 'sicherung', symbol: 'uebertragen', text: NAME })}</div>`;
+
+/** „Plan übernehmen": im Blatt und auf der leeren Planseite. */
+export const uebernehmenZeile = (unter) => knopfZeile({ aktion: 'planUebernahme', symbol: 'uebernehmen', text: 'Plan übernehmen', unter });
 
 // ---------- Seiten des Blatts ----------
 
@@ -43,10 +48,19 @@ const seite = (name, kopf, inhalt, unten = '') => bogen(name, `<div class="siche
 const statusZeile = (name, wert) => `<div class="zeile statuszeile"><span>${name}</span><span class="wert">${wert}</span></div>`;
 const tag = (zeit) => (zeit == null ? null : datumMitJahr(zeit));
 
-function startSeite({ dauerhaft }) {
+/** Eine neue Fassung wartet: Gewechselt wird nur, wenn nichts kocht und kein Timer läuft. */
+const neueFassung = () => `<div class="zeile gross-zeile statuszeile"><span class="zeile-text"><b>Neue Fassung liegt bereit</b>`
+  + `${darfWechseln() ? '' : '<small>Wechsel erst, wenn nichts kocht und kein Timer läuft</small>'}</span>
+      <button type="button" class="pille" data-aktion="jetztWechseln"${darfWechseln() ? '' : ' disabled'}>Jetzt wechseln</button></div>`;
+
+function startSeite({ dauerhaft, neue, heraus, ohne }) {
   const safari = nutztSafari() ? `<div class="sicherwarnung">${warnung}<p><b>Du nutzt die App in Safari.</b> Zum Home-Bildschirm`
     + ' hinzufügen und nur dort nutzen, sonst kann Safari die Daten nach 7 Tagen löschen.</p></div>' : '';
   return seite(NAME, `<h2>${NAME}</h2>`, `${safari}
+    <h3 class="abschnittsname">Übertragen</h3>
+    ${sendeKarte({ heraus, ohne })}
+    <div class="karte">${uebernehmenZeile('dort „Kopieren“, dann hier tippen')}</div>
+    <p class="neben">Kein Abgleich: Nach der Übergabe laufen beide Geräte getrennt weiter.</p>
     <h3 class="abschnittsname">Sicherung</h3>
     <div class="karte">
       ${knopfZeile({ aktion: 'sicherungSpeichern', symbol: 'speichern', text: 'Sicherung speichern', unter: sicherungsName() })}
@@ -58,46 +72,38 @@ function startSeite({ dauerhaft }) {
       ${statusZeile('Letzte Sicherung', tag(letzteSicherung()) || 'noch keine')}
       ${statusZeile('Speicher dauerhaft', dauerhaft == null ? '' : dauerhaft ? 'ja' : 'nein')}
       ${statusZeile('Fassung der App', tag(daten.stand) || 'unbekannt')}
+      ${neue ? neueFassung() : ''}
     </div>`);
 }
 
-const angabe = (symbol, text, unter = '') =>
-  `<p>${zeilenSymbol(symbol)}<span>${text}${unter ? `<small>${esc(unter)}</small>` : ''}</span></p>`;
-
-function kochText({ vorgaenge, timer }) {
-  const v = vorgaenge ? anzahl(vorgaenge, 'Kochvorgang', 'Kochvorgänge') : 'Kein Kochvorgang';
-  return `${v}${vorgaenge && timer ? ' und ' : ', '}${timer ? `${timer} Timer` : 'kein Timer'}`;
-}
-const gerichteText = (n) => (n ? gerichte(n) : 'Keine Gerichte');
-
-function ausDerDatei({ stand, vom, verloren }) {
-  const da = standUebersicht(stand);
-  const namen = [...da.gerichte.map(kurz), da.unbekannt ? `${da.unbekannt} in dieser Fassung unbekannt` : ''].filter(Boolean).join(', ');
-  const vorbei = da.abgelaufen ? `${da.abgelaufen === 1 ? '1 Timer ist' : `${da.abgelaufen} Timer sind`} schon abgelaufen, ohne Läuten` : '';
-  const fehlt = verloren ? 'Ein Teil des Kochens ließ sich nicht lesen und fehlt.' : '';
-  return `<div class="karte gegenueber"><div><h3>Sicherung vom ${tag(vom)}</h3></div>
-    ${angabe('plan', gerichteText(da.gerichte.length + da.unbekannt), namen)}
-    ${angabe('kochen', kochText(da), [vorbei, fehlt].filter(Boolean).join('. '))}</div>`;
-}
-
-function diesesGeraet() {
-  const hier = standUebersicht();
-  const bilder = hier.gerichte.slice(0, FOTOS).map((r) => foto(r, 'stapelfoto', 'width="32" height="32"')).join('');
-  const zahl = gerichteText(hier.gerichte.length + hier.unbekannt);
-  return `<div class="karte gegenueber"><div><h3>Dieses Gerät</h3><b>wird ersetzt</b></div>
-    <p>${zeilenSymbol('plan')}<span class="mitfotos">${zahl}${bilder ? `<span class="fotostapel">${bilder}</span>` : ''}</span></p>
-    ${angabe('kochen', kochText(hier), hier.vorgaenge || hier.timer ? 'enden mit dem Ersetzen' : '')}</div>`;
-}
-
 const ladeSeite = ({ gelesen }) => seite('Sicherung laden?', zurueck, `<h2>Sicherung laden?</h2>
-    ${ausDerDatei(gelesen)}
-    ${diesesGeraet()}
-    <p class="neben">Der bisherige Stand bleibt als Kopie liegen; danach geht auch „Rückgängig“.</p>`, fuss('sicherungErsetzen', 'Ersetzen'));
+    ${ausDerSicherung(`Sicherung vom ${tag(gelesen.vom)}`, gelesen)}
+    ${diesesGeraet('enden mit dem Ersetzen')}
+    <p class="neben">${KOPIE}</p>`, fuss('sicherungErsetzen', 'Ersetzen'));
 
 const absage = (titel, text, aktion, knopf) => () =>
   seite(titel, zurueck, `<h2>${titel}</h2><p role="alert">${text}</p>`, fuss(aktion, knopf));
 
+function qr(blatt) {
+  const { titel, inhalt, fuss: unten } = qrSeite(blatt);
+  return seite(titel, zurueck, `<h2>${titel}</h2>${inhalt}`, `<div class="sicherfuss stapel">${unten}</div>`);
+}
+
+const uebernehmen = ({ gelesen }) => seite('Plan übernehmen?', zurueck, `<h2>Plan übernehmen?</h2>
+    ${vomAnderenGeraet(gelesen)}
+    ${wirdErsetzt()}
+    <p class="neben">${KOPIE}</p>`, fuss('planUebernehmen', 'Übernehmen'));
+
+function abgelehnt({ gelesen }) {
+  const { titel, text, neuLaden } = ABGELEHNT[gelesen.art];
+  return absage(titel, text, neuLaden ? 'neuLaden' : 'planUebernahme', neuLaden ? 'Neu laden' : 'Anderen Link einsetzen')();
+}
+
 const SEITEN = {
+  qr,
+  einfuegen: (blatt) => seite('Plan übernehmen', zurueck, `<h2>Plan übernehmen</h2>${einfuegenSeite(blatt)}`),
+  uebernehmen,
+  abgelehnt,
   start: startSeite,
   laden: ladeSeite,
   unlesbar: absage('Sicherung nicht lesbar',
@@ -116,10 +122,10 @@ export function sicherungsBlatt() {
 // ---------- Öffnen und Handeln ----------
 
 function oeffne(angaben) {
-  const blatt = { art: 'sicherung', dauerhaft: null, ...angaben };
+  const blatt = { art: 'sicherung', dauerhaft: null, neue: false, ...angaben };
   oeffneBlatt(blatt);
-  istDauerhaft().then((dauerhaft) => {
-    blatt.dauerhaft = dauerhaft;
+  Promise.all([istDauerhaft(), wartetNeue()]).then(([dauerhaft, neue]) => {
+    Object.assign(blatt, { dauerhaft, neue });
     if (offenesBlatt() === blatt && blatt.seite === 'start') neuZeichnen();
   });
 }
@@ -158,7 +164,9 @@ const ABSAGE = {
 
 export const sicherungsAktionen = {
   sicherung: () => { oeffne({ seite: 'start' }); return true; },
-  sicherungZurueck: () => { offenesBlatt().seite = 'start'; return true; },
+  sicherungZurueck: () => { Object.assign(offenesBlatt(), { seite: 'start', heraus: null }); return true; },
+  planUebernahme: () => { oeffne({ seite: 'einfuegen' }); return true; },
+  jetztWechseln: (knopf) => { knopf.disabled = true; wechsleJetzt(); return false; },
   sicherungSpeichern: async () => {
     schaueNach(); // in die Datei kommt, was ein anderes Fenster zuletzt gespeichert hat
     if (gesperrt()) return false;

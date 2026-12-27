@@ -5,7 +5,7 @@ import { z, speichern } from './stand.js';
 import { baustein, erledigt, hakeAb } from './rezepte.js';
 import { planEintrag, geplant, ausDemPlan } from './plan.js';
 import { vorgang, vorgangFuer, vorgaengeVon } from './vorgang.js';
-import { timerVon, wartenderTeil } from './lebenslauf.js';
+import { timerVon, hatBegonnen, wartenderTeil } from './lebenslauf.js';
 import { mitRuecknahme } from './ruecknahme.js';
 import { abschlussStand, timerBeenden, LAENGER } from './kochfolge.js';
 import { timerOrt, timerTeil, findeTimer, abgelaufen, stelleStill, verlaengereTimer, beendeTimer } from './timer.js';
@@ -113,6 +113,19 @@ export function setzeHaken(r, bid, an) {
     return timer.length > 0;
   });
   return { text: beendet ? `Timer ${baustein(r, bid).name} beendet` : null, rueckgaengig };
+}
+
+/** Der Plan ist auf einem anderen Gerät: Hier enden alle Kochvorgänge und Timer, Plan und Haken bleiben. */
+export function beendeAlles() {
+  const vorgaenge = Object.keys(z.kochen).filter(hatBegonnen).length;
+  const timer = z.timer.length;
+  const { rueckgaengig } = mitRuecknahme(() => {
+    z.kochen = {};
+    z.timer = [];
+    speichern();
+  });
+  const was = [vorgaenge && anzahl(vorgaenge, 'Kochvorgang', 'Kochvorgänge'), timer && `${timer} Timer`].filter(Boolean).join(' und ');
+  return { text: `Hier beendet: ${was}`, rueckgaengig };
 }
 
 /** Den Vorgang samt seinen Timern wegwerfen; null, wenn es ihn nicht gibt. */

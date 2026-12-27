@@ -25,6 +25,10 @@ const AKTIONEN = {
   uebertragen: '<path d="M7 8h11M14.5 4.5L18 8l-3.5 3.5M17 16H6M9.5 12.5L6 16l3.5 3.5"/>',
   tonaus: '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>',
   speichern: '<path d="M12 15V4M7.5 8L12 3.5 16.5 8M6 11H5v9h14v-9h-1"/>',
+  kopieren: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V7a3 3 0 00-3-3H7a3 3 0 00-3 3v6a3 3 0 003 3h1"/>',
+  qrcode: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2h-2z"/>',
+  teilen: '<path d="M12 15V4M7.5 8L12 3.5 16.5 8M6 11H5v9h14v-9h-1"/>',
+  uebernehmen: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
   ordner: '<path d="M4 7a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2z"/>'
 };
 

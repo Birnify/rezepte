@@ -12,6 +12,7 @@ globalThis.window.matchMedia ??= globalThis.matchMedia;
 const { tabelle } = await import('../js/routen.js');
 const { bereit } = await import('../js/ansichten/bereit.js');
 const { kochen } = await import('../js/ansichten/kochen.js');
+const { uebernahme } = await import('../js/ansichten/uebernahme.js');
 const router = await import('../js/kern/router.js');
 const { z } = await import('../js/modell/stand.js');
 const { daten } = await import('../js/modell/rezepte.js');
@@ -22,6 +23,11 @@ const r = probeRezept('huhn');
 r.bausteine.forEach((b) => { b.schritte = mitIds([{ text: `${b.id} 1` }, { text: `${b.id} 2` }]); });
 daten.rezepte = [r];
 router.richteRoutenEin(tabelle);
+
+test('Übergabe: Das Paket geht an die Seite und verlässt sofort die Adresse', () => {
+  assert.deepEqual(router.finde('#/uebernahme/1pAbc'), [uebernahme, ['1pAbc'], '#/uebernahme']);
+  assert.deepEqual(router.finde('#/uebernahme'), [uebernahme, []]);
+});
 
 test('laufender Vorgang: seine Adresse zeigt ihn', () => {
   const id = oeffneVorgang(r, r.bausteine);

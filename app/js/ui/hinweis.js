@@ -68,6 +68,13 @@ export function pruefeMeldung() {
   zeigeMeldung();
 }
 
+/** Nur vorlesen. Leeren und neu setzen: Auch derselbe Satz wird noch einmal vorgelesen. */
+export function sage(text) {
+  const ansage = document.getElementById('hinweis');
+  ansage.textContent = '';
+  ansage.textContent = text;
+}
+
 /**
  * Eine Meldung zeigen; sie ersetzt die vorige. Mit Knopf (`tun`) oder Verweis (`href`); `nurHier`: nie auf einer anderen
  * Seite. Liefert sie, für `istGezeigt`.
@@ -75,10 +82,7 @@ export function pruefeMeldung() {
 export function hinweis(text, { knopf, href, tun, nurHier } = {}) {
   da = neueMeldung({ text, karte: baueKarte({ text, knopf, href, tun }) }, { ...lage(), nurHier });
   const { um } = da;
-  // Leeren und neu setzen: Auch derselbe Satz wird noch einmal vorgelesen.
-  const ansage = document.getElementById('hinweis');
-  ansage.textContent = '';
-  ansage.textContent = text;
+  sage(text);
   zeigeMeldung();
   return um;
 }

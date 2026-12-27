@@ -12,6 +12,7 @@ import { gericht } from './ansichten/gericht.js';
 import { einkauf } from './ansichten/einkauf.js';
 import { bereit } from './ansichten/bereit.js';
 import { kochen } from './ansichten/kochen.js';
+import { uebernahme } from './ansichten/uebernahme.js';
 
 /** Die Zahl der Gerichte im Plan am Reiter „Plan". */
 const imPlan = () => {
@@ -66,6 +67,8 @@ export const tabelle = {
       return bid ? [rezeptSeite, [rid], adresse.rezept(rid)] : [rezeptSeite, [rid]];
     }],
     ['bereit', mitRezept(bereit)],
-    ['kochen', kochvorgang]
+    ['kochen', kochvorgang],
+    // Das Paket ist der halbe Haushalt: Es bleibt nicht in Adresszeile, Verlauf und Teilen-Menü stehen.
+    ['uebernahme', ([paket]) => (paket ? [uebernahme, [paket], adresse.uebernahme()] : [uebernahme, []])]
   ])
 };
