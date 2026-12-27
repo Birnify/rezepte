@@ -17,7 +17,9 @@
 //   erschienen    Timer, deren Rückkehrkarte dasteht: Auf ihr entfällt ihre Leiste
 //   platz         { key, stelle } die Stelle der angesehenen Karte in der Folge, damit ihre Nummer nicht springt
 //   nurTimer      nur angelegt, um einen Timer nach „Fertig" noch zu zeigen; mit dem Weiterkochen entfällt es
-//   ruecknahme    { key, stand, timer } für „Rückgängig" nach „Timer beenden", bis zum nächsten Kartenwechsel
+//   ruecknahme    { art?, key, stand, timer } für „Rückgängig", bis zum nächsten Kartenwechsel: der Stand und der Timer vor
+//                 „Timer beenden" oder (art 'laenger') vor „5 Min. länger"; `key`: der Schritt des Timers. Ältere
+//                 Fassungen lesen es und zeigen nach „5 Min. länger" kein „Rückgängig"
 //   merke         der Vorgang, von dem ein Sprung zu einem Timer hierher geführt hat
 //   von           die Adresse, von der aus das Kochen begonnen wurde
 //   bekannt       alle Schritte der Teile in der Reihenfolge, mit der zuletzt gekocht wurde; daran erkennt umwandlung.js
@@ -30,10 +32,11 @@ import { teilKey, vorgang, vorgangFuer, vorgaengeVon, neueKennung, leererVorgang
 import { kochSchritte, schrittText, gerundeteRestzeit, gegenText } from './kochen.js';
 import { zutatenImSchritt } from './schrittzutaten.js';
 import {
-  findeTimer, timerListe, timerOrt, timerTeil, starteTimer, beendeTimer, setzeTimerZurueck, verlaengereTimer, stelleStill,
+  findeTimer, timerListe, timerOrt, timerTeil, starteTimer, beendeTimer, setzeTimerZurueck, stelleTimerHer, verlaengereTimer, stelleStill,
   timerDesTeils, gehoertZu, raeumeVorgaenger,
   abgelaufen, ablageZeit, restSekunden, uhrText
 } from './timer.js';
+import { nachRang, timerZeile, ruecknahmeText } from './kochfuss.js';
 
 const MINUTE = 60000;
 const PAUSE = 'pause';
@@ -455,12 +458,23 @@ export const holeVor = (r, bausteine, bid, jetzt = Date.now()) => handle(r, baus
   return true;
 });
 
-/** „Noch nicht fertig · 5 Min. länger" auf der Rückkehrkarte: Der Teil wartet wieder, es geht anderswo weiter. */
+/** Eine Abschrift des Stands, zu der „Rückgängig" zurückführt; eine ältere Rücknahme steckt nicht darin. */
+function abschrift(s) {
+  const { ruecknahme, ...stand } = structuredClone(s);
+  return stand;
+}
+
+/**
+ * „Noch nicht fertig · 5 Min. länger" auf der Rückkehrkarte: Der Teil wartet wieder, es geht anderswo weiter.
+ * `zuruecknehmen` führt zur Rückkehrkarte mit dem abgelaufenen Timer zurück.
+ */
 export const laenger = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine, jetzt, (k) => {
   const rueck = k.s.ansicht ? null : rueckkehr(k);
   if (!rueck?.abgelaufen) return false;
+  const vorher = { stand: abschrift(k.s), timer: { ...rueck.timer } };
   verlaengereTimer(rueck.timer.id, LAENGER, jetzt);
   geheWeiter(k);
+  k.s.ruecknahme = { art: 'laenger', key: rueck.timer.id, ...vorher };
   return true;
 });
 
@@ -469,12 +483,13 @@ export const starteSchrittTimer = (r, bausteine, key, jetzt = Date.now()) => han
   const schritt = mitKey(schritte, key);
   if (!schritt || !istGebunden(schritt) || timer(key)) return false;
   starteTimer(schritt, id, jetzt);
-  delete s.ruecknahme;
+  // Der eben beendete Timer läuft wieder; ein verlängerter lässt sich weiter zurücknehmen.
+  if (s.ruecknahme?.key === key) delete s.ruecknahme;
   return true;
 }, { ansehen: true });
 
 /**
- * „Timer beenden" auf der Karte des Schritts. Ein Warteschritt ist danach wieder offen; `timerZuruecknehmen` stellt
+ * „Timer beenden" auf der Karte des Schritts. Ein Warteschritt ist danach wieder offen; `zuruecknehmen` stellt
  * alles mit der ursprünglichen Endzeit wieder her.
  */
 export const timerBeenden = (r, bausteine, key, jetzt = Date.now()) => handle(r, bausteine, jetzt, (k) => {
@@ -482,7 +497,7 @@ export const timerBeenden = (r, bausteine, key, jetzt = Date.now()) => handle(r,
   const schritt = mitKey(schritte, key);
   const timer = k.timer(key);
   if (!schritt || !timer) return false;
-  const { ruecknahme, ...stand } = structuredClone(s);
+  const stand = abschrift(s);
   beendeTimer(timer.id);
   if (istFrei(schritt)) {
     s.fertig = s.fertig.filter((x) => x !== key);
@@ -499,11 +514,11 @@ export const timerBeenden = (r, bausteine, key, jetzt = Date.now()) => handle(r,
   return true;
 });
 
-/** „Rückgängig" nach „Timer beenden". */
-export const timerZuruecknehmen = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine, jetzt, (k) => {
+/** „Rückgängig" nach „Timer beenden" und nach „5 Min. länger". */
+export const zuruecknehmen = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine, jetzt, (k) => {
   const { ruecknahme } = k.s;
   if (!ruecknahme) return false;
-  setzeTimerZurueck(ruecknahme.timer);
+  if (ruecknahme.art === 'laenger') stelleTimerHer(ruecknahme.timer); else setzeTimerZurueck(ruecknahme.timer);
   k.s = ruecknahme.stand;
   return true;
 });
@@ -619,12 +634,25 @@ function wechselBlock({ schritte, teile, s }, rueck) {
   }
   const vorher = teile.find((t) => t.id === s.vorher);
   if (!vorher || vorher.id === teil) return null;
-  const wort = teile.find((t) => t.id === teil).erledigt.size ? 'Wieder' : 'Jetzt';
+  const wort = teile.find((t) => t.id === teil).erledigt.size ? 'Weiter mit' : 'Jetzt';
   const wartend = [...vorher.warten.keys()].at(-1);
   let grund = null;
   if (wartend != null) grund = `${vorher.b.name}: ${zustandText(mitKey(schritte, wartend))}.`;
   else if (!offener(vorher)) grund = `${vorher.b.name}: erledigt.`;
   return { art: 'wechsel', titel: `${wort} ${b.name}`, grund };
+}
+
+/** Der Block mit „Rückgängig", null ohne: { b, titel, grund, rueckgaengig }. Nach „5 Min. länger" gehört er zur neuen Karte. */
+function ruecknahmeBlock({ schritte, s }, wechsel) {
+  const { art, key, timer } = s.ruecknahme || {};
+  const schritt = mitKey(schritte, key);
+  if (!schritt) return null;
+  const text = ruecknahmeText({
+    art, name: schritt.b.name, zustand: zustandText(schritt), minuten: LAENGER,
+    rest: timer && timer.ende > s.um ? ablageZeit(timer, s.um) : null
+  });
+  const karte = art === 'laenger' ? mitKey(schritte, gezeigt(s)) : null;
+  return { art: 'ruecknahme', b: (karte || schritt).b, ...text, ...(karte && { titel: wechsel?.titel ?? `Weiter mit ${karte.b.name}` }) };
 }
 
 /** Ein Timer für Kapsel, Leiste oder Block. `fremd`: gehört nicht zu diesem Kochen. */
@@ -652,15 +680,20 @@ function schrittTimer({ schritte, s, jetzt, timer }, schritt) {
   };
 }
 
+/**
+ * Die Kartenaktionen nach Rang (kochfuss.js): [{ art, text, bis?, amSchritt? }]. `amSchritt`: Sie gelten einem Timer, bei dem
+ * man dabeibleibt; am Tablet steht er in der Ablage. Nach „Timer beenden" steht statt „Diesen jetzt machen" „Rückgängig" da.
+ */
 function nebenAktionen({ s, jetzt }, schritt, timer, rueck) {
   if (!schritt) return [];
-  if (s.ruecknahme?.key === schritt.key) return [{ art: 'zuruecknehmen', text: 'Rückgängig' }];
-  if (timer?.frei && timer.zustand === 'laeuft') {
-    return [{ art: 'timerBeenden', text: `Timer beenden · läuft noch ${uhrText(restSekunden(timer, jetzt))}`, bis: timer.ende }];
-  }
-  if (s.ansicht && !s.fertig.includes(schritt.key)) return [{ art: 'jetztMachen', text: 'Diesen jetzt machen' }];
-  if (rueck?.abgelaufen) return [{ art: 'laenger', text: `Noch nicht fertig · ${LAENGER} Min. länger` }];
-  return [];
+  const amSchritt = !!timer && !timer.frei;
+  return nachRang([
+    rueck?.abgelaufen && { art: 'laenger', text: `Noch nicht fertig · ${LAENGER} Min. länger` },
+    s.ansicht && !s.fertig.includes(schritt.key) && !s.ruecknahme && { art: 'jetztMachen', text: 'Diesen jetzt machen' },
+    timer?.zustand === 'laeuft'
+      && { art: 'timerBeenden', text: `Timer beenden · läuft noch ${uhrText(restSekunden(timer, jetzt))}`, bis: timer.ende, amSchritt },
+    timer?.startbar && { art: 'timerStarten', text: `Timer ${timer.dauer}`, amSchritt }
+  ].filter(Boolean));
 }
 
 /**
@@ -708,7 +741,7 @@ function pausenBild(k) {
   if (n.schritt) satz = 'Der Timer ist abgelaufen.';
   else if (nurNochWarten) satz = ausserdem.length > 1 ? 'Jetzt laufen nur noch Wartezeiten.' : `Jetzt läuft nur noch ${ausserdem[0].name}: ${ausserdem[0].zustand}.`;
   return {
-    bereit: !!n.schritt, weiterUm: n.weiterUm, nurNochWarten, satz, dann, ausserdem,
+    wechsel: ruecknahmeBlock(k), bereit: !!n.schritt, weiterUm: n.weiterUm, nurNochWarten, satz, dann, ausserdem,
     zurueckgestellt: n.zurueckgestellt.map(({ schritt: x, nach }) => ({
       b: x.b, schritt: x, nach, text: `${x.b.name} (${timerDauer(x.timer)}, dabeibleiben) erst nach ${nach.name}.`
     }))
@@ -718,6 +751,7 @@ function pausenBild(k) {
 function schrittBild(k, schritt, rueck) {
   const { r, s, teile } = k;
   const nachsehen = !s.ansicht && teilVon(teile, schritt).erledigt.has(schritt.key);
+  const wechsel = s.ansicht ? null : wechselBlock(k, rueck);
   const zeichen = rueck?.warteschritt.hinweis ? `Vorher prüfen: ${rueck.warteschritt.hinweis}` : null;
   return {
     schritt, b: schritt.b, key: schritt.key, nachsehen,
@@ -725,7 +759,7 @@ function schrittBild(k, schritt, rueck) {
     // Das Fertig-Zeichen zuerst; beim Nachsehen ist es der eigene Hinweis.
     hinweise: [zeichen, nachsehen && zeichen ? null : schritt.hinweis].filter(Boolean),
     zutaten: zutatenVon(r, schritt),
-    wechsel: s.ansicht ? null : wechselBlock(k, rueck),
+    wechsel: ruecknahmeBlock(k, wechsel) || wechsel,
     timer: schrittTimer(k, schritt)
   };
 }
@@ -811,7 +845,7 @@ export function kochBild(r, bausteine, jetzt = Date.now()) {
     art: schritt ? 'schritt' : 'pause', aktuell: !s.ansicht, karte, pause,
     zaehler: nummer ? `Schritt ${nummer} von ${gesamt}` : karte ? `Nachsehen · ${stand}` : stand,
     zaehlerKurz: nummer ? `${nummer} von ${gesamt}` : karte ? 'Nachsehen' : `${erledigt} von ${gesamt}`, nummer, gesamt, erledigt,
-    haupt, neben, zurueck: zurPause(k) || letzteStelle(s) >= 0, leisten, kapseln,
+    haupt, neben, zurueck: zurPause(k) || letzteStelle(s) >= 0, leisten, kapseln, timerZeile: timerZeile(leisten, kapseln),
     rest: restVon(voraus, jetzt), danach: danachBild(k, voraus), folge, ablauf: ablaufBlatt(k, folge),
     von: s.von ?? null, merke: vorgang(s.merke) ? s.merke : null,
     // Ändert sich dieser Text, nehmen die Knöpfe eine Sekunde lang keinen Tipp an.

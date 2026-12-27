@@ -4,6 +4,8 @@ import { faktor, portionen } from '../../modell/rezepte.js';
 import { vorgang } from '../../modell/vorgang.js';
 import { stelleText } from '../../modell/kochfolge.js';
 import { punkt } from '../../ui/bausteine.js';
+import { zeitHtml } from '../../ui/timerkapsel.js';
+import { aktionsSymbol } from '../../ui/icons.js';
 
 /** Die Stelle im Balken (ab 0): die gezeigte Karte, in der Pause das zuletzt Erledigte. */
 export const stelle = (bild) => (bild.nummer ?? bild.erledigt) - 1;
@@ -20,13 +22,16 @@ export function fortschritt(bild) {
 /** { noch, fertig }: „noch ca. 25 Min.", „fertig gegen 18:40", an einem anderen Tag „fertig morgen gegen 9:10" (`lang`) */
 export const restAngabe = ({ minuten, gegen }) => ({ noch: `noch ca. ${dauer(minuten)}`, fertig: `fertig ${gegen}`, lang: !gegen.startsWith('gegen') });
 
+/** Die Zeile bricht am Telefon nie um: „noch" und „gegen" weichen dort, wenn sie sonst zu lang wäre (app.css). */
+export const restHtml = (text) => esc(text).replace(/^noch | gegen/, '<span class="weglassbar">$&</span>');
+
 /** Restzeit und Ende stehen lange auf derselben Karte: hier ohne Neuzeichnen auffrischen. */
 export function zeigeRest(rest) {
   const { noch, fertig, lang } = restAngabe(rest);
-  document.querySelector('.tafelkopf')?.classList.toggle('lang', lang);
+  document.querySelector('.tafelkopf, .restzeit')?.classList.toggle('lang', lang);
   for (const [id, text] of [['restnoch', noch], ['restfertig', fertig]]) {
     const el = document.getElementById(id);
-    if (el) el.textContent = text;
+    if (el && el.textContent !== text) el.innerHTML = restHtml(text);
   }
 }
 
@@ -46,13 +51,20 @@ export const umgerechnetZeile = (r, klasse) => (faktor(r) === 1 ? ''
 export const mitUhr = (html, bis) => (bis == null ? html : html.replace(/\d+(:\d\d)+/, `<span data-bis="${bis}">$&</span>`));
 
 /** Restzeit oder Zeit seit dem Ablauf, im Takt weitergezählt. */
-export const zeit = (t, klasse = '') => `<b class="${klasse}" data-rest="${esc(t.id)}">${t.zeit}</b>`;
+export const zeit = (t, klasse = 'fusszeit') => `<b class="${klasse}" data-rest="${esc(t.id)}"${t.zeit?.length > 5 ? ' data-lang' : ''}>${zeitHtml(t.zeit)}</b>`;
 
 /** Block mit Strich in der Farbe des Teils: Wechsel, Rückkehr und „Dann …" in der Pause. */
 export const farbBlock = (b, titel, text) => `<div class="farbblock" style="--farbe:${esc(b.farbe || '#6E7480')}">`
   + `<b lang="de">${esc(titel)}</b>${text ? `<span lang="de">${esc(text)}</span>` : ''}</div>`;
 
-export const wechselBlock = ({ wechsel, b }) => (wechsel ? farbBlock(b, wechsel.titel, wechsel.grund) : '');
+/** Wechsel oder Rückkehr; nach „5 Min. länger" und „Timer beenden" steht darin „Rückgängig". `b`: der Teil der Karte. */
+export function wechselBlock({ wechsel, b }) {
+  if (!wechsel) return '';
+  if (!wechsel.rueckgaengig) return farbBlock(b, wechsel.titel, wechsel.grund);
+  const teil = wechsel.b || b;
+  return `<div class="farbblock mitknopf" style="--farbe:${esc(teil.farbe || '#6E7480')}"><b lang="de">${esc(wechsel.titel)}</b><span lang="de">${esc(wechsel.grund)}</span>`
+    + `<button type="button" class="rueckgaengig" data-aktion="zuruecknehmen" aria-label="${esc(wechsel.rueckgaengig)}">${aktionsSymbol('rueckgaengig')}Rückgängig</button></div>`;
+}
 
 /** Aussehen der Knöpfe je Handlung; Text und Handlung nennt das Modell. */
 const HAUPT = {
@@ -66,10 +78,6 @@ export const kochKnoepfe = ({ zurueck, haupt }) => [
   { ...HAUPT[haupt.art], text: haupt.text, kurz: haupt.kurz, eng: haupt.eng, aktion: 'kochHaupt', haupt: haupt.dunkel }
 ];
 
-/** Helle Kapseln über Zurück und Weiter („Noch nicht fertig · 5 Min. länger", „Timer beenden …", „Rückgängig"). */
-export const nebenKnoepfe = ({ neben }, klasse) => neben.map(({ art, text, bis }) => `<button type="button" class="${klasse}" `
-  + `data-aktion="kochNeben" data-key="${art}"><span>${mitUhr(esc(text), bis)}</span></button>`).join('');
-
-/** Zeile eines laufenden Timers am Telefon: in der Pause und im Blatt „Alle Timer". */
+/** Zeile eines Timers am Telefon: in der Pause und im Blatt „Alle Timer". */
 export const timerZeile = (t) => `<button type="button" class="zeile gross-zeile timerzeile" data-aktion="timerSprung" data-key="${esc(t.id)}">
-    ${punkt(t.b)}<span class="zeile-text"><b lang="de">${esc(t.name)}</b>${t.zustand ? `<small>${esc(t.zustand)}</small>` : ''}</span>${zeit(t, 'timerzeit')}</button>`;
+    ${punkt(t.b)}<span class="zeile-text"><b lang="de">${esc(t.name)}</b>${t.abgelaufen ? '<span class="abgelaufenwort">abgelaufen</span>' : t.zustand ? `<span class="timerzustand">${esc(t.zustand)}</span>` : ''}</span>${zeit(t, t.abgelaufen ? 'timerzeit abgelaufenwort' : 'timerzeit')}</button>`;

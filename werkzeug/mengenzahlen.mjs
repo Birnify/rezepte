@@ -25,7 +25,7 @@ const FESTE_EINHEIT = [
   ['Länge', /^-?\s*(cm|mm|m)(?!\p{L})/u],
   ['Anteil', /^\s*(%|prozent(?!\p{L})|(drittel|viertel|achtel|hälften?)n?(?!\p{L}))/iu],
   ['-mal', /^(-?\s*mal(?!\p{L})|\s*[×x](?!\s*\d)(?!\p{L}))/iu],
-  ['Portionen', /^\s*(portion(en)?|durchg[aä]ng(e|en)?)(?!\p{L})/iu],
+  ['Durchgänge', /^\s*durchg[aä]ng(e|en)?(?!\p{L})/iu],
   ['Gerätegröße', /^-(m?l|liter)-/iu],
   ['Reihenfolge', /^\.\s+(und|oder|bis|drittel|viertel|hälfte|mal|schicht|lage|durchgang)(?!\p{L})/iu],
 ];
@@ -33,6 +33,22 @@ const FEST_DAVOR = /(?<!\p{L})(stufen?|ring|minute|schritt|größe|typ|type|tipo
 // „bis zur Marke (4 l)", „Gefrierbeutel (3 l)", „Förmchen (150–180 ml …)"
 const GEFAESS = /(marke|markierung|förmchen|form|topf|beutel|schüssel|siphon|glas|kanne|becher|bräter|kelle|box|schale)n?\s*\((je\s+|ca\.\s*)*$/iu;
 const FUELLWORT = /(ca\.|etwa|rund|knapp|gut|höchstens|mindestens|genau|zuerst|weitere)\s*$/iu;
+
+// „n Portionen" bleibt nur als Schwelle oder Bezug und als Arbeitsgang („in zwei Portionen einrühren"). Was dabei herauskommt
+// („in 4 Portionen teilen", „ergibt 10 Portionen", „reicht für 4 Portionen"), wächst mit.
+const SATZENDE = /(?<!(?<!\p{L})ca)[.!?;:]\s+/u; // „ca. 135 g" endet nicht mit dem Punkt
+const PORTIONEN = /^\s*portion(en)?(?!\p{L})/iu;
+const PORTION_SCHWELLE = /(?<!\p{L})(ab|bei|für|bis|bis zu|über|unter|höchstens|mindestens|maximal|fasst)\s*$/iu;
+const PORTION_ERGEBNIS = /(?<!\p{L})(reich(t|en)|genug|ergibt)\s+(ca\.\s*|etwa\s+)?für\s*$/iu;
+const TEILEN = /(?<!\p{L})(teilen|aufteilen|verteilen|portionieren|schneiden|formen|abstechen|abfüllen|einfrieren)(?!\p{L})/iu;
+function festePortionen(davor, danach) {
+  let t = davor;
+  if (PORTION_ERGEBNIS.test(t)) return false;
+  if (PORTION_SCHWELLE.test(t)) return true;
+  while (FUELLWORT.test(t)) t = t.replace(FUELLWORT, '');
+  if (PORTION_ERGEBNIS.test(t)) return false;
+  return PORTION_SCHWELLE.test(t) || (/(?<!\p{L})in\s*$/iu.test(t) && !TEILEN.test(danach.split(SATZENDE)[0]));
+}
 
 const maske = (n) => '_'.repeat(n);
 const fetteStellen = (text) => [...text.matchAll(/\*\*(.+?)\*\*/g)];
@@ -52,8 +68,15 @@ export function zutatenDerStellen(text, zutaten) {
   return treffer;
 }
 
-/** Gilt eine Zahl hinter diesem Satzanfang „je Stück"? Die App hängt an eine Menge ohne Zutat „(für …)" an, außer nach „je". */
+// „je Korn 3–4 Stücke", „pro Keule": Jedes Hauptwort hinter „je" oder „pro" ist ein Stück. Zeiten und Seiten nicht; „je nach …" ist klein.
+const JE_HAUPTWORT = /(?<!\p{L})(?:[Jj]e|[Pp]ro)\s+(?!(?:Seite|Sekunde|Minute|Stunde|Tag|Woche)(?!\p{L}))\p{Lu}\p{L}+/u;
+
+/**
+ * Gilt eine Zahl hinter diesem Satzanfang „je Stück"? Die App hängt an eine Menge ohne Zutat „(für …)" an, außer nach „je".
+ * „je" direkt vor einer Zahl gilt nur für diese Zahl, „je Schale" für den ganzen Rest des Satzes.
+ */
 function jeDavor(davor) {
+  if (JE_HAUPTWORT.test(davor.replaceAll('*', '').split(SATZENDE).at(-1))) return true;
   let t = davor.replace(/\*\*$/, '');
   if (fetteStellen(t).length * 2 !== t.split('**').length - 1) t = t.replace(/\*\*(?!.*\*\*)/s, '');
   while (FUELLWORT.test(t)) t = t.replace(FUELLWORT, '');
@@ -62,15 +85,26 @@ function jeDavor(davor) {
 /** „2 Riegel pro Teller": „je" oder „pro" höchstens vier Wörter hinter der Zahl, im selben Satzteil. */
 const jeDahinter = (danach) => /^(\s+[\p{L}-]+){1,4}\s+(pro|je)\s+\p{Lu}/u.test(danach);
 
+/** „Je **150 g** Sellerie und Fenchel": „je" verteilt die Menge auf mehrere Zutaten des Teils. Sie wächst mit, die App lässt sie stehen. */
+function jeVerteilt(davor, zahl, danach, zutaten) {
+  if (!/(?<!\p{L})je\s+(ca\.\s*)?$/iu.test(davor.replaceAll('*', ''))) return false;
+  const m = /^\s*\p{L}+\s+(\p{Lu}[\p{L}-]+)(?:,\s+\p{Lu}[\p{L}-]+)*\s+und\s+(\p{Lu}[\p{L}-]+)(?!\p{L})/u.exec(danach.replaceAll('*', ''));
+  if (!m) return false;
+  const genannt = [m[1], m[2]].map((name) => zutatenDerStellen(`**1 g** ${name}`, zutaten)[0]);
+  // Kennt die App nur einen der Namen („Sellerie" für Knollensellerie), entscheidet, ob die Zahl seine ganze Menge ist.
+  return genannt.every(Boolean) || genannt.some((z) => z?.menge === Number(zahl.replace(',', '.')));
+}
+
 /** Warum die Zahl vor `danach` bei jeder Portionszahl stehen bleibt, sonst null. */
 function festWeil(davor, danach) {
   if (FEST_DAVOR.test(davor.replaceAll('*', ''))) return 'Stufe';
   const d = danach.replaceAll('*', '');
   for (const [grund, muster] of FESTE_EINHEIT) if (muster.test(d)) return grund;
+  if (PORTIONEN.test(d) && festePortionen(davor.replaceAll('*', ''), d)) return 'Portionen';
   if (GEFAESS.test(davor.replaceAll('*', '')) && /^\s*(ml|l)(?!\p{L})/u.test(d)) return 'Gerätegröße';
   // „18 × 16 cm", „30, 60 und 90 Minuten", „50–52 / 54–56 °C": Die Einheit steht erst hinter der letzten Zahl.
   const weiter = new RegExp(String.raw`^\s*(?:[×x/,]|und|oder|bis)\s*${BEREICH}`, 'u').exec(d);
-  if (weiter) return festWeil('', d.slice(weiter[0].length));
+  if (weiter) return festWeil(davor, d.slice(weiter[0].length));
   // „**10 Minuten** (bis 15)": Die Einheit steht vor der Klammer.
   const zurueck = /(\p{L}+|°C?)\.?\s*\(bis $/u.exec(davor.replaceAll('*', ''));
   if (zurueck && d.startsWith(')')) return festWeil('', ` ${zurueck[1]}`);
@@ -85,6 +119,7 @@ function festWeil(davor, danach) {
  *   fest       `{=2}`
  *   ungefettet Menge einer Zutat, die die App nicht umrechnet, weil sie nicht fett ist
  *   zahlwort   „zwei Teller" (`wert` als Zahl)
+ *   verteilt   „Je 150 g Sellerie und Fenchel"
  *   offen      alles andere: gehört in `{…}` oder `{=…}`
  *   klammer    falsch gebaute oder falsch gesetzte Klammer (`grund`)
  */
@@ -127,6 +162,7 @@ export function mengenzahlen(text, baustein) {
     const vorn = k >= 0 && /^(ca\.\s*)?$/.test(maskiert.slice(fette[k].index + 2, m.index));
     const grund = festWeil(davor, danach) || (jeDavor(davor) || jeDahinter(danach.replaceAll('*', '')) ? 'je' : null);
     if (vorn && zutatJe[k]) fuege(m.index, roh, 'zutat', { zutat: zutatJe[k] });
+    else if (grund === 'je' && jeVerteilt(davor, roh, danach, zutaten)) fuege(m.index, roh, 'verteilt');
     else if (grund) fuege(m.index, roh, 'bleibt', { grund });
     else {
       const zutat = k < 0 ? einzeln(davor, roh, danach, zutaten) : null;

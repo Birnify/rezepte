@@ -269,16 +269,18 @@ test('Timer beenden: Warteschritt wieder offen; Rückgängig bringt die ursprün
   const vorher = structuredClone(z.kochen[k.id]);
   k.tu('timerBeenden', 1, k.key('a1'));
   assert.equal(z.timer.length, 0);
-  assert.equal(arten(k.bild(1)), 'zuruecknehmen');
+  assert.equal(arten(k.bild(1)), '', '„Rückgängig" steht im Wechselblock, daneben kein „Diesen jetzt machen"');
+  const { titel, grund, rueckgaengig } = k.bild(1).karte.wechsel;
+  assert.deepEqual([titel, grund, rueckgaengig], ['Timer A beendet', 'Er lief noch 44:00.', 'Rückgängig: Timer A beendet']);
   assert.equal(k.bild(1).nummer, 1);
   assert.equal(k.bild(1).haupt.text, 'Wieder zu Schritt 2', 'die angesehene Karte behält ihre Nummer');
-  k.tu('timerZuruecknehmen', 3);
+  k.tu('zuruecknehmen', 3);
   assert.equal(t.findeTimer('beenden/a/s01').ende, um(45));
   assert.deepEqual({ ...z.kochen[k.id], um: 0 }, { ...vorher, um: 0 });
   k.tu('timerBeenden', 4, k.key('a1'));
   k.tu('zurAktuellen', 4);
   assert.equal(k.karte(4), 'b1');
-  assert.equal(k.tu('timerZuruecknehmen', 4), false, 'nach dem Kartenwechsel vorbei');
+  assert.equal(k.tu('zuruecknehmen', 4), false, 'nach dem Kartenwechsel vorbei');
   k.tu('ansehen', 4, k.key('a1'));
   assert.equal(arten(k.bild(4)), 'jetztMachen', 'angesehen: rechts bleibt „Wieder zu Schritt n"');
   k.tu('zurAktuellen', 4);
@@ -293,9 +295,33 @@ test('Timer beenden aus der Pause: Der Warteschritt ist die aktuelle Karte', () 
   k.tu('ansehen', 1, k.key('a1'));
   k.tu('timerBeenden', 1, k.key('a1'));
   assert.equal(k.bild(1).haupt.art, 'starten');
-  assert.equal(arten(k.bild(1)), 'zuruecknehmen');
-  k.tu('timerZuruecknehmen', 2);
+  assert.equal(k.bild(1).karte.wechsel.rueckgaengig, 'Rückgängig: Timer A beendet');
+  k.tu('zuruecknehmen', 2);
   assert.equal(k.bild(2).haupt.text, 'Wieder zur Pause');
+});
+
+test('„5 Min. länger", wenn sonst nichts zu tun ist: „Rückgängig" steht in der Pause', () => {
+  const k = kunst('laengerPause', { a: [warte(10), hand] });
+  k.weiter(0);
+  assert.equal(k.karte(10), 'pause');
+  assert.equal(k.weiter(10), 'a2');
+  k.tu('laenger', 10);
+  assert.equal(k.karte(10), 'pause');
+  assert.deepEqual([k.bild(10).pause.wechsel.titel, k.bild(10).pause.wechsel.rueckgaengig], ['Timer verlängert', 'Rückgängig: A 5 Min. länger']);
+  k.tu('zuruecknehmen', 11);
+  assert.equal(k.karte(11), 'a2');
+  assert.equal(k.bild(11).pause, null);
+});
+
+test('Zwei Kartenaktionen: „5 Min. länger" geht dem Timer des Schritts vor', () => {
+  const k = kunst('rang', { a: [warte(10), dabei(3)] });
+  k.weiter(0);
+  k.weiter(10);
+  assert.equal(arten(k.bild(10)), 'laenger,timerStarten');
+  assert.equal(k.bild(10).neben[1].text, 'Timer 3 Min.');
+  k.tu('starteSchrittTimer', 10, k.key('a2'));
+  assert.equal(arten(k.bild(11)), 'laenger,timerBeenden');
+  assert.equal(k.bild(11).neben[1].text, 'Timer beenden · läuft noch 2:00');
 });
 
 test('„Diesen jetzt machen": frühere Schritte desselben Teils gelten danach als erledigt, andere nicht', () => {
@@ -555,7 +581,7 @@ test('Die Nummer einer angesehenen Karte bleibt, auch wenn ihr Timer endet', () 
   const vorher = k.bild(1).nummer;
   k.tu('timerBeenden', 1, k.key('a1'));
   assert.equal(k.bild(1).nummer, vorher);
-  k.tu('timerZuruecknehmen', 2);
+  k.tu('zuruecknehmen', 2);
   assert.equal(k.bild(2).nummer, vorher);
 });
 
@@ -676,7 +702,7 @@ test('Beliebige Handlungen in beliebiger Folge: Der Stand bleibt schlüssig, und
       else if (was === 7) f.jetztMachen(r, bausteine, key, jetzt);
       else if (was === 8) f.laenger(r, bausteine, jetzt);
       else if (was === 9 && timer) f.timerBeenden(r, bausteine, timer.id, jetzt);
-      else if (was === 10) f.timerZuruecknehmen(r, bausteine, jetzt) || f.schonWeiter(r, bausteine, jetzt) || f.zurAktuellen(r, bausteine, jetzt);
+      else if (was === 10) f.zuruecknehmen(r, bausteine, jetzt) || f.schonWeiter(r, bausteine, jetzt) || f.zurAktuellen(r, bausteine, jetzt);
       else if (timer) f.zeigeTimer(timer.id, vorgangFuer(r, bausteine), jetzt);
       jetzt += zufall(12) * MIN;
       const b = f.kochBild(r, bausteine, jetzt);

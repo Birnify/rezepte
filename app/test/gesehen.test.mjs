@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './umgebung.mjs';
 
-const { neuerLeser, erstLesen } = await import('../js/modell/gesehen.js');
+const { neuerLeser, erstLesen, neueSperre } = await import('../js/modell/gesehen.js');
 
 const karte = (mehr = {}) => ({ karte: { key: 'r/a/s01', satz: 'Backen.', hinweise: ['Goldbraun.'], ...mehr } });
 const pause = (satz, mehr = {}) => ({ karte: null, pause: { satz, dann: null, zurueckgestellt: [], ausserdem: [], ...mehr } });
@@ -48,5 +48,35 @@ test('nach dem Verlassen wird neu gelesen', () => {
 });
 
 test('gesperrt ist nur, was beginnt oder weiterführt', () => {
-  assert.deepEqual(['jetztMachen', 'laenger', 'timerBeenden', 'zuruecknehmen'].map(erstLesen), [true, true, false, false]);
+  assert.deepEqual(['jetztMachen', 'laenger', 'timerStarten', 'timerBeenden'].map(erstLesen), [true, true, true, false]);
+});
+
+test('„Rest lesen" entfällt, sobald nichts mehr überläuft oder die ganze Seite rollt', () => {
+  const leser = neuerLeser();
+  leser.zeige(karte());
+  const knapp = { passt: false, seite: false };
+  assert.equal(leser.misst(knapp), false);
+  assert.equal(leser.ungelesen, true);
+  assert.equal(leser.misst({ passt: true, seite: false }), true, 'meldet, dass der Knopf eben gewechselt hat');
+  assert.deepEqual([leser.ungelesen, leser.gesehen], [false, true]);
+  assert.equal(leser.misst(knapp), false);
+  assert.equal(leser.ungelesen, false, 'ganz gesehen bleibt gesehen');
+
+  leser.vergiss();
+  leser.zeige(karte());
+  leser.misst(knapp);
+  assert.equal(leser.misst({ passt: false, seite: true }), true);
+  assert.deepEqual([leser.ungelesen, leser.gesehen], [false, false]);
+  leser.misst(knapp);
+  assert.equal(leser.sah(), true);
+  assert.equal(leser.sah(), false, 'nur einmal');
+});
+
+test('nach dem Lesen ist nur gesperrt, was erst danach geht; „Ton aus", „Timer beenden" und „Zurück" nicht', () => {
+  const sperre = neueSperre(1000);
+  sperre.nachLesen(5000);
+  assert.deepEqual([sperre.rest(5400, true), sperre.rest(5400)], [600, 0]);
+  sperre.alles(5200);
+  assert.deepEqual([sperre.rest(5400, true), sperre.rest(5400)], [800, 800]);
+  assert.deepEqual([sperre.rest(6200, true), sperre.rest(6200)], [0, 0]);
 });

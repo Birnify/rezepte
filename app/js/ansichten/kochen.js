@@ -8,7 +8,7 @@ import { kochAuswahl, oeffneVorgang, schrittText, zurGemerktenStelle } from '../
 import { vorgang } from '../modell/vorgang.js';
 import * as folge from '../modell/kochfolge.js';
 import { erstLesen } from '../modell/gesehen.js';
-import { stelleStill, raeumeQuittierte } from '../modell/timer.js';
+import { stelleStill, stelleAlleStill, raeumeQuittierte } from '../modell/timer.js';
 import { fertigGekocht, abschlussText } from '../modell/abschluss.js';
 import { tonFreigeben } from '../dienste/ton.js';
 import { wachhalten, wachBeenden } from '../dienste/wach.js';
@@ -27,7 +27,8 @@ import { kochTelefon } from './teile/kochtelefon.js';
 import { kochTafel } from './teile/kochtafel.js';
 import { ablageBlatt } from './teile/kochablage.js';
 import { kochBlatt } from './teile/kochblatt.js';
-import { merkeKennung, vergissKennung, wennFrei } from './teile/tippsperre.js';
+import { merkeKennung, vergissKennung, wennFrei, zeigeTippsperre } from './teile/tippsperre.js';
+import { merkeFokuskarte, merkeTipp, vergissFokus, fokusZiel } from './teile/kochfokus.js';
 
 let offen = null; // was gerade gekocht wird: { r, bausteine }
 let resttakt = null;
@@ -46,14 +47,14 @@ function fertig(r, bausteine, eltern, von) {
 
 /** Die Handlung hinter dem rechten Knopf, nach `haupt.art`; „Fertig" verlässt den Kochmodus. */
 const HAUPT = { starten: folge.weiter, weiter: folge.weiter, wieder: folge.zurAktuellen, schonWeiter: folge.schonWeiter };
-/** Die hellen Nebenaktionen, nach `art`. */
+/** Die Kartenaktionen, nach `art`. */
 const NEBEN = {
-  zuruecknehmen: folge.timerZuruecknehmen,
+  timerStarten: folge.starteSchrittTimer,
   laenger: folge.laenger,
   timerBeenden: folge.timerBeenden,
   jetztMachen: folge.jetztMachen
 };
-const MIT_SCHRITT = ['timerBeenden', 'jetztMachen'];
+const MIT_SCHRITT = ['timerBeenden', 'timerStarten', 'jetztMachen'];
 
 function aktionen({ r, bausteine, eltern, bild }) {
   // Ein offenes Blatt schließt sich bei jeder Handlung; seinen Verlaufseintrag zuerst abräumen.
@@ -71,12 +72,21 @@ function aktionen({ r, bausteine, eltern, bild }) {
     })),
     kochNeben: wennFrei((ziel) => {
       const art = ziel.dataset.key;
+      merkeTipp(ziel);
+      if (art === 'timerStarten') tonFreigeben();
       const handle = () => (MIT_SCHRITT.includes(art) ? tue(NEBEN[art], bild.karte.key) : tue(NEBEN[art]));
       return erstLesen(art) ? wennGelesen(handle)() : handle();
     }),
-    timerStart: wennFrei(wennGelesen(() => { tonFreigeben(); return tue(folge.starteSchrittTimer, bild.karte.key); })),
-    timerEnde: wennFrei(() => tue(folge.timerBeenden, bild.karte.key)),
-    tonAus: wennFrei((ziel) => { stelleStill(ziel.dataset.key); return true; }),
+    zuruecknehmen: (ziel) => { merkeTipp(ziel); return tue(folge.zuruecknehmen); },
+    // Am Tablet steht der Timer des Schritts in der Ablage und hat dort eigene Knöpfe.
+    timerStart: wennFrei((ziel) => { merkeTipp(ziel); tonFreigeben(); return tue(folge.starteSchrittTimer, bild.karte.key); }),
+    timerEnde: wennFrei((ziel) => { merkeTipp(ziel); return tue(folge.timerBeenden, bild.karte.key); }),
+    // Am Telefon verstummen alle zugleich; am Tablet hat jede Karte ihr eigenes „Ton aus".
+    tonAus: wennFrei((ziel) => {
+      merkeTipp(ziel);
+      if (ziel.dataset.key) stelleStill(ziel.dataset.key); else stelleAlleStill();
+      return true;
+    }),
     timerSprung: wennFrei((ziel) => {
       const id = ziel.dataset.key;
       schliesseBlatt(() => timer.springe(id));
@@ -105,6 +115,7 @@ function nachZeichnen(r, bausteine, bild) {
   stelleRollstandHer();
   passeSchriftAn();
   beobachteKarte();
+  zeigeTippsperre();
   document.fonts?.ready.then(passeSchriftAn);
   balkenZiehen(bild.folge, {
     aktuell: () => stelle(bild),
@@ -157,6 +168,7 @@ export const kochen = {
     if (!v) return { html: '', danach: () => ersetze(adresse.kochen(oeffneVorgang(r, bausteine))) };
     merkeKennung(`${id}|${bild.kennung}`);
     merkeKarte(bild);
+    merkeFokuskarte(id, bild);
     const eltern = bild.von || elternSeite(r, bausteine);
     const wo = lage();
     const telefon = wo === 'telefon';
@@ -165,6 +177,7 @@ export const kochen = {
         : kochTafel(r, bild, { ziel: bild.von ? nameVon(bild.von) : herkunftName(eltern), quer: wo === 'quer' }),
       blatt: kochBlatt(r, bild, telefon) || (telefon ? '' : ablageBlatt(r, bild)),
       aktionen: aktionen({ r, bausteine, eltern, bild }),
+      fokus: fokusZiel,
       danach: () => nachZeichnen(r, bausteine, bild)
     };
   },
@@ -175,5 +188,6 @@ export const kochen = {
     wachBeenden();
     vergissKennung();
     vergissKarte();
+    vergissFokus();
   }
 };

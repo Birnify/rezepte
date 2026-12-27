@@ -83,14 +83,19 @@ function betiteleSeite() {
   titel.focus({ preventScroll: true });
 }
 
-/** Ein neues Blatt bekommt den Fokus; schließt es, geht er an den Auslöser zurück. */
+/**
+ * Ein neues Blatt bekommt den Fokus; schließt es, geht er an den Auslöser zurück. Eine Ansicht kann ihn mit `fokus(vorher)`
+ * woandershin legen: Die Funktion liefert das Element oder null; `vorher`: { aktion, key, id } vor dem Zeichnen.
+ */
 function fuehreFokus(fokus, gewechselt) {
   const dialog = el('blatt').querySelector('[role="dialog"]');
   sperreSeite(dialog);
+  const start = ersteSeite;
   if (gewechselt) betiteleSeite();
   if (fokus && !(dialog && !blattDa)) stelleFokusHer(fokus);
   if (dialog && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
   if (!dialog && blattDa && !gewechselt && ausloeser) stelleFokusHer(ausloeser);
+  if (!dialog && !start) bild.fokus?.(fokus)?.focus({ preventScroll: true });
   blattDa = !!dialog;
 }
 

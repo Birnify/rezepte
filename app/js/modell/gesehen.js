@@ -2,7 +2,7 @@
 // Flüchtig: Nach einem Neuladen wird neu gelesen; im gespeicherten Stand steht davon nichts.
 
 /** Diese Kartenaktionen beginnen etwas oder verlassen die Karte. „Ton aus", „Timer beenden" und „Zurück" gehen immer. */
-const ERST_LESEN = ['jetztMachen', 'laenger'];
+const ERST_LESEN = ['jetztMachen', 'laenger', 'timerStarten'];
 export const erstLesen = (art) => ERST_LESEN.includes(art);
 
 const ohneUhr = (text) => text.replace(/\d+(:\d\d)+/g, '');
@@ -14,10 +14,17 @@ export function leseText({ karte, pause }) {
   return JSON.stringify(['pause', ohneUhr(satz), dann?.titel, dann?.satz, zurueckgestellt.map((x) => x.text), ausserdem.map((x) => x.id)]);
 }
 
-/** Merkt sich für die gezeigte Karte, ob ihr Ende im Bild war. */
+/** Merkt sich für die gezeigte Karte, ob ihr Ende im Bild war; `ungelesen`: Rechts steht „Rest lesen". */
 export function neuerLeser() {
   let text = null;
   let gesehen = false;
+  let ungelesen = false;
+  /** Liefert, ob „Rest lesen" damit gerade entfällt. */
+  const setze = (neu) => {
+    const frei = ungelesen && !neu;
+    ungelesen = neu;
+    return frei;
+  };
   return {
     /** Vor jedem Zeichnen; liefert, ob etwas Neues zu lesen ist. */
     zeige(bild) {
@@ -25,10 +32,36 @@ export function neuerLeser() {
       if (neu === text) return false;
       text = neu;
       gesehen = false;
+      ungelesen = false;
       return true;
     },
-    sah() { gesehen = true; },
+    /** Nach jedem Einpassen; `passt` und `seite` aus `waehleTelefon`. */
+    misst({ passt, seite }) {
+      if (passt) gesehen = true;
+      return setze(!passt && !seite && !gesehen);
+    },
+    /** Das Ende der Karte war im Bild. */
+    sah() {
+      gesehen = true;
+      return setze(false);
+    },
     get gesehen() { return gesehen; },
-    vergiss() { text = null; gesehen = false; }
+    get ungelesen() { return ungelesen; },
+    vergiss() { text = null; gesehen = false; ungelesen = false; }
+  };
+}
+
+/**
+ * Die Tippsperre: `alles` nach jeder Änderung bei den Knöpfen; `nachLesen`, wenn aus „Rest lesen" wieder „Weiter" wird, dann
+ * nur für das, was erst nach dem Lesen geht. „Ton aus", „Timer beenden" und „Zurück" hält das Lesen nie auf.
+ */
+export function neueSperre(dauer = 1000) {
+  let alles = 0;
+  let lesen = 0;
+  return {
+    alles(jetzt) { alles = jetzt + dauer; },
+    nachLesen(jetzt) { lesen = jetzt + dauer; },
+    /** Millisekunden bis zum Ende; `nurLesen`: für einen Knopf, der erst nach dem Lesen geht. */
+    rest: (jetzt, nurLesen = false) => Math.max(0, (nurLesen ? Math.max(alles, lesen) : alles) - jetzt)
   };
 }

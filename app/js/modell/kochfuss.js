@@ -1,0 +1,57 @@
+// Der Fuß der Kochkarte (konzept-verbesserung.md 1.1): welche Kartenaktion dort steht, was die eine Timerzeile am Telefon
+// zeigt und wie „Rückgängig" heißt. Rein; die Angaben kommen aus kochfolge.js.
+import { anzahl } from '../helfer.js';
+
+/** Höchstens eine Aktion steht im Fuß; was sie verdrängt, steht als Knopf in der Karte. */
+const RANG = ['laenger', 'jetztMachen', 'timerBeenden', 'timerStarten'];
+export const nachRang = (aktionen) => [...aktionen].sort((a, b) => RANG.indexOf(a.art) - RANG.indexOf(b.art));
+/** `neben` nach Rang → { fuss, karte }: die Kartenaktion oder null und die verdrängten. */
+export const kartenAktion = ([fuss = null, ...karte]) => ({ fuss, karte });
+
+const laufWort = (n) => `+${n} ${n === 1 ? 'läuft' : 'laufen'}`;
+
+/**
+ * Die Timerzeile, null ohne Timer. `leisten`: abgelaufene, der am längsten abgelaufene zuerst; `kapseln`: laufende, der
+ * dringendste zuerst.
+ *   art 'laeuft'     { timer, weitere }                       `weitere`: so viele laufen außer dem gezeigten
+ *   art 'laeutet'    { timer, zahl, laufen, zusatz, tonName }  rot, mit „Ton aus" für alle
+ *   art 'quittiert'  { timer, zahl, zusatz, daneben, weitere } roter Rand; `daneben`: der nächste laufende oder null
+ * `name`: der linke Teil zum Vorlesen. Läuten nur einige, steht der am längsten läutende da, sonst sähe man nicht, welcher.
+ */
+export function timerZeile(leisten, kapseln) {
+  const [naechster = null] = kapseln;
+  if (!leisten.length) return naechster && { art: 'laeuft', timer: naechster, weitere: kapseln.length - 1 };
+  const laeutend = leisten.filter((t) => t.tonAus);
+  const timer = laeutend[0] || leisten[0];
+  const zahl = leisten.length;
+  const zeile = {
+    timer, zahl, kopf: zahl > 1 ? `${zahl} abgelaufen` : timer.name, zusatz: zahl > 1 ? timer.name : '',
+    name: zahl > 1 ? `${zahl} Timer abgelaufen, zuerst ${timer.name}, alle Timer öffnen` : `${timer.name} abgelaufen, Teil vorholen`
+  };
+  if (!laeutend.length) return { art: 'quittiert', ...zeile, daneben: naechster, weitere: Math.max(0, kapseln.length - 1) };
+  return {
+    art: 'laeutet', ...zeile, laufen: kapseln.length ? laufWort(kapseln.length) : '',
+    tonName: laeutend.length > 1 ? `Ton aus für ${laeutend.length} Timer` : 'Ton aus'
+  };
+}
+
+export const weitereTimer = (n) => anzahl(n, 'weiterer Timer', 'weitere Timer');
+
+/** Was der Teil nun länger tut: „gart" → „gart 5 Min. länger", „kühlt ab" → „kühlt 5 Min. länger ab". */
+export function laengerText(zustand, minuten) {
+  const dauer = `${minuten} Min. länger`;
+  if (/^(im|unter) /.test(zustand)) return `bleibt ${dauer} ${zustand}`;
+  const wort = zustand.lastIndexOf(' ');
+  return wort < 0 ? `${zustand} ${dauer}` : `${zustand.slice(0, wort)} ${dauer} ${zustand.slice(wort + 1)}`;
+}
+
+/**
+ * „Rückgängig" im Wechselblock: { titel, grund, rueckgaengig }. `rueckgaengig` ist der Name des Knopfs und sagt, was er
+ * zurücknimmt; `rest`: was beim Beenden noch auf der Uhr stand.
+ */
+export function ruecknahmeText({ art, name, zustand, minuten, rest }) {
+  if (art === 'laenger') {
+    return { titel: 'Timer verlängert', grund: `${name}: ${laengerText(zustand, minuten)}.`, rueckgaengig: `Rückgängig: ${name} ${minuten} Min. länger` };
+  }
+  return { titel: `Timer ${name} beendet`, grund: rest ? `Er lief noch ${rest}.` : 'Er war abgelaufen.', rueckgaengig: `Rückgängig: Timer ${name} beendet` };
+}

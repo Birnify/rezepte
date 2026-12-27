@@ -40,6 +40,12 @@ export function setzeTimerZurueck(timer) {
   speichern();
 }
 
+/** Einen verlängerten Timer wieder so hinstellen, wie er war. */
+export function stelleTimerHer(timer) {
+  z.timer = [...z.timer.filter((t) => t.id !== timer.id), timer];
+  speichern();
+}
+
 /** Liefert, wie man den Timer zurückholt. */
 export function beendeTimer(id) {
   const weg = findeTimer(id);
@@ -68,6 +74,14 @@ export function stelleStill(id) {
   const t = findeTimer(id);
   if (!t || t.still) return;
   t.still = true;
+  speichern();
+}
+
+/** „Ton aus" am Telefon: Alle abgelaufenen Timer verstummen zugleich, auch die anderer Gerichte. */
+export function stelleAlleStill(jetzt = Date.now()) {
+  const laut = z.timer.filter((t) => !t.still && abgelaufen(t, jetzt));
+  if (!laut.length) return;
+  laut.forEach((t) => { t.still = true; });
   speichern();
 }
 
@@ -140,9 +154,14 @@ export function uhrText(s) {
 
 const zweistellig = (n) => String(n).padStart(2, '0');
 
-/** Anzeige in der Ablage: „08:30", „1:20:00"; nach dem Ablauf die Zeit seitdem, „+1:12". */
-export function ablageZeit(t, jetzt = Date.now()) {
-  if (abgelaufen(t, jetzt)) return `+${uhrText(Math.floor((jetzt - t.ende) / 1000))}`;
-  const s = restSekunden(t, jetzt);
-  return s < 3600 ? `${zweistellig(Math.floor(s / 60))}:${zweistellig(s % 60)}` : uhrText(s);
+/** Unter einer Stunde „12:04", bis zehn Stunden „2:15 Std.", darüber „18 Std.": So passt die Zeit groß in jede Kapsel. */
+function zeitText(s, runde) {
+  if (s < 3600) return uhrText(s);
+  if (s > 36000) return `${Math.round(s / 3600)} Std.`;
+  const min = runde(s / 60);
+  return `${Math.floor(min / 60)}:${zweistellig(min % 60)} Std.`;
 }
+
+/** Restzeit eines Timers; nach dem Ablauf die Zeit seitdem, „+1:12". */
+export const ablageZeit = (t, jetzt = Date.now()) => (abgelaufen(t, jetzt)
+  ? `+${zeitText(Math.floor((jetzt - t.ende) / 1000), Math.floor)}` : zeitText(restSekunden(t, jetzt), Math.ceil));

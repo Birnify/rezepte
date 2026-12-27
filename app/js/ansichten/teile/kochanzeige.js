@@ -1,5 +1,5 @@
 // Passt den gezeichneten Kochmodus an den Platz an: messen, was die Rangfolge (modell/rangfolge.js) weichen lässt.
-import { waehleRang, waehleQuer, waehleTelefon, ENGSTUFEN } from '../../modell/rangfolge.js';
+import { waehleRang, waehleQuer, waehleTelefon, mussEinpassen, ENGSTUFEN } from '../../modell/rangfolge.js';
 import { istNiedrig } from '../../ui/lage.js';
 import { zeigeLesestand } from './lesestand.js';
 
@@ -30,15 +30,17 @@ function passeTelefonAn(koch, satz) {
   if (koch.classList.contains('schrittvorschau')) { passeVorschauAn(karte, satz); return; }
   // Gemessen wird mit festem Fuß; der Rollstand übersteht das.
   const rolle = karte.scrollTop;
+  const seitenrolle = window.scrollY;
   koch.classList.remove('seitig');
   const wahl = waehleTelefon((stufe) => {
     koch.dataset.stufe = stufe;
     brichLangesFett(satz);
     return passtSatz(karte, satz);
-  }, istNiedrig());
+  }, istNiedrig(), () => karte.clientHeight);
   koch.classList.toggle('seitig', wahl.seite);
-  if (wahl.seite) koch.style.setProperty('--fest', `${koch.querySelector('.ablaufleisten')?.offsetHeight ?? 0}px`);
+  if (wahl.seite) koch.style.setProperty('--fest', `${koch.querySelector('.timerplatz')?.offsetHeight ?? 0}px`);
   karte.scrollTop = rolle;
+  if (wahl.seite && window.scrollY !== seitenrolle) window.scrollTo(0, seitenrolle);
   zeigeLesestand(koch, karte, wahl);
 }
 
@@ -47,12 +49,47 @@ export function passeSchriftAn() {
   const satz = document.getElementById('satz');
   if (!satz) return;
   const koch = satz.closest('.kochmodus');
-  if (koch) { passeTelefonAn(koch, satz); return; }
-  const flaeche = document.getElementById('satzflaeche');
-  flaeche.classList.remove('rollt');
-  passeTafelAn(flaeche.closest('.kochtafel'), flaeche, satz);
+  if (koch) passeTelefonAn(koch, satz);
+  else {
+    const flaeche = document.getElementById('satzflaeche');
+    const rolle = flaeche.scrollTop;
+    flaeche.classList.remove('rollt');
+    passeTafelAn(flaeche.closest('.kochtafel'), flaeche, satz);
+    flaeche.scrollTop = rolle;
+  }
+  beobachteGroesse(satz);
 }
-window.addEventListener('resize', passeSchriftAn);
+
+/** Was über das Passen entscheidet: das Fenster und die Höhen von Karte und Inhalt. */
+function messeGroesse() {
+  const karte = document.querySelector('#kochkarte, #satzflaeche');
+  return {
+    breite: window.innerWidth, niedrig: istNiedrig(), seite: !!document.querySelector('.kochmodus.seitig'),
+    karte: karte.clientHeight, inhalt: karte.scrollHeight
+  };
+}
+
+// Kopf, Restzeit, Timerzeile und Satz ändern sich auch ohne Zeichnen, im Takt oder mit der Schrift. Dann wird neu eingepasst.
+let eingepasst = null;
+let beobachtet = null;
+const beiGroesse = () => {
+  if (!document.getElementById('satz') || document.querySelector('.schrittvorschau')) return;
+  if (mussEinpassen(eingepasst, messeGroesse())) passeSchriftAn();
+};
+// Im nächsten Bild, damit das Einpassen den Beobachter nicht im selben Durchgang noch einmal auslöst.
+let waechter = null;
+
+function beobachteGroesse(satz) {
+  eingepasst = messeGroesse();
+  if (beobachtet === satz) return;
+  beobachtet = satz;
+  waechter ??= new ResizeObserver(() => requestAnimationFrame(beiGroesse));
+  waechter.disconnect();
+  const karte = satz.closest('#kochkarte, #satzflaeche');
+  [karte, ...karte.children].forEach((el) => waechter.observe(el));
+}
+// Am Tablet liegt auch ein offenes Blatt nach dem Fenster; dort immer.
+window.addEventListener('resize', () => { if (document.querySelector('.kochtafel')) passeSchriftAn(); else beiGroesse(); });
 
 /** Nur die ersten `n` Zutaten des Schritts zeigen, den Rest in der letzten Zeile nennen. */
 function zeigeZutaten(tafel, n) {
@@ -70,6 +107,14 @@ function zeigeZutaten(tafel, n) {
   weitere.closest('.schrittzutaten').style.setProperty('--reihen', Math.max(1, Math.ceil(n / 2)));
 }
 
+/** „Noch nicht fertig · 5 Min. länger" steht über Zurück und Weiter oder, wenn es links eng wird, unten in der Ablage. */
+function stelleAktion(tafel, ablage, rechts) {
+  const knopf = tafel.querySelector('.verschiebbar');
+  const ziel = rechts ? ablage : tafel.querySelector('.tafelfuss');
+  if (!knopf || knopf.parentElement === ziel) return;
+  if (rechts) ablage.append(knopf); else ziel.querySelector('.tafelpaar').before(knopf);
+}
+
 /** Rangfolge „Was immer sichtbar bleibt": hoch teilen sich Satz und Ablage den Platz, quer hat jede Spalte ihren. */
 function passeTafelAn(tafel, flaeche, satz) {
   const ablage = tafel.querySelector('.ablage');
@@ -77,7 +122,8 @@ function passeTafelAn(tafel, flaeche, satz) {
   const quer = tafel.classList.contains('quer');
   ablage.classList.remove('rollt');
   // Beim Ziehen am Balken bleibt der Aufbau stehen, sonst spränge der Griff.
-  const stufen = tafel.classList.contains('schrittvorschau') ? [Number(tafel.dataset.eng) || 0] : ENGSTUFEN;
+  const vorschau = tafel.classList.contains('schrittvorschau');
+  const stufen = vorschau ? [Number(tafel.dataset.eng) || 0] : ENGSTUFEN;
   const setze = (wahl) => {
     if (wahl.satz) satz.style.fontSize = `${wahl.satz}px`;
     tafel.dataset.weg = wahl.weg;
@@ -89,13 +135,14 @@ function passeTafelAn(tafel, flaeche, satz) {
     return wahl.passt;
   };
   if (quer) {
-    if (!waehle({ saetze: [null], zutaten }, () => ablage.scrollHeight <= ablage.clientHeight + 1)) ablage.classList.add('rollt');
     const wahl = waehleQuer((w) => {
       satz.style.fontSize = `${w.satz}px`;
       tafel.dataset.eng = w.eng;
+      if (!vorschau) stelleAktion(tafel, ablage, w.rechts);
       return passtSatz(flaeche, satz);
-    }, stufen);
+    }, stufen, !!tafel.querySelector('.verschiebbar'));
     if (!wahl.passt) flaeche.classList.add('rollt');
+    if (!waehle({ saetze: [null], zutaten }, () => ablage.scrollHeight <= ablage.clientHeight + 1)) ablage.classList.add('rollt');
   } else if (!stufen.some((eng) => { tafel.dataset.eng = eng; return waehle({ zutaten }, () => passtSatz(flaeche, satz)); })) {
     flaeche.classList.add('rollt');
   }

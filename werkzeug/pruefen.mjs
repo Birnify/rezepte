@@ -25,6 +25,15 @@ const istZahl = (w) => typeof w === 'number' && Number.isFinite(w);
 const istObjekt = (w) => w !== null && typeof w === 'object' && !Array.isArray(w);
 const istTextliste = (w) => Array.isArray(w) && w.every(istText);
 
+const WARTEN = /(?<!\p{L})(ruhen|entspannen|ziehen|durchziehen|quellen|gehen lassen|einweichen|wässern|marinieren|(ab|aus)kühlen|einfrieren|gefrieren|aufkochen)(?!\p{L})|kühlschrank|kühlen|kalt stellen|tiefkühl|salzwasser legen|(zimmer|raum)temperatur|zum kochen bringen|auf \*{0,2}ring \d|druck[^.]*abbauen/iu;
+const GAREN = /(?<!\p{L})(\p{L}*(backen|braten|schmoren|rösten|garen|köcheln|dämpfen|dünsten|grillen|simmern)|einkochen|reduzieren|pochieren|(?<!zum |nicht |mehr )kochen)(?!\p{L})|ofen(?!\p{L})|(?<!\d)([5-9]\d|\d{3})\s*°/iu;
+/** Eine Wartezeit, in der es nichts zu prüfen gibt: ruhen, kühlen, ziehen, marinieren, quellen, gehen, Druck halten oder abbauen, aufkochen. */
+export function reineWartezeit(text) {
+  if (!WARTEN.test(text) || GAREN.test(text)) return false;
+  // „auf Stufe 4 ziehen" ist Garen. Eine Stufe gehört nur zum Druckhalten („auf Ring 2") und zum Aufkochen.
+  return !/stufe\s*\d/i.test(text) || /ring \d|aufkochen|zum kochen bringen/i.test(text);
+}
+
 function pruefeBild(pfad, wo, fehler) {
   if (pfad === null) return;
   if (!istText(pfad) || !pfad.startsWith('bilder/') || pfad.includes('..')) {
@@ -178,7 +187,7 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
       if (s.frei !== undefined && typeof s.frei !== 'boolean') fehler.push(`${swo}: „frei" muss true oder false sein.`);
       if (s.frei !== undefined && !hatTimer) fehler.push(`${swo}: „frei" steht nur an Schritten mit Timer.`);
       if (s.frei === undefined && hatTimer) fehler.push(`${swo}: Timer ohne „frei".`);
-      if (s.frei === true && !istText(s.hinweis) && !istText(s.fertig)) warnungen.push(`${swo}: „frei" ohne Fertig-Zeichen im „hinweis".`);
+      if (s.frei === true && !istText(s.hinweis) && !istText(s.fertig) && !reineWartezeit(s.text)) warnungen.push(`${swo}: „frei" ohne Fertig-Zeichen im „hinweis".`);
       if (s.waehrend !== null) {
         const ziel = typeof s.waehrend === 'string' ? fruehere.get(s.waehrend) : undefined;
         if (!ziel) fehler.push(`${swo}: „waehrend" muss null sein oder einen früheren Schritt als „teil/schritt" nennen.`);

@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 
 auftrag = json.loads(sys.stdin.buffer.read().decode('utf-8'))
 fenster = auftrag['fenster']
-stil = '.probe-rueckgaengig .farbblock { min-height: 48px; }'
+stil = ''
 if fenster.get('unten'):
     stil += f":root {{ --unten: {fenster['unten']}px !important; }}"
 if auftrag['reserve']:

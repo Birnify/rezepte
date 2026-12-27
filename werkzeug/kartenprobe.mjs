@@ -31,8 +31,9 @@ const FAELLE = [
   { name: 'vollster Fall', zeile: true, aktion: true, voll: true },
   { name: 'vollster Fall mit „Rückgängig"', zeile: true, aktion: true, voll: true, rueckgaengig: true },
   { name: 'vier abgelaufene Timer', viele: 4 },
-  { name: 'nur Knöpfe, Timer in der Karte', knopf: true },
-  { name: 'vollster Fall, Timer in der Karte', zeile: true, aktion: true, voll: true, knopf: true }
+  { name: 'nur Knöpfe, dazu der Timer des Schritts', knopf: true },
+  { name: 'vollster Fall, Timer des Schritts in der Karte', zeile: true, aktion: true, voll: true, knopf: true },
+  { name: 'Restzeit wird nach dem Zeichnen länger', nachher: true, zeile: true }
 ];
 
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json' };
@@ -65,10 +66,10 @@ function berichte(fenster, { schritte, faelle }) {
   faelle.forEach((e, i) => {
     const { name } = FAELLE[i];
     const ergebnis = fenster.niedrig ? `ganze Seite rollt ${e.seite}, Fuß steht fest ${schritte - e.seite}`
-      : `„Rest lesen" ${e.rest.length} · Stufe 0–5: ${e.stufen.join(' ')}`;
+      : `„Rest lesen" ${e.rest.length}${e.seite ? ` · ganze Seite rollt ${e.seite}` : ''} · Stufe 0–5: ${e.stufen.join(' ')}`;
     console.log(`  ${name}: ${ergebnis}`);
     if (e.rest.length <= 12) for (const { wo, ueber } of e.rest) console.log(`      ${wo} (${ueber} px)`);
-    if (e.rest.length && (fenster.niedrig || i < fenster.streng)) verstoesse.push(`${fenster.name}, ${name}: ${e.rest.length}-mal „Rest lesen"`);
+    if ((e.rest.length || (e.seite && !fenster.niedrig)) && (fenster.niedrig || i < fenster.streng)) verstoesse.push(`${fenster.name}, ${name}: ${e.rest.length}-mal „Rest lesen", ${e.seite}-mal rollt die Seite`);
     for (const m of e.maengel.slice(0, 5)) verstoesse.push(`${fenster.name}, ${name}: ${m}`);
     if (e.maengel.length > 5) verstoesse.push(`${fenster.name}, ${name}: … und ${e.maengel.length - 5} weitere`);
   });

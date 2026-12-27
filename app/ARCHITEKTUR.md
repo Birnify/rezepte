@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, kochen, kochfolge, bereit, abschluss, timer, fassung, umwandlung, sicherung, fotos
+js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, kochen, kochfolge, kochfuss, bereit, abschluss, timer, fassung, umwandlung, sicherung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, fassung, dauerspeicher, datei, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -173,7 +173,12 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - Beginnt ein Teil neu, während aus dem vorigen Kochgang noch ein Timer läuft, bleibt dieser sichtbar, zählt aber für kein
   Kochen: Er nennt einen Vorgang, den es nicht mehr gibt. Er endet, wenn derselbe Schritt neu startet oder er quittiert und der Kochmodus verlassen ist (`raeumeQuittierte`).
 - Wo außerhalb der Karte eine Stelle genannt wird („Weiterkochen", „Wieder zu …"), kommt sie aus `stelleText`, nie aus der Zahl der erledigten Schritte.
-- Ändert sich `kennung`, sperrt `teile/tippsperre.js` Knöpfe 1 s lang, damit kein Doppeltipp die nächste Karte trifft.
+- Ändert sich `kennung`, sperrt `teile/tippsperre.js` Knöpfe 1 s lang, damit kein Doppeltipp die nächste Karte trifft (`tippsperre` am Kochmodus,
+  `aria-disabled`). Nach „Rest lesen" gilt die Sperre nur für „Weiter" und Knöpfe mit `data-erst-lesen` (`neueSperre` in `modell/gesehen.js`).
+- **„Rückgängig"** (`zuruecknehmen`) nimmt „Timer beenden" und „5 Min. länger" zurück, bis zum nächsten Kartenwechsel. Stand und Timer davor liegen
+  in `ruecknahme` am Vorgang; den Wortlaut im Wechselblock liefert `ruecknahmeText`. Fassungen vor Stufe 5 lesen das Feld, `ruecknahme.test.mjs` prüft es.
+- **Fokus** (`teile/kochfokus.js`): Jeder Kartenwechsel führt ihn auf die Karte, die „Schritt n von m" heißt; verschwindet ein Knopf, auf den Nachbarn.
+  Eine Ansicht liefert dafür `fokus(vorher)` neben `html`.
 - Laufende Zeiten: `[data-rest=Timer-Id]` und `[data-bis=Zeitpunkt]` schreibt `teile/timer.js` alle 500 ms fort.
 - `teile/kochtelefon.js` (Telefon), `kochtafel.js` und `kochablage.js` (Tablet), `kochteile.js` (Gemeinsames),
   `kochblatt.js` (Blatt „Zutaten | Ablauf" und „Alle Timer", alle Geräte).
@@ -190,6 +195,10 @@ Lesen und Ändern als Funktionen im passenden Modell.
   „Rest lesen", und Knöpfe mit `data-erst-lesen` sind gesperrt. `modell/gesehen.js` weiß, welche Karte gelesen ist und welche Kartenaktion warten muss;
   `teile/lesestand.js` setzt es um. In `kochen.js` stehen solche Aktionen in `wennGelesen(…)`. Der Lesestand wird nicht gespeichert.
 - **Niedrige Fenster** (`--niedrig` in `app.css`, gelesen in `ui/lage.js`): gleich Stufe 4; passt es nicht, rollt die ganze Seite (`seitig`).
+- **Einpassen ohne Zeichnen:** Ein `ResizeObserver` an Karte und Inhalt passt neu ein, wenn sich Höhen im Takt ändern (`mussEinpassen`). Die Restzeit
+  bricht nie um. Bliebe der Karte weniger als `MINDESTHOEHE`, rollt die ganze Seite (`seitig`), wie im niedrigen Fenster.
+- **Fuß:** `modell/kochfuss.js` sagt, was dort steht: `timerZeile` die eine Zeile (läuft, läutet, quittiert; gebaut in `teile/fusstimer.js`),
+  `kartenAktion` höchstens eine Aktion nach Rang; verdrängte stehen in der Karte. „Ton aus" stellt am Telefon alle Timer stumm, am Tablet je Karte einen.
 - `teile/kochbalken.js`: Gezogen wird nur am Griff, auf allen Geräten; „Schritt n von m" öffnet am Telefon den Ablauf.
 - Knopftexte: `haupt.text`, am Telefon `haupt.kurz`, wo das Modell eine Kurzform nennt. Knöpfe schneiden Text nie ab.
 - **Maßprobe:** Nach Änderungen an Kochkarte, Rezepttexten oder Schriftgrößen `node werkzeug/kartenprobe.mjs --dist <gebaute App>`. Sie zeichnet jeden Schritt

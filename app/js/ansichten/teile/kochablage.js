@@ -6,13 +6,18 @@ import { punkt, zutatZeile, pfeil } from '../../ui/bausteine.js';
 import { kreuz, uhr } from '../../ui/icons.js';
 import { zeit } from './kochteile.js';
 
+/** Läutend rot mit eigenem „Ton aus", danach weiß mit rotem Rand, bis der Teil dran war (entwurf-vorschau/V-A35, V-A43). */
 function abgelaufenKarte(t) {
   const name = esc(t.name);
-  const aus = t.tonAus ? `<button type="button" class="aus" data-aktion="tonAus" data-key="${esc(t.id)}" aria-label="${name}: Ton aus">Ton aus</button>` : '';
-  return `<div class="abgelaufen">
-      <button type="button" class="sprungflaeche" data-aktion="timerSprung" data-key="${esc(t.id)}" aria-label="${name}: Timer abgelaufen, zum Teil"></button>
-      ${punkt(t.b, 40)}<span class="abgelaufen-name" lang="de">${name}</span><span class="abgelaufen-wort">abgelaufen</span>
-      ${zeit(t, 'ablagezeit')}${aus}<span class="timersatz">${esc(t.zustand)}</span></div>`;
+  const sprung = `data-aktion="timerSprung" data-key="${esc(t.id)}" aria-label="${name} abgelaufen, Teil vorholen"`;
+  if (!t.tonAus) {
+    return `<button type="button" class="abgelaufen still" ${sprung}>${punkt(t.b, 40)}<span class="spalte"><b lang="de">${name}</b><span class="abgelaufenwort">abgelaufen</span></span>`
+      + `${zeit(t, 'ablagezeit abgelaufenwort')}</button>`;
+  }
+  return `<div class="abgelaufen" role="group" aria-label="Timer abgelaufen"><button type="button" class="sprungflaeche" ${sprung}></button>
+      <span class="abgelaufenkopf">${punkt(t.b, 40)}<span class="abgelaufentext"><b lang="de">${name}</b><span>abgelaufen</span></span></span>
+      <span class="abgelaufenfuss">${zeit(t, 'ablagezeit')}<button type="button" class="aus" data-aktion="tonAus" data-key="${esc(t.id)}" aria-label="Ton aus, ${name}">Ton aus</button></span>
+      ${t.zustand ? `<span class="timersatz">${esc(t.zustand)}</span>` : ''}</div>`;
 }
 
 /**

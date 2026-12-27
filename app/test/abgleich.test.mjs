@@ -140,7 +140,7 @@ test('„Rückgängig" nach „Timer beenden" behält die bekannten Schritte', (
   delete stand().bekannt; // Stufe 2
   delete stand().ruecknahme.stand.bekannt;
   u.gleicheRezepteAb();
-  f.timerZuruecknehmen(r, r.bausteine, zeit);
+  f.zuruecknehmen(r, r.bausteine, zeit);
   assert.ok(stand().bekannt.includes(`${GANS}/jus/s01`));
   assert.equal(z.kochen[vorgangFuer(r, r.bausteine)], stand());
 });

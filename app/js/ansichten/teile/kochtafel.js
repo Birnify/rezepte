@@ -3,18 +3,26 @@ import { esc, fett } from '../../helfer.js';
 import { punkt } from '../../ui/bausteine.js';
 import { kreuz, uhr, aktionsSymbol, liste as listeSymbol } from '../../ui/icons.js';
 import {
-  fortschritt, restAngabe, rueckText, umgerechnetZeile, wechselBlock, farbBlock, mitUhr, kochKnoepfe, nebenKnoepfe
+  fortschritt, restAngabe, rueckText, umgerechnetZeile, wechselBlock, farbBlock, mitUhr, kochKnoepfe
 } from './kochteile.js';
 import { kochAblage } from './kochablage.js';
 
+/**
+ * Die Kartenaktion; ein Timer, bei dem man dabeibleibt, steht dagegen in der Ablage. Reicht quer der Platz nicht, rückt
+ * „Noch nicht fertig" als `verschiebbar` in die Ablage (kochanzeige.js) und steht dort zweizeilig.
+ */
+const nebenKnopf = ({ neben }) => neben.filter((x) => !x.amSchritt).slice(0, 1)
+  .map(({ art, text, bis }) => `<button type="button" class="tafelknopf neben-aktion${art === 'laenger' ? ' verschiebbar' : ''}" data-aktion="kochNeben" data-key="${art}">`
+    + `<span>${mitUhr(esc(text), bis).replace(' · ', '<span class="trenner"> · </span>')}</span></button>`).join('');
+
 /** Satz mit Hinweisen; `zusatz` steht dazwischen. */
-const satzFlaeche = (karte, zusatz = '') => `<div id="satzflaeche" class="satzflaeche"><p id="satz" lang="de">${fett(karte.satz)}</p>`
+const satzFlaeche = (karte, name, zusatz = '') => `<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="${esc(name)}"><p id="satz" lang="de">${fett(karte.satz)}</p>`
   + `${zusatz}${karte.hinweise.map((h) => `<p class="kochhinweis" lang="de">${esc(h)}</p>`).join('')}</div>`;
 
 /** Der Satz der Pause und was danach kommt. */
-function pausenFlaeche({ satz, weiterUm, bereit, dann, zurueckgestellt }) {
+function pausenFlaeche({ wechsel, satz, weiterUm, bereit, dann, zurueckgestellt }) {
   const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
-  return `<div id="satzflaeche" class="satzflaeche"><p id="satz" lang="de">${mitUhr(fett(satz), bereit ? null : weiterUm)}</p>`
+  return `${wechselBlock({ wechsel })}<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="Pause"><p id="satz" lang="de">${mitUhr(fett(satz), bereit ? null : weiterUm)}</p>`
     + `<div class="pausenteil">${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}</div></div>`;
 }
 
@@ -44,14 +52,16 @@ function knoepfe(r, bild) {
   // Hier ist Platz für den Pfeil, am Telefon nicht.
   const pfeil = bild.haupt.art === 'schonWeiter' ? { symbol: 'weiter', symbolRechts: true } : {};
   const dunkel = haupt.haupt && !(merke && bild.haupt.art === 'fertig');
-  return `<div class="tafelfuss">${rueck}${nebenKnoepfe(bild, 'tafelknopf')}<div class="tafelpaar">`
+  return `<div class="tafelfuss">${rueck}${nebenKnopf(bild)}<div class="tafelpaar">`
     + `${tafelKnopf({ ...zurueck, klasse: '' })}${tafelKnopf({ ...haupt, ...pfeil, klasse: dunkel ? 'haupt' : 'rand' })}</div></div>`;
 }
 
 /** `ziel`: Name der Seite, zu der das Kreuz führt; `quer`: Ablage neben statt unter der Karte. */
 export function kochTafel(r, bild, { ziel, quer }) {
   const { karte } = bild;
-  const inhalt = karte ? wechselBlock(karte) + satzFlaeche(karte, umgerechnetZeile(r, 'umgerechnet')) : pausenFlaeche(bild.pause);
+  // Der Wechselblock steht vor der Satzfläche, die den Fokus bekommt; deshalb nennt ihn ihr Name.
+  const name = [bild.zaehler, karte?.wechsel?.titel].filter(Boolean).join('. ');
+  const inhalt = karte ? wechselBlock(karte) + satzFlaeche(karte, name, umgerechnetZeile(r, 'umgerechnet')) : pausenFlaeche(bild.pause);
   const ablage = kochAblage(r, bild);
   return `<div class="kochtafel ${quer ? 'quer' : 'hoch'}"><div class="kochkarte">${kopf(bild, ziel)}
       ${fortschritt(bild)}${inhalt}${quer ? '' : ablage}${knoepfe(r, bild)}</div>${quer ? ablage : ''}</div>`;

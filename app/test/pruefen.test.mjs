@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { pruefe, pruefeRezept, WURZEL } from '../../werkzeug/pruefen.mjs';
+import { pruefe, pruefeRezept, reineWartezeit, WURZEL } from '../../werkzeug/pruefen.mjs';
 import { vergibIds, TABELLE, ZAEHLER } from '../../werkzeug/schritt-ids.mjs';
 
 const NAME = 'eigelb-raviolo.json';
@@ -143,5 +143,26 @@ test('Jeder Eintrag der eingefrorenen Tabelle nennt einen Schritt, den es gibt o
     const liste = tabelle[d.replace('.json', '')] || [];
     assert.equal(new Set(liste).size, liste.length, d);
     assert.ok(liste.every((x) => /^[a-z0-9-]+\/s\d{2,}$/.test(x)), d);
+  }
+});
+
+test('„frei" ohne Fertig-Zeichen: nur wo es etwas zu prüfen gibt', () => {
+  const warnt = (text, mehr = {}) => {
+    const r = echt();
+    Object.assign(r.bausteine[0].schritte[0], { text, timer: 20, frei: true, hinweis: undefined, fertig: undefined, ...mehr });
+    const warnungen = [];
+    pruefeRezept(r, NAME, [], warnungen);
+    return warnungen.some((w) => /Schritt 1 .*ohne Fertig-Zeichen/.test(w));
+  };
+  for (const text of ['Den Teig ca. **10 Minuten** ruhen lassen.', 'Vom Herd nehmen und zugedeckt **15 Minuten** ziehen lassen.', 'In Folie **30 Minuten** kalt stellen.',
+    'Zugedeckt mindestens **2 Stunden** marinieren.', 'Den Teig **20 Minuten** quellen lassen.', 'Bei **24 °C** gehen lassen.', '**2 Stunden** gefrieren lassen.',
+    'Auf **Stufe 5** zurückschalten und **2 Stunden** auf **Ring 2** halten.', 'Herd ausschalten und den Druck **10 Minuten** von selbst abbauen lassen.', '**3 l** Wasser auf **Stufe 9** aufkochen.']) {
+    assert.ok(reineWartezeit(text), text);
+    assert.ok(!warnt(text), text);
+  }
+  for (const text of ['**1 Stunde** bei **150 °C** schmoren.', 'Zugedeckt **20 Minuten** garen.', '**40 Minuten** backen, dann ruhen lassen.', '**30 Minuten** rösten.', 'Offen **20 Minuten** einkochen.',
+    'Offen **18–20 Minuten** auf **Stufe 4** ziehen lassen.', 'Aufkochen und **20 Minuten** köcheln lassen.', 'Bei **90 °C** ziehen lassen.', '**10 Minuten** kochen und ziehen lassen.', 'Den Deckel geschlossen lassen.']) {
+    assert.ok(warnt(text), text);
+    assert.ok(!warnt(text, { fertig: 'es weich ist' }), text);
   }
 });

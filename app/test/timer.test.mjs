@@ -39,9 +39,26 @@ test('beenden lässt sich zurücknehmen, ein neu gestarteter bleibt', () => {
   t.beendeTimer('a/jus/s01');
 });
 
-test('ablageZeit: Rest zweistellig, danach die Zeit seit dem Ablauf', () => {
+test('„Ton aus" stellt alle abgelaufenen stumm, laufende nicht', () => {
+  t.starteTimer(schritt, 'a~1', 1000);
+  t.starteTimer({ key: 'a/jus/s02', timer: 1 }, 'a~2', 1000);
+  t.starteTimer({ key: 'a/jus/s03', timer: 9 }, 'a~1', 1000);
+  t.stelleAlleStill(200000);
+  assert.deepEqual(['s01', 's02', 's03'].map((x) => !!t.findeTimer(`a/jus/${x}`).still), [true, true, false]);
+  assert.equal(t.klingelt(200000), false);
+  const vorher = { ...t.findeTimer('a/jus/s01') };
+  t.verlaengereTimer('a/jus/s01', 5, 200000);
+  t.stelleTimerHer(vorher);
+  assert.deepEqual(t.findeTimer('a/jus/s01'), vorher);
+  assert.equal(t.timerListe().length, 3);
+  ['a/jus/s01', 'a/jus/s02', 'a/jus/s03'].forEach((id) => t.beendeTimer(id));
+});
+
+test('ablageZeit: über einer Stunde ohne Sekunden, nach dem Ablauf die Zeit seitdem', () => {
+  const nach = (minuten) => t.ablageZeit({ ende: minuten * 60000 }, 0);
+  assert.deepEqual([60.1, 134.5, 600, 1080, 1440, -75.5].map(nach), ['1:01 Std.', '2:15 Std.', '10:00 Std.', '18 Std.', '24 Std.', '+1:15 Std.']);
   const x = { ende: 3600000 };
-  assert.deepEqual([0, 1000, 3090000, 3600000, 3672900].map((jetzt) => t.ablageZeit(x, jetzt)), ['1:00:00', '59:59', '08:30', '+0:00', '+1:12']);
+  assert.deepEqual([0, 1000, 3090000, 3600000, 3672900].map((jetzt) => t.ablageZeit(x, jetzt)), ['1:00 Std.', '59:59', '8:30', '+0:00', '+1:12']);
 });
 
 

@@ -129,7 +129,7 @@ Gilt in `text`, `hinweis`, `fertig` und `vorab.hinweis`. Jede Zahl gehört zu ge
 | Art | Schreibweise | Verhalten |
 |---|---|---|
 | Menge einer Zutat des Teils | fett, ohne Klammer, Zutat beim Namen: „**3,2 g** Blattgelatine“ | rechnet mit wie die Zutatenzeile |
-| Zeit, Stufe, Temperatur, Länge, Prozent und Bruchteil, „-mal“, „Portionen“, „Durchgänge“, Gerätegröße | ohne Klammer | bleibt |
+| Zeit, Stufe, Temperatur, Länge, Prozent und Bruchteil, „-mal“, „Durchgänge“, „Portionen“ als Schwelle oder Arbeitsgang, Gerätegröße | ohne Klammer | bleibt |
 | „je …“, „pro …“, „à …“ | ohne Klammer | bleibt |
 | wächst mit, ist aber keine Zutat des Teils | `{120}`, `{2–3}` | rechnet mit; ohne Einheit aufgerundet |
 | bleibt absichtlich | `{=3}`, `{=1,7–2}`, `{=zwei}` | bleibt |
@@ -144,13 +144,22 @@ Gilt in `text`, `hinweis`, `fertig` und `vorab.hinweis`. Jede Zahl gehört zu ge
 
 Festlegungen für die Prüfung, wo das Konzept offen ist:
 - Welche Zutat zu einer Zahl gehört und was hinter „je“ steht, entscheidet derselbe Code wie im Kochmodus (`schrittzutaten.js`). Dazu kommt „pro“ oder „je“ bis vier Wörter hinter der Zahl („**2** Ananasriegel pro Teller“).
+- „je“ direkt vor einer Zahl gilt nur für diese Zahl: In „Je **3 Scheiben** Chashu und **2** Eihälften“ ist die 2 offen. „je“ oder „pro“ mit Hauptwort gilt für den ganzen Rest des Satzes („Je Schale **3 Scheiben** Chashu und **2** Eihälften“, „je Korn **3–4** Stücke“); Seite, Sekunde, Minute, Stunde, Tag und Woche zählen nicht als Stück. Die App kennt dafür nur eine feste Wortliste (`JE_STUECK`), „Korn“ fehlt dort noch.
+- „Je 0,25 TL Zucker und Salz“ verteilt eine Menge auf mehrere Zutaten des Teils. Sie müsste mitwachsen, bliebe hinter „je“ aber stehen: jede Zutat mit ihrer Menge nennen („**150 g** Sellerie, **150 g** Fenchel“).
+- „n Portionen“ bleibt nur als Schwelle oder Bezug (ab, bei, für, bis, über, unter, höchstens, mindestens, „fasst“) und als Arbeitsgang („in zwei Portionen einrühren“). Was dabei herauskommt, wächst mit und braucht eine Klammer: „in **{4} Portionen** teilen“ (auch schneiden, formen, portionieren), „Ergibt ca. {10} Portionen“, „reicht für {4} Portionen“.
+- `vorbereitung` der Zutaten rechnet nie um, `{…}` gilt dort nicht. Eine Zahl, die mitwachsen müsste („2 Stück, grob gewürfelt“, „für 3 l Kochwasser“), ist ein Hinweis (`zahl-vorbereitung`): weglassen oder je Stück angeben. Frei sind „1 Ei Größe M wiegt ca. 50 g“, „100 g ergeben …“, „je …“, „à …“, Schnitt („in 4 Stücken“), „ab 4 Portionen …“ und das Gewicht einer gezählten Zutat.
+- Bruchteile wachsen mit der Menge mit und bleiben frei („die Hälfte der Fleischtomaten“). Ein Hinweis (`bruchteil`) kommt nur, wo der Bruch eine Stück- oder Tellerzahl ist: „Ein Drittel des Teigs eingießen“, „Je die Hälfte der Gemüsewürfel in die Teller geben“.
 - Gerätegröße: Zahl mit ml oder l in Klammern direkt hinter einem Gefäßwort („Zwei-Drittel-Marke (4 l)“, „Gefrierbeutel (3 l)“) und Zusammensetzungen („0,5-l-Siphon“). Jede andere Gefäßangabe bekommt `{=…}`.
 - Stückzahlen beim Teilen und Schneiden („in **6 Stücke** teilen“, „**6–8 Umdrehungen**“) werden gemeldet: Der Kochmodus lässt sie heute stehen, bei doppelter Menge wären sie falsch.
 - Nicht gemeldet werden „ein“ und „eine“ (fast immer Artikel), „beide“, „halb“, „Hälfte“, „zweite“, „zweimal“ sowie „sieben“ und „acht“ ohne Hauptwort dahinter („Mehl sieben“).
 
 ### 8.2 `fertig` (Schritt)
 
-Der Nebensatz nach „Fertig, wenn“: beginnt klein, kein Punkt, höchstens 90 Zeichen. `hinweis` behält Warnung, „dabei …“ und „nicht wegwerfen“. Pflicht an Ofen-Schritten mit `frei: true`; reine Ruhe-, Kühl- und Ziehzeiten haben keins.
+Der Nebensatz nach „Fertig, wenn“: beginnt klein, kein Punkt, höchstens 90 Zeichen. `hinweis` behält Warnung, „dabei …“ und „nicht wegwerfen“. Pflicht an Ofen-Schritten mit `frei: true`; reine Wartezeiten haben keins.
+
+Als reine Wartezeit gelten Ruhen, Kühlen, Ziehen, Marinieren, Quellen, Gehen, Einweichen, Gefrieren, Druck halten („auf Ring 2“) und abbauen sowie Aufkochen; dort warnt auch die Grundprüfung nicht. Garen, Backen, Braten, Schmoren, Rösten, Köcheln und Einkochen brauchen ein Zeichen, ebenso Ziehen auf einer Stufe oder ab 50 °C.
+
+Steht ein Fertig-Zeichen ohne das Wort „Fertig“ im `hinweis` („Goldbraun und knusprig“, „Kern 70 °C“, „Bis die Sauce sämig ist“), meldet `fertig-im-hinweis` das nur als Hinweis. Geprüft wird der erste Satz.
 
 - Gans, Anrichten: `"fertig": "die Brust im Kern 56 °C hat"`, dazu `"hinweis": "Fühler in die dickste Stelle der Brust, nicht an den Knochen."`
 - Rote Bete, Salzkruste: `"fertig": "der Kern 92–95 °C hat (Fühler durch die Kruste)"`
@@ -167,12 +176,16 @@ Beginnt der Satz mit einem Hauptwort, den Artikel davorsetzen („die Blätter g
 Regeln:
 - `grad` steht im Satz oder im letzten Vorheiz-Schritt davor im selben Teil; bei einer Spanne („250–275 °C“) gilt jeder Wert darin.
 - Vor dem ersten Garen im Ofen liegt im selben Teil ein Vorheizen: eigener Timer mit `frei: true` oder per `waehrend` in einer Wartezeit ab 10 Minuten. Heizt ein anderer Teil vor, gehört der Schritt umgezogen.
+- Grenze: Das gilt auch, wenn der Teil davor den Ofen mit derselben Temperatur benutzt. Ob der Ofen dann noch läuft, ist aus dem Rezept nicht sicher zu erkennen: Teile lassen sich einzeln wählen und an verschiedenen Tagen kochen, und die Kochfolge ordnet sie um. Den Vorheizschritt stehen lassen und im `hinweis` sagen, dass es gleich weitergeht, wenn der Ofen noch läuft.
+- Auskühlen im abgeschalteten Ofen oder bei geöffneter Ofentür belegt den Ofen und braucht `geraet` mit dem Grad davor, aber kein `fertig`.
 - `"geraet": null` heißt: geprüft, kein Ofen. Das ist die Abhilfe, wenn die Prüfung einen Satz falsch für einen Ofen-Schritt hält.
 
 Festlegungen, woran die Prüfung einen Ofen-Schritt ohne `geraet` erkennt:
 - am Wort „Ofen“, „Backofen“, „Grill“, „grillen“, „Umluft“ oder „Ober-/Unterhitze“; „aus dem Ofen“ allein zählt nicht;
-- an „backen“, „überbacken“, „rösten“, „gratinieren“, wenn nichts auf den Herd deutet (Stufe, Pfanne, Topf, je Seite, rühren, schwenken, darin, trocken, Fett);
-- an „garen“, „braten“, „schmoren“, „stocken“ mit einem Timer ab 5 Minuten, wenn der Teil den Ofen schon benutzt und nichts auf den Herd deutet.
+- an „backen“, „überbacken“, „rösten“, „gratinieren“, wenn nichts auf den Herd deutet (Stufe, Pfanne, Topf, je Seite, „je 7 Minuten … braten“, rühren, schwenken, darin, trocken, Fett);
+- an „garen“, „braten“, „schmoren“, „stocken“ mit einem Timer ab 5 Minuten, wenn der Teil den Ofen schon benutzt und nichts auf den Herd deutet;
+- nicht, wenn ein Schritt davor die Pfanne nennt und seither nichts in Form, Blech oder Ofen kam; läuft der Ofen schon, zählt „backen“ trotzdem;
+- an der Ofentür, wenn etwas dabei auskühlt, ruht oder steht.
 - Nennt das Rezept unter `geraete` einen Gasgrill oder Pizzaofen, zählen dort „Grill“, „grillen“, „backen“ und „rösten“ nicht. Geprüft wird nur `text`, nicht `hinweis`.
 
 ### 8.4 `ansatz` (Rezept)
@@ -213,10 +226,11 @@ Die Lagerzeile bleibt bei 60 Zeichen (Entscheidung zu Stufe 7a); gezählt wird `
 ### 8.7 Teile und Zutaten
 
 - **Abkühlen:** Endet ein Teil mit Lagerung „Kühlschrank“ heiß, nennt `vorab.hinweis` das Abkühlen („abkühlen“ oder „auskühlen“). Es zählt der letzte Schritt, der erhitzt oder kühlt; Passieren und Abschmecken danach ändern nichts.
-- **Frisch Gebratenes:** Ein Teil mit `tage: 0`, der nicht der letzte ist, endet nicht mit Braten, Rösten, Schwenken, Grillen, Glasieren, Arrosieren oder Übergießen mit Butter. Abtropfen, Salzen, Abschmecken und Beiseitestellen danach zählen nicht als Ende.
+- **Frisch Gebratenes:** Ein Teil mit `tage: 0`, der nicht der letzte ist, endet nicht mit Braten, Rösten, Schwenken, Grillen, Glasieren, Arrosieren oder Übergießen mit Butter. Handgriffe danach (Abtropfen, Salzen, Abschmecken, mit Knoblauch abreiben, Bestreuen, Beiseitestellen) zählen nicht als Ende. Nicht gemeldet wird, was danach abkühlen soll oder in einem Teil, der diesen per `braucht` voraussetzt (oder im letzten), noch erwärmt wird, weitergart oder ruht; erkannt am Namen des Teils, der Zutat oder des Gebratenen.
 - **Eier in Teigen** stehen in Gramm: „Vollei“ 50 g mit `vorbereitung` „1 Ei Größe M wiegt ca. 50 g“, „Eigelb“ 18 g. Gemeldet werden gezählte Eier neben Mehl oder Semola; mit Bröseln im selben Teil ist es eine Panierstraße und bleibt frei. Frei bleibt auch das ganze Ei: pochiert, verloren, gekocht, als Spiegelei oder zum Bestreichen.
 - **Gezähltes** (Einheit `null`) steht in ganzen oder halben Stück, sonst in Gramm.
 - **Gleiche Ware, gleiche Einheit** über alle Rezepte, außer `daten/umrechnung.json` kennt den Weg. Mengen ohne Zahl und Prisen zählen nicht; g und kg gelten als gleich, ebenso ml, l, EL und TL.
+- **Arbeitszeit:** `zeiten.arbeit` ist die Summe der `arbeit` der Teile; eine Abweichung ist ein Hinweis (`zeiten`).
 - **Teilfarbe:** Blau #1F4E9C, Gelb #A87900, Orange #C05500, Petrol #177E7E, Lila #6B4FA3, Grau #6E7480, Schwarz #111111 (Entwurf E3). Der Ring hat mindestens 3:1 zu Weiß, die Schrift auf der Fläche 4,5:1; auf Gelb ist sie schwarz (#111111), sonst weiß. `node werkzeug/pruefen.mjs --farben` ersetzt das alte Gelb #F2C230 und das alte Orange #E07B2E und nennt unbekannte Werte.
 
 `daten/umrechnung.json` nennt das Gewicht je Einheit und, wenn man etwas anderes kauft, die Ware:
@@ -235,8 +249,8 @@ node werkzeug/pruefen.mjs --kuerzel --farben    trägt fehlende Kürzel ein, ers
 node werkzeug/pruefen.mjs … --nur <datei,…>     alles davon, auch --ids, nur für diese Rezepte
 ```
 
-Hinweise sind `brat-ende`, `eier-teig` und `einheiten`: Sie bleiben auch mit `--streng` ohne Folgen, weil erst der Blick ins Rezept entscheidet, ob etwas zu ändern ist. `--zaehlen` weist sie getrennt aus. `einheiten` vergleicht alle Rezepte und entfällt mit `--nur`.
+Hinweise sind `zahl-vorbereitung`, `bruchteil`, `brat-ende`, `eier-teig`, `zeiten` und `einheiten`, dazu `fertig-im-hinweis` ohne das Wort „Fertig“: Sie bleiben auch mit `--streng` ohne Folgen, weil erst der Blick ins Rezept entscheidet, ob etwas zu ändern ist. `--zaehlen` weist sie getrennt aus. `einheiten` vergleicht alle Rezepte und entfällt mit `--nur`.
 
 Arbeiten mehrere zugleich im selben Ordner, vergibt jeder IDs mit `--ids --nur <datei>`: Der Lauf fasst nur dieses Rezept an und sperrt solange die Zählerdatei.
 
-Ohne `--format7` prüft das Werkzeug wie bisher. Regeln: `zahl`, `zahlwort`, `zahl-nicht-fett`, `klammer`, `portionen-zusatz`, `fertig-form`, `fertig-fehlt`, `fertig-im-hinweis`, `geraet-form`, `geraet-grad`, `geraet-fehlt`, `vorheizen`, `laenge`, `abkuehlen`, `brat-ende`, `eier-teig`, `gezaehlt-bruch`, `ansatz`, `kuerzel`, `farbkontrast`, `einheiten`, `umrechnung`.
+Ohne `--format7` prüft das Werkzeug wie bisher. Regeln: `zahl`, `zahl-vorbereitung`, `bruchteil`, `zahlwort`, `zahl-nicht-fett`, `klammer`, `portionen-zusatz`, `fertig-form`, `fertig-fehlt`, `fertig-im-hinweis`, `geraet-form`, `geraet-grad`, `geraet-fehlt`, `vorheizen`, `laenge`, `abkuehlen`, `brat-ende`, `eier-teig`, `gezaehlt-bruch`, `ansatz`, `kuerzel`, `farbkontrast`, `zeiten`, `einheiten`, `umrechnung`.

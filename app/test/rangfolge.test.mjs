@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './umgebung.mjs';
 
-const { waehleRang, waehleTelefon, waehleQuer, schrittAmGriff } = await import('../js/modell/rangfolge.js');
+const { waehleRang, waehleTelefon, waehleQuer, schrittAmGriff, mussEinpassen, MINDESTHOEHE } = await import('../js/modell/rangfolge.js');
 
 test('passt alles, bleibt alles stehen', () => {
   assert.deepEqual(waehleRang({ zutaten: 3 }, () => true), { satz: 56, weg: 0, zutaten: 3, passt: true });
@@ -30,9 +30,15 @@ test('Quer: erst wird der Satz kleiner, dann rückt der Rest zusammen, zuletzt w
   const versucht = [];
   const knapp = waehleQuer((w) => { versucht.push(`${w.satz}/${w.eng}`); return false; });
   assert.deepEqual(versucht, ['56/0', '48/0', '40/0', '40/1', '40/2', '40/3']);
-  assert.deepEqual(knapp, { satz: 40, eng: 3, passt: false });
-  assert.deepEqual(waehleQuer((w) => w.satz === 48), { satz: 48, eng: 0, passt: true });
-  assert.deepEqual(waehleQuer(() => false, [1]), { satz: 40, eng: 1, passt: false }, 'beim Ziehen bleibt die Engstufe');
+  assert.deepEqual(knapp, { satz: 40, eng: 3, rechts: false, passt: false });
+  assert.deepEqual(waehleQuer((w) => w.satz === 48), { satz: 48, eng: 0, rechts: false, passt: true });
+  assert.deepEqual(waehleQuer(() => false, [1]), { satz: 40, eng: 1, rechts: false, passt: false }, 'beim Ziehen bleibt die Engstufe');
+});
+
+test('Quer: „Noch nicht fertig" rückt in die rechte Spalte, bevor Restzeit und Wechselblock weichen', () => {
+  const versucht = [];
+  waehleQuer((w) => { versucht.push(`${w.eng}${w.rechts ? ' rechts' : ''}`); return false; }, undefined, true);
+  assert.deepEqual(versucht.slice(2), ['0', '1', '1 rechts', '2 rechts', '3 rechts']);
 });
 
 test('Telefon: Wechselblock, Kopf, Fließzeile, Satz 30 px, engere Abstände, zuletzt „Rest lesen"', () => {
@@ -57,4 +63,23 @@ test('Balkengriff: kleine Bewegung bleibt beim Schritt, die Enden sind fest', ()
   assert.equal(schrittAmGriff(3, 0.12, 9), 4);
   assert.equal(schrittAmGriff(3, -0.9, 9), 0);
   assert.equal(schrittAmGriff(3, 0.9, 9), 8);
+});
+
+test('Telefon: Bleibt der Karte zu wenig Höhe, rollt die ganze Seite statt „Rest lesen" ohne Text', () => {
+  assert.deepEqual(waehleTelefon(() => false, false, () => 0), { stufe: 5, passt: false, seite: true });
+  assert.equal(waehleTelefon(() => false, false, () => MINDESTHOEHE - 1).seite, true);
+  assert.equal(waehleTelefon(() => false, false, () => MINDESTHOEHE).seite, false);
+  assert.equal(waehleTelefon(() => true, false, () => 40).seite, false, 'eine kurze Karte, die passt, bleibt');
+});
+
+test('Neu eingepasst wird, wenn sich Karte oder Inhalt ändern, nicht aber, wenn die ganze Seite rollt', () => {
+  const da = { breite: 390, niedrig: false, seite: false, karte: 300, inhalt: 300 };
+  assert.equal(mussEinpassen(null, da), true);
+  assert.equal(mussEinpassen(da, { ...da }), false);
+  assert.equal(mussEinpassen(da, { ...da, karte: 274 }), true, 'die Zeile darüber wurde höher');
+  assert.equal(mussEinpassen(da, { ...da, inhalt: 340 }), true);
+  const seite = { ...da, seite: true };
+  assert.equal(mussEinpassen(seite, { ...seite, karte: 200 }), false, 'Safari fährt seine Leisten aus');
+  assert.equal(mussEinpassen(seite, { ...seite, breite: 844 }), true);
+  assert.equal(mussEinpassen(seite, { ...seite, niedrig: true }), true);
 });

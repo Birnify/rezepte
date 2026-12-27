@@ -38,10 +38,13 @@ export const ENGSTUFEN = [0, 1, 2, 3];
 
 /**
  * Quer hat der Satz seine eigene Spalte: Erst wird er kleiner, dann rückt alles andere zusammen. `stufen`: die erlaubten
- * Engstufen. Liefert { satz, eng, passt }.
+ * Engstufen. `verschiebbar`: „Noch nicht fertig · 5 Min. länger" darf in die rechte Spalte (`rechts`), bevor Restzeit oder
+ * Wechselblock weichen; die linke Spalte rollt nie. Liefert { satz, eng, rechts, passt }.
  */
-export function waehleQuer(passt, stufen = ENGSTUFEN) {
-  const wege = [...SATZSTUFEN.map((satz) => ({ satz, eng: stufen[0] })), ...stufen.slice(1).map((eng) => ({ satz: SATZSTUFEN.at(-1), eng }))];
+export function waehleQuer(passt, stufen = ENGSTUFEN, verschiebbar = false) {
+  const klein = SATZSTUFEN.at(-1);
+  const wege = [...SATZSTUFEN.map((satz) => ({ satz, eng: stufen[0], rechts: false })),
+    ...stufen.slice(1).flatMap((eng) => (verschiebbar ? eng === 1 ? [false, true] : [true] : [false]).map((rechts) => ({ satz: klein, eng, rechts })))];
   const wahl = wege.find((w) => passt(w));
   return { ...(wahl || wege.at(-1)), passt: !!wahl };
 }
@@ -54,12 +57,26 @@ export const TELEFONSTUFEN = [0, 1, 2, 3, 4, 5];
 
 /**
  * Die erste Stufe, für die `passt(stufe)` wahr ist, sonst die knappste mit `passt: false`; die Karte rollt dann, und rechts
- * steht „Rest lesen". `niedrig` (Telefon quer, 200 % Zoom): gleich Satz 30 px, und passt es auch eng nicht, rollt die ganze
- * Seite (`seite`). Liefert { stufe, passt, seite }.
+ * steht „Rest lesen". Die ganze Seite rollt stattdessen (`seite`), wenn `niedrig` ist (Telefon quer, 200 % Zoom; dort gleich
+ * Satz 30 px) oder der Karte in der knappsten Stufe weniger als `MINDESTHOEHE` bleibt: `hoehe()` liefert, wie hoch sie gerade
+ * ist. Liefert { stufe, passt, seite }.
  */
-export function waehleTelefon(passt, niedrig = false) {
+export function waehleTelefon(passt, niedrig = false, hoehe = () => Infinity) {
   const wahl = (niedrig ? TELEFONSTUFEN.slice(-2) : TELEFONSTUFEN).find((stufe) => passt(stufe));
-  return { stufe: wahl ?? TELEFONSTUFEN.at(-1), passt: wahl != null, seite: niedrig && wahl == null };
+  return { stufe: wahl ?? TELEFONSTUFEN.at(-1), passt: wahl != null, seite: wahl == null && (niedrig || hoehe() < MINDESTHOEHE) };
+}
+
+/** Drei Zeilen Satz mit 30 px und der Verlauf am Rand; darunter ließe sich auf der Karte nichts mehr lesen. */
+export const MINDESTHOEHE = 132;
+
+/**
+ * Ob nach einer Größenänderung ohne Zeichnen neu eingepasst wird. `vorher`, `jetzt`: { breite, niedrig, seite, karte, inhalt },
+ * `karte` und `inhalt` als Höhen. Rollt die ganze Seite, ist alles erreichbar: Dann bleibt der Aufbau stehen, wenn Safari
+ * seine Leisten ein- oder ausfährt, und die Seite springt nicht.
+ */
+export function mussEinpassen(vorher, jetzt) {
+  if (!vorher || vorher.breite !== jetzt.breite || vorher.niedrig !== jetzt.niedrig) return true;
+  return !vorher.seite && (vorher.karte !== jetzt.karte || vorher.inhalt !== jetzt.inhalt);
 }
 
 /** Der Griff des Fortschrittsbalkens, um `anteil` der Schiene gezogen: der Schritt darunter (0 bis n-1). */

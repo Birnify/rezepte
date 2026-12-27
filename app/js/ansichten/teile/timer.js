@@ -8,12 +8,15 @@ import { gesperrt } from '../../modell/stand.js';
 import * as timer from '../../modell/timer.js';
 import { zeigeTimer } from '../../modell/kochfolge.js';
 import { ton, tonFreigeben } from '../../dienste/ton.js';
-import { timerKapsel } from '../../ui/timerkapsel.js';
+import { timerKapsel, zeitHtml } from '../../ui/timerkapsel.js';
 import { hinweis } from '../../ui/hinweis.js';
 
 let letzterTon = 0;
 let abgelaufen = () => {};
 let gezeigt = '';
+
+/** Breiter als „+9:59": Neben einer zweiten Kapsel rückt „abgelaufen" dann nach oben. */
+export const istLang = (text) => text.length > 5;
 
 /** Kapseln neu aufbauen, wenn sich die Liste ändert; die Zeiten bei jedem Aufruf. */
 export function zeichneKapseln() {
@@ -32,13 +35,16 @@ export function zeichneKapseln() {
   // Der Name wechselt nur je Minute, damit nicht jede Sekunde etwas Neues zum Vorlesen da ist.
   for (const el of document.querySelectorAll('[data-name]')) {
     const t = timer.findeTimer(el.dataset.name);
-    const name = t && timer.kapselName(t);
+    const name = t && timer.kapselName(t) + (el.dataset.namezusatz || '');
     if (name && el.getAttribute('aria-label') !== name) el.setAttribute('aria-label', name);
   }
   // Kochmodus: Zeiten je Timer (`data-rest`) und Uhren bis zu einem Zeitpunkt (`data-bis`)
   for (const el of document.querySelectorAll('[data-rest]')) {
     const t = timer.findeTimer(el.dataset.rest);
-    if (t) el.textContent = timer.ablageZeit(t);
+    const text = t && timer.ablageZeit(t);
+    if (!t || el.textContent === text) continue;
+    el.innerHTML = zeitHtml(text);
+    el.toggleAttribute('data-lang', istLang(text));
   }
   for (const el of document.querySelectorAll('[data-bis]')) {
     el.textContent = timer.uhrText(timer.restSekunden({ ende: Number(el.dataset.bis) }));
