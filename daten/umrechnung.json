@@ -1,0 +1,11 @@
+{
+  "Eigelb": { "gramm": { "Stück": 18 }, "kauf": "Ei" },
+  "Eiweiß": { "gramm": { "Stück": 32 }, "kauf": "Ei" },
+  "Karotten": { "gramm": { "Stück": 80 } },
+  "Knoblauch": { "gramm": { "Zehe": 4 } },
+  "Salatgurke": { "gramm": { "Stück": 400 } },
+  "Schalotten": { "gramm": { "Stück": 30 } },
+  "Tomaten": { "gramm": { "Stück": 100 } },
+  "Vollei": { "gramm": { "Stück": 50 }, "kauf": "Ei" },
+  "Zwiebeln": { "gramm": { "Stück": 80 } }
+}

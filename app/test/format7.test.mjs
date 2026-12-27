@@ -1,0 +1,308 @@
+// Prüfregeln der Stufe 7 und die Erkennung der Mengenzahlen. Aufruf: node --test app/test/
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn, spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import './umgebung.mjs';
+import { WURZEL } from '../../werkzeug/pruefen.mjs';
+import { mengenzahlen } from '../../werkzeug/mengenzahlen.mjs';
+import { pruefeRezept7, pruefeFormat7, pruefeUmrechnung, kontrast, zaehlung, zeile, istHinweis, REGELN } from '../../werkzeug/format7.mjs';
+import { kuerzelVorschlag, fehlendeKuerzel, setzeKuerzel, setzeFarben, TEILFARBEN } from '../../werkzeug/teilangaben.mjs';
+import { vergibIds, ZAEHLER } from '../../werkzeug/schritt-ids.mjs';
+
+const { satzUmgerechnet, zutatenImSchritt } = await import('../js/modell/schrittzutaten.js');
+
+const zutat = ([menge, einheit, name]) => ({ menge, einheit, name });
+const teil = (mehr = {}) => ({ id: 'a', name: 'Jus', farbe: '#1F4E9C', bild: null, kuerzel: 'Ju', vorab: { tage: 0, text: 'am Tag', lagerung: null, hinweis: null }, zutaten: [], ...mehr,
+  schritte: (mehr.schritte || [{ text: 'Alles mischen.' }]).map((s, i) => ({ id: `s0${i + 1}`, timer: null, waehrend: null, ...s })) });
+const rezept = (teile, mehr = {}) => ({ id: 'probe', portionen: 2, geraete: [], ...mehr, bausteine: [].concat(teile) });
+const regeln = (r, umrechnung) => pruefeRezept7(r, umrechnung).map((m) => m.regel);
+const schritte = (...s) => regeln(rezept(teil({ schritte: s })));
+const OFEN = { name: 'ofen', grad: 200, art: 'Umluft' };
+const VORHEIZEN = { text: 'Ofen auf **200 °C** Umluft vorheizen.', timer: 15, frei: true, fertig: 'der Ofen heiß ist', geraet: OFEN };
+
+/** Die Zahlen eines Textes als „roh:art". */
+const arten = (text, ...zutaten) => mengenzahlen(text, { zutaten: zutaten.map(zutat) }).map((z) => `${z.roh}:${z.art}`);
+
+test('Mengenzahlen: Zutat, Ungefettetes, Offenes', () => {
+  assert.deepEqual(arten('**3,2 g** Blattgelatine wiegen.', [3.2, 'g', 'Blattgelatine']), ['3,2:zutat']);
+  assert.deepEqual(arten('**2–3 EL** Öl zugeben.', [2, 'EL', 'Öl, neutral']), ['2–3:zutat']);
+  assert.deepEqual(arten('**1 l** Wasser mit **10 g** Salz und 1 Prise Zucker.', [1, 'l', 'Wasser'], [10, 'g', 'Salz'], [5, 'g', 'Zucker']), ['1:zutat', '10:zutat', '1:ungefettet']);
+  assert.deepEqual(arten('Auf ca. **120 ml** einkochen, ergibt 3 Gläser.'), ['120:offen', '3:offen']);
+  assert.deepEqual(arten('**80 g** Tomatensauce verstreichen.', [180, 'g', 'Tomaten']), ['80:offen'], 'Zutat aus einem anderen Teil');
+  assert.deepEqual(arten('In **6 Stücke** teilen.'), ['6:offen']);
+  const [z] = mengenzahlen('**30 g** kalte Butter einschwenken.', { zutaten: [[20, 'g', 'Butter'], [30, 'g', 'Butter, kalt']].map(zutat) });
+  assert.equal(z.zutat.name, 'Butter, kalt');
+});
+
+test('Mengenzahlen: Zeit, Stufe, Temperatur, Länge, -mal, Portionen und Gerätegröße bleiben', () => {
+  const bleibt = (text) => assert.ok(arten(text).length && arten(text).every((a) => a.endsWith(':bleibt')), `${text} ${arten(text)}`);
+  for (const text of ['**45 Minuten** auf **Stufe 5–6**.', 'Kern **92 °C**, **1 cm** dick.', '1:30 Minuten', '**5–6 Mal** falten, 3-mal schütteln, 2× rühren.',
+    'In 2 Portionen, ab 4 Portionen in zwei Durchgängen.', 'Ein 0,5-l-Siphon.', 'Bis zur Zwei-Drittel-Marke (4 l).', 'In den Gefrierbeutel (**3 l**).',
+    '**14 Minuten** (bis 16) backen.', 'Form **18 × 16 cm**.', 'Nach **30, 60 und 90 Minuten**.', 'Kern 50–52 / 54–56 °C.', 'Mit dem 2. und 3. Drittel.',
+    'ab **Minute 13** probieren', 'Zu zwei Dritteln voll, 1 % Salz.', 'Nach zwei Minuten wenden.']) bleibt(text);
+});
+
+test('Mengenzahlen: „je", „pro" und „à" bleiben, auch hinter der Zahl', () => {
+  assert.deepEqual(arten('Je Portion **2** Quadrate à **13 cm**.'), ['2:bleibt', '13:bleibt']);
+  assert.deepEqual(arten('**2** Riegel pro Teller anlegen.'), ['2:bleibt']);
+  assert.deepEqual(arten('Teilen, je ca. **87 g**.'), ['87:bleibt']);
+  assert.deepEqual(arten('Je **8 g** Zucker aufstreuen.', [16, 'g', 'Zucker']), ['8:bleibt']);
+  assert.deepEqual(arten('Je Portion salzen. Dann **3** Teller holen.'), ['3:offen'], 'gilt nur im selben Satz');
+});
+
+test('Mengenzahlen: Zahlwörter, aber nicht das Verb „sieben"', () => {
+  assert.deepEqual(arten('Zwei Teller wärmen, die anderen drei auch.'), ['Zwei:zahlwort', 'drei:zahlwort']);
+  assert.deepEqual(arten('Mehl sieben. Eier trennen, zweimal wenden, ein Blatt.'), []);
+  assert.deepEqual(arten('In sieben Schalen.'), ['sieben:zahlwort']);
+  assert.deepEqual(arten('Mit {=zwei} Gabeln.'), ['{=zwei}:fest']);
+});
+
+test('Klammern: wachsend, fest und falsch', () => {
+  assert.deepEqual(arten('Auf **{120} ml**, **{2–3} EL**, ab {=3}, {=1,7–2} g.'), ['{120}:waechst', '{2–3}:waechst', '{=3}:fest', '{=1,7–2}:fest']);
+  for (const text of ['{120 ml}', '{}', '{=}', '{zwei}', '{120', '120}', '{1.5} g', '{30} Minuten', 'je {2} Stück', 'Auf Stufe {3}.']) {
+    assert.ok(arten(text).some((a) => a.endsWith(':klammer')), `${text} ${arten(text)}`);
+  }
+  assert.deepEqual(arten('**{200} g** Butter schmelzen.', [200, 'g', 'Butter']), ['{200}:klammer']);
+  assert.deepEqual(regeln(rezept(teil({ zutaten: [{ menge: 1, einheit: 'g', name: 'Salz', vorbereitung: '{2} g' }] }))), ['klammer']);
+});
+
+test('dieselbe Zuordnung wie im Kochmodus, über alle Rezepte', () => {
+  let n = 0;
+  for (const d of readdirSync(join(WURZEL, 'rezepte')).filter((x) => x.endsWith('.json'))) {
+    for (const b of JSON.parse(readFileSync(join(WURZEL, 'rezepte', d), 'utf8')).bausteine) for (const s of b.schritte) {
+      const wo = `${d} ${b.id}/${s.id}`;
+      const zahlen = mengenzahlen(s.text, b).filter((z) => z.art === 'zutat');
+      // Was der Kochmodus bei dreifacher Menge ändert, sind genau diese Stellen, bis auf die festen Zutaten.
+      const stellen = (t) => [...t.matchAll(/\*\*(.+?)\*\*/g)];
+      const neu = stellen(satzUmgerechnet(s.text, b, 3, null));
+      const anders = stellen(s.text).filter((m, i) => m[1] !== neu[i][1]).map((m) => m.index);
+      const erwartet = zahlen.filter((z) => z.zutat.skalierung !== 'fest').map((z) => stellen(s.text).find((m) => z.von > m.index && z.von < m.index + m[0].length).index);
+      assert.deepEqual(erwartet, anders, wo);
+      const namen = zutatenImSchritt(s, b).map((x) => x.name.split(',')[0]);
+      for (const z of zahlen) assert.ok(namen.includes(z.zutat.name.split(',')[0]), `${wo}: ${z.zutat.name}`);
+      n += zahlen.length;
+    }
+  }
+  assert.ok(n > 300, `${n} Zutatenmengen`);
+});
+
+test('zahl, zahlwort, zahl-nicht-fett und portionen-zusatz in allen vier Feldern', () => {
+  assert.deepEqual(schritte({ text: 'Auf **120 ml** einkochen.', hinweis: 'Ergibt 3 Gläser', fertig: 'noch 2 EL da sind' }), ['zahl', 'zahl', 'zahl']);
+  assert.deepEqual(regeln(rezept(teil({ vorab: { tage: 0, lagerung: null, hinweis: 'in 3 Gläsern' } }))), ['zahl']);
+  assert.deepEqual(schritte({ text: 'Zwei Teller wärmen.' }), ['zahlwort']);
+  assert.deepEqual(regeln(rezept(teil({ zutaten: [zutat([5, 'g', 'Salz'])], schritte: [{ text: '5 g Salz zugeben.' }] }))), ['zahl-nicht-fett']);
+  assert.deepEqual(schritte({ text: 'Alles mischen (für 2 Portionen).' }), ['portionen-zusatz']);
+  assert.deepEqual(schritte({ text: 'Auf **{120} ml** einkochen, mit {=zwei} Löffeln.' }), []);
+});
+
+test('fertig: Form, Pflicht am Ofen und nicht im hinweis', () => {
+  assert.deepEqual(schritte({ text: 'Kochen.', fertig: 'die Sauce glänzt' }), []);
+  for (const fertig of ['Die Sauce glänzt', 'die Sauce glänzt.', 'wenn sie glänzt', 'fertig ist', '', 7]) assert.deepEqual(schritte({ text: 'Kochen.', fertig }), ['fertig-form'], String(fertig));
+  for (const hinweis of ['Fertig, wenn sie glänzt.', 'Nicht rühren. Fertig, wenn sie glänzt.', 'Fertig: glänzt']) assert.deepEqual(schritte({ text: 'Kochen.', hinweis }), ['fertig-im-hinweis']);
+  assert.deepEqual(schritte({ text: 'Kochen.', hinweis: 'Fertige Stücke warm halten' }), []);
+  assert.deepEqual(schritte({ ...VORHEIZEN, fertig: undefined }), ['fertig-fehlt']);
+  assert.deepEqual(schritte(VORHEIZEN, { text: '**10 Minuten** backen.', timer: 10, frei: false, geraet: OFEN }), [], 'dabeibleiben: keine Pflicht');
+});
+
+test('geraet: Form, Grad und Wörter, die nach Ofen klingen', () => {
+  assert.deepEqual(schritte(VORHEIZEN), []);
+  for (const geraet of [{ ...OFEN, art: 'Heißluft' }, { ...OFEN, name: 'herd' }, { ...OFEN, grad: '200' }, { ...OFEN, stufe: 1 }, 'ofen']) assert.deepEqual(schritte({ ...VORHEIZEN, geraet }), ['geraet-form']);
+  assert.deepEqual(schritte(VORHEIZEN, { text: 'Hineinschieben.', geraet: OFEN }), [], 'Grad aus dem Vorheiz-Schritt');
+  assert.deepEqual(schritte(VORHEIZEN, { text: 'Hineinschieben.', geraet: { ...OFEN, grad: 180 } }), ['geraet-grad']);
+  assert.deepEqual(schritte({ ...VORHEIZEN, text: 'Ofen mit Grill auf **250–275 °C** vorheizen.', geraet: { name: 'ofen', grad: 260, art: 'Grill' } }), []);
+  const fehlt = (text, mehr) => schritte(VORHEIZEN, { text, ...mehr }).includes('geraet-fehlt');
+  for (const text of ['Im Ofen garen.', 'Unter dem Grill bräunen.', '**30 Minuten** backen.', 'Auf dem Blech rösten.', 'Bei **200 °C** Umluft garen.']) assert.ok(fehlt(text), text);
+  assert.ok(fehlt('**25 Minuten** garen.', { timer: 25, frei: false }), 'garen, nachdem der Ofen läuft');
+  for (const text of ['Aus dem Ofen nehmen.', 'Auf **Stufe 6** rösten.', 'In der Pfanne goldgelb backen.', 'Unter Rühren rösten.', 'Den Ofenkäse servieren.']) assert.ok(!fehlt(text), text);
+  assert.ok(!fehlt('**30 Minuten** backen.', { geraet: null }), 'null heißt: geprüft, kein Ofen');
+  assert.deepEqual(regeln(rezept(teil({ schritte: [{ text: 'Auf dem Grill rösten.' }] }), { geraete: ['Gasgrill'] })), []);
+});
+
+test('vorheizen: eigener Timer oder in einer Wartezeit ab 10 Minuten, und vor dem Garen', () => {
+  const backen = { text: 'Bei **200 °C** backen.', geraet: OFEN };
+  assert.deepEqual(schritte(VORHEIZEN, backen), []);
+  assert.deepEqual(schritte(backen, backen), ['vorheizen'], 'einmal je Teil');
+  const ohne = { ...VORHEIZEN, timer: null, frei: undefined };
+  assert.deepEqual(schritte(ohne, backen), ['vorheizen']);
+  assert.deepEqual(schritte({ ...VORHEIZEN, frei: false }, backen), ['vorheizen']);
+  const ruhen = (timer) => ({ text: 'Ruhen lassen.', timer, frei: true });
+  assert.deepEqual(schritte(ruhen(10), { ...ohne, waehrend: 'a/s01' }, backen), []);
+  assert.deepEqual(schritte(ruhen(5), { ...ohne, waehrend: 'a/s01' }, backen), ['vorheizen']);
+});
+
+test('laenge: Klammern und Sterne zählen nicht', () => {
+  const lang = (n) => 'x'.repeat(n);
+  assert.deepEqual(schritte({ text: lang(160), hinweis: lang(90), fertig: lang(90) }), []);
+  assert.deepEqual(schritte({ text: lang(161), hinweis: lang(91), fertig: lang(91) }), ['laenge', 'laenge', 'laenge']);
+  assert.deepEqual(schritte({ text: `**{=3} g** ${lang(156)}` }), []);
+  const lager = (n) => regeln(rezept(teil({ vorab: { tage: 0, lagerung: null, hinweis: lang(n) } })));
+  assert.deepEqual([lager(60), lager(61)], [[], ['laenge']]);
+});
+
+test('abkuehlen: heißer Teil für den Kühlschrank', () => {
+  const mit = (hinweis, ...texte) => regeln(rezept(teil({ vorab: { tage: 1, lagerung: 'Kühlschrank', hinweis }, schritte: texte.map((text) => ({ text })) })));
+  assert.deepEqual(mit('abgedeckt', 'Auf **Stufe 5** einkochen.', 'Durch ein Sieb passieren.'), ['abkuehlen']);
+  assert.deepEqual(mit(null, 'Aufkochen.'), ['abkuehlen']);
+  assert.deepEqual(mit('abkühlen lassen, dann abdecken', 'Aufkochen.'), []);
+  assert.deepEqual(mit(null, 'Aufkochen.', 'Im Eiswasser abschrecken.'), []);
+  assert.deepEqual(mit(null, 'Alles verrühren.'), []);
+});
+
+test('brat-ende: nur vor dem Anrichten und nur am selben Tag', () => {
+  const mit = (tage, ...texte) => regeln(rezept([teil({ vorab: { tage, lagerung: null, hinweis: null }, schritte: texte.map((text) => ({ text })) }), teil({ id: 'b', kuerzel: 'An', schritte: [{ text: 'Pilze braten.' }] })]));
+  assert.deepEqual(mit(0, 'Pilze goldbraun braten.'), ['brat-ende']);
+  assert.deepEqual(mit(0, 'In Butter schwenken.', 'Auf Küchenpapier abtropfen lassen.'), ['brat-ende']);
+  assert.deepEqual(mit(0, 'Pilze braten.', 'Mit Fond ablöschen.'), []);
+  assert.deepEqual(mit(1, 'Pilze braten.'), []);
+});
+
+test('eier-teig und gezaehlt-bruch', () => {
+  const mit = (...z) => pruefeRezept7(rezept(teil({ zutaten: z.map(zutat) })), { Vollei: { gramm: { Stück: 50 } } });
+  const [m] = mit([2, null, 'Ei, Größe M'], [200, 'g', 'Mehl Type 405']);
+  assert.equal(m.regel, 'eier-teig');
+  assert.match(m.text, /2 Stück ≈ 100 g Vollei/);
+  assert.deepEqual(mit([50, 'g', 'Vollei'], [200, 'g', 'Mehl']), []);
+  assert.deepEqual(mit([2, null, 'Ei'], [50, 'g', 'Mehl'], [100, 'g', 'Semmelbrösel']), [], 'Panierstraße');
+  assert.deepEqual(mit([2, null, 'Ei'], [100, 'g', 'Zucker']), []);
+  const satz = (text, name = 'Ei') => regeln(rezept(teil({ zutaten: [[2, null, name], [30, 'g', 'Mehl']].map(zutat), schritte: [{ text }] })));
+  for (const text of ['Die Eier pochieren.', 'Eier aufschlagen und einzeln mit einer Kelle in die Sauce setzen.', 'Mit dem Ei bestreichen.', 'Spiegelei braten.']) assert.deepEqual(satz(text), [], text);
+  assert.deepEqual(satz('Eigelb verquirlen und den Teig damit bestreichen.', 'Eigelb'), []);
+  assert.deepEqual(satz('Ei und Mehl verkneten. Mit Milch bestreichen.'), ['eier-teig'], 'anderer Satz');
+  assert.deepEqual(mit([0.25, null, 'Salatgurke']).map((x) => x.regel), ['gezaehlt-bruch']);
+  assert.deepEqual(mit([0.5, null, 'Zwiebeln'], [0.25, 'TL', 'Salz']), []);
+});
+
+test('ansatz, kuerzel und farbkontrast', () => {
+  for (const [ansatz, n] of [[6, 0], [2, 0], [1, 1], [2.5, 1], ['6', 1]]) assert.equal(regeln(rezept(teil(), { ansatz })).length, n, String(ansatz));
+  const zwei = (a, b) => regeln(rezept([teil({ kuerzel: a }), teil({ id: 'b', kuerzel: b })]));
+  assert.deepEqual(zwei('Ju', 'An'), []);
+  assert.deepEqual(zwei('Ju', 'Ju'), ['kuerzel'], 'doppelt');
+  for (const falsch of [undefined, 'J', 'Jus', 'ju', 'JU', '']) assert.deepEqual(regeln(rezept(teil({ kuerzel: falsch }))), ['kuerzel'], String(falsch));
+  assert.deepEqual(regeln(rezept(teil({ kuerzel: undefined, bild: 'bilder/x.jpg' }))), []);
+  assert.ok(Math.abs(kontrast('#000000', '#FFFFFF') - 21) < 0.01);
+  for (const alt of ['#F2C230', '#E07B2E']) assert.deepEqual(regeln(rezept(teil({ farbe: alt }))), ['farbkontrast']);
+  for (const { farbe } of Object.values(TEILFARBEN)) assert.deepEqual(regeln(rezept(teil({ farbe }))), [], farbe);
+  assert.ok(kontrast('#A87900', '#FFFFFF') < 4.5, 'deshalb Schwarz auf Gelb');
+});
+
+test('Kürzel nach E3: ein Wort, mehrere Wörter, Zusammenstoß', () => {
+  const soll = { Gänsejus: 'Gä', 'Gans pökeln': 'Gp', 'Confierte Keulen': 'Ck', 'Brust und Anrichten': 'Ba', 'Bete in Salzkruste': 'Bs', 'Pumpernickel-Crunch': 'Pc', Öl: 'Öl', Anrichten: 'An' };
+  for (const [name, k] of Object.entries(soll)) assert.equal(kuerzelVorschlag(name), k, name);
+  assert.equal(kuerzelVorschlag('Brust und Anrichten', ['BA']), 'Br');
+  assert.equal(kuerzelVorschlag('Tomaten und Mozzarella', ['Tm', 'Tt']), 'Tn');
+  assert.equal(kuerzelVorschlag('Öl', ['Öl']), null);
+  assert.equal(kuerzelVorschlag('123'), null);
+  const r = rezept([teil({ name: 'Pastateig', kuerzel: undefined }), teil({ id: 'b', name: 'Pasta', kuerzel: 'Pa' }), teil({ id: 'c', kuerzel: undefined, bild: 'x.jpg' })]);
+  assert.deepEqual([...fehlendeKuerzel(r).values()], ['Ps'], 'vorhandene gehen vor, Teile mit Foto brauchen keins');
+});
+
+/** Eine Kopie der Rezepte und Daten zum Ändern; mit `werkzeug` auch das Werkzeug, das dann dort prüft. */
+function kopie(t, ...ordner) {
+  const ort = mkdtempSync(join(tmpdir(), 'format7-'));
+  t.after(() => rmSync(ort, { recursive: true, force: true }));
+  for (const o of ['rezepte', 'daten', ...ordner]) cpSync(join(WURZEL, o), join(ort, o), { recursive: true });
+  return ort;
+}
+
+test('--kuerzel und --farben ändern nur ihre Stellen, nur mit --nur Genanntes und nie Vorhandenes', (t) => {
+  const ort = kopie(t);
+  const lies = (d) => readFileSync(join(ort, 'rezepte', d), 'utf8');
+  const [gans, panna, waffeln] = ['gans-mit-rosa-brust-confierten.json', 'panna-cotta-mit-himbeersauce-sterne.json', 'waffeln.json'];
+  // Eigene Ausgangswerte, damit der Test auch nach dem Rezeptdurchgang gilt.
+  const schreib = (d, tun) => { const r = JSON.parse(lies(d)); tun(r); writeFileSync(join(ort, 'rezepte', d), `${JSON.stringify(r, null, 2)}\n`); };
+  for (const d of [gans, panna, waffeln]) schreib(d, (r) => r.bausteine.forEach((b, i) => { delete b.kuerzel; b.bild = null; b.farbe = ['#F2C230', '#E07B2E', '#1F4E9C', '#111111'][i]; }));
+  schreib(gans, (r) => { r.bausteine[1].kuerzel = 'Xy'; r.bausteine[3].farbe = '#123456'; });
+  const vorher = [gans, waffeln].map(lies);
+  assert.deepEqual(setzeKuerzel(ort, [gans, panna]), { gesetzt: 6, offen: [] });
+  const farben = setzeFarben(ort, [gans, panna]);
+  assert.equal(farben.gesetzt, 4);
+  assert.deepEqual(farben.unbekannt, [`${gans}, ${JSON.parse(lies(gans)).bausteine[3].id}: #123456`]);
+  const teile = JSON.parse(lies(gans)).bausteine;
+  assert.deepEqual(teile.map((b) => b.kuerzel), ['Gp', 'Xy', 'Ck', 'Ba']);
+  assert.deepEqual(teile.map((b) => b.farbe), ['#A87900', '#C05500', '#1F4E9C', '#123456']);
+  const zurueck = lies(gans).replace(/^ {6}"kuerzel": "(?!Xy).*\n/gm, '').replace('#A87900', '#F2C230').replace('#C05500', '#E07B2E');
+  assert.equal(zurueck, vorher[0], 'sonst Zeichen für Zeichen gleich');
+  assert.equal(lies(waffeln), vorher[1], 'nicht genannt');
+  assert.equal(setzeKuerzel(ort, [gans, panna]).gesetzt, 0);
+  assert.equal(setzeFarben(ort, [gans, panna]).gesetzt, 0);
+});
+
+test('--ids --nur: acht Läufe zugleich vergeben alle IDs, andere Rezepte dürfen halb fertig sein', async (t) => {
+  const ort = kopie(t, 'werkzeug', 'app');
+  const pfad = (d) => join(ort, 'rezepte', d);
+  const alle = readdirSync(join(ort, 'rezepte')).filter((d) => d.endsWith('.json'));
+  const acht = alle.slice(0, 8);
+  const zaehler = () => JSON.parse(readFileSync(join(ort, ZAEHLER), 'utf8'));
+  const vorher = zaehler();
+  for (const d of acht) writeFileSync(pfad(d), readFileSync(pfad(d), 'utf8').replace(/("schritte": \[)(\r?\n)/, '$1$2        {\n          "text": "Neu.",\n          "timer": null,\n          "waehrend": null\n        },$2'));
+  writeFileSync(pfad(alle[20]), '{ halb');
+  const laeufe = await Promise.all(acht.map((d) => new Promise((fertig) => {
+    const p = spawn(process.execPath, [join(ort, 'werkzeug', 'pruefen.mjs'), '--ids', '--nur', d]);
+    let aus = '';
+    for (const s of [p.stdout, p.stderr]) s.on('data', (x) => { aus += x; });
+    p.on('close', () => fertig(aus));
+  })));
+  // Ohne den Ordner bilder/ endet die Prüfung danach mit Fehlern zu Fotos; hier zählt nur die Vergabe.
+  for (const aus of laeufe) { assert.match(aus, /Schritt-IDs: 1 vergeben/); assert.doesNotMatch(aus, /schritt-ids\.json: /); }
+  const nachher = zaehler();
+  for (const d of acht) {
+    const r = JSON.parse(readFileSync(pfad(d), 'utf8'));
+    const b = r.bausteine[0];
+    assert.equal(nachher[r.id][b.id], vorher[r.id][b.id] + 1, d);
+    assert.equal(Number(b.schritte[0].id.slice(1)), nachher[r.id][b.id], d);
+  }
+  assert.ok(!existsSync(join(ort, `${ZAEHLER}.sperre`)));
+  writeFileSync(join(ort, `${ZAEHLER}.sperre`), '');
+  assert.throws(() => vergibIds(ort, [acht[0]], 100), /sperre besteht/);
+});
+
+test('einheiten über alle Rezepte und die Umrechnungstabelle', () => {
+  const r = (id, ...z) => rezept(teil({ zutaten: z.map(zutat) }), { id });
+  const tabelle = { Zwiebeln: { gramm: { Stück: 80 } } };
+  const meldungen = (rezepte, t = tabelle) => pruefeFormat7(rezepte, t).map((m) => m.regel);
+  assert.deepEqual(meldungen([r('x', [10, 'g', 'Butter']), r('y', [1, 'EL', 'Butter'])]), ['einheiten']);
+  assert.deepEqual(meldungen([r('x', [100, 'g', 'Zwiebeln']), r('y', [2, null, 'Zwiebeln'])]), [], 'umrechenbar');
+  assert.deepEqual(meldungen([r('x', [1, 'l', 'Wasser'], [5, 'g', 'Salz']), r('y', [2, 'EL', 'Wasser'], [1, 'Prise', 'Salz'], [null, null, 'Salz'])]), []);
+  assert.deepEqual(pruefeUmrechnung(JSON.parse(readFileSync(join(WURZEL, 'daten', 'umrechnung.json'), 'utf8'))), []);
+  for (const falsch of [undefined, [], { ei: { gramm: { Stück: 50 } } }, { Ei: {} }, { Ei: { gramm: { Stück: 0 } } }, { Ei: { gramm: { Eimer: 5 } } }, { Ei: { gramm: { Stück: 50 }, kauf: 'ei' } }, { Ei: { gramm: { Stück: 50 }, x: 1 } }]) {
+    assert.equal(pruefeUmrechnung(falsch).length, 1, JSON.stringify(falsch));
+  }
+  assert.deepEqual(meldungen([r('x')], undefined), []);
+  assert.deepEqual(pruefeFormat7([r('x')], undefined).map((m) => m.regel), ['umrechnung']);
+});
+
+test('Ausgabe: Zeile und Zählung', () => {
+  const [m] = pruefeRezept7(rezept(teil({ schritte: [{ text: 'Auf **120 ml** einkochen.' }] })));
+  assert.match(zeile(m), /^\[zahl\] probe\.json, a\/s01, text: „120 ml": .*\{120\}.*\{=120\}\.$/);
+  const z = zaehlung([m, m]).join('\n');
+  assert.match(z, / 2 {2}zahl /);
+  assert.match(z, / 2 {2}probe$/);
+  const hinweis = { ...m, regel: 'eier-teig' };
+  assert.ok(istHinweis(hinweis) && !istHinweis(m));
+  const mitHinweis = zaehlung([m, hinweis]).join('\n');
+  assert.ok(mitHinweis.indexOf('Hinweise') < mitHinweis.indexOf('eier-teig'));
+  assert.match(mitHinweis, / 1 {2}probe$/, 'Hinweise zählen nicht je Rezept');
+  for (const regel of Object.keys(REGELN)) assert.ok(z.includes(regel), regel);
+});
+
+test('Schalter: ohne --format7 bleibt alles wie bisher, --streng lässt den Lauf scheitern', () => {
+  const lauf = (...schalter) => spawnSync(process.execPath, [join(WURZEL, 'werkzeug', 'pruefen.mjs'), ...schalter], { encoding: 'utf8' });
+  const ohne = lauf();
+  assert.equal(ohne.status, 0, ohne.stderr);
+  assert.doesNotMatch(ohne.stdout + ohne.stderr, /Format 7/);
+  const mit = lauf('--format7', '--zaehlen');
+  assert.equal(mit.status, 0);
+  assert.equal(mit.stderr, ohne.stderr);
+  const [, zahl, hinweise] = /Format 7: \d+ Rezepte, (\d+) Warnungen, (\d+) Hinweise/.exec(mit.stdout).map(Number);
+  const streng = lauf('--format7', '--streng');
+  assert.equal(streng.status, zahl ? 1 : 0);
+  assert.equal(streng.stderr.split('\n').filter((x) => x.startsWith('Fehler, Format 7: [')).length, zahl);
+  assert.equal(streng.stderr.split('\n').filter((x) => x.startsWith('Hinweis, Format 7: [')).length, hinweise);
+  const eins = lauf('--format7', '--nur', 'waffeln');
+  assert.equal(eins.status, 0, eins.stderr);
+  assert.match(eins.stdout, /^Prüfung: 1 Rezepte/m);
+  for (const falsch of [['--nur'], ['--nur', 'gibt-es-nicht'], ['--nur', '--format7']]) assert.equal(lauf(...falsch).status, 1, String(falsch));
+});

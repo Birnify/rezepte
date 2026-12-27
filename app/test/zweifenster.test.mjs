@@ -348,7 +348,7 @@ test('Wischen und Balken laufen durch denselben Einstieg', async () => {
   a.plan.setzeTermin(['zwei'], '2099-05-05', '18:00');
   const balken = Object.assign(new Teil(), { closest: () => null });
   teile.set('fortschritt', balken);
-  const { balkenZiehen } = await b.m('ansichten/teile/kochanzeige.js');
+  const { balkenZiehen } = await b.m('ansichten/teile/kochbalken.js');
   balkenZiehen([1, 2, 3], { aktuell: () => 0, text: String, beiAbbruch() {}, beiSprung: () => b.folge.ansehen(b.r, b.r.bausteine, 'r/a/s02', T) });
   const vorher = speicher[PLATZ];
   balken.horcher.keydown({ key: 'ArrowRight' });

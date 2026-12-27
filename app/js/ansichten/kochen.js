@@ -7,6 +7,7 @@ import { rezept } from '../modell/rezepte.js';
 import { kochAuswahl, oeffneVorgang, schrittText, zurGemerktenStelle } from '../modell/kochen.js';
 import { vorgang } from '../modell/vorgang.js';
 import * as folge from '../modell/kochfolge.js';
+import { erstLesen } from '../modell/gesehen.js';
 import { stelleStill, raeumeQuittierte } from '../modell/timer.js';
 import { fertigGekocht, abschlussText } from '../modell/abschluss.js';
 import { tonFreigeben } from '../dienste/ton.js';
@@ -18,7 +19,9 @@ import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/roll
 import * as timer from './teile/timer.js';
 import { schliessen, zumStart, elternSeite } from './teile/schliessen.js';
 import { nichtsZuTun } from './teile/erledigt.js';
-import { passeSchriftAn, balkenZiehen } from './teile/kochanzeige.js';
+import { passeSchriftAn } from './teile/kochanzeige.js';
+import { balkenZiehen } from './teile/kochbalken.js';
+import { merkeKarte, vergissKarte, wennGelesen, beobachteKarte, rolleWeiter } from './teile/lesestand.js';
 import { stelle, zeigeRest } from './teile/kochteile.js';
 import { kochTelefon } from './teile/kochtelefon.js';
 import { kochTafel } from './teile/kochtafel.js';
@@ -59,17 +62,19 @@ function aktionen({ r, bausteine, eltern, bild }) {
   return {
     kochZu: () => { schliesseBlatt(() => { if (bild.von) verlasse(bild.von); else zurueck(eltern); }); return false; },
     voriger: wennFrei(() => tue(folge.zurueckBlaettern)),
-    kochHaupt: wennFrei(() => {
+    restLesen: wennFrei(() => { rolleWeiter(); return false; }),
+    kochHaupt: wennFrei(wennGelesen(() => {
       tonFreigeben();
       if (bild.haupt.art !== 'fertig') return tue(HAUPT[bild.haupt.art]);
       schliesseBlatt(() => fertig(r, bausteine, eltern, bild.von));
       return false;
-    }),
+    })),
     kochNeben: wennFrei((ziel) => {
       const art = ziel.dataset.key;
-      return MIT_SCHRITT.includes(art) ? tue(NEBEN[art], bild.karte.key) : tue(NEBEN[art]);
+      const handle = () => (MIT_SCHRITT.includes(art) ? tue(NEBEN[art], bild.karte.key) : tue(NEBEN[art]));
+      return erstLesen(art) ? wennGelesen(handle)() : handle();
     }),
-    timerStart: wennFrei(() => { tonFreigeben(); return tue(folge.starteSchrittTimer, bild.karte.key); }),
+    timerStart: wennFrei(wennGelesen(() => { tonFreigeben(); return tue(folge.starteSchrittTimer, bild.karte.key); })),
     timerEnde: wennFrei(() => tue(folge.timerBeenden, bild.karte.key)),
     tonAus: wennFrei((ziel) => { stelleStill(ziel.dataset.key); return true; }),
     timerSprung: wennFrei((ziel) => {
@@ -99,6 +104,7 @@ function aktionen({ r, bausteine, eltern, bild }) {
 function nachZeichnen(r, bausteine, bild) {
   stelleRollstandHer();
   passeSchriftAn();
+  beobachteKarte();
   document.fonts?.ready.then(passeSchriftAn);
   balkenZiehen(bild.folge, {
     aktuell: () => stelle(bild),
@@ -150,6 +156,7 @@ export const kochen = {
     if (!bild) return nichtsOffen(r, naechster);
     if (!v) return { html: '', danach: () => ersetze(adresse.kochen(oeffneVorgang(r, bausteine))) };
     merkeKennung(`${id}|${bild.kennung}`);
+    merkeKarte(bild);
     const eltern = bild.von || elternSeite(r, bausteine);
     const wo = lage();
     const telefon = wo === 'telefon';
@@ -167,5 +174,6 @@ export const kochen = {
     clearInterval(resttakt);
     wachBeenden();
     vergissKennung();
+    vergissKarte();
   }
 };

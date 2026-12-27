@@ -213,10 +213,17 @@
         },
         {
           "id": "s10",
-          "text": "Tomaten, Steinpilze samt Einweichwasser, restliche **2 l** Wasser, Lorbeer, **8** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
+          "text": "Tomaten, Steinpilze samt Einweichwasser und restliche **2 l** Wasser zugeben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Höchstens Zwei-Drittel-Marke (4 l)"
+        },
+        {
+          "id": "s17",
+          "text": "Lorbeer, **8** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": null
         },
         {
           "id": "s11",

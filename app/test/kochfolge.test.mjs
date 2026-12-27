@@ -8,7 +8,7 @@ const { daten } = await import('../js/modell/rezepte.js');
 const { z } = await import('../js/modell/stand.js');
 const kochen = await import('../js/modell/kochen.js');
 const { vorgangFuer, vorgang } = await import('../js/modell/vorgang.js');
-const { timerDauer } = await import('../js/helfer.js');
+const { timerDauer, timerKurz } = await import('../js/helfer.js');
 const t = await import('../js/modell/timer.js');
 const f = await import('../js/modell/kochfolge.js');
 const { fertigGekocht } = await import('../js/modell/abschluss.js');
@@ -265,7 +265,7 @@ test('Timer beenden: Warteschritt wieder offen; Rückgängig bringt die ursprün
   assert.equal(k.karte(1), 'a1');
   assert.equal(k.bild(1).neben[0].text, 'Timer beenden · läuft noch 44:00');
   assert.equal(k.bild(1).neben[0].bis, um(45));
-  assert.deepEqual(k.bild(1).haupt, { art: 'wieder', text: 'Wieder zu Schritt 2', dunkel: false });
+  assert.deepEqual(k.bild(1).haupt, { art: 'wieder', text: 'Wieder zu Schritt 2', kurz: 'Zu Schritt 2', dunkel: false });
   const vorher = structuredClone(z.kochen[k.id]);
   k.tu('timerBeenden', 1, k.key('a1'));
   assert.equal(z.timer.length, 0);
@@ -564,6 +564,7 @@ test('Fertig-Zeit nennt den Tag, wenn sie nicht heute ist', () => {
   const gegen = (minuten) => kochen.gerundeteRestzeit(minuten, abend).gegen;
   assert.deepEqual([172, 598, 1031].map((m) => kochen.gerundeteRestzeit(m, abend).minuten), [170, 600, 1020], 'ab 10 Stunden volle Stunden');
   assert.deepEqual([2.75, 75, 90, 150, 2160].map(timerDauer), ['2:45 Min.', '75 Min.', '90 Min.', '150 Min.', '36 Std.']);
+  assert.deepEqual([2.75, 75, 150, 210, 2160].map(timerKurz), ['2:45 Min.', '75 Min.', '2:30 Std.', '3:30 Std.', '36 Std.']);
   assert.equal(gegen(40), 'gegen 18:40');
   assert.equal(gegen(15 * 60 + 10), 'morgen gegen 9:10');
   assert.equal(gegen(72 * 60), 'Sa. gegen 18:00');
@@ -691,4 +692,23 @@ test('Beliebige Handlungen in beliebiger Folge: Der Stand bleibt schlüssig, und
       if (!f.weiter(r, bausteine, jetzt)) jetzt = b.pause.weiterUm;
     }
   }
+});
+
+test('Kurzformen der Hauptaktion: nur wo der ganze Text zu lang wäre, und eindeutig', () => {
+  const k = kunst('kurz', { a: [warte(210), hand], b: [warte(45), hand] });
+  assert.deepEqual(k.bild(0).haupt, { art: 'starten', text: '210 Min. starten', kurz: '3:30 Std. starten', dunkel: true });
+  assert.equal(k.weiter(0), 'b1');
+  assert.deepEqual(k.bild(0).haupt, { art: 'starten', text: '45 Min. starten', dunkel: true });
+  k.tu('ansehen', 0, k.key('a2'));
+  assert.equal(k.bild(0).haupt.kurz, `Zu Schritt ${/\d+/.exec(k.bild(0).haupt.text)[0]}`);
+  assert.deepEqual([k.bild(0).zaehler, k.bild(0).zaehlerKurz].map((x) => /\d+ von 4$/.exec(x)?.[0] === x.replace('Schritt ', '')), [true, true]);
+});
+
+test('Zähler: in der Pause und beim Nachsehen mit eigener Kurzform', () => {
+  const k = kunst('zaehler', { a: [warte(30), hand] });
+  k.weiter(0);
+  assert.deepEqual([k.karte(1), k.bild(1).zaehlerKurz], ['pause', '1 von 2']);
+  assert.deepEqual(k.bild(1).haupt, { art: 'schonWeiter', text: 'Jetzt schon weiter', eng: 'Schon weiter', dunkel: false });
+  k.tu('ansehen', 1, k.key('a1'));
+  assert.equal(k.bild(1).haupt.kurz, 'Zur Pause');
 });

@@ -17,6 +17,7 @@ const AKTIONEN = {
   picnic: '<path d="M5 9h14l-1.5 10a2 2 0 01-2 1.7h-7a2 2 0 01-2-1.7z"/><path d="M9 9l3-5 3 5"/>',
   zurueck: '<path d="M15 5l-7 7 7 7"/>',
   weiter: '<path d="M9 5l7 7-7 7"/>',
+  runter: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   fertig: '<path d="M5 12l5 5 9-10"/>',
   timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
   geplant: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M8.5 15l2.5 2.5 4.5-4.5"/>',

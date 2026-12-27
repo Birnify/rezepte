@@ -1,11 +1,22 @@
 // Kochmodus am Tablet: die Karte mit Satz und Knöpfen, daneben oder darunter die Ablage.
-import { esc } from '../../helfer.js';
+import { esc, fett } from '../../helfer.js';
 import { punkt } from '../../ui/bausteine.js';
 import { kreuz, uhr, aktionsSymbol, liste as listeSymbol } from '../../ui/icons.js';
 import {
-  fortschritt, restAngabe, rueckText, umgerechnetZeile, wechselBlock, satzFlaeche, pausenFlaeche, kochKnoepfe, nebenKnoepfe
+  fortschritt, restAngabe, rueckText, umgerechnetZeile, wechselBlock, farbBlock, mitUhr, kochKnoepfe, nebenKnoepfe
 } from './kochteile.js';
 import { kochAblage } from './kochablage.js';
+
+/** Satz mit Hinweisen; `zusatz` steht dazwischen. */
+const satzFlaeche = (karte, zusatz = '') => `<div id="satzflaeche" class="satzflaeche"><p id="satz" lang="de">${fett(karte.satz)}</p>`
+  + `${zusatz}${karte.hinweise.map((h) => `<p class="kochhinweis" lang="de">${esc(h)}</p>`).join('')}</div>`;
+
+/** Der Satz der Pause und was danach kommt. */
+function pausenFlaeche({ satz, weiterUm, bereit, dann, zurueckgestellt }) {
+  const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
+  return `<div id="satzflaeche" class="satzflaeche"><p id="satz" lang="de">${mitUhr(fett(satz), bereit ? null : weiterUm)}</p>`
+    + `<div class="pausenteil">${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}</div></div>`;
+}
 
 function kopf({ karte, zaehler, rest }, ziel) {
   const { noch, fertig, lang } = restAngabe(rest);

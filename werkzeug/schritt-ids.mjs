@@ -1,6 +1,6 @@
 // Vergibt fehlende Schritt-IDs („s01", „s02" …, eindeutig im Teil) und friert beim ersten Lauf die alten Nummern ein.
 // Aufruf über node werkzeug/pruefen.mjs --ids. Eine ID wird nie geändert und nie wiederverwendet.
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -70,18 +70,47 @@ function umgeschrieben(text, rezept, zaehler, geloest) {
 /** JSON mit einer Zeile je Rezept. */
 const jeZeile = (objekt) => `{\n${Object.entries(objekt).map(([rid, x]) => `  ${JSON.stringify(rid)}: ${JSON.stringify(x)}`).join(',\n')}\n}\n`;
 
-/** Liefert, wie viele IDs neu sind, welche `waehrend` entfallen und ob die Tabelle geschrieben wurde. */
-export function vergibIds(wurzel) {
+const BESETZT = ['EEXIST', 'EPERM', 'EBUSY', 'EACCES'];
+/** Versucht es, bis die Datei frei ist: Windows sperrt eine Datei, solange ein anderer sie liest oder löscht. */
+function geduldig(geduld, tun, meldung) {
+  const ende = Date.now() + geduld;
+  for (;;) {
+    try { return tun(); } catch (e) {
+      if (!BESETZT.includes(e.code)) throw e;
+      if (Date.now() > ende) throw meldung ? new Error(meldung) : e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+    }
+  }
+}
+
+/**
+ * Nur ein Lauf zur Zeit: Alle Rezepte teilen sich die Zählerdatei, und zwei gleichzeitige Läufe schrieben sich gegenseitig
+ * Einträge weg. Wer sie besetzt findet, wartet bis zu `geduld` Millisekunden.
+ */
+function mitSperre(wurzel, geduld, tun) {
+  const sperre = join(wurzel, `${ZAEHLER}.sperre`);
+  geduldig(geduld, () => closeSync(openSync(sperre, 'wx')), `${ZAEHLER}.sperre besteht seit über ${geduld / 1000} Sekunden: Läuft kein anderes --ids mehr, die Datei löschen. Nichts geändert.`);
+  try { return tun(); } finally { geduldig(5000, () => rmSync(sperre, { force: true })); }
+}
+
+/**
+ * Liefert, wie viele IDs neu sind, welche `waehrend` entfallen und ob die Tabelle geschrieben wurde. `nur` (Dateinamen)
+ * beschränkt den Lauf: Andere Rezepte werden weder gelesen noch geschrieben, ihre Zähler bleiben.
+ */
+export const vergibIds = (wurzel, nur = null, geduld = 30000) => mitSperre(wurzel, geduld, () => vergib(wurzel, nur));
+
+function vergib(wurzel, nur) {
   const ordner = join(wurzel, 'rezepte');
   const pfad = join(wurzel, TABELLE);
   const lies = (datei) => (existsSync(datei) ? JSON.parse(readFileSync(datei, 'utf8')) : null);
   const eingefroren = lies(pfad);
   const gezaehlt = lies(join(wurzel, ZAEHLER));
+  if (nur && !(eingefroren && gezaehlt)) throw new Error(`--nur braucht ${TABELLE} und ${ZAEHLER}. Nichts geändert.`);
   const zaehler = structuredClone(gezaehlt || {});
   for (const [rid, namen] of Object.entries(eingefroren || {})) zaehle(zaehler[rid] ||= {}, namen);
   const geloest = [];
   const tabelle = {};
-  const dateien = readdirSync(ordner).filter((d) => d.endsWith('.json')).sort().map((d) => {
+  const dateien = readdirSync(ordner).filter((d) => d.endsWith('.json') && (!nur || nur.includes(d))).sort().map((d) => {
     const text = readFileSync(join(ordner, d), 'utf8');
     const rezept = JSON.parse(text);
     zaehler[rezept.id] ||= {};
@@ -94,6 +123,11 @@ export function vergibIds(wurzel) {
   // Erst schreiben, wenn jede Datei gelesen und verstanden ist.
   for (const d of dateien) if (d.neu !== d.text) writeFileSync(d.pfad, d.neu);
   if (!eingefroren) writeFileSync(pfad, jeZeile(tabelle));
-  if (JSON.stringify(gezaehlt) !== JSON.stringify(zaehler)) writeFileSync(join(wurzel, ZAEHLER), jeZeile(zaehler));
+  if (JSON.stringify(gezaehlt) !== JSON.stringify(zaehler)) {
+    // Erst daneben, dann umbenennen: Wer gleichzeitig prüft, liest nie eine halbe Datei.
+    const neu = join(wurzel, `${ZAEHLER}.neu`);
+    writeFileSync(neu, jeZeile(zaehler));
+    geduldig(5000, () => renameSync(neu, join(wurzel, ZAEHLER)));
+  }
   return { vergeben: dateien.reduce((n, d) => n + d.vergeben, 0), geloest, tabelle: !eingefroren };
 }

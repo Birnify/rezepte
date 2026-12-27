@@ -1,5 +1,5 @@
 // Teile des Kochmodus, die Telefon und Tablet gemeinsam haben. `bild` ist überall `kochBild` aus modell/kochfolge.js.
-import { esc, fett, dauer, kurz, portionenText } from '../../helfer.js';
+import { esc, dauer, kurz, portionenText } from '../../helfer.js';
 import { faktor, portionen } from '../../modell/rezepte.js';
 import { vorgang } from '../../modell/vorgang.js';
 import { stelleText } from '../../modell/kochfolge.js';
@@ -8,11 +8,13 @@ import { punkt } from '../../ui/bausteine.js';
 /** Die Stelle im Balken (ab 0): die gezeigte Karte, in der Pause das zuletzt Erledigte. */
 export const stelle = (bild) => (bild.nummer ?? bild.erledigt) - 1;
 
+/** Wie weit der Balken gefüllt ist (0 bis 1); die Breite daraus rechnet app.css. */
+export const balkenAnteil = (bis, gesamt) => Math.round((bis / gesamt) * 100) / 100;
+
 export function fortschritt(bild) {
   const bis = stelle(bild) + 1;
-  const balken = `<div style="width:${Math.round((bis / bild.gesamt) * 100)}%"></div>`;
   return `<div class="fortschritt" id="fortschritt" role="slider" tabindex="0" aria-label="Schritt" `
-    + `aria-valuemin="1" aria-valuemax="${bild.gesamt}" aria-valuenow="${bis}">${balken}</div>`;
+    + `aria-valuemin="1" aria-valuemax="${bild.gesamt}" aria-valuenow="${bis}" aria-valuetext="${bild.zaehler}"><div style="--p:${balkenAnteil(bis, bild.gesamt)}"></div></div>`;
 }
 
 /** { noch, fertig }: „noch ca. 25 Min.", „fertig gegen 18:40", an einem anderen Tag „fertig morgen gegen 9:10" (`lang`) */
@@ -47,21 +49,10 @@ export const mitUhr = (html, bis) => (bis == null ? html : html.replace(/\d+(:\d
 export const zeit = (t, klasse = '') => `<b class="${klasse}" data-rest="${esc(t.id)}">${t.zeit}</b>`;
 
 /** Block mit Strich in der Farbe des Teils: Wechsel, Rückkehr und „Dann …" in der Pause. */
-const farbBlock = (b, titel, text) => `<div class="farbblock" style="--farbe:${esc(b.farbe || '#6E7480')}">`
+export const farbBlock = (b, titel, text) => `<div class="farbblock" style="--farbe:${esc(b.farbe || '#6E7480')}">`
   + `<b lang="de">${esc(titel)}</b>${text ? `<span lang="de">${esc(text)}</span>` : ''}</div>`;
 
 export const wechselBlock = ({ wechsel, b }) => (wechsel ? farbBlock(b, wechsel.titel, wechsel.grund) : '');
-
-/** Satz mit Hinweisen; `zusatz` steht dazwischen. */
-export const satzFlaeche = (karte, zusatz = '') => `<div id="satzflaeche" class="satzflaeche"><p id="satz" lang="de">${fett(karte.satz)}</p>`
-  + `${zusatz}${karte.hinweise.map((h) => `<p class="kochhinweis" lang="de">${esc(h)}</p>`).join('')}</div>`;
-
-/** Der Satz der Pause und was danach kommt; `zusatz` steht darunter. */
-export function pausenFlaeche({ satz, weiterUm, bereit, dann, zurueckgestellt }, zusatz = '') {
-  const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
-  return `<div id="satzflaeche" class="satzflaeche"><p id="satz" lang="de">${mitUhr(fett(satz), bereit ? null : weiterUm)}</p>`
-    + `<div class="pausenteil">${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}${zusatz}</div></div>`;
-}
 
 /** Aussehen der Knöpfe je Handlung; Text und Handlung nennt das Modell. */
 const HAUPT = {
@@ -72,7 +63,7 @@ const HAUPT = {
 /** Zurück und die Hauptaktion als Angaben für die Aktionsreihe. */
 export const kochKnoepfe = ({ zurueck, haupt }) => [
   { text: 'Zurück', symbol: 'zurueck', aktion: 'voriger', aus: !zurueck },
-  { ...HAUPT[haupt.art], text: haupt.text, aktion: 'kochHaupt', haupt: haupt.dunkel }
+  { ...HAUPT[haupt.art], text: haupt.text, kurz: haupt.kurz, eng: haupt.eng, aktion: 'kochHaupt', haupt: haupt.dunkel }
 ];
 
 /** Helle Kapseln über Zurück und Weiter („Noch nicht fertig · 5 Min. länger", „Timer beenden …", „Rückgängig"). */

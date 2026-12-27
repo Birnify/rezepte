@@ -1,4 +1,5 @@
-// Was im Kochmodus am Tablet weicht, wenn der Platz nicht reicht (Konzept „Was immer sichtbar bleibt").
+// Was im Kochmodus weicht, wenn der Platz nicht reicht: am Tablet (konzept-tablet.md, „Was immer sichtbar bleibt") und am
+// Telefon (konzept-verbesserung.md 1.2).
 
 /** Schriftgrößen des Satzes in px, die größte zuerst. */
 export const SATZSTUFEN = [56, 48, 40];
@@ -46,14 +47,19 @@ export function waehleQuer(passt, stufen = ENGSTUFEN) {
 }
 
 /**
- * Dasselbe am Telefon, in dieser Reihenfolge: { satz, zu }; `zu`: die Zutaten des Schritts als eine Zeile.
- * Zugeklappt darf der Satz wieder die Grundgröße haben, 30 px bleibt die Ausnahme.
+ * Was am Telefon gewichen ist: 1 Wechselblock einzeilig, 2 Kopf in einer Zeile, 3 Zutaten als Fließzeile mit allen Mengen,
+ * 4 Satz 30 statt 34 px, 5 engere Abstände. Jede Stufe enthält die davor; Satz, Hinweise, Mengen und Restzeit bleiben immer.
  */
-const TELEFON = [{ satz: 34, zu: false }, { satz: 30, zu: false }, { satz: 34, zu: true }, { satz: 30, zu: true }];
-/** Die erste Aufteilung, für die `passt` wahr ist, sonst die knappste mit `passt: false`. */
-export function waehleTelefon(passt) {
-  const wahl = TELEFON.find((w) => passt(w));
-  return { ...(wahl || TELEFON.at(-1)), passt: !!wahl };
+export const TELEFONSTUFEN = [0, 1, 2, 3, 4, 5];
+
+/**
+ * Die erste Stufe, für die `passt(stufe)` wahr ist, sonst die knappste mit `passt: false`; die Karte rollt dann, und rechts
+ * steht „Rest lesen". `niedrig` (Telefon quer, 200 % Zoom): gleich Satz 30 px, und passt es auch eng nicht, rollt die ganze
+ * Seite (`seite`). Liefert { stufe, passt, seite }.
+ */
+export function waehleTelefon(passt, niedrig = false) {
+  const wahl = (niedrig ? TELEFONSTUFEN.slice(-2) : TELEFONSTUFEN).find((stufe) => passt(stufe));
+  return { stufe: wahl ?? TELEFONSTUFEN.at(-1), passt: wahl != null, seite: niedrig && wahl == null };
 }
 
 /** Der Griff des Fortschrittsbalkens, um `anteil` der Schiene gezogen: der Schritt darunter (0 bis n-1). */

@@ -76,6 +76,9 @@ export function minutenText(min) {
 /** Dauer eines Timers: „45 Min.", ganze Stunden ab zwei als „36 Std." */
 export const timerDauer = (min) => (min >= 120 && min % 60 === 0 ? dauer(min) : `${minutenText(min)} Min.`);
 
+/** Für halbbreite Knöpfe am Telefon: „3:30 Std." statt „210 Min.", sonst wie `timerDauer`. */
+export const timerKurz = (min) => (min >= 120 && Number.isInteger(min) && min % 60 ? `${Math.floor(min / 60)}:${zwei(min % 60)} Std.` : timerDauer(min));
+
 export function mengeText(menge, einheit) {
   if (menge == null) return einheit || '';
   let m = menge;

@@ -1,10 +1,17 @@
 // Prüft alle Rezeptdateien gegen die Regeln aus dem Bauplan. Ohne Pakete.
 // Aufruf: node werkzeug/pruefen.mjs
 //         node werkzeug/pruefen.mjs --ids   vergibt vorher fehlende Schritt-IDs
+//         node werkzeug/pruefen.mjs --kuerzel   trägt fehlende Kürzel der Teile ein, --farben ersetzt alte Teilfarben
+//         node werkzeug/pruefen.mjs --format7   prüft zusätzlich das Rezeptformat der Stufe 7 (Regeln in format7.mjs)
+//           --streng    macht aus diesen Warnungen Fehler (Hinweise bleiben Hinweise)
+//           --zaehlen   zeigt nur die Zahl je Regel und je Rezept
+//         --nur <datei,…>   beschränkt alles auf diese Rezepte; andere Dateien werden weder gelesen noch geschrieben
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { vergibIds, nummer, TABELLE, ZAEHLER } from './schritt-ids.mjs';
+import { ohneKlammern } from './klammern.mjs';
+import { setzeKuerzel, setzeFarben } from './teilangaben.mjs';
 
 export const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -164,14 +171,14 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
       else if (schrittIds.has(s.id)) fehler.push(`${swo}: „id" ${s.id} kommt im Baustein doppelt vor.`);
       schrittIds.add(s.id);
       if ((s.text.split('**').length - 1) % 2 !== 0) fehler.push(`${swo}: „**" ist nicht paarweise gesetzt.`);
-      const laenge = s.text.replaceAll('**', '').length;
+      const laenge = ohneKlammern(s.text).replaceAll('**', '').length;
       if (laenge > 160) warnungen.push(`${swo}: ${laenge} Zeichen, besser teilen.`);
       if (s.timer !== null && !(istZahl(s.timer) && s.timer > 0)) fehler.push(`${swo}: „timer" muss Minuten größer 0 oder null sein.`);
       const hatTimer = istZahl(s.timer) && s.timer > 0;
       if (s.frei !== undefined && typeof s.frei !== 'boolean') fehler.push(`${swo}: „frei" muss true oder false sein.`);
       if (s.frei !== undefined && !hatTimer) fehler.push(`${swo}: „frei" steht nur an Schritten mit Timer.`);
       if (s.frei === undefined && hatTimer) fehler.push(`${swo}: Timer ohne „frei".`);
-      if (s.frei === true && !istText(s.hinweis)) warnungen.push(`${swo}: „frei" ohne Fertig-Zeichen im „hinweis".`);
+      if (s.frei === true && !istText(s.hinweis) && !istText(s.fertig)) warnungen.push(`${swo}: „frei" ohne Fertig-Zeichen im „hinweis".`);
       if (s.waehrend !== null) {
         const ziel = typeof s.waehrend === 'string' ? fruehere.get(s.waehrend) : undefined;
         if (!ziel) fehler.push(`${swo}: „waehrend" muss null sein oder einen früheren Schritt als „teil/schritt" nennen.`);
@@ -201,7 +208,8 @@ function liesJson(pfad, name, fehler) {
   }
 }
 
-export function pruefe(wurzel = WURZEL) {
+/** `nur`: Dateinamen, auf die sich die Prüfung beschränkt; ohne Angabe alle. */
+export function pruefe(wurzel = WURZEL, nur = null) {
   const fehler = [];
   const warnungen = [];
   const rezepte = [];
@@ -210,7 +218,7 @@ export function pruefe(wurzel = WURZEL) {
   if (dateien.length === 0) fehler.push('Keine Rezeptdateien in rezepte/ gefunden.');
 
   const ids = new Set();
-  for (const datei of dateien) {
+  for (const datei of nur ?? dateien) {
     const rezept = liesJson(join(ordner, datei), datei, fehler);
     if (rezept === undefined) continue;
     pruefeRezept(rezept, datei, fehler, warnungen);
@@ -246,13 +254,54 @@ export function melde({ fehler, warnungen, rezepte }) {
   console.log(`Prüfung: ${rezepte.length} Rezepte, ${fehler.length} Fehler, ${warnungen.length} Warnungen.`);
 }
 
+/** Die Prüfung mit --format7; liefert, ob sie den Lauf scheitern lässt. Nur dann geladen: Der Bau braucht sie nicht. */
+async function format7({ fehler, rezepte }, { streng, zaehlen, auswahl }) {
+  if (fehler.length) {
+    console.log('Format 7: nicht geprüft, erst die Fehler oben beheben.');
+    return false;
+  }
+  const { pruefeFormat7, zaehlung, zeile, istHinweis, UMRECHNUNG } = await import('./format7.mjs');
+  // Fehlt die Datei, meldet das die Regel „umrechnung".
+  const umrechnung = liesJson(join(WURZEL, UMRECHNUNG), UMRECHNUNG, []);
+  const meldungen = pruefeFormat7(rezepte, umrechnung, auswahl);
+  const hinweise = meldungen.filter(istHinweis).length;
+  const zahl = meldungen.length - hinweise;
+  if (zaehlen) for (const z of zaehlung(meldungen)) console.log(z);
+  else for (const m of meldungen) console.error(`${istHinweis(m) ? 'Hinweis' : streng ? 'Fehler' : 'Warnung'}, Format 7: ${zeile(m)}`);
+  console.log(`Format 7: ${rezepte.length} Rezepte, ${zahl} ${streng ? 'Fehler' : 'Warnungen'}, ${hinweise} Hinweise.`);
+  return streng && zahl > 0;
+}
+
+/** Die Dateien hinter --nur (mit oder ohne „.json", durch Komma getrennt), sonst null. */
+function auswahlAus(argumente) {
+  const i = argumente.indexOf('--nur');
+  if (i < 0) return null;
+  const nur = (argumente[i + 1] ?? '').split(',').map((d) => d.trim()).filter(Boolean).map((d) => (d.endsWith('.json') ? d : `${d}.json`));
+  const fehlt = nur.filter((d) => !existsSync(join(WURZEL, 'rezepte', d)));
+  if (!nur.length || nur[0].startsWith('--') || fehlt.length) throw new Error(`--nur braucht Rezeptdateien aus rezepte/, durch Komma getrennt${fehlt.length ? `; nicht gefunden: ${fehlt.join(', ')}` : ''}.`);
+  return nur;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  if (process.argv.includes('--ids')) {
-    const { vergeben, geloest, tabelle } = vergibIds(WURZEL);
+  const an = (schalter) => process.argv.includes(schalter);
+  const nur = auswahlAus(process.argv);
+  if (an('--ids')) {
+    const { vergeben, geloest, tabelle } = vergibIds(WURZEL, nur);
     console.log(`Schritt-IDs: ${vergeben} vergeben, ${tabelle ? `${TABELLE} geschrieben` : `${TABELLE} bleibt unverändert`}.`);
     for (const x of geloest) console.log(`waehrend entfernt: ${x}`);
   }
-  const ergebnis = pruefe();
+  if (an('--kuerzel')) {
+    const { gesetzt, offen } = setzeKuerzel(WURZEL, nur);
+    console.log(`Kürzel: ${gesetzt} eingetragen.`);
+    for (const x of offen) console.log(`Kürzel offen: ${x}`);
+  }
+  if (an('--farben')) {
+    const { gesetzt, unbekannt } = setzeFarben(WURZEL, nur);
+    console.log(`Teilfarben: ${gesetzt} ersetzt.`);
+    for (const x of unbekannt) console.log(`Teilfarbe unbekannt, nicht geändert: ${x}`);
+  }
+  const ergebnis = pruefe(WURZEL, nur);
   melde(ergebnis);
-  process.exitCode = ergebnis.fehler.length ? 1 : 0;
+  const gescheitert = an('--format7') && await format7(ergebnis, { streng: an('--streng'), zaehlen: an('--zaehlen'), auswahl: !!nur });
+  process.exitCode = ergebnis.fehler.length || gescheitert ? 1 : 0;
 }

@@ -4,9 +4,12 @@ const DAUER = 1000;
 let gesperrtBis = 0;
 let gezeigt = null;
 
+/** Eine Sekunde lang sperren, wenn sich ein Knopf ohne Neuzeichnen ändert. */
+export const sperre = () => { gesperrtBis = Date.now() + DAUER; };
+
 /** Bei jedem Zeichnen aufrufen; `kennung` beschreibt, was gerade zum Antippen dasteht. Auch das erste Mal sperrt. */
 export function merkeKennung(kennung) {
-  if (kennung !== gezeigt) gesperrtBis = Date.now() + DAUER;
+  if (kennung !== gezeigt) sperre();
   gezeigt = kennung;
 }
 

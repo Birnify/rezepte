@@ -52,7 +52,7 @@ Die Ansicht beschreibt nur `leiste`: `{ reiter: true, aktionen: [{ text, symbol,
 `kurz, label, aus, extern, ersetzen, symbolRechts`. Höchstens eine `haupt` (rechts, dunkel),
 davor höchstens zwei Nebenaktionen. `ui/unterzone.js` ergänzt Reiter und Kapsel; `messeZone()` misst die Höhe
 nach jedem Zeichnen und schreibt sie als `--zone-h`; `app.css` leitet daraus alle Abstände nach unten ab.
-Der Kochmodus liefert keine `leiste`: Dort stehen Timer und Knöpfe im Fluss der Seite; dieselben Kapseln baut `aktionsReihe()` aus `ui/leisten.js`.
+Der Kochmodus liefert keine `leiste`: Dort stehen Timer und Knöpfe im Fluss der Seite; das Telefon baut sie in `teile/kochtelefon.js`, das Tablet in `teile/kochtafel.js`.
 
 ## Vorlesen
 
@@ -180,6 +180,20 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - Bereitstellen: `teileZurWahl` (`modell/bereit.js`) schlägt vor, was heute dran ist und wofür alles Gebrauchte (`braucht`) da ist.
   Ein begonnenes Kochen des Gerichts geht vor (`kochAuswahl`): seine Teile sind vorgewählt, „Los geht's" führt an die Stelle zurück.
   Die Auswahl ist flüchtig; erst „Los geht's" legt den Kochvorgang für diese Teile an.
+
+## Kochkarte am Telefon
+
+- `teile/kochtelefon.js` baut Kopf, Balken, Restzeit, Karte (`#kochkarte`) und Fuß einmal, mit Mengen als Zeilen **und** als Fließzeile. Was zu sehen ist,
+  entscheidet `app.css` nach `data-stufe` an `.kochmodus`: 1 Wechselblock einzeilig, 2 Kopf in einer Zeile, 3 Fließzeile, 4 Satz 30 px, 5 engere Abstände.
+  Die Reihenfolge steht in `waehleTelefon` (`modell/rangfolge.js`), gemessen wird in `teile/kochanzeige.js`.
+- **„Rest lesen":** Passt auch Stufe 5 nicht, rollt die Karte. Bis ihr Ende im Bild war, trägt `.kochmodus` die Klasse `ungelesen`: Rechts steht
+  „Rest lesen", und Knöpfe mit `data-erst-lesen` sind gesperrt. `modell/gesehen.js` weiß, welche Karte gelesen ist und welche Kartenaktion warten muss;
+  `teile/lesestand.js` setzt es um. In `kochen.js` stehen solche Aktionen in `wennGelesen(…)`. Der Lesestand wird nicht gespeichert.
+- **Niedrige Fenster** (`--niedrig` in `app.css`, gelesen in `ui/lage.js`): gleich Stufe 4; passt es nicht, rollt die ganze Seite (`seitig`).
+- `teile/kochbalken.js`: Gezogen wird nur am Griff, auf allen Geräten; „Schritt n von m" öffnet am Telefon den Ablauf.
+- Knopftexte: `haupt.text`, am Telefon `haupt.kurz`, wo das Modell eine Kurzform nennt. Knöpfe schneiden Text nie ab.
+- **Maßprobe:** Nach Änderungen an Kochkarte, Rezepttexten oder Schriftgrößen `node werkzeug/kartenprobe.mjs --dist <gebaute App>`. Sie zeichnet jeden Schritt
+  aller Rezepte mit der echten Ansicht in sieben Fenstern und nennt die Schritte mit „Rest lesen". Braucht Python mit Playwright und Chrome, läuft nur lokal.
 
 ## Tablet-Modus und Kochmodus
 

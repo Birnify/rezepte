@@ -23,7 +23,7 @@
 //   bekannt       alle Schritte der Teile in der Reihenfolge, mit der zuletzt gekocht wurde; daran erkennt umwandlung.js
 //                 nach einer Rezeptänderung neue und umgestellte Schritte. Fehlt an Vorgängen aus Stufe 2
 //   begonnen, um  Beginn und letzte Handlung (Ansehen zählt nicht)
-import { timerDauer, kurz } from '../helfer.js';
+import { timerDauer, timerKurz, kurz, grossAnfang } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { arbeitVon, faktor } from './rezepte.js';
 import { teilKey, vorgang, vorgangFuer, vorgaengeVon, neueKennung, leererVorgang } from './vorgang.js';
@@ -663,17 +663,23 @@ function nebenAktionen({ s, jetzt }, schritt, timer, rueck) {
   return [];
 }
 
-/** `dunkel` ist nur die Handlung, die weiterführt: nicht beim Ansehen und nicht beim Warten in der Pause. */
+/**
+ * `dunkel` ist nur die Handlung, die weiterführt: nicht beim Ansehen und nicht beim Warten in der Pause. `kurz` steht am
+ * Telefon statt `text`, wo der halbe Bildschirm für den ganzen Text nicht reicht; `eng` nur auf den schmalsten (unter 375 px).
+ */
 function hauptKnopf({ s, teile }, schritt, nummerJetzt, pause, timer) {
   if (s.ansicht) {
     const ziel = s.jetzt === PAUSE ? 'zur Pause' : s.fertig.includes(s.jetzt) ? 'zum Nachsehen' : `zu Schritt ${nummerJetzt}`;
-    return { art: 'wieder', text: `Wieder ${ziel}`, dunkel: false };
+    return { art: 'wieder', text: `Wieder ${ziel}`, kurz: grossAnfang(ziel), dunkel: false };
   }
   if (pause && !pause.bereit) {
     return pause.nurNochWarten ? { art: 'fertig', text: 'Fertig', dunkel: false }
-      : { art: 'schonWeiter', text: 'Jetzt schon weiter', dunkel: false };
+      : { art: 'schonWeiter', text: 'Jetzt schon weiter', eng: 'Schon weiter', dunkel: false };
   }
-  if (timer?.frei && timer.zustand === 'offen') return { art: 'starten', text: `${timer.dauer} starten`, dunkel: true };
+  if (timer?.frei && timer.zustand === 'offen') {
+    const knapp = timerKurz(timer.minuten);
+    return { art: 'starten', text: `${timer.dauer} starten`, ...(knapp !== timer.dauer && { kurz: `${knapp} starten` }), dunkel: true };
+  }
   return schritt && istLetzte(teile, schritt) ? { art: 'fertig', text: 'Fertig', dunkel: true } : { art: 'weiter', text: 'Weiter', dunkel: true };
 }
 
@@ -803,7 +809,8 @@ export function kochBild(r, bausteine, jetzt = Date.now()) {
   const { leisten, kapseln } = timerBild(k, schritt, pause);
   return {
     art: schritt ? 'schritt' : 'pause', aktuell: !s.ansicht, karte, pause,
-    zaehler: nummer ? `Schritt ${nummer} von ${gesamt}` : karte ? `Nachsehen · ${stand}` : stand, nummer, gesamt, erledigt,
+    zaehler: nummer ? `Schritt ${nummer} von ${gesamt}` : karte ? `Nachsehen · ${stand}` : stand,
+    zaehlerKurz: nummer ? `${nummer} von ${gesamt}` : karte ? 'Nachsehen' : `${erledigt} von ${gesamt}`, nummer, gesamt, erledigt,
     haupt, neben, zurueck: zurPause(k) || letzteStelle(s) >= 0, leisten, kapseln,
     rest: restVon(voraus, jetzt), danach: danachBild(k, voraus), folge, ablauf: ablaufBlatt(k, folge),
     von: s.von ?? null, merke: vorgang(s.merke) ? s.merke : null,

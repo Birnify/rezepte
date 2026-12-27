@@ -47,8 +47,7 @@ function reiterKnopf({ id, name, symbol, adresse, marke }, aktiv) {
     + `${reiterSymbol(symbol, an)}<span>${name}</span>${marke?.zahl ? markeHtml(marke) : ''}</a>`;
 }
 
-/** Die Aktionsreihe; `art` 'schritte' macht alle Knöpfe gleich breit und höher. */
-export const aktionsReihe = (aktionen, art = '') => `<div class="aktionen ${art}">${aktionen.map(aktionsKnopf).join('')}</div>`;
+const aktionsReihe = (aktionen) => `<div class="aktionen">${aktionen.map(aktionsKnopf).join('')}</div>`;
 
 /** Aktionsreihe über den Reitern. `reiter` ({ aktiv, orte }) fehlt im Kochablauf. */
 export function untereLeiste({ aktionen = [], reiter }) {

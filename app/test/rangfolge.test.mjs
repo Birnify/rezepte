@@ -1,4 +1,4 @@
-// Was am Tablet weicht, wenn der Platz nicht reicht.
+// Was am Tablet und am Telefon weicht, wenn der Platz nicht reicht.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './umgebung.mjs';
@@ -35,12 +35,21 @@ test('Quer: erst wird der Satz kleiner, dann rückt der Rest zusammen, zuletzt w
   assert.deepEqual(waehleQuer(() => false, [1]), { satz: 40, eng: 1, passt: false }, 'beim Ziehen bleibt die Engstufe');
 });
 
-test('Telefon: erst kleinere Schrift, dann die Zutaten eingeklappt, zuletzt rollen', () => {
+test('Telefon: Wechselblock, Kopf, Fließzeile, Satz 30 px, engere Abstände, zuletzt „Rest lesen"', () => {
   const versucht = [];
-  const knapp = waehleTelefon((w) => { versucht.push(`${w.satz}${w.zu ? 'zu' : ''}`); return false; });
-  assert.deepEqual(versucht, ['34', '30', '34zu', '30zu']);
-  assert.deepEqual(knapp, { satz: 30, zu: true, passt: false });
-  assert.deepEqual(waehleTelefon((w) => w.satz === 30), { satz: 30, zu: false, passt: true });
+  const knapp = waehleTelefon((stufe) => { versucht.push(stufe); return false; });
+  assert.deepEqual(versucht, [0, 1, 2, 3, 4, 5]);
+  assert.deepEqual(knapp, { stufe: 5, passt: false, seite: false });
+  assert.deepEqual(waehleTelefon(() => true), { stufe: 0, passt: true, seite: false });
+  assert.deepEqual(waehleTelefon((stufe) => stufe >= 2), { stufe: 2, passt: true, seite: false });
+});
+
+test('Telefon, niedriges Fenster: gleich die knappen Stufen, sonst rollt die ganze Seite', () => {
+  const versucht = [];
+  const knapp = waehleTelefon((stufe) => { versucht.push(stufe); return false; }, true);
+  assert.deepEqual(versucht, [4, 5]);
+  assert.deepEqual(knapp, { stufe: 5, passt: false, seite: true });
+  assert.deepEqual(waehleTelefon(() => true, true), { stufe: 4, passt: true, seite: false });
 });
 
 test('Balkengriff: kleine Bewegung bleibt beim Schritt, die Enden sind fest', () => {

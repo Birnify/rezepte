@@ -1,30 +1,56 @@
-// Alles am Kochmodus, was das fertige DOM betrifft: Schriftgröße, Fortschrittsbalken.
-import { sicher } from '../../kern/einstieg.js';
-import { fett } from '../../helfer.js';
-import { punkt } from '../../ui/bausteine.js';
-import { waehleRang, waehleQuer, waehleTelefon, schrittAmGriff, ENGSTUFEN } from '../../modell/rangfolge.js';
+// Passt den gezeichneten Kochmodus an den Platz an: messen, was die Rangfolge (modell/rangfolge.js) weichen lässt.
+import { waehleRang, waehleQuer, waehleTelefon, ENGSTUFEN } from '../../modell/rangfolge.js';
+import { istNiedrig } from '../../ui/lage.js';
+import { zeigeLesestand } from './lesestand.js';
 
+/** Kein Wort und keine Menge ragt seitlich hinaus, und alles passt in die Höhe. */
 const passtSatz = (flaeche, satz) => {
   const zuBreit = satz.scrollWidth > satz.clientWidth + 1
     || [...satz.querySelectorAll('strong')].some((s) => s.offsetWidth > satz.clientWidth);
   return !zuBreit && flaeche.scrollHeight <= flaeche.clientHeight + 1;
 };
 
-/** Nach jedem Zeichnen und bei neuer Fenstergröße: Schrift und Ablage an den Platz anpassen. */
+/** „200 g" bleibt beisammen; nur Fettes, das breiter ist als die Karte, darf in sich umbrechen. */
+function brichLangesFett(satz) {
+  for (const s of satz.querySelectorAll('strong')) {
+    s.classList.remove('bricht');
+    s.classList.toggle('bricht', s.offsetWidth > satz.clientWidth);
+  }
+}
+
+/** Beim Ziehen am Balken steht nur der Satz auf der Karte; Kopf und Fuß bleiben, sonst spränge der Griff. */
+function passeVorschauAn(karte, satz) {
+  satz.style.fontSize = '';
+  brichLangesFett(satz);
+  if (!passtSatz(karte, satz)) satz.style.fontSize = '30px';
+}
+
+function passeTelefonAn(koch, satz) {
+  const karte = document.getElementById('kochkarte');
+  if (koch.classList.contains('schrittvorschau')) { passeVorschauAn(karte, satz); return; }
+  // Gemessen wird mit festem Fuß; der Rollstand übersteht das.
+  const rolle = karte.scrollTop;
+  koch.classList.remove('seitig');
+  const wahl = waehleTelefon((stufe) => {
+    koch.dataset.stufe = stufe;
+    brichLangesFett(satz);
+    return passtSatz(karte, satz);
+  }, istNiedrig());
+  koch.classList.toggle('seitig', wahl.seite);
+  if (wahl.seite) koch.style.setProperty('--fest', `${koch.querySelector('.ablaufleisten')?.offsetHeight ?? 0}px`);
+  karte.scrollTop = rolle;
+  zeigeLesestand(koch, karte, wahl);
+}
+
+/** Nach jedem Zeichnen und bei neuer Fenstergröße: Schrift, Kopf und Ablage an den Platz anpassen. */
 export function passeSchriftAn() {
-  const flaeche = document.getElementById('satzflaeche');
   const satz = document.getElementById('satz');
-  if (!flaeche) return;
+  if (!satz) return;
+  const koch = satz.closest('.kochmodus');
+  if (koch) { passeTelefonAn(koch, satz); return; }
+  const flaeche = document.getElementById('satzflaeche');
   flaeche.classList.remove('rollt');
-  const tafel = flaeche.closest('.kochtafel');
-  if (tafel) { passeTafelAn(tafel, flaeche, satz); return; }
-  const zutaten = document.getElementById('satzzutaten');
-  const wahl = waehleTelefon((w) => {
-    satz.style.fontSize = `${w.satz}px`;
-    zutaten?.classList.toggle('zu', w.zu);
-    return passtSatz(flaeche, satz);
-  });
-  if (!wahl.passt) flaeche.classList.add('rollt');
+  passeTafelAn(flaeche.closest('.kochtafel'), flaeche, satz);
 }
 window.addEventListener('resize', passeSchriftAn);
 
@@ -89,77 +115,4 @@ function legeBlatt(tafel, ablage) {
   blatt.style.top = oben != null ? `${oben}px` : quer ? `${rand.top + 12}px` : 'auto';
   blatt.style.left = `${rand.left}px`;
   blatt.style.width = `${rand.width}px`;
-}
-
-/** Balken, Zähler, Foto, Name und Satz auf den Schritt `ziel` stellen, ohne neu zu zeichnen. */
-function zeigeSchritt(balken, folge, ziel, text) {
-  // Hinweis, Wechselblock, Timerknopf, Restzeit und Ablage gehören zum alten Schritt.
-  balken.parentElement.classList.add('schrittvorschau');
-  balken.closest('.kochtafel')?.classList.add('schrittvorschau');
-  balken.firstElementChild.style.width = `${((ziel + 1) / folge.length) * 100}%`;
-  document.getElementById('kochzahl').textContent = `Schritt ${ziel + 1} von ${folge.length}`;
-  const name = document.getElementById('kochname');
-  const { b } = folge[ziel];
-  if (name.textContent !== b.name) name.parentElement.previousElementSibling.outerHTML = punkt(b, 56);
-  name.textContent = b.name;
-  document.getElementById('satz').innerHTML = fett(text(folge[ziel]));
-  passeSchriftAn();
-}
-
-/** Halbe Trefferzone des Griffs am Tablet (56 px). */
-const GRIFFZONE = 28;
-
-/**
- * Fortschrittsbalken ziehen: zeigt beim Ziehen den Schritt unter dem Finger, beim Loslassen wird er angesehen.
- * Am Tablet zählt nur Ziehen am Griff, damit ein Wischer mit dem Tuch nichts verstellt.
- * Bricht das System die Berührung ab, bleibt man stehen (`beiAbbruch` zeichnet die Seite wieder her).
- * `folge`: die Schritte in der Reihenfolge des Balkens; `text(eintrag)` liefert den Satz mit umgerechneten Mengen.
- */
-export function balkenZiehen(folge, { aktuell, text, beiSprung, beiAbbruch }) {
-  const balken = document.getElementById('fortschritt');
-  if (!balken) return;
-  const n = folge.length;
-  const nurGriff = !!balken.closest('.kochtafel');
-  const begrenzt = (i) => Math.min(n - 1, Math.max(0, i));
-  let ziel = null;
-  let start = 0;
-  const zeige = (e) => {
-    const r = balken.getBoundingClientRect();
-    const neu = nurGriff ? schrittAmGriff(aktuell(), (e.clientX - start) / r.width, n)
-      : begrenzt(Math.floor(((e.clientX - r.left) / r.width) * n));
-    if (nurGriff && neu === ziel) return;
-    ziel = neu;
-    zeigeSchritt(balken, folge, ziel, text);
-  };
-  const springe = () => {
-    if (ziel == null) return;
-    const i = ziel;
-    ziel = null;
-    balken.classList.remove('zieht');
-    if (nurGriff && i === aktuell()) beiAbbruch(); else sicher(() => beiSprung(i));
-  };
-  balken.addEventListener('pointerdown', (e) => {
-    if (nurGriff) {
-      const r = balken.getBoundingClientRect();
-      if (Math.abs(e.clientX - (r.left + (r.width * (aktuell() + 1)) / n)) > GRIFFZONE) return;
-      start = e.clientX;
-      ziel = aktuell();
-    }
-    balken.setPointerCapture(e.pointerId);
-    balken.classList.add('zieht');
-    if (!nurGriff) zeige(e);
-  });
-  balken.addEventListener('pointermove', (e) => { if (ziel != null) zeige(e); });
-  balken.addEventListener('pointerup', springe);
-  balken.addEventListener('pointercancel', () => {
-    if (ziel == null) return;
-    ziel = null;
-    beiAbbruch();
-  });
-  balken.addEventListener('keydown', (e) => {
-    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (!d) return;
-    ziel = begrenzt(aktuell() + d);
-    springe();
-  });
 }
