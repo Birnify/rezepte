@@ -1,9 +1,9 @@
 // Erzeugt dist/ aus app/, bilder/, rezepte/ und daten/. Ohne Pakete.
 // Aufruf: node werkzeug/bauen.mjs   (Basis-URL über SEITE_URL änderbar)
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { WURZEL, pruefe, melde } from './pruefen.mjs';
-import { schreibe as schreibeSwListe } from './sw-liste.mjs';
+import { schreibeFassung } from './fassung.mjs';
 
 const SEITE_URL = (process.env.SEITE_URL || 'https://birnify.github.io/rezepte/').replace(/\/*$/, '/');
 
@@ -88,9 +88,6 @@ if (ergebnis.fehler.length) {
   process.exit(1);
 }
 
-// Vor dem Kopieren: Dateiliste und Stand des Service Workers.
-schreibeSwListe();
-
 const dist = join(WURZEL, 'dist');
 // maxRetries: OneDrive sperrt frisch geschriebene Dateien manchmal kurz.
 rmSync(dist, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
@@ -114,4 +111,11 @@ for (const r of aktive) {
   writeFileSync(join(dist, 'r', r.id, 'index.html'), rezeptSeite(r));
 }
 
-console.log(`Gebaut: dist/ mit ${aktive.length} Rezepten (Basis ${SEITE_URL}).`);
+// Die 404-Seite erscheint unter beliebigen Adressen und braucht den Ort der App.
+const seite404 = join(dist, '404.html');
+writeFileSync(seite404, readFileSync(seite404, 'utf8').replace(/<base href="[^"]*">/, `<base href="${html(new URL(SEITE_URL).pathname)}">`));
+
+// Zuletzt: Die Kennung rechnet mit den fertigen Dateien.
+const fassung = schreibeFassung(dist);
+
+console.log(`Gebaut: dist/ mit ${aktive.length} Rezepten (Basis ${SEITE_URL}), Fassung ${fassung}.`);

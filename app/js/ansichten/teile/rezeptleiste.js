@@ -3,6 +3,7 @@ import { gerichte, heute, tagKurz, tagKnapp } from '../../helfer.js';
 import { adresse } from '../../adressen.js';
 import { planListe, inDenPlan, einplanStand, zuSchnell } from '../../modell/plan.js';
 import { hinweis } from '../../ui/hinweis.js';
+import { bitteUmDauerspeicher } from '../../dienste/dauerspeicher.js';
 import { teileLink } from '../../dienste/teilen.js';
 import { oeffneTermin, blattAktionen } from './terminblatt.js';
 
@@ -39,6 +40,7 @@ export const rezeptAktionen = (r, b) => ({
   },
   einplanen: () => {
     inDenPlan(r.id);
+    bitteUmDauerspeicher();
     abgelegtUm = Date.now();
     hinweis(`Im Plan · ${gerichte(planListe().length)}`, { knopf: 'Zum Plan', href: adresse.plan(), dauer: 5000 });
     return true;

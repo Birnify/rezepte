@@ -7,6 +7,7 @@ import { vorbereitungsTage } from '../../modell/tagesplan.js';
 import { STANDARD_ZEIT } from '../../modell/stand.js';
 import { tagKnopf, hakenZeile, bogen } from '../../ui/bausteine.js';
 import { vergissRollstand } from '../../ui/rollstand.js';
+import { bitteUmDauerspeicher } from '../../dienste/dauerspeicher.js';
 import { hinweis } from '../../ui/hinweis.js';
 import { entfernen } from './entfernen.js';
 
@@ -64,6 +65,7 @@ export const blattAktionen = ({ herausnehmen = herausnehmenHier } = {}) => ({
     const blatt = offenesBlatt();
     if (!blatt.an.size) { hinweis('Nichts ausgewählt.'); return false; }
     setzeTermin([...blatt.an], blatt.datum, blatt.zeit || STANDARD_ZEIT);
+    bitteUmDauerspeicher();
     schliesseBlatt();
     return true;
   },

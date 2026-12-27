@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Diese Seite gibt es nicht</title>
+<!-- Diese Seite erscheint unter jeder unbekannten Adresse; werkzeug/bauen.mjs setzt hier den Ort der App ein. -->
+<base href="/rezepte/">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="icons/symbol-180.png">
+<style>
+/* Wie .stoerung in index.html */
+html { background: #FAFAF7; }
+body { margin: 0 auto; max-width: 480px; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: env(safe-area-inset-top) 12px max(22px, calc(env(safe-area-inset-bottom) + 6px)); display: flex; flex-direction: column; color: #111111; font: 400 17px/1.4 -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; }
+main { flex: 1; padding: 16px 16px 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+h1, p { margin: 0; text-wrap: balance; }
+h1 { margin-top: 8px; font-size: 28px; font-weight: 600; line-height: 1.2; }
+img { width: 88px; height: 88px; border-radius: 20px; }
+a { min-height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; background: #111111; color: #FFFFFF; font-weight: 600; text-decoration: none; }
+a:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+<img src="icons/symbol-180.png" alt="">
+<h1>Diese Seite gibt es nicht</h1>
+<p>Der Link ist alt oder unvollständig. Die Rezepte sind alle in der App.</p>
+</main>
+<a href="./">Zur Rezept-App</a>
+</body>
+</html>

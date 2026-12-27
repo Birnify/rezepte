@@ -1,4 +1,5 @@
 // Alles am Kochmodus, was das Gerät und das fertige DOM betrifft: Bildschirm wach, Schriftgröße, Fortschrittsbalken.
+import { sicher } from '../../kern/einstieg.js';
 import { fett } from '../../helfer.js';
 import { punkt } from '../../ui/bausteine.js';
 import { waehleRang, waehleQuer, waehleTelefon, schrittAmGriff, ENGSTUFEN } from '../../modell/rangfolge.js';
@@ -154,7 +155,7 @@ export function balkenZiehen(folge, { aktuell, text, beiSprung, beiAbbruch }) {
     const i = ziel;
     ziel = null;
     balken.classList.remove('zieht');
-    if (nurGriff && i === aktuell()) beiAbbruch(); else beiSprung(i);
+    if (nurGriff && i === aktuell()) beiAbbruch(); else sicher(() => beiSprung(i));
   };
   balken.addEventListener('pointerdown', (e) => {
     if (nurGriff) {

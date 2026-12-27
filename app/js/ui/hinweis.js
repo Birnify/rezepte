@@ -1,5 +1,7 @@
 // Die kurze Meldung unten.
 import { neuZeichnen } from '../kern/buehne.js';
+import { sicher, lesung } from '../kern/einstieg.js';
+import { Veraltet } from '../kern/zustand.js';
 
 let uhr;
 
@@ -12,7 +14,7 @@ export function hinweis(text, { knopf, href, tun, dauer = 3000 } = {}) {
     const k = document.createElement(href ? 'a' : 'button');
     if (href) k.href = href; else k.type = 'button';
     k.textContent = knopf;
-    k.addEventListener('click', () => { el.hidden = true; tun?.(); });
+    k.addEventListener('click', () => { el.hidden = true; sicher(() => tun?.()); });
     el.append(k);
   }
   el.hidden = false;
@@ -20,9 +22,19 @@ export function hinweis(text, { knopf, href, tun, dauer = 3000 } = {}) {
   uhr = setTimeout(() => { el.hidden = true; }, dauer);
 }
 
-/** Meldung mit „Rückgängig": `zuruecknehmen` stellt den alten Stand her, danach wird neu gezeichnet. */
-export const mitRueckgaengig = (text, zuruecknehmen) => hinweis(text, {
-  knopf: 'Rückgängig',
-  dauer: 5000,
-  tun: () => { zuruecknehmen(); neuZeichnen(); }
-});
+/**
+ * Meldung mit „Rückgängig": `zuruecknehmen` stellt den alten Stand her, danach wird neu gezeichnet. Hat inzwischen ein
+ * anderes Fenster etwas geändert, passt das Gemerkte nicht mehr zum Stand: Dann wird nichts zurückgenommen.
+ */
+export function mitRueckgaengig(text, zuruecknehmen) {
+  const war = lesung();
+  hinweis(text, {
+    knopf: 'Rückgängig',
+    dauer: 5000,
+    tun: () => {
+      if (lesung() !== war) throw new Veraltet('„Rückgängig" gehört zu einem älteren Stand.');
+      zuruecknehmen();
+      neuZeichnen();
+    }
+  });
+}

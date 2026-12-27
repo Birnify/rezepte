@@ -1,142 +1,141 @@
-// Netz zuerst, ohne Netz aus dem Zwischenspeicher.
+// Speicher zuerst. Eine Fassung sind HTML, JS, CSS und daten.json zusammen; jede hat ihren eigenen Speicher. Die Seite und
+// alle ihre Dateien kommen immer aus dem Speicher der Fassung, zu der dieser Service Worker gehört: Alt und neu mischen
+// sich nie. Eine neue Fassung wird im Hintergrund ganz geladen und wartet, bis die App sie übernimmt (js/dienste/fassung.js).
+// Bilder: je Anfrage Netz zuerst mit Zeitgrenze, eigener Speicher über alle Fassungen.
 //
-// Hülle (HTML, JS, CSS): Woher eine Seite ihre Dateien nimmt, wird EINMAL bei der Navigation entschieden und gilt dann
-// für alle Dateien dieser Seite. So mischt die Zeitgrenze nie alte und neue Fassung. Ihr Speicher wird nur beim
-// Installieren gefüllt, alle Dateien in einem Zug; er enthält deshalb immer genau eine Fassung.
-// Daten und Bilder: je Anfrage Netz zuerst mit Zeitgrenze, eigener Speicher.
-const HUELLE = 'rezepte-huelle-v16';
+// Kennung und Dateiliste trägt nur dist/sw.js; werkzeug/bauen.mjs setzt sie ein. Aus app/ gestartet, hält dieser
+// Service Worker keine Dateien der App: Beim Entwickeln kommt alles frisch vom Server.
+// FASSUNG:anfang
+const KENNUNG = null;
+const DATEIEN = [];
+// FASSUNG:ende
+const FASSUNG = `rezepte-fassung-${KENNUNG}`;
 const INHALT = 'rezepte-inhalt';
 const GEDULD = 3000;
-// DATEIEN:anfang (erzeugt von werkzeug/sw-liste.mjs, nicht von Hand ändern)
-const STAND = '4af3533a0aea';
-const DATEIEN = [
-  './',
-  'index.html',
-  'app.css',
-  'app.js',
-  'manifest.webmanifest',
-  'js/adressen.js',
-  'js/ansichten/baustein.js',
-  'js/ansichten/bereit.js',
-  'js/ansichten/einkauf.js',
-  'js/ansichten/gericht.js',
-  'js/ansichten/kochen.js',
-  'js/ansichten/plan.js',
-  'js/ansichten/rezept.js',
-  'js/ansichten/teile/entfernen.js',
-  'js/ansichten/teile/erledigt.js',
-  'js/ansichten/teile/kochablage.js',
-  'js/ansichten/teile/kochanzeige.js',
-  'js/ansichten/teile/kochblatt.js',
-  'js/ansichten/teile/kochtafel.js',
-  'js/ansichten/teile/kochteile.js',
-  'js/ansichten/teile/kochtelefon.js',
-  'js/ansichten/teile/rezeptleiste.js',
-  'js/ansichten/teile/schliessen.js',
-  'js/ansichten/teile/tagblatt.js',
-  'js/ansichten/teile/terminblatt.js',
-  'js/ansichten/teile/timer.js',
-  'js/ansichten/teile/tippsperre.js',
-  'js/ansichten/teile/weiterkochen.js',
-  'js/ansichten/uebersicht.js',
-  'js/dienste/bring.js',
-  'js/dienste/einkaufsdienste.js',
-  'js/dienste/picnic.js',
-  'js/dienste/teilen.js',
-  'js/dienste/ton.js',
-  'js/helfer.js',
-  'js/kern/blatt.js',
-  'js/kern/buehne.js',
-  'js/kern/router.js',
-  'js/kern/zustand.js',
-  'js/modell/abschluss.js',
-  'js/modell/bereit.js',
-  'js/modell/einkauf.js',
-  'js/modell/einkaufsauftrag.js',
-  'js/modell/kochen.js',
-  'js/modell/kochfolge.js',
-  'js/modell/plan.js',
-  'js/modell/rangfolge.js',
-  'js/modell/rezepte.js',
-  'js/modell/schrittzutaten.js',
-  'js/modell/stand.js',
-  'js/modell/tagesplan.js',
-  'js/modell/timer.js',
-  'js/routen.js',
-  'js/ui/bausteine.js',
-  'js/ui/hinweis.js',
-  'js/ui/icons.js',
-  'js/ui/karussell.js',
-  'js/ui/lage.js',
-  'js/ui/leisten.js',
-  'js/ui/rollstand.js',
-  'js/ui/timerkapsel.js',
-  'js/ui/unterzone.js',
-  'js/ui/wischen.js',
-  'icons/symbol-180.png',
-  'icons/symbol-512.png'
-];
-// DATEIEN:ende
 
-self.addEventListener('install', (e) => {
-  const frisch = (d) => new Request(d, { cache: 'reload' });
-  e.waitUntil(Promise.all([
-    caches.open(HUELLE).then((c) => c.addAll(DATEIEN.map(frisch))),
-    // Damit die App schon nach dem ersten Besuch ohne Netz läuft.
-    caches.open(INHALT).then((c) => c.add(frisch('daten.json')))
-  ]).then(() => self.skipWaiting()));
-});
+const hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
+  .map((b) => b.toString(16).padStart(2, '0')).join('');
+const alsBytes = (text) => new TextEncoder().encode(text);
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys()
-    .then((namen) => Promise.all(namen
-      .filter((n) => n.startsWith('rezepte-') && n !== HUELLE && n !== INHALT)
-      .map((n) => caches.delete(n))))
-    .then(() => self.clients.claim()));
-});
-
-const nachGeduld = (wert) => new Promise((fertig) => setTimeout(fertig, GEDULD, wert));
-const vomNetz = (anfrage) => fetch(anfrage.url, { cache: 'no-cache' });
-const ausHuelle = (anfrage) => caches.open(HUELLE).then((c) => c.match(anfrage, { ignoreSearch: true }));
-
-// Je Seite (Client) 'netz' oder 'speicher'; für Unbekannte gilt die letzte Entscheidung.
-const quellen = new Map();
-let letzteQuelle = 'netz';
-function merke(client, quelle) {
-  letzteQuelle = quelle;
-  if (!client) return;
-  quellen.set(client, quelle);
-  if (quellen.size > 20) quellen.delete(quellen.keys().next().value);
+/** Dieselbe Rechnung wie `kennung` in werkzeug/fassung.mjs; `dateien`: [Name, Bytes, Antwort]. */
+async function kennungVon(dateien) {
+  const zeilen = await Promise.all(dateien.map(async ([name, bytes]) => {
+    if (name !== 'daten.json') return `${name}:${await hex(bytes)}`;
+    const { stand, ...inhalt } = JSON.parse(new TextDecoder().decode(bytes));
+    return `${name}:${await hex(alsBytes(JSON.stringify(inhalt)))}`;
+  }));
+  return (await hex(alsBytes(zeilen.join('\n')))).slice(0, 12);
 }
 
-/** Die Seite selbst: Antwortet das Netz rechtzeitig, kommt alles von dort, sonst alles aus dem Speicher. */
-async function seite(ereignis) {
-  const alt = await ausHuelle(ereignis.request);
-  const netz = vomNetz(ereignis.request);
-  const antwort = alt ? await Promise.race([netz.catch(() => null), nachGeduld(null)]) : await netz;
-  merke(ereignis.resultingClientId, antwort ? 'netz' : 'speicher');
-  return antwort || alt;
+const vollstaendig = async () => (await (await caches.open(FASSUNG)).keys()).length === DATEIEN.length;
+
+/**
+ * Antwort für die Seite. „no-cache": Sonst nähme der Browser nach einem Wechsel Dateien der alten Fassung aus seinem
+ * eigenen Gedächtnis.
+ */
+const alsAntwort = (bytes, antwort) => new Response(bytes, {
+  headers: { 'Content-Type': antwort.headers.get('Content-Type') || '', 'Cache-Control': 'no-cache' }
+});
+
+let fuellung = null; // läuft gerade ein Nachfüllen? Alle warten auf dasselbe
+let ablage = null; // sein letzter Abschnitt: Die geprüften Dateien werden abgelegt
+
+/** Den Speicher dieser Fassung füllen, wenn etwas fehlt; nie zwei Läufe nebeneinander. */
+const fuelle = () => (fuellung ||= ladeAlles().finally(() => { fuellung = null; ablage = null; }));
+
+/** Alles laden, prüfen, dann erst ablegen. Fehlt etwas oder gehört es zu einer anderen Fassung, bleibt der Speicher, wie er ist. */
+async function ladeAlles() {
+  if (await vollstaendig()) return;
+  const dateien = await Promise.all(DATEIEN.map(async (name) => {
+    const antwort = await fetch(new Request(name, { cache: 'reload' }));
+    if (!antwort.ok) throw new Error(`${name}: ${antwort.status}`);
+    // Gleich ganz lesen: Halb gelesene Antworten halten ihre Verbindung fest, und die übrigen Dateien kämen nie an.
+    const bytes = await antwort.arrayBuffer();
+    return [name, bytes, alsAntwort(bytes, antwort)];
+  }));
+  if (await kennungVon(dateien) !== KENNUNG) throw new Error('Die Dateien gehören nicht zu dieser Fassung.');
+  ablage = legeAb(dateien);
+  await ablage;
 }
 
-/** Eine Datei der Hülle folgt der Entscheidung ihrer Seite, ohne eigene Zeitgrenze. */
-async function teil(ereignis) {
-  const anfrage = ereignis.request;
-  if ((quellen.get(ereignis.clientId) ?? letzteQuelle) === 'speicher') return (await ausHuelle(anfrage)) || vomNetz(anfrage);
+async function legeAb(dateien) {
+  const speicher = await caches.open(FASSUNG);
+  const warLeer = !(await speicher.keys()).length;
   try {
-    return await vomNetz(anfrage);
+    await Promise.all(dateien.map(([name, , antwort]) => speicher.put(name, antwort)));
   } catch (fehler) {
-    // Die Verbindung ist mitten im Laden weg: lieber die gespeicherte Datei als eine leere Seite.
-    const alt = await ausHuelle(anfrage);
-    if (alt) return alt;
+    // Kein Platz: nichts Halbes hinterlassen; was schon vorher da war, bleibt.
+    if (warLeer) await caches.delete(FASSUNG);
     throw fehler;
   }
 }
 
-/** Daten und Bilder: ohne Netz, oder wenn es zu lange dauert, der Speicher; die späte Antwort füllt ihn trotzdem. */
-function inhalt(ereignis, frisch) {
+// Ohne skipWaiting: Die neue Fassung wartet auf die Nachricht der App.
+self.addEventListener('install', (e) => { if (KENNUNG) e.waitUntil(fuelle()); });
+self.addEventListener('message', (e) => { if (e.data === 'uebernehmen') self.skipWaiting(); });
+
+/** Alte Speicher weg, auch die der Zeit vor „Speicher zuerst"; lädt schon die nächste Fassung, räumt diese später auf. */
+async function raeumeAuf() {
+  await (await caches.open(INHALT)).delete('daten.json');
+  if (self.registration.installing || self.registration.waiting) return;
+  const alte = (await caches.keys()).filter((n) => n.startsWith('rezepte-') && n !== FASSUNG && n !== INHALT);
+  await Promise.all(alte.map((n) => caches.delete(n)));
+}
+self.addEventListener('activate', (e) => { e.waitUntil(raeumeAuf().then(() => self.clients.claim())); });
+
+/** Nur, wenn der Speicher fehlt. Eine Fehlerantwort des Servers gilt als keine Antwort. */
+async function vomNetz(name) {
+  const antwort = await fetch(name, { cache: 'no-cache' });
+  if (!antwort.ok) throw new Error(`${name}: ${antwort.status}`);
+  return alsAntwort(await antwort.arrayBuffer(), antwort);
+}
+
+const ausSpeicher = async (name) => (await caches.open(FASSUNG)).match(name);
+const istLeer = async () => !(await (await caches.open(FASSUNG)).keys()).length;
+
+/**
+ * Eine Datei der Seite. Fehlt nur sie, kann die Seite selbst aus dem Speicher stammen: Dann kommt sie nur über das geprüfte
+ * Nachfüllen, denn der Server kann schon weiter sein. Ist der Speicher leer, stammt auch die Seite aus dem Netz.
+ */
+async function teil(name) {
+  const da = await ausSpeicher(name);
+  if (da) return da;
+  if (await istLeer()) return vomNetz(name);
+  await fuelle();
+  return (await ausSpeicher(name)) || Promise.reject(new Error(`${name}: fehlt`));
+}
+
+/**
+ * Hat das System den Speicher angetastet, kommt die ganze Seite aus dem Netz, nie halb und halb. Der Rest im Speicher
+ * verschwindet erst, wenn sie da ist: Ohne Netz ist er alles, was es gibt, und in sich einheitlich.
+ */
+async function seite(ereignis) {
+  if (await vollstaendig()) return ausSpeicher('index.html');
+  ereignis.waitUntil(fuelle().catch(() => {}));
+  let netz;
+  try {
+    netz = await vomNetz('index.html');
+  } catch (fehler) {
+    const rest = await ausSpeicher('index.html');
+    if (rest) return rest;
+    throw fehler;
+  }
+  // Zwischen dieser Prüfung und dem Löschen darf nichts warten, sonst träfe es frisch Abgelegtes.
+  if (!(await vollstaendig()) && !ablage) {
+    await caches.delete(FASSUNG);
+    return netz;
+  }
+  await ablage?.catch(() => {});
+  return (await istLeer()) ? netz : ausSpeicher('index.html');
+}
+
+const nachGeduld = (wert) => new Promise((fertig) => setTimeout(fertig, GEDULD, wert));
+
+/** Bilder: ohne Netz, oder wenn es zu lange dauert, der Speicher; die späte Antwort füllt ihn trotzdem. */
+function bild(ereignis) {
   const anfrage = ereignis.request;
   const speicher = caches.open(INHALT);
-  const netz = (frisch ? vomNetz(anfrage) : fetch(anfrage)).then(async (antwort) => {
+  const netz = fetch(anfrage).then(async (antwort) => {
     if (antwort.ok) await (await speicher).put(anfrage, antwort.clone()).catch(() => {});
     return antwort;
   });
@@ -151,8 +150,7 @@ self.addEventListener('fetch', (e) => {
   const anfrage = e.request;
   const url = new URL(anfrage.url);
   if (anfrage.method !== 'GET' || url.origin !== self.location.origin) return;
-  const pfad = url.pathname.slice(new URL(self.registration.scope).pathname.length);
-  if (pfad === 'daten.json') e.respondWith(inhalt(e, true));
-  else if (pfad.startsWith('bilder/')) e.respondWith(inhalt(e, false));
-  else if (DATEIEN.includes(pfad || './')) e.respondWith(anfrage.mode === 'navigate' ? seite(e) : teil(e));
+  const pfad = url.pathname.slice(new URL(self.registration.scope).pathname.length) || 'index.html';
+  if (pfad.startsWith('bilder/')) e.respondWith(bild(e));
+  else if (DATEIEN.includes(pfad)) e.respondWith(anfrage.mode === 'navigate' ? seite(e) : teil(pfad));
 });

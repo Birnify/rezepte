@@ -5,14 +5,15 @@ Statische Web-App aus ES-Modulen, ohne Framework und ohne Pakete. `app.js` enth�
 ## Schichten
 
 ```
-app.js          Daten laden, Routen, untere Zone und Timer an den Kern hängen, Service Worker
+index.html      Seite und Startskript (wacht über den Start, Fehlerseiten)
+app.js          Fassung wechseln, Daten laden, Routen, untere Zone, Timer und Stand an den Kern hängen
 js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
-js/kern/        zustand (Speicher), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, einkauf, plan, tagesplan, einkaufsauftrag, kochen, kochfolge, bereit, abschluss, timer
+js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
+js/modell/      stand, rezepte, einkauf, plan, tagesplan, einkaufsauftrag, kochen, kochfolge, bereit, abschluss, timer, fassung
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
-js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton
+js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, fassung, dauerspeicher
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
 test/           node --test app/test/
 ```
@@ -59,17 +60,42 @@ Der Kochmodus liefert keine `leiste`: Dort stehen Timer und Knöpfe im Fluss der
   Zurück-Wischen schließt; `data-aktion="blattZu"` gilt überall.
 - Die Bühne merkt je Eintrag die Rollposition, `ui/rollstand.js` die Wischpositionen innerhalb einer Seite.
 
-## Service Worker
+## Gespeicherter Stand
 
-Hülle (HTML, JS, CSS): Ob Netz oder Speicher, wird einmal bei der Navigation entschieden (3 Sekunden) und gilt für alle
-Dateien dieser Seite; so mischen sich keine Fassungen. Den Hüllen-Speicher füllt nur die Installation, in einem Zug.
-Die Dateiliste und `STAND` (Prüfsumme) schreibt `node werkzeug/sw-liste.mjs`; `bauen.mjs` ruft es auf, ein Test prüft
-die Liste. Den Namen `rezepte-huelle-vN` bei Änderungen an `app/` hochzählen. Daten und Bilder: je Anfrage Netz zuerst.
+`kern/zustand.js` ist die einzige Stelle, die `localStorage` anfasst (Ausnahme: „Stand zurücksetzen" im Startskript von `index.html`),
+und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die laufende Nummer `nr`; beide stehen nicht in `z`.
+
+- **Zwei Fenster:** Hat ein anderes Fenster gespeichert, wirft `speichern()` `Veraltet`, bevor etwas geschrieben ist, und die ganze
+  Handlung bricht ab. Gefangen wird das nur in `kern/einstieg.js`: Jeder Weg von außen läuft durch `sicher()` (Aktionen, Eingaben,
+  Wischen, Balken, „Rückgängig", Timer-Takt). Dort wird neu gelesen, neu gezeichnet und gemeldet. **Ein neuer Einstieg**
+  (`addEventListener`, `setTimeout`, `setInterval`), der etwas ändern kann, braucht `sicher()`. `betreten`/`verlassen` wiederholt die Bühne still.
+  Wer sich etwas für später merkt (auch einen Stapel), vergleicht `lesung()`. `schaueNach()` liest bei `storage`, `visibilitychange` und `pageshow` neu.
+- **Format-Sperre:** Steht im Speicher ein höheres `format` als `FORM.format`, schreibt der Code nichts und zeigt „Die App wurde aktualisiert". Der Timer-Takt hält dann an.
+- **Kaputter Stand:** Passt die Form nicht (`FORM.gueltig`), wird der Text unter `rezepte.zustand.defekt` (`.defekt.2` …) aufgehoben, und die App startet leer.
+  Fehlt dafür der Platz, sagt `beschaedigt()` das (`'verloren'`), und die Meldung behauptet nichts anderes.
+- **Dauerhaft:** Nach dem Einplanen bittet `dienste/dauerspeicher.js` den Browser einmal je Start um dauerhaften Speicher.
+
+## Fassung und Service Worker
+
+Eine Fassung sind HTML, JS, CSS und `daten.json` zusammen. `werkzeug/bauen.mjs` schreibt ihre Kennung (Hash über alle Dateien, ohne
+`stand` in `daten.json`) und die Dateiliste nach `dist/sw.js` (`werkzeug/fassung.mjs`); `app/sw.js` trägt beides nicht. Nach Änderungen
+an `app/` ist nichts nachzuziehen.
+
+- **Speicher zuerst:** Jede Fassung hat einen eigenen Speicher; Seite und Dateien kommen immer daraus. Der Service Worker lädt eine neue
+  ganz, rechnet die Kennung nach und verwirft sie, wenn etwas fehlt oder nicht zusammengehört. Bilder: je Anfrage Netz zuerst.
+  Fehlt etwas im Speicher, kommt die ganze Seite aus dem Netz; ohne Netz gilt der Rest, und Fehlendes kommt nur über das geprüfte Nachfüllen.
+- **Wechseln:** Die neue Fassung wartet. `dienste/fassung.js` fragt nach und übernimmt, `sollWechseln` (`modell/fassung.js`) entscheidet:
+  beim Start, beim Fortsetzen nach über 30 Minuten auf einer Reiterseite ohne Blatt, nie beim Kochen oder mit Timer.
+- **Startskript** in `index.html` (`appStart`): zeigt die Fehlerseiten, wenn der Start scheitert oder 10 s nichts vorangeht. Es braucht
+  weder Module noch Service Worker. Vorher versucht es
+  einmal je Sitzung selbst, eine neue Fassung zu übernehmen (Merker in `sessionStorage`). „Neu laden" holt dort zuerst eine neue Fassung, damit eine kaputte sich ersetzen lässt.
+- **Entwickeln:** `python app/test/server.py` liefert `app/` ohne Bau aus; der Service Worker hält dann keine Dateien der App fest.
+- Mit angeschlossenen Entwicklerwerkzeugen (auch Playwright) kann Chrome die Übernahme beim Start aufhalten; den Wechsel ohne sie prüfen.
 
 ## Rezepte
 
 **Neue Ansicht:** `js/ansichten/name.js`, Eintrag in `routen` (`js/routen.js`: `[ansicht, werte, berichtigt?]` oder
-`null`), Adresse in `js/adressen.js`, flüchtigen Zustand in `verlassen` zurücksetzen; dann `sw-liste.mjs`.
+`null`), Adresse in `js/adressen.js`, flüchtigen Zustand in `verlassen` zurücksetzen.
 
 **Neuer Reiter:** neue Ansicht (mit `bereich`), in `js/routen.js` Route und Eintrag in `bereiche`
 (`{ id, name, symbol, adresse: adresse.seite('name'), zuruecksetzen, marke? }`), Symbol in `js/ui/icons.js`.
@@ -82,7 +108,7 @@ Meldung mit Rückgängig: `mitRueckgaengig(text, zuruecknehmen)` aus `ui/hinweis
 `dienste/einkaufsdienste.js`, Symbol in `ui/icons.js`. Aktionsreihe und Blatt entstehen daraus.
 
 **Neues Feld im Zustand:** Grundwert in `LEER` (`modell/stand.js`); alte Stände bekommen ihn selbst. Ändert sich die
-Bedeutung eines alten Felds, einen Schritt an `FORM.schritte` anhängen und in `test/zustand.test.mjs` prüfen.
+Bedeutung eines alten Felds, einen Schritt an `FORM.schritte` anhängen, `FORM.format` hochzählen und in `test/zustand.test.mjs` prüfen.
 Lesen und Ändern als Funktionen im passenden Modell.
 
 **Neues Symbol:** Pfad unter einem Namen in `ui/icons.js` (`REITER` oder `AKTIONEN`, nie in beiden); sonst nur den Namen nennen.

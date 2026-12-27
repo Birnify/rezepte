@@ -1,17 +1,35 @@
-// Start: Daten laden, Kern mit Routen, unterer Zone und Timern verbinden.
+// Start: Daten laden, Kern mit Routen, unterer Zone, Timern und dem gespeicherten Stand verbinden.
+// `appStart` ist das Startskript in index.html: Es wacht über den Start und zeigt die Fehlerseiten.
 import { daten } from './js/modell/rezepte.js';
+import { neuLesen, gesperrt, beschaedigt } from './js/modell/stand.js';
 import { richteRoutenEin } from './js/kern/router.js';
-import { verteileEreignisse, starteBuehne, nachDemZeichnen, takten } from './js/kern/buehne.js';
+import { richteEinstiegEin, schaueNach } from './js/kern/einstieg.js';
+import { verteileEreignisse, starteBuehne, nachDemZeichnen, neuZeichnen, takten } from './js/kern/buehne.js';
+import { wechsleBeimStart, beobachteFassung } from './js/dienste/fassung.js';
 import { ersetzeFehlendesFoto } from './js/ui/bausteine.js';
+import { hinweis } from './js/ui/hinweis.js';
 import { unterzone } from './js/ui/unterzone.js';
 import { takt, zeichneKapseln } from './js/ansichten/teile/timer.js';
 import { weiterkochen } from './js/ansichten/teile/weiterkochen.js';
 import { tabelle } from './js/routen.js';
 
+const { appStart } = globalThis;
+appStart.meldeAn();
+
 richteRoutenEin(tabelle);
+richteEinstiegEin({
+  neuLesen,
+  zeichne: neuZeichnen,
+  melde: () => hinweis('In einem anderen Fenster wurde etwas geändert. Bitte noch einmal tippen.', { dauer: 6000 }),
+  sperre: () => appStart.zeige('sperre')
+});
 verteileEreignisse();
 nachDemZeichnen(unterzone(weiterkochen));
 nachDemZeichnen(zeichneKapseln);
+nachDemZeichnen(() => {
+  const wie = beschaedigt();
+  if (wie) hinweis(`Der gespeicherte Stand war beschädigt${wie === 'aufgehoben' ? ' und wurde beiseitegelegt' : ''}.`, { dauer: 10000 });
+});
 // Fehlende Fotos ersetzen
 document.addEventListener('error', ersetzeFehlendesFoto, true);
 
@@ -22,22 +40,30 @@ async function ladeDaten() {
   Object.assign(daten, { stand: d.stand, rezepte: d.rezepte || [], vorrat: d.vorrat || [] });
 }
 
-async function start() {
+function beobachteStand() {
+  window.addEventListener('storage', schaueNach);
+  window.addEventListener('pageshow', schaueNach);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') schaueNach(); });
+}
+
+async function starte() {
+  await wechsleBeimStart();
+  if (gesperrt()) { appStart.zeige('sperre'); return; }
   try {
     await ladeDaten();
-  } catch {
-    document.getElementById('ansicht').innerHTML =
-      '<p class="leer">Die Rezepte ließen sich nicht laden. Bitte Verbindung prüfen und neu öffnen.</p>';
+  } catch (fehler) {
+    console.error(fehler);
+    appStart.gescheitert(true);
     return;
   }
   starteBuehne();
   takt(takten);
+  beobachteStand(); // vor der Fassung: Ob ein Timer läuft, sagt der frische Stand
+  beobachteFassung();
+  appStart.fertig();
 }
 
-if ('serviceWorker' in navigator) {
-  // Übernimmt eine neue Fassung die Seite, einmal neu laden, damit nichts Altes weiterläuft.
-  const hatte = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hatte) location.reload(); }, { once: true });
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-}
-start();
+starte().catch((fehler) => {
+  console.error(fehler);
+  appStart.gescheitert(false);
+});

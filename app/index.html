@@ -13,6 +13,201 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/symbol-180.png">
 <link rel="icon" href="icons/symbol-180.png">
+<style>
+/* Fehlerseiten: stehen hier, weil sie auch ohne app.css gebraucht werden. 404.html trägt dieselben Maße. */
+.stoerung { position: fixed; inset: 0; z-index: 100; overflow: auto; box-sizing: border-box; padding: env(safe-area-inset-top) max(12px, calc(50% - 228px)) max(22px, calc(env(safe-area-inset-bottom) + 6px)); display: flex; flex-direction: column; background: #FAFAF7; color: #111111; font: 400 17px/1.4 -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; }
+.stoerung div { flex: 1 0 auto; padding: 16px 16px 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.stoerung.start div { padding: 74px 16px 0; } /* gleiche Höhe über dem höheren Fuß */
+.stoerung h1, .stoerung p { margin: 0; text-wrap: balance; }
+.stoerung h1 { margin-top: 8px; font-size: 28px; font-weight: 600; line-height: 1.2; outline: 0; }
+.stoerung img { width: 88px; height: 88px; border-radius: 20px; }
+.stoerung footer { display: flex; flex-direction: column; gap: 10px; }
+.stoerung footer p { padding: 0 8px; font-size: 14px; line-height: 1.35; text-align: center; text-wrap: wrap; color: #5C5C5C; }
+.stoerung button { min-height: 52px; border: 0; border-radius: 26px; background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(17,17,17,.22); color: #111111; font: inherit; cursor: pointer; }
+.stoerung button.haupt { min-height: 64px; border-radius: 32px; background: #111111; box-shadow: none; color: #FFFFFF; font-weight: 600; }
+</style>
+<script>
+// Startwache: läuft vor allem anderen und braucht weder Module noch Service Worker. Startet die App nicht, zeigt sie eine
+// Fehlerseite; „Lädt …" ohne Ende gibt es nicht. app.js meldet sich über `appStart`.
+(function () {
+  var SCHLUESSEL = 'rezepte.zustand'; // wie in js/modell/stand.js
+  var MERKER = 'rezepte.startversuch';
+  var FRIST = 10; // Sekunden ohne Fortschritt
+  var SEITEN = {
+    start: { titel: 'Die App ist nicht gestartet', text: 'Meist hilft neu laden. Dein Plan bleibt dabei erhalten.', knopf: 'Neu laden', zuruecksetzen: true },
+    erstbesuch: { titel: 'Keine Verbindung', text: 'Beim ersten Öffnen braucht die App einmal Internet. Danach geht sie auch ohne.', knopf: 'Erneut versuchen' },
+    sperre: { titel: 'Die App wurde aktualisiert', text: 'Nach dem Neuladen geht es genau hier weiter, auch mitten im Kochen.', knopf: 'Neu laden' }
+  };
+  var dienst = navigator.serviceWorker;
+  var gesteuert = !!(dienst && dienst.controller);
+  var gestartet = false;
+  var angemeldet = false;
+  var versucht = false; // läuft gerade der eigene Versuch, eine neue Fassung zu übernehmen?
+  var ruhe = 0;
+  var gezeigt = null; // { art, el }
+
+  function hatStand() {
+    try { return localStorage.getItem(SCHLUESSEL) != null; } catch (e) { return false; }
+  }
+
+  /** Beiseitelegen, nicht löschen; früher Beiseitegelegtes bleibt. Misslingt die Kopie, bleibt alles, wie es ist. */
+  function setzeZurueck() {
+    try {
+      var text = localStorage.getItem(SCHLUESSEL);
+      if (text != null) {
+        var platz = SCHLUESSEL + '.defekt';
+        for (var n = 2; localStorage.getItem(platz) != null; n++) platz = SCHLUESSEL + '.defekt.' + n;
+        localStorage.setItem(platz, text);
+        localStorage.removeItem(SCHLUESSEL);
+      }
+    } catch (e) { /* Speicher gesperrt oder voll */ }
+    ladeNeu();
+  }
+
+  /**
+   * Nach einer neuen Fassung fragen und sie übernehmen. Danach löst der Browser `controllerchange` aus. Gibt es keine
+   * oder dauert es zu lange, kommt `ohne`, höchstens einmal.
+   */
+  function uebernimmNeue(ohne) {
+    var vorbei = false;
+    function aus() { if (!vorbei) { vorbei = true; ohne(); } }
+    setTimeout(aus, 8000);
+    dienst.getRegistration().then(function (stelle) {
+      return stelle.update().catch(function () {}).then(function () {
+        var neu = stelle.waiting || stelle.installing;
+        if (!neu) return aus();
+        function schaue() {
+          // Kam die App inzwischen doch noch, entscheidet sie selbst über den Wechsel.
+          if (neu.state === 'installed') { if (!gestartet) neu.postMessage('uebernehmen'); }
+          else if (neu.state === 'redundant') aus();
+        }
+        neu.addEventListener('statechange', schaue);
+        schaue();
+      });
+    }).catch(aus);
+  }
+
+  /** Vor dem Neuladen eine neue Fassung holen und übernehmen: Liegt der Fehler in der gespeicherten, hülfe Neuladen allein nie. */
+  function ladeNeu() {
+    var weg = false;
+    function los() { if (!weg) { weg = true; location.reload(); } }
+    var knoepfe = gezeigt.el.querySelectorAll('button');
+    for (var i = 0; i < knoepfe.length; i++) knoepfe[i].disabled = true;
+    knoepfe[knoepfe.length - 1].textContent = 'Lädt …';
+    if (!gesteuert) return los();
+    dienst.addEventListener('controllerchange', los);
+    uebernimmNeue(los);
+  }
+
+  /** Einmal je Sitzung darf sich der Start selbst helfen. Ohne Merker nie, sonst lüde die Seite endlos neu. */
+  function darfVersuchen() {
+    if (!gesteuert) return false;
+    try {
+      if (sessionStorage.getItem(MERKER)) return false;
+      sessionStorage.setItem(MERKER, '1');
+      return sessionStorage.getItem(MERKER) === '1';
+    } catch (e) { return false; }
+  }
+
+  function element(name, text, eltern) {
+    var el = document.createElement(name);
+    if (text) el.textContent = text;
+    eltern.appendChild(el);
+    return el;
+  }
+
+  function zeige(art) {
+    if (!document.body) { document.addEventListener('DOMContentLoaded', function () { if (!gestartet) zeige(art); }); return; }
+    if (gezeigt) { if (gezeigt.art === art) return; gezeigt.el.remove(); }
+    var s = SEITEN[art];
+    var el = document.createElement('section');
+    el.className = 'stoerung ' + art;
+    var mitte = element('div', '', el);
+    var symbol = element('img', '', mitte);
+    symbol.alt = '';
+    symbol.onerror = function () { symbol.remove(); };
+    symbol.src = 'icons/symbol-180.png';
+    var titel = element('h1', s.titel, mitte);
+    titel.tabIndex = -1;
+    element('p', s.text, mitte);
+    var fuss = element('footer', '', el);
+    if (s.zuruecksetzen) {
+      element('p', 'Zurücksetzen startet mit leerem Plan. Der alte Stand wird beiseitegelegt, nicht gelöscht.', fuss);
+      element('button', 'Stand zurücksetzen', fuss).onclick = setzeZurueck;
+    }
+    var haupt = element('button', s.knopf, fuss);
+    haupt.className = 'haupt';
+    haupt.onclick = ladeNeu;
+    gezeigt = { art: art, el: el };
+    verdecke(true);
+    document.body.appendChild(el);
+    titel.focus();
+  }
+
+  /** Was unter der Fehlerseite liegt, ist nicht zu bedienen und wird nicht vorgelesen. */
+  function verdecke(an) {
+    for (var i = 0; i < document.body.children.length; i++) document.body.children[i].inert = an;
+  }
+
+  /**
+   * ladefehler: Es fehlt eine Datei (oder sie kommt nicht), nicht: Der Code ist gescheitert.
+   * Bevor die Fehlerseite erscheint, einmal von selbst tun, was ihr Knopf „Neu laden" täte: Beim Übergang von der Zeit vor
+   * „Speicher zuerst" kann der Browser alte und neue Dateien mischen, und die heile Fassung wartet schon. Übernimmt sie,
+   * lädt `controllerchange` unten die Seite neu; bis dahin steht „Lädt …".
+   */
+  function gescheitert(ladefehler) {
+    if (gestartet || versucht || (gezeigt && gezeigt.art === 'sperre')) return;
+    if (!gezeigt && darfVersuchen()) {
+      versucht = true;
+      uebernimmNeue(function () { versucht = false; gescheitert(ladefehler); });
+      return;
+    }
+    zeige(ladefehler && !gesteuert && !hatStand() ? 'erstbesuch' : 'start');
+  }
+
+  var wache = setInterval(function () {
+    // Verdeckt oder eingefroren vergeht keine Zeit; deshalb Takte zählen, nicht die Uhr.
+    if (document.hidden) return;
+    ruhe += 1;
+    if (ruhe >= FRIST) gescheitert(true);
+  }, 1000);
+  try {
+    new PerformanceObserver(function () { ruhe = 0; }).observe({ type: 'resource', buffered: true });
+  } catch (e) { /* ohne ihn zählt die Zeit seit Beginn */ }
+
+  window.addEventListener('error', function (e) {
+    var el = e.target;
+    if (el === window) gescheitert(false);
+    else if (el && (el.tagName === 'SCRIPT' || (el.tagName === 'LINK' && el.rel === 'stylesheet'))) gescheitert(true);
+  }, true);
+
+  // Übernimmt eine neue Fassung mitten im Start (von hier ausgelöst oder aus einem anderen Fenster), von vorn beginnen:
+  // Sonst kämen die ersten Dateien aus der alten, die letzten aus der neuen.
+  if (gesteuert) dienst.addEventListener('controllerchange', function () { if (!gestartet) location.reload(); });
+
+  window.appStart = {
+    meldeAn: function () { angemeldet = true; },
+    /**
+     * app.js ist gelaufen. Kennt es diese Wache nicht, stammt es aus der Zeit vor „Speicher zuerst": Ist dort noch ein
+     * Fenster offen, reicht der Browser dessen Dateien weiter. Die alte App läuft dann einfach, bis alle Fenster zu sind.
+     * Auch nach einem Modulfehler meldet der Browser „geladen"; der ist dann schon vermerkt.
+     */
+    geladen: function () { if (!angemeldet && !gezeigt && !versucht) this.fertig(); },
+    zeige: zeige,
+    gescheitert: gescheitert,
+    /** Die App steht. Kam sie doch noch, verschwindet die Fehlerseite wieder. */
+    fertig: function () {
+      gestartet = true;
+      try { sessionStorage.removeItem(MERKER); } catch (e) { /* dann eben kein weiterer Versuch */ }
+      clearInterval(wache);
+      if (!gezeigt || gezeigt.art === 'sperre') return;
+      gezeigt.el.remove();
+      gezeigt = null;
+      verdecke(false);
+    }
+  };
+})();
+</script>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -23,6 +218,6 @@
 </div>
 <div id="blatt"></div>
 <div id="hinweis" class="hinweis" role="status" hidden></div>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js" onload="appStart.geladen()"></script>
 </body>
 </html>

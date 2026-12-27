@@ -1,6 +1,7 @@
 // Zeichnet Ansicht und Blatt und verteilt Ereignisse auf Aktionen, Wahlen und Eingaben.
 import { finde, erfasse, berichtige, ersetze, zurueck } from './router.js';
-import { schliesseBlatt, verwerfeBlatt, verlaufGeaendert, schliesseMitEscape } from './blatt.js';
+import { sicher, loeseAuf } from './einstieg.js';
+import { offenesBlatt, schliesseBlatt, verwerfeBlatt, verlaufGeaendert, schliesseMitEscape } from './blatt.js';
 
 const el = (id) => document.getElementById(id);
 const globaleAktionen = new Map();
@@ -40,6 +41,12 @@ function rollziel(ort, gewechselt) {
   if (!gewechselt) return window.scrollY;
   if (gezeigt) rollstaende.set(gezeigt.i, { hash: gezeigt.hash, y: window.scrollY });
   if (ort.neu) rollstaende.delete(ort.i);
+  // Nach einem Neuladen, das die App selbst ausgelöst hat (`merkeRolle`).
+  if (!gezeigt && history.state?.rolle != null) {
+    const { rolle, ...stand } = history.state;
+    history.replaceState(stand, '');
+    return rolle;
+  }
   const alt = rollstaende.get(ort.i);
   return alt?.hash === ort.hash ? alt.y : 0;
 }
@@ -60,7 +67,7 @@ function fuehreFokus(fokus, gewechselt) {
   blattDa = !!dialog;
 }
 
-function zeichne() {
+function male() {
   const [neu, werte, statt] = finde(location.hash);
   if (statt) berichtige(statt);
   const ort = erfasse();
@@ -86,6 +93,23 @@ function zeichne() {
   fuehreFokus(fokus, gewechselt);
 }
 
+/** Auch Betreten und Verlassen speichern: War ein anderes Fenster schneller, dasselbe noch einmal mit dem neuen Stand. */
+function zeichne() {
+  const vorher = [gezeigt, ansicht];
+  try {
+    male();
+  } catch (fehler) {
+    [gezeigt, ansicht] = vorher;
+    if (loeseAuf(fehler)) male();
+  }
+}
+
+/** Steht eine Seite mit Reitern da, und liegt ein Blatt darüber? */
+export const seitenlage = () => ({ reiter: !!bild?.leiste?.reiter, blatt: !!offenesBlatt() });
+
+/** Vor einem Neuladen, das die App selbst auslöst: Danach steht die Seite an derselben Stelle. */
+export const merkeRolle = () => history.replaceState({ ...history.state, rolle: window.scrollY }, '');
+
 /** Nach Änderungen außerhalb einer Ansichts-Aktion (Wischen, Rückgängig). */
 export const neuZeichnen = () => window.dispatchEvent(new Event('neuzeichnen'));
 
@@ -99,12 +123,12 @@ registriereAktion('herkunft', (ziel, ereignis) => {
   zurueck(ziel.getAttribute('href'));
 });
 
-async function ausfuehren(ziel, ereignis) {
+const ausfuehren = (ziel, ereignis) => sicher(async () => {
   const name = ziel.dataset.aktion;
   if (!el('blatt').contains(ziel)) ausloeser = { aktion: name, key: ziel.dataset.key };
   const tun = globaleAktionen.get(name) || ansicht.aktionen?.[name] || bild.aktionen?.[name];
   if (tun && (await tun(ziel, ereignis)) === true) zeichne();
-}
+});
 
 function beiKlick(ereignis) {
   const tausch = ereignis.target.closest('a[data-ersetzen]');
@@ -125,8 +149,8 @@ function beiAenderung(ereignis) {
 
 export function verteileEreignisse() {
   document.addEventListener('click', beiKlick);
-  document.addEventListener('change', beiAenderung);
-  document.addEventListener('input', (e) => ansicht.eingaben?.[e.target.dataset.eingabe]?.(e.target));
+  document.addEventListener('change', (e) => sicher(() => beiAenderung(e)));
+  document.addEventListener('input', (e) => sicher(() => ansicht.eingaben?.[e.target.dataset.eingabe]?.(e.target)));
   window.addEventListener('keydown', schliesseMitEscape);
 }
 
@@ -134,7 +158,7 @@ export function verteileEreignisse() {
 export function starteBuehne() {
   // Den Rollstand verwaltet die Bühne selbst.
   history.scrollRestoration = 'manual';
-  window.addEventListener('popstate', () => { if (verlaufGeaendert()) zeichne(); });
+  window.addEventListener('popstate', () => sicher(() => { if (verlaufGeaendert()) zeichne(); }));
   verlaufGeaendert(); // neu geladen, während ein Blatt offen war
   window.addEventListener('hashchange', zeichne);
   window.addEventListener('neuzeichnen', zeichne);

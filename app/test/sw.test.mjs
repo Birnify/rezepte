@@ -1,57 +1,266 @@
-// Service Worker: Dateiliste und die Entscheidung „Netz oder Speicher" je Seitenladen.
+// Service Worker „Speicher zuerst" und die Kennung der Fassung. Geprüft wird app/sw.js mit eingesetzter Fassung, wie im Bau.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { huellenDateien, listeInSw } from '../../werkzeug/sw-liste.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { fassungsDateien, kennung, swMitFassung } from '../../werkzeug/fassung.mjs';
 
-test('die Liste in sw.js entspricht dem Dateibaum (sonst: node werkzeug/sw-liste.mjs)', () => {
-  assert.deepEqual(listeInSw(), huellenDateien());
+const APP = fileURLToPath(new URL('../', import.meta.url));
+const QUELLE = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+const ORT = 'https://x/r/';
+
+/** Eine kleine App: Name → Inhalt. */
+const app = (mehr) => ({
+  'index.html': '<p>eins', 'app.js': 'eins()', 'daten.json': '{"stand":"früh","rezepte":[{"id":"a"}]}', ...mehr
+});
+const kennungVon = (dateien) => kennung(Object.entries(dateien));
+
+/** Browser-Attrappe: `server` liefert die Dateien, `speicher` überlebt den Wechsel der Fassung. */
+function umgebung(server) {
+  const speicher = new Map();
+  // gedaechtnis: was der Browser selbst noch weiß und ohne `cache`-Angabe liefert; halt: Versprechen, auf das eine Datei wartet
+  const netz = { an: true, status: {}, anfragen: 0, gedaechtnis: {}, halt: {} };
+  const name = (a) => new URL(typeof a === 'string' ? a : a.url, ORT).pathname.slice(3);
+  const caches = {
+    open: async (n) => {
+      if (!speicher.has(n)) speicher.set(n, new Map());
+      const fach = speicher.get(n);
+      return {
+        match: async (a) => fach.get(name(a))?.clone(),
+        put: async (a, antwort) => { fach.set(name(a), antwort); },
+        delete: async (a) => fach.delete(name(a)),
+        keys: async () => [...fach.keys()]
+      };
+    },
+    keys: async () => [...speicher.keys()],
+    delete: async (n) => speicher.delete(n)
+  };
+  const holen = async (a, { cache = a.cache } = {}) => {
+    netz.anfragen++;
+    if (!netz.an) throw new Error('offline');
+    const n = name(a);
+    await netz.halt[n];
+    if (!cache && n in netz.gedaechtnis) return new Response(netz.gedaechtnis[n]);
+    if (netz.status[n]) return new Response('Störung', { status: netz.status[n] });
+    return n in server ? new Response(server[n]) : new Response('fehlt', { status: 404 });
+  };
+  /** Einen Service Worker für `dateien` starten; `quelle` für den unveränderten aus app/. */
+  const starte = (dateien, quelle = swMitFassung(QUELLE, kennungVon(dateien), Object.keys(dateien))) => {
+    const horcher = {};
+    const w = { uebersprungen: false };
+    const self = {
+      addEventListener: (n, f) => { horcher[n] = f; },
+      location: { origin: 'https://x' },
+      registration: { scope: ORT },
+      clients: { claim: async () => {} },
+      skipWaiting: () => { w.uebersprungen = true; }
+    };
+    class Anfrage { constructor(a, { cache } = {}) { this.url = new URL(a, ORT).href; this.cache = cache; } }
+    new Function('self', 'caches', 'fetch', 'Request', 'setTimeout', quelle)(
+      self, caches, holen, Anfrage, (tun, _, wert) => setTimeout(tun, 5, wert) // die Zeitgrenze im Zeitraffer
+    );
+    const loese = async (art, mehr) => {
+      const versprechen = [];
+      horcher[art]({ waitUntil: (p) => versprechen.push(p), ...mehr });
+      await Promise.all(versprechen);
+    };
+    return Object.assign(w, {
+      installiere: () => loese('install'),
+      aktiviere: () => loese('activate'),
+      nachricht: (data) => horcher.message({ data }),
+      hole: async (pfad) => {
+        let p;
+        const im = [];
+        horcher.fetch({
+          request: { method: 'GET', url: ORT + pfad, mode: pfad.split('?')[0] ? 'cors' : 'navigate' },
+          respondWith: (x) => { p = x; }, waitUntil: (x) => im.push(x)
+        });
+        const antwort = p && await p;
+        await Promise.all(im);
+        w.kopf = antwort?.headers.get('Cache-Control');
+        return antwort && antwort.text();
+      }
+    });
+  };
+  return { speicher, netz, starte };
+}
+const fassungen = (u) => [...u.speicher.keys()].filter((n) => n.startsWith('rezepte-fassung-') && u.speicher.get(n).size);
+
+test('Kennung: eine reine Rezeptänderung ändert sie, ein neuer `stand` nicht', () => {
+  const alt = kennungVon(app());
+  assert.equal(kennungVon(app({ 'daten.json': '{"stand":"spät","rezepte":[{"id":"a"}]}' })), alt);
+  assert.notEqual(kennungVon(app({ 'daten.json': '{"stand":"früh","rezepte":[{"id":"b"}]}' })), alt);
+  assert.notEqual(kennungVon(app({ 'app.js': 'zwei()' })), alt);
 });
 
-const horcher = {};
-const lager = new Map(); // Adresse → gespeicherte Antwort
-let netz; // (adresse) → Promise
-let geschrieben = 0;
-const antwort = (t) => ({ ok: true, t, clone() { return this; } });
-const fach = { match: async (a) => lager.get(a.url), put: async () => { geschrieben++; } };
-new Function('self', 'caches', 'fetch', 'setTimeout', readFileSync(new URL('../sw.js', import.meta.url), 'utf8'))(
-  { addEventListener: (n, f) => { horcher[n] = f; }, location: { origin: 'https://x' }, registration: { scope: 'https://x/r/' } },
-  { open: async () => fach },
-  (a) => netz(a),
-  (tun, _, wert) => setTimeout(tun, 5, wert) // die Zeitgrenze im Zeitraffer
-);
-
-const hole = (pfad, mehr) => {
-  let p;
-  horcher.fetch({ request: { method: 'GET', url: `https://x/r/${pfad}`, mode: pfad ? 'cors' : 'navigate' }, respondWith: (x) => { p = x; }, waitUntil() {}, ...mehr });
-  return p;
-};
-for (const pfad of ['', 'app.js']) lager.set(`https://x/r/${pfad}`, antwort('alt'));
-const spaet = () => new Promise((fertig) => setTimeout(fertig, 30, antwort('neu')));
-const offline = async () => { throw new Error('offline'); };
-
-test('Netz antwortet rechtzeitig: alles aus dem Netz, auch wenn eine Datei lange braucht', async () => {
-  netz = async () => antwort('neu');
-  assert.equal((await hole('', { resultingClientId: 's1' })).t, 'neu');
-  netz = spaet;
-  assert.equal((await hole('app.js', { clientId: 's1' })).t, 'neu', 'keine Zeitgrenze für Teile');
-  assert.equal(geschrieben, 0, 'die Hülle wird nur beim Installieren gefüllt');
+test('die Quelle trägt weder Kennung noch Dateiliste; der Bau setzt beide ein', () => {
+  assert.match(QUELLE, /const KENNUNG = null;\r?\nconst DATEIEN = \[\];/);
+  const gebaut = swMitFassung(QUELLE, 'abc123', ['index.html', 'js/a.js']);
+  assert.match(gebaut, /const KENNUNG = 'abc123';/);
+  assert.match(gebaut, /"js\/a\.js"/);
+  assert.doesNotMatch(gebaut, /KENNUNG = null/);
 });
 
-test('Netz zu langsam: alles aus dem Speicher, auch wenn das Netz danach schnell ist', async () => {
-  netz = spaet;
-  assert.equal((await hole('', { resultingClientId: 's2' })).t, 'alt');
-  netz = async () => antwort('neu');
-  assert.equal((await hole('app.js', { clientId: 's2' })).t, 'alt');
-  assert.equal((await hole('app.js', { clientId: 's1' })).t, 'neu', 'die andere Seite bleibt beim Netz');
-  assert.equal(geschrieben, 0);
+test('zur Fassung gehört jedes Modul der App', () => {
+  // app/ hat keine daten.json; sonst fehlt nichts und nichts Fremdes ist dabei.
+  const namen = fassungsDateien(APP);
+  assert.deepEqual(namen.filter((n) => !existsSync(APP + n)), ['daten.json']);
+  for (const n of ['index.html', 'app.css', 'app.js', 'js/kern/zustand.js', 'js/ansichten/teile/timer.js', 'icons/symbol-180.png']) assert.ok(namen.includes(n), n);
+  assert.ok(!namen.some((n) => n.startsWith('test/') || n === 'sw.js'));
 });
 
-test('ohne Netz aus dem Speicher; bei neuem Laden wird neu entschieden', async () => {
-  netz = offline;
-  assert.equal((await hole('', { resultingClientId: 's3' })).t, 'alt');
-  assert.equal((await hole('app.js', { clientId: 's3' })).t, 'alt');
-  netz = async () => antwort('neu');
-  assert.equal((await hole('', { resultingClientId: 's4' })).t, 'neu');
-  assert.equal((await hole('app.js', { clientId: 's4' })).t, 'neu');
+test('nach dem Laden kommt alles aus dem Speicher, auch wenn das Netz Neueres hätte, stört oder fehlt', async () => {
+  const server = app();
+  const u = umgebung(server);
+  const w = u.starte(app());
+  await w.installiere();
+  await w.aktiviere();
+  Object.assign(server, app({ 'index.html': '<p>zwei', 'app.js': 'zwei()' }));
+  u.netz.anfragen = 0;
+  for (const lage of [() => {}, () => { u.netz.status = { 'index.html': 503, 'app.js': 503 }; }, () => { u.netz.an = false; }]) {
+    lage();
+    assert.equal(await w.hole(''), '<p>eins');
+    assert.equal(await w.hole('?quelle=x'), '<p>eins');
+    assert.equal(await w.hole('app.js'), 'eins()');
+    assert.match(await w.hole('daten.json'), /"id":"a"/);
+  }
+  assert.equal(u.netz.anfragen, 0);
+});
+
+test('eine neue Fassung wartet; bis zur Übernahme bleibt die alte ganz, danach ist nur die neue da', async () => {
+  const server = app();
+  const u = umgebung(server);
+  const alt = u.starte(app());
+  await alt.installiere();
+  const zwei = app({ 'app.js': 'zwei()', 'daten.json': '{"stand":"x","rezepte":[{"id":"b"}]}' });
+  Object.assign(server, zwei);
+  const neu = u.starte(zwei);
+  await neu.installiere();
+  assert.equal(neu.uebersprungen, false, 'kein skipWaiting von selbst');
+  assert.equal(fassungen(u).length, 2);
+  assert.equal(await alt.hole('app.js'), 'eins()');
+  assert.match(await alt.hole('daten.json'), /"id":"a"/);
+  neu.nachricht('irgendwas');
+  assert.equal(neu.uebersprungen, false);
+  neu.nachricht('uebernehmen');
+  assert.equal(neu.uebersprungen, true);
+  await neu.aktiviere();
+  assert.deepEqual(fassungen(u), [`rezepte-fassung-${kennungVon(zwei)}`]);
+  assert.equal(await neu.hole('app.js'), 'zwei()');
+  assert.match(await neu.hole('daten.json'), /"id":"b"/);
+});
+
+test('eine unvollständige oder gemischte Fassung wird verworfen, die alte bleibt', async () => {
+  const server = app();
+  const u = umgebung(server);
+  await u.starte(app()).installiere();
+  const zwei = app({ 'app.js': 'zwei()', 'index.html': '<p>zwei' });
+  // Der Server liefert erst eine der beiden neuen Dateien.
+  server['app.js'] = zwei['app.js'];
+  await assert.rejects(u.starte(zwei).installiere(), /gehören nicht/);
+  server['index.html'] = zwei['index.html'];
+  u.netz.status = { 'app.js': 503 };
+  await assert.rejects(u.starte(zwei).installiere(), /503/);
+  assert.deepEqual(fassungen(u), [`rezepte-fassung-${kennungVon(app())}`]);
+  u.netz.status = {};
+  await u.starte(zwei).installiere();
+  assert.equal(fassungen(u).length, 2);
+});
+
+test('fehlt etwas im Speicher, kommt die ganze Seite aus dem Netz und füllt ihn wieder; Fehlerantworten nie', async () => {
+  const u = umgebung(app());
+  const w = u.starte(app());
+  await w.installiere();
+  const fach = () => u.speicher.get(`rezepte-fassung-${kennungVon(app())}`);
+  fach().delete('app.js');
+  assert.equal(await w.hole(''), '<p>eins');
+  assert.equal(fach().size, 3);
+  fach().delete('app.js');
+  u.netz.status = { 'app.js': 503 };
+  await assert.rejects(w.hole('app.js'), /503/);
+});
+
+test('geladen wird am Gedächtnis des Browsers vorbei', async () => {
+  const zwei = app({ 'app.js': 'zwei()' });
+  const u = umgebung(zwei);
+  u.netz.gedaechtnis = app();
+  const w = u.starte(zwei);
+  await w.installiere();
+  assert.equal(await w.hole('app.js'), 'zwei()');
+});
+
+/** Eine installierte Fassung, der eine Datei abhandenkam. */
+async function angetastet(fehlt = 'app.js') {
+  const server = app();
+  const u = umgebung(server);
+  const w = u.starte(app());
+  await w.installiere();
+  const fach = () => u.speicher.get(`rezepte-fassung-${kennungVon(app())}`);
+  fach().delete(fehlt);
+  return { server, u, w, fach };
+}
+
+test('unvollständig und offline: Der Rest bleibt und antwortet; mit Netz ist danach wieder alles da', async () => {
+  const { u, w, fach } = await angetastet();
+  u.netz.an = false;
+  for (let i = 0; i < 2; i++) {
+    assert.equal(await w.hole(''), '<p>eins');
+    assert.match(await w.hole('daten.json'), /"id":"a"/);
+    await assert.rejects(w.hole('app.js'), /offline/);
+    assert.equal(fach().size, 2);
+  }
+  u.netz.an = true;
+  assert.equal(await w.hole('app.js'), 'eins()');
+  assert.equal(fach().size, 3);
+});
+
+test('unvollständig, und der Server ist schon weiter: ganz alt oder ganz neu, nie gemischt', async () => {
+  const { server, u, w, fach } = await angetastet();
+  const zwei = app({ 'index.html': '<p>zwei', 'app.js': 'zwei()', 'daten.json': '{"stand":"x","rezepte":[{"id":"b"}]}' });
+  Object.assign(server, zwei);
+  u.netz.status = { 'index.html': 503 };
+  assert.equal(await w.hole(''), '<p>eins');
+  u.netz.status = {}; // Netz wieder da, während die alte Seite ihre Teile holt
+  await assert.rejects(w.hole('app.js'), /gehören nicht/);
+  assert.equal(fach().size, 2);
+  for (const [name, inhalt] of [['', '<p>zwei'], ['app.js', 'zwei()'], ['daten.json', zwei['daten.json']]]) {
+    assert.equal(await w.hole(name), inhalt);
+    assert.equal(w.kopf, 'no-cache', 'der Browser merkt sich auch Durchgereichtes nicht selbst');
+  }
+});
+
+test('eine Navigation während des Nachfüllens stört es nicht und lädt nichts doppelt', async () => {
+  const { u, w, fach } = await angetastet();
+  let weiter;
+  u.netz.halt = { 'daten.json': new Promise((fertig) => { weiter = fertig; }) };
+  u.netz.anfragen = 0;
+  const seiten = [w.hole(''), w.hole('')];
+  await new Promise((fertig) => { setTimeout(fertig, 20); });
+  weiter();
+  assert.deepEqual(await Promise.all(seiten), ['<p>eins', '<p>eins']);
+  assert.equal(fach().size, 3);
+  assert.equal(u.netz.anfragen, 5, 'einmal alles, dazu je Navigation die Seite');
+});
+
+test('Übergang: Die Speicher der Zeit vor „Speicher zuerst" verschwinden erst bei der Übernahme, die Bilder bleiben', async () => {
+  const u = umgebung(app());
+  u.speicher.set('rezepte-huelle-v16', new Map([['app.js', new Response('uralt')]]));
+  u.speicher.set('rezepte-inhalt', new Map([['daten.json', new Response('{}')], ['bilder/a.jpg', new Response('foto')]]));
+  const w = u.starte(app());
+  await w.installiere();
+  assert.ok(u.speicher.has('rezepte-huelle-v16'));
+  await w.aktiviere();
+  assert.ok(!u.speicher.has('rezepte-huelle-v16'));
+  assert.deepEqual([...u.speicher.get('rezepte-inhalt').keys()], ['bilder/a.jpg']);
+  u.netz.an = false;
+  assert.equal(await w.hole('bilder/a.jpg'), 'foto');
+});
+
+test('aus app/ gestartet hält der Service Worker nichts fest', async () => {
+  const u = umgebung(app());
+  const w = u.starte(app(), QUELLE);
+  await w.installiere();
+  assert.equal(await w.hole(''), undefined, 'die Seite geht am Service Worker vorbei');
+  assert.equal(await w.hole('app.js'), undefined);
+  assert.deepEqual(fassungen(u), []);
 });

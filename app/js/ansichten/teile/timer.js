@@ -1,8 +1,10 @@
 // Verbindet die Timer (Modell) mit Ton, Kapseln und dem Sprung zum Schritt.
 import { registriereAktion, neuZeichnen } from '../../kern/buehne.js';
+import { sicher } from '../../kern/einstieg.js';
 import { gehe, ersetze } from '../../kern/router.js';
 import { adresse, lies, istKochablauf } from '../../adressen.js';
 import { rezept, baustein } from '../../modell/rezepte.js';
+import { gesperrt } from '../../modell/stand.js';
 import * as timer from '../../modell/timer.js';
 import { zeigeTimer } from '../../modell/kochfolge.js';
 import { ton, tonFreigeben } from '../../dienste/ton.js';
@@ -41,15 +43,17 @@ export function zeichneKapseln() {
 export const beiAblauf = (tun) => { abgelaufen = tun; };
 
 export function takt(beiAenderung) {
-  timer.raeumeTimer();
+  sicher(timer.raeumeTimer, { still: true });
   let zuletzt = timer.abgelaufeneIds();
-  setInterval(() => {
+  const uhr = setInterval(() => sicher(() => {
+    // Unter der Seite „aktualisiert" ist „Ton aus" nicht zu erreichen: Nach dem Neuladen läutet der Timer weiter.
+    if (gesperrt()) { clearInterval(uhr); return; }
     zeichneKapseln();
     const vorher = zuletzt;
     zuletzt = timer.abgelaufeneIds();
     if (zuletzt.some((id) => !vorher.includes(id))) { abgelaufen(); beiAenderung(); }
-    if (timer.klingelt() && Date.now() - letzterTon > 1900) { letzterTon = Date.now(); ton(); }
-  }, 500);
+    if (!gesperrt() && timer.klingelt() && Date.now() - letzterTon > 1900) { letzterTon = Date.now(); ton(); }
+  }, { still: true }), 500);
   document.addEventListener('pointerdown', () => { if (timer.hatTimer()) tonFreigeben(); });
   zeichneKapseln();
 }

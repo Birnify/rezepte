@@ -1,10 +1,12 @@
 // Gericht aus dem Plan nehmen, mit „Rückgängig".
 import { ausDemPlan, zurueckInDenPlan } from '../../modell/plan.js';
+import { lesung } from '../../kern/einstieg.js';
 import { mitRueckgaengig } from '../../ui/hinweis.js';
 
 // Kurz nacheinander Entferntes: „Rückgängig" holt das zuletzt Entfernte, dann die davor.
 const stapel = [];
 let angeboten = 0;
+let gelesen = 0;
 
 function anbieten(text) {
   angeboten = Date.now();
@@ -21,7 +23,9 @@ function zurueckholen() {
 export function entfernen(rid) {
   const weg = ausDemPlan(rid);
   if (!weg) return;
-  if (Date.now() - angeboten > 5000) stapel.length = 0;
+  // Was vor dem Neulesen entfernt wurde, passt nicht mehr zum Stand: Ein anderes Fenster kann es neu eingeplant haben.
+  if (Date.now() - angeboten > 5000 || lesung() !== gelesen) stapel.length = 0;
+  gelesen = lesung();
   stapel.push(weg);
   anbieten('Aus dem Plan genommen');
 }

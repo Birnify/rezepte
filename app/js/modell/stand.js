@@ -29,7 +29,22 @@ function kochStandJeListe(stand) {
   }
 }
 
-/** Neue Umwandlungen hinten anhängen; jede muss auch auf neue Stände folgenlos anwendbar sein. */
-export const FORM = { leer: LEER, schritte: [terminZuPlan, ohneEinzelEinkauf, kochStandJeListe] };
+const istObjekt = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 
-export const { z, speichern } = oeffneSpeicher('rezepte.zustand', FORM);
+/**
+ * Trägt der umgewandelte Stand, was die App beim Zeichnen voraussetzt? Nur das wird geprüft: Ein zu strenger Blick legte
+ * einen brauchbaren Plan beiseite.
+ */
+const gueltig = (stand) => stand.plan.every((e) => istObjekt(e) && typeof e.rezept === 'string')
+  && stand.timer.every((t) => istObjekt(t) && typeof t.id === 'string' && Number.isFinite(t.ende))
+  && ['erledigt', 'einkauf', 'bereit', 'kochen'].every((feld) => Object.values(stand[feld]).every(istObjekt))
+  && Object.values(stand.kochen).every((listen) => Object.values(listen).every(istObjekt));
+
+/**
+ * Neue Umwandlungen hinten anhängen; jede muss auch auf neue Stände folgenlos anwendbar sein.
+ * `format`: zählt hoch, sobald eine ältere Fassung der App den Stand nicht mehr richtig lesen könnte. Sie schreibt dann
+ * nichts mehr und bittet um Neuladen. Stände ohne Nummer sind Format 1.
+ */
+export const FORM = { format: 1, leer: LEER, schritte: [terminZuPlan, ohneEinzelEinkauf, kochStandJeListe], gueltig };
+
+export const { z, speichern, neuLesen, gesperrt, beschaedigt } = oeffneSpeicher('rezepte.zustand', FORM);

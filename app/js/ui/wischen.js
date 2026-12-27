@@ -1,4 +1,5 @@
 // Zeile nach links wegwischen; senkrechtes Scrollen bleibt beim Browser (touch-action: pan-y).
+import { sicher } from '../kern/einstieg.js';
 
 /** huelle enthält eine .wisch-zeile; beiEntfernen läuft, wenn weit genug gewischt wurde. */
 export function wischbar(huelle, beiEntfernen) {
@@ -39,8 +40,8 @@ export function wischbar(huelle, beiEntfernen) {
     start = null;
     zeile.classList.remove('zieht');
     zeile.style.transform = 'translateX(-100%)';
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) beiEntfernen();
-    else setTimeout(beiEntfernen, 200);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) sicher(beiEntfernen);
+    else setTimeout(() => sicher(beiEntfernen), 200);
   };
 
   huelle.addEventListener('pointerdown', beginne);
