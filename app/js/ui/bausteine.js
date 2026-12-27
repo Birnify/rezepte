@@ -1,12 +1,30 @@
 // Wiederverwendbare HTML-Bausteine ohne Fachlogik.
-import { esc, mengeText, zutatMenge, tagKurz, wochentag, alsDatum, portionenText } from '../helfer.js';
+import { esc, kleinesFoto, mengeText, zutatMenge, tagKurz, wochentag, alsDatum, portionenText } from '../helfer.js';
 import { haken, pfeilRechts } from './icons.js';
+
+const geladen = new Set(); // diese Adressen hat der Browser schon gezeigt
+const fehlend = new Map(); // Adresse → wann sie zuletzt nicht lud
+const PAUSE = 30000;
+
+const fehlt = (adresse) => Date.now() - fehlend.get(adresse) < PAUSE;
+
+/** Für das load-Ereignis: Beim nächsten Zeichnen steht das Foto sofort da, statt kurz der Platzhalterfarbe zu weichen. */
+export function merkeGeladenesFoto({ target }) {
+  if (target.tagName === 'IMG') geladen.add(target.getAttribute('src'));
+}
+
+/** Fotos in Listen laden erst, wenn sie ins Bild kommen. */
+const ladeart = (adresse) => (geladen.has(adresse) ? 'decoding="sync"' : 'loading="lazy" decoding="async"');
+const grundfarbe = (x) => (x.bildfarbe ? `--foto:${esc(x.bildfarbe)}` : '');
 
 /** Foto mit Farbring; ohne Foto Kreis in der Farbe mit Anfangsbuchstabe. */
 export function punkt(b, groesse = 48, ring = 'ring') {
   const stil = `--g:${groesse}px;--farbe:${esc(b.farbe || '#6E7480')}`;
   const klasse = `punkt ${ring}`;
-  if (b.bild) return `<img class="${klasse}" style="${stil}" src="${esc(b.bild)}" alt="" data-buchstabe="${esc(b.name[0])}">`;
+  const adresse = kleinesFoto(b);
+  if (adresse && !fehlt(adresse)) {
+    return `<img class="${klasse}" style="${stil};${grundfarbe(b)}" ${ladeart(adresse)} src="${esc(adresse)}" alt="" data-buchstabe="${esc(b.name[0])}">`;
+  }
   return ersatz(klasse, stil, b.name[0]);
 }
 
@@ -17,18 +35,28 @@ export function ersatz(klasse, stil, buchstabe) {
   return `<span class="${klasse} buchstabe${hell ? ' hell' : ''}" style="${stil}" aria-hidden="true">${esc(buchstabe)}</span>`;
 }
 
-/** Für das error-Ereignis eines Bildes, das nicht lädt. */
+/** Für das error-Ereignis eines Bildes, das nicht lädt. Beim Neuzeichnen steht dann gleich der Ersatz da, statt zu flackern. */
 export function ersetzeFehlendesFoto(ereignis) {
   const img = ereignis.target;
   if (img.tagName !== 'IMG') return;
+  fehlend.set(img.getAttribute('src'), Date.now());
   if (img.dataset.buchstabe) img.outerHTML = ersatz(img.className, img.getAttribute('style'), img.dataset.buchstabe);
   else if ('ersatz' in img.dataset) img.outerHTML = `<span class="${img.className} ohne-bild" aria-hidden="true"></span>`;
 }
 
-/** Kopf- und Kartenbilder; fehlt das Foto, bleibt eine ruhige Fläche. */
-export const foto = (r, klasse, zusatz = '') => (r.bild
-  ? `<img class="${klasse}" src="${esc(r.bild)}" alt="" ${zusatz} data-ersatz>`
+/** Fehlt das Foto, bleibt eine ruhige Fläche. */
+const bildplatz = (r, klasse, adresse, zusatz) => (adresse && !fehlt(adresse)
+  ? `<img class="${klasse}" style="${grundfarbe(r)}" ${zusatz} src="${esc(adresse)}" alt="" data-ersatz>`
   : `<span class="${klasse} ohne-bild" aria-hidden="true"></span>`);
+
+/** Vorschaubild eines Rezepts in Zeilen, Karten und Karussell. */
+export const foto = (r, klasse, zusatz = '') => {
+  const adresse = kleinesFoto(r);
+  return bildplatz(r, klasse, adresse, `${zusatz} ${ladeart(adresse)}`);
+};
+
+/** Das große Foto oben auf der Rezeptseite; es lädt vor allen anderen. */
+export const titelfoto = (r, klasse) => bildplatz(r, klasse, r.bild, 'fetchpriority="high"');
 
 export const pfeil = `<span class="pfeil">${pfeilRechts}</span>`;
 

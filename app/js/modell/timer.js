@@ -128,6 +128,9 @@ export const abgelaufeneIds = (jetzt = Date.now()) => z.timer.filter((t) => abge
 /** Höchstens eine Minute lang nach dem Ablauf wird geläutet. */
 export const klingelt = (jetzt = Date.now()) => z.timer.some((t) => !t.still && abgelaufen(t, jetzt) && jetzt - t.ende < 60000);
 
+/** Ist der Ablauf eine Ansage wert? Ein längst abgelaufener, quittierter Timer (aus einer Sicherung) nicht. */
+export const anzusagen = (t, jetzt = Date.now()) => !t.still || jetzt - t.ende < 60000;
+
 /** 90 → „1:30", 3600 → „1:00:00". */
 export function uhrText(s) {
   const h = Math.floor(s / 3600);

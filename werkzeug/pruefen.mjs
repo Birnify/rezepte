@@ -27,6 +27,27 @@ function pruefeBild(pfad, wo, fehler) {
   }
 }
 
+const FARBEN = 'bilder/klein/farben.json';
+/** Wo das Vorschaubild eines Fotos liegt; die App leitet ihn genauso ab (`kleinesFoto` in app/js/helfer.js). */
+export const kleinerPfad = (bild) => bild.replace(/^bilder\//, 'bilder/klein/');
+
+/** Mittlere Farbe je Foto, das auch ein Vorschaubild hat; der Rest ist eine Warnung, die App nimmt dort das große Foto. */
+function pruefeVorschau(wurzel, rezepte, warnungen) {
+  const datei = join(wurzel, FARBEN);
+  let farben = {};
+  if (existsSync(datei)) {
+    try { farben = JSON.parse(readFileSync(datei, 'utf8')); } catch (e) { warnungen.push(`${FARBEN}: kein gültiges JSON (${e.message}).`); }
+  }
+  const bilder = new Set(rezepte.flatMap((r) => [r, ...(r?.bausteine ?? [])]).map((x) => x?.bild).filter(istText));
+  const gut = {};
+  for (const bild of bilder) {
+    const farbe = farben[bild];
+    if (/^#[0-9a-f]{6}$/.test(farbe) && existsSync(join(wurzel, kleinerPfad(bild)))) gut[bild] = farbe;
+    else warnungen.push(`${bild}: Vorschaubild oder Farbe fehlt (erzeugen: python grafik/vorschaubilder.py).`);
+  }
+  return gut;
+}
+
 function pruefeName(name, wo, fehler) {
   if (!istText(name)) fehler.push(`${wo}: Zutatenname fehlt.`);
   else if (!/^\p{Lu}/u.test(name)) fehler.push(`${wo}: Zutatenname „${name}" muss groß beginnen.`);
@@ -214,7 +235,9 @@ export function pruefe(wurzel = WURZEL) {
     fehler.push(`${ZAEHLER}: muss je Rezept und Baustein die höchste vergebene Nummer enthalten.`);
   } else if (zaehler && fehler.length === 0) pruefeZaehler(rezepte, schrittnummern, zaehler, fehler);
 
-  return { fehler, warnungen, rezepte, vorrat, schrittnummern };
+  const bildfarben = pruefeVorschau(wurzel, rezepte, warnungen);
+
+  return { fehler, warnungen, rezepte, vorrat, schrittnummern, bildfarben };
 }
 
 export function melde({ fehler, warnungen, rezepte }) {

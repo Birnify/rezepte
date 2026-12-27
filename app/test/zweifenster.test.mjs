@@ -78,7 +78,7 @@ test('ein Stand von früher wird ohne Verlust übernommen: erst die Abschrift, d
   const a = await oeffne();
   const { format, nr, kochen, timer, ...rest } = gespeichert();
   const { kochen: _, timer: __, ...restAlt } = alt;
-  assert.deepEqual(rest, restAlt);
+  assert.deepEqual(rest, { ...restAlt, sicherung: {} });
   assert.equal(format, 2);
   assert.ok(nr >= 1);
   assert.equal(speicher[`${PLATZ}.v1`], text, 'die Abschrift ist Zeichen für Zeichen der alte Stand');
@@ -389,7 +389,7 @@ test('Format-Sperre: ein neueres Format wird weder überschrieben noch beiseiteg
 test('kaputter Stand: beiseitegelegt, leer gestartet, einmal gemeldet; früher Beiseitegelegtes bleibt', async () => {
   leeren();
   const kaputt = [
-    'kein json', '[]', '{"plan":[null]}', '{"plan":[{"datum":"x"}]}', '{"plan":{}}', '{"portionen":7}', '{"einkauf":{"a":null}}', '{"erledigt":{"a":null}}',
+    'kein json', '[]', '{"plan":[null]}', '{"plan":[{"datum":"x"}]}', '{"plan":{}}', '{"portionen":7}', '{"einkauf":7}', '{"erledigt":{"a":null}}',
     '{"format":2,"plan":[null],"kochen":{}}'
   ];
   for (const text of kaputt) {
@@ -407,7 +407,7 @@ test('kaputter Stand: beiseitegelegt, leer gestartet, einmal gemeldet; früher B
 });
 
 test('falsch gebaute Kochstände und Timer kosten nur sich selbst: Plan, Portionen und Einkauf bleiben', async () => {
-  const rest = { portionen: { r: 4 }, plan: [{ rezept: 'r', datum: null, zeit: '19:00', tage: {} }], einkauf: { '*': { x: true } } };
+  const rest = { portionen: { r: 4 }, plan: [{ rezept: 'r', datum: null, zeit: '19:00', tage: {} }], einkauf: { '*': { zukauf: {}, auswahl: { x: true } } } };
   const gut = { anlass: { art: 'gericht', rezept: 'r' }, teile: ['r/a'], fertig: ['r/a/s01'], um: Date.now(), begonnen: 1 };
   const timer = { id: 'r/a/s03', vorgang: 'r~1', ende: Date.now() + 60000 };
   const faelle = [
@@ -433,6 +433,53 @@ test('falsch gebaute Kochstände und Timer kosten nur sich selbst: Plan, Portion
     const b = await oeffne(); // bereinigt gespeichert: beim nächsten Start ist Ruhe
     b.umwandlung.gleicheRezepteAb();
     assert.equal(b.umwandlung.kochstandMeldung(), null, text);
+  }
+});
+
+test('beim Start: falsch gebaute Einkaufslisten gehen still, ein Plan-Eintrag ohne Tage bekommt sie', async () => {
+  const gut = { zukauf: { jus: true }, auswahl: { 'salz|': false } };
+  for (const format of [1, 2]) {
+    leeren();
+    speicher[PLATZ] = JSON.stringify({
+      format, plan: [{ rezept: 'r', datum: '2099-01-02', zeit: '19:00' }, { rezept: 'eins', datum: null, tage: null }, { rezept: 'zwei', datum: null, tage: { a: '2099-01-01' } }],
+      einkauf: { r: gut, a: null, b: {}, c: { zukauf: {} }, d: { zukauf: {}, auswahl: null }, e: { zukauf: 7, auswahl: {} }, f: [] }
+    });
+    const a = await oeffne();
+    assert.equal(a.stand.beschaedigt(), null);
+    assert.deepEqual(a.stand.z.plan.map((e) => e.tage), [{}, {}, { a: '2099-01-01' }]);
+    assert.deepEqual(a.stand.z.einkauf, { r: gut });
+    a.umwandlung.gleicheRezepteAb();
+    assert.equal(a.umwandlung.kochstandMeldung(), null, 'das Kochen ist nicht betroffen');
+  }
+});
+
+test('ein Vorgang mit falschem Feld wird verworfen und gemeldet; fehlende und leere Felder sind in Ordnung', async () => {
+  const kopf = { anlass: { art: 'gericht', rezept: 'r' }, teile: ['r/a'], fertig: ['r/a/s01'] };
+  const timer = { id: 'r/a/s02', vorgang: 'r~1', ende: 5 };
+  const voll = {
+    ...kopf, jetzt: 'r/a/s02', ansicht: { karte: 'r/a/s01', ab: 0 }, verlauf: ['r/a/s01'], vorher: 'r/a', unterbrochen: 'r/a', ausPause: true, erschienen: ['r/a/s02'],
+    platz: { key: 'r/a/s01', stelle: 0 }, nurTimer: true, ruecknahme: { key: 'r/a/s02', stand: { ...kopf, vorher: null }, timer }, merke: 'r~2', von: '#/plan',
+    bekannt: ['r/a/s01'], begonnen: 1, um: 2
+  };
+  const { istVorgang } = (await oeffne()).stand;
+  assert.ok(istVorgang(voll));
+  assert.ok(istVorgang(kopf));
+  assert.ok(istVorgang({ ...kopf, anlass: { art: 'menue', datum: '2099-01-02', zeit: '19:00' } }), 'das vorgesehene Menü');
+  for (const feld of Object.keys(voll).filter((k) => !(k in kopf))) assert.ok(istVorgang({ ...voll, [feld]: null }), feld);
+  const falsch = {
+    anlass: [7, { rezept: 7 }], teile: [null, 'r/a', [7]], fertig: [null, {}], jetzt: [7, {}], ansicht: [7, {}, { karte: 7 }, { karte: 'x', ab: 'y' }],
+    verlauf: ['x', [7], {}], vorher: [7], unterbrochen: [{}], erschienen: [7, 'x'], platz: ['x', { stelle: 1 }, { key: 'x', stelle: 'y' }],
+    ruecknahme: [7, {}, { key: 'x' }, { key: 'x', stand: { ...kopf, verlauf: 7 } }, { key: 'x', stand: kopf, timer: { id: 7 } }],
+    merke: [7], von: [7, ['#/plan']], bekannt: ['x', [null]], begonnen: ['x'], um: ['x', {}]
+  };
+  for (const [feld, werte] of Object.entries(falsch)) for (const wert of werte) {
+    const wo = `${feld} ${JSON.stringify(wert)}`;
+    leeren();
+    speicher[PLATZ] = JSON.stringify({ format: 2, plan: [{ rezept: 'r', datum: null, tage: {} }], kochen: { 'r~1': voll, 'r~3': { ...voll, [feld]: wert } } });
+    const a = await oeffne();
+    assert.deepEqual([Object.keys(a.stand.z.kochen), a.stand.z.plan.length], [['r~1'], 1], wo);
+    a.umwandlung.gleicheRezepteAb();
+    assert.match(a.umwandlung.kochstandMeldung(), /^Laufendes Kochen konnte nicht/, wo);
   }
 });
 

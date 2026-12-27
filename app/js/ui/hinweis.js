@@ -26,11 +26,11 @@ export function hinweis(text, { knopf, href, tun, dauer = 3000 } = {}) {
  * Meldung mit „Rückgängig": `zuruecknehmen` stellt den alten Stand her, danach wird neu gezeichnet. Hat inzwischen ein
  * anderes Fenster etwas geändert, passt das Gemerkte nicht mehr zum Stand: Dann wird nichts zurückgenommen.
  */
-export function mitRueckgaengig(text, zuruecknehmen) {
+export function mitRueckgaengig(text, zuruecknehmen, { dauer = 5000 } = {}) {
   const war = lesung();
   hinweis(text, {
     knopf: 'Rückgängig',
-    dauer: 5000,
+    dauer,
     tun: () => {
       if (lesung() !== war) throw new Veraltet('„Rückgängig" gehört zu einem älteren Stand.');
       zuruecknehmen();

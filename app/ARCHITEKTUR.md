@@ -11,9 +11,9 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, kochen, kochfolge, bereit, abschluss, timer, fassung, umwandlung
+js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, kochen, kochfolge, bereit, abschluss, timer, fassung, umwandlung, sicherung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
-js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, fassung, dauerspeicher
+js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, fassung, dauerspeicher, datei, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
 test/           node --test app/test/
 ```
@@ -80,7 +80,8 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
   Wer sich etwas für später merkt (auch einen Stapel), vergleicht `lesung()`. `schaueNach()` liest bei `storage`, `visibilitychange` und `pageshow` neu.
 - **Format-Sperre:** Steht im Speicher ein höheres `format` als `FORM.format`, schreibt der Code nichts und zeigt „Die App wurde aktualisiert". Der Timer-Takt hält dann an.
 - **Kaputter Stand:** Passt die Form nicht (`FORM.gueltig`), wird der Text unter `rezepte.zustand.defekt` (`.defekt.2` …) aufgehoben, und die App startet leer.
-  Unpassende Einträge in `kochen`, `timer` und `bereit` kosten nur sich selbst (`FORM.saeubere`); beim Kochen sagt die App es.
+  Unpassende Einträge in `kochen`, `timer`, `bereit` und `einkauf` kosten nur sich selbst (`FORM.saeubere`); beim Kochen sagt die App es.
+  Ein neues Feld am Vorgang, an dem Lesen scheitern kann, gehört auch in `VORGANG` (`modell/stand.js`).
   Fehlt dafür der Platz, sagt `beschaedigt()` das (`'verloren'`), und die Meldung behauptet nichts anderes.
 - **Älteres Format:** Ein Stand mit niedrigerem `format` steht nach dem Lesen unverändert in `z`, und `speichern()` wirft. Erst nach dem Laden
   von `daten.json` ruft `app.js` `wandleAltenStand()` (`modell/umwandlung.js`) auf. Vor dem Überschreiben legt `kern/zustand.js` den alten Text
@@ -89,6 +90,10 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
 - **Geändertes Rezept:** `gleicheRezepteAb()` gleicht beim Start jeden Vorgang mit dem Rezept ab und meldet, wenn es den Koch betrifft.
   Entfallenes verschwindet; ein neuer Schritt vor dem letzten erledigten seines Teils gilt als erledigt; was sonst vor die jetzige
   Karte geraten ist, kommt als Nächstes dran. Verglichen wird mit `bekannt`, den Schritten, mit denen der Vorgang zuletzt lief.
+- **Sicherung als Datei** (`modell/sicherung.js`, Aufbau der Datei steht dort im Kopf; Blatt: `teile/sicherungsblatt.js`): `alsSicherung` gibt `z` ganz
+  hinaus, `liesSicherung` prüft eine Datei mit `ausText` und `inFormat2`, also wie den Stand beim Laden, und ändert nichts. `ladeSicherung` tauscht mit
+  `ersetze()` alles auf einmal aus; der alte Text liegt danach 30 Tage unter `rezepte.zustand.ersetzt`. Ohne Platz dafür wird nicht geladen. Felder, die diese
+  Fassung nicht kennt, bleiben auf beiden Seiten erhalten. „Rückgängig“ nimmt nur zurück, solange seit dem Laden nichts geändert wurde. Neue Felder in `LEER` werden ersetzt; soll eines zusammengeführt werden, gehört das in `vereint`.
 - **Dauerhaft:** Nach dem Einplanen bittet `dienste/dauerspeicher.js` den Browser einmal je Start um dauerhaften Speicher.
 
 ## Einkaufsauswahl
@@ -105,7 +110,7 @@ Eine Fassung sind HTML, JS, CSS und `daten.json` zusammen. `werkzeug/bauen.mjs` 
 an `app/` ist nichts nachzuziehen.
 
 - **Speicher zuerst:** Jede Fassung hat einen eigenen Speicher; Seite und Dateien kommen immer daraus. Der Service Worker lädt eine neue
-  ganz, rechnet die Kennung nach und verwirft sie, wenn etwas fehlt oder nicht zusammengehört. Bilder: je Anfrage Netz zuerst.
+  ganz, rechnet die Kennung nach und verwirft sie, wenn etwas fehlt oder nicht zusammengehört. Bilder: siehe Fotos.
   Fehlt etwas im Speicher, kommt die ganze Seite aus dem Netz; ohne Netz gilt der Rest, und Fehlendes kommt nur über das geprüfte Nachfüllen.
 - **Wechseln:** Die neue Fassung wartet. `dienste/fassung.js` fragt nach und übernimmt, `sollWechseln` (`modell/fassung.js`) entscheidet:
   beim Start, beim Fortsetzen nach über 30 Minuten auf einer Reiterseite ohne Blatt, nie beim Kochen oder mit Timer.
@@ -116,6 +121,16 @@ an `app/` ist nichts nachzuziehen.
   einmal je Sitzung selbst, eine neue Fassung zu übernehmen (Merker in `sessionStorage`). „Neu laden" holt dort zuerst eine neue Fassung, damit eine kaputte sich ersetzen lässt.
 - **Entwickeln:** `python app/test/server.py` liefert `app/` ohne Bau aus; der Service Worker hält dann keine Dateien der App fest.
 - Mit angeschlossenen Entwicklerwerkzeugen (auch Playwright) kann Chrome die Übernahme beim Start aufhalten; den Wechsel ohne sie prüfen.
+
+## Fotos
+
+- `python grafik/vorschaubilder.py` (Pillow) erzeugt zu jedem Foto `bilder/klein/<derselbe Pfad>` (kürzere Kante 252 px) und `bilder/klein/farben.json`.
+  Nach jedem neuen oder ausgetauschten Foto laufen lassen; `pruefen` warnt, wenn etwas fehlt.
+- `bauen.mjs` schreibt die mittlere Farbe als `bildfarbe` an Rezept und Teil. Sie ist der Grund des Bildplatzes, sagt, dass es ein Vorschaubild gibt
+  (sonst nimmt die App das große), und steht als Fassung in dessen Adresse (`kleinesFoto` in `helfer.js`): Ein ausgetauschtes Foto wird so neu geladen.
+- `foto()` und `punkt()` zeigen das Vorschaubild, nur `titelfoto()` das große. Im Karussell blendet das große über dem kleinen ein: beim ersten Dia sofort geladen, sonst, wenn es ins Bild kommt. Was schon geladen war, erscheint beim Neuzeichnen sofort; was nicht lud, bleibt 30 s lang Platzhalter.
+- Der Bildspeicher (`rezepte-inhalt`) gehört zu keiner Fassung und überlebt jeden Wechsel. Vorschaubilder: Speicher zuerst; große: Netz zuerst, nach 3 s der Speicher.
+  `dienste/fotos.js` lässt vorladen: beim Einplanen und bei jedem Start die Fotos der geplanten Gerichte, danach alle Vorschaubilder (nicht bei Datensparmodus). Welche das sind, sagt `modell/fotos.js`.
 
 ## Rezepte
 

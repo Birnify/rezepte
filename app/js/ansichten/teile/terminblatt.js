@@ -8,6 +8,7 @@ import { STANDARD_ZEIT } from '../../modell/stand.js';
 import { tagKnopf, hakenZeile, bogen } from '../../ui/bausteine.js';
 import { vergissRollstand } from '../../ui/rollstand.js';
 import { bitteUmDauerspeicher } from '../../dienste/dauerspeicher.js';
+import { ladeGeplanteFotos } from '../../dienste/fotos.js';
 import { hinweis, mitRueckgaengig } from '../../ui/hinweis.js';
 import { entfernen } from './entfernen.js';
 
@@ -66,6 +67,7 @@ export const blattAktionen = ({ herausnehmen = herausnehmenHier } = {}) => ({
     if (!blatt.an.size) { hinweis('Nichts ausgewählt.'); return false; }
     const { umgelegt, rueckgaengig } = setzeTermin([...blatt.an], blatt.datum, blatt.zeit || STANDARD_ZEIT);
     bitteUmDauerspeicher();
+    ladeGeplanteFotos();
     schliesseBlatt();
     mitRueckgaengig(terminText(blatt.datum, umgelegt), rueckgaengig);
     return true;

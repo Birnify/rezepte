@@ -3,7 +3,7 @@ import { istKochablauf } from '../adressen.js';
 import { nachDemZeichnen, seitenlage, merkeRolle } from '../kern/buehne.js';
 import { kochLage, sollWechseln, sollPruefen, beiUnbekanntemRezept } from '../modell/fassung.js';
 
-const dienst = navigator.serviceWorker;
+const dienst = globalThis.navigator?.serviceWorker; // fehlt im Test
 const GEDULD = 5000; // unter der Frist der Startwache in index.html
 let abgeloest = false; // ein anderes Fenster (oder dieses) hat gewechselt, hier läuft noch der alte Code
 let verdecktAb = null;
@@ -59,6 +59,22 @@ export async function sucheUnbekanntesRezept() {
   uebernimm(wartend);
   await warte(3000);
   return 'spaeter';
+}
+
+/**
+ * „Neu laden" auf Wunsch: erst eine neue Fassung holen und übernehmen, sonst käme dieselbe wieder. Anders als beim
+ * Wechsel von selbst auch mitten im Kochen: Der Kochstand liegt im Speicher.
+ */
+export async function ladeNeu() {
+  if (dienst?.controller) {
+    const { wartend } = await frageNach();
+    if (wartend) {
+      const da = new Promise((fertig) => { dienst.addEventListener('controllerchange', fertig, { once: true }); });
+      uebernimm(wartend);
+      await Promise.race([da, warte(3000)]);
+    }
+  }
+  location.reload();
 }
 
 function ladeNach() {

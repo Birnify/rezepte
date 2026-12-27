@@ -2,7 +2,7 @@
 // 1. `wandleAltenStand`: Format 1 (Schrittnummern) wird Format 2 (feste Schritt-IDs). Kann später ganz entfallen.
 // 2. `gleicheRezepteAb`: Ein Vorgang folgt dem geänderten Rezept: Entfallenes verschwindet, Neues und Umgestelltes findet
 //    seinen Platz (Regel an `vergleiche`).
-import { z, speichern, wandleUm, gueltig, gesaeubert } from './stand.js';
+import { z, speichern, wandleUm, gueltig, istVorgang, gesaeubert } from './stand.js';
 import { daten, rezept } from './rezepte.js';
 import { ausKey, teilKey, schrittKeys, neueKennung, istBegonnen } from './vorgang.js';
 
@@ -96,7 +96,9 @@ export function nachFormat2(alt, jetzt = Date.now(), tabellen = daten.schrittnum
     if (!(jetzt - (s.um ?? -Infinity) < TAG) && !timer.some(wartet)) continue;
     try {
       const id = neueKennung(rid, jetzt, neu);
-      neu.kochen[id] = alsVorgang(id, rid, liste, s, { tabellen, timer, jetzt });
+      const vorgang = alsVorgang(id, rid, liste, s, { tabellen, timer, jetzt });
+      if (!istVorgang(vorgang)) throw new Error(`${rid}: Der Kochstand ist falsch gebaut.`);
+      neu.kochen[id] = vorgang;
       kennungen.set(`${rid}/${liste}`, id);
     } catch (fehler) {
       console.warn(fehler);
@@ -123,6 +125,18 @@ export function nachFormat2(alt, jetzt = Date.now(), tabellen = daten.schrittnum
   return { stand: neu, verloren };
 }
 
+/** Wie `nachFormat2`, aber ohne zu scheitern: Schlimmstenfalls beginnt nur das Kochen leer (`verloren`). */
+export function inFormat2(alt, jetzt) {
+  try {
+    const ergebnis = nachFormat2(alt, jetzt);
+    if (!gueltig({ ...ergebnis.stand, format: 2 })) throw new Error('Der umgewandelte Kochstand ist falsch gebaut.');
+    return ergebnis;
+  } catch (fehler) {
+    console.error(fehler);
+    return { stand: { ...alt, kochen: {}, timer: [] }, verloren: true };
+  }
+}
+
 /**
  * Nach dem Laden der Rezepte aufrufen. Endet nie im leeren Stand: Schlimmstenfalls beginnt nur das Kochen leer.
  * `jetzt` nur für Tests; sonst zählt der Augenblick der Umwandlung, auch wenn später noch ein alter Stand auftaucht.
@@ -131,16 +145,9 @@ export function wandleAltenStand(jetzt) {
   // Ohne Tabelle ginge laufendes Kochen verloren: Dann bleibt der alte Stand, wie er ist, bis zum nächsten Start.
   if (!Object.keys(daten.schrittnummern || {}).length) throw new Error('Die Schrittnummern fehlen, der Stand bleibt unverändert.');
   wandleUm((alt) => {
-    let ergebnis;
-    try {
-      ergebnis = nachFormat2(alt, jetzt);
-      if (!gueltig({ ...ergebnis.stand, format: 2 })) throw new Error('Der umgewandelte Kochstand ist falsch gebaut.');
-    } catch (fehler) {
-      console.error(fehler);
-      ergebnis = { stand: { ...alt, kochen: {}, timer: [] }, verloren: true };
-    }
-    if (ergebnis.verloren) meldung = VERLOREN;
-    return ergebnis.stand;
+    const { stand, verloren } = inFormat2(alt, jetzt);
+    if (verloren) meldung = VERLOREN;
+    return stand;
   }, jetzt);
 }
 

@@ -47,7 +47,8 @@ export function zeichneKapseln() {
 
 /** Einmal je Timer; #ablaufansage ist nicht zu sehen und wird nur vorgelesen. */
 function sageAblaufAn(ids) {
-  const namen = ids.map((id) => timer.timerTeil(timer.findeTimer(id)).name);
+  const namen = ids.map(timer.findeTimer).filter((t) => timer.anzusagen(t)).map((t) => timer.timerTeil(t).name);
+  if (!namen.length) return;
   document.getElementById('ablaufansage').textContent = namen.map((name) => `${name} abgelaufen`).join('. ');
 }
 

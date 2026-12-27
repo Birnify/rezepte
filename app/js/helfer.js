@@ -1,6 +1,14 @@
 const HTML_ZEICHEN = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (z) => HTML_ZEICHEN[z]);
 
+/**
+ * Das Vorschaubild zu `x.bild` (Rezept oder Teil): bilder/klein/<derselbe Pfad>. Die Farbe dahinter unterscheidet Fassungen
+ * des Fotos: Ein ausgetauschtes Foto hat eine andere und damit eine neue Adresse. Ohne `bildfarbe` gibt es kein Vorschaubild.
+ */
+export const kleinesFoto = (x) => (x.bild && x.bildfarbe
+  ? `${x.bild.replace(/^bilder\//, 'bilder/klein/')}?${x.bildfarbe.slice(1)}`
+  : x.bild || null);
+
 /** **…** wird halbfett und nicht umbrochen. */
 export const fett = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
@@ -16,6 +24,8 @@ export const wochentag = (iso) => TAGE[alsDatum(iso).getDay()].slice(0, 2);
 export const tagPlus = (iso, n) => tagMinus(iso, -n);
 /** Wie viele Tage `bis` nach `von` liegt. */
 export const tageZwischen = (von, bis) => Math.round((alsDatum(bis) - alsDatum(von)) / 86400000);
+/** Mit Jahr, aus einem Zeitpunkt: „26.12.2026" */
+export const datumMitJahr = (ms) => { const d = new Date(ms); return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`; };
 /** „Sa 2.1." */
 export const tagDatum = (iso) => { const d = alsDatum(iso); return `${wochentag(iso)} ${d.getDate()}.${d.getMonth() + 1}.`; };
 /** Für enge Knöpfe: „Sa 27." in den nächsten 7 Tagen, sonst mit Monat „Sa 2.1." */

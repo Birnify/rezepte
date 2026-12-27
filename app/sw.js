@@ -1,7 +1,8 @@
 // Speicher zuerst. Eine Fassung sind HTML, JS, CSS und daten.json zusammen; jede hat ihren eigenen Speicher. Die Seite und
 // alle ihre Dateien kommen immer aus dem Speicher der Fassung, zu der dieser Service Worker gehört: Alt und neu mischen
 // sich nie. Eine neue Fassung wird im Hintergrund ganz geladen und wartet, bis die App sie übernimmt (js/dienste/fassung.js).
-// Bilder: je Anfrage Netz zuerst mit Zeitgrenze, eigener Speicher über alle Fassungen.
+// Bilder: eigener Speicher über alle Fassungen. Vorschaubilder kommen aus dem Speicher, große Fotos je Anfrage aus dem Netz
+// mit Zeitgrenze. Was ohne Netz gebraucht wird, lässt die App vorladen (js/dienste/fotos.js).
 //
 // Kennung und Dateiliste trägt nur dist/sw.js; werkzeug/bauen.mjs setzt sie ein. Aus app/ gestartet, hält dieser
 // Service Worker keine Dateien der App: Beim Entwickeln kommt alles frisch vom Server.
@@ -11,6 +12,7 @@ const DATEIEN = [];
 // FASSUNG:ende
 const FASSUNG = `rezepte-fassung-${KENNUNG}`;
 const INHALT = 'rezepte-inhalt';
+const KLEIN = 'bilder/klein/';
 const GEDULD = 3000;
 
 const hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
@@ -72,7 +74,10 @@ async function legeAb(dateien) {
 
 // Ohne skipWaiting: Die neue Fassung wartet auf die Nachricht der App.
 self.addEventListener('install', (e) => { if (KENNUNG) e.waitUntil(fuelle()); });
-self.addEventListener('message', (e) => { if (e.data === 'uebernehmen') self.skipWaiting(); });
+self.addEventListener('message', (e) => {
+  if (e.data === 'uebernehmen') self.skipWaiting();
+  else if (e.data?.fotos) e.waitUntil(ladeVor(e.data.fotos).then((weiter) => e.ports[0].postMessage(weiter)));
+});
 
 /** Alte Speicher weg, auch die der Zeit vor „Speicher zuerst"; lädt schon die nächste Fassung, räumt diese später auf. */
 async function raeumeAuf() {
@@ -131,19 +136,60 @@ async function seite(ereignis) {
 
 const nachGeduld = (wert) => new Promise((fertig) => setTimeout(fertig, GEDULD, wert));
 
-/** Bilder: ohne Netz, oder wenn es zu lange dauert, der Speicher; die späte Antwort füllt ihn trotzdem. */
-function bild(ereignis) {
+/**
+ * Ein Foto ablegen. Hinter dem „?" steht seine Fassung: Die frühere desselben Fotos verschwindet, aber erst,
+ * wenn die neue liegt. Scheitert das Ablegen (kein Platz), bleibt die frühere.
+ */
+async function merkeFoto(speicher, anfrage, antwort) {
+  await speicher.put(anfrage, antwort);
+  const adresse = new URL(typeof anfrage === 'string' ? anfrage : anfrage.url, self.location.href).href;
+  for (const alt of await speicher.keys(anfrage, { ignoreSearch: true })) {
+    if (alt.url !== adresse) await speicher.delete(alt);
+  }
+}
+
+/**
+ * Ein Vorschaubild kommt aus dem Speicher, sobald es dort liegt. Sonst das Netz; ohne Netz, bei einer Störung oder wenn es
+ * zu lange dauert, der Speicher: beim Vorschaubild seine frühere Fassung oder das große Foto. Die späte Antwort füllt ihn trotzdem.
+ */
+async function bild(ereignis, pfad) {
   const anfrage = ereignis.request;
-  const speicher = caches.open(INHALT);
-  const netz = fetch(anfrage).then(async (antwort) => {
-    if (antwort.ok) await (await speicher).put(anfrage, antwort.clone()).catch(() => {});
-    return antwort;
-  });
-  ereignis.waitUntil(netz.catch(() => {}));
-  return speicher.then((c) => c.match(anfrage, { ignoreSearch: true })).then((alt) => {
-    if (!alt) return netz;
-    return Promise.race([netz.catch(() => alt), nachGeduld(alt)]);
-  });
+  const klein = pfad.startsWith(KLEIN);
+  let fertig;
+  ereignis.waitUntil(new Promise((da) => { fertig = da; })); // jetzt anmelden, nach dem ersten Warten ist es zu spät
+  try {
+    const speicher = await caches.open(INHALT);
+    const da = klein && await speicher.match(anfrage);
+    if (da) { fertig(); return da; }
+    const netz = fetch(anfrage).then(async (antwort) => {
+      if (antwort.ok) await merkeFoto(speicher, anfrage, antwort.clone()).catch(() => {});
+      return antwort;
+    });
+    netz.then(fertig, fertig);
+    const alt = await speicher.match(anfrage, { ignoreSearch: true })
+      || (klein && await speicher.match(pfad.replace(KLEIN, 'bilder/'), { ignoreSearch: true }));
+    if (!alt) return await netz;
+    return await Promise.race([netz.then((antwort) => (antwort.ok ? antwort : alt), () => alt), nachGeduld(alt)]);
+  } catch (fehler) {
+    fertig();
+    throw fehler;
+  }
+}
+
+/**
+ * Fotos für die Zeit ohne Netz ablegen; was schon da ist, bleibt ungefragt liegen. Ein einzelnes fehlendes Foto hält nichts auf.
+ * Liefert false, wenn Weitermachen nichts bringt: kein Netz oder kein Platz.
+ */
+async function ladeVor(namen) {
+  try {
+    const speicher = await caches.open(INHALT);
+    await Promise.all(namen.map(async (name) => {
+      if (await speicher.match(name)) return;
+      const antwort = await fetch(name, { signal: AbortSignal.timeout?.(20000) });
+      if (antwort.ok) await merkeFoto(speicher, name, antwort);
+    }));
+    return true;
+  } catch { return false; }
 }
 
 self.addEventListener('fetch', (e) => {
@@ -151,6 +197,6 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(anfrage.url);
   if (anfrage.method !== 'GET' || url.origin !== self.location.origin) return;
   const pfad = url.pathname.slice(new URL(self.registration.scope).pathname.length) || 'index.html';
-  if (pfad.startsWith('bilder/')) e.respondWith(bild(e));
+  if (pfad.startsWith('bilder/')) e.respondWith(bild(e, pfad));
   else if (DATEIEN.includes(pfad)) e.respondWith(anfrage.mode === 'navigate' ? seite(e) : teil(pfad));
 });

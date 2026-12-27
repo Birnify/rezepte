@@ -9,6 +9,7 @@ import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/roll
 import { wischbar } from '../ui/wischen.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
 import { entfernen } from './teile/entfernen.js';
+import { sicherungsZeile, sicherungsBlatt, sicherungsAktionen, zeigeGemerktes } from './teile/sicherungsblatt.js';
 
 let gewaehlterTag = null;
 
@@ -88,6 +89,7 @@ function nachZeichnen() {
 export const plan = {
   bereich: 'plan',
   titel: () => 'Plan',
+  betreten: zeigeGemerktes,
   zeichne() {
     merkeRollstand();
     const gliederung = planGliederung();
@@ -96,11 +98,13 @@ export const plan = {
       html: `<div class="seite">
         <div class="planskopf"><h1>Plan</h1>${kopfKnopf}</div>
         ${seitenInhalt(gliederung)}
+        ${sicherungsZeile()}
       </div>`,
       leiste: { reiter: true },
-      blatt: terminBlatt(),
+      blatt: terminBlatt() || sicherungsBlatt(),
       aktionen: {
         ...blattAktionen(),
+        ...sicherungsAktionen,
         tagAnsehen: (el) => { gewaehlterTag = el.dataset.key; return true; },
         terminAlle: () => { oeffneTermin(gliederung.offen.map((e) => e.rezept), true, tagOderHeute(gewaehlterTag)); return true; },
         teilAbhaken: (el) => {

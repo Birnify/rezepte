@@ -1,5 +1,5 @@
 // Übersicht: Suche, Kategorien, Karussell und alle Rezepte.
-import { esc, dauer, tagKurz, kurz, anzahl, grossAnfang } from '../helfer.js';
+import { esc, dauer, tagKurz, kurz, anzahl, grossAnfang, kleinesFoto } from '../helfer.js';
 import { adresse } from '../adressen.js';
 import { trefferListe, karussellWahl } from '../modell/rezepte.js';
 import { termin } from '../modell/plan.js';
@@ -18,10 +18,39 @@ function heroZeile(r) {
   return dran.length === 1 ? `Heute dran: ${dran[0].name} vorbereiten` : `Heute dran: ${dran.length} Teile`;
 }
 
+const scharfDa = new Set(); // große Fotos, die schon zu sehen waren: beim Neuzeichnen stehen sie sofort da
+
+/**
+ * Das große Foto liegt über dem kleinen und blendet ein, sobald es da ist; bis dahin und ohne Netz bleibt das kleine zu sehen.
+ * Das erste Dia lädt es sofort, die übrigen (`data-src`), wenn sie ins Bild kommen.
+ */
+function scharfesFoto(r, i) {
+  if (!r.bild || kleinesFoto(r) === r.bild) return '';
+  const da = scharfDa.has(r.bild);
+  return `<img class="hero-bild scharf${da ? ' da' : ''}" ${da ? 'decoding="sync"' : ''} ${da || !i ? 'src' : 'data-src'}="${esc(r.bild)}" alt="">`;
+}
+
+function blendeEin(img) {
+  const adresse = img.getAttribute('src');
+  img.decode().then(() => { scharfDa.add(adresse); img.classList.add('da'); }, () => {}); // lädt es nicht, bleibt das kleine
+}
+
+let waechter = null;
+/** Nach jedem Zeichnen des Karussells. Bei Datensparmodus muss ein Dia zur Hälfte zu sehen sein, bevor sein großes Foto lädt. */
+function ladeScharfe() {
+  waechter?.disconnect();
+  waechter = new IntersectionObserver((stellen) => stellen.filter((s) => s.isIntersecting).forEach(({ target }) => {
+    waechter.unobserve(target);
+    target.src = target.dataset.src;
+    blendeEin(target);
+  }), { threshold: navigator.connection?.saveData ? 0.5 : 0 });
+  document.querySelectorAll('.scharf:not(.da)').forEach((img) => (img.dataset.src ? waechter.observe(img) : blendeEin(img)));
+}
+
 function dia(r, i, geplantFuer) {
   // Das geplante Gericht führt in den Plan.
   return `<a class="hero" href="${esc(geplantFuer ? adresse.gericht(r.id) : adresse.rezept(r.id))}">
-      ${foto(r, 'hero-bild', i ? 'loading="lazy" decoding="async"' : '')}
+      ${foto(r, 'hero-bild')}${scharfesFoto(r, i)}
       ${geplantFuer ? `<span class="hero-marke glas">Geplant für ${tagKurz(geplantFuer)}</span>` : ''}
       <span class="hero-fuss glas"><span class="gross">${esc(kurz(r))}</span><span class="klein">${esc(heroZeile(r))}</span></span>
     </a>`;
@@ -38,7 +67,7 @@ function karussell(liste) {
 }
 
 const rezeptKarte = (r) => `<div class="karte"><a class="rezeptzeile" href="${esc(adresse.rezept(r.id))}">
-      ${foto(r, 'vorschau', 'width="84" height="84" loading="lazy" decoding="async"')}
+      ${foto(r, 'vorschau', 'width="84" height="84"')}
       <span class="zeile-text"><b>${esc(kurz(r))}</b><small class="kurz">${esc(grossAnfang((r.untertitel || '').replace(/^mit /, '')))}</small>`
   + `<small>${esc(r.kategorie)} · ${dauer(r.zeiten?.arbeit)} Arbeit</small></span>
       ${pfeil}</a></div>`;
@@ -66,7 +95,8 @@ export const uebersicht = {
       <p id="trefferzahl" class="nur-vorlesen" role="status"></p>
       <div id="treffer" class="stapel">${treffer()}</div>
     </div>`,
-    leiste: { reiter: true }
+    leiste: { reiter: true },
+    danach: ladeScharfe
   }),
   zuruecksetzen: () => { suche = ''; kategorie = null; },
   aktionen: {
@@ -76,6 +106,7 @@ export const uebersicht = {
     suche: (el) => {
       suche = el.value;
       document.getElementById('treffer').innerHTML = treffer();
+      ladeScharfe();
       const n = trefferListe(suche, kategorie).length;
       document.getElementById('trefferzahl').textContent = n ? anzahl(n, 'Rezept', 'Rezepte') : 'Nichts gefunden';
     }

@@ -54,7 +54,10 @@ function kopf(text) {
 /**
  * Der Stand unter `schluessel`. Ohne Speicher (privater Modus, Node) beginnt er leer. Liefert
  * z             der Stand; bleibt immer dasselbe Objekt
- * speichern()   der einzige Weg in den Speicher; wirft `Veraltet` oder `Gesperrt`, statt Fremdes zu überschreiben
+ * speichern()   der einzige Weg in den Speicher; wirft `Veraltet` oder `Gesperrt`, statt Fremdes zu überschreiben. Liefert,
+ *               ob es geklappt hat (false: Speicher voll oder gesperrt; `z` gilt dann nur bis zum Schließen)
+ * ersetze(stand, { aufheben }) alles auf einmal austauschen und speichern. Vorher kommt der bisherige Text unter `.ersetzt`
+ *               (30 Tage); `aufheben: false` lässt das weg. false: Es war kein Platz, und alles ist wie zuvor
  * neuLesen()    `z` aus dem Speicher füllen; true, wenn ein anderes Fenster etwas geändert hatte; wirft `Gesperrt`
  * wandleUm(tun) nach dem Laden der Rezepte aufrufen: `tun(stand)` liefert einen alten Stand im heutigen Format und gilt ab
  *               dann auch für jeden, den `neuLesen` findet. Räumt zu alte Abschriften auf
@@ -101,7 +104,8 @@ export function oeffneSpeicher(schluessel, form) {
     Object.assign(z, stand);
   };
 
-  function speichern() {
+  /** Darf dieses Fenster schreiben? Sonst wirft es, bevor etwas geschehen ist. */
+  function pruefeSchreiben() {
     const dort = lies();
     if (sperre || kopf(dort).format > form.format) {
       sperre = true;
@@ -110,17 +114,35 @@ export function oeffneSpeicher(schluessel, form) {
     // Verglichen wird der ganze Text, nicht nur `nr`: So fällt auch auf, wenn eine alte Fassung der App ohne Nummer
     // geschrieben oder jemand den Stand zurückgesetzt hat. `nr` macht jeden gespeicherten Text einmalig.
     if (dort !== bekannt) throw new Veraltet('Ein anderes Fenster hat gespeichert.');
+  }
+
+  function speichern() {
+    pruefeSchreiben();
     if (alt) {
       if (!umwandler) throw new Error('Der alte Stand ist noch nicht umgewandelt.');
       // Ohne Abschrift bleibt der alte Stand stehen, wie bei vollem Speicher; das nächste Speichern versucht es wieder.
-      if (!hebeAuf(`${schluessel}.v${alt.format}`, alt.text)) return;
+      if (!hebeAuf(`${schluessel}.v${alt.format}`, alt.text)) return false;
       schreibe(`${schluessel}.v${alt.format}.seit`, String(Date.now()));
     }
     const text = JSON.stringify({ ...z, format: form.format, nr: nr + 1 });
-    if (!schreibe(schluessel, text)) return;
+    if (!schreibe(schluessel, text)) return false;
     nr += 1;
     bekannt = text;
     alt = null;
+    return true;
+  }
+
+  function ersetze(stand, { aufheben = true } = {}) {
+    pruefeSchreiben();
+    if (aufheben && bekannt != null) {
+      if (!hebeAuf(`${schluessel}.ersetzt`, bekannt)) return false;
+      schreibe(`${schluessel}.ersetzt.seit`, String(Date.now()));
+    }
+    const vorher = { ...z };
+    fuelle(stand);
+    if (speichern()) return true;
+    fuelle(vorher);
+    return false;
   }
 
   function wandle() {
@@ -133,10 +155,11 @@ export function oeffneSpeicher(schluessel, form) {
     }
   }
 
-  /** Abschriften alter Formate nach 30 Tagen löschen; `.seit` trägt, wann die letzte entstand. */
+  /** Abschriften alter Formate und ersetzter Stände nach 30 Tagen löschen; `.seit` trägt, wann die letzte entstand. */
   function raeumeAbschriften(jetzt) {
-    for (let v = 1; v < form.format; v++) {
-      const unter = `${schluessel}.v${v}`;
+    const formate = Array.from({ length: form.format - 1 }, (_, i) => `v${i + 1}`);
+    for (const art of [...formate, 'ersetzt']) {
+      const unter = `${schluessel}.${art}`;
       const seit = lies(`${unter}.seit`);
       if (seit == null || jetzt - Number(seit) < AUFBEWAHRT) continue;
       for (let n = 1, platz = unter; lies(platz) != null; platz = `${unter}.${++n}`) entferne(platz);
@@ -163,6 +186,7 @@ export function oeffneSpeicher(schluessel, form) {
   return {
     z,
     speichern,
+    ersetze,
     neuLesen() {
       const text = lies();
       if (!sperre && text === bekannt) return false;

@@ -7,11 +7,13 @@ import { richteRoutenEin, finde } from './js/kern/router.js';
 import { richteEinstiegEin, schaueNach, sicher } from './js/kern/einstieg.js';
 import { verteileEreignisse, starteBuehne, nachDemZeichnen, neuZeichnen, takten } from './js/kern/buehne.js';
 import { wechsleBeimStart, sucheUnbekanntesRezept, beobachteFassung } from './js/dienste/fassung.js';
-import { ersetzeFehlendesFoto } from './js/ui/bausteine.js';
+import { beobachteFotos } from './js/dienste/fotos.js';
+import { ersetzeFehlendesFoto, merkeGeladenesFoto } from './js/ui/bausteine.js';
 import { hinweis } from './js/ui/hinweis.js';
 import { unterzone, messeZone, beobachteZone } from './js/ui/unterzone.js';
 import { takt, zeichneKapseln } from './js/ansichten/teile/timer.js';
 import { weiterkochen } from './js/ansichten/teile/weiterkochen.js';
+import { ladeVonDatei } from './js/ansichten/teile/sicherungsblatt.js';
 import { tabelle } from './js/routen.js';
 
 const { appStart } = globalThis;
@@ -35,12 +37,16 @@ nachDemZeichnen((_, meldung) => {
 });
 nachDemZeichnen(() => {
   const wie = beschaedigt();
-  if (wie) hinweis(`Der gespeicherte Stand war beschädigt${wie === 'aufgehoben' ? ' und wurde beiseitegelegt' : ''}.`, { dauer: 10000 });
+  if (wie) {
+    hinweis(`Der gespeicherte Stand war beschädigt${wie === 'aufgehoben' ? ' und wurde beiseitegelegt' : ''}.`,
+      { knopf: 'Sicherung laden', tun: ladeVonDatei, dauer: 20000 });
+  }
   const kochstand = kochstandMeldung();
   if (kochstand) hinweis(kochstand, { dauer: 10000 });
 });
 // Fehlende Fotos ersetzen
 document.addEventListener('error', ersetzeFehlendesFoto, true);
+document.addEventListener('load', merkeGeladenesFoto, true);
 
 async function ladeDaten() {
   const antwort = await fetch('daten.json', { cache: 'no-cache' });
@@ -76,6 +82,7 @@ async function starte() {
   beobachteStand(); // vor der Fassung: Ob ein Timer läuft, sagt der frische Stand
   beobachteFassung();
   appStart.fertig();
+  beobachteFotos();
 }
 
 starte().catch((fehler) => {

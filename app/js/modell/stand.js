@@ -6,12 +6,13 @@
 //           anlass: { art: 'gericht', rezept }; vorgesehen, noch nicht erzeugt: { art: 'menue', datum, zeit }
 //   timer   [{ id: 'rezept/teil/schritt', vorgang, ende, dauer (Minuten), still? }]
 //           Gibt es den Vorgang nicht mehr, ist der Timer von einem beendeten Kochen übrig und gehört zu keinem.
+//   sicherung { um }   wann dieses Gerät zuletzt eine Sicherung gespeichert hat. Ältere Fassungen reichen das Feld durch.
 // Format 1 (Schrittnummern, Kochstand je Rezept und Teileliste) wandelt umwandlung.js um, sobald die Rezepte da sind.
 import { oeffneSpeicher } from '../kern/zustand.js';
 
 export const STANDARD_ZEIT = '19:00';
 
-const LEER = { portionen: {}, plan: [], erledigt: {}, einkauf: {}, bereit: {}, kochen: {}, timer: [] };
+const LEER = { portionen: {}, plan: [], erledigt: {}, einkauf: {}, bereit: {}, kochen: {}, timer: [], sicherung: {} };
 
 /** Ein einzelner Termin und die Vorauswahl werden zu Plan-Einträgen. */
 function terminZuPlan(stand) {
@@ -39,12 +40,29 @@ function kochStandJeListe(stand) {
 const istObjekt = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 
 const istTextliste = (x) => Array.isArray(x) && x.every((e) => typeof e === 'string');
-const istVorgang = (s) => istObjekt(s) && istObjekt(s.anlass) && istTextliste(s.teile) && istTextliste(s.fertig);
-const istTimer = (t) => istObjekt(t) && typeof t.id === 'string' && Number.isFinite(t.ende);
+const istText = (x) => typeof x === 'string';
+const istTimer = (t) => istObjekt(t) && istText(t.id) && Number.isFinite(t.ende);
+/** Was fehlen darf; `null` zählt als fehlend. */
+const wennDa = (passt) => (x) => x == null || passt(x);
+/** Trägt das Objekt in diesen Feldern das Richtige? Felder, die hier nicht stehen, sind frei. */
+const hat = (felder) => (x) => istObjekt(x) && Object.entries(felder).every(([feld, passt]) => passt(x[feld]));
+const zahl = wennDa(Number.isFinite);
+const text = wennDa(istText);
+const textliste = wennDa(istTextliste);
+/** Die Felder eines Vorgangs beschreibt kochfolge.js. Wahrheitswerte stehen hier nicht: An ihnen kann nichts scheitern. */
+const VORGANG = {
+  anlass: hat({ rezept: text }), teile: istTextliste, fertig: istTextliste, jetzt: text, ansicht: wennDa(hat({ karte: istText, ab: zahl })),
+  verlauf: textliste, vorher: text, unterbrochen: text, erschienen: textliste, platz: wennDa(hat({ key: istText, stelle: zahl })),
+  merke: text, von: text, bekannt: textliste, begonnen: zahl, um: zahl
+};
+/** Ist das ein Kochvorgang (Format 2), mit dem Kochfolge und Seiten arbeiten können? */
+export const istVorgang = hat({ ...VORGANG, ruecknahme: wennDa(hat({ key: istText, stand: hat(VORGANG), timer: wennDa(istTimer) })) });
 const istFormat2 = (stand) => stand.format >= 2;
 /** In Format 2 heißt ein Timer „rezept/teil/schritt"; „huhn:7" hat eine alte Fassung hineingeschrieben. */
 const passtTimer = (stand) => (t) => istTimer(t) && (!istFormat2(stand) || t.id.split('/').length === 3);
 const passtKochen = (stand) => (x) => (istFormat2(stand) ? istVorgang(x) : istObjekt(x) && Object.values(x).every(istObjekt));
+
+const istEinkauf = hat({ zukauf: istObjekt, auswahl: istObjekt });
 
 /** Nur die Einträge behalten, die passen; liefert, ob welche weggefallen sind. */
 function behalte(stand, feld, passt) {
@@ -57,7 +75,8 @@ function behalte(stand, feld, passt) {
 
 /**
  * Ein falsch gebauter Kochstand oder Timer kostet nur sich selbst, nie den Plan. Das kommt vor, wenn ein Fenster mit einer
- * Fassung ohne Format-Sperre noch schreibt. Haken im Bereitstellen fallen ebenso weg, aber ohne Meldung.
+ * Fassung ohne Format-Sperre noch schreibt. Haken im Bereitstellen und Einkaufslisten fallen ebenso weg, aber ohne
+ * Meldung; ein Plan-Eintrag ohne Tage gilt, als wäre kein Teil verschoben.
  */
 function saeubere(stand) {
   if (!istFormat2(stand)) {
@@ -66,6 +85,8 @@ function saeubere(stand) {
       if (Object.values(x).some(istObjekt)) for (const liste of Object.keys(x)) if (!istObjekt(x[liste])) delete x[liste];
     }
   }
+  for (const e of stand.plan) if (istObjekt(e) && !istObjekt(e.tage)) e.tage = {};
+  behalte(stand, 'einkauf', istEinkauf);
   const vorher = stand.timer.length;
   stand.timer = stand.timer.filter(passtTimer(stand));
   behalte(stand, 'bereit', istObjekt);
@@ -86,6 +107,6 @@ export const gueltig = (stand) => stand.plan.every((e) => istObjekt(e) && typeof
  * nichts mehr und bittet um Neuladen. Stände ohne Nummer sind Format 1. Was dafür die Rezepte braucht, gehört nicht hierher,
  * sondern nach umwandlung.js.
  */
-export const FORM = { format: 2, leer: LEER, schritte: [terminZuPlan, ohneEinzelEinkauf, kochStandJeListe], gueltig, entbehrlich: ['kochen', 'timer', 'bereit'], saeubere };
+export const FORM = { format: 2, leer: LEER, schritte: [terminZuPlan, ohneEinzelEinkauf, kochStandJeListe], gueltig, entbehrlich: ['kochen', 'timer', 'bereit', 'sicherung'], saeubere };
 
-export const { z, speichern, neuLesen, wandleUm, gesperrt, beschaedigt, gesaeubert } = oeffneSpeicher('rezepte.zustand', FORM);
+export const { z, speichern, ersetze, neuLesen, wandleUm, gesperrt, beschaedigt, gesaeubert } = oeffneSpeicher('rezepte.zustand', FORM);

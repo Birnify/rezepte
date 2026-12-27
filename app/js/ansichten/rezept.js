@@ -2,7 +2,7 @@
 import { esc, dauer, anzahl, kurz } from '../helfer.js';
 import { rezept, erledigt, tageText } from '../modell/rezepte.js';
 import { adresse } from '../adressen.js';
-import { punkt, foto, pfeil } from '../ui/bausteine.js';
+import { punkt, titelfoto, pfeil } from '../ui/bausteine.js';
 import { zurueckKnopf, teilenKnopf } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
 import { rezeptAktionsreihe, rezeptAktionen } from './teile/rezeptleiste.js';
@@ -64,7 +64,7 @@ export const rezeptSeite = {
     merkeRollstand();
     const r = rezept(id);
     return {
-      html: `<div class="kopfbild">${foto(r, 'kopf')}${zurueckKnopf(adresse.rezepte(), 'glas schwebt')}${teilenKnopf('Rezept', 'glas schwebt rechts')}</div>
+      html: `<div class="kopfbild">${titelfoto(r, 'kopf')}${zurueckKnopf(adresse.rezepte(), 'glas schwebt')}${teilenKnopf('Rezept', 'glas schwebt rechts')}</div>
       <div class="blattseite">
         ${kopf(r)}
         ${zeiten(r)}

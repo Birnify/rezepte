@@ -21,15 +21,20 @@ function umgebung(server) {
   // gedaechtnis: was der Browser selbst noch weiß und ohne `cache`-Angabe liefert; halt: Versprechen, auf das eine Datei wartet
   const netz = { an: true, status: {}, anfragen: 0, gedaechtnis: {}, halt: {} };
   const name = (a) => new URL(typeof a === 'string' ? a : a.url, ORT).pathname.slice(3);
+  /** Wie `name`, aber mit dem Teil hinter „?". */
+  const schluessel = (a) => name(a) + new URL(typeof a === 'string' ? a : a.url, ORT).search;
   const caches = {
     open: async (n) => {
       if (!speicher.has(n)) speicher.set(n, new Map());
       const fach = speicher.get(n);
       return {
-        match: async (a) => fach.get(name(a))?.clone(),
-        put: async (a, antwort) => { fach.set(name(a), antwort); },
-        delete: async (a) => fach.delete(name(a)),
-        keys: async () => [...fach.keys()]
+        match: async (a, { ignoreSearch } = {}) => (ignoreSearch
+          ? [...fach].find(([k]) => name(k) === name(a))?.[1] : fach.get(schluessel(a)))?.clone(),
+        put: async (a, antwort) => { if (netz.voll) throw new Error('QuotaExceededError'); fach.set(schluessel(a), antwort); },
+        delete: async (a, { ignoreSearch } = {}) => [...fach.keys()]
+          .filter((k) => (ignoreSearch ? name(k) === name(a) : k === schluessel(a))).map((k) => fach.delete(k)).some(Boolean),
+        keys: async (a, { ignoreSearch } = {}) => (a === undefined ? [...fach.keys()] : [...fach.keys()]
+          .filter((k) => (ignoreSearch ? name(k) === name(a) : k === schluessel(a))).map((k) => ({ url: new URL(k, ORT.replace(/[^/]*$/, '')).href })))
       };
     },
     keys: async () => [...speicher.keys()],
@@ -50,7 +55,7 @@ function umgebung(server) {
     const w = { uebersprungen: false };
     const self = {
       addEventListener: (n, f) => { horcher[n] = f; },
-      location: { origin: 'https://x' },
+      location: { origin: 'https://x', href: ORT + 'sw.js' },
       registration: { scope: ORT },
       clients: { claim: async () => {} },
       skipWaiting: () => { w.uebersprungen = true; }
@@ -68,6 +73,12 @@ function umgebung(server) {
       installiere: () => loese('install'),
       aktiviere: () => loese('activate'),
       nachricht: (data) => horcher.message({ data }),
+      /** Vorladen wie dienste/fotos.js; liefert die Antwort des Service Workers. */
+      ladeVor: async (...fotos) => {
+        let antwort;
+        await loese('message', { data: { fotos }, ports: [{ postMessage: (x) => { antwort = x; } }] });
+        return antwort;
+      },
       hole: async (pfad) => {
         let p;
         const im = [];
@@ -254,6 +265,101 @@ test('Übergang: Die Speicher der Zeit vor „Speicher zuerst" verschwinden erst
   assert.deepEqual([...u.speicher.get('rezepte-inhalt').keys()], ['bilder/a.jpg']);
   u.netz.an = false;
   assert.equal(await w.hole('bilder/a.jpg'), 'foto');
+});
+
+const KLEIN = 'bilder/klein/a.jpg';
+/** Eine laufende App mit einem Foto auf dem Server. */
+async function mitFotos() {
+  const server = { ...app(), 'bilder/a.jpg': 'gross', [KLEIN]: 'klein' };
+  const u = umgebung(server);
+  const w = u.starte(app());
+  await w.installiere();
+  await w.aktiviere();
+  u.netz.anfragen = 0;
+  return { server, u, w, fach: () => u.speicher.get('rezepte-inhalt') };
+}
+
+test('Vorschaubild: einmal geladen, kommt es ohne Netz und ohne Anfrage aus dem Speicher', async () => {
+  const { u, w } = await mitFotos();
+  assert.equal(await w.hole(`${KLEIN}?aa`), 'klein');
+  assert.equal(await w.hole(`${KLEIN}?aa`), 'klein');
+  assert.equal(u.netz.anfragen, 1);
+  u.netz.an = false;
+  assert.equal(await w.hole(`${KLEIN}?aa`), 'klein');
+});
+
+test('Vorschaubild: reicht der Platz für das neue Foto nicht, bleibt das alte liegen', async () => {
+  const { server, u, w, fach } = await mitFotos();
+  await w.hole(`${KLEIN}?aa`);
+  server[KLEIN] = 'neu';
+  u.netz.voll = true;
+  assert.equal(await w.hole(`${KLEIN}?bb`), 'neu');
+  assert.deepEqual([...fach().keys()], [`${KLEIN}?aa`]);
+  u.netz.an = false;
+  assert.equal(await w.hole(`${KLEIN}?bb`), 'klein');
+});
+
+test('Vorschaubild: ein ausgetauschtes Foto wird neu geladen und ersetzt das alte; ohne Netz gilt bis dahin das alte', async () => {
+  const { server, u, w, fach } = await mitFotos();
+  await w.hole(`${KLEIN}?aa`);
+  server[KLEIN] = 'neu';
+  u.netz.an = false;
+  assert.equal(await w.hole(`${KLEIN}?bb`), 'klein');
+  u.netz.an = true;
+  assert.equal(await w.hole(`${KLEIN}?bb`), 'neu');
+  assert.deepEqual([...fach().keys()], [`${KLEIN}?bb`]);
+});
+
+test('Vorschaubild ohne Netz: Ein Bildspeicher von früher hilft mit dem großen Foto aus; ohne beides scheitert es', async () => {
+  const { u, w } = await mitFotos();
+  await w.hole('bilder/a.jpg');
+  u.netz.an = false;
+  assert.equal(await w.hole(`${KLEIN}?aa`), 'gross');
+  await assert.rejects(w.hole('bilder/klein/b.jpg?aa'), /offline/);
+});
+
+test('großes Foto: Netz zuerst; ohne Netz, bei einer Störung oder nach der Zeitgrenze der Speicher', async () => {
+  const { server, u, w } = await mitFotos();
+  assert.equal(await w.hole('bilder/a.jpg'), 'gross');
+  server['bilder/a.jpg'] = 'neu';
+  assert.equal(await w.hole('bilder/a.jpg'), 'neu');
+  u.netz.status = { 'bilder/a.jpg': 503 };
+  assert.equal(await w.hole('bilder/a.jpg'), 'neu');
+  u.netz.status = {};
+  server['bilder/a.jpg'] = 'spaet';
+  let weiter;
+  u.netz.halt = { 'bilder/a.jpg': new Promise((da) => { weiter = da; }) };
+  setTimeout(() => weiter(), 40);
+  assert.equal(await w.hole('bilder/a.jpg'), 'neu');
+  u.netz.an = false;
+  assert.equal(await w.hole('bilder/a.jpg'), 'spaet', 'die späte Antwort liegt im Speicher');
+});
+
+test('Vorladen füllt den Speicher, lädt Vorhandenes nicht erneut und hört ohne Netz auf', async () => {
+  const { u, w, fach } = await mitFotos();
+  assert.equal(await w.ladeVor(`${KLEIN}?aa`, 'bilder/a.jpg', 'bilder/fehlt.jpg'), true, 'ein fehlendes Foto hält nichts auf');
+  assert.deepEqual([...fach().keys()].sort(), ['bilder/a.jpg', `${KLEIN}?aa`]);
+  u.netz.anfragen = 0;
+  assert.equal(await w.ladeVor(`${KLEIN}?aa`, 'bilder/a.jpg'), true);
+  assert.equal(u.netz.anfragen, 0);
+  u.netz.an = false;
+  assert.equal(await w.ladeVor('bilder/neu.jpg'), false);
+  assert.equal(await w.hole(`${KLEIN}?aa`), 'klein');
+  assert.equal(await w.hole('bilder/a.jpg'), 'gross');
+});
+
+test('der Bildspeicher überlebt den Wechsel der Fassung', async () => {
+  const { server, u, w, fach } = await mitFotos();
+  await w.ladeVor(`${KLEIN}?aa`, 'bilder/a.jpg');
+  const zwei = app({ 'app.js': 'zwei()' });
+  Object.assign(server, zwei);
+  const neu = u.starte(zwei);
+  await neu.installiere();
+  await neu.aktiviere();
+  assert.equal(fach().size, 2);
+  u.netz.an = false;
+  assert.equal(await neu.hole('app.js'), 'zwei()');
+  assert.equal(await neu.hole(`${KLEIN}?aa`), 'klein');
 });
 
 test('aus app/ gestartet hält der Service Worker nichts fest', async () => {

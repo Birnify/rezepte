@@ -95,14 +95,16 @@ mkdirSync(dist, { recursive: true });
 
 for (const ordner of ['app', 'bilder']) {
   const quelle = join(WURZEL, ordner);
-  if (existsSync(quelle)) cpSync(quelle, ordner === 'app' ? dist : join(dist, ordner), { recursive: true, filter: (q) => !/[\\/]app[\\/](test([\\/]|$)|ARCHITEKTUR\.md$)/.test(q) });
+  if (existsSync(quelle)) cpSync(quelle, ordner === 'app' ? dist : join(dist, ordner), { recursive: true, filter: (q) => !/[\\/]app[\\/](test([\\/]|$)|ARCHITEKTUR\.md$)|[\\/]klein[\\/]farben\.json$/.test(q) });
   else console.warn(`Hinweis: ${ordner}/ fehlt, wird übersprungen.`);
 }
 
 const aktive = ergebnis.rezepte.filter((r) => r.status === 'aktiv');
+/** Zu jedem Foto seine mittlere Farbe; sie sagt der App auch, dass es ein Vorschaubild gibt. */
+const mitFarbe = (x) => (ergebnis.bildfarben[x.bild] ? { ...x, bildfarbe: ergebnis.bildfarben[x.bild] } : x);
 writeFileSync(join(dist, 'daten.json'), JSON.stringify({
   stand: new Date().toISOString(),
-  rezepte: aktive,
+  rezepte: aktive.map((r) => ({ ...mitFarbe(r), bausteine: r.bausteine.map(mitFarbe) })),
   vorrat: ergebnis.vorrat,
   schrittnummern: ergebnis.schrittnummern,
 }));
