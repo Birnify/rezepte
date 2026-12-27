@@ -31,14 +31,14 @@ Object.assign(daten, { stand: '2026-12-26T08:00:00.000Z', rezepte: ['r', 'eins']
 const vorgang = () => ({
   anlass: { art: 'gericht', rezept: 'r' }, teile: ['r/a', 'r/b'], fertig: ['r/a/s01', 'r/a/s02'], bekannt: ['r/a/s01', 'r/a/s02', 'r/a/s03', 'r/b/s01', 'r/b/s02'],
   jetzt: 'r/b/s01', verlauf: ['r/a/s01', 'r/a/s02'], ansicht: { karte: 'r/a/s01', ab: 0 }, platz: { key: 'r/a/s01', stelle: 0 }, vorher: 'r/a', unterbrochen: 'r/b',
-  erschienen: ['r/a/s02'], merke: 'eins~1', von: '#/plan', ausPause: true, begonnen: T - 9 * MIN, um: T - MIN
+  erschienen: ['r/a/s02'], merke: 'eins~1', von: '#/plan', ausPause: true, ofen: { 'r/a/s01': 'kuehlt', 'r/a/s02': 'laeuft' }, begonnen: T - 9 * MIN, um: T - MIN
 });
 const heil = () => ({
   portionen: { r: 4 }, plan: [{ rezept: 'r', datum: '2099-01-02', zeit: '19:00', tage: { a: '2099-01-01', b: null }, ab: '2026-12-26', einkauf: true }, { rezept: 'eins', datum: null, zeit: '19:00', tage: {} }],
   erledigt: { eins: { a: true } }, einkauf: { '*': { zukauf: {}, auswahl: { 'salz|g': false } } }, bereit: { r: { 'a:0': true, 'geraet:Topf': true } },
   kochen: { 'r~1': { ...vorgang(), ruecknahme: { key: 'r/a/s02', stand: vorgang(), timer: { id: 'r/a/s02', vorgang: 'r~1', ende: T, dauer: 30 } } } },
   timer: [{ id: 'r/a/s02', vorgang: 'r~1', ende: T + 20 * MIN, dauer: 30 }, { id: 'eins/a/s02', vorgang: null, ende: T - MIN, dauer: 30, still: true }],
-  sicherung: { um: T }, laeuten: { endlos: true }
+  sicherung: { um: T }, laeuten: { endlos: true }, ofen: { grad: 220, art: 'Umluft', um: T }
 });
 const TIEF = '['.repeat(5000) + ']'.repeat(5000);
 const link = async (paket) => `1${await packe(JSON.stringify({ f: 2, v: T, ...paket }).replace('"TIEF"', TIEF))}`;
@@ -127,7 +127,7 @@ test('falsche Arten: Das Feld oder der Eintrag fällt weg, der Rest bleibt', () 
   for (const [name, plan] of Object.entries({ datum: { datum: '2026-02-31' }, monat: { datum: '2026-99-01' }, zeit: { zeit: '99:99' }, tage: { tage: { a: boese } }, rezept: { rezept: boese }, eigen: { rezept: '__proto__' } })) {
     assert.equal(mit((s) => { Object.assign(s.plan[0], plan); }), null, name);
   }
-  assert.equal(mit((s) => { s.portionen.r = 1e308; }), null);
+  for (const wert of [1e308, 0, boese]) assert.equal(mit((s) => { s.portionen.r = wert; }), null);
 });
 
 test('zufällig verformte Stände: Prüfen wirft nie, und mit dem, was durchkommt, rechnet die App ohne Fehler', async (t) => {

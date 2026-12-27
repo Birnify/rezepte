@@ -3,6 +3,7 @@ import { esc, fett, portionenText } from '../helfer.js';
 import { rezept, baustein, portionen, faktor, naechstePortionen, setzePortionen, ansatzHinweis } from '../modell/rezepte.js';
 import { schrittSatz, hinweisZeile, fertigZeile } from '../modell/schrittangaben.js';
 import { adresse } from '../adressen.js';
+import { zutatAngabe } from '../modell/beugung.js';
 import { punkt, zutatZeile } from '../ui/bausteine.js';
 import { zurueckZeile, teilenKnopf } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
@@ -37,7 +38,7 @@ function schrittZeile(r, b, s, i) {
 }
 
 function inhalt(r, b) {
-  if (gezeigt === 'zutaten') return b.zutaten.map((x) => zutatZeile(x, faktor(r))).join('');
+  if (gezeigt === 'zutaten') return b.zutaten.map((x) => zutatZeile(zutatAngabe(x, faktor(r)))).join('');
   return umgerechnetZeile(r, 'zeile neben') + b.schritte.map((s, i) => schrittZeile(r, b, s, i)).join('');
 }
 

@@ -9,9 +9,9 @@ const ohneUhr = (text) => text.replace(/\d+(:\d\d)+/g, '');
 
 /** Was auf der Karte zu lesen ist. Timer gehören nicht dazu: Kommt nur eine Zeile unten hinzu, bleibt die Karte gesehen. */
 export function leseText({ karte, pause }) {
-  if (karte) return JSON.stringify([karte.key, karte.satz, karte.hinweise]);
-  const { satz, dann, zurueckgestellt, ausserdem } = pause;
-  return JSON.stringify(['pause', ohneUhr(satz), dann?.titel, dann?.satz, zurueckgestellt.map((x) => x.text), ausserdem.map((x) => x.id)]);
+  if (karte) return JSON.stringify([karte.key, karte.satz, karte.hinweise, karte.warnung]);
+  const { satz, dann, zurueckgestellt, ausserdem, ofen } = pause;
+  return JSON.stringify(['pause', ohneUhr(satz), dann?.titel, dann?.satz, ofen?.text, zurueckgestellt.map((x) => x.text), ausserdem.map((x) => x.id)]);
 }
 
 /** Merkt sich für die gezeigte Karte, ob ihr Ende im Bild war; `ungelesen`: Rechts steht „Rest lesen". */

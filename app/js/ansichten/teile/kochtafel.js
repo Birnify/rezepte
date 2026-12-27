@@ -3,7 +3,7 @@ import { esc, fett } from '../../helfer.js';
 import { punkt } from '../../ui/bausteine.js';
 import { kreuz, uhr, aktionsSymbol, liste as listeSymbol } from '../../ui/icons.js';
 import {
-  fortschritt, restAngabe, rueckText, umgerechnetZeile, gradFest, wechselBlock, farbBlock, mitUhr, kochKnoepfe
+  fortschritt, restAngabe, rueckText, umgerechnetZeile, gradFest, wechselBlock, farbBlock, mitUhr, kochKnoepfe, warnZeile, ofenZiel
 } from './kochteile.js';
 import { kochAblage } from './kochablage.js';
 import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
@@ -21,13 +21,13 @@ const hinweise = (texte, wecker) => texte.map((h) => `<p class="kochhinweis" lan
 
 /** Satz mit Hinweisen; `zusatz` steht dazwischen. */
 const satzFlaeche = (karte, name, zusatz = '') => `<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="${esc(name)}"><p id="satz" lang="de">${fett(karte.satz)}</p>`
-  + `${zusatz}${hinweise(karte.hinweise, karte.wecker)}</div>`;
+  + `${zusatz}${warnZeile(karte.warnung, 'kochhinweis')}${hinweise(karte.hinweise, karte.wecker)}</div>`;
 
 /** Der Satz der Pause und was danach kommt. */
-function pausenFlaeche({ wechsel, satz, weiterUm, bereit, dann, zurueckgestellt, offenLassen, wecker }) {
+function pausenFlaeche({ wechsel, satz, uhrBis, ofen, dann, zurueckgestellt, offenLassen, wecker }) {
   const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
-  return `${wechselBlock({ wechsel })}<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="Pause"><p id="satz" lang="de">${mitUhr(fett(satz), bereit ? null : weiterUm)}</p>${hinweise(offenLassen ? [OFFEN_LASSEN] : [], wecker)}`
-    + `<div class="pausenteil">${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}</div></div>`;
+  return `${wechselBlock({ wechsel })}<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="Pause"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${hinweise([ofen?.text, offenLassen && OFFEN_LASSEN].filter(Boolean), wecker)}`
+    + `<div class="pausenteil">${ofenZiel(ofen?.ziel)}${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}</div></div>`;
 }
 
 function kopf({ karte, zaehler, rest }, ziel) {

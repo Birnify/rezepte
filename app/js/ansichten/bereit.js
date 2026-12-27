@@ -1,7 +1,7 @@
 // Bereitstellen: die Teile wählen, die jetzt gekocht werden, und ihre Zutaten abhaken.
 import { woher, ersetze, verlasse } from '../kern/router.js';
 import { adresse } from '../adressen.js';
-import { esc, fett, kurz, dauer, mengeText, zutatMenge, tagKurz, tagPlus, heute } from '../helfer.js';
+import { esc, fett, kurz, dauer, tagKurz, tagPlus, heute } from '../helfer.js';
 import { rezept, baustein, faktor, arbeitVon } from '../modell/rezepte.js';
 import { kochAuswahl, kocheTeile, merkeStartort, wartetAufAngabe } from '../modell/kochen.js';
 import { vorgang } from '../modell/vorgang.js';
@@ -9,6 +9,7 @@ import { folgeDauer, LAENGER } from '../modell/kochfolge.js';
 import { laufAngabe } from '../modell/laufend.js';
 import { erledigeWartenden, verlaengereWartenden } from '../modell/abschluss.js';
 import { abgelaufen } from '../modell/timer.js';
+import { zutatAngabe } from '../modell/beugung.js';
 import { nachsehZeilen } from '../modell/schrittangaben.js';
 import {
   bereitHaken, setzeBereit, bereitStand, bereitZaehler, fuerWann, teileZurWahl, geraeteFuer, geraetSchluessel, portionenHinweis, groessereMenge, schonErledigt, losText
@@ -98,9 +99,8 @@ function teileWahl(r, teile, bausteine, lauf) {
 }
 
 function bausteinKarte(b, haken, f) {
-  const zeilen = b.zutaten.map((x, i) => hakenZeile({
-    aktion: 'bereit', key: `${b.id}:${i}`, an: haken[`${b.id}:${i}`],
-    name: x.name, unter: x.vorbereitung, rechts: mengeText(zutatMenge(x, f), x.einheit)
+  const zeilen = b.zutaten.map((x) => zutatAngabe(x, f)).map((x, i) => hakenZeile({
+    aktion: 'bereit', key: `${b.id}:${i}`, an: haken[`${b.id}:${i}`], name: x.name, unter: x.vorbereitung, rechts: x.menge
   }));
   return `<div class="karte bereitgruppe"><div class="titelzeile karten-titel">${punkt(b)}<h3>${esc(b.name)}</h3>`
     + `<span class="bereitminuten nur-tablet">${dauer(arbeitVon(b))}</span></div>

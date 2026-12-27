@@ -57,7 +57,7 @@ const ganz = (von, bis) => (x) => (Number.isInteger(x) ? zahl(von, bis)(x) : und
 const janein = (x) => (typeof x === 'boolean' ? x : undefined);
 const zeitpunkt = zahl(...ZEITEN);
 const verweis = (x) => (istAdresse(x) && x.length <= GRENZEN.verweis ? x : undefined);
-const portion = (x) => (x > 0 ? zahl(0, GRENZEN.portionen)(x) : undefined);
+const portion = (x) => (zahl(0, GRENZEN.portionen)(x) || undefined);
 const tag = (x) => {
   const [, j, m, t] = (typeof x === 'string' && /^(20\d\d)-(\d\d)-(\d\d)$/.exec(x)) || [];
   return j && new Date(Date.UTC(j, m - 1, t)).toISOString().startsWith(x) ? x : undefined;
@@ -105,6 +105,7 @@ const VORGANG = {
   teile: liste(name), fertig: liste(schritt), bekannt: liste(schritt), verlauf: liste(karte), erschienen: liste(schritt),
   jetzt: oderNull(karte), ansicht: objekt({ karte, ab: ganz(0, GRENZEN.schritte) }, ['karte']), platz: objekt({ key: schritt, stelle: ganz(-1, GRENZEN.schritte) }, ['key', 'stelle']),
   vorher: oderNull(name), unterbrochen: oderNull(name), merke: oderNull(name), ausPause: janein, nurTimer: janein,
+  ofen: jeName((x) => (['kuehlt', 'laeuft'].includes(x) ? x : undefined)),
   von: verweis, begonnen: zeitpunkt, um: zeitpunkt
 };
 const NOETIG = ['anlass', 'teile', 'fertig'];

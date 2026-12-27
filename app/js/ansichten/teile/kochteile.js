@@ -3,9 +3,9 @@ import { esc, dauer, kurz, portionenText } from '../../helfer.js';
 import { faktor, portionen } from '../../modell/rezepte.js';
 import { vorgang } from '../../modell/vorgang.js';
 import { stelleText } from '../../modell/kochfolge.js';
-import { punkt } from '../../ui/bausteine.js';
+import { punkt, foto, pfeil } from '../../ui/bausteine.js';
 import { zeitHtml } from '../../ui/zeit.js';
-import { aktionsSymbol } from '../../ui/icons.js';
+import { aktionsSymbol, ofen as ofenSymbol, warnung } from '../../ui/icons.js';
 
 /** Die Stelle im Balken (ab 0): die gezeigte Karte, in der Pause das zuletzt Erledigte. */
 export const stelle = (bild) => (bild.nummer ?? bild.erledigt) - 1;
@@ -68,6 +68,18 @@ export function wechselBlock({ wechsel, b }) {
   return `<div class="farbblock mitknopf" style="--farbe:${esc(teil.farbe || '#6E7480')}"><b lang="de">${esc(wechsel.titel)}</b><span lang="de">${esc(wechsel.grund)}</span>`
     + `<button type="button" class="rueckgaengig" data-aktion="zuruecknehmen" aria-label="${esc(wechsel.rueckgaengig)}">${aktionsSymbol('rueckgaengig')}Rückgängig</button></div>`;
 }
+
+/** Eine Warnung vor den übrigen Hinweisen: Warnsymbol, halbfett, nie rot (Rot heißt nur „abgelaufen"). */
+export const warnZeile = (text, klasse = '') => (text ? `<p class="warnzeile ${klasse}" lang="de">${warnung}<b>${gradFest(esc(text))}</b></p>` : '');
+
+/** Der Weg zu dem, was den Ofen anderswo belegt: in das andere Kochen oder zur Zeile des wartenden Teils (entwurf-vorschau V-C42). */
+export const ofenZiel = (ziel) => (ziel ? `<button type="button" class="ofenziel" ${ziel.vorgang ? `data-aktion="laeuftWeiter" data-key="${esc(ziel.vorgang)}"` : `data-aktion="timerSprung" data-key="${esc(ziel.timer)}"`}>`
+  + `${foto(ziel.r, 'zeilenbild', 'width="40" height="40"')}<span class="zeile-text"><b lang="de">Zu ${esc(ziel.name)}</b><span>${esc(ziel.stelle)}</span></span>${pfeil}</button>` : '');
+
+/** Was gerade im Ofen ist (V-C45, V-C49, V-C50). */
+export const ofenFlaeche = (ofen) => (ofen ? `<div class="ofenflaeche">${ofenSymbol}<div class="spalte"><b>${gradFest(esc(ofen.titel))}</b>`
+  + ofen.zeilen.map((x) => `<span lang="de">${esc(x.name)}${x.was ? ` · ${gradFest(esc(x.was))}` : ''}${x.timer ? ` · noch ${zeit(x.timer, 'ofenzeit')}` : ''}</span>`).join('')
+  + `${ofen.geteilt ? `<span>${esc(ofen.geteilt)}</span>` : ''}${ofen.danach ? `<span class="leise">${gradFest(esc(ofen.danach))}</span>` : ''}</div></div>` : '');
 
 /** Aussehen der Knöpfe je Handlung; Text und Handlung nennt das Modell. */
 const HAUPT = {

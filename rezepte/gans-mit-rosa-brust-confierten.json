@@ -316,7 +316,6 @@
           "timer": 30,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Abkühlen lassen, binnen 2 Std. kalt stellen.",
           "fertig": "die Jus den Löffelrücken überzieht"
         }
       ]
@@ -337,8 +336,7 @@
       "zukaufen": null,
       "arbeit": 10,
       "braucht": [
-        "poekeln",
-        "jus"
+        "poekeln"
       ],
       "zutaten": [
         {
@@ -362,31 +360,31 @@
       ],
       "schritte": [
         {
-          "id": "s06",
-          "text": "Sind die Knochen aus dem Ofen: Ofen auf **90 °C** Ober-/Unterhitze stellen. Ist er noch heiß, die Tür offen lassen, ca. **15 Minuten**.",
-          "timer": 15,
-          "frei": true,
-          "waehrend": "jus/s07",
-          "fertig": "der Ofen 90 °C hat, höchstens 100 °C",
-          "geraet": { "name": "ofen", "grad": 90, "art": "Ober-/Unterhitze" }
-        },
-        {
           "id": "s01",
           "text": "Salz von den Keulen abwischen.",
           "timer": null,
-          "waehrend": "keulen/s06"
+          "waehrend": null
         },
         {
           "id": "s02",
           "text": "Keulen mit **4 Zehen** Knoblauch und **4 Zweigen** Thymian in einen Bräter legen.",
           "timer": null,
-          "waehrend": "keulen/s06"
+          "waehrend": null
         },
         {
           "id": "s03",
           "text": "Mit **500 g** Gänseschmalz bedecken.",
           "timer": null,
-          "waehrend": "keulen/s06"
+          "waehrend": null
+        },
+        {
+          "id": "s06",
+          "text": "Ofen auf **90 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 90, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s05",
@@ -399,7 +397,7 @@
           "text": "Den Bräter in den Ofen stellen und die Keulen bei **90 °C** **3–4 Stunden** garen.",
           "timer": 180,
           "frei": true,
-          "waehrend": "jus/s07",
+          "waehrend": null,
           "hinweis": "Danach im Fett abkühlen lassen, binnen 2 Std. kalt stellen.",
           "fertig": "sich das Fleisch leicht vom Knochen löst",
           "geraet": { "name": "ofen", "grad": 90, "art": "Ober-/Unterhitze" }

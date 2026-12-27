@@ -6,14 +6,15 @@
 //           anlass: { art: 'gericht', rezept }; vorgesehen, noch nicht erzeugt: { art: 'menue', datum, zeit }
 //   timer   [{ id: 'rezept/teil/schritt', vorgang, ende, dauer (Minuten), still? }]
 //           Gibt es den Vorgang nicht mehr, ist der Timer von einem beendeten Kochen übrig und gehört zu keinem.
+//   ofen    { grad, art, um }   wie heiß der Ofen war, als er zuletzt leer oder umgestellt wurde (ofen.js)
 //   laeuten { endlos }   die App läutet seit Stufe 6 ohne Zeitgrenze; siehe `stelleAlteStill` in timer.js
-//   sicherung { um }   wann dieses Gerät zuletzt eine Sicherung gespeichert hat. Ältere Fassungen reichen beide Felder durch.
+//   sicherung { um }   wann dieses Gerät zuletzt eine Sicherung gespeichert hat. Ältere Fassungen reichen diese drei Felder durch.
 // Format 1 (Schrittnummern, Kochstand je Rezept und Teileliste) wandelt umwandlung.js um, sobald die Rezepte da sind.
 import { oeffneSpeicher } from '../kern/zustand.js';
 
 export const STANDARD_ZEIT = '19:00';
 
-const LEER = { portionen: {}, plan: [], erledigt: {}, einkauf: {}, bereit: {}, kochen: {}, timer: [], sicherung: {}, laeuten: {} };
+const LEER = { portionen: {}, plan: [], erledigt: {}, einkauf: {}, bereit: {}, kochen: {}, timer: [], sicherung: {}, laeuten: {}, ofen: {} };
 
 /** Ein einzelner Termin und die Vorauswahl werden zu Plan-Einträgen. */
 function terminZuPlan(stand) {
@@ -54,7 +55,7 @@ const istTimer = hat({ id: istText, ende: Number.isFinite, vorgang: text, dauer:
 const VORGANG = {
   anlass: hat({ rezept: text }), teile: istTextliste, fertig: istTextliste, jetzt: text, ansicht: wennDa(hat({ karte: istText, ab: zahl })),
   verlauf: textliste, vorher: text, unterbrochen: text, erschienen: textliste, platz: wennDa(hat({ key: istText, stelle: zahl })),
-  merke: text, von: text, bekannt: textliste, begonnen: zahl, um: zahl
+  merke: text, von: text, bekannt: textliste, ofen: wennDa(istObjekt), begonnen: zahl, um: zahl
 };
 /** Ist das ein Kochvorgang (Format 2), mit dem Kochfolge und Seiten arbeiten können? */
 export const istVorgang = hat({ ...VORGANG, ruecknahme: wennDa(hat({ key: istText, stand: hat(VORGANG), timer: wennDa(istTimer) })) });
@@ -108,6 +109,6 @@ export const gueltig = (stand) => stand.plan.every((e) => istObjekt(e) && typeof
  * nichts mehr und bittet um Neuladen. Stände ohne Nummer sind Format 1. Was dafür die Rezepte braucht, gehört nicht hierher,
  * sondern nach umwandlung.js.
  */
-export const FORM = { format: 2, leer: LEER, schritte: [terminZuPlan, ohneEinzelEinkauf, kochStandJeListe], gueltig, entbehrlich: ['kochen', 'timer', 'bereit', 'sicherung', 'laeuten'], saeubere };
+export const FORM = { format: 2, leer: LEER, schritte: [terminZuPlan, ohneEinzelEinkauf, kochStandJeListe], gueltig, entbehrlich: ['kochen', 'timer', 'bereit', 'sicherung', 'laeuten', 'ofen'], saeubere };
 
 export const { z, speichern, ersetze, neuLesen, wandleUm, gesperrt, beschaedigt, gesaeubert } = oeffneSpeicher('rezepte.zustand', FORM);

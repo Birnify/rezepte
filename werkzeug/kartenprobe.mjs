@@ -35,7 +35,8 @@ const FAELLE = [
   { name: 'vollster Fall, Timer des Schritts in der Karte', zeile: true, aktion: true, voll: true, knopf: true },
   { name: 'Ton-Zeile', ton: 'aus' },
   { name: 'vollster Fall mit roter Ton-Zeile', ton: 'um', aktion: true, voll: true, rueckgaengig: true },
-  { name: 'Restzeit wird nach dem Zeichnen länger', nachher: true, zeile: true }
+  { name: 'Restzeit wird nach dem Zeichnen länger', nachher: true, zeile: true },
+  { name: 'Ofen-Schritte mit Warnung, Vorheizen als Abkühl-Karte', ofen: true, zeile: true }
 ];
 
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json' };

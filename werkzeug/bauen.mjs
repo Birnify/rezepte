@@ -11,10 +11,12 @@ const SEITE_URL = (process.env.SEITE_URL || 'https://birnify.github.io/rezepte/'
 const html = (text) => String(text)
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const { timerBis } = await import('../app/js/modell/schrittangaben.js');
+const { beuge, beugeName } = await import('../app/js/modell/beugung.js');
 
 const ohneMarken = (text) => ohneKlammern(text).replaceAll('**', '');
 const zahl = (n) => String(n).replace('.', ',');
-const zutatZeile = (z) => [z.menge === null ? null : zahl(z.menge), z.menge === null ? null : z.einheit, z.name]
+/** Was Bring als Zutat liest; gebeugt wie in der App. */
+const zutatZeile = (z) => [z.menge === null ? null : zahl(z.menge), z.menge === null ? null : beuge(z.einheit || '', z.menge), beugeName(z.name, z.menge, z.einheit)]
   .filter(Boolean).join(' ');
 
 const dauerText = (min) => (min >= 60 ? `${zahl(Math.round((min / 60) * 10) / 10)} Std.` : `${min} Min.`);

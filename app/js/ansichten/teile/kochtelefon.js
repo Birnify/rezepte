@@ -7,7 +7,7 @@ import { kartenAktion } from '../../modell/kochfuss.js';
 import { punkt, pfeil } from '../../ui/bausteine.js';
 import { liste as listeSymbol, uhr, aktionsSymbol } from '../../ui/icons.js';
 import {
-  fortschritt, restAngabe, rueckText, umgerechnetZeile, gradFest, restHtml, mitUhr, wechselBlock, farbBlock, kochKnoepfe, timerZeile
+  fortschritt, restAngabe, rueckText, umgerechnetZeile, gradFest, restHtml, mitUhr, wechselBlock, farbBlock, kochKnoepfe, timerZeile, warnZeile, ofenZiel
 } from './kochteile.js';
 import { fussTimer } from './fusstimer.js';
 import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
@@ -39,7 +39,7 @@ function mengen(zutaten) {
 }
 
 /** Alles, was man vor dem Handeln wissen muss, in einem Block. Die Reihenfolge bestimmt das Modell. */
-const hinweisBlock = (hinweise, wecker) => (hinweise.length || wecker ? `<div class="hinweisblock">${hinweise
+const hinweisBlock = (hinweise, wecker, warnung) => (hinweise.length || wecker || warnung ? `<div class="hinweisblock">${warnZeile(warnung)}${hinweise
   .map((h) => `<p lang="de">${gradFest(fett(h))}</p>`).join('')}${wecker ? `<p>${weckerSatz(wecker)}</p>` : ''}</div>` : '');
 
 /** Gesperrt, bis die Karte gelesen ist; der Grund steht dann im Knopf. */
@@ -56,14 +56,14 @@ function aktionsKnopf({ art, text, bis }, inKarte) {
 }
 
 const schrittInhalt = (r, karte, verdraengt) => `${wechselBlock(karte)}<div class="satzteil"><p id="satz" lang="de">${fett(karte.satz)}</p>`
-  + `${umgerechnetZeile(r, 'umgerechnet')}${hinweisBlock(karte.hinweise, karte.wecker)}</div>${mengen(karte.zutaten)}${verdraengt.map((x) => aktionsKnopf(x, true)).join('')}`;
+  + `${umgerechnetZeile(r, 'umgerechnet')}${hinweisBlock(karte.hinweise, karte.wecker, karte.warnung)}</div>${mengen(karte.zutaten)}${verdraengt.map((x) => aktionsKnopf(x, true)).join('')}`;
 
-function pausenInhalt({ wechsel, satz, weiterUm, bereit, dann, zurueckgestellt, ausserdem, offenLassen, wecker }) {
+function pausenInhalt({ wechsel, satz, uhrBis, ofen, dann, zurueckgestellt, ausserdem, offenLassen, wecker }) {
   const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
   const bereitlegen = dann?.zutaten.length ? `<div><h2 class="kleintitel">Dafür bereitlegen</h2>${mengen(dann.zutaten)}</div>` : '';
   const wartet = ausserdem.length
     ? `<div><h2 class="kleintitel">${dann ? 'Außerdem wartet' : 'Wartet noch'}</h2><div class="karte">${ausserdem.map(timerZeile).join('')}</div></div>` : '';
-  return `${wechselBlock({ wechsel })}<div class="satzteil"><p id="satz" lang="de">${mitUhr(fett(satz), bereit ? null : weiterUm)}</p>${hinweisBlock(offenLassen ? [OFFEN_LASSEN] : [], wecker)}</div>`
+  return `${wechselBlock({ wechsel })}<div class="satzteil"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${hinweisBlock([ofen?.text, offenLassen && OFFEN_LASSEN].filter(Boolean), wecker)}</div>${ofenZiel(ofen?.ziel)}`
     + `${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}${bereitlegen}${wartet}`;
 }
 

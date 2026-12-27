@@ -24,19 +24,25 @@
 //   von           die Adresse, von der aus das Kochen begonnen wurde
 //   bekannt       alle Schritte der Teile in der Reihenfolge, mit der zuletzt gekocht wurde; daran erkennt umwandlung.js
 //                 nach einer Rezeptänderung neue und umgestellte Schritte. Fehlt an Vorgängen aus Stufe 2
+//   ofen          { Schritt: 'kuehlt' | 'laeuft' } erledigte Vorheiz-Schritte, deren Karte anders lautete (ofen.js); darf fehlen
 //   begonnen, um  Beginn und letzte Handlung (Ansehen zählt nicht)
 import { timerDauer, timerKurz, kurz, grossAnfang, zahl } from '../helfer.js';
 import { z, speichern } from './stand.js';
-import { arbeitVon, faktor } from './rezepte.js';
+import { arbeitVon, faktor, erledigt } from './rezepte.js';
 import { teilKey, vorgang, vorgangFuer, neueKennung, leererVorgang } from './vorgang.js';
 import { kochSchritte, schrittText, gerundeteRestzeit, gegenText } from './kochen.js';
 import { zutatenImSchritt } from './schrittzutaten.js';
 import { hinweisZeile, fertigZeile, lagerZeile, nachsehZeilen } from './schrittangaben.js';
 import {
-  findeTimer, timerListe, timerOrt, timerTeil, starteTimer, beendeTimer, setzeTimerZurueck, stelleTimerHer, verlaengereTimer, stelleStill,
+  findeTimer, timerListe, timerOrt, istLose, timerTeil, starteTimer, beendeTimer, setzeTimerZurueck, stelleTimerHer, verlaengereTimer, stelleStill,
   timerDesTeils, gehoertZu, raeumeVorgaenger, istLangeDauer, istLangerTimer,
   abgelaufen, ablageZeit, restSekunden, uhrText
 } from './timer.js';
+import { hatBegonnen, liegtGeblieben } from './lebenslauf.js';
+import { istFrei, istGebunden, offener, teilFertig, teilVon, mitKey, gelegtIn } from './kochteil.js';
+import {
+  belegungen, belegungVon, belegtBis, imWeg, haeltSelbst, istVorheizen, vertraegt, passeAn, angepasst, verlassen, belegtWarnung, belegtGrund, ofenEinstellung
+} from './ofen.js';
 import { nachRang, timerZeile, ruecknahmeText } from './kochfuss.js';
 
 const MINUTE = 60000;
@@ -45,29 +51,10 @@ const PAUSE = 'pause';
 export const LAENGER = 5;
 
 // ---------- Regeln ----------
-// Ein Teil: { id, b, schritte, braucht, erledigt, warten, offenBis }. `id` und `braucht` sind Schlüssel „rezept/teil",
-// `erledigt`: Menge der Schritte (`key`), `warten`: laufende und abgelaufene Wartezeiten (Schritt → Ende), bis der Schritt
-// danach erledigt ist, `offenBis`: Ende eines Timers am ersten offenen Schritt. Die Reihenfolge der Schritte sagt `nr`.
+// Teile und Schritte beschreibt kochteil.js, den Ofen ofen.js. `merk`: { letzter, unterbrochen, ofen }, womit die Regeln neben
+// den Teilen rechnen; `ofen`: { fremd, zuletzt } (andere Belegungen, letzte Benutzung).
 
-const istFrei = (s) => !!s.timer && s.frei === true;
-const istGebunden = (s) => !!s.timer && s.frei !== true;
-const offener = (t) => t.schritte.find((s) => !t.erledigt.has(s.key)) || null;
-const teilFertig = (t) => !offener(t) && !t.warten.size;
 const restWarten = (t) => t.schritte.reduce((summe, s) => summe + (istFrei(s) && !t.erledigt.has(s.key) ? s.timer : 0), 0);
-const teilVon = (teile, s) => teile.find((t) => t.id === s.teil);
-const mitKey = (schritte, key) => schritte.find((s) => s.key === key) || null;
-
-/** Die Warteschritte, in deren Zeit das Rezept den Schritt legt (`waehrend`, auch über einen weiteren Warteschritt). */
-function gelegtIn(s, teile) {
-  const keys = [];
-  for (let x = s; x.waehrend != null;) {
-    const { waehrend, nr } = x;
-    x = teile.map((t) => mitKey(t.schritte, waehrend)).find(Boolean);
-    if (!x || x.nr >= nr || !istFrei(x)) break;
-    keys.push(x.key);
-  }
-  return keys;
-}
 
 /** Wartezeiten des eigenen Teils, deren Ergebnis der Schritt braucht: alle davor, in die er nicht gelegt ist. */
 function wartetAuf(t, s, teile) {
@@ -108,17 +95,21 @@ function stoerung(t, s, teile, warten) {
 }
 
 /** Was genau jetzt dran ist: { schritt, zurueckgestellt }; `schritt` null, wenn nichts geht. */
-function jetztDran(teile, { letzter, unterbrochen }, jetzt) {
+function jetztDran(teile, { letzter, unterbrochen, ofen }, jetzt) {
   const warten = Object.assign(laufende(teile, jetzt), { jetzt });
   // Nachsehen (nichts mehr offen) geht immer.
-  const bereit = teile.map((t) => ({ t, ...wieWeiter(t, teile) }))
+  const alle = teile.map((t) => ({ t, ...wieWeiter(t, teile) }))
     .filter(({ t, schritt, ab }) => schritt && ab <= jetzt && (!offener(t) || !gesperrt(t, schritt, teile, warten)));
+  // Regel 8: Ein Ofen-Schritt beginnt nicht, solange etwas anderes den Ofen anders braucht. Wer ihn selbst belegt, darf weiter.
+  const belegt = belegungen(teile, ofen?.fremd ?? [], jetzt);
+  const ohneOfen = alle.map((x) => ({ ...x, weg: x.t.offenBis != null || haeltSelbst(x.t.id, belegt) ? [] : imWeg(x.schritt, belegt) })).filter((x) => x.weg.length);
+  const zurueckgestellt = ohneOfen.sort((a, b) => restWarten(b.t) - restWarten(a.t)).map(({ schritt, weg }) => ({ schritt, belegt: weg[0] }));
+  const bereit = alle.filter((x) => !ohneOfen.some(({ t }) => t === x.t));
   // Regel 4: Abgelaufenes geht vor, das am längsten abgelaufene zuerst.
   const seit = ({ t }) => Math.min(...[...t.warten.values(), t.offenBis ?? Infinity].filter((ende) => ende <= jetzt));
   const [zurueck] = bereit.filter((x) => seit(x) < Infinity).sort((a, b) => seit(a) - seit(b));
-  if (zurueck) return { schritt: zurueck.schritt, zurueckgestellt: [] };
+  if (zurueck) return { schritt: zurueck.schritt, zurueckgestellt };
 
-  const zurueckgestellt = [];
   const machbar = bereit.filter(({ t, schritt }) => {
     const nach = stoerung(t, schritt, teile, warten);
     if (nach) zurueckgestellt.push({ schritt, nach: nach.b });
@@ -130,55 +121,85 @@ function jetztDran(teile, { letzter, unterbrochen }, jetzt) {
   const angefangen = ({ t }) => Number(t.erledigt.size > 0 || t.id === unterbrochen);
   const wahl = machbar.find(({ t }) => t.id === letzter)
     || machbar.sort((a, b) => gelegt(b) - gelegt(a) || angefangen(b) - angefangen(a) || restWarten(b.t) - restWarten(a.t))[0];
-  if (wahl) return { schritt: wahl.schritt, zurueckgestellt };
-  // Brauchen sich Teile gegenseitig, darf die Folge trotzdem nicht stehen bleiben.
-  return { schritt: warten.length ? null : teile.map(offener).find(Boolean) || null, zurueckgestellt };
+  if (wahl) {
+    // Regel 9: Ist der Ofen frei, kommt das Vorheizen vor allen Schritten ohne Timer.
+    const heizen = wahl.schritt.timer || belegt.length ? [] : machbar.filter(({ schritt }) => schritt.timer && istVorheizen(schritt));
+    return { schritt: (heizen.sort((a, b) => restWarten(b.t) - restWarten(a.t))[0] ?? wahl).schritt, zurueckgestellt };
+  }
+  if (warten.length) return { schritt: null, zurueckgestellt };
+  // Blockade: Es läuft nichts mehr, und die Folge darf nicht stehen bleiben. Der Ofen-Schritt mit der längsten restlichen
+  // Wartezeit wird frei, seine Karte warnt. Auf ein anderes Kochen wird gewartet, solange dessen Ofen-Timer läuft.
+  const laeuftAnderswo = (x) => x.weg.some(({ fremd, ende }) => fremd && ende > jetzt);
+  const frei = ohneOfen.find((x) => !laeuftAnderswo(x));
+  // Brauchen sich Teile gegenseitig, gilt dasselbe für den ersten offenen Schritt.
+  return { schritt: frei?.schritt ?? (ohneOfen.length ? null : teile.map(offener).find(Boolean) ?? null), zurueckgestellt };
 }
 
 /**
  * Der nächste Schritt nach den Regeln des Konzepts: { schritt, dann, weiterUm, zurueckgestellt }. `schritt` null heißt
  * Pause bis `weiterUm`, danach kommt `dann`; ist auch das null, ist alles erledigt.
- * `letzter`: der Teil, an dem gerade gearbeitet wurde.
+ * `letzter`: der Teil, an dem gerade gearbeitet wurde. `zurueckgestellt`: [{ schritt, nach }] nach Regel 5, [{ schritt, belegt }]
+ * wegen des Ofens.
  */
-export function naechsterSchritt(teile, { letzter = null, unterbrochen = null } = {}, jetzt = Date.now()) {
-  const merk = { letzter, unterbrochen };
+export function naechsterSchritt(teile, { letzter = null, unterbrochen = null, ofen } = {}, jetzt = Date.now()) {
+  const merk = { letzter, unterbrochen, ofen };
   const dran = jetztDran(teile, merk, jetzt);
   if (dran.schritt) return { ...dran, dann: null, weiterUm: null };
-  for (const { ende } of laufende(teile, jetzt)) {
+  const enden = [...laufende(teile, jetzt).map((w) => w.ende), ...(ofen?.fremd ?? []).map((x) => x.bis).filter((bis) => bis > jetzt)];
+  for (const ende of enden.sort((a, b) => a - b)) {
     const { schritt } = jetztDran(teile, merk, ende);
     if (schritt) return { ...dran, dann: schritt, weiterUm: ende };
   }
   return { ...dran, dann: null, weiterUm: null };
 }
 
+/** `oben`: bei einer Spanne („60–90 Minuten") mit dem oberen Wert statt mit dem, auf dem der Timer steht. */
+const timerMinuten = (s, oben) => (oben && s.timerBis) || s.timer;
+
 /** Geschätzte Minuten Arbeit an einem Schritt; beim Warteschritt läuft die Wartezeit daneben. */
-export function schrittMinuten(s) {
-  if (s.timer) return istFrei(s) ? 0 : s.timer;
+export function schrittMinuten(s, oben = false) {
+  if (s.timer) return istFrei(s) ? 0 : timerMinuten(s, oben);
+  if (s.ofen === 'laeuft') return 1;
   const ohne = s.b.schritte.filter((x) => !x.timer).length || 1;
   return Math.min(10, Math.max(1, arbeitVon(s.b) / ohne));
 }
 
 /** Einen Schritt an den (kopierten) Teilen ausführen; liefert die Uhrzeit danach. */
-function fuehreAus(teile, s, um) {
+function fuehreAus(teile, s, um, oben = false) {
   const t = teilVon(teile, s);
   if (t.erledigt.has(s.key)) { t.warten.delete(s.key); return um; } // nachgesehen
-  const lief = s === offener(t) ? t.offenBis : null;
+  const lief = s.key === offener(t)?.key ? t.offenBis : null;
   wartetAuf(t, s, teile).forEach((w) => t.warten.delete(w.key));
   t.schritte.filter((x) => x.nr <= s.nr).forEach((x) => t.erledigt.add(x.key));
   t.offenBis = null;
-  if (istFrei(s)) t.warten.set(s.key, lief ?? um + s.timer * MINUTE);
-  return lief != null && !istFrei(s) ? Math.max(um, lief) : um + schrittMinuten(s) * MINUTE;
+  if (istFrei(s)) t.warten.set(s.key, lief ?? um + timerMinuten(s, oben) * MINUTE);
+  return lief != null && !istFrei(s) ? Math.max(um, lief) : um + schrittMinuten(s, oben) * MINUTE;
 }
 
-const kopie = (teile) => teile.map((t) => ({ ...t, erledigt: new Set(t.erledigt), warten: new Map(t.warten) }));
+/** `oben`: laufende Timer enden so spät, wie ihre Spanne reicht. */
+const kopie = (teile, oben = false) => teile.map((t) => {
+  const bis = (key, ende) => (oben && t.oben?.get(key)) || ende;
+  return {
+    ...t, erledigt: new Set(t.erledigt), warten: new Map([...t.warten].map(([key, ende]) => [key, bis(key, ende)])),
+    offenBis: t.offenBis == null ? t.offenBis : bis(offener(t)?.key, t.offenBis)
+  };
+});
 
 /**
  * Die Folge ab der aktuellen Karte (`start`: Schritt oder null für die Pause) vorausberechnen:
  * { eintraege: [{ schritt, um, nachsehen, nachPause, uebersprungen }], ende }. `um`: wann er beginnt. `nachsehen`: Der Schritt ist getan, nur seine
- * Wartezeit am Ende des Teils war noch offen.
+ * Wartezeit am Ende des Teils war noch offen. Die Reihenfolge folgt den Timern; `ende` rechnet bei Spannen mit dem oberen Wert.
  */
 export function vorausberechnung(teile, start, merk = {}, jetzt = Date.now()) {
-  const sim = kopie(teile);
+  const { eintraege, ende } = durchlauf(teile, start, merk, jetzt, false);
+  const spanne = teile.some((t) => t.oben?.size || t.schritte.some((s) => s.timerBis && !t.erledigt.has(s.key)));
+  return { eintraege, ende: spanne ? Math.max(ende, durchlauf(teile, start, merk, jetzt, true).ende) : ende };
+}
+
+function durchlauf(teile, start, merk, jetzt, oben) {
+  const sim = kopie(teile, oben);
+  const fremd = merk.ofen?.fremd ?? [];
+  let zuletzt = merk.ofen?.zuletzt ?? null;
   const eintraege = [];
   let { letzter = null } = merk;
   let um = jetzt;
@@ -193,10 +214,15 @@ export function vorausberechnung(teile, start, merk = {}, jetzt = Date.now()) {
       if (nachPause) um = n.weiterUm;
     }
     const t = teilVon(sim, schritt);
+    const vorher = belegungen(sim, fremd, um);
+    if (!t.erledigt.has(schritt.key)) schritt = passeAn(schritt, vorher, zuletzt, um);
     // Übersprungenes desselben Teils gilt mit diesem Schritt als erledigt und steht deshalb davor.
     for (const s of t.schritte) if (s.nr < schritt.nr && !t.erledigt.has(s.key)) eintraege.push({ schritt: s, um, uebersprungen: true });
     eintraege.push({ schritt, um, nachsehen: t.erledigt.has(schritt.key), nachPause });
-    um = fuehreAus(sim, schritt, um);
+    const begonnen = um;
+    um = fuehreAus(sim, schritt, um, oben);
+    const weg = verlassen(vorher, belegungen(sim, fremd, um), [schritt]);
+    if (weg) zuletzt = { ...weg, um: istGebunden(schritt) ? um : begonnen };
     letzter = t.id;
     schritt = null;
     nachPause = false;
@@ -209,8 +235,13 @@ export function vorausberechnung(teile, start, merk = {}, jetzt = Date.now()) {
 const eigenerTimer = (id, key) => { const t = findeTimer(key); return t && gehoertZu(t, id) ? t : null; };
 
 /** `id`: der Vorgang; null, solange keiner begonnen hat. */
-function teileAus(id, r, bausteine, schritte, fertig) {
+function teileAus(id, r, bausteine, schritte, fertig, jetzt) {
   const ende = (s) => (s && eigenerTimer(id, s.key)?.ende) || null;
+  /** Nur, solange der Timer so läuft, wie er gestartet wurde: Verlängert hat ihn jemand, der nachgesehen hat. */
+  const spaetestens = (s) => {
+    const timer = s.timerBis ? eigenerTimer(id, s.key) : null;
+    return timer && timer.dauer === s.timer && !abgelaufen(timer, jetzt) ? timer.ende + (s.timerBis - s.timer) * MINUTE : null;
+  };
   return bausteine.filter((b) => b.schritte.length).map((b) => {
     const teil = teilKey(r, b);
     const eigene = schritte.filter((s) => s.teil === teil);
@@ -220,11 +251,40 @@ function teileAus(id, r, bausteine, schritte, fertig) {
     };
     t.warten = new Map(eigene.filter((s) => istFrei(s) && t.erledigt.has(s.key) && ende(s) != null).map((s) => [s.key, ende(s)]));
     t.offenBis = ende(offener(t));
+    t.oben = new Map(eigene.map((s) => [s.key, spaetestens(s)]).filter(([, bis]) => bis));
     return t;
   });
 }
 
-const merkVon = (s) => ({ letzter: s.vorher, unterbrochen: s.unterbrochen });
+const merkVon = (s, ofen) => ({ letzter: s.vorher, unterbrochen: s.unterbrochen, ofen });
+
+/** Alle Teile, die anderswo den Ofen belegen: in anderen Kochvorgängen (nicht in liegen gebliebenen) und wartende Teile. */
+function fremdeBelegungen(id, jetzt) {
+  const kochen = Object.entries(z.kochen).filter(([x, s]) => x !== id && !s.nurTimer && hatBegonnen(x) && !liegtGeblieben(x, jetzt)).flatMap(([x, s]) => {
+    const v = vorgang(x);
+    if (!v) return [];
+    const schritte = kochSchritte(v.r, v.bausteine);
+    const teile = teileAus(x, v.r, v.bausteine, schritte, s.fertig, jetzt).filter((t) => !erledigt(v.r, t.b));
+    // Welche Karte dort offen ist, ohne sie zu zeichnen: Vor ihr steht in der Folge nur Erledigtes.
+    const da = s.fertig.filter((key) => mitKey(schritte, key)).length;
+    const stelle = s.jetzt === PAUSE ? 'Pause' : `Schritt ${Math.min(da + 1, schritte.length)} von ${schritte.length}`;
+    return teile.map((t) => belegungVon(t, teile)).filter(Boolean).map((b) => ({ ...b, gericht: kurz(v.r), r: v.r, vorgang: x, stelle }));
+  });
+  const wartend = z.timer.filter(istLose).map((t) => ({ t, ...timerOrt(t) })).filter(({ r, b, schritt }) => schritt?.geraet && !erledigt(r, b)).map(({ t, r, b, schritt }) => ({
+    teil: teilKey(r, b), b, grad: schritt.geraet.grad, art: schritt.geraet.art, heizt: false, key: t.id, ende: t.ende, rest: 0,
+    gericht: kurz(r), r, vorgang: null, stelle: abgelaufen(t, jetzt) ? 'abgelaufen' : 'wartet'
+  }));
+  return [...kochen, ...wartend].map((x) => ({ ...x, fremd: true, bis: belegtBis(x, jetzt) }));
+}
+
+/** Merkt sich in `z.ofen`, wie heiß der Ofen war, wenn eine Handlung ihn leert oder umstellt. Speichert nicht selbst. */
+export function mitOfen(tun, jetzt, getan = () => []) {
+  const vorher = fremdeBelegungen(null, jetzt);
+  const ergebnis = tun();
+  const weg = verlassen(vorher, fremdeBelegungen(null, jetzt), getan());
+  if (weg) z.ofen = { ...weg, um: jetzt };
+  return ergebnis;
+}
 
 /** Darf dieser Schritt die aktuelle Karte sein? Offene, und nach dem letzten eines Teils einer zum Nachsehen. */
 function istOffeneKarte(teile, schritt) {
@@ -234,29 +294,45 @@ function istOffeneKarte(teile, schritt) {
 }
 
 /** Die Karte, mit der es weitergeht: ein Schritt oder 'pause'. Ist alles erledigt, die letzte. */
-function naechsteKarte(teile, s, jetzt) {
-  const n = naechsterSchritt(teile, merkVon(s), jetzt);
+function naechsteKarte(teile, s, jetzt, ofen) {
+  const n = naechsterSchritt(teile, merkVon(s, ofen), jetzt);
   if (n.schritt) return n.schritt.key;
   return n.dann ? PAUSE : teile.at(-1).schritte.at(-1).key;
 }
 
-/** Abschrift des Stands mit gültigen Werten: { id, r, bausteine, jetzt, schritte, teile, s }. Legt nichts an. */
+/** Eine andere Fassung des Schritts (ofen.js) überall einsetzen, wo dieser Vorgang ihn führt. */
+function setzeEin(liste, neu) {
+  const i = liste.findIndex((x) => x.key === neu.key);
+  if (i >= 0) liste[i] = neu;
+}
+
+/**
+ * Abschrift des Stands mit gültigen Werten: { id, r, bausteine, jetzt, schritte, teile, s, ofen }. Legt nichts an. Vorheiz-Schritte
+ * stehen darin, wie ihre Karte lautet oder lautete.
+ */
 function lies(r, bausteine, jetzt, id = vorgangFuer(r, bausteine)) {
   const schritte = kochSchritte(r, bausteine);
   const alt = z.kochen[id] || leererVorgang(r, bausteine, jetzt);
   const s = { ...alt };
   s.fertig = alt.fertig.filter((key) => mitKey(schritte, key));
   s.vorher = alt.vorher ?? mitKey(schritte, s.fertig.at(-1))?.teil ?? null;
-  const teile = teileAus(id, r, bausteine, schritte, s.fertig);
+  for (const x of [...schritte]) if (alt.ofen?.[x.key] && s.fertig.includes(x.key)) setzeEin(schritte, angepasst(x, alt.ofen[x.key]));
+  const teile = teileAus(id, r, bausteine, schritte, s.fertig, jetzt);
+  const ofen = { fremd: fremdeBelegungen(id, jetzt), zuletzt: z.ofen };
   if (!schritte.length) s.jetzt = null;
-  else if (s.jetzt !== PAUSE && !istOffeneKarte(teile, mitKey(schritte, s.jetzt))) s.jetzt = naechsteKarte(teile, s, jetzt);
+  else if (s.jetzt !== PAUSE && !istOffeneKarte(teile, mitKey(schritte, s.jetzt))) s.jetzt = naechsteKarte(teile, s, jetzt, ofen);
   // Alles getan und nichts wartet (Timer anderswo beendet): keine Pause mehr, sondern die letzte Karte.
-  else if (s.jetzt === PAUSE && teile.every(teilFertig)) s.jetzt = naechsteKarte(teile, s, jetzt);
+  else if (s.jetzt === PAUSE && teile.every(teilFertig)) s.jetzt = naechsteKarte(teile, s, jetzt, ofen);
   const gibtEs = (karte) => (karte === PAUSE ? s.jetzt === PAUSE : !!mitKey(schritte, karte));
   s.verlauf = (alt.verlauf || s.fertig).filter(gibtEs);
   if (s.ansicht && (s.ansicht.karte === s.jetzt || !gibtEs(s.ansicht.karte))) delete s.ansicht;
   if (!s.ansicht) s.verlauf = s.verlauf.filter((karte) => karte !== s.jetzt);
-  return { id, r, bausteine, jetzt, schritte, teile, s, timer: (key) => eigenerTimer(id, key) };
+  const dran = mitKey(schritte, s.jetzt);
+  if (dran && !s.fertig.includes(dran.key) && eigenerTimer(id, dran.key) == null) {
+    const neu = passeAn(dran, belegungen(teile, ofen.fremd, jetzt), ofen.zuletzt, jetzt);
+    if (neu !== dran) [schritte, teilVon(teile, dran).schritte].forEach((liste) => setzeEin(liste, neu));
+  }
+  return { id, r, bausteine, jetzt, schritte, teile, s, ofen, timer: (key) => eigenerTimer(id, key) };
 }
 
 // ---------- Handlungen ----------
@@ -267,11 +343,16 @@ function handle(r, bausteine, jetzt, tun, { ansehen: nurAnsehen = false } = {}) 
   const da = vorgangFuer(r, bausteine);
   if (!da) raeumeVorgaenger(r, bausteine, jetzt);
   const k = lies(r, bausteine, jetzt, da ?? neueKennung(r.id, jetzt));
-  const vorher = k.s.fertig.length;
-  if (!k.schritte.length || tun(k) === false) return false;
-  if (!nurAnsehen) k.s.um = jetzt;
-  if (k.s.fertig.length > vorher) delete k.s.nurTimer;
-  z.kochen[k.id] = k.s;
+  const vorher = [...k.s.fertig];
+  const neu = () => k.schritte.filter((x) => k.s.fertig.includes(x.key) && !vorher.includes(x.key));
+  const los = () => {
+    if (!k.schritte.length || tun(k) === false) return false;
+    if (!nurAnsehen) k.s.um = jetzt;
+    if (k.s.fertig.length > vorher.length) delete k.s.nurTimer;
+    z.kochen[k.id] = k.s;
+    return true;
+  };
+  if (!(nurAnsehen ? los() : mitOfen(los, jetzt, neu))) return false;
   speichern();
   return true;
 }
@@ -301,9 +382,9 @@ function wechsleZu(k, karte) {
 
 function geheWeiter(k) {
   const { id, r, bausteine, schritte, s, jetzt } = k;
-  k.teile = teileAus(id, r, bausteine, schritte, s.fertig);
+  k.teile = teileAus(id, r, bausteine, schritte, s.fertig, jetzt);
   const letzter = mitKey(schritte, s.jetzt)?.teil ?? s.vorher;
-  wechsleZu(k, naechsteKarte(k.teile, { ...s, vorher: letzter }, jetzt));
+  wechsleZu(k, naechsteKarte(k.teile, { ...s, vorher: letzter }, jetzt, k.ofen));
 }
 
 /** Den Schritt, die früheren desselben Teils und deren Wartezeit erledigen; ein Warteschritt startet seinen Timer. */
@@ -320,6 +401,7 @@ function schliesseAb({ id, r, teile, s, jetzt, timer: timerVon }, schritt) {
       if (!bleibt) beende(x);
     }
     s.fertig.push(...t.schritte.filter((x) => x.nr <= schritt.nr && !t.erledigt.has(x.key)).map((x) => x.key));
+    if (schritt.ofen) s.ofen = { ...s.ofen, [schritt.key]: schritt.ofen };
     if (istFrei(schritt) && !timer(schritt)) starteTimer(schritt, id, jetzt);
     // Abgelaufene Timer von Schritten, die es im geänderten Rezept nicht mehr gibt.
     for (const x of timerDesTeils(r, t.b, id)) if (!timerOrt(x).schritt && abgelaufen(x, jetzt)) beendeTimer(x.id);
@@ -345,7 +427,7 @@ export const beginneFolge = (r, bausteine, jetzt = Date.now()) => handle(r, baus
 
 /** „Weiter" und „45 Min. starten": die aktuelle Karte abschließen; aus der Pause zum Schritt, der dran ist. */
 export const weiter = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine, jetzt, (k) => {
-  const { s, teile } = k;
+  const { s, teile, ofen } = k;
   if (s.ansicht) return false;
   const schritt = mitKey(k.schritte, s.jetzt);
   if (schritt) {
@@ -353,7 +435,7 @@ export const weiter = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine,
     schliesseAb(k, schritt);
     geheWeiter(k);
   } else {
-    const { schritt: dran } = naechsterSchritt(teile, merkVon(s), jetzt);
+    const { schritt: dran } = naechsterSchritt(teile, merkVon(s, ofen), jetzt);
     if (!dran) return false;
     wechsleZu(k, dran.key);
   }
@@ -364,7 +446,7 @@ export const weiter = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine,
 /** „Jetzt schon weiter" in der Pause: den nächsten Schritt zeigen, sein Timer läuft weiter. */
 export const schonWeiter = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine, jetzt, (k) => {
   if (k.s.jetzt !== PAUSE || k.s.ansicht) return false;
-  const { schritt, dann } = naechsterSchritt(k.teile, merkVon(k.s), jetzt);
+  const { schritt, dann } = naechsterSchritt(k.teile, merkVon(k.s, k.ofen), jetzt);
   wechsleZu(k, (schritt || dann).key);
   if (!schritt) k.s.ausPause = true;
   return true;
@@ -377,7 +459,7 @@ function merkePlatz(k, key) {
 }
 
 /** Die Pause ist nur dann das Ziel von „Zurück", wenn sie noch eine wäre. */
-const zurPause = ({ s, teile, jetzt }) => !!s.ausPause && !s.ansicht && !naechsterSchritt(teile, merkVon(s), jetzt).schritt;
+const zurPause = ({ s, teile, jetzt, ofen }) => !!s.ausPause && !s.ansicht && !naechsterSchritt(teile, merkVon(s, ofen), jetzt).schritt;
 
 function letzteStelle(s) {
   let ab = Math.min(s.ansicht?.ab ?? Infinity, s.verlauf.length) - 1; // `verlauf` kann seither kürzer geworden sein
@@ -505,7 +587,7 @@ export const timerBeenden = (r, bausteine, key, jetzt = Date.now()) => handle(r,
     s.fertig = s.fertig.filter((x) => x !== key);
     // Was erst nach dieser Wartezeit dran war, ist es jetzt nicht mehr.
     if (s.jetzt === PAUSE || mitKey(schritte, s.jetzt).teil === schritt.teil) {
-      s.jetzt = naechsteKarte(teileAus(k.id, r, bausteine, schritte, s.fertig), { ...s, vorher: schritt.teil }, jetzt);
+      s.jetzt = naechsteKarte(teileAus(k.id, r, bausteine, schritte, s.fertig, jetzt), { ...s, vorher: schritt.teil }, jetzt, k.ofen);
       s.verlauf = s.verlauf.filter((x) => x !== s.jetzt && x !== PAUSE);
       delete s.ausPause;
       if (s.ansicht?.karte === s.jetzt) delete s.ansicht;
@@ -566,14 +648,17 @@ export function zeigeTimer(id, offen, jetzt = Date.now()) {
 
 /**
  * Was „Fertig" auf der jetzigen Karte bedeutet: { fertig, wartend }. `fertig`: Teile, deren Schritte getan sind; `wartend`:
- * [{ b, timer }] mit den Kennungen der Timer, auf die der Teil an seinem Ende noch wartet. Ändert nichts.
+ * [{ b, timer }] mit den Kennungen der Timer, auf die der Teil an seinem Ende noch wartet; `zuletzt`: der Schritt, der damit getan ist.
+ * Ändert nichts.
  */
 export function abschlussStand(r, bausteine, jetzt = Date.now()) {
   const k = lies(r, bausteine, jetzt);
   const teile = kopie(k.teile);
   const schritt = mitKey(k.schritte, k.s.jetzt);
-  if (schritt && istLetzte(k.teile, schritt)) fuehreAus(teile, schritt, jetzt);
+  const letzte = schritt && istLetzte(k.teile, schritt);
+  if (letzte) fuehreAus(teile, schritt, jetzt);
   return {
+    zuletzt: letzte ? [schritt] : [],
     fertig: bausteine.filter((b) => teile.every((t) => t.b !== b || teilFertig(t))),
     wartend: teile.filter((t) => !offener(t) && t.warten.size).map((t) => ({ b: t.b, timer: [...t.warten.keys()] }))
   };
@@ -581,8 +666,8 @@ export function abschlussStand(r, bausteine, jetzt = Date.now()) {
 
 /** Hängt alles, was noch offen ist, an einer Wartezeit? */
 export function wartetAlles(r, bausteine, jetzt = Date.now()) {
-  const { teile, s } = lies(r, bausteine, jetzt);
-  return s.jetzt === PAUSE && !naechsterSchritt(teile, merkVon(s), jetzt).schritt;
+  const { teile, s, ofen } = lies(r, bausteine, jetzt);
+  return s.jetzt === PAUSE && !naechsterSchritt(teile, merkVon(s, ofen), jetzt).schritt;
 }
 
 // ---------- Bild ----------
@@ -613,7 +698,7 @@ const HERKUNFT = /\b(aus|von|vom) (dem|der)?\s*[a-zäöüß]*(ofen|kühlschrank|
 /** „im Ofen", „kühlt ab", „gart". Das Gerät im Rezept (`geraet`) sagt es sicherer als der Satz. */
 export function zustandText(schritt) {
   const text = schritt.text.replaceAll('**', '').toLocaleLowerCase('de').replace(HERKUNFT, '');
-  if (/heizen/.test(text)) return 'wartet'; // der Ofen heizt, nicht der Teil
+  if (/heizen/.test(text) || istVorheizen(schritt)) return 'wartet'; // der Ofen heizt, nicht der Teil
   const vorgang = VORGAENGE.find(([muster]) => muster.test(text))?.[1];
   if (schritt.geraet && !/^(kühlt ab|ruht)$/.test(vorgang)) return 'im Ofen';
   const orte = ORTE.filter(([muster]) => muster.test(text));
@@ -747,17 +832,43 @@ function hauptKnopf({ s, teile }, schritt, nummerJetzt, pause, timer) {
 
 const zutatenVon = (r, s) => zutatenImSchritt(s, s.b, faktor(r));
 
+const bisWann = (x, jetzt) => { const bis = belegtBis(x, jetzt); return bis ? `bis ${gegenText(bis, jetzt).replace('gegen', 'ca.')}` : null; };
+/**
+ * Warum es am Ofen nicht weitergeht: { text, ziel }. `ziel`: der Weg zu dem, was ihn anderswo belegt ({ r, name, stelle } und
+ * `vorgang` oder, bei einem wartenden Teil, `timer`), null beim eigenen Kochen.
+ */
+function ofenGrund([erster], jetzt) {
+  if (!erster) return null;
+  const { schritt, belegt: x } = erster;
+  return {
+    text: belegtGrund(schritt, x, bisWann(x, jetzt)),
+    ziel: x.fremd ? { r: x.r, name: x.gericht, stelle: x.vorgang ? x.stelle : `${x.b.name} · ${x.stelle}`, vorgang: x.vorgang, timer: x.vorgang ? null : x.key } : null
+  };
+}
+
+/** Beginnt der aktuelle Schritt, obwohl im Ofen noch etwas anderes ist (Blockade, vorgezogen)? Dann warnt seine Karte. */
+function ofenWarnung({ teile, s, jetzt, ofen, timer }, schritt) {
+  if (s.ansicht || s.fertig.includes(schritt.key) || timer(schritt.key)) return null;
+  const belegt = belegungen(teile, ofen.fremd, jetzt);
+  const passtSchon = belegt.some((x) => !x.fremd && x.teil === schritt.teil && vertraegt(x, schritt.geraet ?? {}));
+  const [x] = passtSchon ? [] : imWeg(schritt, belegt);
+  return x ? belegtWarnung(schritt, x) : null;
+}
+
 /**
  * Die Pause. Ist kein Schritt mehr offen (`nurNochWarten`), kommt nichts Neues: `dann` ist null, solange es läuft, und
- * `ausserdem` nennt alles, was noch läuft.
+ * `ausserdem` nennt alles, was noch läuft. `b`: um welchen Teil es in der Pause geht, auch wenn beides leer ist.
  */
-function pausenBild(k) {
-  const { r, teile, s, jetzt, timer } = k;
-  const n = naechsterSchritt(teile, merkVon(s), jetzt);
-  const schritt = n.schritt || n.dann;
+function pausenBild(k, voraus) {
+  const { r, teile, s, jetzt, timer, ofen } = k;
+  const n = naechsterSchritt(teile, merkVon(s, ofen), jetzt);
+  const dran = n.schritt || n.dann;
+  const schritt = voraus.eintraege.find((e) => e.schritt.key === dran.key)?.schritt ?? dran;
   const nachsehen = teilVon(teile, schritt).erledigt.has(schritt.key);
   const nurNochWarten = teile.every((t) => !offener(t));
-  const dann = nurNochWarten && !n.schritt ? null : {
+  const amOfen = n.zurueckgestellt.filter((x) => x.belegt);
+  // Der gesperrte Schritt steht schon im Grund.
+  const dann = (nurNochWarten || amOfen.some((x) => x.schritt.key === dran.key)) && !n.schritt ? null : {
     titel: `Dann ${schritt.b.name}`, b: schritt.b, schritt, nachsehen,
     // Der Schritt selbst ist längst getan; sein Satz läse sich wie eine neue Aufgabe.
     satz: nachsehen ? nachsehZeilen(r, schritt.b, schritt, false)[0] || 'Kurz nachsehen.' : schrittText(r, schritt),
@@ -766,15 +877,19 @@ function pausenBild(k) {
   const ausserdem = laufende(teile, jetzt).filter((w) => w.teil !== dann?.schritt.teil).map((w) => timerAngabe(timer(w.key), k, jetzt));
   // Bei Stunden sagt die Uhrzeit mehr als der Countdown.
   const wann = n.weiterUm - jetzt > 60 * MINUTE ? `, ${gegenText(n.weiterUm, jetzt)}` : '';
-  let satz = `Gerade ist nichts zu tun. Weiter in **${uhrText(Math.ceil((n.weiterUm - jetzt) / 1000))}**${wann}.`;
+  // Worauf der Ofen eines anderen Kochens warten lässt, ist nur geschätzt: Uhrzeit statt Countdown.
+  const geschaetzt = !n.schritt && !laufende(teile, jetzt).some((w) => w.ende === n.weiterUm);
+  const weiterText = geschaetzt ? gegenText(n.weiterUm, jetzt).replace(/\d+:\d\d/, '**$&**') : `in **${uhrText(Math.ceil((n.weiterUm - jetzt) / 1000))}**${wann}`;
+  let satz = `${amOfen.length ? 'Der Ofen ist noch belegt.' : 'Gerade ist nichts zu tun.'} Weiter ${weiterText}.`;
   if (n.schritt) satz = 'Der Timer ist abgelaufen.';
   else if (nurNochWarten) satz = ausserdem.length > 1 ? 'Jetzt laufen nur noch Wartezeiten.' : `Jetzt läuft nur noch ${ausserdem[0].name}: ${ausserdem[0].zustand}.`;
   const laeuft = timerListe().filter((t) => gehoertZu(t, k.id) && !abgelaufen(t, jetzt)).sort((a, b) => a.ende - b.ende);
   const lang = laeuft.find(istLangerTimer);
   return {
     offenLassen: laeuft.some((t) => !istLangerTimer(t)), wecker: lang ? { ende: lang.ende } : null,
-    wechsel: ruecknahmeBlock(k), bereit: !!n.schritt, weiterUm: n.weiterUm, nurNochWarten, satz, dann, ausserdem,
-    zurueckgestellt: n.zurueckgestellt.map(({ schritt: x, nach }) => ({
+    wechsel: ruecknahmeBlock(k), bereit: !!n.schritt, weiterUm: n.weiterUm, uhrBis: n.schritt || geschaetzt ? null : n.weiterUm,
+    b: dann?.b ?? ausserdem[0]?.b ?? schritt.b, nurNochWarten, satz, dann, ausserdem, ofen: n.schritt ? null : ofenGrund(amOfen, jetzt),
+    zurueckgestellt: n.zurueckgestellt.filter((x) => x.nach).map(({ schritt: x, nach }) => ({
       b: x.b, schritt: x, nach, text: `${x.b.name} (${timerDauer(x.timer)}, dabeibleiben) erst nach ${nach.name}.`
     }))
   };
@@ -804,13 +919,17 @@ function wirdGelagert({ teile, jetzt }, teil, voraus) {
 /**
  * Alles, was man vor dem Handeln wissen muss, in fester Reihenfolge: das Fertig-Zeichen der abgelaufenen Wartezeit, die
  * Warnung, das eigene Fertig-Zeichen, am Ende des Teils die Lagerzeile. Endet er mit einer Wartezeit, kommt sie beim Nachsehen.
+ * Von zwei Fertig-Zeichen steht nur das da, was gerade gilt: beim Zurückkommen das der Wartezeit, bis der eigene Timer läuft.
+ * Ein heißer Ofen ist dagegen schon abgehakt.
  */
 function hinweiseVon(k, schritt, rueck, nachsehen, voraus) {
   const { r } = k;
   const { b } = schritt;
-  const lager = schritt === teilVon(k.teile, schritt).schritte.at(-1) && (nachsehen || !istFrei(schritt)) && wirdGelagert(k, schritt.teil, voraus) && lagerZeile(b);
+  const lager = schritt.key === teilVon(k.teile, schritt).schritte.at(-1).key && (nachsehen || !istFrei(schritt)) && wirdGelagert(k, schritt.teil, voraus) && lagerZeile(b);
+  const gilt = rueck && !k.timer(schritt.key) && !(schritt.fertig && istVorheizen(rueck.warteschritt));
+  const gewartet = gilt ? fertigZeile(r, b, rueck.warteschritt) : null;
   const eigene = nachsehen ? nachsehZeilen(r, b, schritt, false)
-    : [rueck && fertigZeile(r, b, rueck.warteschritt), hinweisZeile(r, b, schritt), fertigZeile(r, b, schritt)];
+    : [gewartet, hinweisZeile(r, b, schritt), schritt.lage, !gewartet && fertigZeile(r, b, schritt)];
   return [...eigene, lager].filter(Boolean);
 }
 
@@ -820,7 +939,7 @@ function schrittBild(k, schritt, rueck, voraus) {
   const wechsel = s.ansicht ? null : wechselBlock(k, rueck);
   return {
     schritt, b: schritt.b, key: schritt.key, nachsehen,
-    satz: schrittText(r, schritt),
+    satz: schrittText(r, schritt), warnung: ofenWarnung(k, schritt),
     hinweise: hinweiseVon(k, schritt, rueck, nachsehen, voraus),
     zutaten: zutatenVon(r, schritt),
     wechsel: ruecknahmeBlock(k, wechsel) || wechsel,
@@ -857,14 +976,38 @@ function folgeListe({ r, schritte, s }, voraus) {
   }));
 }
 
+/**
+ * Was gerade im Ofen ist: { titel, zeilen: [{ name, was, timer }], danach, geteilt }, null, wenn er frei ist. `was` steht da, wo
+ * keine Zeit läuft. `danach`: die nächste andere Einstellung aus der Vorausberechnung.
+ */
+function ofenZeile({ teile, jetzt, ofen }, voraus) {
+  const belegt = belegungen(teile, ofen.fremd, jetzt);
+  if (!belegt.length) return null;
+  const [erste] = belegt;
+  const naechste = voraus.eintraege.find((e) => e.schritt.geraet && !e.nachsehen && !belegt.some((x) => vertraegt(x, e.schritt.geraet)))?.schritt;
+  const passen = belegt.every((x) => vertraegt(x, erste));
+  return {
+    titel: passen ? `Ofen: ${ofenEinstellung(erste)}` : 'Ofen: doppelt belegt',
+    zeilen: belegt.map((x) => {
+      const laeuft = x.ende > jetzt ? findeTimer(x.key) : null;
+      const was = [!passen && ofenEinstellung(x), x.heizt && 'heizt vor', !laeuft && x.key && 'abgelaufen'].filter(Boolean).join(' · ');
+      return { name: x.gericht ? `${x.gericht}: ${x.b.name}` : x.b.name, was, timer: laeuft && { id: laeuft.id, zeit: ablageZeit(laeuft, jetzt) } };
+    }),
+    geteilt: passen && belegt.length > 1 ? `${belegt.length === 2 ? 'Zwei' : belegt.length} Teile teilen sich den Ofen.` : null,
+    danach: naechste ? `danach ${ofenEinstellung(naechste.geraet).replace(` ${erste.art}`, '')} (${naechste.b.name})` : null
+  };
+}
+
 /** Ein wartender Schritt steht unter „Wartet" und unter „Erledigt". `jetzt` null: Pause. */
-function ablaufBlatt(k, folge) {
-  const { teile, s, jetzt, timer } = k;
+function ablaufBlatt(k, folge, voraus) {
+  const { teile, s, jetzt, timer, ofen } = k;
+  const amOfen = naechsterSchritt(teile, merkVon(s, ofen), jetzt).zurueckgestellt.filter((x) => x.belegt).map((x) => x.schritt.key);
   const warten = teile.flatMap((t) => [...t.warten]).sort((a, b) => a[1] - b[1]);
   return {
     jetzt: folge.find((e) => e.zustand === 'jetzt') || null,
     wartet: warten.map(([key]) => ({ ...folge.find((e) => e.key === key), timer: timerAngabe(timer(key), k, jetzt) })),
-    kommt: folge.filter((e) => e.zustand === 'offen'),
+    ofen: ofenZeile(k, voraus),
+    kommt: folge.filter((e) => e.zustand === 'offen').map((e) => (amOfen.includes(e.key) ? { ...e, amOfen: true } : e)),
     erledigt: folge.filter((e) => s.fertig.includes(e.key))
   };
 }
@@ -879,7 +1022,7 @@ function danachBild({ r, schritte, s }, voraus) {
   return { b, schritt: e.schritt, satz: nackt(r, e.schritt), wechselZu: wechsel ? b.name : null, nachPause: e.nachPause, nachsehen: e.nachsehen };
 }
 
-const vorausVon = ({ schritte, teile, s, jetzt }) => vorausberechnung(teile, mitKey(schritte, s.jetzt), merkVon(s), jetzt);
+const vorausVon = ({ schritte, teile, s, jetzt, ofen }) => vorausberechnung(teile, mitKey(schritte, s.jetzt), merkVon(s, ofen), jetzt);
 const restVon = (voraus, jetzt) => gerundeteRestzeit((voraus.ende - jetzt) / MINUTE, jetzt);
 
 /**
@@ -893,10 +1036,11 @@ export function kochBild(r, bausteine, jetzt = Date.now()) {
   const voraus = vorausVon(k);
   const folge = folgeListe(k, voraus);
   const nummerVon = (key) => folge.find((e) => e.key === key)?.nummer ?? null;
-  const schritt = mitKey(schritte, gezeigt(s));
+  // Beim Ansehen eines künftigen Schritts die Fassung, die er dann hat.
+  const schritt = (s.ansicht && voraus.eintraege.find((e) => e.schritt.key === gezeigt(s))?.schritt) || mitKey(schritte, gezeigt(s));
   const rueck = s.ansicht ? null : rueckkehr(k);
   const karte = schritt && schrittBild(k, schritt, rueck, voraus);
-  const pause = schritt ? null : pausenBild(k);
+  const pause = schritt ? null : pausenBild(k, voraus);
   // Beim Nachsehen ist der Schritt längst gezählt: Balken und Zähler bleiben beim Fortschritt.
   const nummer = schritt && !karte.nachsehen ? nummerVon(schritt.key) : null;
   const gesamt = schritte.length;
@@ -910,7 +1054,7 @@ export function kochBild(r, bausteine, jetzt = Date.now()) {
     zaehler: nummer ? `Schritt ${nummer} von ${gesamt}` : karte ? `Nachsehen · ${stand}` : stand,
     zaehlerKurz: nummer ? `${nummer} von ${gesamt}` : karte ? 'Nachsehen' : `${erledigt} von ${gesamt}`, nummer, gesamt, erledigt,
     haupt, neben, zurueck: zurPause(k) || letzteStelle(s) >= 0, leisten, kapseln, timerZeile: timerZeile(leisten, kapseln),
-    rest: restVon(voraus, jetzt), danach: danachBild(k, voraus), folge, ablauf: ablaufBlatt(k, folge),
+    rest: restVon(voraus, jetzt), danach: danachBild(k, voraus), folge, ablauf: ablaufBlatt(k, folge, voraus),
     von: s.von ?? null, merke: vorgang(s.merke) ? s.merke : null,
     // Ändert sich dieser Text, nehmen die Knöpfe eine Sekunde lang keinen Tipp an.
     kennung: [gezeigt(s), karte?.timer?.zustand, haupt.art, neben.map((x) => x.art), leisten.map((t) => t.id + t.tonAus), kapseln.map((t) => t.id)].join('|')

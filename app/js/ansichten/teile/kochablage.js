@@ -2,9 +2,10 @@
 import { offenesBlatt } from '../../kern/blatt.js';
 import { esc, portionenText } from '../../helfer.js';
 import { faktor, portionen } from '../../modell/rezepte.js';
+import { zutatAngabe } from '../../modell/beugung.js';
 import { punkt, zutatZeile, pfeil } from '../../ui/bausteine.js';
 import { kreuz, uhr } from '../../ui/icons.js';
-import { zeit } from './kochteile.js';
+import { zeit, ofenFlaeche } from './kochteile.js';
 import { tonzeile } from './fusstimer.js';
 
 /** Läutend rot mit eigenem „Ton aus", danach weiß mit rotem Rand, bis der Teil dran war (entwurf-vorschau/V-A35, V-A43). */
@@ -77,17 +78,17 @@ function danachBlock(danach) {
   return `<div class="danach"><h2>Danach</h2>${wechsel}<p lang="de">${esc(danach.satz)}</p></div>`;
 }
 
-function pausenBlock({ dann, ausserdem }) {
+function pausenBlock({ dann, ausserdem }, ofen) {
   const bereitlegen = dann?.zutaten.length
     ? `<div class="schrittteil"><h2>Dafür bereitlegen</h2><div class="schrittzutaten">${zutatenZeilen(dann.zutaten)}</div></div>` : '';
   const wartet = ausserdem.length ? `<div class="schrittteil"><h2>${dann ? 'Außerdem wartet' : 'Wartet noch'}</h2><div class="wartende">${ausserdem.map(laufZeile).join('')}</div></div>` : '';
-  return bereitlegen + wartet;
+  return bereitlegen + wartet + ofenFlaeche(ofen);
 }
 
 export function kochAblage(r, bild) {
   const { karte, pause, danach } = bild;
   return `<aside class="ablage" aria-label="Timer und Zutaten">${timerBlock(bild)}`
-    + `${karte ? schrittBlock(r, karte) + danachBlock(danach) : pausenBlock(pause)}</aside>`;
+    + `${karte ? schrittBlock(r, karte) + danachBlock(danach) : pausenBlock(pause, bild.ablauf.ofen)}</aside>`;
 }
 
 const blattRahmen = (name, klasse, inhalt) => `<div class="ablageblatt ${klasse}" role="dialog" aria-label="${esc(name)}" tabindex="-1">
@@ -98,7 +99,7 @@ const blattRahmen = (name, klasse, inhalt) => `<div class="ablageblatt ${klasse}
 export function ablageBlatt(r, { karte, kapseln }) {
   const art = offenesBlatt()?.art;
   if (art === 'zutaten' && karte) {
-    return blattRahmen(karte.b.name, 'zutatenliste', karte.b.zutaten.map((x) => zutatZeile(x, faktor(r))).join(''));
+    return blattRahmen(karte.b.name, 'zutatenliste', karte.b.zutaten.map((x) => zutatZeile(zutatAngabe(x, faktor(r)))).join(''));
   }
   return art === 'timer' ? blattRahmen('Alle Timer', 'timerliste', kapseln.map(laufZeile).join('')) : '';
 }

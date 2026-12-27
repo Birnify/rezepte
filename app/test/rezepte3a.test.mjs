@@ -40,12 +40,14 @@ function folge(r, ids = r.bausteine.map((b) => b.id)) {
   return { namen, minuten: Math.round(ende / 60000) };
 }
 
-for (const ids of [['jus', 'keulen'], ['poekeln', 'jus', 'keulen', 'anrichten']]) {
-  test(`Gans (${ids.join(', ')}): Die Keulen kommen erst, wenn die Knochen aus dem Ofen sind, und garen neben der Jus`, () => {
-    const { namen } = folge(GANS, ids);
+for (const [ids, minuten] of [[['jus', 'keulen'], 291], [['poekeln', 'jus', 'keulen', 'anrichten'], 1904]]) {
+  test(`Gans (${ids.join(', ')}): Die Keulen kommen erst in den Ofen, wenn die Knochen heraus sind, garen neben der Jus und kosten keine Zeit`, () => {
+    const { namen, minuten: dauer } = folge(GANS, ids);
+    assert.ok(dauer <= minuten, `${dauer} Minuten, vor Stufe 8 ${minuten}`);
+    assert.equal(teil(GANS, 'keulen').braucht.join(), 'poekeln');
     const heraus = namen.indexOf(`jus/${schritt(GANS, 'jus', 'Knochen und 1 l').id}`);
     const passieren = namen.indexOf(`jus/${schritt(GANS, 'jus', 'passieren').id}`);
-    for (const s of teil(GANS, 'keulen').schritte) {
+    for (const s of teil(GANS, 'keulen').schritte.filter((x) => x.geraet)) {
       const stelle = namen.indexOf(`keulen/${s.id}`);
       assert.ok(stelle > heraus, `${s.text} kommt nach den Knochen`);
       assert.ok(stelle < passieren, `${s.text} kommt, solange die Jus zieht`);
@@ -53,8 +55,7 @@ for (const ids of [['jus', 'keulen'], ['poekeln', 'jus', 'keulen', 'anrichten']]
   });
 }
 
-test('Gans: Jus und Keulen dauern 291 Minuten, Keulen allein laufen durch', () => {
-  assert.equal(folge(GANS, ['jus', 'keulen']).minuten, 291);
+test('Gans: Keulen allein laufen in der Reihenfolge des Rezepts durch', () => {
   assert.deepEqual(folge(GANS, ['keulen']).namen, teil(GANS, 'keulen').schritte.map((s) => `keulen/${s.id}`));
 });
 

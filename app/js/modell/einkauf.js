@@ -1,6 +1,7 @@
 // Was eingekauft werden muss: Zukaufen oder selbst machen, Vorrat, Zusammenfassen, Auswahl.
 import { heute, tagPlus, zutatMenge, mengeText, kurz } from '../helfer.js';
 import { z, speichern } from './stand.js';
+import { beugeName } from './beugung.js';
 import { daten, faktor, erledigt } from './rezepte.js';
 import { wartet } from './lebenslauf.js';
 
@@ -51,10 +52,20 @@ function grundMenge(zutat, f) {
   return { menge: menge * 1000, einheit: GRUNDEINHEIT[einheit] };
 }
 
+/** „Zwiebeln" und „Zwiebel" sind ein Posten: Der Schlüssel „name|einheit" nennt die Einzahl. */
+const postenVon = (name, einheit) => `${beugeName(name, 1, einheit)}|${einheit}`.toLowerCase();
+/** Auch ein Schlüssel, den eine frühere Fassung mit der Mehrzahl gespeichert hat. */
+const alsPosten = (key) => { const i = key.lastIndexOf('|'); return i < 0 ? key : postenVon(key.slice(0, i), key.slice(i + 1)); };
+const alsPostenliste = (auswahl) => {
+  const liste = {};
+  for (const [key, an] of Object.entries(auswahl)) if (alsPosten(key) === key || !Object.hasOwn(auswahl, alsPosten(key))) liste[alsPosten(key)] = an;
+  return liste;
+};
+
 /** Eine Zutat in die passende Zeile zählen und festhalten, woher sie kommt. */
 function nimm(zeilen, zutat, woher, f) {
   const { menge, einheit } = grundMenge(zutat, f);
-  const key = `${zutat.name.toLowerCase()}|${einheit.toLowerCase()}`;
+  const key = postenVon(zutat.name, einheit);
   let zeile = zeilen.get(key);
   if (!zeile) zeilen.set(key, (zeile = { key, name: zutat.name, einheit, menge: null, teile: [] }));
   if (menge != null) zeile.menge = runde((zeile.menge || 0) + menge);
@@ -83,15 +94,19 @@ export function einkaufsListe(rezepte) {
     }
   }
   const beuge = (x) => { x.einheit = gebeugt(x.menge, x.einheit); };
-  for (const zeile of [...kaufen.values(), ...vorrat.values()]) [zeile, ...zeile.teile].forEach(beuge);
+  for (const zeile of [...kaufen.values(), ...vorrat.values()]) {
+    [zeile, ...zeile.teile].forEach(beuge);
+    zeile.name = beugeName(zeile.name, zeile.menge, zeile.einheit);
+  }
   return { kaufen: [...kaufen.values()], vorrat: [...vorrat.values()] };
 }
 
 /** Zu kaufen ist vorab angehakt, Vorrat vorab abgewählt. */
-export const gewaehlt = (rid, key, ausVorrat) => z.einkauf[rid]?.auswahl[key] ?? !ausVorrat;
+export const gewaehlt = (rid, key, ausVorrat) => alsPostenliste(z.einkauf[rid]?.auswahl ?? {})[key] ?? !ausVorrat;
 
 export function setzeAuswahl(rid, key, an) {
-  eintragFuer(rid).auswahl[key] = an;
+  const eintrag = eintragFuer(rid);
+  eintrag.auswahl = { ...alsPostenliste(eintrag.auswahl), [key]: an };
   speichern();
 }
 export function leereAuswahl(rid) {
@@ -109,9 +124,9 @@ export function uebertrageAuswahl(von, nach, rezepte, neu) {
   const schluessel = (liste) => { const { kaufen, vorrat } = einkaufsListe(liste); return new Set([...kaufen, ...vorrat].map((x) => x.key)); };
   const gebraucht = schluessel(rezepte);
   const gewachsen = schluessel(neu);
-  const alle = { ...z.einkauf[von]?.auswahl };
+  const alle = alsPostenliste(z.einkauf[von]?.auswahl ?? {});
   if (nach && nach !== von) {
-    for (const [key, an] of Object.entries(z.einkauf[nach]?.auswahl || {})) alle[key] = an || !!alle[key];
+    for (const [key, an] of Object.entries(alsPostenliste(z.einkauf[nach]?.auswahl ?? {}))) alle[key] = an || !!alle[key];
   }
   const auswahl = Object.entries(alle).filter(([key, an]) => gebraucht.has(key) && (an || !gewachsen.has(key)));
   if (von && von !== nach && nach !== '*') leereAuswahl(von);

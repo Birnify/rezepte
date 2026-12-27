@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
+js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -212,6 +212,14 @@ Lesen und Ändern als Funktionen im passenden Modell.
   beschreibt den ganzen Bildschirm: Karte oder Pause, Hauptknopf, Nebenaktionen, Timer, Balken, Ablauf. Die Ansichten zeigen es nur an;
   Texte und Knopfarten kommen aus dem Modell. Eine neue Knopfart: im Modell `{ art, text }`, in `ansichten/kochen.js` die Funktion dazu.
 - Ansehen (Balken, Ablauf, Zurück) ändert nur die Anzeige; erledigt wird allein über den Hauptknopf und „Diesen jetzt machen".
+- **Ofen** (`modell/ofen.js`, rein; Konzept 5.2): `belegungVon` sagt, ob ein Teil den Ofen belegt (vom ersten Schritt mit `geraet`, bis der erste Schritt
+  nach der Ofenzeit getan ist; der abgelaufene Timer allein gibt ihn nicht frei). Regel 8, 9 und die Blockade stehen in `jetztDran`
+  (`kochfolge.js`), `fremdeBelegungen` holt andere Vorgänge und wartende Teile dazu. Auf einen laufenden Ofen-Timer nebenan wird gewartet, auf
+  einen abgelaufenen nicht: Dann kommt die Karte mit `karte.warnung`. Den Grund einer Pause trägt `pause.ofen`, die Ofen-Zeile `ablauf.ofen`.
+- **Andere Vorheiz-Karte:** `passeAn` ersetzt den Schritt durch eine Abschrift mit gleichem `key` („Tür offen lassen …", „Der Ofen läuft schon …").
+  Schritte deshalb immer über `key` vergleichen, nie als Objekt. Wie die Karte eines erledigten lautete, steht in `ofen` am Vorgang; wie heiß
+  der Ofen zuletzt war, in `z.ofen`. Jede Handlung, die einen Ofen leeren kann, läuft in `mitOfen`. Beide Felder dürfen fehlen.
+- Die Reihenfolge der Vorausberechnung folgt den Timern (unterer Wert einer Spanne), ihr Ende rechnet mit `timerBis` (oberer Wert).
 - Regel 5 (nichts beginnen, in das eine Wartezeit hineinliefe) entfällt nur für die Wartezeit, in die das Rezept den Schritt legt (`waehrend`).
 - Ein loser Timer (`istLose`) zählt für kein Kochen. Er endet mit „Erledigt", wenn derselbe Schritt neu startet oder, gehört er zu keinem
   wartenden Teil, wenn er quittiert und der Kochmodus verlassen ist (`raeumeQuittierte`).
@@ -255,6 +263,8 @@ Lesen und Ändern als Funktionen im passenden Modell.
   „je"-Regel (`jeDahinter`) nutzen `pruefen.mjs` und `bauen.mjs`, damit App und Prüfung nie auseinanderlaufen.
 - „Aufbewahren: …" (`lagerZeile`) steht am letzten Schritt eines Teils, nur mit `vorab.lagerung`; `wirdGelagert` (`kochfolge.js`) lässt sie weg,
   wenn der Teil binnen 2 Stunden gebraucht wird. `nachsehZeilen` gilt für Nachsehen, Bereitstellen und „Läuft gerade".
+- **Einzahl und Mehrzahl** gezählter Zutaten beugt `modell/beugung.js`; jede Liste zeigt `zutatAngabe`. Ein neues Wort kommt dort in `MEHRZAHL` oder `GLEICH`.
+- **Höchstens ein „Fertig, wenn"** je Karte: beim Zurückkommen das der Wartezeit, sonst das eigene (`hinweiseVon`).
 - **Runden** steht allein in `skaliere` und `mengeText` (`helfer.js`), nach Einheit und Größe; nie 0. Der Satz rundet wie die Zutatenliste.
 - **`ansatz`:** `faktor(r)` liefert ganze Ansätze, `ansatzHinweis(r)` den Satz am Regler. Wer Mengen braucht, nimmt `faktor`, nie Portionen durch Portionen.
 - `timerBis` schreibt der Bau in `daten.json` (oberes Ende der Spanne); der Timer steht auf der unteren Grenze. `geraet` kann fehlen oder `null` sein.

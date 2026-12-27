@@ -7,7 +7,7 @@ import { planEintrag, geplant, ausDemPlan } from './plan.js';
 import { vorgang, vorgangFuer, vorgaengeVon } from './vorgang.js';
 import { timerVon, hatBegonnen, wartenderTeil } from './lebenslauf.js';
 import { mitRuecknahme } from './ruecknahme.js';
-import { abschlussStand, timerBeenden, LAENGER } from './kochfolge.js';
+import { abschlussStand, timerBeenden, mitOfen, LAENGER } from './kochfolge.js';
 import { timerOrt, timerTeil, findeTimer, abgelaufen, stelleStill, verlaengereTimer, beendeTimer } from './timer.js';
 
 const beende = (timer) => { z.timer = z.timer.filter((t) => !timer.includes(t)); };
@@ -40,7 +40,7 @@ function abschlussText({ neu, wartend, ausDemPlan: weg }, jetzt) {
 export function fertigGekocht(r, bausteine, jetzt = Date.now()) {
   const id = vorgangFuer(r, bausteine);
   const stand = abschlussStand(r, bausteine, jetzt);
-  const { ergebnis, rueckgaengig } = mitRuecknahme(() => {
+  const { ergebnis, rueckgaengig } = mitRuecknahme(() => mitOfen(() => {
     const eigene = id ? timerVon(id) : [];
     // Der Timer eines Teils, den es im Rezept nicht mehr gibt, läuft unter dem Namen des Gerichts weiter.
     const bleiben = eigene.filter((t) => stand.wartend.some((w) => w.timer.includes(t.id)) || (!timerOrt(t).b && !abgelaufen(t, jetzt)));
@@ -53,7 +53,7 @@ export function fertigGekocht(r, bausteine, jetzt = Date.now()) {
     const weg = verlassePlanWennErledigt(r);
     speichern();
     return { neu, ausDemPlan: weg };
-  });
+  }, jetzt, () => stand.zuletzt));
   const wartend = stand.wartend.map(({ b }) => ({ b, ende: wartenderTeil(r, b)?.timer.ende ?? 0 }));
   return { anzahl: ergebnis.neu.length, ausDemPlan: ergebnis.ausDemPlan, text: abschlussText({ ...ergebnis, wartend }, jetzt), rueckgaengig };
 }
@@ -64,16 +64,16 @@ const WOHIN = { Kühlschrank: 'in den Kühlschrank', Tiefkühler: 'in den Tiefk�
  * „Erledigt" am wartenden Teil: Sein Timer endet, und im Plan ist der Teil abgehakt. Ist der Timer mitten im Teil übrig
  * geblieben (aus einer früheren Fassung), endet nur er. null, wenn der Teil nicht mehr wartet.
  */
-export function erledigeWartenden(r, b) {
+export function erledigeWartenden(r, b, jetzt = Date.now()) {
   const w = wartenderTeil(r, b);
   if (!w) return null;
-  const { ergebnis: weg, rueckgaengig } = mitRuecknahme(() => {
+  const { ergebnis: weg, rueckgaengig } = mitRuecknahme(() => mitOfen(() => {
     beende(w.alle);
     if (w.fertig && planEintrag(r)) hakeAb(r, b.id, true);
     const verlassen = w.fertig && verlassePlanWennErledigt(r);
     speichern();
     return verlassen;
-  });
+  }, jetzt));
   const wohin = weg ? 'aus dem Plan genommen' : WOHIN[b.vorab?.lagerung];
   const text = w.fertig ? [`${b.name} erledigt`, wohin].filter(Boolean).join(' · ') : `Timer ${b.name} beendet`;
   return { text, ausDemPlan: weg, rueckgaengig };
@@ -105,13 +105,13 @@ export function beendeEinzeln(id, jetzt = Date.now()) {
 }
 
 /** Der Haken an einem Teil im Plan. Ein erledigter Teil hat keinen Timer mehr; nur dann gibt es etwas zu sagen. */
-export function setzeHaken(r, bid, an) {
-  const { ergebnis: beendet, rueckgaengig } = mitRuecknahme(() => {
+export function setzeHaken(r, bid, an, jetzt = Date.now()) {
+  const { ergebnis: beendet, rueckgaengig } = mitRuecknahme(() => mitOfen(() => {
     const timer = an ? z.timer.filter((t) => timerOrt(t).b === baustein(r, bid)) : [];
     beende(timer);
     hakeAb(r, bid, an);
     return timer.length > 0;
-  });
+  }, jetzt));
   return { text: beendet ? `Timer ${baustein(r, bid).name} beendet` : null, rueckgaengig };
 }
 
@@ -129,14 +129,14 @@ export function beendeAlles() {
 }
 
 /** Den Vorgang samt seinen Timern wegwerfen; null, wenn es ihn nicht gibt. */
-export function verwirf(id) {
+export function verwirf(id, jetzt = Date.now()) {
   if (!z.kochen[id]) return null;
-  const { ergebnis: n, rueckgaengig } = mitRuecknahme(() => {
+  const { ergebnis: n, rueckgaengig } = mitRuecknahme(() => mitOfen(() => {
     const timer = timerVon(id);
     beende(timer);
     delete z.kochen[id];
     speichern();
     return timer.length;
-  });
+  }, jetzt));
   return { text: n ? `Verworfen · ${n} Timer beendet` : 'Verworfen', rueckgaengig };
 }

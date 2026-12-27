@@ -9,7 +9,7 @@ const ausText = (text, beiDefekt) => lies(text, FORM, beiDefekt);
 
 test('leerer oder unlesbarer Speicher ergibt den leeren Stand', () => {
   for (const text of [null, '', 'kein json']) assert.deepEqual(ausText(text).plan, []);
-  assert.deepEqual(Object.keys(z), ['portionen', 'plan', 'erledigt', 'einkauf', 'bereit', 'kochen', 'timer', 'sicherung', 'laeuten']);
+  assert.deepEqual(Object.keys(z), ['portionen', 'plan', 'erledigt', 'einkauf', 'bereit', 'kochen', 'timer', 'sicherung', 'laeuten', 'ofen']);
 });
 
 test('Unlesbares geht zum Sichern, Lesbares und Leeres nicht', () => {

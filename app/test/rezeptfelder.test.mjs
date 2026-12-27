@@ -7,7 +7,7 @@ const h = await import('../js/helfer.js');
 const { loeseKlammern, ohneKlammern } = await import('../js/modell/klammern.js');
 const { satzUmgerechnet, zutatenImSchritt } = await import('../js/modell/schrittzutaten.js');
 const { daten, faktor, portionen, setzePortionen, naechstePortionen, ansatzHinweis } = await import('../js/modell/rezepte.js');
-const { timerBis, nachsehZeilen, lagerZeile } = await import('../js/modell/schrittangaben.js');
+const { timerBis, nachsehZeilen, lagerZeile, fertigZeile } = await import('../js/modell/schrittangaben.js');
 const { kochBild, weiter, zustandText, zustandMitGrad } = await import('../js/modell/kochfolge.js');
 const { z } = await import('../js/modell/stand.js');
 const { punkt, schwarzAuf } = await import('../js/ui/bausteine.js');
@@ -133,7 +133,7 @@ const wahl = (r, ids) => (ids ? r.bausteine.filter((b) => ids.includes(b.id)) : 
 const KUEHL = { tage: 1, lagerung: 'Kühlschrank', hinweis: 'abgedeckt' };
 const LAGER = '**Aufbewahren:** Kühlschrank · abgedeckt';
 
-test('Karte: Fertig-Zeichen der Wartezeit, Warnung, eigenes Fertig-Zeichen, Lagerzeile; umgerechnet', () => {
+test('Karte: Fertig-Zeichen der Wartezeit statt des eigenen, Warnung, Lagerzeile; umgerechnet', () => {
   const k = koche({ jus: { vorab: KUEHL, schritte: [
     { timer: 20, timerBis: 30, frei: true, hinweis: 'Deckel zu.', fertig: 'er weich ist' },
     { hinweis: 'Brennt **schnell** an.', fertig: 'es {100} ml sind' }] } });
@@ -143,7 +143,9 @@ test('Karte: Fertig-Zeichen der Wartezeit, Warnung, eigenes Fertig-Zeichen, Lage
   k.weiter(20);
   assert.equal(k.bild(20).karte.wechsel.grund, 'Der Timer ist abgelaufen (20–30 Min.).');
   z.portionen.probe7 = 4;
-  assert.deepEqual(k.bild(20).karte.hinweise, ['**Fertig, wenn** er weich ist.', 'Brennt **schnell** an.', '**Fertig, wenn** es 200 ml sind.', LAGER]);
+  assert.deepEqual(k.bild(20).karte.hinweise, ['**Fertig, wenn** er weich ist.', 'Brennt **schnell** an.', LAGER], 'nie zwei Fertig-Zeichen auf einer Karte');
+  const eins = k.r.bausteine[0];
+  assert.equal(fertigZeile(k.r, eins, eins.schritte[1]), '**Fertig, wenn** es 200 ml sind.');
 });
 
 test('Nachsehen am Ende: Fertig-Zeichen, dann Lagerzeile; vorher auf der Wartekarte keine', () => {

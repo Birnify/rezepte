@@ -51,7 +51,7 @@ const verwerfenText = (id) => { const n = timerVon(id).length; return n ? `beend
 function vorgangsEintrag(id, liegt, jetzt) {
   const { r, bausteine } = vorgang(id);
   const bild = kochBild(r, bausteine, jetzt);
-  const teil = bild.karte?.b ?? bild.pause.dann?.b ?? bild.pause.ausserdem[0]?.b;
+  const teil = (bild.karte ?? bild.pause).b;
   const stelle = bild.pause ? 'Pause' : bild.zaehler;
   return {
     id, r, weiter: true, titel: kurz(r), stelle: `${stelle} · ${liegt ? `seit ${tagKurz(isoTag(new Date(zuletzt(id))))}` : teil.name}`,

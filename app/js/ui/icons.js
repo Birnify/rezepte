@@ -37,6 +37,7 @@ export const aktionsSymbol = (name, haupt) => svg(20, 20, '0 0 24 24', AKTIONEN[
 /** Am Anfang einer Zeile, auch nur zur Kennzeichnung: 24 px. */
 export const zeilenSymbol = (name) => svg(24, 24, '0 0 24 24', { ...REITER, ...AKTIONEN }[name], 1.8);
 export const warnung = svg(22, 22, '0 0 24 24', '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>', 2);
+export const ofen = svg(22, 22, '0 0 24 24', '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M8 6.5h.01M12 6.5h.01M7.5 12.5h9v4.5h-9z"/>', 1.8);
 export const lupe = svg(18, 18, '0 0 18 18', '<circle cx="8" cy="8" r="6"/><path d="M13 13l4 4"/>', 2);
 export const pfeilRechts = svg(10, 16, '0 0 10 16', '<path d="M2 2l6 6-6 6"/>', 2);
 export const pfeilLinks = svg(10, 16, '0 0 10 16', '<path d="M8 2L2 8l6 6"/>', 2.2);

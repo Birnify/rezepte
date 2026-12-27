@@ -279,7 +279,7 @@
           "waehrend": null,
           "hinweis": "damit er nicht zusammenfällt",
           "fertig": "die Form nur noch lauwarm ist",
-          "geraet": { "name": "ofen", "grad": 175, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 0, "art": "aus" }
         }
       ]
     }

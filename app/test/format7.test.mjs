@@ -14,6 +14,7 @@ import { vergibIds, ZAEHLER } from '../../werkzeug/schritt-ids.mjs';
 
 const { satzUmgerechnet, zutatenImSchritt } = await import('../js/modell/schrittzutaten.js');
 const { maskiere } = await import('../js/modell/klammern.js');
+const { beugeName } = await import('../js/modell/beugung.js');
 
 const zutat = ([menge, einheit, name]) => ({ menge, einheit, name });
 const teil = (mehr = {}) => ({ id: 'a', name: 'Jus', farbe: '#1F4E9C', bild: null, kuerzel: 'Ju', vorab: { tage: 0, text: 'am Tag', lagerung: null, hinweis: null }, zutaten: [], ...mehr,
@@ -109,8 +110,9 @@ test('dieselbe Zuordnung wie im Kochmodus, über alle Rezepte', () => {
       const anders = stellen(text).filter((m, i) => m[1] !== neu[i][1]).map((m) => m.index);
       const erwartet = zahlen.filter((z) => z.zutat.skalierung !== 'fest').map((z) => stellen(s.text).find((m) => z.von > m.index && z.von < m.index + m[0].length).index);
       assert.deepEqual(erwartet, anders, wo);
-      const namen = zutatenImSchritt(s, b).map((x) => x.name.split(',')[0]);
-      for (const z of zahlen) assert.ok(namen.includes(z.zutat.name.split(',')[0]), `${wo}: ${z.zutat.name}`);
+      const einzahl = (name) => beugeName(name, 1).split(',')[0];
+      const namen = zutatenImSchritt(s, b).map((x) => einzahl(x.name));
+      for (const z of zahlen) assert.ok(namen.includes(einzahl(z.zutat.name)), `${wo}: ${z.zutat.name}`);
       n += zahlen.length;
     }
   }
@@ -193,7 +195,9 @@ test('geraet: Pfanne davor, „je … braten" und der abgeschaltete Ofen', () =>
   for (const text of ['Bäckchen je ca. **7 Minuten** tiefbraun braten.', 'Je **5 Minuten** anbraten.', '**8 Minuten** pro Seite braten.']) assert.ok(!fehlt(VORHEIZEN, { text, timer: 7, frei: false }), text);
   const aus = { text: 'Hitze abschalten und bei leicht geöffneter Ofentür ca. **60 Minuten** auskühlen lassen.', timer: 60, frei: true };
   assert.deepEqual(schritte(VORHEIZEN, aus), ['geraet-fehlt'], 'Auskühlen braucht kein Fertig-Zeichen');
-  assert.deepEqual(schritte(VORHEIZEN, { ...aus, geraet: OFEN }), []);
+  assert.deepEqual(schritte(VORHEIZEN, { ...aus, geraet: { name: 'ofen', grad: 0, art: 'aus' } }), []);
+  assert.deepEqual(schritte(VORHEIZEN, { ...aus, geraet: OFEN }), ['geraet-form'], 'er heizt nicht mehr');
+  assert.deepEqual(schritte(VORHEIZEN, { text: 'Bei **200 °C** backen.', geraet: { name: 'ofen', grad: 0, art: 'aus' } }), ['geraet-form']);
   assert.ok(fehlt(VORHEIZEN, { text: 'Im abgeschalteten Ofen auskühlen lassen.' }));
   assert.ok(!fehlt(VORHEIZEN, { text: 'Die Ofentür kurz öffnen.' }));
 });

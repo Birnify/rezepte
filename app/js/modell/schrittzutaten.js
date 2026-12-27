@@ -1,7 +1,8 @@
 // Zutaten eines Schritts erkennen und die fetten Mengen im Satz auf andere Portionen umrechnen.
 // Grundsatz: Im Zweifel nicht umrechnen und nichts raten.
 import { zutatMenge, portionenText } from '../helfer.js';
-import { beuge, loeseKlammern, maskiere, mengeSpanne } from './klammern.js';
+import { beuge, beugeName, mengeSpanne, mengeInListe } from './beugung.js';
+import { loeseKlammern, maskiere } from './klammern.js';
 
 // Wörter, die in der Liste vor dem Komma stehen, im Satz aber anders heißen.
 const KURZFORMEN = {
@@ -11,6 +12,8 @@ const KURZFORMEN = {
 };
 // „Fond" meint den Kalbsfond der Liste, aber nur, wenn genau eine Zutat so endet.
 const OBERBEGRIFFE = ['fond', 'öl', 'essig', 'salz', 'zucker', 'mehl', 'wein', 'stärke', 'senf', 'brühe', 'sahne', 'milch'];
+// Was aus mehreren Zutaten schon verrührt ist und im Satz nur noch als Ganzes steht. Auf der Karte stehen alle davon.
+const GEMISCHE = { eimasse: ['ei', 'vollei', 'eigelb', 'eiweiß'] };
 // „Knoblauchzehen", „Butterwürfel"
 const ANHAENGE = ['zehe', 'zehen', 'zweig', 'zweige', 'zweigen', 'blatter', 'blattern', 'blattchen', 'nadeln', 'wurfel', 'wurfeln', 'flockchen'];
 
@@ -79,7 +82,7 @@ function zerlege(text) {
 }
 const istWort = (t) => !!t && /[\p{L}\p{N}]/u.test(t.w);
 
-/** Die Zutaten, die ab Wort i genannt sind: { zutaten, laenge } oder null. */
+/** Die Zutaten, die ab Wort i genannt sind: { zutaten, laenge } oder null; `gemisch`: Gemeint sind alle, nicht eine davon. */
 function nennung(woerter, i, zutaten) {
   if (!istWort(woerter[i]) || woerter[i].w.endsWith('-')) return null;
   let laenge = 0;
@@ -93,6 +96,8 @@ function nennung(woerter, i, zutaten) {
   }
   if (treffer.length) return { zutaten: treffer, laenge };
   const w = woerter[i].w.toLocaleLowerCase('de');
+  const drin = GEMISCHE[w] ? zutaten.filter((z) => GEMISCHE[w].includes(namen(z)[0].at(-1).toLocaleLowerCase('de'))) : [];
+  if (drin.length) return { zutaten: drin, laenge: 1, gemisch: true };
   if (!gross(woerter[i].w) || !OBERBEGRIFFE.includes(w)) return null;
   const enden = zutaten.filter((z) => namen(z)[0].at(-1).toLocaleLowerCase('de').endsWith(w));
   return enden.length === 1 ? { zutaten: enden, laenge: 1 } : null;
@@ -145,6 +150,7 @@ function mengenStellen(text, zutaten) {
     let i = woerter.findIndex((x) => x.pos >= m.index + 2 + m[1].length - rest.length);
     for (let k = 0; i >= 0 && k < 5 && istWort(woerter[i]); k++, i++) {
       const n = nennung(woerter, i, zutaten);
+      if (n?.gemisch) break; // „**115 g** Eimasse" ist die Menge von keiner einzelnen
       if (n) {
         const beiwoerter = woerter.filter((x) => x.pos > m.index && x.pos < woerter[i].pos).map((x) => norm(x.w));
         stelle.zutat = waehle(n.zutaten, beiwoerter, stelle);
@@ -262,6 +268,13 @@ function findeZutaten(satz, zutaten, faktor, verbraucht) {
   for (let i = 0; i < woerter.length; i++) {
     const n = nennung(woerter, i, zutaten);
     if (!n) continue;
+    if (n.gemisch) {
+      for (const z of n.zutaten.filter((x) => !funde.has(x))) {
+        const m = zutatMenge(z, faktor);
+        funde.set(z, { menge: m, einheit: z.einheit || '', zaehlt: m, fett: false, text: m === null ? z.einheit || '' : mengeSpanne([m], z.einheit) });
+      }
+      continue;
+    }
     const stelle = stellen.find((s) => s.wort === i && s.zutat);
     const davor = stelle ? woerter.filter((x) => x.pos > stelle.von && x.pos < woerter[i].pos) : woerter.slice(Math.max(0, i - 2), i);
     let z = n.zutaten.length === 1 ? n.zutaten[0] : bestimme(n.zutaten, davor.map((x) => norm(x.w)), stelle, lose, verbraucht);
@@ -278,15 +291,15 @@ function findeZutaten(satz, zutaten, faktor, verbraucht) {
       const zahlen = stelle.je ? stelle.zahlen : umgerechnet(z.offen ? stelle : { ...stelle, zutat: z }, faktor);
       // „die Hälfte der **3 g** Salz": die fette Zahl ist das Ganze, genommen wird nur der Teil.
       const anteil = /(Hälfte|Drittel)\s+(der|des|von)\s*$/.exec(text.slice(0, stelle.von));
-      let t = mengeSpanne(zahlen, stelle.einheit);
+      let t = mengeInListe(zahlen, stelle.einheit);
       if (stelle.je === 'davor') t = `je ${t}`;
       if (stelle.je === 'dahinter') t = `${t} ${stelle.jeText}`;
-      eintrag = { menge: zahlen.length === 1 ? zahlen[0] : null, einheit: stelle.einheit, text: t, fett: true, je: !!stelle.je };
-      if (anteil) Object.assign(eintrag, { menge: null, text: anteil[1] === 'Hälfte' ? 'die Hälfte' : 'ein Drittel' });
+      eintrag = { menge: zahlen.length === 1 ? zahlen[0] : null, einheit: stelle.einheit, text: t, zaehlt: zahlen.at(-1), fett: true, je: !!stelle.je };
+      if (anteil) Object.assign(eintrag, { menge: null, zaehlt: null, text: anteil[1] === 'Hälfte' ? 'die Hälfte' : 'ein Drittel' });
     } else {
       const teil = teilmenge(woerter, ab, n.laenge);
       const m = teil === null && !z.offen ? zutatMenge(z, faktor) : null;
-      eintrag = { menge: m, einheit: z.einheit || '', fett: false, text: teil ?? (m === null ? z.einheit || '' : mengeSpanne([m], z.einheit)) };
+      eintrag = { menge: m, einheit: z.einheit || '', zaehlt: m, fett: false, text: teil ?? (m === null ? z.einheit || '' : mengeSpanne([m], z.einheit)) };
     }
     const alt = funde.get(z);
     // Eine im Satz genannte Menge geht vor, die Stelle im Satz bleibt die der ersten Nennung.
@@ -316,7 +329,10 @@ export function zutatenImSchritt(schritt, baustein, faktor = 1) {
   };
   const stelle = schritt?.id ? schritte.findIndex((s) => s.id === schritt.id) : schritte.indexOf(schritt);
   const funde = findeZutaten(text, zutaten, faktor, (z) => istVerbraucht(z, stelle, fundeVon));
-  return [...funde].map(([z, { menge: m, einheit, text: t }]) => ({ name: z.name, menge: m, einheit, text: t }));
+  // Steht keine Zahl da („Rest", „die Hälfte"), richtet sich der Name nach der Menge der Liste.
+  return [...funde].map(([z, { menge: m, einheit, text: t, zaehlt }]) => ({
+    name: beugeName(z.name, zaehlt ?? zutatMenge(z, faktor), zaehlt == null ? z.einheit : einheit), menge: m, einheit, text: t
+  }));
 }
 
 /**

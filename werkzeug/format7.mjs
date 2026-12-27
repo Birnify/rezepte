@@ -7,6 +7,8 @@ import { fehlendeKuerzel, TEILFARBEN } from './teilangaben.mjs';
 export const UMRECHNUNG = 'daten/umrechnung.json';
 export const LAENGEN = { text: 160, hinweis: 90, fertig: 90, 'vorab.hinweis': 60 };
 export const OFEN_ARTEN = ['Umluft', 'Ober-/Unterhitze', 'Grill'];
+/** Der abgeschaltete Ofen, in dem noch etwas auskühlt: { grad: 0, art: 'aus' }. */
+const AUS = 'aus';
 
 /** Kurzname → was die Regel verlangt. */
 export const REGELN = {
@@ -102,12 +104,14 @@ function pruefeOfen(rezept, baustein, alle, melde) {
     const g = s.geraet;
     let gut = false;
     if (g === undefined) m('geraet-fehlt', 'geraet', 'der Satz klingt nach Ofen; { "name": "ofen", "grad": …, "art": … } eintragen, sonst null');
-    else if (!istObjekt(g) || g.name !== 'ofen' || !Number.isInteger(g.grad) || g.grad < 30 || g.grad > 300
+    else if (!istObjekt(g) || g.name !== 'ofen' || !Number.isInteger(g.grad) || (g.art === AUS ? g.grad !== 0 : g.grad < 30 || g.grad > 300)
       || Object.keys(g).some((k) => !['name', 'grad', 'art'].includes(k))) {
-      m('geraet-form', 'geraet', 'erwartet { "name": "ofen", "grad": 30 bis 300, "art": … } ohne weitere Felder');
-    } else if (!OFEN_ARTEN.includes(g.art)) m('geraet-form', 'geraet', `Art „${g.art}" ist unbekannt (erlaubt: ${OFEN_ARTEN.join(', ')})`);
+      m('geraet-form', 'geraet', 'erwartet { "name": "ofen", "grad": 30 bis 300, "art": … } ohne weitere Felder, abgeschaltet { "name": "ofen", "grad": 0, "art": "aus" }');
+    } else if (kuehltAus !== (g.art === AUS)) {
+      m('geraet-form', 'geraet', kuehltAus ? 'der Ofen ist abgeschaltet: "grad": 0, "art": "aus"' : 'Art „aus" gilt nur fürs Auskühlen im abgeschalteten Ofen');
+    } else if (g.art !== AUS && !OFEN_ARTEN.includes(g.art)) m('geraet-form', 'geraet', `Art „${g.art}" ist unbekannt (erlaubt: ${OFEN_ARTEN.join(', ')})`);
     else gut = true;
-    if (gut) {
+    if (gut && g.art !== AUS) {
       const genannt = [satz, vorheizen ? '' : vorheizer ?? ''].flatMap(temperaturen);
       if (!genannt.some(([a, b]) => g.grad >= a && g.grad <= b)) m('geraet-grad', 'geraet', `${g.grad} °C steht weder im Satz noch im Vorheiz-Schritt davor`);
     }

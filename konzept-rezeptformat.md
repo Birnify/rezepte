@@ -177,7 +177,8 @@ Regeln:
 - `grad` steht im Satz oder im letzten Vorheiz-Schritt davor im selben Teil; bei einer Spanne („250–275 °C“) gilt jeder Wert darin.
 - Vor dem ersten Garen im Ofen liegt im selben Teil ein Vorheizen: eigener Timer mit `frei: true` oder per `waehrend` in einer Wartezeit ab 10 Minuten. Heizt ein anderer Teil vor, gehört der Schritt umgezogen.
 - Grenze: Das gilt auch, wenn der Teil davor den Ofen mit derselben Temperatur benutzt. Ob der Ofen dann noch läuft, ist aus dem Rezept nicht sicher zu erkennen: Teile lassen sich einzeln wählen und an verschiedenen Tagen kochen, und die Kochfolge ordnet sie um. Den Vorheizschritt stehen lassen und im `hinweis` sagen, dass es gleich weitergeht, wenn der Ofen noch läuft.
-- Auskühlen im abgeschalteten Ofen oder bei geöffneter Ofentür belegt den Ofen und braucht `geraet` mit dem Grad davor, aber kein `fertig`.
+- Auskühlen im abgeschalteten Ofen oder bei geöffneter Ofentür belegt den Ofen weiter: `{ "name": "ofen", "grad": 0, "art": "aus" }`, kein Pflicht-`fertig`. Der Ofen ist dann für jede Temperatur gesperrt, bis der Teil heraus ist. „aus“ gilt nur für solche Schritte.
+  - Käsekuchen: „Hitze abschalten und bei leicht geöffneter Ofentür ca. **60 Minuten** langsam auskühlen lassen.“
 - `"geraet": null` heißt: geprüft, kein Ofen. Das ist die Abhilfe, wenn die Prüfung einen Satz falsch für einen Ofen-Schritt hält.
 
 Festlegungen, woran die Prüfung einen Ofen-Schritt ohne `geraet` erkennt:

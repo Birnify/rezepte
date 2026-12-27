@@ -25,7 +25,7 @@ export function laufAngabe(r, jetzt = Date.now()) {
   if (!bild) return null;
   const { id } = aktiv;
   const liegt = vorgangsZustand(id, jetzt) === 'liegt';
-  const teil = bild.karte?.b ?? bild.pause.dann?.b ?? bild.pause.ausserdem[0]?.b;
+  const teil = (bild.karte ?? bild.pause).b;
   const n = timerVon(id).length;
   return {
     id,

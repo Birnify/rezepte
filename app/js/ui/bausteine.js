@@ -1,5 +1,5 @@
 // Wiederverwendbare HTML-Bausteine ohne Fachlogik.
-import { esc, kleinesFoto, mengeText, zutatMenge, tagKurz, wochentag, alsDatum } from '../helfer.js';
+import { esc, kleinesFoto, tagKurz, wochentag, alsDatum } from '../helfer.js';
 import { haken, pfeilRechts } from './icons.js';
 
 const geladen = new Set(); // diese Adressen hat der Browser schon gezeigt
@@ -117,10 +117,10 @@ export function warteZeile({ aktion, key, b, unter, zeit, offen, inhalt }) {
         ${offen ? `<div class="warteinhalt">${inhalt}</div>` : ''}</div>`;
 }
 
-export function zutatZeile(x, faktor) {
-  const vorbereitung = x.vorbereitung ? `<small>${esc(x.vorbereitung)}</small>` : '';
-  return `<div class="zeile"><span class="zeile-text"><span>${esc(x.name)}</span>${vorbereitung}</span>`
-    + `<span class="menge">${esc(mengeText(zutatMenge(x, faktor), x.einheit))}</span></div>`;
+/** `menge`: der fertige Text, wie ihn `zutatAngabe` liefert. */
+export function zutatZeile({ name, menge, vorbereitung }) {
+  return `<div class="zeile"><span class="zeile-text"><span>${esc(name)}</span>${vorbereitung ? `<small>${esc(vorbereitung)}</small>` : ''}</span>`
+    + `<span class="menge">${esc(menge)}</span></div>`;
 }
 
 /** Ein Tag in Wochenleiste oder Datumsauswahl. */
