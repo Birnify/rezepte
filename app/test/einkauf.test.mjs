@@ -66,13 +66,15 @@ test('Zukaufen ist voreingestellt, für Liste und Plan gleich', async () => {
   assert.deepEqual(geplant(r).map((x) => x.id), ['fond', 'eins']);
 });
 
-test('Einkauf-Vorauswahl: die nächsten 7 Tage, sonst das nächste Gericht; Antippen gilt', async () => {
+test('Einkauf-Vorauswahl: die nächsten 7 Tage und alles ohne Termin; Antippen gilt', async () => {
   const { heute, tagPlus, tagMinus } = await import('../js/helfer.js');
   const eintrag = (name, inTagen, mehr) => ({ rezept: name, datum: inTagen == null ? null : tagPlus(heute(), inTagen), zeit: '19:00', ...mehr });
   const wahl = (...liste) => e.einkaufsWahl(liste).map((x) => x.rezept);
-  assert.deepEqual(wahl(eintrag('bald', 3), eintrag('spaet', 20), eintrag('offen', null)), ['bald']);
-  assert.deepEqual(wahl(eintrag('spaeter', 30), eintrag('frueher', 9), eintrag('offen', null)), ['frueher']);
-  assert.deepEqual(wahl(eintrag('erstes', null), eintrag('zweites', null)), ['erstes']);
+  assert.deepEqual(wahl(eintrag('bald', 3), eintrag('spaet', 20), eintrag('offen', null)), ['bald', 'offen']);
+  assert.deepEqual(wahl(eintrag('spaeter', 30), eintrag('frueher', 9), eintrag('offen', null)), ['offen']);
+  assert.deepEqual(wahl(eintrag('erstes', null), eintrag('zweites', null)), ['erstes', 'zweites']);
+  assert.deepEqual(wahl(eintrag('siebter', 7), eintrag('achter', 8)), ['siebter']);
+  assert.ok(e.erstSpaeter(eintrag('achter', 8)) && !e.erstSpaeter(eintrag('siebter', 7)) && !e.erstSpaeter(eintrag('offen', null)));
   assert.deepEqual(wahl({ rezept: 'alt', datum: tagMinus(heute(), 2), zeit: '19:00' }, eintrag('offen', null)), ['offen']);
   assert.deepEqual(wahl(eintrag('einzig', null)), ['einzig']);
   assert.deepEqual(wahl(eintrag('einzig', null, { einkauf: false })), []);

@@ -1,6 +1,7 @@
 // Rezeptdaten und das, was je Rezept auf diesem Gerät eingestellt oder abgehakt ist.
 import { anzahl, kurz } from '../helfer.js';
 import { z, speichern } from './stand.js';
+import { trefferRang } from './suche.js';
 
 /** `schrittnummern`: die eingefrorene Tabelle für alte Kochstände, siehe umwandlung.js. */
 export const daten = { stand: null, rezepte: [], vorrat: [], schrittnummern: {} };
@@ -40,18 +41,11 @@ export const haeltText = (n) => `hält ${anzahl(n, 'Tag', 'Tage')}`;
 /** Arbeitsminuten eines Bausteins; fehlt die Angabe, grob aus der Zahl der Handgriffe geschätzt. */
 export const arbeitVon = (b) => b.arbeit || Math.max(5, Math.round((b.schritte.filter((x) => !x.timer).length * 2) / 5) * 5);
 
-/** Suche in Titeln, Bausteinnamen und Zutaten, eingeschränkt auf die Kategorie (null: alle). */
-export function passt(r, suche, kategorie) {
-  if (kategorie && r.kategorie !== kategorie) return false;
-  const q = suche.trim().toLocaleLowerCase('de');
-  if (!q) return true;
-  return [r.titel, r.kurztitel, r.untertitel, ...r.bausteine.flatMap((b) => [b.name, ...b.zutaten.map((x) => x.name)])]
-    .some((t) => (t || '').toLocaleLowerCase('de').includes(q));
-}
-
-/** Die Treffer in der Reihenfolge ihrer Namen. */
-export const trefferListe = (suche, kategorie) => daten.rezepte.filter((r) => passt(r, suche, kategorie))
-  .sort((a, b) => kurz(a).localeCompare(kurz(b), 'de'));
+/** Die Treffer der Suche in der Kategorie (null: alle): Wortanfänge vor Treffern im Wortinneren, sonst nach Namen. */
+export const trefferListe = (suche, kategorie) => daten.rezepte
+  .filter((r) => !kategorie || r.kategorie === kategorie)
+  .map((r) => ({ r, rang: trefferRang(r, suche) })).filter((x) => x.rang != null)
+  .sort((a, b) => a.rang - b.rang || kurz(a.r).localeCompare(kurz(b.r), 'de')).map((x) => x.r);
 
 const lose = new Map();
 /** Eine Zufallszahl je Rezept, fest für die Sitzung. */

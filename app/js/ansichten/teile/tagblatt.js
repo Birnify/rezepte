@@ -1,5 +1,5 @@
 // Blatt „… machen am": einen Baustein auf einen anderen Tag legen.
-import { esc, tagKurz, anzahl } from '../../helfer.js';
+import { esc, dauer, tagKurz, anzahl } from '../../helfer.js';
 import { haeltText } from '../../modell/rezepte.js';
 import { tagesWahl } from '../../modell/tagesplan.js';
 import { punkt, bogen } from '../../ui/bausteine.js';
@@ -11,7 +11,7 @@ const lagerort = (l) => (l === 'Kühlschrank' || l === 'Tiefkühler' ? ` im ${l}
 function unterText({ vorschlag, esstag, vorUhr, minuten }) {
   return [
     vorschlag ? 'Vorschlag' : '',
-    esstag ? `am Esstag${vorUhr ? `, vor ${vorUhr}` : ''}` : minuten ? `dort schon ${minuten} Min. geplant` : ''
+    esstag ? `am Esstag${vorUhr ? `, vor ${vorUhr}` : ''}` : minuten ? `dort schon ${dauer(minuten)} geplant` : ''
   ].filter(Boolean).join(' · ');
 }
 

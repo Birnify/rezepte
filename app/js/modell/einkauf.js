@@ -90,16 +90,39 @@ export function setzeAuswahl(rid, key, an) {
   eintragFuer(rid).auswahl[key] = an;
   speichern();
 }
-/** Die ganze Auswahl einer Liste, z. B. um sie beim Rückgängigmachen wiederherzustellen. */
-export const auswahlVon = (rid) => z.einkauf[rid]?.auswahl;
-export function ersetzeAuswahl(rid, auswahl) {
-  eintragFuer(rid).auswahl = auswahl;
-  speichern();
-}
 export function leereAuswahl(rid) {
   if (!z.einkauf[rid]) return;
   z.einkauf[rid].auswahl = {};
   speichern();
+}
+/** Abschrift der Auswahl mehrerer Listen und das Gegenstück, das sie wiederherstellt. */
+export const merkeAuswahl = (listen) => listen.map((id) => [id, z.einkauf[id] ? { ...z.einkauf[id].auswahl } : null]);
+export function stelleAuswahlHer(gemerkt) {
+  for (const [id, auswahl] of gemerkt) {
+    if (auswahl || z.einkauf[id]) eintragFuer(id).auswahl = { ...auswahl };
+    // Vorher gab es keinen Eintrag: Nur eine Wahl „selbst machen oder zukaufen" hält ihn noch.
+    if (!auswahl && z.einkauf[id] && !Object.keys(z.einkauf[id].zukauf).length) delete z.einkauf[id];
+  }
+  speichern();
+}
+
+/**
+ * Der Plan hat sich geändert: Die Auswahl geht von der Liste `von` auf `nach` über (null: es gab keine). Zeilen, die kein
+ * Gericht mehr braucht, werden vergessen. Was die Gerichte `neu` brauchen, steht wieder offen da: Abgehakt war nur der alte
+ * Bedarf. „Kaufen <Gericht>" nutzt die Liste dieses Gerichts weiter: Sie bleibt beim Übergang auf '*' stehen, und auf dem
+ * Rückweg kommt beides zusammen. Widerspricht es sich, bleibt die Zeile angehakt: lieber zu viel auf der Liste als zu wenig.
+ */
+export function uebertrageAuswahl(von, nach, rezepte, neu) {
+  const schluessel = (liste) => { const { kaufen, vorrat } = einkaufsListe(liste); return new Set([...kaufen, ...vorrat].map((x) => x.key)); };
+  const gebraucht = schluessel(rezepte);
+  const gewachsen = schluessel(neu);
+  const alle = { ...z.einkauf[von]?.auswahl };
+  if (nach && nach !== von) {
+    for (const [key, an] of Object.entries(z.einkauf[nach]?.auswahl || {})) alle[key] = an || !!alle[key];
+  }
+  const auswahl = Object.entries(alle).filter(([key, an]) => gebraucht.has(key) && (an || !gewachsen.has(key)));
+  if (von && von !== nach && nach !== '*') leereAuswahl(von);
+  if (nach) eintragFuer(nach).auswahl = Object.fromEntries(auswahl);
 }
 
 /** Alle angehakten Zeilen einer Liste, zuerst „Zu kaufen", dann Vorrat. */
@@ -117,21 +140,11 @@ export const vorratsNamen = (zeilen) => [...new Set(zeilen.map((x) => x.name.spl
 export const herkunftText = (zeile) => (zeile.teile.length < 2 ? '' : zeile.teile
   .map((x) => `${x.menge != null ? `${mengeText(x.menge, x.einheit)} ` : ''}${x.woher}`).join(', '));
 
-const wannText = (e) => `${e.datum} ${e.zeit}`;
+/** Vorgewählt: Essen in den nächsten 7 Tagen und alles ohne Termin. */
+const istVorgewaehlt = (e) => !e.datum || (e.datum >= heute() && e.datum <= tagPlus(heute(), 7));
+/** Gegessen wird erst nach den nächsten 7 Tagen. */
+export const erstSpaeter = (e) => !!e.datum && e.datum > tagPlus(heute(), 7);
 
-/** Vorauswahl: Esstermin in den nächsten 7 Tagen; liegt dort nichts, das zeitlich nächste Gericht. */
-function vorauswahl(eintraege) {
-  const kommend = eintraege.filter((e) => e.datum >= heute()).sort((a, b) => wannText(a).localeCompare(wannText(b)));
-  const bald = kommend.filter((e) => e.datum <= tagPlus(heute(), 7));
-  if (bald.length) return bald;
-  // Sonst das nächste; ohne kommenden Termin das erste undatierte, zur Not das zuletzt vergangene.
-  const naechstes = kommend[0] || eintraege.find((e) => !e.datum)
-    || [...eintraege].sort((a, b) => wannText(b).localeCompare(wannText(a)))[0];
-  return naechstes ? [naechstes] : [];
-}
-
-/** Die Plan-Einträge, für die eingekauft wird; ein Antippen gilt, bis das Gericht den Plan verlässt. */
-export function einkaufsWahl(eintraege) {
-  const vorab = vorauswahl(eintraege);
-  return eintraege.filter((e) => e.einkauf ?? vorab.includes(e));
-}
+/** Wird für diesen Plan-Eintrag eingekauft? Ein Antippen gilt, bis das Gericht den Plan verlässt. */
+export const wirdEingekauft = (e) => e.einkauf ?? istVorgewaehlt(e);
+export const einkaufsWahl = (eintraege) => eintraege.filter(wirdEingekauft);

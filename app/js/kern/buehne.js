@@ -1,5 +1,5 @@
 // Zeichnet Ansicht und Blatt und verteilt Ereignisse auf Aktionen, Wahlen und Eingaben.
-import { finde, erfasse, berichtige, ersetze, zurueck } from './router.js';
+import { finde, nameVon, erfasse, berichtige, ersetze, zurueck } from './router.js';
 import { sicher, loeseAuf } from './einstieg.js';
 import { offenesBlatt, schliesseBlatt, verwerfeBlatt, verlaufGeaendert, schliesseMitEscape } from './blatt.js';
 
@@ -12,6 +12,9 @@ let ansicht = null;
 let bild = null;
 let ausloeser = null; // der letzte Tipp außerhalb eines Blatts: { aktion, key }
 let blattDa = false;
+let gesperrteSeite = false;
+let ersteSeite = true;
+const APP = 'Rezepte'; // steht hinter jedem Seitentitel
 
 const gewarnt = new Set();
 function warne(satz) {
@@ -33,7 +36,10 @@ function pruefeNamen(eigene = {}, gezeichnete = {}) {
     else if (eigene[name] && gezeichnete[name]) warne(`Aktion „${name}" gibt es in der Ansicht doppelt.`);
   }
 }
-/** Läuft nach jedem Zeichnen mit dem, was die Ansicht geliefert hat, noch vor Rollstand und danach(). */
+/**
+ * Läuft nach jedem Zeichnen mit dem, was die Ansicht geliefert hat, und der Meldung der Route, noch vor Rollstand und
+ * danach().
+ */
 export const nachDemZeichnen = (tun) => { nachlaeufer.push(tun); };
 
 /** Neue Seite oben; eine Seite, zu der man zurückkehrt, an der alten Stelle. */
@@ -58,9 +64,30 @@ function stelleFokusHer({ aktion, key, id }) {
   ziel?.focus({ preventScroll: true });
 }
 
+/** Unter einem modalen Blatt ist die Seite nicht zu bedienen und wird nicht vorgelesen. */
+function sperreSeite(dialog) {
+  const modal = dialog?.getAttribute('aria-modal') === 'true';
+  if (modal === gesperrteSeite) return; // die Fehlerseite in index.html sperrt für sich
+  gesperrteSeite = modal;
+  for (const teil of document.querySelectorAll('#ansicht, .unterzone')) teil.inert = modal;
+}
+
+/** Nach einem Seitenwechsel liest der Bildschirmleser ab der Überschrift. */
+function betiteleSeite() {
+  const name = nameVon(location.hash);
+  document.title = name === APP ? APP : `${name} – ${APP}`;
+  if (ersteSeite) { ersteSeite = false; return; }
+  const titel = el('ansicht').querySelector('h1');
+  if (!titel) return;
+  titel.tabIndex = -1;
+  titel.focus({ preventScroll: true });
+}
+
 /** Ein neues Blatt bekommt den Fokus; schließt es, geht er an den Auslöser zurück. */
 function fuehreFokus(fokus, gewechselt) {
   const dialog = el('blatt').querySelector('[role="dialog"]');
+  sperreSeite(dialog);
+  if (gewechselt) betiteleSeite();
   if (fokus && !(dialog && !blattDa)) stelleFokusHer(fokus);
   if (dialog && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
   if (!dialog && blattDa && !gewechselt && ausloeser) stelleFokusHer(ausloeser);
@@ -68,7 +95,7 @@ function fuehreFokus(fokus, gewechselt) {
 }
 
 function male() {
-  const [neu, werte, statt] = finde(location.hash);
+  const [neu, werte, statt, meldung] = finde(location.hash);
   if (statt) berichtige(statt);
   const ort = erfasse();
   const gewechselt = gezeigt?.i !== ort.i || gezeigt.hash !== ort.hash;
@@ -87,7 +114,7 @@ function male() {
   el('ansicht').innerHTML = bild.html;
   el('blatt').innerHTML = bild.blatt || '';
   // Erst die untere Zone, dann rollen: sie bestimmt, wie weit die Seite reicht.
-  nachlaeufer.forEach((tun) => tun(bild));
+  nachlaeufer.forEach((tun) => tun(bild, meldung));
   window.scrollTo(0, rolle);
   bild.danach?.();
   fuehreFokus(fokus, gewechselt);

@@ -35,8 +35,8 @@ export const pfeil = `<span class="pfeil">${pfeilRechts}</span>`;
 const kaestchen = (aktion, key, an, zusatz = '') =>
   `<input type="checkbox" class="cb" data-aktion="${aktion}" data-key="${esc(key)}"${an ? ' checked' : ''}${zusatz}>`;
 
-/** Kästchen rechts in Zeilen, die selbst woandershin führen. */
-export const hakenKnopf = ({ aktion, key, an, label }) => `<label class="haken-knopf">
+/** Kästchen rechts in Zeilen, die selbst woandershin führen; `gross`: 64 px Trefferfläche. */
+export const hakenKnopf = ({ aktion, key, an, label, gross }) => `<label class="haken-knopf${gross ? ' gross' : ''}">
   ${kaestchen(aktion, key, an, ` aria-label="${esc(label)}"`)}
   <span class="box" aria-hidden="true">${haken}</span></label>`;
 

@@ -22,13 +22,14 @@ test('Portionen: begrenzt, Backen nur halb, einfach, doppelt', () => {
   assert.equal(r.naechstePortionen(kuchen, -1), 1);
 });
 
-test('passt: sucht in Titel, Baustein und Zutat, Kategorie schränkt ein', () => {
+test('trefferListe: sucht in Titel, Baustein und Zutat, Kategorie schränkt ein', () => {
   const rezept = { ...probeRezept('Ravioli'), kategorie: 'Hauptspeise' };
   rezept.bausteine[0].zutaten = [{ name: 'Champignons, braun' }];
-  assert.ok(r.passt(rezept, 'champ', null));
-  assert.ok(r.passt(rezept, 'teig', 'Hauptspeise'));
-  assert.ok(!r.passt(rezept, '', 'Dessert'));
-  assert.ok(!r.passt(rezept, 'fisch', null));
+  r.daten.rezepte = [rezept];
+  assert.deepEqual(r.trefferListe('champ', null), [rezept]);
+  assert.deepEqual(r.trefferListe('teig', 'Hauptspeise'), [rezept]);
+  assert.deepEqual(r.trefferListe('', 'Dessert'), []);
+  assert.deepEqual(r.trefferListe('fisch', null), []);
 });
 
 test('portionenText: Einzahl und Mehrzahl', async () => {

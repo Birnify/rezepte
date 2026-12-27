@@ -46,6 +46,7 @@ test('laufendes Kochen mit mehreren Teilen, Wartezeit und Timer: dieselbe Karte,
   const [[id, s]] = Object.entries(stand.kochen);
   assert.deepEqual(s, {
     anlass: { art: 'gericht', rezept: 'huhn' }, teile: ['huhn/a', 'huhn/b'], begonnen: T - 5 * MIN,
+    bekannt: TABELLE.huhn.map((x) => `huhn/${x}`),
     fertig: ['huhn/a/s01', 'huhn/a/s02', 'huhn/b/s01'], jetzt: 'huhn/b/s02', verlauf: ['huhn/a/s01', 'huhn/a/s02', 'huhn/b/s01'],
     vorher: 'huhn/b', erschienen: ['huhn/a/s02'], platz: { key: 'huhn/b/s02', stelle: 3 }, von: '#/plan', um: T - 5 * MIN
   });
@@ -167,8 +168,9 @@ test('Rezept geändert, der aktuelle Schritt fehlt: Der Teil steht an seinem ers
   const { s, meldung } = geaendert((r) => { r.bausteine[1].schritte = [{ id: 's03', text: 'b0' }, r.bausteine[1].schritte[0], { id: 's04', text: 'b9' }]; });
   assert.equal(meldung, GEAENDERT);
   assert.equal(u.kochstandMeldung(), null, 'nur einmal');
-  assert.equal(s.jetzt, 'huhn/b/s03');
-  assert.equal(bild(['a', 'b']).karte.satz, 'b0');
+  assert.ok(s.fertig.includes('huhn/b/s03'), 'neu vor dem Erledigten: gilt als erledigt');
+  assert.equal(s.jetzt, 'huhn/b/s04');
+  assert.equal(bild(['a', 'b']).karte.satz, 'b9');
   u.gleicheRezepteAb();
   assert.equal(u.kochstandMeldung(), null, 'beim nächsten Start passt alles');
 });

@@ -44,3 +44,13 @@ test('ablageZeit: Rest zweistellig, danach die Zeit seit dem Ablauf', () => {
   assert.deepEqual([0, 1000, 3090000, 3600000, 3672900].map((jetzt) => t.ablageZeit(x, jetzt)), ['1:00:00', '59:59', '08:30', '+0:00', '+1:12']);
 });
 
+
+test('Name der Kapsel: Restzeit auf Minuten genau', () => {
+  const mitRest = (sekunden) => t.kapselName({ id: 'a/jus/s01', ende: 1000 * sekunden }, 0);
+  assert.equal(mitRest(720), 'Jus, noch 12 Minuten');
+  assert.equal(mitRest(661), 'Jus, noch 12 Minuten', 'innerhalb der Minute gleich');
+  assert.equal(mitRest(20), 'Jus, noch 1 Minute');
+  assert.equal(mitRest(3600), 'Jus, noch 1 Stunde');
+  assert.equal(mitRest(7500), 'Jus, noch 2 Stunden 5 Minuten');
+  assert.equal(mitRest(-5), 'Jus, abgelaufen');
+});

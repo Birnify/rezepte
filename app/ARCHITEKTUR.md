@@ -11,9 +11,9 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, einkauf, plan, tagesplan, einkaufsauftrag, vorgang, kochen, kochfolge, bereit, abschluss, timer, fassung, umwandlung
+js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, kochen, kochfolge, bereit, abschluss, timer, fassung, umwandlung
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
-js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, fassung, dauerspeicher
+js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, fassung, dauerspeicher
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
 test/           node --test app/test/
 ```
@@ -32,7 +32,9 @@ Abhängigkeiten zeigen nur nach unten: `app, routen → ansichten → dienste �
    dann die `aktionen` aus dem letzten `zeichne()`. Verdeckt ein Name einen anderen, warnt die Konsole.
 3. Die Aktion ruft eine Modellfunktion und liefert `true`, wenn neu gezeichnet werden soll.
 4. Beim Zeichnen: `betreten()` (nur bei neuer Seite) → `zeichne()` → `{ html, leiste, blatt, aktionen, danach }`
-   → Läufe aus `nachDemZeichnen` (untere Zone, Timer) → Rollstand → `danach()`.
+   → Läufe aus `nachDemZeichnen` (untere Zone, Timer, Meldung der Route) → Rollstand → `danach()`
+   → Fokus: nach einem Seitenwechsel auf die `h1` (dazu `document.title`), bei einem neuen Blatt ins Blatt. Unter einem Blatt mit
+   `aria-modal` sind `#ansicht` und `.unterzone` `inert`.
 
 Ein Verweis ändert nur den Hash. Texteingaben (`data-eingabe`, `ansicht.eingaben`) zeichnen nicht neu.
 Außerhalb einer Aktion (Wischen, Ziehen, Rückgängig) ruft man `neuZeichnen()`.
@@ -48,8 +50,14 @@ Außerhalb einer Aktion (Wischen, Ziehen, Rückgängig) ruft man `neuZeichnen()`
 Von unten nach oben: **Reiter** (Orte), **Aktionsreihe** (Handlungen), **Kapseln** (Timer, „Weiterkochen").
 Die Ansicht beschreibt nur `leiste`: `{ reiter: true, aktionen: [{ text, symbol, href | aktion, haupt }] }`, dazu
 `kurz, label, aus, extern, ersetzen, symbolRechts`. Höchstens eine `haupt` (rechts, dunkel),
-davor höchstens zwei Nebenaktionen. `ui/unterzone.js` ergänzt Reiter und Kapsel; `app.css` rechnet die Höhe selbst.
+davor höchstens zwei Nebenaktionen. `ui/unterzone.js` ergänzt Reiter und Kapsel; `messeZone()` misst die Höhe
+nach jedem Zeichnen und schreibt sie als `--zone-h`; `app.css` leitet daraus alle Abstände nach unten ab.
 Der Kochmodus liefert keine `leiste`: Dort stehen Timer und Knöpfe im Fluss der Seite; dieselben Kapseln baut `aktionsReihe()` aus `ui/leisten.js`.
+
+## Vorlesen
+
+Feste Regionen außerhalb von `#ansicht`: `#hinweis` (`status`) für Meldungen, `#ablaufansage` (`alert`) nur für „<Teil> abgelaufen".
+Laufende Zeiten haben kein `aria-live`; `[data-name=Timer-Id]` bekommt im Takt den Namen mit Restzeit in Minuten (`kapselName`).
 
 ## Verlauf und Blätter
 
@@ -78,8 +86,17 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
   von `daten.json` ruft `app.js` `wandleAltenStand()` (`modell/umwandlung.js`) auf. Vor dem Überschreiben legt `kern/zustand.js` den alten Text
   unter `rezepte.zustand.v1` ab (30 Tage); gelingt das nicht, bleibt der alte Stand stehen. Lässt sich das Kochen nicht übersetzen, beginnt nur
   dieses leer, und die App sagt es. Fehlt in `daten.json` die Tabelle `schrittnummern`, gilt das als Ladefehler, und nichts wird geschrieben.
-- **Geändertes Rezept:** `gleicheRezepteAb()` nimmt beim Start aus jedem Vorgang, was es im Rezept nicht mehr gibt, und meldet es.
+- **Geändertes Rezept:** `gleicheRezepteAb()` gleicht beim Start jeden Vorgang mit dem Rezept ab und meldet, wenn es den Koch betrifft.
+  Entfallenes verschwindet; ein neuer Schritt vor dem letzten erledigten seines Teils gilt als erledigt; was sonst vor die jetzige
+  Karte geraten ist, kommt als Nächstes dran. Verglichen wird mit `bekannt`, den Schritten, mit denen der Vorgang zuletzt lief.
 - **Dauerhaft:** Nach dem Einplanen bittet `dienste/dauerspeicher.js` den Browser einmal je Start um dauerhaften Speicher.
+
+## Einkaufsauswahl
+
+Die Haken der Plan-Liste stehen in `z.einkauf` unter `planSchluessel()`: bei einem Gericht unter dessen ID, sonst unter `*`.
+Ändert sich der Plan (`mitAuswahl` in `plan.js`), nimmt `uebertrageAuswahl()` sie mit: Was keiner mehr braucht, wird vergessen; was
+ein Gericht braucht, das neu in die Einkaufsliste kommt, steht wieder offen da. Die Liste des einzelnen Gerichts bleibt daneben stehen,
+„Kaufen <Gericht>" zeigt sie. „Rückgängig" am Termin stellt das Abbild aus `merkeStand()` wieder her.
 
 ## Fassung und Service Worker
 
@@ -92,6 +109,8 @@ an `app/` ist nichts nachzuziehen.
   Fehlt etwas im Speicher, kommt die ganze Seite aus dem Netz; ohne Netz gilt der Rest, und Fehlendes kommt nur über das geprüfte Nachfüllen.
 - **Wechseln:** Die neue Fassung wartet. `dienste/fassung.js` fragt nach und übernimmt, `sollWechseln` (`modell/fassung.js`) entscheidet:
   beim Start, beim Fortsetzen nach über 30 Minuten auf einer Reiterseite ohne Blatt, nie beim Kochen oder mit Timer.
+  Führt der Start zu einem unbekannten Rezept, fragt `sucheUnbekanntesRezept()` erst nach einer neuen Fassung (höchstens 5 s) und
+  wechselt an derselben Adresse; `beiUnbekanntemRezept` entscheidet.
 - **Startskript** in `index.html` (`appStart`): zeigt die Fehlerseiten, wenn der Start scheitert oder 10 s nichts vorangeht. Es braucht
   weder Module noch Service Worker. Vorher versucht es
   einmal je Sitzung selbst, eine neue Fassung zu übernehmen (Merker in `sessionStorage`). „Neu laden" holt dort zuerst eine neue Fassung, damit eine kaputte sich ersetzen lässt.
@@ -100,7 +119,7 @@ an `app/` ist nichts nachzuziehen.
 
 ## Rezepte
 
-**Neue Ansicht:** `js/ansichten/name.js`, Eintrag in `routen` (`js/routen.js`: `[ansicht, werte, berichtigt?]` oder
+**Neue Ansicht:** `js/ansichten/name.js`, Eintrag in `routen` (`js/routen.js`: `[ansicht, werte, berichtigt?, meldung?]` oder
 `null`), Adresse in `js/adressen.js`, flüchtigen Zustand in `verlassen` zurücksetzen.
 
 **Neuer Reiter:** neue Ansicht (mit `bereich`), in `js/routen.js` Route und Eintrag in `bereiche`

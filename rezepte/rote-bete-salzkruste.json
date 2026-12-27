@@ -25,7 +25,7 @@
     "Auflaufform",
     "Kerntemperaturthermometer",
     "feines Sieb",
-    "Sahnesiphon",
+    "Sahnesiphon 0,5 l",
     "Hochleistungsmixer",
     "Passiertuch",
     "Food Processor",
@@ -70,28 +70,30 @@
         {
           "id": "s01",
           "text": "Ofen auf **180 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Ofen die Temperatur erreicht hat."
         },
         {
           "id": "s02",
           "text": "Rote Bete waschen und trocknen, nicht schälen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "salzbete/s01"
         },
         {
           "id": "s03",
           "text": "**800 g** Meersalz mit **2 Eiweiß** mischen und die Knollen in der Auflaufform vollständig darin einpacken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "salzbete/s01"
         },
         {
           "id": "s04",
           "text": "**75 Minuten** backen.",
-          "hinweis": "Fertig bei 92–95 °C im Kern (Fühler durch die Kruste stecken).",
           "timer": 75,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Kern 92–95 °C hat (Fühler durch die Kruste)."
         },
         {
           "id": "s05",
@@ -159,6 +161,13 @@
           "einheit": "g",
           "name": "Salz, fein",
           "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Sahnekapsel",
+          "skalierung": "fest",
+          "vorbereitung": "ab 4 Portionen 2 Kapseln"
         }
       ],
       "schritte": [
@@ -197,9 +206,10 @@
         },
         {
           "id": "s06",
-          "text": "Durch ein feines Sieb in den Siphon füllen, **1 Kapsel** aufschrauben und kräftig schütteln.",
+          "text": "Durch ein feines Sieb in den Siphon füllen, eine Sahnekapsel aufschrauben und kräftig schütteln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ein 0,5-l-Siphon fasst 3 Portionen. Ab 4: zweite Füllung mit einer zweiten Kapsel."
         },
         {
           "id": "s07",
@@ -207,7 +217,7 @@
           "timer": 120,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fertig, wenn sich der Siphon überall gleichmäßig eiskalt anfühlt."
+          "hinweis": "Fertig, wenn er überall eiskalt ist. Ein zweiter Durchgang kühlt wieder 2 Stunden."
         }
       ],
       "arbeit": 15
@@ -307,10 +317,18 @@
       ],
       "schritte": [
         {
+          "id": "s05",
+          "text": "Topf mit Wasser auf **Stufe 9** aufkochen, Schüssel mit Eiswasser richten.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": "salzbete/s04",
+          "hinweis": "Fertig, wenn das Wasser kocht."
+        },
+        {
           "id": "s01",
           "text": "Ein paar schöne Dillspitzen beiseitelegen.",
           "timer": null,
-          "waehrend": "salzbete/s04"
+          "waehrend": "dilloel/s05"
         },
         {
           "id": "s02",
@@ -443,16 +461,16 @@
       ],
       "schritte": [
         {
+          "id": "s02",
+          "text": "Den Apfel fein würfeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s01",
           "text": "Bete in einer breiten Pfanne im Lack **4 Minuten** auf **Stufe 3** glasieren, bis sie lauwarm ist.",
           "timer": 4,
           "frei": false,
-          "waehrend": null
-        },
-        {
-          "id": "s02",
-          "text": "Den Apfel fein würfeln.",
-          "timer": null,
           "waehrend": null
         },
         {
@@ -464,6 +482,12 @@
         {
           "id": "s04",
           "text": "Eingelegte Scheiben und Apfel dazwischen verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s07",
+          "text": "Siphon kopfüber **3–5-mal** kräftig schütteln und eine Probe ins Glas spritzen.",
           "timer": null,
           "waehrend": null
         },

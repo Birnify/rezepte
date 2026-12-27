@@ -1,7 +1,7 @@
 // Wofür die Einkaufsseite gerade einkauft.
 import { rezept, erledigt } from './rezepte.js';
 import { einkaufsWahl } from './einkauf.js';
-import { planListe, nachDatum, terminFuer, geplant, tagVon } from './plan.js';
+import { planListe, planSchluessel, nachDatum, terminFuer, geplant, tagVon } from './plan.js';
 
 /**
  * Mit `rid` nur dieses Rezept (`fest`), sonst die gewählten Gerichte aus dem Plan. `einzeln` ist das eine Rezept, wenn
@@ -12,7 +12,7 @@ export function einkaufsAuftrag(rid) {
   const eintraege = fest ? [] : [...planListe()].sort(nachDatum);
   const rezepte = fest ? [fest] : einkaufsWahl(eintraege).map((e) => rezept(e.rezept));
   const einzeln = fest || (eintraege.length === 1 ? rezepte[0] || null : null);
-  return { fest, eintraege, rezepte, einzeln, stand: einzeln ? einzeln.id : '*' };
+  return { fest, eintraege, rezepte, einzeln, stand: fest ? fest.id : planSchluessel() };
 }
 
 /** Eingekauft sein muss vor dem ersten Tag, an dem etwas vorbereitet wird; ohne Termine null. */

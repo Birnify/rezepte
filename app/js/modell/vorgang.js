@@ -49,9 +49,12 @@ export function vorgangFuer(r, bausteine) {
   return da ? da.id : null;
 }
 
+/** Die Schritte dieser Teile in der Reihenfolge des Rezepts, als Schlüssel. */
+export const schrittKeys = (r, bausteine) => bausteine.flatMap((b) => b.schritte.map((s) => schrittKey(r, b, s)));
+
 /** Der Stand eines Vorgangs, in dem noch nichts geschehen ist. */
 export const leererVorgang = (r, bausteine, jetzt = Date.now()) => ({
-  anlass: { art: 'gericht', rezept: r.id }, teile: bausteine.map((b) => teilKey(r, b)), fertig: [], begonnen: jetzt
+  anlass: { art: 'gericht', rezept: r.id }, teile: bausteine.map((b) => teilKey(r, b)), fertig: [], bekannt: schrittKeys(r, bausteine), begonnen: jetzt
 });
 
 /** Ist ein Schritt getan? Nur geöffnet zählt nicht. */

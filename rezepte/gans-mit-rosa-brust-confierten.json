@@ -10,8 +10,8 @@
   "portionen": 4,
   "zeiten": {
     "arbeit": 110,
-    "gesamt": 1800,
-    "amTag": 135
+    "gesamt": 1900,
+    "amTag": 140
   },
   "bild": "bilder/gans-mit-rosa-brust-confierten.jpg",
   "quelle": "Claude",
@@ -94,6 +94,13 @@
       ],
       "schritte": [
         {
+          "id": "s12",
+          "text": "Hals und Innereien aus der Gans nehmen. Hals, Herz und Magen abgedeckt kalt stellen, die Leber getrennt.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Leber nicht in die Jus (bitter): binnen 1 Tag braten oder einfrieren."
+        },
+        {
           "id": "s01",
           "text": "Von der Gans Keulen und Flügel abtrennen.",
           "timer": null,
@@ -117,6 +124,13 @@
           "text": "Das lose Bauchfett abziehen und für später aufheben.",
           "timer": null,
           "waehrend": null
+        },
+        {
+          "id": "s13",
+          "text": "Rückgrat, Flügel, Hals und Bauchfett abgedeckt kalt stellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Kommen morgen in Jus und Confit."
         },
         {
           "id": "s05",
@@ -156,6 +170,12 @@
           "waehrend": null
         },
         {
+          "id": "s14",
+          "text": "Hände, Brett und Schere heiß waschen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s11",
           "text": "Offen auf einem Gitter **24–48 Stunden** in den Kühlschrank stellen.",
           "timer": 1440,
@@ -174,7 +194,7 @@
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "kalt stellen, vorm Servieren aufkochen"
+        "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen; vorm Servieren aufkochen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -225,18 +245,27 @@
       ],
       "schritte": [
         {
+          "id": "s10",
+          "text": "Ofen auf **220 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn der Ofen die Temperatur erreicht hat."
+        },
+        {
           "id": "s01",
-          "text": "Karkasse, Flügel und Hals **45 Minuten** bei **220 °C** Ober-/Unterhitze rösten.",
+          "text": "Rückgrat, Flügel, Hals, Herz und Magen **45 Minuten** bei **220 °C** rösten.",
           "timer": 45,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Tiefbraun"
+          "hinweis": "Fertig, wenn die Knochen tiefbraun sind."
         },
         {
           "id": "s02",
           "text": "Parallel das Bauchfett langsam auslassen und durch ein Sieb gießen.",
           "timer": null,
-          "waehrend": "jus/s01"
+          "waehrend": "jus/s01",
+          "hinweis": "Fett aufheben, es kommt zu den Keulen."
         },
         {
           "id": "s03",
@@ -278,9 +307,11 @@
         },
         {
           "id": "s09",
-          "text": "Jus auf etwa **250 ml** reduzieren.",
-          "timer": null,
-          "waehrend": null
+          "text": "Jus auf ca. **250 ml** einkochen, ca. **30 Minuten**.",
+          "timer": 30,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn sie den Löffelrücken überzieht. Abkühlen lassen, binnen 2 Std. kalt stellen."
         }
       ]
     },
@@ -299,7 +330,8 @@
       "zukaufen": null,
       "arbeit": 10,
       "braucht": [
-        "poekeln"
+        "poekeln",
+        "jus"
       ],
       "zutaten": [
         {
@@ -326,27 +358,33 @@
           "id": "s01",
           "text": "Salz von den Keulen abwischen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "jus/s07"
         },
         {
           "id": "s02",
           "text": "Keulen mit **4 Zehen** Knoblauch und **4 Zweigen** Thymian in einen Bräter legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "jus/s07"
         },
         {
           "id": "s03",
-          "text": "Mit **500 g** Gänseschmalz und dem ausgelassenen Fett bedecken.",
+          "text": "Mit **500 g** Gänseschmalz bedecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "jus/s07"
+        },
+        {
+          "id": "s05",
+          "text": "Das ausgelassene Gänsefett dazugießen (oder mehr Schmalz), bis die Keulen bedeckt sind.",
+          "timer": null,
+          "waehrend": "jus/s07"
         },
         {
           "id": "s04",
-          "text": "Bei **90 °C** Ober-/Unterhitze **3–4 Stunden** garen.",
+          "text": "Wenn die Knochen aus dem Ofen sind: Ofen auf **90 °C** Ober-/Unterhitze stellen; ist er noch heiß, die Tür **15 Minuten** offen lassen. Dann Keulen **3–4 Stunden** garen.",
           "timer": 180,
           "frei": true,
-          "waehrend": null,
-          "hinweis": "Fleisch löst sich leicht vom Knochen"
+          "waehrend": "jus/s07",
+          "hinweis": "Fertig, wenn das Fleisch sich leicht löst. Im Fett abkühlen, binnen 2 Std. kalt stellen."
         }
       ]
     },
@@ -379,56 +417,70 @@
       ],
       "schritte": [
         {
+          "id": "s11",
+          "text": "Ofen auf **80 °C** Ober-/Unterhitze vorheizen und den Bräter mit den Keulen hineinstellen.",
+          "timer": 40,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn das Schmalz weich ist."
+        },
+        {
           "id": "s01",
           "text": "Würzung von der Krone abtupfen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s11"
         },
         {
           "id": "s02",
           "text": "Krone mit der Haut nach unten in eine kalte Pfanne legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s11"
         },
         {
           "id": "s03",
           "text": "Etwa **10 Minuten** auf **Stufe 5** Fett auslassen, bis die Haut goldbraun ist.",
           "timer": 10,
           "frei": false,
+          "waehrend": "anrichten/s11"
+        },
+        {
+          "id": "s12",
+          "text": "Keulen aus dem weichen Schmalz heben, abtropfen lassen und mit der Krone, Haut oben, auf ein Blech setzen.",
+          "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "Im Ofen bei **80 °C** Ober-/Unterhitze bis **56 °C** Kerntemperatur garen.",
+          "text": "Krone und Keulen bei **80 °C** garen, bis die Brust **56 °C** im Kern hat, ca. **60–90 Minuten**.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Dauert etwa 60–90 Minuten"
+          "hinweis": "Fertig, wenn die dickste Stelle der Brust 56 °C hat (Fühler nicht an den Knochen)."
         },
         {
           "id": "s05",
-          "text": "Krone **15 Minuten** ruhen lassen.",
+          "text": "Krone und Keulen herausnehmen und **15 Minuten** ruhen lassen.",
           "timer": 15,
           "frei": true,
           "waehrend": null
         },
         {
           "id": "s06",
-          "text": "Den Ofen auf **250 °C** mit Grillfunktion stellen.",
+          "text": "Den Ofen auf **250 °C** Grill stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s05"
         },
         {
           "id": "s07",
-          "text": "Keulen (Haut oben) und Krone **6–10 Minuten** knusprig grillen.",
+          "text": "Krone und Keulen (Haut oben) **6–10 Minuten** unter dem Grill knusprig grillen.",
           "timer": 6,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Brust im Kern 58–60 °C"
+          "hinweis": "Fertig, wenn die Haut knusprig ist und die Keule am Knochen 70 °C hat; Brust 58–60 °C."
         },
         {
           "id": "s08",
-          "text": "Den Jus aufkochen und vom Herd nehmen.",
+          "text": "Die Jus aufkochen und vom Herd nehmen.",
           "timer": null,
           "waehrend": null
         },

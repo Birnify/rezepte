@@ -1,11 +1,11 @@
 // Einkauf: Gerichte wählen, Zutatenliste, Übergabe an die Einkaufsdienste.
 import { offenesBlatt, oeffneBlatt } from '../kern/blatt.js';
 import { adresse } from '../adressen.js';
-import { esc, tagKurz, mengeText, gerichte, portionenText, kurz } from '../helfer.js';
+import { esc, tagKurz, tagDatum, mengeText, gerichte, portionenText, kurz } from '../helfer.js';
 import { rezept, portionen } from '../modell/rezepte.js';
 import { planEintrag, terminFuer, waehleFuerEinkauf } from '../modell/plan.js';
 import {
-  einkaufsListe, gewaehlt, ausgewaehlt, einkaufsWahl, wirdGekauft, setzeZukauf, setzeAuswahl, zukaufbare,
+  einkaufsListe, gewaehlt, ausgewaehlt, einkaufsWahl, erstSpaeter, wirdGekauft, setzeZukauf, setzeAuswahl, zukaufbare,
   anzahlGewaehlt, vorratsNamen, herkunftText
 } from '../modell/einkauf.js';
 import { einkaufsAuftrag, gebrauchtAb } from '../modell/einkaufsauftrag.js';
@@ -24,7 +24,8 @@ function gerichtListe(eintraege) {
   const wahl = einkaufsWahl(eintraege);
   const zeilen = eintraege.map((e) => {
     const r = rezept(e.rezept);
-    const unter = `${e.datum ? `${tagKurz(e.datum)} · ` : 'ohne Termin · '}${portionenText(portionen(r))}`;
+    const unter = erstSpaeter(e) && !wahl.includes(e) ? `erst ${tagDatum(e.datum)} · später einkaufen`
+      : `${e.datum ? tagKurz(e.datum) : 'ohne Termin'} · ${portionenText(portionen(r))}`;
     return fotoHakenZeile({ aktion: 'gerichtWahl', key: r.id, an: wahl.includes(e), r, name: kurz(r), unter });
   });
   return `<div class="karte" role="group" aria-label="Gerichte in der Liste">${zeilen.join('')}</div>`;
@@ -39,14 +40,14 @@ const leiste = (aus = false) => ({
 const nichtsGewaehlt = (eintraege) => ({
   html: `<div class="seite"><div class="kopftext"><h1>Einkauf</h1><p class="neben">Kein Gericht gewählt</p></div>`
     + `${gerichtListe(eintraege)}
-          <p class="neben">Vorausgewählt sind Gerichte der nächsten 7 Tage. Hake oben an, wofür du einkaufen willst.</p></div>`,
+          <p class="neben">Vorausgewählt sind Gerichte der nächsten 7 Tage und alle ohne Termin. Hake oben an, wofür du einkaufen willst.</p></div>`,
   leiste: leiste(true),
   aktionen: { gerichtWahl }
 });
 
 const nichtsGeplant = () => ({
-  html: `<div class="seite"><h1>Einkauf</h1><p>${LEERER_PLAN}</p>`
-    + `<p><a class="textlink" href="${esc(adresse.rezepte())}">Zu den Rezepten</a></p></div>`,
+  html: `<div class="seite"><h1>Einkauf</h1><div class="karte"><p class="leer">${LEERER_PLAN}</p>`
+    + `<a class="zeile" href="${esc(adresse.plan())}"><span class="zeile-text">Zum Plan</span>${pfeil}</a></div></div>`,
   leiste: leiste(true)
 });
 
@@ -58,7 +59,7 @@ function zukaufKarte({ r, b }, einzeln) {
   const herkunft = einzeln ? 'eigenes Grundrezept vorhanden' : esc(kurz(r));
   return `<div class="karte innen"><div class="titelzeile">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>`
     + `<small>${herkunft}</small></span></div>
-          <div class="umschalter">${knoepfe.join('')}</div></div>`;
+          <div class="umschalter" role="group" aria-label="${esc(b.name)}">${knoepfe.join('')}</div></div>`;
 }
 
 const zutat = (stand, x, ausVorrat) => hakenZeile({

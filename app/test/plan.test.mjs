@@ -8,7 +8,9 @@ speicher['rezepte.zustand'] = JSON.stringify({ termin: { rezept: 'a', datum: '20
 const { z, speichern } = await import('../js/modell/stand.js');
 const r = await import('../js/modell/rezepte.js');
 const m = await import('../js/modell/plan.js');
-const { heute, tagMinus } = await import('../js/helfer.js');
+const { setzeAuswahl, gewaehlt } = await import('../js/modell/einkauf.js');
+const { einkaufsAuftrag } = await import('../js/modell/einkaufsauftrag.js');
+const { heute, tagMinus, tagPlus, tagDatum, tagKnapp, wochentag } = await import('../js/helfer.js');
 
 r.daten.rezepte = ['a', 'b', 'c', 'd'].map(probeRezept);
 r.daten.schrittnummern = { a: [] };
@@ -74,16 +76,16 @@ test('tagVon mit und ohne Verschiebung', () => {
   assert.deepEqual(t.tage, {}, 'zurück auf den Vorschlag speichert nichts');
 });
 
-test('Termin ändern behält Häkchen; nur Tage nach dem neuen Esstag verfallen', () => {
+test('Termin ändern behält Häkchen; von Hand gelegte Tage behalten ihren Abstand zum Termin', () => {
   m.setzeTag(a, jus, '2099-03-08');
   r.hakeAb(a, 'teig', true);
   m.setzeTermin(['a'], '2099-03-10', '18:00');
   assert.deepEqual(m.terminFuer(a).tage, { jus: '2099-03-08' });
   m.setzeTermin(['a'], '2099-03-12', '18:00');
-  assert.deepEqual(m.terminFuer(a).tage, { jus: '2099-03-08' }, 'liegt noch vor dem Essen');
+  assert.deepEqual(m.terminFuer(a).tage, { jus: '2099-03-10' }, 'weiter 2 Tage vorher');
   assert.equal(m.tagVon(m.terminFuer(a), teig), '2099-03-11', 'Vorschlag neu berechnet');
   m.setzeTermin(['a'], '2099-03-05', '18:00');
-  assert.deepEqual(m.terminFuer(a).tage, {});
+  assert.deepEqual(m.terminFuer(a).tage, { jus: '2099-03-03' });
   assert.equal(z.erledigt.a.teig, true);
   m.setzeTermin(['a'], null);
   assert.equal(z.erledigt.a.teig, true, 'auch beim Entfernen des Termins');
@@ -92,19 +94,140 @@ test('Termin ändern behält Häkchen; nur Tage nach dem neuen Esstag verfallen'
   assert.equal(z.erledigt.a.teig, true, 'auch nach einem vergangenen Termin');
 });
 
-test('Sammelliste: die Auswahl beginnt neu, wenn ein Gericht kommt, geht oder neu beginnt', () => {
-  const sammel = () => (z.einkauf['*'] ||= { zukauf: {}, auswahl: {} });
-  const merke = () => { sammel().auswahl = { 'mehl|g': false }; };
-  merke();
-  m.inDenPlan('d');
-  assert.deepEqual(sammel().auswahl, { 'mehl|g': false }, 'war schon im Plan');
-  const weg = m.ausDemPlan('d');
-  assert.deepEqual(sammel().auswahl, {});
-  merke();
-  m.inDenPlan('d');
-  assert.deepEqual(sammel().auswahl, {});
+test('Termin verschieben: Umgelegtes wird genannt, Unmögliches fällt auf den Vorschlag, Rückgängig stellt alles her', () => {
+  const am = (n) => tagPlus(heute(), n);
+  m.ausDemPlan('c');
+  const c = r.rezept('c');
+  m.setzeTermin(['c'], am(5), '18:00');
+  m.setzeTag(c, jus, am(4));
+  const { umgelegt, rueckgaengig } = m.setzeTermin(['c'], am(8), '19:00');
+  assert.deepEqual(umgelegt, [{ name: 'Jus', tag: am(7) }]);
+  assert.equal(m.terminText(am(8), umgelegt), `Termin ${tagDatum(am(8))} · Jus neu gelegt auf ${tagDatum(am(7))}`);
+  rueckgaengig();
+  const { datum, zeit, tage } = m.terminFuer(c);
+  assert.deepEqual({ datum, zeit, tage }, { datum: am(5), zeit: '18:00', tage: { jus: am(4) } });
+
+  m.setzeTag(c, jus, am(2)); // Vorschlag, 3 Tage vorher
+  m.setzeTag(c, teig, am(5)); // am Esstag statt am Vortag
+  m.setzeTag(c, jus, am(3));
+  const frueher = m.setzeTermin(['c'], am(1), '18:00');
+  assert.deepEqual(m.terminFuer(c).tage, { teig: am(1) }, 'Jus läge in der Vergangenheit: Vorschlag');
+  assert.equal(m.tagVon(m.terminFuer(c), jus), am(0));
+  assert.equal(m.terminText(am(1), frueher.umgelegt), `Termin ${tagDatum(am(1))} · Jus neu gelegt auf ${wochentag(am(0))} · Teig neu gelegt auf ${wochentag(am(1))}`);
+  assert.deepEqual(m.setzeTermin(['c'], am(1), '20:00').umgelegt, [], 'nur die Uhrzeit');
+  m.ausDemPlan('c');
+  m.setzeTermin(['c'], am(2), '18:00').rueckgaengig();
+  assert.equal(m.planEintrag(c), null, 'neu Eingeplantes ist wieder weg');
+});
+
+test('Zutaten-Auswahl des Plans: Abgehaktes bleibt; offen wird, was das neue Gericht braucht; Unnötiges wird vergessen', () => {
+  const mit = (id, ...namen) => {
+    const x = probeRezept(id);
+    x.bausteine[0].zutaten = namen.map((name) => ({ menge: 100, einheit: 'g', name }));
+    return x;
+  };
+  const alle = r.daten.rezepte;
+  const plan = z.plan;
+  r.daten.rezepte = [mit('p', 'Mehl', 'Zwiebeln'), mit('q', 'Zwiebeln', 'Lauch'), mit('s', 'Reis')];
+  z.plan = [];
+  z.einkauf = {};
+  const auswahl = () => z.einkauf[einkaufsAuftrag().stand].auswahl;
+  m.inDenPlan('p');
+  setzeAuswahl(einkaufsAuftrag().stand, 'mehl|g', false);
+  setzeAuswahl(einkaufsAuftrag().stand, 'zwiebeln|g', false);
+  m.inDenPlan('s');
+  assert.deepEqual(auswahl(), { 'mehl|g': false, 'zwiebeln|g': false }, 'auch vom einen Gericht zur Liste für zwei');
+  m.waehleFuerEinkauf('p', false);
+  m.waehleFuerEinkauf('p', true);
+  assert.deepEqual(auswahl(), { 'mehl|g': false, 'zwiebeln|g': false }, 'der Haken am Gericht ändert nur die Anzeige');
+  m.inDenPlan('q');
+  assert.deepEqual(auswahl(), { 'mehl|g': false }, 'mehr Zwiebeln: Die Zeile ist wieder offen');
+  setzeAuswahl('*', 'lauch|g', false);
+  const weg = m.ausDemPlan('p');
+  assert.deepEqual(auswahl(), { 'lauch|g': false }, 'Mehl braucht keiner mehr');
   m.zurueckInDenPlan(weg);
-  assert.deepEqual(sammel().auswahl, { 'mehl|g': false }, 'Rückgängig stellt die Auswahl vor dem Herausnehmen her');
+  assert.deepEqual(auswahl(), { 'mehl|g': false, 'lauch|g': false });
+  m.ausDemPlan('p');
+  m.ausDemPlan('s');
+  assert.equal(einkaufsAuftrag().stand, 'q');
+  assert.deepEqual(auswahl(), { 'lauch|g': false }, 'auch von zwei Gerichten zurück zu einem');
+  m.ausDemPlan('q');
+  m.inDenPlan('q');
+  assert.deepEqual(auswahl(), {}, 'ein neuer Durchgang beginnt leer');
+  r.daten.rezepte = alle;
+  z.plan = plan;
+});
+
+/** Ein eigener kleiner Plan für einen Test. */
+function mitGerichten(gerichte, tun) {
+  const alle = r.daten.rezepte;
+  const vorher = structuredClone(z);
+  r.daten.rezepte = Object.entries(gerichte).map(([id, namen]) => {
+    const x = probeRezept(id);
+    x.bausteine[0].zutaten = namen.map((name) => ({ menge: 100, einheit: 'g', name }));
+    return x;
+  });
+  Object.assign(z, { plan: [], einkauf: {}, erledigt: {}, bereit: {}, kochen: {} });
+  try { tun(); } finally { r.daten.rezepte = alle; Object.assign(z, vorher); }
+}
+const offen = (rid, key) => gewaehlt(einkaufsAuftrag(rid).stand, key, false);
+
+test('Termin setzen und „Rückgängig": genau der Stand davor', () => {
+  mitGerichten({ p: ['Mehl'], q: ['Lauch'] }, () => {
+    r.hakeAb(r.rezept('p'), 'jus', true);
+    setzeAuswahl('p', 'mehl|g', false);
+    z.bereit.p = { 'jus:0': true };
+    const anlass = { art: 'gericht', rezept: 'p' };
+    z.kochen = { 'p~1': { anlass, teile: ['p/jus'], fertig: [] } };
+    const pruefe = (ids, was) => {
+      const davor = structuredClone(z);
+      const { rueckgaengig } = m.setzeTermin(ids, tagPlus(heute(), 3), '18:00');
+      assert.notDeepEqual(z, davor);
+      rueckgaengig();
+      assert.deepEqual(z, davor, was);
+    };
+    pruefe(['p'], 'neu eingeplant');
+    pruefe(['p', 'q'], 'zwei neue');
+    m.inDenPlan('q');
+    setzeAuswahl('q', 'lauch|g', false);
+    pruefe(['p'], 'zweites Gericht dazu');
+    m.setzeTermin(['q'], tagPlus(heute(), 5), '19:00');
+    m.setzeTag(r.rezept('q'), r.rezept('q').bausteine[1], tagPlus(heute(), 5));
+    pruefe(['q'], 'nur verschoben');
+  });
+});
+
+test('„Kaufen <Gericht>" behält die Abwahl, wenn ein zweites Gericht kommt und geht', () => {
+  mitGerichten({ p: ['Mehl', 'Zwiebeln'], q: ['Reis'] }, () => {
+    m.inDenPlan('p');
+    setzeAuswahl('p', 'mehl|g', false);
+    m.inDenPlan('q');
+    assert.equal(offen('p', 'mehl|g'), false);
+    assert.equal(offen(null, 'mehl|g'), false);
+    setzeAuswahl('p', 'zwiebeln|g', false);
+    m.ausDemPlan('q');
+    assert.equal(offen('p', 'mehl|g'), false);
+    assert.equal(offen('p', 'zwiebeln|g'), false, 'inzwischen dort abgewählt');
+    m.inDenPlan('q');
+    setzeAuswahl('*', 'mehl|g', true);
+    m.ausDemPlan('q');
+    assert.equal(offen('p', 'mehl|g'), true, 'im Zweifel auf der Liste');
+  });
+});
+
+test('ein Gericht, für das noch nicht eingekauft wird, öffnet nichts', () => {
+  mitGerichten({ p: ['Zwiebeln'], q: ['Zwiebeln'] }, () => {
+    m.inDenPlan('p');
+    setzeAuswahl('p', 'zwiebeln|g', false);
+    m.setzeTermin(['q'], tagPlus(heute(), 10), '19:00');
+    assert.equal(offen(null, 'zwiebeln|g'), false);
+    m.waehleFuerEinkauf('q', true);
+    assert.equal(offen(null, 'zwiebeln|g'), true, 'jetzt kommt sein Bedarf dazu');
+    setzeAuswahl('*', 'zwiebeln|g', false);
+    m.waehleFuerEinkauf('q', false);
+    m.waehleFuerEinkauf('q', true);
+    assert.equal(offen(null, 'zwiebeln|g'), false, 'aus und wieder an ändert nichts');
+  });
 });
 
 test('Einplanen lässt ein laufendes Kochen stehen', () => {
@@ -124,4 +247,12 @@ test('vorschlagTag: so früh wie haltbar, nie vor dem Tag der Terminwahl, nie na
   assert.equal(m.vorschlagTag(t, { id: 'x' }), '2099-05-10', 'ohne Angabe am Esstag');
   assert.equal(m.vorschlagTag({ ...t, ab: '2099-05-09' }, jus), '2099-05-09');
   assert.equal(m.vorschlagTag({ ...t, ab: '2099-05-12' }, jus), '2099-05-10');
+});
+
+test('tagKnapp: in den nächsten 7 Tagen ohne Monat, sonst mit', () => {
+  const am = (n) => tagPlus(heute(), n);
+  assert.equal(tagKnapp('2099-01-02'), 'Fr 2.1.');
+  assert.equal(tagKnapp(am(7)), tagDatum(am(7)));
+  assert.match(tagKnapp(am(6)), /^\w\w \d+\.$/);
+  assert.equal(tagKnapp(am(-1)), tagDatum(am(-1)));
 });

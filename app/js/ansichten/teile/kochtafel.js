@@ -13,7 +13,7 @@ function kopf({ karte, zaehler, rest }, ziel) {
   return `<div class="tafelkopf${lang ? ' lang' : ''}${karte?.nachsehen ? ' weit' : ''}">
       <button type="button" class="rund" data-aktion="kochZu" aria-label="Schließen, zurück: ${esc(ziel)}">${kreuz}</button>
       ${karte ? punkt(karte.b, 56) : `<span class="pausenpunkt">${uhr}</span>`}
-      <div class="spalte tafelname"><b id="kochname" lang="de">${karte ? esc(karte.b.name) : 'Pause'}</b><span id="kochzahl">${zaehler}</span></div>
+      <div class="spalte tafelname"><h1 id="kochname" lang="de">${karte ? esc(karte.b.name) : 'Pause'}</h1><span id="kochzahl">${zaehler}</span></div>
       <div class="spalte tafelzeit"><b id="restfertig">${fertig}</b><span id="restnoch">${noch}</span></div>
       <button type="button" class="rund" data-aktion="folgeBlatt" data-key="ablauf" aria-label="Ablauf">${listeSymbol}</button></div>`;
 }

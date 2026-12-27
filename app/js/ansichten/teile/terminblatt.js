@@ -2,13 +2,13 @@
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../../kern/blatt.js';
 import { esc, tagKurz, vierzehnTage, kurz } from '../../helfer.js';
 import { rezept } from '../../modell/rezepte.js';
-import { setzeTermin, terminVorgabe } from '../../modell/plan.js';
+import { setzeTermin, terminText, terminVorgabe } from '../../modell/plan.js';
 import { vorbereitungsTage } from '../../modell/tagesplan.js';
 import { STANDARD_ZEIT } from '../../modell/stand.js';
 import { tagKnopf, hakenZeile, bogen } from '../../ui/bausteine.js';
 import { vergissRollstand } from '../../ui/rollstand.js';
 import { bitteUmDauerspeicher } from '../../dienste/dauerspeicher.js';
-import { hinweis } from '../../ui/hinweis.js';
+import { hinweis, mitRueckgaengig } from '../../ui/hinweis.js';
 import { entfernen } from './entfernen.js';
 
 /** mitListe: die Gerichte lassen sich im Blatt einzeln abwählen. */
@@ -64,9 +64,10 @@ export const blattAktionen = ({ herausnehmen = herausnehmenHier } = {}) => ({
   terminSetzen: () => {
     const blatt = offenesBlatt();
     if (!blatt.an.size) { hinweis('Nichts ausgewählt.'); return false; }
-    setzeTermin([...blatt.an], blatt.datum, blatt.zeit || STANDARD_ZEIT);
+    const { umgelegt, rueckgaengig } = setzeTermin([...blatt.an], blatt.datum, blatt.zeit || STANDARD_ZEIT);
     bitteUmDauerspeicher();
     schliesseBlatt();
+    mitRueckgaengig(terminText(blatt.datum, umgelegt), rueckgaengig);
     return true;
   },
   terminWeg: () => {

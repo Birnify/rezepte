@@ -46,3 +46,12 @@ test('Adressen von früher behalten ihr Ziel', () => {
   assert.deepEqual(router.finde('#/kochen/huhn/jus,teig'), [kochen, [null, 'huhn', 'jus,teig']]);
   assert.deepEqual(router.finde('#/kochen/huhn'), [kochen, [null, 'huhn', undefined]]);
 });
+
+test('unbekanntes Rezept: die Übersicht mit Meldung, unter jeder Adresse; Unsinn ohne Meldung', () => {
+  const satz = 'Dieses Rezept gibt es nicht mehr.';
+  for (const hash of ['#/rezept/weg', '#/rezept/weg/jus', '#/bereit/weg', '#/kochen/weg~1', '#/kochen/weg/jus', '#/plan/weg', '#/einkauf/weg']) {
+    const [ansicht, werte, statt, meldung] = router.finde(hash);
+    assert.deepEqual([ansicht.titel(), werte, statt, meldung], ['Rezepte', [], '#/', satz], hash);
+  }
+  for (const hash of ['', '#/nix', '#/rezept', '#/plan/huhn', '#/rezept/huhn/weg']) assert.equal(router.finde(hash)[3], undefined, hash);
+});

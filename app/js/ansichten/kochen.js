@@ -10,6 +10,7 @@ import * as folge from '../modell/kochfolge.js';
 import { stelleStill, raeumeQuittierte } from '../modell/timer.js';
 import { fertigGekocht, abschlussText } from '../modell/abschluss.js';
 import { tonFreigeben } from '../dienste/ton.js';
+import { wachhalten, wachBeenden } from '../dienste/wach.js';
 import { herkunftName } from '../ui/leisten.js';
 import { lage, beiLagewechsel } from '../ui/lage.js';
 import { mitRueckgaengig } from '../ui/hinweis.js';
@@ -17,7 +18,7 @@ import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/roll
 import * as timer from './teile/timer.js';
 import { schliessen, zumStart, elternSeite } from './teile/schliessen.js';
 import { nichtsZuTun } from './teile/erledigt.js';
-import { wachhalten, wachBeenden, passeSchriftAn, balkenZiehen } from './teile/kochanzeige.js';
+import { passeSchriftAn, balkenZiehen } from './teile/kochanzeige.js';
 import { stelle, zeigeRest } from './teile/kochteile.js';
 import { kochTelefon } from './teile/kochtelefon.js';
 import { kochTafel } from './teile/kochtafel.js';

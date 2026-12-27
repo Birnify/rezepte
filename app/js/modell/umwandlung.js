@@ -1,9 +1,10 @@
 // Den gespeicherten Kochstand an die geladenen Rezepte anpassen, einmal je Start:
 // 1. `wandleAltenStand`: Format 1 (Schrittnummern) wird Format 2 (feste Schritt-IDs). Kann später ganz entfallen.
-// 2. `gleicheRezepteAb`: Was es in einem geänderten Rezept nicht mehr gibt, verschwindet aus dem Vorgang.
+// 2. `gleicheRezepteAb`: Ein Vorgang folgt dem geänderten Rezept: Entfallenes verschwindet, Neues und Umgestelltes findet
+//    seinen Platz (Regel an `vergleiche`).
 import { z, speichern, wandleUm, gueltig, gesaeubert } from './stand.js';
 import { daten, rezept } from './rezepte.js';
-import { ausKey, neueKennung, istBegonnen } from './vorgang.js';
+import { ausKey, teilKey, schrittKeys, neueKennung, istBegonnen } from './vorgang.js';
 
 const TAG = 24 * 3600000;
 const PAUSE = 'pause';
@@ -57,7 +58,7 @@ function alsVorgang(id, rid, liste, s, { tabellen, timer, jetzt }) {
     von: x.von,
     um: x.um
   });
-  const kopf = { anlass: { art: 'gericht', rezept: rid }, teile: ids.map(teil), begonnen: s.um ?? jetzt };
+  const kopf = { anlass: { art: 'gericht', rezept: rid }, teile: ids.map(teil), bekannt: nummern.map(key), begonnen: s.um ?? jetzt };
   const neu = { ...kopf, ...uebersetze(s) };
   if (s.ruecknahme && key(s.ruecknahme.nr)) {
     const { nr, stand, timer: beendet } = s.ruecknahme;
@@ -145,41 +146,105 @@ export function wandleAltenStand(jetzt) {
 
 // ---------- geänderte Rezepte ----------
 
-/** Liefert den Vorgang ohne alles, was es nicht mehr gibt; denselben, wenn er noch passt; null, wenn kein Teil bleibt. */
+/**
+ * Die Schritte, die der Vorgang kennt, in ihrer damaligen Reihenfolge. Vorgänge aus Stufe 2 haben sich das nicht gemerkt; ihre
+ * Rezepte hatten die Schritte der eingefrorenen Tabelle. Ausnahme: Stufe 2 hat ein Rezept neu geschrieben (Apfelpüree). Passt
+ * die Tabelle nicht zu dem, was schon zu sehen war, gilt das heutige Rezept (`heute`) als bekannt.
+ */
+function bekannteSchritte(s, heute) {
+  const rid = s.anlass.rezept;
+  const gesehen = [...s.fertig, ...(s.verlauf || []), s.jetzt, s.ansicht?.karte, s.ruecknahme?.key]
+    .filter((key) => key && key !== PAUSE);
+  const tabelle = (daten.schrittnummern?.[rid] || []).map((x) => `${rid}/${x}`);
+  const damals = s.bekannt || (gesehen.every((key) => tabelle.includes(key)) ? tabelle : heute);
+  return [...new Set([...damals, ...gesehen])];
+}
+
+/**
+ * Was die Rezeptänderung für einen Teil bedeutet. `keys`: seine Schritte heute, `damals`: die bekannten. Die Regel:
+ * - Ein neuer Schritt vor dem letzten erledigten gilt als erledigt (`nachgetragen`): Über diese Stelle ist der Koch hinaus.
+ * - Jeder andere Schritt, der neu oder durch Umstellen vor die jetzige Karte oder vor etwas Erledigtes geraten ist, bleibt
+ *   offen und kommt als Nächstes dran (`vorgezogen`), statt mit „Weiter" ungesehen abgehakt zu werden.
+ * - Ein bekannter offener Schritt, der schon damals davor lag, ist eine gewollte Lücke („Timer beenden", „Diesen jetzt
+ *   machen") und bleibt unberührt.
+ */
+function vergleiche(keys, damals, fertig, jetzt) {
+  const letzter = keys.findLastIndex((key) => fertig.includes(key));
+  const stelle = Math.max(letzter, keys.indexOf(jetzt));
+  const offen = keys.slice(0, stelle + 1).filter((key) => key !== jetzt && !fertig.includes(key));
+  const umgestellt = (key) => keys.slice(keys.indexOf(key) + 1, stelle + 1)
+    .some((x) => (x === jetzt || fertig.includes(x)) && damals.includes(x) && damals.indexOf(x) < damals.indexOf(key));
+  const neu = (key) => !damals.includes(key);
+  const nachgetragen = offen.filter((key) => neu(key) && keys.indexOf(key) < letzter);
+  return { nachgetragen, vorgezogen: offen.filter((key) => !nachgetragen.includes(key) && (neu(key) || umgestellt(key))) };
+}
+
+/** `key` in die Reihenfolge des Erledigens einfügen: vor den nächsten erledigten Schritt seines Teils. */
+function trageNach(fertig, key, keys) {
+  const danach = keys.slice(keys.indexOf(key) + 1).find((x) => fertig.includes(x));
+  fertig.splice(fertig.indexOf(danach), 0, key);
+}
+
+/**
+ * Den Vorgang an das heutige Rezept anpassen: { neu, geaendert }. `neu`: derselbe, wenn nichts zu tun ist, null, wenn kein
+ * Teil bleibt. `geaendert`: Es betrifft den Koch; sonst merkt sich der Vorgang nur die heutigen Schritte.
+ */
 function abgeglichen(s, r) {
   const teilDa = (key) => r.bausteine.some((b) => b.id === ausKey(key).bid);
-  const da = (key) => key === PAUSE || !!r.bausteine.find((b) => b.id === ausKey(key).bid)?.schritte.some((x) => x.id === ausKey(key).sid);
-  const passt = s.teile.every(teilDa) && s.fertig.every(da) && (s.jetzt == null || da(s.jetzt));
-  if (passt) return s;
   const teile = s.teile.filter(teilDa);
-  if (!teile.length) return null;
-  const { ansicht, platz, ruecknahme, jetzt, ...rest } = s;
-  const neu = { ...rest, teile, fertig: s.fertig.filter(da) };
+  if (!teile.length) return { neu: null, geaendert: true };
+  const bausteine = r.bausteine.filter((b) => teile.includes(teilKey(r, b)));
+  const heute = schrittKeys(r, bausteine);
+  const da = (key) => key === PAUSE || heute.includes(key);
+  const damals = bekannteSchritte(s, heute);
+  const fertig = s.fertig.filter(da);
+  const jetzt = s.jetzt != null && da(s.jetzt) ? s.jetzt : null;
+  const vorgezogen = [];
+  let geaendert = teile.length < s.teile.length || fertig.length < s.fertig.length || (s.jetzt != null && jetzt == null);
+  for (const b of bausteine) {
+    const keys = schrittKeys(r, [b]);
+    const x = vergleiche(keys, damals, fertig, jetzt);
+    x.nachgetragen.forEach((key) => trageNach(fertig, key, keys));
+    vorgezogen.push(...x.vorgezogen);
+    geaendert ||= x.nachgetragen.length + x.vorgezogen.length > 0;
+  }
+  if (!geaendert) {
+    if (s.bekannt?.join() === heute.join()) return { neu: s, geaendert };
+    const { ruecknahme } = s;
+    return { neu: { ...s, bekannt: heute, ...(ruecknahme && { ruecknahme: { ...ruecknahme, stand: { ...ruecknahme.stand, bekannt: heute } } }) }, geaendert };
+  }
+
+  const { ansicht, platz, ruecknahme, ausPause, jetzt: _, ...rest } = s;
+  const neu = { ...rest, teile, fertig, bekannt: heute };
   if (s.verlauf) neu.verlauf = s.verlauf.filter(da);
   for (const feld of ['vorher', 'unterbrochen']) if (neu[feld] && !teilDa(neu[feld])) delete neu[feld];
-  if (jetzt == null) return neu;
-  if (da(jetzt)) neu.jetzt = jetzt;
-  else if (teilDa(jetzt)) {
+  const teilVon = (key) => key.slice(0, key.lastIndexOf('/'));
+  if (jetzt === PAUSE ? vorgezogen.length : jetzt && vorgezogen.some((key) => teilVon(key) === teilVon(jetzt))) {
+    // Ohne `jetzt` bestimmt die Kochfolge die Karte: den vorgezogenen Schritt, außer etwas läuft noch, worauf er wartet.
+    if (jetzt !== PAUSE) neu.vorher = teilVon(jetzt);
+  } else if (jetzt) {
+    neu.jetzt = jetzt;
+    if (ausPause) neu.ausPause = ausPause;
+  } else if (s.jetzt != null && teilDa(s.jetzt)) {
     // Der Teil steht an seinem ersten offenen Schritt; ist keiner offen, bestimmt die Kochfolge die nächste Karte.
-    const { rid, bid } = ausKey(jetzt);
-    const offen = r.bausteine.find((b) => b.id === bid).schritte.map((x) => `${rid}/${bid}/${x.id}`).find((key) => !neu.fertig.includes(key));
+    const offen = heute.find((key) => teilVon(key) === teilVon(s.jetzt) && !fertig.includes(key));
     if (offen) neu.jetzt = offen;
   }
-  return neu;
+  return { neu, geaendert };
 }
 
 /** Vorgänge an geänderte Rezepte anpassen. Timer bleiben: Sie laufen unter dem Namen ihres Teils oder Gerichts weiter. */
 export function gleicheRezepteAb() {
-  let geaendert = gesaeubert(); // was beim Lesen herausfiel, soll auch im Speicher weg sein
-  if (geaendert) meldung = VERLOREN;
+  let zuSpeichern = gesaeubert(); // was beim Lesen herausfiel, soll auch im Speicher weg sein
+  if (zuSpeichern) meldung = VERLOREN;
   for (const [id, s] of Object.entries(z.kochen)) {
     const r = rezept(s.anlass.rezept);
     if (!r) continue; // fehlt das ganze Rezept, bleibt der Vorgang unbeachtet liegen
-    const neu = abgeglichen(s, r);
+    const { neu, geaendert } = abgeglichen(s, r);
     if (neu === s) continue;
-    geaendert = true;
+    zuSpeichern = true;
     if (neu) z.kochen[id] = neu; else delete z.kochen[id];
-    if (istBegonnen(s) || s.um) meldung ??= 'Das Rezept wurde geändert. Bitte die Stelle prüfen.';
+    if (geaendert && (istBegonnen(s) || s.um)) meldung ??= 'Das Rezept wurde geändert. Bitte die Stelle prüfen.';
   }
-  if (geaendert) speichern();
+  if (zuSpeichern) speichern();
 }

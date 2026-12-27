@@ -20,6 +20,8 @@
 //   ruecknahme    { key, stand, timer } für „Rückgängig" nach „Timer beenden", bis zum nächsten Kartenwechsel
 //   merke         der Vorgang, von dem ein Sprung zu einem Timer hierher geführt hat
 //   von           die Adresse, von der aus das Kochen begonnen wurde
+//   bekannt       alle Schritte der Teile in der Reihenfolge, mit der zuletzt gekocht wurde; daran erkennt umwandlung.js
+//                 nach einer Rezeptänderung neue und umgestellte Schritte. Fehlt an Vorgängen aus Stufe 2
 //   begonnen, um  Beginn und letzte Handlung (Ansehen zählt nicht)
 import { timerDauer, kurz } from '../helfer.js';
 import { z, speichern } from './stand.js';

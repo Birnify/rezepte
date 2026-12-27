@@ -19,6 +19,16 @@ export const unterzone = (weiter) => ({ leiste }) => {
   document.getElementById('weiterkochen').innerHTML = kapsel ? weiterKapsel(kapsel) : '';
 };
 
+const zone = () => document.querySelector('.unterzone');
+
+/** Die Höhe der unteren Zone samt Abstand für app.css: Umgebrochene Aktionen und Kapseln machen sie höher. */
+export function messeZone() {
+  const hoehe = zone().offsetHeight;
+  document.documentElement.style.setProperty('--zone-h', `${hoehe ? hoehe + 8 : 0}px`);
+}
+/** Auch ohne Neuzeichnen: neue Fensterbreite, ein Timer kommt oder geht. */
+export const beobachteZone = () => new ResizeObserver(messeZone).observe(zone());
+
 const gleicheSeite = (a, b) => adressTeile(a).join('/') === adressTeile(b).join('/');
 
 // Ein Reiter führt zur Hauptansicht. Der aktive setzt sie zurück; steht man schon dort, ohne neuen Verlaufseintrag.

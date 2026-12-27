@@ -27,5 +27,15 @@ export function sollWechseln(anlass, { imKochablauf, kochvorgang, timer, verdeck
   return anlass === 'start' || (verdeckt > VERDECKT && !!reiter && !blatt);
 }
 
+/**
+ * Der Start führt zu einem Rezept, das diese Fassung nicht kennt; ein geteilter Link kann neuer sein als sie.
+ * neue: 'keine', 'bereit' (geladen, wartet) oder 'unterwegs' (lädt noch); darf: Erlauben die Wechselregeln den Wechsel?
+ * Liefert 'wechseln' (dieselbe Adresse, neue Fassung), 'spaeter' (es gibt eine, nur nicht jetzt) oder 'fehlt'.
+ */
+export function beiUnbekanntemRezept({ neue, darf }) {
+  if (neue === 'keine') return 'fehlt';
+  return neue === 'bereit' && darf ? 'wechseln' : 'spaeter';
+}
+
 /** Beim Zurückkehren höchstens stündlich nach einer neuen Fassung fragen. */
 export const sollPruefen = (zuletzt, jetzt = Date.now()) => jetzt - zuletzt >= STUNDE;

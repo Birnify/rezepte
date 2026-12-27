@@ -1,9 +1,10 @@
 // Neue Fassungen der App: danach fragen, warten lassen, übernehmen. Wann, entscheidet modell/fassung.js.
 import { istKochablauf } from '../adressen.js';
 import { nachDemZeichnen, seitenlage, merkeRolle } from '../kern/buehne.js';
-import { kochLage, sollWechseln, sollPruefen } from '../modell/fassung.js';
+import { kochLage, sollWechseln, sollPruefen, beiUnbekanntemRezept } from '../modell/fassung.js';
 
 const dienst = navigator.serviceWorker;
+const GEDULD = 5000; // unter der Frist der Startwache in index.html
 let abgeloest = false; // ein anderes Fenster (oder dieses) hat gewechselt, hier läuft noch der alte Code
 let verdecktAb = null;
 let geprueft = 0;
@@ -23,6 +24,41 @@ export async function wechsleBeimStart() {
   if (!stelle?.waiting || !darf('start')) return;
   uebernimm(stelle.waiting);
   await warte(3000);
+}
+
+/** Nach einer neuen Fassung fragen und warten, bis sie ganz geladen ist, höchstens GEDULD: { neue, wartend? }. */
+async function frageNach() {
+  let neue = 'keine';
+  const suche = async () => {
+    const stelle = await anmeldung();
+    await stelle?.update().catch(() => {});
+    const wartend = stelle?.waiting || stelle?.installing;
+    if (!wartend) return { neue };
+    neue = 'unterwegs';
+    return new Promise((da) => {
+      const schaue = () => {
+        if (wartend.state === 'installed') da({ neue: 'bereit', wartend });
+        else if (wartend.state === 'redundant') da({ neue: 'keine' });
+      };
+      wartend.addEventListener('statechange', schaue);
+      schaue();
+    });
+  };
+  return Promise.race([suche(), warte(GEDULD).then(() => ({ neue }))]);
+}
+
+/**
+ * Die verlangte Adresse nennt ein unbekanntes Rezept: erst nach einer neuen Fassung sehen. Beim Wechsel lädt das Startskript
+ * dieselbe Adresse neu. Liefert 'fehlt' oder 'spaeter' (modell/fassung.js).
+ */
+export async function sucheUnbekanntesRezept() {
+  if (!dienst?.controller) return 'fehlt'; // die Seite kam aus dem Netz, neuer geht es nicht
+  const { neue, wartend } = await frageNach();
+  const was = beiUnbekanntemRezept({ neue, darf: darf('start') });
+  if (was !== 'wechseln') return was;
+  uebernimm(wartend);
+  await warte(3000);
+  return 'spaeter';
 }
 
 function ladeNach() {

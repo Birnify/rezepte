@@ -3,13 +3,13 @@
 import { uebernimmDaten } from './js/modell/rezepte.js';
 import { neuLesen, gesperrt, beschaedigt } from './js/modell/stand.js';
 import { wandleAltenStand, gleicheRezepteAb, kochstandMeldung } from './js/modell/umwandlung.js';
-import { richteRoutenEin } from './js/kern/router.js';
+import { richteRoutenEin, finde } from './js/kern/router.js';
 import { richteEinstiegEin, schaueNach, sicher } from './js/kern/einstieg.js';
 import { verteileEreignisse, starteBuehne, nachDemZeichnen, neuZeichnen, takten } from './js/kern/buehne.js';
-import { wechsleBeimStart, beobachteFassung } from './js/dienste/fassung.js';
+import { wechsleBeimStart, sucheUnbekanntesRezept, beobachteFassung } from './js/dienste/fassung.js';
 import { ersetzeFehlendesFoto } from './js/ui/bausteine.js';
 import { hinweis } from './js/ui/hinweis.js';
-import { unterzone } from './js/ui/unterzone.js';
+import { unterzone, messeZone, beobachteZone } from './js/ui/unterzone.js';
 import { takt, zeichneKapseln } from './js/ansichten/teile/timer.js';
 import { weiterkochen } from './js/ansichten/teile/weiterkochen.js';
 import { tabelle } from './js/routen.js';
@@ -27,6 +27,12 @@ richteEinstiegEin({
 verteileEreignisse();
 nachDemZeichnen(unterzone(weiterkochen));
 nachDemZeichnen(zeichneKapseln);
+nachDemZeichnen(messeZone);
+let statt = ''; // ersetzt beim Start die Meldung der Route
+nachDemZeichnen((_, meldung) => {
+  if (meldung) hinweis(statt || meldung, { dauer: 6000 });
+  statt = '';
+});
 nachDemZeichnen(() => {
   const wie = beschaedigt();
   if (wie) hinweis(`Der gespeicherte Stand war beschädigt${wie === 'aufgehoben' ? ' und wurde beiseitegelegt' : ''}.`, { dauer: 10000 });
@@ -62,6 +68,9 @@ async function starte() {
   wandleAltenStand();
   if (!gesperrt()) sicher(gleicheRezepteAb, { still: true });
   if (gesperrt()) { appStart.zeige('sperre'); return; }
+  const [, , , unbekannt] = finde(location.hash);
+  if (unbekannt && await sucheUnbekanntesRezept() === 'spaeter') statt = 'Dieses Rezept ist noch nicht geladen. Bitte später noch einmal öffnen.';
+  beobachteZone();
   starteBuehne();
   takt(takten);
   beobachteStand(); // vor der Fassung: Ob ein Timer läuft, sagt der frische Stand

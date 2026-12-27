@@ -1,7 +1,7 @@
 // Plan-Seite: Wochenleiste, gewählter Tag, Gerichte nach Termin.
 import { neuZeichnen } from '../kern/buehne.js';
 import { adresse } from '../adressen.js';
-import { esc, tagKurz, heute, vierzehnTage, gerichte, kurz } from '../helfer.js';
+import { esc, dauer, tagKurz, heute, vierzehnTage, gerichte, kurz } from '../helfer.js';
 import { rezept, hakeAb, arbeitVon } from '../modell/rezepte.js';
 import { posten, tagesListe, tagOderHeute, tagArt, planGliederung, fortschritt, naechstes } from '../modell/tagesplan.js';
 import { punkt, foto, pfeil, hakenKnopf, tagKnopf, LEERER_PLAN } from '../ui/bausteine.js';
@@ -26,14 +26,14 @@ function postenZeile({ r, b, alt, fertig }) {
   const unter = `${alt ? 'überfällig · ' : ''}${esc(kurz(r))}`;
   return `<div class="zeile gross-zeile">
       <a class="zeile-ziel" href="${esc(adresse.baustein(r.id, b.id))}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>`
-    + `<small>${unter}</small></span><span class="neben minuten">${arbeitVon(b)} Min.</span></a>
+    + `<small>${unter}</small></span><span class="neben minuten">${dauer(arbeitVon(b))}</span></a>
       ${hakenKnopf({ aktion: 'teilAbhaken', key: `${r.id}/${b.id}`, an: fertig, label: `${b.name} erledigt` })}</div>`;
 }
 
 function tagesKarte(alle) {
   const tag = tagOderHeute(gewaehlterTag);
   const { liste, minuten } = tagesListe(alle, tag);
-  const summe = minuten ? `<span class="neben">gesamt ca. ${minuten} Min.</span>` : '';
+  const summe = minuten ? `<span class="neben">gesamt ca. ${dauer(minuten)}</span>` : '';
   return `<div class="karte"><div class="kartenkopf"><h2>${tag === heute() ? 'Heute' : tagKurz(tag)}</h2>${summe}</div>
     ${liste.length ? liste.map(postenZeile).join('') : '<div class="zeile neben">Nichts zu tun.</div>'}
   </div>`;
@@ -46,7 +46,7 @@ function gerichtZeile(e) {
   return `<div class="wisch" data-wisch="${esc(r.id)}"><span class="wisch-flaeche" aria-hidden="true">Aus dem Plan</span>
     <a class="zeile gross-zeile wisch-zeile" href="${esc(adresse.gericht(r.id))}" draggable="false">
       ${foto(r, 'zeilenbild', 'width="48" height="48" draggable="false"')}
-      <span class="zeile-text"><b class="kurz">${esc(kurz(r))}</b><small class="kurz">${e.datum ? esc(naechstes(e, r)) : 'Termin setzen'}</small></span>
+      <span class="zeile-text"><b class="kurz">${esc(kurz(r))}</b><small class="kurz">${e.datum ? esc(naechstes(e, r)) : 'ohne Termin'}</small></span>
       ${stand}
       ${pfeil}</a></div>`;
 }

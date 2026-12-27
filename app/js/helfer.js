@@ -13,9 +13,13 @@ export const alsDatum = (iso) => { const [j, m, t] = iso.split('-').map(Number);
 export const tagMinus = (iso, n) => { const d = alsDatum(iso); d.setDate(d.getDate() - n); return isoTag(d); };
 export const tagKurz = (iso) => { const d = alsDatum(iso); return `${TAGE[d.getDay()]}, ${d.getDate()}.${d.getMonth() + 1}.`; };
 export const wochentag = (iso) => TAGE[alsDatum(iso).getDay()].slice(0, 2);
-/** „Sa 27." für enge Knöpfe. */
-export const tagKnapp = (iso) => `${wochentag(iso)} ${alsDatum(iso).getDate()}.`;
 export const tagPlus = (iso, n) => tagMinus(iso, -n);
+/** Wie viele Tage `bis` nach `von` liegt. */
+export const tageZwischen = (von, bis) => Math.round((alsDatum(bis) - alsDatum(von)) / 86400000);
+/** „Sa 2.1." */
+export const tagDatum = (iso) => { const d = alsDatum(iso); return `${wochentag(iso)} ${d.getDate()}.${d.getMonth() + 1}.`; };
+/** Für enge Knöpfe: „Sa 27." in den nächsten 7 Tagen, sonst mit Monat „Sa 2.1." */
+export const tagKnapp = (iso) => (iso >= heute() && iso < tagPlus(heute(), 7) ? `${wochentag(iso)} ${alsDatum(iso).getDate()}.` : tagDatum(iso));
 /** Heute und die 13 Tage danach. */
 export const vierzehnTage = () => Array.from({ length: 14 }, (_, i) => tagPlus(heute(), i));
 export const uhrMinus = (zeit, minuten) => {
@@ -78,6 +82,8 @@ export const anzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 export const gerichte = (n, viele = 'Gerichte') => anzahl(n, 'Gericht', viele);
 
 export const portionenText = (n) => `${zahl(n)} ${n === 1 ? 'Portion' : 'Portionen'}`;
+
+export const grossAnfang = (s) => s.charAt(0).toLocaleUpperCase('de') + s.slice(1);
 
 /** Name eines Rezepts, wie er in Listen steht. */
 export const kurz = (r) => r.kurztitel || r.titel;

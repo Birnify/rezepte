@@ -10,6 +10,16 @@ import { vergibIds, TABELLE, ZAEHLER } from '../../werkzeug/schritt-ids.mjs';
 
 const NAME = 'eigelb-raviolo.json';
 const echt = () => JSON.parse(readFileSync(join(WURZEL, 'rezepte', NAME), 'utf8'));
+/** Das Rezept, als wären seine IDs eben erst der Reihe nach vergeben worden. */
+const frisch = () => {
+  const r = echt();
+  const neu = new Map(r.bausteine.flatMap((b) => b.schritte.map((s, i) => [`${b.id}/${s.id}`, `s${String(i + 1).padStart(2, '0')}`])));
+  for (const b of r.bausteine) for (const s of b.schritte) {
+    s.id = neu.get(`${b.id}/${s.id}`);
+    if (s.waehrend) s.waehrend = `${s.waehrend.split('/')[0]}/${neu.get(s.waehrend)}`;
+  }
+  return r;
+};
 const fehlerVon = (aendere) => {
   const r = echt();
   aendere(r.bausteine[0].schritte, r);
@@ -65,7 +75,7 @@ test('--ids vergibt einmal; der zweite Lauf ändert nichts, Neues zählt hinten 
     for (const d of ['rezepte', 'daten']) mkdirSync(join(ort, d));
     cpSync(join(WURZEL, 'daten', 'vorrat.json'), join(ort, 'daten', 'vorrat.json'));
     const datei = join(ort, 'rezepte', NAME);
-    const ohne = echt();
+    const ohne = frisch();
     const nummern = ohne.bausteine.flatMap((b) => b.schritte.map((s) => `${b.id}/${s.id}`));
     for (const s of ohne.bausteine.flatMap((b) => b.schritte)) {
       delete s.id;
@@ -74,7 +84,7 @@ test('--ids vergibt einmal; der zweite Lauf ändert nichts, Neues zählt hinten 
     writeFileSync(datei, `${JSON.stringify(ohne, null, 2)}\n`);
     const erster = vergibIds(ort);
     assert.deepEqual([erster.vergeben, erster.geloest, erster.tabelle], [nummern.length, [], true]);
-    assert.deepEqual(JSON.parse(readFileSync(datei, 'utf8')), echt(), 'nur id und waehrend sind anders');
+    assert.deepEqual(JSON.parse(readFileSync(datei, 'utf8')), frisch(), 'nur id und waehrend sind anders');
     assert.deepEqual(JSON.parse(readFileSync(join(ort, TABELLE), 'utf8')), { 'eigelb-raviolo': nummern });
     assert.deepEqual(pruefe(ort).fehler, []);
 

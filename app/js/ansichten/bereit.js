@@ -8,6 +8,7 @@ import { folgeDauer } from '../modell/kochfolge.js';
 import {
   bereitHaken, setzeBereit, bereitStand, bereitZaehler, fuerWann, teileZurWahl, geraeteFuer, geraetSchluessel, portionenHinweis, schonErledigt
 } from '../modell/bereit.js';
+import { wachhalten, wachBeenden } from '../dienste/wach.js';
 import { punkt, hakenZeile, teilHakenZeile } from '../ui/bausteine.js';
 import { restAngabe } from './teile/kochteile.js';
 import { schliessen, elternSeite } from './teile/schliessen.js';
@@ -21,7 +22,7 @@ const istGewaehlt = (teil) => (gewaehlt ? gewaehlt.has(teil.b.id) : teil.vorgewa
 function unterzeile({ b, erledigt, tag }) {
   if (erledigt) return `erledigt${b.vorab?.lagerung ? ` · ${b.vorab.lagerung}` : ''}`;
   if (tag) return `${tag === tagPlus(heute(), 1) ? 'morgen' : tagKurz(tag)} geplant`;
-  return `${arbeitVon(b)} Min. Arbeit`;
+  return `${dauer(arbeitVon(b))} Arbeit`;
 }
 
 const abschnitt = (titel, rechts, klasse = '') => `<div class="abschnitt bereitabschnitt ${klasse}"><h2>${titel}</h2><span>${rechts}</span></div>`;
@@ -45,8 +46,8 @@ function bausteinKarte(b, haken, f) {
     aktion: 'bereit', key: `${b.id}:${i}`, an: haken[`${b.id}:${i}`],
     name: x.name, unter: x.vorbereitung, rechts: mengeText(zutatMenge(x, f), x.einheit)
   }));
-  return `<div class="karte bereitgruppe"><div class="titelzeile karten-titel">${punkt(b)}<h2>${esc(b.name)}</h2>`
-    + `<span class="bereitminuten nur-tablet">${arbeitVon(b)} Min.</span></div>
+  return `<div class="karte bereitgruppe"><div class="titelzeile karten-titel">${punkt(b)}<h3>${esc(b.name)}</h3>`
+    + `<span class="bereitminuten nur-tablet">${dauer(arbeitVon(b))}</span></div>
           <div class="gruppenzeilen">${zeilen.join('')}</div></div>`;
 }
 
@@ -102,7 +103,9 @@ export const bereit = {
   betreten() {
     gewaehlt = null;
     von = woher();
+    wachhalten();
   },
+  verlassen: wachBeenden,
   zeichne(id, liste) {
     const r = rezept(id);
     const auswahl = kochAuswahl(r, liste);

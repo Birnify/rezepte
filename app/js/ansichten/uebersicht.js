@@ -1,12 +1,11 @@
 // Übersicht: Suche, Kategorien, Karussell und alle Rezepte.
-import { esc, dauer, tagKurz, kurz } from '../helfer.js';
+import { esc, dauer, tagKurz, kurz, anzahl, grossAnfang } from '../helfer.js';
 import { adresse } from '../adressen.js';
 import { trefferListe, karussellWahl } from '../modell/rezepte.js';
 import { termin } from '../modell/plan.js';
 import { heuteDran } from '../modell/kochen.js';
 import { lupe } from '../ui/icons.js';
 import { foto, pfeil } from '../ui/bausteine.js';
-import { karussellStarten } from '../ui/karussell.js';
 
 const KATEGORIEN = ['Vorspeise', 'Hauptspeise', 'Dessert', 'Backen', 'Beilage', 'Soßen', 'Fonds'];
 let suche = '';
@@ -40,7 +39,7 @@ function karussell(liste) {
 
 const rezeptKarte = (r) => `<div class="karte"><a class="rezeptzeile" href="${esc(adresse.rezept(r.id))}">
       ${foto(r, 'vorschau', 'width="84" height="84" loading="lazy" decoding="async"')}
-      <span class="zeile-text"><b>${esc(kurz(r))}</b><small class="kurz">${esc((r.untertitel || '').replace(/^mit /, ''))}</small>`
+      <span class="zeile-text"><b>${esc(kurz(r))}</b><small class="kurz">${esc(grossAnfang((r.untertitel || '').replace(/^mit /, '')))}</small>`
   + `<small>${esc(r.kategorie)} · ${dauer(r.zeiten?.arbeit)} Arbeit</small></span>
       ${pfeil}</a></div>`;
 
@@ -64,10 +63,10 @@ export const uebersicht = {
       <h1>Rezepte</h1>
       ${suchfeld()}
       <div class="chips">${[null, ...KATEGORIEN].map(chip).join('')}</div>
+      <p id="trefferzahl" class="nur-vorlesen" role="status"></p>
       <div id="treffer" class="stapel">${treffer()}</div>
     </div>`,
-    leiste: { reiter: true },
-    danach: karussellStarten
+    leiste: { reiter: true }
   }),
   zuruecksetzen: () => { suche = ''; kategorie = null; },
   aktionen: {
@@ -77,7 +76,8 @@ export const uebersicht = {
     suche: (el) => {
       suche = el.value;
       document.getElementById('treffer').innerHTML = treffer();
-      karussellStarten();
+      const n = trefferListe(suche, kategorie).length;
+      document.getElementById('trefferzahl').textContent = n ? anzahl(n, 'Rezept', 'Rezepte') : 'Nichts gefunden';
     }
   }
 };

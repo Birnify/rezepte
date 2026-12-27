@@ -1,7 +1,9 @@
 // Was an welchem Tag zu tun ist: Posten, Tagesliste, nächste Schritte und mögliche Tage.
 import { heute, tagMinus, tagPlus, tagKurz, uhrMinus } from '../helfer.js';
 import { rezept, erledigt, arbeitVon } from './rezepte.js';
-import { planListe, nachDatum, terminFuer, geplant, tagVon, vorschlagTag } from './plan.js';
+import { planListe, nachDatum, terminFuer, geplant, tagVon, vorschlagTag, moeglicheTage } from './plan.js';
+
+export { moeglicheTage };
 
 /** Alle geplanten Bausteine aller Gerichte mit Termin, je mit ihrem Tag. */
 export const posten = () => planListe().filter((e) => e.datum).flatMap((e) => {
@@ -78,15 +80,6 @@ export function vorbereitungsTage(ids, datum) {
     }
   }
   return [...tage].sort();
-}
-
-/** Tage, an denen der Baustein gemacht werden kann. Liegt das Essen schon zurück, bleibt nur der Esstag. */
-export function moeglicheTage(t, b) {
-  const frueh = tagMinus(t.datum, b.vorab?.tage || 0);
-  const ab = frueh > heute() ? frueh : heute();
-  const tage = [];
-  for (let iso = ab < t.datum ? ab : t.datum; iso <= t.datum; iso = tagPlus(iso, 1)) tage.push(iso);
-  return tage;
 }
 
 /** Der Tag vor dem frühesten möglichen, wenn er noch bevorsteht: zur Erklärung gesperrt gezeigt. */

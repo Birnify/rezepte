@@ -9,9 +9,9 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 120,
+    "arbeit": 125,
     "gesamt": 240,
-    "amTag": 60
+    "amTag": 80
   },
   "bild": "bilder/eigelb-raviolo.jpg",
   "quelle": "Claude",
@@ -156,7 +156,8 @@
           "id": "s05",
           "text": "Alles in den Schnellkochtopf umfüllen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ab 4 Portionen in zwei Durchgängen: Topf höchstens zu zwei Dritteln füllen."
         },
         {
           "id": "s06",
@@ -226,22 +227,24 @@
           "vorrat": true
         },
         {
-          "menge": 1,
-          "einheit": null,
-          "name": "Ei, Größe M",
-          "vorrat": true
+          "menge": 50,
+          "einheit": "g",
+          "name": "Vollei",
+          "vorrat": true,
+          "vorbereitung": "1 Ei Größe M wiegt ca. 50 g"
         },
         {
-          "menge": 1,
-          "einheit": null,
+          "menge": 18,
+          "einheit": "g",
           "name": "Eigelb",
-          "vorrat": true
+          "vorrat": true,
+          "vorbereitung": "1 Eigelb wiegt ca. 18 g"
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Mehl mit **1 Ei** und **1 Eigelb** etwa **8 Minuten** glatt und fest kneten.",
+          "text": "Mehl mit **50 g** Vollei und **18 g** Eigelb etwa **8 Minuten** glatt und fest kneten.",
           "timer": 8,
           "frei": false,
           "waehrend": "jus/s08",
@@ -430,6 +433,17 @@
           "menge": 50,
           "einheit": "g",
           "name": "Knollensellerie"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zitronensaft"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
         }
       ],
       "schritte": [
@@ -468,48 +482,17 @@
           "menge": 250,
           "einheit": "g",
           "name": "Kräuterseitlinge, dick"
-        },
-        {
-          "menge": 15,
-          "einheit": "ml",
-          "name": "Öl, neutral",
-          "vorrat": true
-        },
-        {
-          "menge": 25,
-          "einheit": "g",
-          "name": "Butter",
-          "vorrat": true
-        },
-        {
-          "menge": 2,
-          "einheit": "Zweige",
-          "name": "Thymian",
-          "vorrat": true
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Kräuterseitlinge in **3 cm** dicke Stücke schneiden und die Schnittflächen kreuzweise einritzen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s02",
-          "text": "In **15 ml** Öl mit Abstand je Seite **4 Minuten** auf **Stufe 7** goldbraun braten, bei Bedarf in zwei Pfannen.",
-          "timer": 4,
-          "frei": false,
-          "waehrend": null
-        },
-        {
-          "id": "s03",
-          "text": "**25 g** Butter und **2 Zweige** Thymian zugeben, auf **Stufe 5** arrosieren und salzen.",
+          "text": "Kräuterseitlinge putzen, in **3 cm** dicke Stücke schneiden und die Schnittflächen kreuzweise einritzen.",
           "timer": null,
           "waehrend": null
         }
       ],
-      "arbeit": 10
+      "arbeit": 5
     },
     {
       "id": "raviolo",
@@ -557,13 +540,35 @@
           "menge": 20,
           "einheit": "g",
           "name": "Butter",
-          "vorrat": true
+          "vorrat": true,
+          "vorbereitung": "für die Steinpilzbutter"
         },
         {
           "menge": null,
           "einheit": null,
           "name": "Salz",
           "vorrat": true
+        },
+        {
+          "menge": 15,
+          "einheit": "ml",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "für die Pilze"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "für die Pilze"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zweige",
+          "name": "Thymian",
+          "vorrat": true,
+          "vorbereitung": "für die Pilze"
         }
       ],
       "schritte": [
@@ -575,13 +580,13 @@
         },
         {
           "id": "s02",
-          "text": "Teig mit der Nudelmaschine ca. **1 mm** dünn ausrollen, **4 Quadrate** à **13 cm** schneiden und abdecken.",
+          "text": "Teig ca. **1 mm** dünn ausrollen und je Portion **2** Quadrate à **13 cm** schneiden, abdecken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Auf zwei davon je einen Ring Füllung spritzen, innen ca. **4 cm** frei.",
+          "text": "Auf jedes zweite Quadrat einen Ring Füllung spritzen, innen ca. **4 cm** frei.",
           "timer": null,
           "waehrend": null
         },
@@ -599,38 +604,84 @@
         },
         {
           "id": "s06",
-          "text": "Auf bemehltem Tuch höchstens **2 Stunden** kalt stellen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s07",
-          "text": "Jus auf **Stufe 5** aufkochen und mit der Speisestärke, in etwas kaltem Wasser angerührt, leicht binden.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s08",
-          "text": "Vom Herd ziehen und **30 g** kalte Butter in Würfeln einschwenken.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s09",
-          "text": "Mit dem Balsamico tropfenweise abschmecken. Nicht mehr kochen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s10",
-          "text": "Püree auf **Stufe 2** erwärmen.",
+          "text": "Auf bemehltem Tuch kalt stellen, höchstens **2 Stunden**, sonst weicht der Teig durch.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s11",
-          "text": "Im größten Topf reichlich Wasser mit **10 g** Salz pro Liter aufkochen, dann auf **Stufe 3–4** nur sieden lassen.",
+          "text": "Im größten Topf reichlich Wasser mit **10 g** Salz je Liter auf **Stufe 9** aufkochen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Fertig, wenn das Wasser sprudelnd kocht."
+        },
+        {
+          "id": "s19",
+          "text": "Kräuterseitlinge in **15 ml** Öl mit Abstand **4 Minuten** auf **Stufe 7** goldbraun braten, bei Bedarf in zwei Pfannen.",
+          "timer": 4,
+          "frei": false,
+          "waehrend": "raviolo/s11"
+        },
+        {
+          "id": "s22",
+          "text": "Die Pilze wenden und weitere **4 Minuten** goldbraun braten.",
+          "timer": 4,
+          "frei": false,
+          "waehrend": "raviolo/s11"
+        },
+        {
+          "id": "s20",
+          "text": "**25 g** Butter und **2 Zweige** Thymian zugeben, auf **Stufe 5** arrosieren und salzen.",
           "timer": null,
+          "waehrend": "raviolo/s11",
+          "hinweis": "Fertig, wenn sie innen weich sind. Dann auf einen Teller, zugedeckt warm halten."
+        },
+        {
+          "id": "s10",
+          "text": "Püree auf **Stufe 2** erwärmen.",
+          "timer": null,
+          "waehrend": "raviolo/s11",
+          "hinweis": "Zugedeckt lassen, ab und zu rühren."
+        },
+        {
+          "id": "s07",
+          "text": "Jus auf **Stufe 5** aufkochen und mit der Speisestärke, in etwas kaltem Wasser angerührt, leicht binden.",
+          "timer": null,
+          "waehrend": "raviolo/s11"
+        },
+        {
+          "id": "s08",
+          "text": "Vom Herd ziehen und **30 g** kalte Butter in Würfeln einschwenken.",
+          "timer": null,
+          "waehrend": "raviolo/s11",
+          "hinweis": "Nicht mehr kochen, sonst trennt sich die Butter."
+        },
+        {
+          "id": "s09",
+          "text": "Mit dem Balsamico tropfenweise abschmecken. Nicht mehr kochen.",
+          "timer": null,
+          "waehrend": "raviolo/s11",
+          "hinweis": "Zugedeckt am Herdrand warm halten."
+        },
+        {
+          "id": "s21",
+          "text": "Das Wasser auf **Stufe 3–4** stellen, es soll nur sieden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "In sprudelndem Wasser platzen die Ravioli."
+        },
+        {
+          "id": "s13",
+          "text": "**20 g** Butter in einer breiten Pfanne auf **Stufe 4** aufschäumen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s14",
+          "text": "Das Steinpilzpulver **30 Sekunden** darin ziehen lassen, dann die Pfanne vom Herd ziehen.",
+          "timer": 0.5,
+          "frei": false,
           "waehrend": null
         },
         {
@@ -641,21 +692,8 @@
           "waehrend": null
         },
         {
-          "id": "s13",
-          "text": "**20 g** Butter in einer breiten Pfanne auf **Stufe 4** aufschäumen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s14",
-          "text": "Das Steinpilzpulver **30 Sekunden** darin ziehen lassen, dann **2 EL** Nudelwasser einschwenken.",
-          "timer": 0.5,
-          "frei": false,
-          "waehrend": null
-        },
-        {
           "id": "s15",
-          "text": "Die abgetropften Ravioli kurz hineinlegen und mit der Butter überglänzen.",
+          "text": "Die Ravioli abtropfen lassen, mit **2 EL** Nudelwasser in die Pfanne geben und mit den **20 g** aufgeschäumter Butter überglänzen.",
           "timer": null,
           "waehrend": null
         },
@@ -678,7 +716,7 @@
           "waehrend": null
         }
       ],
-      "arbeit": 35,
+      "arbeit": 45,
       "braucht": [
         "jus",
         "nudelteig",

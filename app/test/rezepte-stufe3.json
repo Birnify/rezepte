@@ -1,0 +1,1926 @@
+{
+ "vorher": [
+  {
+   "id": "gans-mit-rosa-brust-confierten",
+   "titel": "Gans mit rosa Brust, confierten Keulen und Jus (Sterne-Niveau)",
+   "portionen": 4,
+   "bausteine": [
+    {
+     "id": "poekeln",
+     "name": "Gans pökeln",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Von der Gans Keulen und Flügel abtrennen."
+      },
+      {
+       "id": "s02",
+       "text": "Rückgrat mit der Geflügelschere heraustrennen, die Brust bleibt am Knochen."
+      },
+      {
+       "id": "s03",
+       "text": "Rückgrat, Flügel und Hals in Stücke hacken."
+      },
+      {
+       "id": "s04",
+       "text": "Das lose Bauchfett abziehen und für später aufheben."
+      },
+      {
+       "id": "s05",
+       "text": "Die Brusthaut rautenförmig einritzen, ohne ins Fleisch zu schneiden."
+      },
+      {
+       "id": "s06",
+       "text": "Krone und Keulen auf ein Gitter legen und mit kochendem Wasser übergießen."
+      },
+      {
+       "id": "s07",
+       "text": "Krone und Keulen gründlich trocken tupfen."
+      },
+      {
+       "id": "s08",
+       "text": "**60 g** Meersalz, **15 g** Zucker, **1 TL** grob gemörserten Pfeffer mischen."
+      },
+      {
+       "id": "s09",
+       "text": "**2 EL** Majoran, **1 TL** Beifuß und die Schale von **1 Bio-Orange** untermischen."
+      },
+      {
+       "id": "s10",
+       "text": "Krone und Keulen damit rundum einreiben."
+      },
+      {
+       "id": "s11",
+       "text": "Offen auf einem Gitter **24–48 Stunden** in den Kühlschrank stellen.",
+       "timer": 1440,
+       "frei": true
+      }
+     ]
+    },
+    {
+     "id": "jus",
+     "name": "Gänsejus",
+     "braucht": [
+      "poekeln"
+     ],
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Karkasse, Flügel und Hals **45 Minuten** bei **220 °C** Ober-/Unterhitze rösten.",
+       "timer": 45,
+       "frei": true
+      },
+      {
+       "id": "s02",
+       "text": "Parallel das Bauchfett langsam auslassen und durch ein Sieb gießen.",
+       "waehrend": "jus/s01"
+      },
+      {
+       "id": "s03",
+       "text": "Zwiebeln, Karotten und Sellerie in etwas Gänsefett kräftig anrösten.",
+       "waehrend": "jus/s01"
+      },
+      {
+       "id": "s04",
+       "text": "Tomatenmark kurz mitrösten.",
+       "waehrend": "jus/s01"
+      },
+      {
+       "id": "s05",
+       "text": "Mit Rotwein und Portwein in mehreren Schritten ablöschen und sirupartig einkochen.",
+       "waehrend": "jus/s01"
+      },
+      {
+       "id": "s06",
+       "text": "Knochen und **1 l** ungesalzenen Geflügelfond dazugeben."
+      },
+      {
+       "id": "s07",
+       "text": "Etwa **3 Stunden** knapp unter dem Siedepunkt ziehen lassen.",
+       "timer": 180,
+       "frei": true
+      },
+      {
+       "id": "s08",
+       "text": "Fett abschöpfen und alles durch ein feines Tuch passieren."
+      },
+      {
+       "id": "s09",
+       "text": "Jus auf etwa **250 ml** reduzieren."
+      }
+     ]
+    },
+    {
+     "id": "keulen",
+     "name": "Confierte Keulen",
+     "braucht": [
+      "poekeln"
+     ],
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Salz von den Keulen abwischen."
+      },
+      {
+       "id": "s02",
+       "text": "Keulen mit **4 Zehen** Knoblauch und **4 Zweigen** Thymian in einen Bräter legen."
+      },
+      {
+       "id": "s03",
+       "text": "Mit **500 g** Gänseschmalz und dem ausgelassenen Fett bedecken."
+      },
+      {
+       "id": "s04",
+       "text": "Bei **90 °C** Ober-/Unterhitze **3–4 Stunden** garen.",
+       "timer": 180,
+       "frei": true
+      }
+     ]
+    },
+    {
+     "id": "anrichten",
+     "name": "Brust und Anrichten",
+     "braucht": [
+      "poekeln",
+      "jus",
+      "keulen"
+     ],
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Würzung von der Krone abtupfen."
+      },
+      {
+       "id": "s02",
+       "text": "Krone mit der Haut nach unten in eine kalte Pfanne legen."
+      },
+      {
+       "id": "s03",
+       "text": "Etwa **10 Minuten** auf **Stufe 5** Fett auslassen, bis die Haut goldbraun ist.",
+       "timer": 10,
+       "frei": false
+      },
+      {
+       "id": "s04",
+       "text": "Im Ofen bei **80 °C** Ober-/Unterhitze bis **56 °C** Kerntemperatur garen.",
+       "timer": 60,
+       "frei": true
+      },
+      {
+       "id": "s05",
+       "text": "Krone **15 Minuten** ruhen lassen.",
+       "timer": 15,
+       "frei": true
+      },
+      {
+       "id": "s06",
+       "text": "Den Ofen auf **250 °C** mit Grillfunktion stellen."
+      },
+      {
+       "id": "s07",
+       "text": "Keulen (Haut oben) und Krone **6–10 Minuten** knusprig grillen.",
+       "timer": 6,
+       "frei": false
+      },
+      {
+       "id": "s08",
+       "text": "Den Jus aufkochen und vom Herd nehmen."
+      },
+      {
+       "id": "s09",
+       "text": "**40 g** kalte Butterwürfel einschwenken, nicht mehr kochen lassen."
+      },
+      {
+       "id": "s10",
+       "text": "Brust vom Knochen lösen, schräg tranchieren, mit Keulen und Jus servieren."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wiener-schnitzel-mit-petersilienkartoffeln-sterne",
+   "titel": "Wiener Schnitzel mit Petersilienkartoffeln (Sterne-Niveau)",
+   "portionen": 2,
+   "bausteine": [
+    {
+     "id": "kartoffeln",
+     "name": "Salzkartoffeln",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Kartoffeln waschen und mit Schale in **1 l** Wasser mit **10 g** Salz setzen."
+      },
+      {
+       "id": "s02",
+       "text": "Das Kartoffelwasser auf **Stufe 9** aufkochen."
+      },
+      {
+       "id": "s03",
+       "text": "Kartoffeln **18–22 Minuten** auf **Stufe 5** kochen.",
+       "timer": 18,
+       "frei": true
+      },
+      {
+       "id": "s04",
+       "text": "Abgießen und **2 Minuten** ausdampfen lassen.",
+       "timer": 2,
+       "frei": false
+      },
+      {
+       "id": "s05",
+       "text": "Die Kartoffeln pellen."
+      }
+     ]
+    },
+    {
+     "id": "vorbereiten",
+     "name": "Schnitzel klopfen",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Schnitzel einzeln zwischen Folie oder in einen aufgeschnittenen Gefrierbeutel legen.",
+       "waehrend": "kartoffeln/s03"
+      },
+      {
+       "id": "s02",
+       "text": "Mit Plattiereisen oder Topfboden von innen nach außen auf **5 mm** klopfen.",
+       "waehrend": "kartoffeln/s03"
+      },
+      {
+       "id": "s03",
+       "text": "Sehnen am Rand einschneiden.",
+       "waehrend": "kartoffeln/s03"
+      },
+      {
+       "id": "s04",
+       "text": "Drei flache Teller mit Mehl, Eiern mit Sahne und Semmelbröseln füllen.",
+       "waehrend": "kartoffeln/s03"
+      },
+      {
+       "id": "s05",
+       "text": "Eier mit Sahne nur mit der Gabel verschlagen, bis gerade gemischt.",
+       "waehrend": "kartoffeln/s03"
+      },
+      {
+       "id": "s06",
+       "text": "Ein Gitter mit Küchenpapier neben den Herd stellen.",
+       "waehrend": "kartoffeln/s03"
+      }
+     ]
+    },
+    {
+     "id": "anrichten",
+     "name": "Backen und Anrichten",
+     "braucht": [
+      "kartoffeln",
+      "vorbereiten"
+     ],
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Butter im Kartoffeltopf auf **Stufe 4** aufschäumen."
+      },
+      {
+       "id": "s02",
+       "text": "Kartoffeln **2 Minuten** darin schwenken, bis sie heiß und glänzend sind.",
+       "timer": 2,
+       "frei": false
+      },
+      {
+       "id": "s03",
+       "text": "Petersilie unterheben, salzen und zugedeckt auf **Stufe 2** warm halten."
+      },
+      {
+       "id": "s04",
+       "text": "Butterschmalz in der Pfanne auf **Stufe 6** schmelzen, **1 cm** hoch, und auf **170 °C** erhitzen."
+      },
+      {
+       "id": "s05",
+       "text": "Erst jetzt das erste Schnitzel beidseitig mit der Hälfte der **3 g** Salz würzen."
+      },
+      {
+       "id": "s06",
+       "text": "In Mehl wenden und kräftig abklopfen."
+      },
+      {
+       "id": "s07",
+       "text": "Durch das Ei ziehen und abtropfen lassen."
+      },
+      {
+       "id": "s08",
+       "text": "In die Brösel legen, bedecken und nur leicht abschütteln."
+      },
+      {
+       "id": "s09",
+       "text": "Das Schnitzel sofort vom Körper weg in das heiße Fett gleiten lassen."
+      },
+      {
+       "id": "s10",
+       "text": "**1,5–2 Minuten** unter ständigem Rütteln backen, wenden, sobald die Unterseite goldgelb ist.",
+       "timer": 1.5,
+       "frei": false
+      },
+      {
+       "id": "s11",
+       "text": "Weitere **1,5–2 Minuten** unter Rütteln backen.",
+       "timer": 1.5,
+       "frei": false
+      },
+      {
+       "id": "s12",
+       "text": "Herausheben, abtropfen lassen und auf das Küchenpapier legen."
+      },
+      {
+       "id": "s13",
+       "text": "Wieder **170 °C** abwarten, das zweite Schnitzel mit dem übrigen Salz würzen."
+      },
+      {
+       "id": "s14",
+       "text": "Genauso panieren, sofort einlegen und genauso backen."
+      },
+      {
+       "id": "s15",
+       "text": "Mit Zitronenspalten und Kartoffeln sofort auf warmen Tellern servieren."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rote-bete-salzkruste",
+   "titel": "Rote Bete aus der Salzkruste, Meerrettich-Espuma, Apfel, Dill",
+   "portionen": 2,
+   "bausteine": [
+    {
+     "id": "salzbete",
+     "name": "Bete in Salzkruste",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Ofen auf **180 °C** Ober-/Unterhitze vorheizen."
+      },
+      {
+       "id": "s02",
+       "text": "Rote Bete waschen und trocknen, nicht schälen."
+      },
+      {
+       "id": "s03",
+       "text": "**800 g** Meersalz mit **2 Eiweiß** mischen und die Knollen in der Auflaufform vollständig darin einpacken."
+      },
+      {
+       "id": "s04",
+       "text": "**75 Minuten** backen.",
+       "timer": 75,
+       "frei": true
+      },
+      {
+       "id": "s05",
+       "text": "Kruste aufklopfen und die Bete **10 Minuten** abkühlen lassen.",
+       "timer": 10,
+       "frei": true
+      },
+      {
+       "id": "s06",
+       "text": "Salz abbürsten, Bete schälen und in dicke Segmente schneiden."
+      }
+     ]
+    },
+    {
+     "id": "espuma",
+     "name": "Meerrettich-Espuma",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "**15 g** Meerrettich fein reiben.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s02",
+       "text": "Sahne und Milch auf **Stufe 3** auf ca. **60 °C** erwärmen, vom Herd nehmen und den Meerrettich einrühren.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s03",
+       "text": "Zugedeckt **20 Minuten** ziehen lassen.",
+       "timer": 20,
+       "frei": true,
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s04",
+       "text": "Danach durch ein feines Sieb geben, gut ausdrücken und ca. **30 Minuten** kalt stellen.",
+       "timer": 30,
+       "frei": true,
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s05",
+       "text": "Die kalte Meerrettichsahne mit Frischkäse, Crème fraîche, Zitronensaft und **1 g** Salz glatt rühren."
+      },
+      {
+       "id": "s06",
+       "text": "Durch ein feines Sieb in den Siphon füllen, **1 Kapsel** aufschrauben und kräftig schütteln."
+      },
+      {
+       "id": "s07",
+       "text": "Den Siphon liegend **2 Stunden** kalt stellen.",
+       "timer": 120,
+       "frei": true
+      }
+     ]
+    },
+    {
+     "id": "eingelegt",
+     "name": "Eingelegte Bete",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Gelbe Bete schälen, hauchdünn schneiden und rund ausstechen.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s02",
+       "text": "Apfelessig, **60 ml** Wasser, Zucker und **2 g** Salz auf **Stufe 6** aufkochen und heiß darübergießen.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s03",
+       "text": "**60 Minuten** ziehen lassen.",
+       "timer": 60,
+       "frei": true,
+       "waehrend": "salzbete/s04"
+      }
+     ]
+    },
+    {
+     "id": "dilloel",
+     "name": "Dillöl",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Ein paar schöne Dillspitzen beiseitelegen.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s02",
+       "text": "Den restlichen Dill **10 Sekunden** blanchieren, in Eiswasser abschrecken und sehr gut ausdrücken.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s03",
+       "text": "Mit dem Öl **2 Minuten** im Hochleistungsmixer mixen.",
+       "timer": 2,
+       "frei": false,
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s04",
+       "text": "**30 Minuten** durch das Passiertuch ablaufen lassen, nicht drücken.",
+       "timer": 30,
+       "frei": true,
+       "waehrend": "salzbete/s04"
+      }
+     ]
+    },
+    {
+     "id": "lack",
+     "name": "Lack",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Rote-Bete-Saft und Balsamico auf **Stufe 6** in ca. **15 Minuten** auf ca. **40 ml** sirupartig einkochen.",
+       "timer": 15,
+       "frei": false,
+       "waehrend": "salzbete/s04"
+      }
+     ]
+    },
+    {
+     "id": "crunch",
+     "name": "Pumpernickel-Crunch",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Pumpernickel im Food Processor grob zerkleinern.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s02",
+       "text": "In der Butter **8 Minuten** auf **Stufe 5** knusprig rösten und auf Küchenpapier auskühlen lassen.",
+       "timer": 8,
+       "frei": false,
+       "waehrend": "salzbete/s04"
+      }
+     ]
+    },
+    {
+     "id": "anrichten",
+     "name": "Glasieren und Anrichten",
+     "braucht": [
+      "salzbete",
+      "espuma",
+      "eingelegt",
+      "dilloel",
+      "lack",
+      "crunch"
+     ],
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Bete in einer breiten Pfanne im Lack **4 Minuten** auf **Stufe 3** glasieren, bis sie lauwarm ist.",
+       "timer": 4,
+       "frei": false
+      },
+      {
+       "id": "s02",
+       "text": "Den Apfel fein würfeln."
+      },
+      {
+       "id": "s03",
+       "text": "Crunch als Bogen auf eine Tellerseite streuen und **4–5** Bete-Segmente pro Teller daraufsetzen."
+      },
+      {
+       "id": "s04",
+       "text": "Eingelegte Scheiben und Apfel dazwischen verteilen."
+      },
+      {
+       "id": "s05",
+       "text": "Espuma mit **1 cm** Abstand innen neben den Bogen setzen und einige Tropfen Dillöl dazugeben."
+      },
+      {
+       "id": "s06",
+       "text": "Dillspitzen auflegen und **5 g** Meerrettich frisch darüberreiben."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eigelb-raviolo",
+   "titel": "Eigelb-Raviolo mit Steinpilzbutter, Sellerie, Kräuterseitling, Pilz-Portwein-Jus",
+   "portionen": 2,
+   "bausteine": [
+    {
+     "id": "jus",
+     "name": "Pilz-Portwein-Jus",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Champignons, Zwiebeln, Karotten und **100 g** Knollensellerie klein schneiden."
+      },
+      {
+       "id": "s02",
+       "text": "Mit **30 ml** Öl im Bräter auf **Stufe 8** in zwei Portionen **30 Minuten** kräftig dunkelbraun rösten.",
+       "timer": 30,
+       "frei": false
+      },
+      {
+       "id": "s03",
+       "text": "Tomatenmark zugeben und **2 Minuten** mitrösten.",
+       "timer": 2,
+       "frei": false
+      },
+      {
+       "id": "s04",
+       "text": "In zwei Portionen mit Port und Rotwein ablöschen, Bratensatz lösen, je fast ganz einkochen (ca. **10 Minuten**).",
+       "timer": 10,
+       "frei": false
+      },
+      {
+       "id": "s05",
+       "text": "Alles in den Schnellkochtopf umfüllen."
+      },
+      {
+       "id": "s06",
+       "text": "**20 g** getrocknete Steinpilze, Sojasauce, **2 Zweige** Thymian, Lorbeerblatt und **1,2 l** kaltes Wasser zugeben."
+      },
+      {
+       "id": "s07",
+       "text": "Den Topf höchstens bis zur **Zwei-Drittel-Markierung** füllen."
+      },
+      {
+       "id": "s08",
+       "text": "Auf **Ring 2** bringen und **35 Minuten** auf **Stufe 5** halten.",
+       "timer": 35,
+       "frei": true
+      },
+      {
+       "id": "s09",
+       "text": "Danach den Druck ca. **15 Minuten** natürlich abbauen lassen.",
+       "timer": 15,
+       "frei": true
+      },
+      {
+       "id": "s10",
+       "text": "Fond durch Sieb und Passiertuch geben und das Gemüse gut ausdrücken."
+      },
+      {
+       "id": "s11",
+       "text": "Auf **Stufe 7** in ca. **30 Minuten** auf ca. **120 ml** einkochen. Erst danach salzen.",
+       "timer": 30,
+       "frei": false
+      }
+     ]
+    },
+    {
+     "id": "nudelteig",
+     "name": "Nudelteig",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Mehl mit **1 Ei** und **1 Eigelb** etwa **8 Minuten** glatt und fest kneten.",
+       "timer": 8,
+       "frei": false,
+       "waehrend": "jus/s08"
+      },
+      {
+       "id": "s02",
+       "text": "In Folie **60 Minuten** bei Zimmertemperatur ruhen lassen, über Nacht im Kühlschrank.",
+       "timer": 60,
+       "frei": true,
+       "waehrend": "jus/s08"
+      }
+     ]
+    },
+    {
+     "id": "fuellung",
+     "name": "Füllung",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Ricotta ca. **20 Minuten** im Passiertuch abtropfen lassen.",
+       "timer": 20,
+       "frei": true,
+       "waehrend": "jus/s08"
+      },
+      {
+       "id": "s02",
+       "text": "Mit Parmigiano Reggiano, Schnittlauch, dem Zitronenabrieb und wenig Muskat verrühren.",
+       "waehrend": "jus/s08"
+      },
+      {
+       "id": "s03",
+       "text": "Erst probieren, dann höchstens **0,5 g** Salz zugeben, der Parmesan würzt schon kräftig.",
+       "waehrend": "jus/s08"
+      },
+      {
+       "id": "s04",
+       "text": "In den Spritzbeutel füllen.",
+       "waehrend": "jus/s08"
+      }
+     ]
+    },
+    {
+     "id": "pueree",
+     "name": "Selleriepüree",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "**50 g** Butter auf **Stufe 5** bräunen, bis sie nussig duftet, und sofort umfüllen."
+      },
+      {
+       "id": "s02",
+       "text": "**350 g** Knollensellerie schälen und würfeln."
+      },
+      {
+       "id": "s03",
+       "text": "In Sahne, Milch und **3 g** Salz **25 Minuten** auf **Stufe 3** weich garen.",
+       "timer": 25,
+       "frei": true
+      },
+      {
+       "id": "s04",
+       "text": "Abgießen und die Flüssigkeit auffangen."
+      },
+      {
+       "id": "s05",
+       "text": "Mit der braunen Butter im Hochleistungsmixer sehr fein mixen."
+      },
+      {
+       "id": "s06",
+       "text": "So viel Garflüssigkeit zugeben, dass das Püree cremig fließt."
+      }
+     ]
+    },
+    {
+     "id": "sellerie",
+     "name": "Marinierter Sellerie",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "**50 g** Knollensellerie in sehr feine Streifen schneiden."
+      },
+      {
+       "id": "s02",
+       "text": "Mit **1 TL** Zitronensaft und **1 Prise** Salz mischen und **20 Minuten** ziehen lassen.",
+       "timer": 20,
+       "frei": true
+      }
+     ]
+    },
+    {
+     "id": "pilze",
+     "name": "Kräuterseitlinge",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Kräuterseitlinge in **3 cm** dicke Stücke schneiden und die Schnittflächen kreuzweise einritzen."
+      },
+      {
+       "id": "s02",
+       "text": "In **15 ml** Öl mit Abstand je Seite **4 Minuten** auf **Stufe 7** goldbraun braten, bei Bedarf in zwei Pfannen.",
+       "timer": 4,
+       "frei": false
+      },
+      {
+       "id": "s03",
+       "text": "**25 g** Butter und **2 Zweige** Thymian zugeben, auf **Stufe 5** arrosieren und salzen."
+      }
+     ]
+    },
+    {
+     "id": "raviolo",
+     "name": "Ravioli und Anrichten",
+     "braucht": [
+      "jus",
+      "nudelteig",
+      "fuellung",
+      "pueree",
+      "sellerie",
+      "pilze"
+     ],
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "**4 g** getrocknete Steinpilze in der Gewürzmühle sehr fein mahlen und sieben."
+      },
+      {
+       "id": "s02",
+       "text": "Teig mit der Nudelmaschine ca. **1 mm** dünn ausrollen, **4 Quadrate** à **13 cm** schneiden und abdecken."
+      },
+      {
+       "id": "s03",
+       "text": "Auf zwei davon je einen Ring Füllung spritzen, innen ca. **4 cm** frei."
+      },
+      {
+       "id": "s04",
+       "text": "Je **1** sehr frisches Eigelb hineingleiten lassen."
+      },
+      {
+       "id": "s05",
+       "text": "Rand befeuchten, Deckel auflegen, Luft vorsichtig herausdrücken und rund ausstechen (**10–11 cm**)."
+      },
+      {
+       "id": "s06",
+       "text": "Auf bemehltem Tuch höchstens **2 Stunden** kalt stellen."
+      },
+      {
+       "id": "s07",
+       "text": "Jus auf **Stufe 5** aufkochen und mit der Speisestärke, in etwas kaltem Wasser angerührt, leicht binden."
+      },
+      {
+       "id": "s08",
+       "text": "Vom Herd ziehen und **30 g** kalte Butter in Würfeln einschwenken."
+      },
+      {
+       "id": "s09",
+       "text": "Mit dem Balsamico tropfenweise abschmecken. Nicht mehr kochen."
+      },
+      {
+       "id": "s10",
+       "text": "Püree auf **Stufe 2** erwärmen."
+      },
+      {
+       "id": "s11",
+       "text": "Im größten Topf reichlich Wasser mit **10 g** Salz pro Liter aufkochen, dann auf **Stufe 3–4** nur sieden lassen."
+      },
+      {
+       "id": "s12",
+       "text": "Ravioli mit dem Schaumlöffel nacheinander einlegen und **2 Minuten 45 Sekunden** garen. Der Kern bleibt flüssig.",
+       "timer": 2.75,
+       "frei": false
+      },
+      {
+       "id": "s13",
+       "text": "**20 g** Butter in einer breiten Pfanne auf **Stufe 4** aufschäumen."
+      },
+      {
+       "id": "s14",
+       "text": "Das Steinpilzpulver **30 Sekunden** darin ziehen lassen, dann **2 EL** Nudelwasser einschwenken.",
+       "timer": 0.5,
+       "frei": false
+      },
+      {
+       "id": "s15",
+       "text": "Die abgetropften Ravioli kurz hineinlegen und mit der Butter überglänzen."
+      },
+      {
+       "id": "s16",
+       "text": "Püree als Spiegel in die vorgewärmten tiefen Teller geben."
+      },
+      {
+       "id": "s17",
+       "text": "Je einen Raviolo mit dem Schaumlöffel mittig daraufsetzen und die Pilze anlegen."
+      },
+      {
+       "id": "s18",
+       "text": "Den marinierten Sellerie als kleines Nest auf die Pilze setzen und die Jus rund um das Püree gießen."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "nachher": [
+  {
+   "id": "gans-mit-rosa-brust-confierten",
+   "titel": "Gans mit rosa Brust, confierten Keulen und Jus (Sterne-Niveau)",
+   "portionen": 4,
+   "bausteine": [
+    {
+     "id": "poekeln",
+     "name": "Gans pökeln",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s12",
+       "text": "Hals und Innereien aus der Gans nehmen. Hals, Herz und Magen abgedeckt kalt stellen, die Leber getrennt."
+      },
+      {
+       "id": "s01",
+       "text": "Von der Gans Keulen und Flügel abtrennen."
+      },
+      {
+       "id": "s02",
+       "text": "Rückgrat mit der Geflügelschere heraustrennen, die Brust bleibt am Knochen."
+      },
+      {
+       "id": "s03",
+       "text": "Rückgrat, Flügel und Hals in Stücke hacken."
+      },
+      {
+       "id": "s04",
+       "text": "Das lose Bauchfett abziehen und für später aufheben."
+      },
+      {
+       "id": "s13",
+       "text": "Rückgrat, Flügel, Hals und Bauchfett abgedeckt kalt stellen."
+      },
+      {
+       "id": "s05",
+       "text": "Die Brusthaut rautenförmig einritzen, ohne ins Fleisch zu schneiden."
+      },
+      {
+       "id": "s06",
+       "text": "Krone und Keulen auf ein Gitter legen und mit kochendem Wasser übergießen."
+      },
+      {
+       "id": "s07",
+       "text": "Krone und Keulen gründlich trocken tupfen."
+      },
+      {
+       "id": "s08",
+       "text": "**60 g** Meersalz, **15 g** Zucker, **1 TL** grob gemörserten Pfeffer mischen."
+      },
+      {
+       "id": "s09",
+       "text": "**2 EL** Majoran, **1 TL** Beifuß und die Schale von **1 Bio-Orange** untermischen."
+      },
+      {
+       "id": "s10",
+       "text": "Krone und Keulen damit rundum einreiben."
+      },
+      {
+       "id": "s14",
+       "text": "Hände, Brett und Schere heiß waschen."
+      },
+      {
+       "id": "s11",
+       "text": "Offen auf einem Gitter **24–48 Stunden** in den Kühlschrank stellen.",
+       "timer": 1440,
+       "frei": true
+      }
+     ]
+    },
+    {
+     "id": "jus",
+     "name": "Gänsejus",
+     "braucht": [
+      "poekeln"
+     ],
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s10",
+       "text": "Ofen auf **220 °C** Ober-/Unterhitze vorheizen.",
+       "timer": 15,
+       "frei": true
+      },
+      {
+       "id": "s01",
+       "text": "Rückgrat, Flügel, Hals, Herz und Magen **45 Minuten** bei **220 °C** rösten.",
+       "timer": 45,
+       "frei": true
+      },
+      {
+       "id": "s02",
+       "text": "Parallel das Bauchfett langsam auslassen und durch ein Sieb gießen.",
+       "waehrend": "jus/s01"
+      },
+      {
+       "id": "s03",
+       "text": "Zwiebeln, Karotten und Sellerie in etwas Gänsefett kräftig anrösten.",
+       "waehrend": "jus/s01"
+      },
+      {
+       "id": "s04",
+       "text": "Tomatenmark kurz mitrösten.",
+       "waehrend": "jus/s01"
+      },
+      {
+       "id": "s05",
+       "text": "Mit Rotwein und Portwein in mehreren Schritten ablöschen und sirupartig einkochen.",
+       "waehrend": "jus/s01"
+      },
+      {
+       "id": "s06",
+       "text": "Knochen und **1 l** ungesalzenen Geflügelfond dazugeben."
+      },
+      {
+       "id": "s07",
+       "text": "Etwa **3 Stunden** knapp unter dem Siedepunkt ziehen lassen.",
+       "timer": 180,
+       "frei": true
+      },
+      {
+       "id": "s08",
+       "text": "Fett abschöpfen und alles durch ein feines Tuch passieren."
+      },
+      {
+       "id": "s09",
+       "text": "Jus auf ca. **250 ml** einkochen, ca. **30 Minuten**.",
+       "timer": 30,
+       "frei": false
+      }
+     ]
+    },
+    {
+     "id": "keulen",
+     "name": "Confierte Keulen",
+     "braucht": [
+      "poekeln",
+      "jus"
+     ],
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Salz von den Keulen abwischen.",
+       "waehrend": "jus/s07"
+      },
+      {
+       "id": "s02",
+       "text": "Keulen mit **4 Zehen** Knoblauch und **4 Zweigen** Thymian in einen Bräter legen.",
+       "waehrend": "jus/s07"
+      },
+      {
+       "id": "s03",
+       "text": "Mit **500 g** Gänseschmalz bedecken.",
+       "waehrend": "jus/s07"
+      },
+      {
+       "id": "s05",
+       "text": "Das ausgelassene Gänsefett dazugießen (oder mehr Schmalz), bis die Keulen bedeckt sind.",
+       "waehrend": "jus/s07"
+      },
+      {
+       "id": "s04",
+       "text": "Wenn die Knochen aus dem Ofen sind: Ofen auf **90 °C** Ober-/Unterhitze stellen; ist er noch heiß, die Tür **15 Minuten** offen lassen. Dann Keulen **3–4 Stunden** garen.",
+       "timer": 180,
+       "frei": true,
+       "waehrend": "jus/s07"
+      }
+     ]
+    },
+    {
+     "id": "anrichten",
+     "name": "Brust und Anrichten",
+     "braucht": [
+      "poekeln",
+      "jus",
+      "keulen"
+     ],
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s11",
+       "text": "Ofen auf **80 °C** Ober-/Unterhitze vorheizen und den Bräter mit den Keulen hineinstellen.",
+       "timer": 40,
+       "frei": true
+      },
+      {
+       "id": "s01",
+       "text": "Würzung von der Krone abtupfen.",
+       "waehrend": "anrichten/s11"
+      },
+      {
+       "id": "s02",
+       "text": "Krone mit der Haut nach unten in eine kalte Pfanne legen.",
+       "waehrend": "anrichten/s11"
+      },
+      {
+       "id": "s03",
+       "text": "Etwa **10 Minuten** auf **Stufe 5** Fett auslassen, bis die Haut goldbraun ist.",
+       "timer": 10,
+       "frei": false,
+       "waehrend": "anrichten/s11"
+      },
+      {
+       "id": "s12",
+       "text": "Keulen aus dem weichen Schmalz heben, abtropfen lassen und mit der Krone, Haut oben, auf ein Blech setzen."
+      },
+      {
+       "id": "s04",
+       "text": "Krone und Keulen bei **80 °C** garen, bis die Brust **56 °C** im Kern hat, ca. **60–90 Minuten**.",
+       "timer": 60,
+       "frei": true
+      },
+      {
+       "id": "s05",
+       "text": "Krone und Keulen herausnehmen und **15 Minuten** ruhen lassen.",
+       "timer": 15,
+       "frei": true
+      },
+      {
+       "id": "s06",
+       "text": "Den Ofen auf **250 °C** Grill stellen.",
+       "waehrend": "anrichten/s05"
+      },
+      {
+       "id": "s07",
+       "text": "Krone und Keulen (Haut oben) **6–10 Minuten** unter dem Grill knusprig grillen.",
+       "timer": 6,
+       "frei": false
+      },
+      {
+       "id": "s08",
+       "text": "Die Jus aufkochen und vom Herd nehmen."
+      },
+      {
+       "id": "s09",
+       "text": "**40 g** kalte Butterwürfel einschwenken, nicht mehr kochen lassen."
+      },
+      {
+       "id": "s10",
+       "text": "Brust vom Knochen lösen, schräg tranchieren, mit Keulen und Jus servieren."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wiener-schnitzel-mit-petersilienkartoffeln-sterne",
+   "titel": "Wiener Schnitzel mit Petersilienkartoffeln (Sterne-Niveau)",
+   "portionen": 2,
+   "bausteine": [
+    {
+     "id": "kartoffeln",
+     "name": "Salzkartoffeln",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Kartoffeln waschen und mit Schale in **1 l** Wasser mit **10 g** Salz setzen."
+      },
+      {
+       "id": "s02",
+       "text": "Das Kartoffelwasser auf **Stufe 9** aufkochen."
+      },
+      {
+       "id": "s03",
+       "text": "Kartoffeln **18–22 Minuten** auf **Stufe 5** kochen.",
+       "timer": 18,
+       "frei": true
+      },
+      {
+       "id": "s04",
+       "text": "Abgießen und **2 Minuten** ausdampfen lassen.",
+       "timer": 2,
+       "frei": false
+      },
+      {
+       "id": "s05",
+       "text": "Die Kartoffeln pellen."
+      }
+     ]
+    },
+    {
+     "id": "vorbereiten",
+     "name": "Schnitzel klopfen",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Schnitzel einzeln zwischen Folie oder in einen aufgeschnittenen Gefrierbeutel legen.",
+       "waehrend": "kartoffeln/s03"
+      },
+      {
+       "id": "s02",
+       "text": "Mit Plattiereisen oder Topfboden von innen nach außen auf **5 mm** klopfen.",
+       "waehrend": "kartoffeln/s03"
+      },
+      {
+       "id": "s03",
+       "text": "Sehnen am Rand einschneiden.",
+       "waehrend": "kartoffeln/s03"
+      },
+      {
+       "id": "s04",
+       "text": "Drei flache Teller mit Mehl, Eiern mit Sahne und Semmelbröseln füllen.",
+       "waehrend": "kartoffeln/s03"
+      },
+      {
+       "id": "s05",
+       "text": "Eier mit Sahne nur mit der Gabel verschlagen, bis gerade gemischt.",
+       "waehrend": "kartoffeln/s03"
+      },
+      {
+       "id": "s06",
+       "text": "Ein Gitter mit Küchenpapier neben den Herd stellen.",
+       "waehrend": "kartoffeln/s03"
+      }
+     ]
+    },
+    {
+     "id": "anrichten",
+     "name": "Backen und Anrichten",
+     "braucht": [
+      "kartoffeln",
+      "vorbereiten"
+     ],
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s04",
+       "text": "Butterschmalz in der Pfanne auf **Stufe 6** schmelzen, **1 cm** hoch, und auf **170 °C** erhitzen, ca. **8 Minuten**. Die Pfanne darf höchstens halb voll sein.",
+       "timer": 8,
+       "frei": true
+      },
+      {
+       "id": "s01",
+       "text": "Butter im Kartoffeltopf auf **Stufe 4** aufschäumen.",
+       "waehrend": "anrichten/s04"
+      },
+      {
+       "id": "s02",
+       "text": "Kartoffeln **2 Minuten** darin schwenken, bis sie heiß und glänzend sind.",
+       "timer": 2,
+       "frei": false,
+       "waehrend": "anrichten/s04"
+      },
+      {
+       "id": "s03",
+       "text": "Petersilie unterheben, salzen und zugedeckt auf **Stufe 2** warm halten.",
+       "waehrend": "anrichten/s04"
+      },
+      {
+       "id": "s05",
+       "text": "Schnitzel nacheinander: je eines beidseitig leicht salzen, in Mehl wenden, abklopfen, durch das Ei ziehen und in den Bröseln wenden."
+      },
+      {
+       "id": "s10",
+       "text": "Das Schnitzel sofort vom Körper weg ins Fett gleiten lassen und **1,5–2 Minuten** unter Rütteln goldbraun backen.",
+       "timer": 1.5,
+       "frei": false
+      },
+      {
+       "id": "s11",
+       "text": "Wenden und weitere **1,5–2 Minuten** unter Rütteln backen, dann auf Küchenpapier legen.",
+       "timer": 1.5,
+       "frei": false
+      },
+      {
+       "id": "s13",
+       "text": "Wieder **170 °C** abwarten, dann das zweite Schnitzel genauso salzen und panieren."
+      },
+      {
+       "id": "s14",
+       "text": "Das zweite Schnitzel vom Körper weg ins Fett gleiten lassen und **1,5–2 Minuten** unter Rütteln goldbraun backen.",
+       "timer": 1.5,
+       "frei": false
+      },
+      {
+       "id": "s16",
+       "text": "Wenden und weitere **1,5–2 Minuten** unter Rütteln backen, dann auf Küchenpapier legen.",
+       "timer": 1.5,
+       "frei": false
+      },
+      {
+       "id": "s15",
+       "text": "Mit Zitronenspalten und Kartoffeln sofort auf warmen Tellern servieren."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rote-bete-salzkruste",
+   "titel": "Rote Bete aus der Salzkruste, Meerrettich-Espuma, Apfel, Dill",
+   "portionen": 2,
+   "bausteine": [
+    {
+     "id": "salzbete",
+     "name": "Bete in Salzkruste",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Ofen auf **180 °C** Ober-/Unterhitze vorheizen.",
+       "timer": 15,
+       "frei": true
+      },
+      {
+       "id": "s02",
+       "text": "Rote Bete waschen und trocknen, nicht schälen.",
+       "waehrend": "salzbete/s01"
+      },
+      {
+       "id": "s03",
+       "text": "**800 g** Meersalz mit **2 Eiweiß** mischen und die Knollen in der Auflaufform vollständig darin einpacken.",
+       "waehrend": "salzbete/s01"
+      },
+      {
+       "id": "s04",
+       "text": "**75 Minuten** backen.",
+       "timer": 75,
+       "frei": true
+      },
+      {
+       "id": "s05",
+       "text": "Kruste aufklopfen und die Bete **10 Minuten** abkühlen lassen.",
+       "timer": 10,
+       "frei": true
+      },
+      {
+       "id": "s06",
+       "text": "Salz abbürsten, Bete schälen und in dicke Segmente schneiden."
+      }
+     ]
+    },
+    {
+     "id": "espuma",
+     "name": "Meerrettich-Espuma",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "**15 g** Meerrettich fein reiben.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s02",
+       "text": "Sahne und Milch auf **Stufe 3** auf ca. **60 °C** erwärmen, vom Herd nehmen und den Meerrettich einrühren.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s03",
+       "text": "Zugedeckt **20 Minuten** ziehen lassen.",
+       "timer": 20,
+       "frei": true,
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s04",
+       "text": "Danach durch ein feines Sieb geben, gut ausdrücken und ca. **30 Minuten** kalt stellen.",
+       "timer": 30,
+       "frei": true,
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s05",
+       "text": "Die kalte Meerrettichsahne mit Frischkäse, Crème fraîche, Zitronensaft und **1 g** Salz glatt rühren."
+      },
+      {
+       "id": "s06",
+       "text": "Durch ein feines Sieb in den Siphon füllen, eine Sahnekapsel aufschrauben und kräftig schütteln."
+      },
+      {
+       "id": "s07",
+       "text": "Den Siphon liegend **2 Stunden** kalt stellen.",
+       "timer": 120,
+       "frei": true
+      }
+     ]
+    },
+    {
+     "id": "eingelegt",
+     "name": "Eingelegte Bete",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Gelbe Bete schälen, hauchdünn schneiden und rund ausstechen.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s02",
+       "text": "Apfelessig, **60 ml** Wasser, Zucker und **2 g** Salz auf **Stufe 6** aufkochen und heiß darübergießen.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s03",
+       "text": "**60 Minuten** ziehen lassen.",
+       "timer": 60,
+       "frei": true,
+       "waehrend": "salzbete/s04"
+      }
+     ]
+    },
+    {
+     "id": "dilloel",
+     "name": "Dillöl",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s05",
+       "text": "Topf mit Wasser auf **Stufe 9** aufkochen, Schüssel mit Eiswasser richten.",
+       "timer": 5,
+       "frei": true,
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s01",
+       "text": "Ein paar schöne Dillspitzen beiseitelegen.",
+       "waehrend": "dilloel/s05"
+      },
+      {
+       "id": "s02",
+       "text": "Den restlichen Dill **10 Sekunden** blanchieren, in Eiswasser abschrecken und sehr gut ausdrücken.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s03",
+       "text": "Mit dem Öl **2 Minuten** im Hochleistungsmixer mixen.",
+       "timer": 2,
+       "frei": false,
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s04",
+       "text": "**30 Minuten** durch das Passiertuch ablaufen lassen, nicht drücken.",
+       "timer": 30,
+       "frei": true,
+       "waehrend": "salzbete/s04"
+      }
+     ]
+    },
+    {
+     "id": "lack",
+     "name": "Lack",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Rote-Bete-Saft und Balsamico auf **Stufe 6** in ca. **15 Minuten** auf ca. **40 ml** sirupartig einkochen.",
+       "timer": 15,
+       "frei": false,
+       "waehrend": "salzbete/s04"
+      }
+     ]
+    },
+    {
+     "id": "crunch",
+     "name": "Pumpernickel-Crunch",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Pumpernickel im Food Processor grob zerkleinern.",
+       "waehrend": "salzbete/s04"
+      },
+      {
+       "id": "s02",
+       "text": "In der Butter **8 Minuten** auf **Stufe 5** knusprig rösten und auf Küchenpapier auskühlen lassen.",
+       "timer": 8,
+       "frei": false,
+       "waehrend": "salzbete/s04"
+      }
+     ]
+    },
+    {
+     "id": "anrichten",
+     "name": "Glasieren und Anrichten",
+     "braucht": [
+      "salzbete",
+      "espuma",
+      "eingelegt",
+      "dilloel",
+      "lack",
+      "crunch"
+     ],
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s02",
+       "text": "Den Apfel fein würfeln."
+      },
+      {
+       "id": "s01",
+       "text": "Bete in einer breiten Pfanne im Lack **4 Minuten** auf **Stufe 3** glasieren, bis sie lauwarm ist.",
+       "timer": 4,
+       "frei": false
+      },
+      {
+       "id": "s03",
+       "text": "Crunch als Bogen auf eine Tellerseite streuen und **4–5** Bete-Segmente pro Teller daraufsetzen."
+      },
+      {
+       "id": "s04",
+       "text": "Eingelegte Scheiben und Apfel dazwischen verteilen."
+      },
+      {
+       "id": "s07",
+       "text": "Siphon kopfüber **3–5-mal** kräftig schütteln und eine Probe ins Glas spritzen."
+      },
+      {
+       "id": "s05",
+       "text": "Espuma mit **1 cm** Abstand innen neben den Bogen setzen und einige Tropfen Dillöl dazugeben."
+      },
+      {
+       "id": "s06",
+       "text": "Dillspitzen auflegen und **5 g** Meerrettich frisch darüberreiben."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eigelb-raviolo",
+   "titel": "Eigelb-Raviolo mit Steinpilzbutter, Sellerie, Kräuterseitling, Pilz-Portwein-Jus",
+   "portionen": 2,
+   "bausteine": [
+    {
+     "id": "jus",
+     "name": "Pilz-Portwein-Jus",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Champignons, Zwiebeln, Karotten und **100 g** Knollensellerie klein schneiden."
+      },
+      {
+       "id": "s02",
+       "text": "Mit **30 ml** Öl im Bräter auf **Stufe 8** in zwei Portionen **30 Minuten** kräftig dunkelbraun rösten.",
+       "timer": 30,
+       "frei": false
+      },
+      {
+       "id": "s03",
+       "text": "Tomatenmark zugeben und **2 Minuten** mitrösten.",
+       "timer": 2,
+       "frei": false
+      },
+      {
+       "id": "s04",
+       "text": "In zwei Portionen mit Port und Rotwein ablöschen, Bratensatz lösen, je fast ganz einkochen (ca. **10 Minuten**).",
+       "timer": 10,
+       "frei": false
+      },
+      {
+       "id": "s05",
+       "text": "Alles in den Schnellkochtopf umfüllen."
+      },
+      {
+       "id": "s06",
+       "text": "**20 g** getrocknete Steinpilze, Sojasauce, **2 Zweige** Thymian, Lorbeerblatt und **1,2 l** kaltes Wasser zugeben."
+      },
+      {
+       "id": "s07",
+       "text": "Den Topf höchstens bis zur **Zwei-Drittel-Markierung** füllen."
+      },
+      {
+       "id": "s08",
+       "text": "Auf **Ring 2** bringen und **35 Minuten** auf **Stufe 5** halten.",
+       "timer": 35,
+       "frei": true
+      },
+      {
+       "id": "s09",
+       "text": "Danach den Druck ca. **15 Minuten** natürlich abbauen lassen.",
+       "timer": 15,
+       "frei": true
+      },
+      {
+       "id": "s10",
+       "text": "Fond durch Sieb und Passiertuch geben und das Gemüse gut ausdrücken."
+      },
+      {
+       "id": "s11",
+       "text": "Auf **Stufe 7** in ca. **30 Minuten** auf ca. **120 ml** einkochen. Erst danach salzen.",
+       "timer": 30,
+       "frei": false
+      }
+     ]
+    },
+    {
+     "id": "nudelteig",
+     "name": "Nudelteig",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Mehl mit **50 g** Vollei und **18 g** Eigelb etwa **8 Minuten** glatt und fest kneten.",
+       "timer": 8,
+       "frei": false,
+       "waehrend": "jus/s08"
+      },
+      {
+       "id": "s02",
+       "text": "In Folie **60 Minuten** bei Zimmertemperatur ruhen lassen, über Nacht im Kühlschrank.",
+       "timer": 60,
+       "frei": true,
+       "waehrend": "jus/s08"
+      }
+     ]
+    },
+    {
+     "id": "fuellung",
+     "name": "Füllung",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Ricotta ca. **20 Minuten** im Passiertuch abtropfen lassen.",
+       "timer": 20,
+       "frei": true,
+       "waehrend": "jus/s08"
+      },
+      {
+       "id": "s02",
+       "text": "Mit Parmigiano Reggiano, Schnittlauch, dem Zitronenabrieb und wenig Muskat verrühren.",
+       "waehrend": "jus/s08"
+      },
+      {
+       "id": "s03",
+       "text": "Erst probieren, dann höchstens **0,5 g** Salz zugeben, der Parmesan würzt schon kräftig.",
+       "waehrend": "jus/s08"
+      },
+      {
+       "id": "s04",
+       "text": "In den Spritzbeutel füllen.",
+       "waehrend": "jus/s08"
+      }
+     ]
+    },
+    {
+     "id": "pueree",
+     "name": "Selleriepüree",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "**50 g** Butter auf **Stufe 5** bräunen, bis sie nussig duftet, und sofort umfüllen."
+      },
+      {
+       "id": "s02",
+       "text": "**350 g** Knollensellerie schälen und würfeln."
+      },
+      {
+       "id": "s03",
+       "text": "In Sahne, Milch und **3 g** Salz **25 Minuten** auf **Stufe 3** weich garen.",
+       "timer": 25,
+       "frei": true
+      },
+      {
+       "id": "s04",
+       "text": "Abgießen und die Flüssigkeit auffangen."
+      },
+      {
+       "id": "s05",
+       "text": "Mit der braunen Butter im Hochleistungsmixer sehr fein mixen."
+      },
+      {
+       "id": "s06",
+       "text": "So viel Garflüssigkeit zugeben, dass das Püree cremig fließt."
+      }
+     ]
+    },
+    {
+     "id": "sellerie",
+     "name": "Marinierter Sellerie",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "**50 g** Knollensellerie in sehr feine Streifen schneiden."
+      },
+      {
+       "id": "s02",
+       "text": "Mit **1 TL** Zitronensaft und **1 Prise** Salz mischen und **20 Minuten** ziehen lassen.",
+       "timer": 20,
+       "frei": true
+      }
+     ]
+    },
+    {
+     "id": "pilze",
+     "name": "Kräuterseitlinge",
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "Kräuterseitlinge putzen, in **3 cm** dicke Stücke schneiden und die Schnittflächen kreuzweise einritzen."
+      }
+     ]
+    },
+    {
+     "id": "raviolo",
+     "name": "Ravioli und Anrichten",
+     "braucht": [
+      "jus",
+      "nudelteig",
+      "fuellung",
+      "pueree",
+      "sellerie",
+      "pilze"
+     ],
+     "zutaten": [],
+     "schritte": [
+      {
+       "id": "s01",
+       "text": "**4 g** getrocknete Steinpilze in der Gewürzmühle sehr fein mahlen und sieben."
+      },
+      {
+       "id": "s02",
+       "text": "Teig ca. **1 mm** dünn ausrollen und je Portion **2** Quadrate à **13 cm** schneiden, abdecken."
+      },
+      {
+       "id": "s03",
+       "text": "Auf jedes zweite Quadrat einen Ring Füllung spritzen, innen ca. **4 cm** frei."
+      },
+      {
+       "id": "s04",
+       "text": "Je **1** sehr frisches Eigelb hineingleiten lassen."
+      },
+      {
+       "id": "s05",
+       "text": "Rand befeuchten, Deckel auflegen, Luft vorsichtig herausdrücken und rund ausstechen (**10–11 cm**)."
+      },
+      {
+       "id": "s06",
+       "text": "Auf bemehltem Tuch kalt stellen, höchstens **2 Stunden**, sonst weicht der Teig durch."
+      },
+      {
+       "id": "s11",
+       "text": "Im größten Topf reichlich Wasser mit **10 g** Salz je Liter auf **Stufe 9** aufkochen.",
+       "timer": 15,
+       "frei": true
+      },
+      {
+       "id": "s19",
+       "text": "Kräuterseitlinge in **15 ml** Öl mit Abstand **4 Minuten** auf **Stufe 7** goldbraun braten, bei Bedarf in zwei Pfannen.",
+       "timer": 4,
+       "frei": false,
+       "waehrend": "raviolo/s11"
+      },
+      {
+       "id": "s22",
+       "text": "Die Pilze wenden und weitere **4 Minuten** goldbraun braten.",
+       "timer": 4,
+       "frei": false,
+       "waehrend": "raviolo/s11"
+      },
+      {
+       "id": "s20",
+       "text": "**25 g** Butter und **2 Zweige** Thymian zugeben, auf **Stufe 5** arrosieren und salzen.",
+       "waehrend": "raviolo/s11"
+      },
+      {
+       "id": "s10",
+       "text": "Püree auf **Stufe 2** erwärmen.",
+       "waehrend": "raviolo/s11"
+      },
+      {
+       "id": "s07",
+       "text": "Jus auf **Stufe 5** aufkochen und mit der Speisestärke, in etwas kaltem Wasser angerührt, leicht binden.",
+       "waehrend": "raviolo/s11"
+      },
+      {
+       "id": "s08",
+       "text": "Vom Herd ziehen und **30 g** kalte Butter in Würfeln einschwenken.",
+       "waehrend": "raviolo/s11"
+      },
+      {
+       "id": "s09",
+       "text": "Mit dem Balsamico tropfenweise abschmecken. Nicht mehr kochen.",
+       "waehrend": "raviolo/s11"
+      },
+      {
+       "id": "s21",
+       "text": "Das Wasser auf **Stufe 3–4** stellen, es soll nur sieden."
+      },
+      {
+       "id": "s13",
+       "text": "**20 g** Butter in einer breiten Pfanne auf **Stufe 4** aufschäumen."
+      },
+      {
+       "id": "s14",
+       "text": "Das Steinpilzpulver **30 Sekunden** darin ziehen lassen, dann die Pfanne vom Herd ziehen.",
+       "timer": 0.5,
+       "frei": false
+      },
+      {
+       "id": "s12",
+       "text": "Ravioli mit dem Schaumlöffel nacheinander einlegen und **2 Minuten 45 Sekunden** garen. Der Kern bleibt flüssig.",
+       "timer": 2.75,
+       "frei": false
+      },
+      {
+       "id": "s15",
+       "text": "Die Ravioli abtropfen lassen, mit **2 EL** Nudelwasser in die Pfanne geben und mit den **20 g** aufgeschäumter Butter überglänzen."
+      },
+      {
+       "id": "s16",
+       "text": "Püree als Spiegel in die vorgewärmten tiefen Teller geben."
+      },
+      {
+       "id": "s17",
+       "text": "Je einen Raviolo mit dem Schaumlöffel mittig daraufsetzen und die Pilze anlegen."
+      },
+      {
+       "id": "s18",
+       "text": "Den marinierten Sellerie als kleines Nest auf die Pilze setzen und die Jus rund um das Püree gießen."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "schrittnummern": {
+  "gans-mit-rosa-brust-confierten": [
+   "poekeln/s01",
+   "poekeln/s02",
+   "poekeln/s03",
+   "poekeln/s04",
+   "poekeln/s05",
+   "poekeln/s06",
+   "poekeln/s07",
+   "poekeln/s08",
+   "poekeln/s09",
+   "poekeln/s10",
+   "poekeln/s11",
+   "jus/s01",
+   "jus/s02",
+   "jus/s03",
+   "jus/s04",
+   "jus/s05",
+   "jus/s06",
+   "jus/s07",
+   "jus/s08",
+   "jus/s09",
+   "keulen/s01",
+   "keulen/s02",
+   "keulen/s03",
+   "keulen/s04",
+   "anrichten/s01",
+   "anrichten/s02",
+   "anrichten/s03",
+   "anrichten/s04",
+   "anrichten/s05",
+   "anrichten/s06",
+   "anrichten/s07",
+   "anrichten/s08",
+   "anrichten/s09",
+   "anrichten/s10"
+  ],
+  "wiener-schnitzel-mit-petersilienkartoffeln-sterne": [
+   "kartoffeln/s01",
+   "kartoffeln/s02",
+   "kartoffeln/s03",
+   "kartoffeln/s04",
+   "kartoffeln/s05",
+   "vorbereiten/s01",
+   "vorbereiten/s02",
+   "vorbereiten/s03",
+   "vorbereiten/s04",
+   "vorbereiten/s05",
+   "vorbereiten/s06",
+   "anrichten/s01",
+   "anrichten/s02",
+   "anrichten/s03",
+   "anrichten/s04",
+   "anrichten/s05",
+   "anrichten/s06",
+   "anrichten/s07",
+   "anrichten/s08",
+   "anrichten/s09",
+   "anrichten/s10",
+   "anrichten/s11",
+   "anrichten/s12",
+   "anrichten/s13",
+   "anrichten/s14",
+   "anrichten/s15"
+  ],
+  "rote-bete-salzkruste": [
+   "salzbete/s01",
+   "salzbete/s02",
+   "salzbete/s03",
+   "salzbete/s04",
+   "salzbete/s05",
+   "salzbete/s06",
+   "espuma/s01",
+   "espuma/s02",
+   "espuma/s03",
+   "espuma/s04",
+   "espuma/s05",
+   "espuma/s06",
+   "espuma/s07",
+   "eingelegt/s01",
+   "eingelegt/s02",
+   "eingelegt/s03",
+   "dilloel/s01",
+   "dilloel/s02",
+   "dilloel/s03",
+   "dilloel/s04",
+   "lack/s01",
+   "crunch/s01",
+   "crunch/s02",
+   "anrichten/s01",
+   "anrichten/s02",
+   "anrichten/s03",
+   "anrichten/s04",
+   "anrichten/s05",
+   "anrichten/s06"
+  ],
+  "eigelb-raviolo": [
+   "jus/s01",
+   "jus/s02",
+   "jus/s03",
+   "jus/s04",
+   "jus/s05",
+   "jus/s06",
+   "jus/s07",
+   "jus/s08",
+   "jus/s09",
+   "jus/s10",
+   "jus/s11",
+   "nudelteig/s01",
+   "nudelteig/s02",
+   "fuellung/s01",
+   "fuellung/s02",
+   "fuellung/s03",
+   "fuellung/s04",
+   "pueree/s01",
+   "pueree/s02",
+   "pueree/s03",
+   "pueree/s04",
+   "pueree/s05",
+   "pueree/s06",
+   "sellerie/s01",
+   "sellerie/s02",
+   "pilze/s01",
+   "pilze/s02",
+   "pilze/s03",
+   "raviolo/s01",
+   "raviolo/s02",
+   "raviolo/s03",
+   "raviolo/s04",
+   "raviolo/s05",
+   "raviolo/s06",
+   "raviolo/s07",
+   "raviolo/s08",
+   "raviolo/s09",
+   "raviolo/s10",
+   "raviolo/s11",
+   "raviolo/s12",
+   "raviolo/s13",
+   "raviolo/s14",
+   "raviolo/s15",
+   "raviolo/s16",
+   "raviolo/s17",
+   "raviolo/s18"
+  ]
+ }
+}

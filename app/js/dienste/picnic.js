@@ -16,5 +16,7 @@ export const picnic = {
   art: 'direkt', // übergibt die angehakten Zeilen sofort
   haupt: true,
   uebergeben: ({ rezepte, zeilen }) => teilen(picnicText(rezepte, zeilen),
-    { kopiert: 'Liste kopiert. Jetzt Claude geben.', frage: 'Liste zum Kopieren:' })
+    {
+      kopiert: 'Liste kopiert. In Claude einfügen – Claude füllt den Picnic-Warenkorb.', dauer: 10000, frage: 'Liste zum Kopieren:'
+    })
 };

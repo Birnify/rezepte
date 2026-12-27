@@ -2,7 +2,7 @@
 // Schritt („rezept/teil/schritt") und nennt den Kochvorgang, aus dem er stammt. Ist der beendet, ist der Timer übrig: Er
 // läuft für sich weiter und zählt für kein anderes Kochen, auch wenn sein Teil neu begonnen wird.
 // `still`: Es wird nicht mehr geläutet („Ton aus", oder die Karte des Teils ist erschienen).
-import { kurz } from '../helfer.js';
+import { kurz, anzahl } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { rezept, baustein } from './rezepte.js';
 import { ausKey, schrittKey } from './vorgang.js';
@@ -52,6 +52,16 @@ export function beendeTimer(id) {
 export const gehoertZu = (t, vorgang) => vorgang != null && t.vorgang === vorgang;
 const vomTeil = (t, r, b) => { const { rid, bid } = ausKey(t.id); return rid === r.id && bid === b.id; };
 export const timerDesTeils = (r, b, vorgang) => z.timer.filter((t) => gehoertZu(t, vorgang) && vomTeil(t, r, b));
+
+/** Der Name einer Kapsel zum Vorlesen, auf Minuten genau: „Jus, noch 12 Minuten". */
+export function kapselName(t, jetzt = Date.now()) {
+  const { name } = timerTeil(t);
+  const min = Math.ceil((t.ende - jetzt) / 60000);
+  if (min <= 0) return `${name}, abgelaufen`;
+  const h = Math.floor(min / 60);
+  const worte = [h ? anzahl(h, 'Stunde', 'Stunden') : '', min % 60 ? anzahl(min % 60, 'Minute', 'Minuten') : ''];
+  return `${name}, noch ${worte.filter(Boolean).join(' ')}`;
+}
 
 /** „Ton aus": Der Timer bleibt stehen, läutet aber nicht mehr. */
 export function stelleStill(id) {

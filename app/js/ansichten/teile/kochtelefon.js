@@ -9,7 +9,7 @@ import {
 } from './kochteile.js';
 
 const titel = ({ karte, zaehler }) => `<div class="titelzeile">${karte ? punkt(karte.b, 56) : `<span class="pausenpunkt">${uhr}</span>`}`
-  + `<div class="spalte"><b class="kochname" id="kochname">${karte ? esc(karte.b.name) : 'Pause'}</b><span id="kochzahl">${zaehler}</span></div></div>`;
+  + `<div class="spalte"><h1 class="kochname" id="kochname">${karte ? esc(karte.b.name) : 'Pause'}</h1><span id="kochzahl">${zaehler}</span></div></div>`;
 
 function restZeile(rest) {
   const { noch, fertig } = restAngabe(rest);
@@ -20,7 +20,7 @@ function restZeile(rest) {
 const rueckZeile = (rid, merke) => (merke
   ? `<button type="button" class="rueckzeile" data-aktion="zurStelle">${rueckText(rid, merke)}</button>` : '');
 
-const mengenZeilen = (zutaten) => zutaten.map((x) => `<p><b>${esc(x.text)}</b><span>${esc(x.name)}</span></p>`).join('');
+const mengenZeilen = (zutaten) => zutaten.map((x) => `<p>${x.text ? `<b>${esc(x.text)}</b>` : ''}<span>${esc(x.name)}</span></p>`).join('');
 
 /** Die Zutaten des Schritts mit Mengen; wird es eng, klappt `passeSchriftAn` sie zu einer Zeile ein (Klasse `zu`). */
 function satzZutaten({ zutaten }) {
@@ -66,8 +66,8 @@ function kapselZeile(kapseln) {
   if (!kapseln.length) return '';
   const [t] = kapseln;
   const mehr = kapseln.length > 1
-    ? `<button type="button" class="kapsel mehr" data-aktion="timerBlatt" aria-label="Alle Timer">+${kapseln.length - 1}</button>` : '';
-  return `<div class="kochkapseln"><button type="button" class="kapsel" data-aktion="timerSprung" data-key="${esc(t.id)}" aria-label="${esc(t.name)}: Timer läuft, zum Schritt springen">
+    ? `<button type="button" class="kapsel mehr" data-aktion="timerBlatt" aria-label="${anzahl(kapseln.length - 1, 'weiterer Timer', 'weitere Timer')}">+${kapseln.length - 1}</button>` : '';
+  return `<div class="kochkapseln"><button type="button" class="kapsel" data-aktion="timerSprung" data-key="${esc(t.id)}" data-name="${esc(t.id)}">
       ${punkt(t.b, 36, 'weiss')}<span class="kapsel-name">${esc(t.name)}</span>${zeit(t, 'kapsel-zeit')}</button>${mehr}</div>`;
 }
 

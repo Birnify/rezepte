@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import './umgebung.mjs';
 
 const { z } = await import('../js/modell/stand.js');
-const { sollWechseln, sollPruefen, kochLage } = await import('../js/modell/fassung.js');
+const { sollWechseln, sollPruefen, kochLage, beiUnbekanntemRezept } = await import('../js/modell/fassung.js');
 const MIN = 60000;
 const ruhig = { imKochablauf: false, kochvorgang: false, timer: false };
 const vorn = { ...ruhig, verdeckt: 31 * MIN, reiter: true, blatt: false };
@@ -46,4 +46,11 @@ test('kochLage liest den Stand ohne Rezeptdaten', () => {
 test('gefragt wird beim Zurückkehren höchstens stündlich', () => {
   assert.equal(sollPruefen(0, 59 * MIN), false);
   assert.equal(sollPruefen(0, 60 * MIN), true);
+});
+
+test('unbekanntes Rezept: erst eine neue Fassung, dann die Meldung', () => {
+  assert.equal(beiUnbekanntemRezept({ neue: 'keine', darf: true }), 'fehlt');
+  assert.equal(beiUnbekanntemRezept({ neue: 'bereit', darf: true }), 'wechseln');
+  assert.equal(beiUnbekanntemRezept({ neue: 'bereit', darf: false }), 'spaeter', 'beim Kochen oder mit Timer wechselt nichts');
+  assert.equal(beiUnbekanntemRezept({ neue: 'unterwegs', darf: true }), 'spaeter');
 });

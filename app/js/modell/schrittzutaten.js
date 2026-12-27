@@ -156,14 +156,45 @@ function mengenStellen(text, zutaten) {
   return { woerter, stellen };
 }
 
-/** Von mehreren gleichnamigen Zutaten: Beiwort („kalte"), sonst gleiche Menge, sonst gleiche Einheit, sonst die erste. */
+const eigenschaften = (z) => z.name.split(',').slice(1);
+/** Die Kandidaten, zu denen ein Beiwort passt („kalte" zu „Butter, kalt"); passt keines, alle. */
+function nachBeiwort(kandidaten, beiwoerter) {
+  const mit = kandidaten.filter((z) => eigenschaften(z).some((q) => beiwoerter.some((w) => w.startsWith(norm(q.trim())))));
+  return mit.length ? mit : kandidaten;
+}
+const gleicheEinheit = (stelle) => (z) => (z.einheit || '') === stelle.einheit;
+const gleicheMenge = (stelle) => (z) => z.menge === stelle.zahlen[0] && gleicheEinheit(stelle)(z);
+
+/** Fürs Umrechnen im Satz: Beiwort, sonst gleiche Menge, sonst gleiche Einheit, sonst die erste. */
 function waehle(kandidaten, beiwoerter, stelle) {
-  const mitBeiwort = kandidaten.filter((z) => z.name.split(',').slice(1)
-    .some((q) => beiwoerter.some((w) => w.startsWith(norm(q.trim())))));
-  const rest = mitBeiwort.length ? mitBeiwort : kandidaten;
-  return rest.find((z) => stelle && z.menge === stelle.zahlen[0] && (z.einheit || '') === stelle.einheit)
-    || rest.find((z) => stelle && (z.einheit || '') === stelle.einheit)
-    || rest[0];
+  const rest = nachBeiwort(kandidaten, beiwoerter);
+  return rest.find(gleicheMenge(stelle)) || rest.find(gleicheEinheit(stelle)) || rest[0];
+}
+
+/**
+ * Für die Karte: die eine gemeinte von mehreren gleichnamigen Zutaten, sonst null. Es entscheiden das Beiwort, dann die
+ * Menge im Satz (`stelle` gehört zum Wort, `lose` steht woanders im Satz), dann, was frühere Schritte übrig lassen.
+ */
+function bestimme(kandidaten, beiwoerter, stelle, lose, verbraucht) {
+  let rest = nachBeiwort(kandidaten, beiwoerter);
+  const enger = (passt) => { const x = rest.filter(passt); if (x.length) rest = x; return x.length > 0; };
+  const genau = stelle ? enger(gleicheMenge(stelle)) || (enger(gleicheEinheit(stelle)), false)
+    : enger((z) => lose.some((s) => gleicheMenge(s)(z)));
+  if (rest.length === 1) return rest[0];
+  rest = rest.filter((z) => !verbraucht(z));
+  // Gleich große Mengen: Ohne Beiwort im Satz ist die schlichte gemeint („Butter", nicht „Butter, kalt").
+  if (genau && rest.length > 1) enger((z) => !eigenschaften(z).length);
+  return rest.length === 1 ? rest[0] : null;
+}
+
+const grundname = (z) => z.name.split(',')[0].trim();
+/**
+ * Bleibt die Wahl zwischen Einträgen desselben Namens offen („Butter" und „Butter zum Fetten"), steht der gemeinsame Name
+ * ohne Menge da; sind es verschiedene Zutaten, null: lieber nichts zeigen als das Falsche.
+ */
+function gemeinsame(kandidaten) {
+  const name = grundname(kandidaten[0]);
+  return kandidaten.every((z) => grundname(z) === name) ? { name, offen: true } : null;
 }
 
 /** Einzahl oder Mehrzahl eines Zähl- oder Hauptworts passend zur Zahl. */
@@ -208,47 +239,90 @@ function teilmenge(woerter, i, laenge) {
   return null;
 }
 
+const GRUND = { kg: ['g', 1000], l: ['ml', 1000] };
+const inGrund = (menge, einheit) => { const [e, f] = GRUND[einheit] || [einheit || '', 1]; return { menge: menge * f, einheit: e }; };
+
 /**
- * Die Zutaten des Bausteins, die der Satz nennt, in Satzreihenfolge: [{ name, menge, einheit, text }].
- * `schritt` ist ein Schritt ({ text }) oder sein Text. Bei Teilmengen und Bereichen ist `menge` null.
+ * Hat ein Schritt vor Schritt `stelle` die Zutat schon ganz genommen? Es zählen nur die fetten Mengen und „den Rest"; eine
+ * Zutat ohne Menge (Salz zum Abschmecken) ist nie verbraucht.
  */
-export function zutatenImSchritt(schritt, baustein, faktor = 1) {
-  const text = (typeof schritt === 'string' ? schritt : schritt?.text) || '';
-  const zutaten = baustein?.zutaten || [];
+function istVerbraucht(z, stelle, fundeVon) {
+  if (z.menge == null) return false;
+  const ganz = inGrund(z.menge, z.einheit);
+  let genommen = 0;
+  for (let i = 0; i < stelle; i++) {
+    const e = fundeVon(i).get(z);
+    if (!e) continue;
+    if (e.text === 'Rest') return true;
+    const teil = e.fett && !e.je && e.menge != null ? inGrund(e.menge, e.einheit) : null;
+    if (teil?.einheit === ganz.einheit) genommen += teil.menge;
+  }
+  return genommen >= ganz.menge - 1e-9;
+}
+
+/** Zutat (oder ein gemeinsamer Name, siehe `gemeinsame`) → { menge, einheit, text, fett, je? } in Satzreihenfolge. `verbraucht(zutat)` sagt, was frühere Schritte genommen haben. */
+function findeZutaten(text, zutaten, faktor, verbraucht) {
   const { woerter, stellen } = mengenStellen(text, zutaten);
+  const lose = stellen.filter((s) => !s.zutat && !s.nie);
   const funde = new Map();
+  const offene = new Map(); // Name → derselbe Schlüssel, wenn der Satz ihn zweimal nennt
   for (let i = 0; i < woerter.length; i++) {
     const n = nennung(woerter, i, zutaten);
     if (!n) continue;
     const stelle = stellen.find((s) => s.wort === i && s.zutat);
-    const beiwoerter = woerter.slice(Math.max(0, i - 2), i).map((x) => norm(x.w));
-    const z = stelle?.zutat || waehle(n.zutaten, beiwoerter);
+    const davor = stelle ? woerter.filter((x) => x.pos > stelle.von && x.pos < woerter[i].pos) : woerter.slice(Math.max(0, i - 2), i);
+    let z = n.zutaten.length === 1 ? n.zutaten[0] : bestimme(n.zutaten, davor.map((x) => norm(x.w)), stelle, lose, verbraucht);
+    const ab = i;
+    i += n.laenge - 1;
+    if (!z) {
+      z = gemeinsame(n.zutaten);
+      if (!z) continue;
+      if (!offene.has(z.name)) offene.set(z.name, z);
+      z = offene.get(z.name);
+    }
     let eintrag;
     if (stelle) {
-      const zahlen = stelle.je ? stelle.zahlen : umgerechnet(stelle, faktor);
+      const zahlen = stelle.je ? stelle.zahlen : umgerechnet(z.offen ? stelle : { ...stelle, zutat: z }, faktor);
       // „die Hälfte der **3 g** Salz": die fette Zahl ist das Ganze, genommen wird nur der Teil.
       const anteil = /(Hälfte|Drittel)\s+(der|des|von)\s*$/.exec(text.slice(0, stelle.von));
       let t = menge(zahlen, stelle.einheit);
       if (stelle.je === 'davor') t = `je ${t}`;
       if (stelle.je === 'dahinter') t = `${t} ${stelle.jeText}`;
-      eintrag = { menge: zahlen.length === 1 ? zahlen[0] : null, einheit: stelle.einheit, text: t, fett: true };
+      eintrag = { menge: zahlen.length === 1 ? zahlen[0] : null, einheit: stelle.einheit, text: t, fett: true, je: !!stelle.je };
       if (anteil) Object.assign(eintrag, { menge: null, text: anteil[1] === 'Hälfte' ? 'die Hälfte' : 'ein Drittel' });
     } else {
-      const teil = teilmenge(woerter, i, n.laenge);
-      // Zwei gleichnamige Zutaten, und der Satz sagt nicht, welche: keine Menge raten.
-      const unklar = n.zutaten.length > 1 && !n.zutaten.some((x) => x.name.split(',').slice(1)
-        .some((q) => beiwoerter.some((w) => w.startsWith(norm(q.trim())))));
-      const m = teil === null && !unklar ? zutatMenge(z, faktor) : null;
-      eintrag = {
-        menge: m, einheit: z.einheit || '', fett: false,
-        text: teil ?? (unklar ? '' : m === null ? z.einheit || '' : menge([m], z.einheit)),
-      };
+      const teil = teilmenge(woerter, ab, n.laenge);
+      const m = teil === null && !z.offen ? zutatMenge(z, faktor) : null;
+      eintrag = { menge: m, einheit: z.einheit || '', fett: false, text: teil ?? (m === null ? z.einheit || '' : menge([m], z.einheit)) };
     }
     const alt = funde.get(z);
     // Eine im Satz genannte Menge geht vor, die Stelle im Satz bleibt die der ersten Nennung.
     if (!alt || (!alt.fett && eintrag.fett)) funde.set(z, eintrag);
-    i += n.laenge - 1;
   }
+  // Nennt derselbe Satz die Zutat auch eindeutig, meint der offene Name dieselbe.
+  for (const [name, z] of offene) {
+    if (!funde.get(z).fett && [...funde.keys()].some((x) => !x.offen && grundname(x) === name)) funde.delete(z);
+  }
+  return funde;
+}
+
+/**
+ * Die Zutaten des Bausteins, die der Satz nennt, in Satzreihenfolge: [{ name, menge, einheit, text }].
+ * `schritt` ist ein Schritt des Bausteins oder sein Text; nur beim Schritt zählt mit, was frühere verbraucht haben. Bei
+ * Teilmengen und Bereichen ist `menge` null. Passt ein Wort auf mehrere Zutaten und bleibt offen, welche gemeint ist,
+ * steht ihr gemeinsamer Name da; haben sie keinen, fehlt es.
+ */
+export function zutatenImSchritt(schritt, baustein, faktor = 1) {
+  const text = (typeof schritt === 'string' ? schritt : schritt?.text) || '';
+  const zutaten = baustein?.zutaten || [];
+  const schritte = baustein?.schritte || [];
+  const gemerkt = new Map();
+  const fundeVon = (i) => {
+    if (!gemerkt.has(i)) gemerkt.set(i, findeZutaten(schritte[i].text || '', zutaten, 1, (z) => istVerbraucht(z, i, fundeVon)));
+    return gemerkt.get(i);
+  };
+  const stelle = schritt?.id ? schritte.findIndex((s) => s.id === schritt.id) : schritte.indexOf(schritt);
+  const funde = findeZutaten(text, zutaten, faktor, (z) => istVerbraucht(z, stelle, fundeVon));
   return [...funde].map(([z, { menge: m, einheit, text: t }]) => ({ name: z.name, menge: m, einheit, text: t }));
 }
 

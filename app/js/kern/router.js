@@ -11,7 +11,7 @@ let letzter = null; // zuletzt gezeigter Eintrag: { i, hash, bereich }
 let unterwegs = false;
 
 /**
- * routen: Map von erstem Hash-Teil zu (restliche Teile) → [ansicht, werte, statt?] oder null.
+ * routen: Map von erstem Hash-Teil zu (restliche Teile) → [ansicht, werte, statt?, meldung?] oder null.
  * standard: [ansicht, werte] für alles Unbekannte. bereiche: die Reiter, der erste ist die Startseite.
  */
 export function richteRoutenEin(tabelle) {
@@ -23,7 +23,10 @@ export function richteRoutenEin(tabelle) {
 
 export const bereiche = () => reiter;
 
-/** [ansicht, werte, statt?]: `statt` ist die Adresse der gezeigten Seite, wenn die verlangte es nicht (mehr) gibt. */
+/**
+ * [ansicht, werte, statt?, meldung?]: `statt` ist die Adresse der gezeigten Seite, wenn die verlangte es nicht (mehr) gibt,
+ * `meldung` sagt es dem Leser.
+ */
 export function finde(hash) {
   const alle = adressTeile(hash);
   const [erster, ...rest] = alle;

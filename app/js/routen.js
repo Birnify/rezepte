@@ -26,8 +26,14 @@ export const bereiche = [
   { id: 'einkauf', name: 'Einkauf', symbol: 'einkauf', adresse: adresse.einkauf(), zuruecksetzen: einkauf.zuruecksetzen }
 ];
 
+/** Das Rezept gibt es nicht (mehr): die Übersicht sagt es. Beim Start sieht app.js vorher nach einer neuen Fassung. */
+const fehlt = () => [uebersicht, [], adresse.rezepte(), 'Dieses Rezept gibt es nicht mehr.'];
+
 // Zweiter Teil (wahlfrei): die Bausteine, die gekocht werden, als Liste „jus,teig".
-const mitRezept = (ansicht) => ([rid, liste]) => (rezept(rid) ? [ansicht, [rid, liste]] : null);
+const mitRezept = (ansicht) => ([rid, liste]) => {
+  if (rezept(rid)) return [ansicht, [rid, liste]];
+  return rid ? fehlt() : null;
+};
 
 /**
  * Der Vorgang. Gibt es ihn nicht mehr, führt die Adresse zum Bereitstellen seines Gerichts: Sie allein beginnt kein neues
@@ -37,7 +43,8 @@ function kochvorgang([kennung, liste]) {
   if (vorgang(kennung)) return [kochen, [kennung]];
   if (rezept(kennung)) return [kochen, [null, kennung, liste]];
   const rid = gerichtAus(kennung);
-  return rezept(rid) ? [bereit, [rid], adresse.bereit(rid)] : null;
+  if (rezept(rid)) return [bereit, [rid], adresse.bereit(rid)];
+  return rid ? fehlt() : null;
 }
 
 export const tabelle = {
@@ -46,14 +53,15 @@ export const tabelle = {
   routen: new Map([
     ['plan', ([rid]) => {
       if (rezept(rid) && planEintrag(rezept(rid))) return [gericht, [rid]];
+      if (rid && !rezept(rid)) return fehlt();
       return rid ? [plan, [], adresse.plan()] : [plan, []];
     }],
     ['einkauf', ([rid]) => {
       if (rezept(rid)) return [einkauf, [rid]];
-      return rid ? [einkauf, [], adresse.einkauf()] : [einkauf, []];
+      return rid ? fehlt() : [einkauf, []];
     }],
     ['rezept', ([rid, bid]) => {
-      if (!rezept(rid)) return null;
+      if (!rezept(rid)) return rid ? fehlt() : null;
       if (bid && baustein(rezept(rid), bid)) return [bausteinSeite, [rid, bid]];
       return bid ? [rezeptSeite, [rid], adresse.rezept(rid)] : [rezeptSeite, [rid]];
     }],

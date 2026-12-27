@@ -36,7 +36,33 @@ test('gleichnamige Zutaten: das Beiwort oder die Menge entscheidet', () => {
   const b = teil([30, 'g', 'Butter, kalt, gewürfelt'], [20, 'g', 'Butter']);
   assert.deepEqual(zeilen('**30 g** kalte Butter einschwenken.', b), ['30 g|Butter, kalt, gewürfelt']);
   assert.deepEqual(zeilen('**20 g** Butter aufschäumen.', b), ['20 g|Butter']);
-  assert.deepEqual(zeilen('Die Butter schmelzen.', b), ['|Butter, kalt, gewürfelt']);
+  assert.deepEqual(zeilen('Die Butter schmelzen.', b), ['|Butter'], 'offen, welche: der gemeinsame Name ohne Menge');
+});
+
+test('gleichnamige Zutaten, eine ohne Menge: Die Hauptzutat fehlt nie', () => {
+  const b = teil([250, 'g', 'Mehl'], [null, null, 'Mehl, für die Arbeitsfläche'], [2, 'EL', 'Sojasauce, hell'], [1, 'EL', 'Sojasauce, dunkel']);
+  assert.deepEqual(zeilen('Mehl und Hefe vermengen.', b), ['|Mehl']);
+  assert.deepEqual(zeilen('Mit dem übrigen Mehl bestäuben.', b), ['Rest|Mehl']);
+  assert.deepEqual(zeilen('Mehl sieben, Mehl einrühren.', b), ['|Mehl'], 'nur einmal');
+  assert.deepEqual(zeilen('Mit heller und dunkler Sojasauce mischen.', b), ['|Sojasauce']);
+  const zwei = teil([25, 'g', 'Butter'], [30, 'g', 'Butter, kalt']);
+  assert.deepEqual(zeilen('**10 g** Butter schmelzen.', zwei), ['10 g|Butter'], 'die Menge steht im Satz');
+  assert.deepEqual(zeilen('**10 g** Butter schmelzen.', zwei, 2), ['20 g|Butter']);
+  assert.deepEqual(zeilen('**25 g** Butter schmelzen, Butter bräunen.', zwei), ['25 g|Butter'], 'eindeutig geht vor');
+  assert.deepEqual(zeilen('Den Fond angießen.', teil([1, 'l', 'Kalbsfond'], [1, 'l', 'Fischfond'])), [], 'verschiedene Zutaten: nichts raten');
+});
+
+test('gleichnamige Zutaten: was frühere Schritte verbraucht haben, zählt nicht mehr', () => {
+  const b = teil([25, 'g', 'Butter'], [30, 'g', 'Butter, kalt'], [20, 'g', 'Butter'], [5, 'g', 'Salz'], [null, null, 'Salz']);
+  b.schritte = ['**25 g** Butter schmelzen.', '**30 g** kalte Butter einschwenken.', 'Mit der Butter überglänzen.',
+    '**20 g** Butter aufschäumen.', 'Noch einmal Butter zugeben.', '**5 g** Salz lösen.', 'Mit Salz abschmecken.']
+    .map((text, i) => ({ id: `s0${i + 1}`, text }));
+  const karte = (i, faktor = 1) => zutatenImSchritt({ ...b.schritte[i] }, b, faktor).map((x) => `${x.text}|${x.name}`);
+  assert.deepEqual(karte(0), ['25 g|Butter']);
+  assert.deepEqual(karte(1, 2), ['60 g|Butter, kalt'], 'auch umgerechnet');
+  assert.deepEqual(karte(2), ['20 g|Butter'], 'nur die letzte ist noch da');
+  assert.deepEqual(karte(4), ['|Butter'], 'alle verbraucht: nur der Name');
+  assert.deepEqual(karte(6), ['|Salz'], 'ohne Menge ist nie verbraucht');
 });
 
 test('Zeiten, Stufe, Ring, Temperatur, Maße und Portionen bleiben', () => {

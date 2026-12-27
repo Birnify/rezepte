@@ -2,7 +2,7 @@
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../kern/blatt.js';
 import { verlasse } from '../kern/router.js';
 import { adresse } from '../adressen.js';
-import { esc, tagKurz, heute, wochentag, portionenText, kurz } from '../helfer.js';
+import { esc, dauer, tagKurz, heute, wochentag, portionenText, kurz } from '../helfer.js';
 import { rezept, baustein, erledigt, hakeAb, portionen, arbeitVon, haeltText } from '../modell/rezepte.js';
 import { terminFuer, tagVon, setzeTag } from '../modell/plan.js';
 import { teileNachTag } from '../modell/tagesplan.js';
@@ -32,9 +32,9 @@ function bausteinZeile(r, t, b) {
   const tage = b.vorab?.tage || 0;
   return `<div class="zeile gross-zeile">
           <a class="zeile-ziel" href="${esc(adresse.baustein(r.id, b.id))}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>`
-    + `<small>${tage ? haeltText(tage) : 'frisch'} · ${arbeitVon(b)} Min.</small></span></a>
+    + `<small>${tage ? haeltText(tage) : 'frisch'} · ${dauer(arbeitVon(b))}</small></span></a>
           ${t ? tagWahlKnopf(t, b) : ''}
-          ${hakenKnopf({ aktion: 'teilAbhaken', key: b.id, an: erledigt(r, b), label: `${b.name} erledigt` })}</div>`;
+          ${hakenKnopf({ aktion: 'teilAbhaken', key: b.id, an: erledigt(r, b), label: `${b.name} erledigt`, gross: true })}</div>`;
 }
 
 const aktionsreihe = (r) => [

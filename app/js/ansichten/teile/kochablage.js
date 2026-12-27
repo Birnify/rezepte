@@ -52,7 +52,7 @@ function timerBlock(bild) {
   return teile && `<div class="timerblock">${teile}</div>`;
 }
 
-const zutatenZeilen = (zutaten) => zutaten.map((x) => `<div class="schrittzutat"><b>${esc(x.text)}</b><span lang="de">${esc(x.name)}</span></div>`).join('');
+const zutatenZeilen = (zutaten) => zutaten.map((x) => `<div class="schrittzutat">${x.text ? `<b>${esc(x.text)}</b>` : ''}<span lang="de">${esc(x.name)}</span></div>`).join('');
 
 function schrittBlock(r, { b, zutaten }) {
   const n = b.zutaten.length;

@@ -29,7 +29,7 @@
   ],
   "geraete": [
     "Feinwaage",
-    "2 Förmchen",
+    "Förmchen (150–180 ml), je Portion eines",
     "feines Sieb",
     "Stabmixer",
     "Küchenthermometer"
@@ -54,7 +54,7 @@
       "arbeit": 20,
       "geraete": [
         "Feinwaage",
-        "2 Förmchen",
+        "Förmchen (150–180 ml), je Portion eines",
         "feines Sieb",
         "Küchenthermometer"
       ],
@@ -63,7 +63,7 @@
           "menge": 3.2,
           "einheit": "g",
           "name": "Blattgelatine",
-          "vorbereitung": "je nach Marke knapp 2 Blatt"
+          "vorbereitung": "1 Blatt wiegt je nach Marke 1,7–2 g"
         },
         {
           "menge": 250,
@@ -86,8 +86,7 @@
           "menge": 0.5,
           "einheit": null,
           "name": "Vanilleschote",
-          "vorbereitung": "längs aufgeschlitzt, Mark ausgekratzt",
-          "skalierung": "fest"
+          "vorbereitung": "längs aufgeschlitzt, Mark ausgekratzt"
         },
         {
           "menge": 1,
@@ -106,10 +105,10 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**3,2 g** Gelatine auf der Feinwaage nachwiegen.",
+          "text": "**3,2 g** Blattgelatine auf der Feinwaage nachwiegen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "je nach Marke knapp 2 Blatt"
+          "hinweis": "Ein Blatt wiegt je nach Marke 1,7–2 g."
         },
         {
           "id": "s02",
@@ -121,7 +120,7 @@
         },
         {
           "id": "s03",
-          "text": "**2** Förmchen (je **150–180 ml**) hauchdünn mit Öl auspinseln.",
+          "text": "Je Portion **1** Förmchen (**150–180 ml**) hauchdünn mit Öl auspinseln.",
           "timer": null,
           "waehrend": "panna-cotta/s02"
         },

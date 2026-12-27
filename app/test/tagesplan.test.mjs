@@ -77,7 +77,7 @@ test('Einkaufsauftrag: ein Rezept, der Plan, und ab wann gebraucht', () => {
   const sammel = einkaufsAuftrag(undefined);
   assert.equal(sammel.stand, '*');
   assert.equal(sammel.einzeln, null);
-  assert.deepEqual(sammel.rezepte, [a]);
+  assert.deepEqual(sammel.rezepte, [a, b]);
   assert.equal(gebrauchtAb([a, b]), tagMinus(am(3), 3));
   assert.equal(gebrauchtAb([b]), null);
   plan.ausDemPlan('b');

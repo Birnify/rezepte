@@ -29,6 +29,12 @@ export function zeichneKapseln() {
     const t = liste.find((x) => x.id === el.dataset.zeit);
     if (t) el.textContent = um(t) ? 'fertig' : timer.uhrText(timer.restSekunden(t));
   }
+  // Der Name wechselt nur je Minute, damit nicht jede Sekunde etwas Neues zum Vorlesen da ist.
+  for (const el of document.querySelectorAll('[data-name]')) {
+    const t = timer.findeTimer(el.dataset.name);
+    const name = t && timer.kapselName(t);
+    if (name && el.getAttribute('aria-label') !== name) el.setAttribute('aria-label', name);
+  }
   // Kochmodus: Zeiten je Timer (`data-rest`) und Uhren bis zu einem Zeitpunkt (`data-bis`)
   for (const el of document.querySelectorAll('[data-rest]')) {
     const t = timer.findeTimer(el.dataset.rest);
@@ -37,6 +43,12 @@ export function zeichneKapseln() {
   for (const el of document.querySelectorAll('[data-bis]')) {
     el.textContent = timer.uhrText(timer.restSekunden({ ende: Number(el.dataset.bis) }));
   }
+}
+
+/** Einmal je Timer; #ablaufansage ist nicht zu sehen und wird nur vorgelesen. */
+function sageAblaufAn(ids) {
+  const namen = ids.map((id) => timer.timerTeil(timer.findeTimer(id)).name);
+  document.getElementById('ablaufansage').textContent = namen.map((name) => `${name} abgelaufen`).join('. ');
 }
 
 /** Was geschieht, sobald ein Timer abläuft, noch vor dem Neuzeichnen. */
@@ -51,7 +63,8 @@ export function takt(beiAenderung) {
     zeichneKapseln();
     const vorher = zuletzt;
     zuletzt = timer.abgelaufeneIds();
-    if (zuletzt.some((id) => !vorher.includes(id))) { abgelaufen(); beiAenderung(); }
+    const neue = zuletzt.filter((id) => !vorher.includes(id));
+    if (neue.length) { sageAblaufAn(neue); abgelaufen(); beiAenderung(); }
     if (!gesperrt() && timer.klingelt() && Date.now() - letzterTon > 1900) { letzterTon = Date.now(); ton(); }
   }, { still: true }), 500);
   document.addEventListener('pointerdown', () => { if (timer.hatTimer()) tonFreigeben(); });

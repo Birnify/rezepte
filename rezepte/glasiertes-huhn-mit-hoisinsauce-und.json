@@ -47,13 +47,13 @@
           "einheit": "g",
           "name": "Eiweiß",
           "vorrat": true,
-          "vorbereitung": "etwa ein Viertel von 1 Eiweiß"
+          "vorbereitung": "etwa ¼ Eiweiß"
         },
         {
           "menge": 250,
           "einheit": "g",
           "name": "Hähnchenfleisch",
-          "vorbereitung": "ohne Haut und Knochen, 1-cm-Würfel"
+          "vorbereitung": "ohne Haut und Knochen"
         },
         {
           "menge": 1,
@@ -85,6 +85,13 @@
         }
       ],
       "schritte": [
+        {
+          "id": "s06",
+          "text": "**250 g** Hähnchenfleisch in **1 cm** große Würfel schneiden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Danach Brett und Messer heiß spülen."
+        },
         {
           "id": "s01",
           "text": "Das Eiweiß schaumig aufschlagen.",

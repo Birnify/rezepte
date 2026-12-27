@@ -1,27 +1,8 @@
-// Alles am Kochmodus, was das Gerät und das fertige DOM betrifft: Bildschirm wach, Schriftgröße, Fortschrittsbalken.
+// Alles am Kochmodus, was das fertige DOM betrifft: Schriftgröße, Fortschrittsbalken.
 import { sicher } from '../../kern/einstieg.js';
 import { fett } from '../../helfer.js';
 import { punkt } from '../../ui/bausteine.js';
 import { waehleRang, waehleQuer, waehleTelefon, schrittAmGriff, ENGSTUFEN } from '../../modell/rangfolge.js';
-
-let sperre = null;
-let wach = false;
-
-export async function wachhalten() {
-  wach = true;
-  try {
-    if (navigator.wakeLock && !sperre && document.visibilityState === 'visible') {
-      sperre = await navigator.wakeLock.request('screen');
-      sperre.addEventListener('release', () => { sperre = null; });
-      if (!wach) sperre.release();
-    }
-  } catch { /* z. B. Stromsparmodus */ }
-}
-export function wachBeenden() {
-  wach = false;
-  sperre?.release();
-}
-document.addEventListener('visibilitychange', () => { if (wach) wachhalten(); });
 
 const passtSatz = (flaeche, satz) => {
   const zuBreit = satz.scrollWidth > satz.clientWidth + 1
