@@ -63,12 +63,39 @@ test('Zeitspannen', () => {
 });
 
 test('„währenddessen": nur am ersten Schritt einer Folge, mit Tag, wenn der andere Teil früher dran ist', () => {
-  const zwiebeln = texte(BOEUF, 'perlzwiebeln');
-  assert.equal(zwiebeln[0], 'geht auch am Vortag, zusammen mit: Schmorfleisch & Sauce');
-  assert.deepEqual(zwiebeln.slice(1).filter(Boolean), []);
+  assert.deepEqual(texte(r('klare-rinderkraftbruehe-mit-flaedle-und'), 'flaedle').filter(Boolean), [], 'anderer Teil an einem früheren Tag: kein Rat');
   assert.deepEqual(texte(RAVIOLO, 'fuellung').filter((x) => x?.startsWith('geht auch')), [], 'mehr als einen Tag vorher: kein Rat');
   const schnitzel = daten.rezepte.find((x) => x.id.startsWith('wiener-schnitzel-mit-peter'));
   assert.ok(texte(schnitzel, 'vorbereiten').includes('währenddessen läuft: Salzkartoffeln'));
+});
+
+test('„geht auch am Vortag" steht nur an Teilen, die man aufbewahren kann', () => {
+  assert.deepEqual(texte(BOEUF, 'perlzwiebeln').filter(Boolean), [], 'glasierte Zwiebeln stehen am Tag an');
+  for (const x of daten.rezepte) {
+    for (const b of x.bausteine.filter((t) => !t.vorab?.lagerung)) assert.deepEqual(texte(x, b.id).filter((t) => t?.startsWith('geht auch')), [], `${x.id} ${b.id}`);
+  }
+});
+
+test('„währenddessen läuft" nennt einen anderen Teil je Teil nur einmal', () => {
+  const warten = (id) => ({ id, timer: 20, frei: true, text: 'Garen.' });
+  const x = { id: 'x', bausteine: [{ id: 'a', name: 'A', schritte: [warten('s01'), warten('s02')] },
+    { id: 'b', name: 'B', schritte: [{ id: 's01', waehrend: 'a/s01', text: 'B' }, { id: 's02', text: 'C' }, { id: 's03', waehrend: 'a/s02', text: 'D' }] },
+    { id: 'c', name: 'C', schritte: [{ id: 's01', waehrend: 'a/s01', text: 'E' }] }] };
+  assert.deepEqual(texte(x, 'b'), ['währenddessen läuft: A', null, null]);
+  assert.deepEqual(texte(x, 'c'), ['währenddessen läuft: A'], 'ein anderer Teil sagt es für sich');
+  for (const y of daten.rezepte) {
+    for (const b of y.bausteine) {
+      const alle = texte(y, b.id).filter((t) => t && !t.startsWith('währenddessen: '));
+      assert.equal(new Set(alle).size, alle.length, `${y.id} ${b.id}: ${alle}`);
+    }
+  }
+});
+
+test('Hände frei mit einer Tätigkeit dabei: Die Marke nennt sie', () => {
+  assert.equal(g.freiMarke({ timer: 90, frei: true, dabei: 'alle 15 Min. rühren', text: '' }), '**Hände frei** · 1 Std. 30 Min. · alle 15 Min. rühren');
+  assert.equal(g.freiMarke({ timer: 45, frei: true, text: '' }), '**Hände frei** · 45 Min.');
+  assert.equal(g.freiMarke({ timer: 5, frei: false, text: '' }), null);
+  assert.match(ganzesRezept.zeichne('tomatensauce-sterne-niveau').html, /<strong>Hände frei<\/strong> · [^<]*alle 15 Min\. rühren</);
 });
 
 test('eine Wartezeit im selben Teil nennt den Schritt', () => {

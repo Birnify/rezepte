@@ -8,7 +8,7 @@ import { fehlendeKuerzel } from './teilangaben.mjs';
 export const { kontrast, schriftAuf } = await import('../app/js/helfer.js');
 
 export const UMRECHNUNG = 'daten/umrechnung.json';
-export const LAENGEN = { text: 160, hinweis: 90, fertig: 90, 'vorab.hinweis': 60 };
+export const LAENGEN = { text: 160, hinweis: 90, fertig: 90, dabei: 40, 'vorab.hinweis': 60 };
 export const OFEN_ARTEN = ['Umluft', 'Ober-/Unterhitze', 'Grill'];
 /** Der abgeschaltete Ofen, in dem noch etwas auskühlt: { grad: 0, art: 'aus' }. */
 const AUS = 'aus';
@@ -25,11 +25,12 @@ export const REGELN = {
   'fertig-form': '„fertig" ist ein Nebensatz: klein beginnen, kein Punkt',
   'fertig-fehlt': 'Ofen-Schritt mit Hände-frei-Timer hat „fertig"',
   'fertig-im-hinweis': 'das Fertig-Zeichen steht in „fertig", nicht im „hinweis"',
+  'dabei-form': '„dabei" ist ein kurzer Text ohne Punkt, nur an Schritten mit frei: true',
   'geraet-form': '„geraet" ist { name, grad, art } mit bekannter Art',
   'geraet-grad': '„grad" steht im Satz oder im Vorheiz-Schritt davor',
   'geraet-fehlt': 'Ofen-Schritt hat „geraet" (oder ausdrücklich null)',
   vorheizen: 'vor dem Garen im Ofen liegt eine Vorheiz-Wartezeit',
-  laenge: 'Längen: Satz 160, hinweis 90, fertig 90, vorab.hinweis 60',
+  laenge: 'Längen: Satz 160, hinweis 90, fertig 90, dabei 40, vorab.hinweis 60',
   abkuehlen: 'heißer Teil fürs Kühlen nennt das Abkühlen im vorab.hinweis',
   'brat-ende': 'Gebratenes steht im Anrichten, nicht am Ende eines Teils davor',
   'eier-teig': 'Eier neben Mehl stehen in Gramm',
@@ -192,6 +193,15 @@ function pruefeVorbereitung(z, melde) {
   if (stellen.length) melde('zahl-vorbereitung', `„${z.name}", „${text}": ${stellen.map((m) => m.roh).join(' und ')} wächst nicht mit; weglassen oder je Stück angeben („1 Zwiebel wiegt ca. 80 g")`);
 }
 
+/** `dabei`: was man in der Wartezeit zwischendurch tut („alle 15 Min. rühren"). Die Zahl darin ist eine Zeit und wächst nicht mit. */
+function pruefeDabei(s, melde) {
+  const d = s.dabei;
+  if (d === undefined) return;
+  if (!istText(d) || !d.trim() || /[{}*]|[.!]\s*$/.test(d)) melde('dabei-form', s, 'dabei', 'kurzer Text ohne Punkt, ** und {…}; ohne Tätigkeit das Feld weglassen');
+  else if (d.length > LAENGEN.dabei) melde('laenge', s, 'dabei', `${d.length} Zeichen, höchstens ${LAENGEN.dabei}`);
+  if (s.frei !== true) melde('dabei-form', s, 'dabei', 'nur an einem Schritt mit frei: true');
+}
+
 function pruefeTexte(baustein, melde) {
   const felder = baustein.schritte.flatMap((s) => ['text', 'hinweis', 'fertig'].map((feld) => [s, feld, s[feld]]));
   felder.push([null, 'vorab.hinweis', baustein.vorab.hinweis]);
@@ -208,6 +218,7 @@ function pruefeTexte(baustein, melde) {
     } else if (istText(s.hinweis) && klingtFertig(s.hinweis)) {
       melde('fertig-im-hinweis', s, 'hinweis', `„${glatt(s.hinweis)}" klingt nach einem Fertig-Zeichen: ins Feld „fertig" verschieben, wenn es eines ist`, true);
     }
+    pruefeDabei(s, melde);
     if (s.fertig === undefined) continue;
     const f = s.fertig;
     if (!istText(f)) melde('fertig-form', s, 'fertig', 'muss ein Text sein; ohne Fertig-Zeichen das Feld weglassen');

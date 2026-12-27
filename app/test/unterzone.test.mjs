@@ -17,6 +17,8 @@ const k = await import('../js/modell/kochen.js');
 const folge = await import('../js/modell/kochfolge.js');
 const blaettern = (r, bausteine, n) => { for (let i = 0; i < n; i++) folge.weiter(r, bausteine); };
 const { fertigGekocht, verwirf } = await import('../js/modell/abschluss.js');
+const { untereZeile } = await import('../js/modell/unterezeile.js');
+const { laeuftGerade } = await import('../js/modell/laeuftgerade.js');
 
 test('Bereich: Hauptansichten setzen ihn, Rezept und Kochen behalten ihn', () => {
   assert.equal(bereichVon('#/', 'plan'), 'rezepte');
@@ -52,11 +54,14 @@ test('Einplanen-Knopf: frei, geplant, Termin; Doppeltipp wird geschluckt', () =>
   assert.equal(plan.zuSchnell(0), false);
 });
 
-test('laufendes Kochen: erst nach dem Blättern, das neueste, nicht wenn beendet oder verworfen', async () => {
+test('laufendes Kochen: ab „Los geht\'s", das neueste, nicht wenn beendet oder verworfen', async () => {
   const a = neu('lauf-a');
   const b = neu('lauf-b');
   folge.beginneFolge(a, a.bausteine);
-  assert.equal(k.laufendesKochen(), null, 'nur geöffnet');
+  assert.deepEqual([k.laufendesKochen().r.id, k.laufendesKochen().i], ['lauf-a', 0], 'noch kein Schritt getan');
+  assert.equal(untereZeile().vorgang.id, k.laufendesKochen().id);
+  assert.deepEqual(laeuftGerade().vorgaenge.map((x) => x.id), [k.laufendesKochen().id], 'dort lässt es sich verwerfen');
+  assert.equal(untereZeile({}, Date.now() + 25 * 3600000), null, 'nach einem Tag ohne Handlung entfällt die Zeile');
   blaettern(a, a.bausteine, 3);
   assert.equal(k.laufendesKochen().r.id, 'lauf-a');
   assert.equal(k.laufendesKochen().i, 3);

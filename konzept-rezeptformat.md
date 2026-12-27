@@ -56,7 +56,7 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 
 **Timer:** höchstens einer je Schritt, Wert = Zeit im Text; jede Wartezeit mit genannter Dauer bekommt einen Timer mit `frei: true`, auch über Stunden und Tage; Dauer = kleinste genannte Zeit („12–18 Stunden" = 720, „über Nacht" = 480). Keine Timer für Höchstangaben und Aufbewahrungshinweise. Sekunden als Dezimalminute (2 Min. 45 = `2.75`). Längeres Kühlen steht zusätzlich in `vorab` und `hinweis`. „Je Seite 2 Minuten" bekommt `timer: 2`, nicht 4.
 
-**Hände frei:** Jeder Schritt mit Timer hat `frei` (A). `true`: die Hände sind frei, der Teil wartet (Ofen, ruhen, ziehen, gehen, kalt stellen, zugedeckt leise garen ohne Rühren). `false`: dabeibleiben (rühren, braten, rösten, einkochen) und alles unter 3 Minuten; im Zweifel `false`. Die Dauer allein entscheidet nicht. Das Fertig-Zeichen eines `frei`-Timers steht im Feld `fertig` desselben Schritts (8.2; bis zur Anzeige in Stufe 7a-A noch im `hinweis`); reine Ruhe-, Kühl- und Ziehzeiten brauchen keines.
+**Hände frei:** Jeder Schritt mit Timer hat `frei` (A). `true`: die Hände sind frei, der Teil wartet (Ofen, ruhen, ziehen, gehen, kalt stellen, zugedeckt leise garen ohne Rühren). `false`: dabeibleiben (rühren, braten, rösten, einkochen) und alles unter 3 Minuten; im Zweifel `false`. Die Dauer allein entscheidet nicht. Das Fertig-Zeichen eines `frei`-Timers steht im Feld `fertig` desselben Schritts (8.2); reine Ruhe-, Kühl- und Ziehzeiten brauchen keines. Ist in der Wartezeit zwischendurch etwas zu tun (rühren, abschäumen), nennt es `dabei` in wenigen Worten (Abschnitt 6).
 
 **Kennung:** Jeder Schritt hat eine `id` (`s01`, `s02` …), eindeutig im Baustein. Sie wird nie geändert und nie wiederverwendet, auch nicht beim Umstellen, Teilen oder Löschen: Ein laufendes Kochen merkt sich seine Stelle damit. Neue Schritte ohne `id` anlegen; `node werkzeug/pruefen.mjs --ids` vergibt sie und führt in `daten/schritt-ids.json` Buch.
 
@@ -68,7 +68,7 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 |---|---|---|
 | `titel` nach Stilvorgabe; `kurztitel` ≤ 22 Zeichen, eine Zeile | „Salzkrusten-Bete" | „Rote Bete aus der Salzkruste" |
 | `untertitel` ≤ 80 Zeichen, wiederholt den Kurztitel nicht | „mit Steinpilzbutter, Sellerie, …" | ganzer Titel |
-| `zeiten` in Minuten: `arbeit` = Summe der Baustein-Arbeit; `amTag` = Start bis Essen, wenn alles Vorziehbare fertig ist; `gesamt` = alles an einem Tag mit Mindest-Ruhezeiten | amTag 60: „18:30 anfangen" | amTag = nur Handarbeit |
+| `zeiten` in Minuten: Pflicht ist nur `arbeit` = Summe der Baustein-Arbeit. `amTag` (Start bis Essen, wenn alles Vorziehbare fertig ist) und `gesamt` (alles an einem Tag mit Mindest-Ruhezeiten) errechnet der Bau aus den Schritten; neue Rezepte lassen sie weg | `{ "arbeit": 60 }` | `gesamt` von Hand geschätzt |
 | `merkmale` ≤ 3; `vorbereitbar` genau dann, wenn ein Baustein `tage ≥ 1` hat | Raviolo: vorbereitbar | „vegetarisch" trotz Kälberlab im Parmesan |
 | `geraete`: nur was man holen muss oder fehlen kann, ≤ 8 | Nudelmaschine, Siphon | Herd, Messer |
 | `notizen` ≤ 5 Zeilen à 140 Zeichen (Bildnachweis ausgenommen), nichts, was die App selbst weiß | Ersatz, Allergiehinweis | „Schritte 1–7 gehen am Vortag." |
@@ -84,6 +84,7 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 | Baustein `geraete` | nur die Geräte der heutigen Sitzung | Bereitstellen |
 | Schritt `id` (Pflicht, vergibt `--ids`) | Kochstand, Timer und `waehrend` bleiben richtig, wenn sich das Rezept ändert | unsichtbar |
 | Schritt `fertig` ≤ 90 Zeichen (8.2) | Fertig-Zeichen auf der Karte und nach der Wartezeit | „Fertig, wenn …" |
+| Schritt `dabei` ≤ 40 Zeichen, nur bei `frei: true`; kurzer Text ohne Punkt, der Satz nennt es ebenfalls | Hände frei heißt nicht: gar nichts tun | Teilseite und ganzes Rezept: „Hände frei · 1 Std. 30 Min. · alle 15 Min. rühren" |
 | Schritt `geraet` (8.3) | Ofen wird nicht doppelt belegt | Kochfolge, Ablauf-Blatt |
 | Rezept `ansatz` (8.4) | Unteilbares rechnet in ganzen Ansätzen | Portionsregler |
 | Baustein `kuerzel` (8.5) | Kreis ohne Foto | alle Listen |
@@ -92,7 +93,7 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 
 ## 7. Prüfliste für den Autor
 
-(F7) = prüft `node werkzeug/pruefen.mjs --format7`, Regeln in 8.8.
+(F7) = prüft `node werkzeug/pruefen.mjs`, Regeln in 8.8.
 
 (A) = automatisch prüfbar.
 
@@ -120,7 +121,7 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 
 ## 8. Felder der Stufe 7
 
-Grundlage: `konzept-verbesserung.md` 1.8, 4.2, 4.3, 5.1 bis 5.3 und 15. Die App zeigt diese Felder erst mit Stufe 7a-A; bis dahin stehen sie nur in der Arbeitskopie des Rezeptdurchgangs.
+Grundlage: `konzept-verbesserung.md` 1.8, 4.2, 4.3, 5.1 bis 5.3 und 15. Die App zeigt diese Felder, die Prüfung gilt für alle Rezepte.
 
 ### 8.1 Zahlen im Text: `{…}` und `{=…}`
 
@@ -144,7 +145,7 @@ Gilt in `text`, `hinweis`, `fertig` und `vorab.hinweis`. Jede Zahl gehört zu ge
 
 Festlegungen für die Prüfung, wo das Konzept offen ist:
 - Welche Zutat zu einer Zahl gehört und was hinter „je“ steht, entscheidet derselbe Code wie im Kochmodus (`schrittzutaten.js`). Dazu kommt „pro“ oder „je“ bis vier Wörter hinter der Zahl („**2** Ananasriegel pro Teller“).
-- „je“ direkt vor einer Zahl gilt nur für diese Zahl: In „Je **3 Scheiben** Chashu und **2** Eihälften“ ist die 2 offen. „je“ oder „pro“ mit Hauptwort gilt für den ganzen Rest des Satzes („Je Schale **3 Scheiben** Chashu und **2** Eihälften“, „je Korn **3–4** Stücke“); Seite, Sekunde, Minute, Stunde, Tag und Woche zählen nicht als Stück. Die App kennt dafür nur eine feste Wortliste (`JE_STUECK`), „Korn“ fehlt dort noch.
+- „je“ direkt vor einer Zahl gilt nur für diese Zahl: In „Je **3 Scheiben** Chashu und **2** Eihälften“ ist die 2 offen. „je“ oder „pro“ mit Hauptwort gilt für den ganzen Rest des Satzes („Je Schale **3 Scheiben** Chashu und **2** Eihälften“, „je Korn **3–4** Stücke“); Seite, Sekunde, Minute, Stunde, Tag und Woche zählen nicht als Stück.
 - „Je 0,25 TL Zucker und Salz“ verteilt eine Menge auf mehrere Zutaten des Teils. Sie müsste mitwachsen, bliebe hinter „je“ aber stehen: jede Zutat mit ihrer Menge nennen („**150 g** Sellerie, **150 g** Fenchel“).
 - „n Portionen“ bleibt nur als Schwelle oder Bezug (ab, bei, für, bis, über, unter, höchstens, mindestens, „fasst“) und als Arbeitsgang („in zwei Portionen einrühren“). Was dabei herauskommt, wächst mit und braucht eine Klammer: „in **{4} Portionen** teilen“ (auch schneiden, formen, portionieren), „Ergibt ca. {10} Portionen“, „reicht für {4} Portionen“.
 - `vorbereitung` der Zutaten rechnet nie um, `{…}` gilt dort nicht. Eine Zahl, die mitwachsen müsste („2 Stück, grob gewürfelt“, „für 3 l Kochwasser“), ist ein Hinweis (`zahl-vorbereitung`): weglassen oder je Stück angeben. Frei sind „1 Ei Größe M wiegt ca. 50 g“, „100 g ergeben …“, „je …“, „à …“, Schnitt („in 4 Stücken“), „ab 4 Portionen …“ und das Gewicht einer gezählten Zutat.
@@ -220,6 +221,7 @@ Gezählt ohne `**` und ohne die Klammerzeichen.
 | `text` | 160 |
 | `hinweis` | 90 |
 | `fertig` | 90 |
+| `dabei` | 40 |
 | `vorab.hinweis` (Lagerzeile) | 60 |
 
 Die Lagerzeile bleibt bei 60 Zeichen (Entscheidung zu Stufe 7a); gezählt wird `vorab.hinweis` ohne „Aufbewahren: Kühlschrank ·“. Zu lange Texte werden gekürzt: Gänsejus „abkühlen lassen, binnen 2 Std. kalt stellen“.
@@ -243,15 +245,16 @@ Die Lagerzeile bleibt bei 60 Zeichen (Entscheidung zu Stufe 7a); gezählt wird `
 ### 8.8 Prüfen
 
 ```
-node werkzeug/pruefen.mjs --format7             Warnungen, je Zeile [Regel] Rezept, Teil/Schritt, Feld
-node werkzeug/pruefen.mjs --format7 --streng    dieselben als Fehler
-node werkzeug/pruefen.mjs --format7 --zaehlen   nur Zahl je Regel und je Rezept
+node werkzeug/pruefen.mjs                       Fehler und Warnungen, je Zeile [Regel] Rezept, Teil/Schritt, Feld
+node werkzeug/pruefen.mjs --hinweise            dazu, was nur zum Ansehen ist
+node werkzeug/pruefen.mjs --zaehlen             dazu die Zahl je Regel und je Rezept
+node werkzeug/pruefen.mjs --ids                 vergibt fehlende Schritt-IDs
 node werkzeug/pruefen.mjs --kuerzel --farben    trägt fehlende Kürzel ein, ersetzt alte Teilfarben
-node werkzeug/pruefen.mjs … --nur <datei,…>     alles davon, auch --ids, nur für diese Rezepte
+node werkzeug/pruefen.mjs … --nur <datei,…>     alles davon nur für diese Rezepte
 ```
 
-Hinweise sind `zahl-vorbereitung`, `bruchteil`, `brat-ende`, `eier-teig`, `zeiten` und `einheiten`, dazu `fertig-im-hinweis` ohne das Wort „Fertig“: Sie bleiben auch mit `--streng` ohne Folgen, weil erst der Blick ins Rezept entscheidet, ob etwas zu ändern ist. `--zaehlen` weist sie getrennt aus. `einheiten` vergleicht alle Rezepte und entfällt mit `--nur`.
+Hinweise sind `zahl-vorbereitung`, `bruchteil`, `brat-ende`, `eier-teig` und `zeiten`, dazu `fertig-im-hinweis` ohne das Wort „Fertig“: Sie bleiben ohne Folgen, weil erst der Blick ins Rezept entscheidet, ob etwas zu ändern ist. `--zaehlen` weist sie getrennt aus. Alles andere ist ein Fehler. `einheiten` vergleicht alle Rezepte und entfällt mit `--nur`.
 
 Arbeiten mehrere zugleich im selben Ordner, vergibt jeder IDs mit `--ids --nur <datei>`: Der Lauf fasst nur dieses Rezept an und sperrt solange die Zählerdatei.
 
-Ohne `--format7` prüft das Werkzeug wie bisher. Regeln: `zahl`, `zahl-vorbereitung`, `bruchteil`, `zahlwort`, `zahl-nicht-fett`, `klammer`, `portionen-zusatz`, `fertig-form`, `fertig-fehlt`, `fertig-im-hinweis`, `geraet-form`, `geraet-grad`, `geraet-fehlt`, `vorheizen`, `laenge`, `abkuehlen`, `brat-ende`, `eier-teig`, `gezaehlt-bruch`, `ansatz`, `kuerzel`, `farbkontrast`, `zeiten`, `einheiten`, `umrechnung`.
+Die Regeln gelten immer: `zahl`, `zahl-vorbereitung`, `bruchteil`, `zahlwort`, `zahl-nicht-fett`, `klammer`, `portionen-zusatz`, `fertig-form`, `fertig-fehlt`, `fertig-im-hinweis`, `dabei-form`, `geraet-form`, `geraet-grad`, `geraet-fehlt`, `vorheizen`, `laenge`, `abkuehlen`, `brat-ende`, `eier-teig`, `gezaehlt-bruch`, `ansatz`, `kuerzel`, `farbkontrast`, `zeiten`, `einheiten`, `umrechnung`.

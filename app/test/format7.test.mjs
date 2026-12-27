@@ -136,6 +136,16 @@ test('zahl-vorbereitung: was mitwachsen müsste, als Hinweis', () => {
   assert.deepEqual(mit('zus. ca. 600 g', null), ['zahl-vorbereitung']);
 });
 
+test('dabei-form: kurzer Text ohne Punkt, nur am Hände-frei-Schritt', () => {
+  const mit = (dabei, frei = true) => schritte({ text: 'Leise köcheln lassen.', timer: 90, frei, dabei });
+  assert.deepEqual(mit('alle 15 Min. rühren'), []);
+  assert.deepEqual(mit('x'.repeat(40)), []);
+  assert.deepEqual(mit('x'.repeat(41)), ['laenge']);
+  for (const falsch of ['', ' ', null, 15, 'rühren.', '**rühren**', 'auf {120} ml achten']) assert.deepEqual(mit(falsch), ['dabei-form'], String(falsch));
+  assert.deepEqual(mit('rühren', false), ['dabei-form'], 'wer dabeibleibt, braucht keinen Zusatz');
+  assert.deepEqual(schritte({ text: 'Alles mischen.', dabei: 'rühren' }), ['dabei-form']);
+});
+
 test('bruchteil: nur wo der Bruch eine Stück- oder Tellerzahl ist', () => {
   for (const text of ['Ein Drittel des Teigs eingießen und verschwenken.', 'Je die Hälfte der Gemüsewürfel in die Teller geben.', '**Ein Viertel** der Masse in der Pfanne braten.']) assert.deepEqual(schritte({ text }), ['bruchteil'], text);
   for (const text of ['Die Hälfte der Fleischtomaten zugeben und weiterbraten.', 'Ein Drittel der Sahne unterheben.', 'Je die Hälfte Hackfleisch und Feta darübergeben.', 'Die **Hälfte** des Teigs ausrollen und die Form auskleiden.', 'Auf die Hälfte einkochen.', 'Die Hälfte des Teigs kühlen. Dann backen wir nichts.']) assert.ok(!schritte({ text }).includes('bruchteil'), text);

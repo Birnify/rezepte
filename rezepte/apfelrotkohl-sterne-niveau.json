@@ -293,6 +293,7 @@
           "text": "Zugedeckt **75 Minuten** auf **Stufe 3** leise schmoren, alle **20 Minuten** umrühren.",
           "timer": 75,
           "frei": true,
+          "dabei": "alle 20 Min. umrühren",
           "waehrend": null,
           "hinweis": "Keine Flüssigkeit am Boden: **{2–3} EL** Wasser zugeben",
           "fertig": "der Kohl weich ist, aber noch leichten Biss hat"

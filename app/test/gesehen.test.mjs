@@ -6,7 +6,7 @@ import './umgebung.mjs';
 const { neuerLeser, erstLesen, neueSperre } = await import('../js/modell/gesehen.js');
 
 const karte = (mehr = {}) => ({ karte: { key: 'r/a/s01', satz: 'Backen.', hinweise: ['Goldbraun.'], ...mehr } });
-const pause = (satz, mehr = {}) => ({ karte: null, pause: { satz, dann: null, zurueckgestellt: [], ausserdem: [], ...mehr } });
+const pause = (satz, mehr = {}) => ({ karte: null, pause: { satz, dann: null, zurueckgestellt: [], laeuft: [], ...mehr } });
 
 test('eine neue Karte ist ungelesen, dieselbe bleibt gelesen', () => {
   const leser = neuerLeser();
@@ -35,7 +35,7 @@ test('in der Pause zählt die laufende Uhr nicht als neuer Text', () => {
   leser.sah();
   assert.equal(leser.zeige(pause('Weiter in 9:59.')), false);
   assert.equal(leser.gesehen, true);
-  assert.equal(leser.zeige(pause('Weiter in 9:59.', { ausserdem: [{ id: 'x' }] })), true);
+  assert.equal(leser.zeige(pause('Weiter in 9:59.', { laeuft: [{ satz: 'Teig ruhen lassen.', hinweise: [] }] })), true);
 });
 
 test('nach dem Verlassen wird neu gelesen', () => {

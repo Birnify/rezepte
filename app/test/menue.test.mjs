@@ -447,6 +447,7 @@ test('Der Esstag im Plan: ein Eintrag je Termin mit Servierzeiten und Vorschlag;
   assert.equal(am(an.um + 5 * MIN)[0].anfang.text, 'Jetzt anfangen', 'Der Puffer trägt noch');
   assert.equal(am(uhr(18, 45))[0].anfang, null, 'Zu spät sagt es die Warnung');
   const id = k.kocheTeile(plan.menueVon(mit(GANS)), k.menueFaellig(plan.menueVon(mit(GANS))));
+  assert.equal(esstage(posten(), heute(), [])[0].kocht, true, 'ab „Los geht\'s", nicht erst nach dem ersten Schritt');
   const { r, bausteine } = v.vorgang(id);
   f.beginneFolge(r, bausteine, uhr(19));
   f.weiter(r, bausteine, uhr(19));
@@ -478,6 +479,19 @@ test('Kommt während des Kochens ein Gericht zum Termin dazu, bietet der Plan es
   assert.deepEqual(namen(), []);
   hakeAb(vor, 'a', true);
   assert.deepEqual(namen(), []);
+});
+
+test('Nur gestartet, noch kein Schritt getan: Ein dazugekommenes Gericht lässt sich dazunehmen, das erste bleibt im Vorgang', () => {
+  const [haupt, dessert] = neu(kunst('haupt', 'Hauptspeise', { a: [{}, {}] }), kunst('dessert', 'Dessert'));
+  const heutiges = () => esstage(posten(), heute(), [], uhr(12))[0];
+  plan.setzeTermin([haupt.id], heute(), '19:00');
+  const id = k.kocheTeile(haupt, haupt.bausteine, uhr(12));
+  assert.deepEqual([heutiges().kocht, heutiges().dazu], [true, []]);
+  plan.setzeTermin([dessert.id], heute(), '19:00');
+  assert.deepEqual([heutiges().kocht, heutiges().dazu.map((r) => r.id)], [true, ['dessert']]);
+  assert.equal(k.kocheTeile(dessert, dessert.bausteine, uhr(12)), id);
+  assert.deepEqual(v.vorgang(id).bausteine.map((b) => b.name).sort(), ['dessert a', 'haupt a']);
+  assert.deepEqual(heutiges().dazu, []);
 });
 
 test('Wer zur vorgeschlagenen Zeit anfängt, hat gleich zu tun; eine Minute früher ist noch Pause', () => {

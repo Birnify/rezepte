@@ -212,6 +212,7 @@
           "text": "Bei ca. **90 °C** **2–3 Stunden** ziehen lassen, regelmäßig abschäumen und entfetten.",
           "timer": 120,
           "frei": true,
+          "dabei": "regelmäßig abschäumen und entfetten",
           "waehrend": null,
           "hinweis": "Nur leises Blubbern"
         },

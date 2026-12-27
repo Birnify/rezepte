@@ -276,6 +276,7 @@
           "text": "Für Saucen entfetteten Fond auf **Stufe 6** offen auf **{1} l** einkochen (ca. **40 Minuten**), abschäumen.",
           "timer": 40,
           "frei": true,
+          "dabei": "dabei abschäumen",
           "waehrend": null,
           "hinweis": "Nur nach Wunsch, im breiten Topf. Nicht salzen"
         }

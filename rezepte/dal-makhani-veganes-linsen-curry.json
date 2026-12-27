@@ -7,7 +7,7 @@
   "merkmale": ["vegetarisch"],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 50,
+    "arbeit": 65,
     "gesamt": 65,
     "amTag": 65
   },
@@ -36,7 +36,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 50,
+      "arbeit": 65,
       "zutaten": [
         {
           "menge": 1,

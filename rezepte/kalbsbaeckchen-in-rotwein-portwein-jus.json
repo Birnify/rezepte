@@ -418,6 +418,7 @@
           "text": "Ca. **40 Minuten** einkochen und weiter abschöpfen.",
           "timer": 40,
           "frei": true,
+          "dabei": "dabei abschöpfen",
           "waehrend": null,
           "hinweis": "Erst dann abschmecken.",
           "fertig": "die Jus den Löffelrücken überzieht"

@@ -32,6 +32,9 @@ export function zeitspanne(von, bis) {
 /** „45 Min.", wenn man in der Wartezeit dieses Schritts die Hände frei hat, sonst null. */
 export const haendeFrei = (s) => (istFrei(s) ? zeitspanne(s.timer, timerBis(s)) : null);
 
+/** Die Marke am Schritt: „**Hände frei** · 45 Min.", mit `dabei` auch, was man zwischendurch tut („· alle 15 Min. rühren"). */
+export const freiMarke = (s) => (istFrei(s) ? ['**Hände frei**', haendeFrei(s), s.dabei].filter(Boolean).join(' · ') : null);
+
 /** Die längste Zeit, in der ein Teil nur kühlt, ruht oder zieht: „24–48 Std. kühlen". Was gart, steckt schon in „insgesamt". */
 export function laengstesRuhen(b) {
   const [s] = b.schritte.filter((x) => istFrei(x) && x.timer >= NENNENSWERT && !gartNoch(x)).sort((x, y) => y.timer - x.timer);
@@ -50,7 +53,8 @@ export function ablauf(r) {
 
 /**
  * Was ein Schritt nebenbei erledigt, weil das Rezept ihn in eine Wartezeit legt (`waehrend`). Es steht nur am ersten Schritt einer
- * Folge; ist der andere Teil gekauft, gibt es seine Wartezeit nicht.
+ * Folge und nennt einen anderen Teil nur einmal; ist der andere Teil gekauft, gibt es seine Wartezeit nicht. Der Rat, einen Teil
+ * schon früher mitzumachen, steht nur, wo er sich aufbewahren lässt (`vorab.lagerung`).
  */
 export function nebenbei(r, b, s) {
   const davor = b.schritte[b.schritte.indexOf(s) - 1];
@@ -60,11 +64,11 @@ export function nebenbei(r, b, s) {
   const stelle = anderer ? anderer.schritte.findIndex((x) => x.id === id) : -1;
   if (stelle < 0) return null;
   if (anderer === b) return `währenddessen: Schritt ${stelle + 1} läuft`;
-  if (wirdGekauft(r, anderer)) return null;
+  if (wirdGekauft(r, anderer) || b.schritte.slice(0, b.schritte.indexOf(s)).some((x) => x.waehrend?.startsWith(`${teil}/`))) return null;
   // Ohne Verb am Teilnamen („Salzkartoffeln gart" stimmt nicht); mehr als einen Tag vorher ist kein brauchbarer Rat.
   const frueher = vorlauf(anderer) - vorlauf(b);
-  if (frueher > 1) return null;
-  return frueher > 0 ? `geht auch ${vorlaufWort(vorlauf(anderer))}, zusammen mit: ${anderer.name}` : `währenddessen läuft: ${anderer.name}`;
+  // Liegt der andere Teil an einem früheren Tag, sagt die Seite nichts: Wie lange dieser Teil hält, weiß nur sein eigener Vorlauf.
+  return frueher > 0 ? null : `währenddessen läuft: ${anderer.name}`;
 }
 
 /** Die Notizen des Rezepts ohne den Bildnachweis („Bild: https://… (CC BY 4.0)"), der klein darunter steht: { notizen, nachweise }. */

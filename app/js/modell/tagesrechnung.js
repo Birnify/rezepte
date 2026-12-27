@@ -8,7 +8,7 @@ import { heute, tagPlus, tagMinus, tagDatum, wochentag, alsDatum, isoTag, kurz, 
 import { rezept, arbeitVon } from './rezepte.js';
 import { gegenText, rundeUhr, richtwert } from './kochen.js';
 import { neueTeile, teileJetzt, ofenJetzt, kochstelle, schrittMinuten, folgeDauer, vorausberechnung, gartNoch, ruhewort, gaengePlan, mitMenue, MINDESTPUFFER } from './kochfolge.js';
-import { aktiverVorgang, gleicherTermin } from './lebenslauf.js';
+import { aktiverVorgang, gestarteterVorgang, gleicherTermin } from './lebenslauf.js';
 import { vorgang } from './vorgang.js';
 import { servierzeiten, istGangKey, fuerSich } from './menue.js';
 import { AUS } from './ofen.js';
@@ -258,9 +258,12 @@ function danachText(liste, x, ende, heutig, jetzt) {
   return `Danach ${einig} noch: ${rest.map((y) => y.text).join(', ')}`.replace(/\.?$/, '.');
 }
 
-/** Die Vorgänge, in denen an diesen Posten schon gekocht wird: [{ r, id, bausteine }]; der eines Menüs steht einmal da, mit allen Gerichten. */
-const imGang = (liste) => [...new Set([...new Set(liste.map((p) => p.r))].flatMap((r) => {
-  const aktiv = aktiverVorgang(r);
+/**
+ * Die Vorgänge, in denen an diesen Posten schon gekocht wird: [{ r, id, bausteine }]; der eines Menüs steht einmal da, mit allen Gerichten.
+ * `finde`: der Vorgang eines Gerichts; für die Rechnung zählt nur ein begonnener.
+ */
+const imGang = (liste, finde = aktiverVorgang) => [...new Set([...new Set(liste.map((p) => p.r))].flatMap((r) => {
+  const aktiv = finde(r);
   return aktiv && liste.some((p) => p.r === r && aktiv.bausteine.includes(p.b)) ? [aktiv.id] : [];
 }))].map(vorgang);
 
@@ -336,7 +339,7 @@ export function anfangAngabe(an, tag, zuSpaet, jetzt = Date.now(), wort = 'um') 
 /**
  * Was an einem Tag gegessen wird, je Termin: [{ ziel, name, gerichte, zeiten, anfang, kocht, zeit }], das nächste Essen zuerst. `ziel`: womit man
  * das Bereitstellen öffnet (das Menü oder das Gericht), null, wenn nichts zu tun ist; `zeiten`: die Servierzeiten eines Menüs;
- * `anfang`: siehe `anfangAngabe`; `kocht`: Es wird schon daran gekocht; `dazu`: Gerichte des Termins, die dabei fehlen, weil sie erst danach
+ * `anfang`: siehe `anfangAngabe`; `kocht`: „Los geht's" ist getippt; `dazu`: Gerichte des Termins, die dabei fehlen, weil sie erst danach
  * dazukamen. `warnungen`: die des Tages.
  */
 export function esstage(alle, tag, warnungen, jetzt = Date.now()) {
@@ -347,8 +350,9 @@ export function esstage(alle, tag, warnungen, jetzt = Date.now()) {
   return termine.sort((a, b) => a.zeit.localeCompare(b.zeit)).map((m) => {
     const liste = alle.filter((p) => m.gerichte.includes(p.r) && zuTun(p) && (p.tag === tag || (tag === heute() && p.tag < tag)));
     const zuSpaet = warnungen.some((w) => w.art === 'essen' && m.gerichte.some((r) => r.id === w.e.rezept));
-    const kocht = imGang(liste).length > 0;
-    const fehlt = (r) => { const seine = liste.filter((p) => p.r === r); return seine.length > 0 && !imGang(seine).length; };
+    const gestartet = (posten) => imGang(posten, gestarteterVorgang).length > 0;
+    const kocht = gestartet(liste);
+    const fehlt = (r) => { const seine = liste.filter((p) => p.r === r); return seine.length > 0 && !gestartet(seine); };
     return {
       ziel: liste.length ? m.ziel : null, name: m.titel, gerichte: m.gerichte, zeit: m.zeit, zeiten: m.gaenge.length > 1 ? gaengeText(m.gaenge) : '',
       anfang: liste.length ? anfangAngabe(anfangenUm(m.gerichte[0], alle), tag, zuSpaet, jetzt) : null,

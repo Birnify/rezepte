@@ -7,7 +7,7 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 50,
+    "arbeit": 60,
     "gesamt": 60,
     "amTag": 60
   },
@@ -41,7 +41,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 50,
+      "arbeit": 60,
       "zutaten": [
         {
           "menge": 1.5,

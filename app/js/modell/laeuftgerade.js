@@ -75,6 +75,6 @@ export function laeuftGerade(jetzt = Date.now()) {
   const fremde = Object.entries(z.kochen).filter(([id, s]) => !gerichteIn(s).some(rezept) && !s.nurTimer && hatBegonnen(id));
   return {
     timer: timerListe().sort((a, b) => a.ende - b.ende).map((t) => timerEintrag(t, jetzt)),
-    vorgaenge: [...nur('laeuft', 'ruht'), ...fremde.map(([id, s]) => fremderEintrag(id, s))], liegen: nur('liegt')
+    vorgaenge: [...nur('geoeffnet', 'laeuft', 'ruht'), ...fremde.map(([id, s]) => fremderEintrag(id, s))], liegen: nur('liegt')
   };
 }

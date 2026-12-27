@@ -7,7 +7,7 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 45,
+    "arbeit": 60,
     "gesamt": 60,
     "amTag": 60
   },
@@ -53,7 +53,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 10,
+      "arbeit": 20,
       "zutaten": [
         {
           "menge": 400,
@@ -212,7 +212,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 20,
+      "arbeit": 25,
       "braucht": [
         "kartoffeln",
         "vorbereiten"

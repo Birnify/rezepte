@@ -92,12 +92,13 @@ export function teilPosten(r, b) {
 /**
  * Der genaue Bedarf dieser Rezepte ohne gemachte Teile: Schlüssel → { key, name, einheit, menge, anders, vorrat, teile }. Mengen sind
  * nicht gerundet. `vorrat`: Niemand braucht die Ware als etwas, das man eigens kauft. `trotzdem`: gemachte Teile, die mitzählen
- * ('rezept/teil').
+ * ('rezept/teil'); `ohne`: Teile, die nicht mitzählen, auch wenn sie offen sind.
  */
-export function bedarfVon(rezepte, trotzdem = new Set()) {
+export function bedarfVon(rezepte, trotzdem = new Set(), ohne = new Set()) {
   const zeilen = new Map();
   for (const r of rezepte) for (const b of r.bausteine) {
-    if (schonGemacht(r, b) && !trotzdem.has(`${r.id}/${b.id}`)) continue;
+    const teil = `${r.id}/${b.id}`;
+    if (ohne.has(teil) || (schonGemacht(r, b) && !trotzdem.has(teil))) continue;
     for (const posten of teilPosten(r, b)) {
       // Bei mehreren Gerichten steht je Gericht eine Herkunft, sonst je Baustein.
       const zeile = zaehle(zeilen, posten, rezepte.length > 1 ? kurz(r) : b.name);

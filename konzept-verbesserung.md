@@ -501,7 +501,7 @@ Bring: Frage 6. Picnic: Der Knopf bleibt „An Picnic"; danach die Meldung „Li
 - Suchwort und Text werden vereinheitlicht (Kleinschreibung; ä/ae/a, ö/oe/o, ü/ue/u, ß/ss).
 - Mehrere Wörter werden einzeln gesucht, alle müssen vorkommen.
 - Gesucht wird in Titel, Untertitel, Kategorie, Merkmalen, **Teilnamen** und Zutatennamen, ab 3 Zeichen auch **im Wortinneren** („Suppe" findet „Kürbissuppe", „Lachs" findet „Räucherlachs"). Treffer am Wortanfang stehen weiter oben. Geräte und Schritttexte zählen nicht („schnell" findet nicht mehr „Schnellkochtopf").
-- Oberbegriffe: `daten/oberbegriffe.json` („Fisch": Lachs, Garnelen …).
+- Oberbegriffe: `app/js/modell/oberbegriffe.js` („Fisch": Lachs, Garnelen …).
 - Trefferzahl und „Nichts gefunden" in einer Zeile mit `role="status"`.
 
 ### 9.2 Schnell etwas für heute Abend (S42)
@@ -680,7 +680,7 @@ Fünf Felder und eine Schreibweise. Alles andere nutzt Vorhandenes (`vorab`, `wa
 
 Beim Bauen errechnet, nicht von Hand: `timerBis` (oberer Wert einer Zeitspanne), mittlere Fotofarbe, bei Ja zu Frage 5 `zeiten.gesamt` und `zeiten.amTag`.
 
-Neue Dateien in `daten/`: `abteilungen.json` (Fehler: Zutatenname ohne Abteilung), `umrechnung.json`, `oberbegriffe.json`, einmalig `schrittnummern-v1.json` (2.5).
+Neue Dateien in `daten/`: `abteilungen.json` (Fehler: Zutatenname ohne Abteilung), `umrechnung.json`, einmalig `schrittnummern-v1.json` (2.5). Die Oberbegriffe der Suche stehen im Code: `app/js/modell/oberbegriffe.js`.
 
 Geänderte Prüfung: Längen (1.2); gezählte Zutaten runden auf ganze; gezählte Eier neben Mehl (Warnung); gleiche Namen mit verschiedener Einheit über alle Rezepte (Fehler); Teilfarben-Kontrast; zu jedem `bild` gibt es `bilder/klein/`; heißer Teil ohne „abkühlen" (Warnung).
 

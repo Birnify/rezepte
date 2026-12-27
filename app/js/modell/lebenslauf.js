@@ -1,6 +1,7 @@
 // Der Lebenslauf eines Kochvorgangs (konzept-verbesserung.md 2.1 bis 2.5), soweit ihn der Stand allein sagt:
 //
-//   begonnen         ein Schritt ist getan oder ein Timer gestartet; nur geöffnet zählt nicht
+//   gestartet        „Los geht's" ist getippt: Der Plan und die Kochzeile bieten „Weiterkochen" an
+//   begonnen         ein Schritt ist getan oder ein Timer gestartet; vorher weicht er einem anderen Kochen desselben Gerichts
 //   läuft, ruht      sagt `vorgangsZustand` in laufend.js, denn dafür braucht es die Kochfolge
 //   liegen geblieben 24 Stunden keine Handlung und kein laufender Timer; fortsetzen lässt er sich weiter
 //   verfallen        nach 7 Tagen: Er wird beim nächsten Start verworfen; ein wartender Teil verfällt nie
@@ -30,6 +31,10 @@ export const liegtGeblieben = (id, jetzt = Date.now()) => jetzt - zuletzt(id) >=
 /** Der begonnene Vorgang eines Gerichts, in dem noch etwas offen ist ({ id, s, bausteine }), auch ein liegen gebliebener; sonst null. */
 export const aktiverVorgang = (r) => vorgaengeVon(r)
   .find(({ id, s, bausteine }) => !s.nurTimer && hatBegonnen(id) && bausteine.some((b) => !erledigt(r, b))) || null;
+
+/** Wie `aktiverVorgang`, auch wenn nach „Los geht's" noch nichts getan ist; der begonnene geht vor. */
+export const gestarteterVorgang = (r) => aktiverVorgang(r)
+  ?? vorgaengeVon(r).find(({ s, bausteine }) => !s.nurTimer && bausteine.some((b) => !erledigt(r, b))) ?? null;
 
 /** Die Teile eines Vorgangs, an denen schon etwas getan ist, als Menge von „rezept/teil". */
 export function begonneneTeile(id) {
@@ -83,14 +88,14 @@ function werdeMenue(id, menue) {
 }
 
 /**
- * Der gemeinsame Vorgang dieses Menüs ({ datum, zeit, gerichte }), null, wenn noch keines seiner Gerichte gekocht wird. Laufende Vorgänge
+ * Der gemeinsame Vorgang dieses Menüs ({ datum, zeit, gerichte }), null, wenn noch keines seiner Gerichte gestartet ist. Die Vorgänge
  * einzelner Gerichte gehen darin auf, mit Karte, Verlauf und Timern; der zuletzt benutzte behält seine Kennung. Ein liegen
  * gebliebener bleibt für sich, außer er gehört zu `r`. Speichert nicht.
  */
 export function menueVorgang(menue, r = null, jetzt = Date.now()) {
   // Der Vorgang eines anderen Menüs, in dem nur Begonnenes eines verlegten Gerichts steckt, bleibt dort.
   const gehoertDazu = (id) => gerichteIn(z.kochen[id]).every((rid) => menue.gerichte.some((x) => x.id === rid)) || gleicherTermin(z.kochen[id].anlass, menue);
-  const ihrer = menue.gerichte.flatMap((x) => { const a = aktiverVorgang(x); return a ? [{ ...a, eigen: x === r }] : []; })
+  const ihrer = menue.gerichte.flatMap((x) => { const a = gestarteterVorgang(x); return a ? [{ ...a, eigen: x === r }] : []; })
     .filter(({ id, eigen }) => eigen || !liegtGeblieben(id, jetzt)).filter(({ id }) => gehoertDazu(id));
   const ids = [...new Set(ihrer.map((x) => x.id))].sort((a, b) => (z.kochen[b].um ?? 0) - (z.kochen[a].um ?? 0));
   if (!ids.length) return null;

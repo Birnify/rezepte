@@ -90,6 +90,63 @@ test('Eigelb verkocht, das Eiweiß steht noch aus: Die Eier bleiben gedeckt', ()
   assert.equal(gedeckt()['ei|'], undefined);
 });
 
+test('Eigelb und Eiweiß beide verkocht, ein Haken zurück: Die Eier sind wieder da, in jeder Reihenfolge', () => {
+  for (const [ab, zurueck] of [['creme', 'creme'], ['creme', 'baiser'], ['baiser', 'creme'], ['baiser', 'baiser']]) {
+    lade(gericht('a', { creme: [[3, null, 'Eigelb']], baiser: [[3, null, 'Eiweiß']], x: [[1, 'g', 'Salz']] }));
+    plan.inDenPlan('a');
+    g.setzeImWagen('*', 'ei|', true);
+    hakeAb(rezept('a'), ab, true);
+    hakeAb(rezept('a'), ab === 'creme' ? 'baiser' : 'creme', true);
+    hakeAb(rezept('a'), zurueck, false);
+    assert.deepEqual([gedeckt()['ei|'], offen('ei|')], [{ wagen: 3 }, 0], `zuerst ${ab}, zurück ${zurueck}`);
+    const anderer = zurueck === 'creme' ? 'baiser' : 'creme';
+    hakeAb(rezept('a'), anderer, false);
+    assert.deepEqual([gedeckt()['ei|'], offen('ei|')], [{ wagen: 3 }, 0]);
+    hakeAb(rezept('a'), anderer, true);
+    hakeAb(rezept('a'), zurueck, true);
+    assert.equal(gedeckt()['ei|'], undefined, 'am Ende ist alles verbraucht');
+  }
+});
+
+/** Alle Teile in zufälliger Folge ab- und wieder anhaken, auch mehrere auf einmal; danach `pruefe`. */
+function wuerfle(teile, da, pruefe) {
+  let saat = 7;
+  const w = (n) => { saat = (saat * 1103515245 + 12345) % 2147483648; return Math.floor((saat / 2147483648) * n); };
+  lade(gericht('a', { ...teile, rest: [[1, 'g', 'Salz']] }));
+  const ids = Object.keys(teile);
+  plan.inDenPlan('a');
+  g.setzeImWagen('*', 'ei|', true);
+  z.einkauf['*'].gedeckt['ei|'].wagen = da;
+  speichern();
+  const folge = [];
+  for (let i = 0; i < 300; i += 1) {
+    for (let n = 1 + (w(3) === 0); n; n -= 1) {
+      const id = ids[w(ids.length)];
+      folge.push(id);
+      const e = (z.erledigt.a ??= {});
+      if (e[id]) delete e[id]; else e[id] = true;
+    }
+    speichern();
+    const genommen = Object.values(z.einkauf['*']?.gekocht ?? {}).reduce((n, x) => n + (x['ei|']?.wagen ?? 0), 0);
+    pruefe(gedeckt()['ei|']?.wagen ?? 0, genommen, folge.slice(-6).join(' '));
+  }
+}
+test('Eier: Wer alle hatte, hat für die offenen Teile immer genug, egal in welcher Folge die Haken kommen und gehen', () => {
+  for (const teile of [
+    { a: [[4, null, 'Eigelb']], b: [[3, null, 'Eiweiß']] },
+    { a: [[3, null, 'Eigelb']], b: [[3, null, 'Eiweiß']], c: [[2, null, 'Eigelb']] },
+    { a: [[3, null, 'Eigelb']], b: [[4, null, 'Eiweiß']], c: [[2, null, 'Ei']], d: [[2, null, 'Eigelb']] }
+  ]) {
+    lade(gericht('a', teile));
+    const alle = einkaufsListe(rezept('a')).kaufen[0].menge;
+    wuerfle(teile, alle, (da, genommen, folge) => {
+      assert.equal(offen('ei|'), 0, folge);
+      assert.equal(da + genommen, alle, `kein Ei verloren oder dazu: ${folge}`);
+    });
+    wuerfle(teile, alle - 2, (da, genommen, folge) => assert.equal(da + genommen, alle - 2, `nur ein Teil war da: ${folge}`));
+  }
+});
+
 test('Körner und Prisen aus dem Vorrat stehen ohne Menge; was abgewogen gebraucht wird, behält sie', () => {
   lade(gericht('a', { x: [[8, null, 'Pfefferkörner'], [1, 'Prise', 'Muskat', true], [1, 'Prise', 'Zimt']] }), gericht('b', { x: [[4, 'g', 'Pfefferkörner']] }));
   const { kaufen, vorrat } = einkaufsListe(rezept('a'));

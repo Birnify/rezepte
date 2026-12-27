@@ -63,9 +63,14 @@ export const zeit = (t, klasse = 'fusszeit') => `<b class="${klasse}" data-rest=
 export const farbBlock = (b, titel, text) => `<div class="farbblock" style="--farbe:${esc(b.farbe || '#6E7480')}">`
   + `<b lang="de">${esc(titel)}</b>${text ? `<span lang="de">${esc(text)}</span>` : ''}</div>`;
 
-/** In der Pause: was gerade läuft, mit dem ganzen Satz. Muss man dabei rühren oder abschäumen, steht es hier. */
-export const laeuftBloecke = ({ laeuft }) => laeuft.map(({ b, satz, hinweise }) => `<div class="farbblock laeuftblock" style="--farbe:${esc(b.farbe || '#6E7480')}">`
-  + `<b lang="de">Läuft gerade: ${esc(b.name)}</b><span lang="de">${gradFest(fett([satz, ...hinweise].join(' ')))}</span></div>`).join('');
+/** Der Kopf mit Restzeit führt zur Karte des Schritts, wie jede Timerzeile. */
+const laeuftKopf = ({ b, timer, mitZeit }, klasse) => {
+  const name = `<b lang="de">Läuft gerade: ${esc(b.name)}</b>`;
+  return mitZeit ? `<button type="button" class="laeuftkopf" data-aktion="timerSprung" data-key="${esc(timer.id)}">${name}${zeit(timer, klasse)}</button>` : name;
+};
+/** In der Pause: was gerade läuft, jeder Teil einmal, mit Restzeit und ganzem Satz. Muss man dabei rühren oder abschäumen, steht es hier. */
+export const laeuftBloecke = ({ laeuft }, klasse) => laeuft.map(({ b, satz, hinweise, ...x }) => `<div class="farbblock laeuftblock" style="--farbe:${esc(b.farbe || '#6E7480')}">`
+  + `${laeuftKopf({ b, ...x }, klasse)}<span lang="de">${gradFest(fett([satz, ...hinweise].join(' ')))}</span></div>`).join('');
 
 /** Links im Kopf: das Foto des Teils, sonst wofür die Karte steht. */
 export const kopfZeichen = ({ art, karte }) => (art === 'schritt' ? punkt(karte.b, 56) : `<span class="pausenpunkt">${art === 'gang' ? glocke : uhr}</span>`);
@@ -115,7 +120,3 @@ export const kochKnoepfe = ({ zurueck, haupt }) => [
   { text: 'Zurück', symbol: 'zurueck', aktion: 'voriger', aus: !zurueck },
   { ...HAUPT[haupt.art], text: haupt.text, kurz: haupt.kurz, eng: haupt.eng, aktion: 'kochHaupt', haupt: haupt.dunkel }
 ];
-
-/** Zeile eines Timers am Telefon in der Pause. */
-export const timerZeile = (t) => `<button type="button" class="zeile gross-zeile timerzeile" data-aktion="timerSprung" data-key="${esc(t.id)}">
-    ${punkt(t.b)}<span class="zeile-text"><b lang="de">${esc(t.name)}</b>${t.abgelaufen ? '<span class="abgelaufenwort">abgelaufen</span>' : t.zustand ? `<span class="timerzustand">${esc(t.zustand)}</span>` : ''}</span>${zeit(t, t.abgelaufen ? 'timerzeit abgelaufenwort' : 'timerzeit')}</button>`;

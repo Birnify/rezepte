@@ -82,13 +82,12 @@ const gaengeBlock = (gaenge) => (gaenge.length ? `<div class="schrittteil"><h2>G
   .map((g) => `<div class="schrittzutat">${g.zeit ? `<b>${g.zeit}</b>` : ''}<span lang="de">${esc(kurz(g.r))}</span>${g.zustand ? `<small>${g.zustand}</small>` : ''}</div>`).join('')}</div></div>` : '');
 
 function pausenBlock(pause, ofen, gaenge) {
-  const { ausserdem, anrichten, bereit, gericht } = pause;
+  const { anrichten, bereit, gericht } = pause;
   const dann = pausenDann(pause);
   const spaeter = !dann && pause.dann ? danachBlock({ b: pause.dann.b, wechselZu: pause.dann.b.name, satz: pause.dann.satz.replaceAll('**', ''), gericht }) : '';
   const bereitlegen = dann?.zutaten.length
     ? `<div class="schrittteil"><h2>Dafür bereitlegen</h2><div class="schrittzutaten">${zutatenZeilen(dann.zutaten)}</div></div>` : '';
-  const wartet = ausserdem.length ? `<div class="schrittteil"><h2>${dann ? 'Außerdem wartet' : 'Wartet noch'}</h2><div class="wartende">${ausserdem.map(laufZeile).join('')}</div></div>` : '';
-  return (anrichten && !bereit ? gaengeBlock(gaenge) : '') + bereitlegen + wartet + ofenFlaeche(ofen) + spaeter;
+  return (anrichten && !bereit ? gaengeBlock(gaenge) : '') + bereitlegen + ofenFlaeche(ofen) + spaeter;
 }
 
 export function kochAblage(r, bild) {

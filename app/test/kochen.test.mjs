@@ -123,7 +123,7 @@ test('Startort: gemerkt beim Beginn, bleibt beim Blättern und Timersprung; Koch
   const r = vorbereitet('ort', 0);
   plan.setzeTermin(['ort'], heute(), '20:00'); // allein am Termin, sonst wäre es Teil eines Menüs
   k.merkeStartort(r, r.bausteine, '#/plan');
-  assert.equal(k.laufendesKochen()?.r.id === 'ort', false, 'noch nichts begonnen');
+  assert.equal(k.laufendesKochen()?.r.id, 'ort', 'gestartet');
   blaettern(r, r.bausteine, 2);
   z.timer = [{ id: 'ort/jus/s01', vorgang: v.vorgangFuer(r, r.bausteine), ende: Date.now() + 60000 }];
   folge.zeigeTimer('ort/jus/s01', null);

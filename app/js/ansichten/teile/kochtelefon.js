@@ -8,7 +8,7 @@ import { kartenAktion } from '../../modell/kochfuss.js';
 import { pfeil } from '../../ui/bausteine.js';
 import { liste as listeSymbol, uhr, aktionsSymbol } from '../../ui/icons.js';
 import {
-  fortschritt, kopfZeichen, kopfGericht, laeuftBloecke, pausenHinweise, pausenDann, restAngabe, rueckText, schrittTitel, gradFest, restHtml, mitUhr, wechselBlock, farbBlock, kochKnoepfe, timerZeile, warnZeile, ofenZiel
+  fortschritt, kopfZeichen, kopfGericht, laeuftBloecke, pausenHinweise, pausenDann, restAngabe, rueckText, schrittTitel, gradFest, restHtml, mitUhr, wechselBlock, farbBlock, kochKnoepfe, warnZeile, ofenZiel
 } from './kochteile.js';
 import { fussTimer } from './fusstimer.js';
 import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
@@ -66,14 +66,12 @@ const schrittInhalt = (r, { karte, gericht }, verdraengt) => `${wechselBlock(kar
   + `${hinweisBlock(karte.hinweise, karte.wecker, karte.warnung)}</div>${mengen(karte.zutaten, andereZahl(r) ? `<h2 class="kleintitel schritttitel">${schrittTitel(r)}</h2>` : '')}${verdraengt.map((x) => aktionsKnopf(x, true)).join('')}`;
 
 function pausenInhalt(pause) {
-  const { wechsel, satz, uhrBis, ofen, zurueckgestellt, ausserdem, wecker } = pause;
+  const { wechsel, satz, uhrBis, ofen, zurueckgestellt, wecker } = pause;
   const dann = pausenDann(pause);
   const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
   const bereitlegen = dann?.zutaten.length ? `<div><h2 class="kleintitel">Dafür bereitlegen</h2>${mengen(dann.zutaten)}</div>` : '';
-  const wartet = ausserdem.length
-    ? `<div><h2 class="kleintitel">${dann ? 'Außerdem wartet' : 'Wartet noch'}</h2><div class="karte">${ausserdem.map(timerZeile).join('')}</div></div>` : '';
-  return `${wechselBlock({ wechsel })}<div class="satzteil"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${laeuftBloecke(pause)}${hinweisBlock(pausenHinweise(pause, OFFEN_LASSEN), wecker)}</div>${ofenZiel(ofen?.ziel)}`
-    + `${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}${bereitlegen}${wartet}`;
+  return `${wechselBlock({ wechsel })}<div class="satzteil"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${laeuftBloecke(pause, 'timerzeit')}${hinweisBlock(pausenHinweise(pause, OFFEN_LASSEN), wecker)}</div>${ofenZiel(ofen?.ziel)}`
+    + `${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}${bereitlegen}`;
 }
 
 function schrittKnopf({ text, kurz, eng, symbol, symbolRechts, aktion, haupt, aus, label, klasse = '' }) {

@@ -1126,17 +1126,19 @@ function ofenWarnung({ teile, s, jetzt, ofen, timer }, schritt) {
 }
 
 /**
- * Was in der Pause läuft: [{ key, b, satz, hinweise }] je laufender Wartezeit. Im Satz kann stehen, was währenddessen zu tun ist
+ * Was in der Pause läuft: [{ key, b, satz, hinweise, timer }] je laufender Wartezeit, die kürzeste zuerst. Im Satz kann stehen, was währenddessen zu tun ist
  * („alle 15 Minuten rühren"); deshalb steht er immer da, nie nach Wortsuche.
  */
-const laufendesBild = ({ r, teile, schritte, jetzt }) => laufende(teile, jetzt).map(({ key, b }) => {
-  const s = mitKey(schritte, key);
-  return { key, b, satz: schrittText(r, s), hinweise: [hinweisZeile(r, b, s), s.lage].filter(Boolean) };
+const laufendesBild = (k) => laufende(k.teile, k.jetzt).map(({ key, b }) => {
+  const { r, jetzt } = k;
+  const s = mitKey(k.schritte, key);
+  return { key, b, satz: schrittText(r, s), hinweise: [hinweisZeile(r, b, s), s.lage].filter(Boolean), timer: timerAngabe(k.timer(key), k, jetzt) };
 });
 
 /**
- * Die Pause. Ist kein Schritt mehr offen (`nurNochWarten`), kommt nichts Neues: `dann` ist null, solange es läuft, und
- * `ausserdem` nennt alles, was noch läuft. `b`: um welchen Teil es in der Pause geht, auch wenn beides leer ist.
+ * Die Pause. Ist kein Schritt mehr offen (`nurNochWarten`), kommt nichts Neues, und `dann` ist null, solange es läuft. `laeuft` nennt jede
+ * Wartezeit einmal; `mitZeit`: Ihre Restzeit steht dort, denn der Satz zählt sie nicht schon herunter. `b`: um welchen Teil es in der
+ * Pause geht, auch wenn nichts läuft.
  */
 function pausenBild(k, voraus) {
   const { r, teile, s, jetzt, timer, ofen } = k;
@@ -1153,7 +1155,7 @@ function pausenBild(k, voraus) {
     satz: nachsehen ? nachsehZeilen(r, schritt.b, schritt, false)[0] || 'Kurz nachsehen.' : schrittText(r, schritt),
     zutaten: nachsehen ? [] : zutatenVon(r, schritt)
   };
-  const ausserdem = laufende(teile, jetzt).filter((w) => w.teil !== dann?.schritt.teil).map((w) => timerAngabe(timer(w.key), k, jetzt));
+  const wartezeiten = laufendesBild(k);
   // Bei Stunden sagt die Uhrzeit mehr als der Countdown.
   const wann = n.weiterUm - jetzt > 60 * MINUTE ? `, ${gegenText(n.weiterUm, jetzt)}` : '';
   // Worauf der Ofen eines anderen Kochens warten lässt, ist nur geschätzt: Uhrzeit statt Countdown.
@@ -1163,14 +1165,15 @@ function pausenBild(k, voraus) {
   const anrichten = anrichtenPause(k, n);
   if (n.schritt) satz = anrichten ? 'Jetzt anrichten.' : 'Der Timer ist abgelaufen.';
   else if (anrichten) satz = `${anrichten.vorbereitet ? 'Alles vorbereitet.' : 'Gerade ist nichts zu tun.'} Anrichten ab **${uhrzeit(anrichten.ab)}**.`;
-  else if (nurNochWarten) satz = ausserdem.length > 1 ? 'Jetzt laufen nur noch Wartezeiten.' : `Jetzt läuft nur noch ${ausserdem[0].name}: ${ausserdem[0].zustand}.`;
+  else if (nurNochWarten) satz = wartezeiten.length > 1 ? 'Jetzt laufen nur noch Wartezeiten.' : `Jetzt läuft nur noch ${wartezeiten[0].b.name}: ${wartezeiten[0].timer.zustand}.`;
+  const imSatz = !n.schritt && !anrichten && !nurNochWarten && !geschaetzt && wartezeiten.length === 1;
   const laeuft = timerListe().filter((t) => gehoertZu(t, k.id) && !abgelaufen(t, jetzt)).sort((a, b) => a.ende - b.ende);
   const lang = laeuft.find(istLangerTimer);
   const laeutet = laeuft.find((t) => istPausenTimer(t) && !istLangerTimer(t));
   return {
     offenLassen: laeuft.some((t) => !istLangerTimer(t)), wecker: lang ? { ende: lang.ende } : null, laeutetUm: laeutet ? uhrzeit(laeutet.ende) : null,
     wechsel: ruecknahmeBlock(k), bereit: !!n.schritt, weiterUm: n.weiterUm, uhrBis: n.schritt || geschaetzt ? null : n.weiterUm,
-    b: dann?.b ?? ausserdem[0]?.b ?? schritt.b, gericht: r.gerichte && dann ? kurz(gerichtVon(r, dann.b)) : null, nurNochWarten, satz, laeuft: laufendesBild(k), anrichten, dann, ausserdem, ofen: n.schritt ? null : ofenGrund(amOfen, jetzt),
+    b: dann?.b ?? wartezeiten[0]?.b ?? schritt.b, gericht: r.gerichte && dann ? kurz(gerichtVon(r, dann.b)) : null, nurNochWarten, satz, laeuft: wartezeiten.map((x) => ({ ...x, mitZeit: !imSatz })), anrichten, dann, ofen: n.schritt ? null : ofenGrund(amOfen, jetzt),
     zurueckgestellt: n.zurueckgestellt.filter((x) => x.nach).map(({ schritt: x, nach }) => ({
       b: x.b, schritt: x, nach, text: `${x.b.name} (${timerDauer(x.timer)}, dabeibleiben) erst nach ${nach.name}.`
     }))
@@ -1276,7 +1279,7 @@ function timerBild(k, schritt, pause) {
   const erschienen = (t) => !s.ansicht && !!s.erschienen?.includes(t.id);
   const angabe = (t) => timerAngabe(t, k, jetzt);
   const inPause = (t) => !!pause && gehoertZu(t, id)
-    && (pause.ausserdem.some((x) => x.id === t.id) || (!!pause.dann && timerOrt(t).b === pause.dann.b && t.ende === pause.weiterUm));
+    && (pause.laeuft.some((x) => x.timer.id === t.id) || (!!pause.dann && timerOrt(t).b === pause.dann.b && t.ende === pause.weiterUm));
   return {
     leisten: alle.filter((t) => abgelaufen(t, jetzt) && !erschienen(t)).map(angabe),
     kapseln: alle.filter((t) => !abgelaufen(t, jetzt) && t.id !== eigener && !inPause(t)).map(angabe)

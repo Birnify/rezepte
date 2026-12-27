@@ -366,6 +366,7 @@
           "text": "Für Bratensaucen auf **Stufe 6** offen auf **{600} ml** einkochen (ca. **50 Minuten**), abschäumen.",
           "timer": 50,
           "frei": true,
+          "dabei": "dabei abschäumen",
           "waehrend": null,
           "hinweis": "Nur nach Wunsch. Nicht salzen"
         }

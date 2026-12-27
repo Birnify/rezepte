@@ -10,7 +10,7 @@
   ],
   "portionen": 1,
   "zeiten": {
-    "arbeit": 30,
+    "arbeit": 40,
     "gesamt": 60,
     "amTag": 60
   },
@@ -58,7 +58,7 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 30,
+      "arbeit": 40,
       "geraete": [
         "Topf mit schwerem Boden",
         "feines Sieb",

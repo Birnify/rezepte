@@ -141,14 +141,14 @@ export function zurGemerktenStelle(r, bausteine) {
 }
 
 /**
- * Das zuletzt benutzte, noch nicht beendete Kochen ({ id, r, bausteine, i }), sonst null. Beendet ist es nach „Fertig"
- * (Vorgang weg) oder wenn alle Teile abgehakt sind; auf Schritt 1 ist noch nichts begonnen, und liegen Gebliebenes zählt nicht.
+ * Das zuletzt benutzte, noch nicht beendete Kochen ({ id, r, bausteine, i }), sonst null. Es gilt ab „Los geht's". Beendet ist es
+ * nach „Fertig" (Vorgang weg) oder wenn alle Teile abgehakt sind; liegen Gebliebenes zählt nicht.
  */
 export function laufendesKochen(jetzt = Date.now()) {
   let beste = null;
   for (const [id, s] of Object.entries(z.kochen)) {
     const um = s.um ?? s.begonnen ?? 0;
-    if (s.nurTimer || !hatBegonnen(id) || liegtGeblieben(id, jetzt) || (beste && um < beste.um)) continue;
+    if (s.nurTimer || liegtGeblieben(id, jetzt) || (beste && um < beste.um)) continue;
     const v = vorgang(id);
     if (!v || v.bausteine.every((b) => erledigt(v.r, b))) continue;
     const schritte = kochSchritte(v.r, v.bausteine).length;

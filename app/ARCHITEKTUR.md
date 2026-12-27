@@ -156,7 +156,7 @@ Die Zeit ist `zeiten.amTag`. Merkmale filtern über `r.merkmale`; Regeln und Wor
 - **Kaufeinheit** (`modell/posten.js`, rein): Aus einer Zutat wird ein Posten `name|einheit` in der Einheit, in der man die Ware kauft
   („36 g Eigelb" → 2 Eier). Regeln und Gewichte stehen in `daten/umrechnung.json`. Gerechnet wird genau; was man kauft, rundet `ganze`
   (Gezähltes ganz, g und ml glatt nach oben). Mengen einer Ware nur mit `addiere` zusammenzählen: Eigelb und Eiweiß (`teilVon`) stecken im
-  selben Ei, es zählt das Größere von beiden.
+  selben Ei, es zählt das Größere von beiden. Geht ein Haken zurück, verteilt `gleicheEierAus` (`gedeckt.js`) die Eier zwischen offenen und gemachten Teilen neu.
 - **Bedarf** (`modell/einkauf.js`): `bedarfVon(rezepte)` zählt genau; `einkaufsListe` macht daraus Zeilen ohne Stand.
 - **Was schon da ist** (`modell/gedeckt.js`): „habe ich" und „im Wagen" als Mengen je Posten; offen ist der Rest. Alle Gerichte im Plan
   teilen sich die Liste `*`, auch „Kaufen <Gericht>" zeigt sie. Nur ein Rezept außerhalb des Plans hat eine eigene, sie verfällt nach 7 Tagen.
@@ -241,7 +241,7 @@ Lesen und Ändern als Funktionen im passenden Modell.
   Jedes Gericht hat höchstens einen: `oeffneVorgang(r, teile)` findet oder beginnt ihn oder nimmt die Teile dazu, `kocheTeile` (Bereitstellen)
   nimmt auch nicht Begonnenes heraus. Adressen von früher (`kochen/<rezept>/<teile>`) führen über `routen.js` dorthin; die Adresse eines
   beendeten Vorgangs führt zum Bereitstellen und beginnt nichts.
-- **Lebenslauf** (`modell/lebenslauf.js`): begonnen, nach 24 Stunden ohne Handlung und laufenden Timer liegen geblieben (nicht mehr in der
+- **Lebenslauf** (`modell/lebenslauf.js`): gestartet ab „Los geht's" (`gestarteterVorgang`: Kochzeile, „Weiterkochen" und „… dazunehmen" im Plan), begonnen ab dem ersten Schritt oder Timer (`aktiverVorgang`: Rechnung, Bereitstellen), nach 24 Stunden ohne Handlung und laufenden Timer liegen geblieben (nicht mehr in der
   Kochzeile, im Blatt „Läuft gerade" und beim Bereitstellen fortsetzbar), nach 7 Tagen verworfen. Ein wartender Teil verfällt nie von selbst. `ordneKochstand` räumt beim Start und beim Zurückkehren auf und bringt
   Stände früherer Fassungen in diese Form. Den Zustand samt „läuft" und „ruht" nennt `vorgangsZustand` (`laufend.js`).
 - **Wartender Teil:** „Fertig" hakt nur getane Teile ab. Läuft am Ende eines Teils noch eine Wartezeit, bleibt er offen und sein Timer läuft mit
@@ -259,7 +259,7 @@ Lesen und Ändern als Funktionen im passenden Modell.
   beschreibt den ganzen Bildschirm: Karte oder Pause, Hauptknopf, Nebenaktionen, Timer, Balken, Ablauf. Die Ansichten zeigen es nur an;
   Texte und Knopfarten kommen aus dem Modell. Eine neue Knopfart: im Modell `{ art, text }`, in `ansichten/kochen.js` die Funktion dazu.
 - **Pause:** `pause.laeuft` nennt je laufender Wartezeit den ganzen Satz samt Hinweis, immer und nie nach Wortsuche: Er kann etwas verlangen
-  („alle 15 Minuten rühren"). Er gehört zum gelesenen Text (`leseText`); die Maßprobe misst ihn in den Fällen „Pause".
+  („alle 15 Minuten rühren"). Jeder Teil steht nur dort, mit seiner Restzeit (`mitZeit`); läuft nur einer und zählt der Pausensatz ihn schon herunter, ohne. Er gehört zum gelesenen Text (`leseText`); die Maßprobe misst ihn in den Fällen „Pause".
 - Ansehen (Balken, Ablauf, Zurück) ändert nur die Anzeige; erledigt wird allein über den Hauptknopf und „Diesen jetzt machen".
 - **Ofen** (`modell/ofen.js`, rein; Konzept 5.2): `belegungVon` sagt, ob ein Teil den Ofen belegt (vom ersten Schritt mit `geraet`, bis der erste Schritt
   nach der Ofenzeit getan ist; der abgelaufene Timer allein gibt ihn nicht frei). Regel 8, 9 und die Blockade stehen in `jetztDran`
@@ -355,7 +355,7 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - **Übersicht:** `ui/kartenhoehe.js` hält jede Rezeptkarte bei 100 px (Untertitel eine Zeile, zur Not keine), `ui/kapselreihe.js` lässt die Kapselreihe rechts auslaufen, solange dort noch Kapseln kommen, und rollt eine Kapsel mit Tastaturfokus ins Bild.
 - **Ganzes Rezept** (`ansichten/ganz.js`, `#/rezept/<rezept>/ganz`; Konzept `konzept-ganzes-rezept.md`): nur zum Lesen, keine Haken und Timer. Ablauf, längstes
   Ruhen, „währenddessen", Geräte und Bildnachweis kommen aus `modell/ganzesrezept.js`. Der Sprung zum Teil ist eine Aktion, kein Anker. `ui/haftend.js` merkt,
-  welcher Teilkopf haftet. `teile/schrittzeile.js` ist die eine Schrittzeile für diese Seite und die Teilseite. „ganz" ist als Kennung eines Teils gesperrt.
+  welcher Teilkopf haftet. Das Schrittfeld `dabei` ergänzt die Marke „Hände frei" um das, was man zwischendurch tut (`freiMarke`). `teile/schrittzeile.js` ist die eine Schrittzeile für diese Seite und die Teilseite. „ganz" ist als Kennung eines Teils gesperrt.
 - **Teilfarben:** Ob Schwarz oder Weiß darauf steht, entscheidet `schriftAuf` (`helfer.js`) nach dem Kontrast; `werkzeug/format7.mjs` prüft mit derselben Funktion.
 - `modell/schrittzutaten.js`: Zutaten eines Schritts aus dem Satz, Mengen im Satz umrechnen. `modell/rangfolge.js`: was bei vollem Bildschirm weicht (`data-weg`: Ablage, `data-eng`: Kopf, Abstände, Knöpfe). Beide rein und getestet.
 - `ansichten/teile/kochtafel.js` (Karte mit Satz), `kochablage.js` (Timer, Zutaten des Schritts, „Danach"); `kochen.js` setzt sie je Lage zusammen.

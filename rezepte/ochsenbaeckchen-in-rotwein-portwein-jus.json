@@ -425,6 +425,7 @@
           "text": "Ca. **45 Minuten** einkochen und weiter abschöpfen.",
           "timer": 45,
           "frei": true,
+          "dabei": "dabei abschöpfen",
           "waehrend": null,
           "hinweis": "Erst dann abschmecken.",
           "fertig": "die Jus den Löffelrücken überzieht (auf ca. ein Viertel eingekocht)"

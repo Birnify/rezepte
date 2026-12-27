@@ -71,6 +71,42 @@ function gibZurueck(gedeckt, genommen) {
   }
 }
 
+/** `n` von einem Gedeckten zum anderen, zuerst „habe ich"; liefert, wie viel es war. */
+function verschiebe(von, nach, key, n) {
+  let rest = n;
+  for (const feld of FELDER) {
+    const menge = runde(Math.min(rest, zahl(von[key]?.[feld])), 3);
+    if (!(menge > 0)) continue;
+    const s = (nach[key] ??= {});
+    s[feld] = runde(zahl(s[feld]) + menge, 3);
+    von[key][feld] = runde(von[key][feld] - menge, 3);
+    if (!von[key][feld]) delete von[key][feld];
+    rest -= menge;
+  }
+  if (von[key] && leer(von[key])) delete von[key];
+  return n - rest;
+}
+/**
+ * Eigelb und Eiweiß stammen aus demselben Ei; verbucht hat es, wer als Letzter gemacht war. Ist ein Haken wieder weg, stimmt das nicht
+ * mehr: Was den offenen Teilen jetzt fehlt, geben die gemachten zurück, wenn sie mehr verbucht haben, als sie zusammen brauchen, und
+ * umgekehrt. `konto`: { gemachter Teil: was er genommen hat }; `offen` und `alles`: der Bedarf ohne und mit den gemachten Teilen.
+ * An allen anderen Waren ändert sich nichts, denn da braucht jeder Teil seine eigene Menge.
+ */
+function gleicheEierAus(gedeckt, konto, keys, offen, alles) {
+  for (const key of keys) {
+    if (Object.keys(alles.get(key)?.geteilt ?? {}).length < 2) continue;
+    const jetzt = zahl(offen.get(key)?.menge);
+    const fehlend = jetzt - summe(gedeckt[key]);
+    const verbucht = Object.values(konto).reduce((n, x) => n + summe(x[key]), 0);
+    const zuViel = verbucht - (alles.get(key).menge - jetzt);
+    let rest = fehlend > 0 ? Math.min(fehlend, zuViel) : Math.min(-fehlend, -zuViel);
+    for (const x of Object.values(konto)) {
+      if (rest < 0.001) break;
+      rest -= fehlend > 0 ? verschiebe(x, gedeckt, key, rest) : verschiebe(gedeckt, x, key, rest);
+    }
+  }
+}
+
 /** Haken unter ihrem heutigen Schlüssel. */
 function nachPosten(haken) {
   const alt = {};
@@ -190,15 +226,23 @@ function geordnet(ort, jetzt) {
   const bedarf = bedarfVon(rezepte);
   const gedeckt = inHeutigenPosten(e?.gedeckt, bedarf);
   const gekocht = {};
-  const vorher = e?.gekocht;
+  const vorher = structuredClone(e?.gekocht);
   const eben = new Set();
+  const zurueck = new Map(); // Teile, deren Haken wieder weg ist
   for (const r of rezepte) for (const b of r.bausteine) {
     const teil = `${r.id}/${b.id}`;
     // Ohne `gekocht` beginnt die Liste erst: Was schon gemacht ist, stand nie darauf.
     if (schonGemacht(r, b)) {
       gekocht[teil] = vorher?.[teil] ?? {};
       if (vorher && !vorher[teil]) eben.add(teil);
-    } else if (vorher?.[teil]) gibZurueck(gedeckt, vorher[teil]);
+    } else if (vorher?.[teil]) zurueck.set(teil, new Set(teilPosten(r, b).map((x) => x.key)));
+  }
+  for (const [teil, keys] of zurueck) {
+    gibZurueck(gedeckt, vorher[teil]);
+    delete vorher[teil];
+    zurueck.delete(teil);
+    // Was gerade erst abgehakt wurde, verbraucht erst danach; was noch zurückkommt, gilt bis dahin als gemacht.
+    gleicheEierAus(gedeckt, vorher, keys, bedarfVon(rezepte, eben, zurueck), bedarfVon(rezepte, new Set([...eben, ...Object.keys(vorher)])));
   }
   if (eben.size) {
     let mit = bedarfVon(rezepte, eben);

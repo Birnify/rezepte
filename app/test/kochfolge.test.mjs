@@ -12,6 +12,8 @@ const { timerDauer, timerKurz } = await import('../js/helfer.js');
 const t = await import('../js/modell/timer.js');
 const f = await import('../js/modell/kochfolge.js');
 const { fertigGekocht } = await import('../js/modell/abschluss.js');
+globalThis.document ??= { addEventListener() {}, querySelector: () => null, getElementById: () => null }; // die Ansicht horcht beim Laden
+const { kochTelefon } = await import('../js/ansichten/teile/kochtelefon.js');
 
 const MIN = 60000;
 const START = 1_000_000_000;
@@ -557,7 +559,7 @@ test('Pause am Schluss: kein „Dann …", sondern was noch läuft', () => {
   assert.equal(k.weiter(0), 'pause');
   const { pause } = k.bild(0);
   assert.deepEqual([pause.nurNochWarten, pause.dann, pause.satz], [true, null, 'Jetzt laufen nur noch Wartezeiten.']);
-  assert.deepEqual(pause.ausserdem.map((x) => x.name).sort(), ['A', 'B']);
+  assert.deepEqual(pause.laeuft.map((x) => x.b.name).sort(), ['A', 'B']);
   const e = kunst('nureiner', { a: [warte(120, { text: 'Kalt stellen.' })] });
   e.weiter(0);
   assert.equal(e.bild(0).pause.satz, 'Jetzt läuft nur noch A: im Kühlschrank.');
@@ -698,7 +700,7 @@ test('Beliebige Handlungen in beliebiger Folge: Der Stand bleibt schlüssig, und
       const b = f.kochBild(r, bausteine, jetzt);
       assert.deepEqual(b.folge.map((e) => e.key).sort(), [...nummern].sort(), r.id);
       assert.equal(new Set(z.timer.map((x) => x.id)).size, z.timer.length);
-      assert.ok(b.karte || b.pause.dann || (b.pause.nurNochWarten && b.pause.ausserdem.length));
+      assert.ok(b.karte || b.pause.dann || (b.pause.nurNochWarten && b.pause.laeuft.length));
     }
     f.zurAktuellen(r, bausteine, jetzt);
     for (let n = 0; ; n++) {
@@ -756,6 +758,27 @@ test('Weckzeit in Worten', () => {
   const jetzt = new Date(2026, 11, 26, 9, 13).getTime();
   assert.deepEqual([7, 24, 36, 96, 24 * 14].map((h) => kochen.weckzeit(jetzt + h * 60 * MIN, jetzt)),
     ['heute 16:13', 'morgen 9:13', 'morgen 21:13', 'Mi. 9:13', 'Sa., 9.1. 9:13']);
+});
+
+test('Pause mit mehreren Wartezeiten: jeder Teil einmal, mit seiner Restzeit im Block, und nirgends sonst', () => {
+  const k = kunst('doppelt', { a: [warte(90, { text: 'Fleisch schmoren.' }), hand], b: [warte(30, { text: 'Teig ruhen lassen.' }), hand] });
+  while (k.karte(0) !== 'pause') k.weiter(0);
+  const { pause, kapseln, timerZeile } = k.bild(0);
+  assert.deepEqual(pause.laeuft.map((x) => [x.b.name, x.timer.zeit, x.mitZeit]), [['B', '30:00', true], ['A', '1:30 Std.', true]]);
+  assert.deepEqual([kapseln, timerZeile], [[], null], 'im Fuß und in der Ablage steht keiner noch einmal');
+  const html = kochTelefon(k.r, k.bild(0), '');
+  for (const name of ['Läuft gerade: A', 'Läuft gerade: B', 'data-rest']) assert.equal(html.split(name).length - 1, name === 'data-rest' ? 2 : 1, name);
+  assert.doesNotMatch(html, /Außerdem wartet|Wartet noch/);
+});
+
+test('Pause mit einer Wartezeit: Die Zeit steht nur im Satz; am Schluss, wo der Satz keine nennt, im Block', () => {
+  const k = kunst('eine', { a: [warte(20, { text: 'Garen.' }), hand] });
+  assert.equal(k.weiter(0), 'pause');
+  assert.match(k.bild(0).pause.satz, /20:00/);
+  assert.deepEqual(k.bild(0).pause.laeuft.map((x) => x.mitZeit), [false]);
+  const e = kunst('schluss', { a: [warte(20, { text: 'Kalt stellen.' })], b: [hand] });
+  while (e.karte(0) !== 'pause') e.weiter(0);
+  assert.deepEqual([e.bild(0).pause.nurNochWarten, e.bild(0).pause.laeuft.map((x) => x.mitZeit)], [true, [true]]);
 });
 
 test('Die Pause zeigt den ganzen Satz jeder laufenden Wartezeit, auch wenn er nebenbei etwas verlangt', () => {
