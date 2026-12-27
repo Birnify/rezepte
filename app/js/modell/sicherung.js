@@ -8,9 +8,8 @@ import { ausText, Veraltet, Gesperrt } from '../kern/zustand.js';
 import { isoTag } from '../helfer.js';
 import { z, speichern, ersetze, FORM } from './stand.js';
 import { daten, rezept } from './rezepte.js';
-import { istBegonnen } from './vorgang.js';
 import { abgelaufen } from './timer.js';
-import { ordneKochstand } from './lebenslauf.js';
+import { ordneKochstand, bleibtBeimOrdnen } from './lebenslauf.js';
 import { inFormat2, gleicheRezepteAb } from './umwandlung.js';
 
 const ART = 'rezepte-stand';
@@ -72,14 +71,15 @@ export function liesSicherung(text, jetzt = Date.now()) {
   return { art: 'gut', stand, vom, verloren };
 }
 
-/** Für die Gegenüberstellung: { gerichte (Rezepte), unbekannt, vorgaenge, timer, abgelaufen } als Rezepte und Zahlen. */
+/** Für die Gegenüberstellung: { gerichte (Rezepte), unbekannt, vorgaenge, timer, abgelaufen } als Rezepte und Zahlen. Gezählt wird nur, was nach dem Laden bleibt. */
 export function standUebersicht(stand = z, jetzt = Date.now()) {
   const gerichte = stand.plan.map((e) => rezept(e.rezept)).filter(Boolean);
-  const timer = stand.timer.filter((t) => rezept(t.id.split('/')[0]));
+  const bleibt = bleibtBeimOrdnen(stand, jetzt);
+  const timer = bleibt.timer.filter((t) => rezept(t.id.split('/')[0]));
   return {
     gerichte,
     unbekannt: stand.plan.length - gerichte.length,
-    vorgaenge: Object.values(stand.kochen).filter((s) => istBegonnen(s) && rezept(s.anlass.rezept)).length,
+    vorgaenge: bleibt.vorgaenge,
     timer: timer.length,
     abgelaufen: timer.filter((t) => abgelaufen(t, jetzt)).length
   };

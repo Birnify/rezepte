@@ -76,15 +76,26 @@ test('Liegen gebliebenes: keine Kapsel mehr, aber fortsetzbar; ein laufender Tim
   assert.equal(l.liegtGeblieben(id, T + TAG), false);
 });
 
-test('Nach 7 Tagen verfällt ein Vorgang samt Timern; auch ein loser Timer', () => {
+test('Nach 7 Tagen verfällt ein Vorgang samt Timern; auch ein loser Timer mitten im Teil', () => {
   neu();
   const id = koche([teig], 1);
-  z.timer.push({ id: 'lauf/oel/s02', vorgang: null, ende: um(30), dauer: 30 });
+  z.timer.push({ id: 'lauf/oel/s01', vorgang: 'laengstweg', ende: um(30), dauer: 30 });
   assert.equal(l.ordneKochstand(um(45) + 7 * TAG - 1), true, 'der lose Timer ist schon länger abgelaufen');
   assert.deepEqual([Object.keys(z.kochen), z.timer.length], [[id], 1]);
   assert.equal(l.ordneKochstand(um(45) + 7 * TAG), true);
   assert.deepEqual([z.kochen, z.timer], [{}, []]);
   assert.equal(l.ordneKochstand(), false, 'nichts zu tun, nichts gespeichert');
+});
+
+test('Ein wartender Teil verfällt nie von selbst; „Erledigt" im Plan beendet das', () => {
+  oelWartet({ geplant: true });
+  t.stelleAlleStill(um(31));
+  assert.equal(l.ordneKochstand(um(30) + 30 * TAG), false);
+  assert.equal(l.wartet(r, oel), true, 'beginnt nie wieder bei Schritt 1');
+  assert.deepEqual(k.wartetAngabe(l.wartenderTeil(r, oel), um(30) + 30 * TAG), { text: 'abgelaufen', um: true });
+  z.erledigt = { lauf: { oel: true } };
+  assert.equal(l.ordneKochstand(um(30) + 30 * TAG), true);
+  assert.deepEqual(z.timer, []);
 });
 
 test('Jedes Gericht hat einen Kochvorgang: Neue Teile kommen dazu, Begonnenes bleibt, Unbegonnenes lässt sich herausnehmen', () => {
@@ -300,6 +311,94 @@ test('Umwandlung: übriger Timer wird wartender Teil, `nurTimer` entfällt, zwei
   assert.deepEqual(z.kochen.zwei.fertig, ['lauf/teig/s01', 'lauf/teller/s01']);
   assert.deepEqual(z.timer.map((x) => x.vorgang), ['zwei', null]);
   assert.equal(l.ordneKochstand(um(3)), false, 'ein zweites Mal ändert nichts');
+});
+
+test('Zwei Vorgänge mit gemeinsamem Teil werden einer: Getan ist, was in einem getan ist; kein Timer an einem überholten Schritt', () => {
+  const lang = teil('lang', [{ timer: 45, frei: true }, {}, {}, { timer: 20, frei: true }, {}]);
+  const gericht = { ...r, id: 'zwei', bausteine: [lang, teller] };
+  const schritte = (...n) => n.map((i) => `zwei/lang/s0${i}`);
+  const fall = (alt, jung, timer) => {
+    neu();
+    daten.rezepte = [gericht];
+    z.kochen = {
+      alt: { ...v.leererVorgang(gericht, [lang], um(0)), fertig: alt, um: um(0) },
+      jung: { ...v.leererVorgang(gericht, [lang, teller], um(1)), fertig: jung, um: um(1) }
+    };
+    z.timer = timer;
+    assert.equal(l.ordneKochstand(um(3)), true);
+    assert.deepEqual(Object.keys(z.kochen), ['jung']);
+  };
+  const timer = (i, vorgang) => ({ id: `zwei/lang/s0${i}`, vorgang, ende: um(45), dauer: 45 });
+  // Der ältere ist weiter und wartet am vierten Schritt; der jüngere hängt noch am ersten.
+  fall(schritte(1, 2, 3, 4), schritte(1), [timer(4, 'alt'), timer(1, 'jung')]);
+  assert.deepEqual(z.kochen.jung.fertig, schritte(1, 2, 3, 4));
+  assert.deepEqual(z.timer.map((x) => [x.id, x.vorgang]), [['zwei/lang/s04', 'jung']]);
+  assert.equal(f.kochBild(gericht, [lang, teller], um(3)).karte.key, 'zwei/teller/s01');
+  // Der jüngere ist weiter: Der Timer des älteren ist überholt.
+  fall(schritte(1), schritte(1, 2), [timer(1, 'alt')]);
+  assert.deepEqual([z.kochen.jung.fertig, z.timer], [schritte(1, 2), []]);
+  // Ein Timer am nächsten offenen Schritt bleibt.
+  fall(schritte(1), schritte(1, 2, 3), [timer(4, 'jung')]);
+  assert.equal(z.timer.length, 1);
+});
+
+test('Wartet ein gebrauchter Teil noch, ist der Teil nicht vorgewählt, aber wählbar, und nennt den Grund', () => {
+  const braucht = { ...teller, braucht: ['oel'] };
+  const gericht = { ...r, bausteine: [oel, teig, braucht] };
+  oelWartet({ geplant: true });
+  daten.rezepte = [gericht];
+  const zeile = () => teileZurWahl(gericht, k.kochAuswahl(gericht)).find((x) => x.b === braucht);
+  assert.deepEqual([zeile().vorgewaehlt, zeile().laeuft, zeile().wartet], [false, null, null]);
+  assert.match(k.wartetAufAngabe(zeile().wartetAuf, um(1)), /^wartet auf OEL · fertig gegen /);
+  assert.equal(k.wartetAufAngabe(zeile().wartetAuf, um(31)), 'wartet auf OEL · abgelaufen');
+  hakeAb(gericht, 'oel', true);
+  assert.deepEqual([zeile().vorgewaehlt, zeile().wartetAuf], [true, null]);
+});
+
+test('Auch ein halb fertiger Teil mit losem Timer ist noch nicht da; ebenso einer, der im laufenden Kochen nur noch wartet', () => {
+  const braucht = { ...teller, braucht: ['teig', 'oel'] };
+  const gericht = { ...r, bausteine: [oel, teig, braucht] };
+  const zeile = () => teileZurWahl(gericht, k.kochAuswahl(gericht)).find((x) => x.b === braucht);
+  neu({ geplant: true });
+  daten.rezepte = [gericht];
+  hakeAb(gericht, 'oel', true);
+  z.timer = [{ id: 'lauf/teig/s01', vorgang: 'gibtsnichtmehr', ende: um(45), dauer: 45 }];
+  z.plan[0].tage = { teig: '2099-01-01' };
+  assert.equal(zeile().vorgewaehlt, false);
+  assert.match(k.wartetAufAngabe(zeile().wartetAuf, um(1)), /^wartet auf TEIG · Timer läuft bis /);
+  neu({ geplant: true });
+  daten.rezepte = [gericht];
+  const id = k.oeffneVorgang(gericht, [oel], um(0));
+  for (let i = 0; i < 2; i++) f.weiter(gericht, [oel], um(0));
+  assert.equal(z.timer[0].vorgang, id);
+  assert.match(k.wartetAufAngabe(zeile().wartetAuf, um(1)), /^wartet auf OEL · fertig gegen /);
+});
+
+test('Termin auf einen anderen Tag: Nicht Begonnenes verlässt das Kochen; Rückgängig; neue Uhrzeit oder erster Termin ändern nichts', () => {
+  neu({ geplant: true });
+  const id = koche([teig, teller], 1);
+  plan.setzeTermin([r.id], heute(), '20:00');
+  assert.equal(z.kochen[id].teile.length, 2, 'derselbe Tag');
+  const { rueckgaengig } = plan.setzeTermin([r.id], '2099-01-01');
+  assert.deepEqual([z.kochen[id].teile, z.timer.length], [['lauf/teig'], 1]);
+  assert.equal(rueckgaengig(), true);
+  assert.deepEqual(z.kochen[id].teile, ['lauf/teig', 'lauf/teller']);
+  neu();
+  plan.inDenPlan(r.id);
+  const ohne = koche([teig, teller], 1);
+  plan.setzeTermin([r.id], heute());
+  assert.equal(z.kochen[ohne].teile.length, 2, 'erster Termin');
+});
+
+test('Aus dem Plan: Die Timer wartender Teile enden mit, neu eingeplant beginnt alles von vorn; Rückgängig bringt sie zurück', () => {
+  oelWartet({ geplant: true });
+  const weg = plan.ausDemPlan(r.id);
+  assert.deepEqual([weg.timer, z.timer], [1, []]);
+  assert.equal(weg.rueckgaengig(), true);
+  assert.equal(l.wartet(r, oel), true);
+  plan.ausDemPlan(r.id);
+  plan.setzeTermin([r.id], heute());
+  assert.deepEqual([l.wartet(r, oel), ids(k.kochAuswahl(r).bausteine)], [false, ['oel', 'teig', 'teller']]);
 });
 
 test('Ein alter Timer mitten im Teil heißt nicht „wartet"; „Timer beenden" hakt nichts ab', () => {

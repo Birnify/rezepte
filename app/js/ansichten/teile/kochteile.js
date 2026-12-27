@@ -4,7 +4,7 @@ import { faktor, portionen } from '../../modell/rezepte.js';
 import { vorgang } from '../../modell/vorgang.js';
 import { stelleText } from '../../modell/kochfolge.js';
 import { punkt } from '../../ui/bausteine.js';
-import { zeitHtml } from '../../ui/timerkapsel.js';
+import { zeitHtml } from '../../ui/zeit.js';
 import { aktionsSymbol } from '../../ui/icons.js';
 
 /** Die Stelle im Balken (ab 0): die gezeigte Karte, in der Pause das zuletzt Erledigte. */
@@ -78,6 +78,6 @@ export const kochKnoepfe = ({ zurueck, haupt }) => [
   { ...HAUPT[haupt.art], text: haupt.text, kurz: haupt.kurz, eng: haupt.eng, aktion: 'kochHaupt', haupt: haupt.dunkel }
 ];
 
-/** Zeile eines Timers am Telefon: in der Pause und im Blatt „Alle Timer". */
+/** Zeile eines Timers am Telefon in der Pause. */
 export const timerZeile = (t) => `<button type="button" class="zeile gross-zeile timerzeile" data-aktion="timerSprung" data-key="${esc(t.id)}">
     ${punkt(t.b)}<span class="zeile-text"><b lang="de">${esc(t.name)}</b>${t.abgelaufen ? '<span class="abgelaufenwort">abgelaufen</span>' : t.zustand ? `<span class="timerzustand">${esc(t.zustand)}</span>` : ''}</span>${zeit(t, t.abgelaufen ? 'timerzeit abgelaufenwort' : 'timerzeit')}</button>`;

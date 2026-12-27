@@ -165,7 +165,7 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .zeilenbild { flex: none; width: 48px; height: 48px; border-radius: 14px; object-fit: cover; }
 .wisch { position: relative; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .wisch + .wisch { border-top: 1px solid var(--linie); }
-.wisch-flaeche { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 16px; background: #B3261E; color: #FFFFFF; font-weight: 600; visibility: hidden; }
+.wisch-flaeche { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 16px; background: var(--schrift); color: #FFFFFF; font-weight: 600; visibility: hidden; }
 .wisch.offen .wisch-flaeche { visibility: visible; }
 .wisch-zeile { background: #FFFFFF; touch-action: pan-y; transition: transform .2s; }
 .wisch-zeile.zieht { transition: none; }
@@ -189,9 +189,9 @@ a.gross-knopf { display: flex; align-items: center; justify-content: center; }
 .box.an { border: 0; background: var(--schrift); }
 .box.an svg { visibility: visible; }
 
-/* Untere Zone: Kapseln, Aktionsreihe, Reiter */
+/* Untere Zone: eine Zeile, Aktionsreihe, Reiter */
 .unterzone { position: fixed; z-index: 3; left: 0; right: 0; bottom: var(--unten); margin: 0 auto; width: calc(min(100%, 480px) - 24px); display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
-/* Schleier: Inhalt läuft unter der schwebenden Zone aus, statt zwischen den Kapseln durchzuscheinen */
+/* Schleier: Inhalt läuft unter der schwebenden Zone aus, statt zwischen den Knöpfen durchzuscheinen */
 .unterzone::before { content: ''; position: absolute; z-index: -1; left: -12px; right: -12px; top: -28px; bottom: calc(-1 * var(--unten)); background: linear-gradient(to bottom, rgba(250,250,247,0), var(--grund) 34px); }
 #leiste { display: flex; flex-direction: column; gap: 8px; }
 #leiste:empty { display: none; }
@@ -215,25 +215,57 @@ a.gross-knopf { display: flex; align-items: center; justify-content: center; }
 @media (max-width: 399px) { .aktion { padding: 0 8px; gap: 4px; } .aktion.lang-oder-kurz svg { display: none; } }
 @media (max-width: 359px) { .aktion:not(.haupt) { font-size: 14px; } .aktion:not(.haupt) svg { display: none; } }
 
-/* Kapseln: Timer zuerst, daneben „Weiterkochen"; zusammen eine Zeile */
-.kapselzeile { pointer-events: auto; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-.kapselzeile::-webkit-scrollbar { display: none; }
-.kapselzeile:not(:has(.kapsel, .weiterkapsel)) { display: none; }
-#timerleiste, #weiterkochen { display: contents; }
-.weiterkapsel { flex: 1 1 0; min-width: 220px; height: 52px; border-radius: 26px; display: flex; align-items: center; font-size: 14px; background: rgba(250,250,247,.9); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(17,17,17,.14); }
-.weiterkapsel a { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 4px; padding-left: 16px; white-space: nowrap; font-weight: 600; }
-.weiter-titel { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 400; }
-/* neben einem Timer reicht der Platz nur für Gericht und Schritt */
-.kapselzeile:has(.kapsel) .weiter-wort { display: none; }
-.weiterkapsel button { flex: none; width: 44px; height: 44px; margin-right: 4px; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--neben); }
-
-/* Timer */
-.kapsel { flex: 1 1 0; min-width: 128px; min-height: 52px; padding: 0 16px 0 8px; border-radius: 26px; display: flex; align-items: center; gap: 12px; text-align: left; color: #FFFFFF; background: rgba(17,17,17,.72); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); border: 1px solid rgba(255,255,255,.18); }
-.kapsel.um { background: var(--abgelaufen); }
-.kapselzeile:has(.weiterkapsel) .kapsel { flex: none; min-width: 0; }
-.kapselzeile:has(.weiterkapsel) .kapsel-name { display: none; }
-.kapsel-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kapsel-zeit { font-weight: 600; }
+/* Die eine Zeile darüber: Ton, Ablauf oder Kochen (Maße: V-B01 bis V-B09); die rote Ablaufzeile steht beim Kochmodus */
+#zeile > * { pointer-events: auto; }
+#zeile:empty { display: none; }
+.kochzeile { display: flex; gap: 8px; }
+.zonenkapsel { min-width: 0; min-height: 64px; padding: 0 16px; border-radius: 32px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(17,17,17,.16), 0 4px 16px rgba(0,0,0,.1); display: flex; flex-direction: column; justify-content: center; text-align: left; }
+.weiterkapsel { flex: 1; }
+.weiterkapsel b { line-height: 1.25; white-space: nowrap; }
+.weiterkapsel small { display: flex; white-space: pre; }
+.weiterkapsel small span { overflow: hidden; text-overflow: ellipsis; }
+.weiterkapsel small span:first-child { flex: 0 1 auto; min-width: 3em; }
+.weiterkapsel small span:last-child { flex: none; max-width: calc(100% - 3em); }
+.timerkapsel { flex: none; width: 132px; padding: 0 12px; }
+.timerkapsel.leer { align-items: center; }
+.zonenkapsel.um { box-shadow: 0 0 0 2px var(--abgelaufen), 0 4px 16px rgba(0,0,0,.1); }
+.zonenkapsel.um .zonenzeit { color: var(--abgelaufen); }
+.kapselkopf { width: 100%; display: flex; gap: 6px; line-height: 1.2; }
+.kapselname { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zonenzeit { flex: none; font-size: 28px; line-height: 1.1; white-space: nowrap; }
+/* Kein Kochvorgang, nur Timer: über die ganze Breite */
+.kochzeile:not(.mitvorgang) .timerkapsel { width: 100%; padding: 0 20px; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+.kochzeile:not(.mitvorgang) .kapselkopf { width: auto; flex: 1; min-width: 0; }
+.kochzeile:not(.mitvorgang) .kapselname { flex: 0 1 auto; }
+.schmalkapsel { display: none; }
+.tonzeile { width: 100%; min-height: 64px; padding: 6px 20px; border-radius: 32px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(17,17,17,.16), 0 4px 16px rgba(0,0,0,.1); display: flex; align-items: center; justify-content: center; gap: 12px; text-align: left; line-height: 1.25; }
+.tonzeile svg { flex: none; stroke-width: 2; }
+.tonzeile.um { background: var(--abgelaufen); box-shadow: 0 4px 16px rgba(0,0,0,.16); color: #FFFFFF; }
+:is(#zeile, .blattlage) .laeutzeile { box-shadow: 0 4px 16px rgba(0,0,0,.16); }
+@media (max-width: 359px) {
+  .tonzeile.um .tonpunkt { display: none; }
+  .tonzeile.um :is(b, .tondazu) { display: block; }
+  :is(#zeile, .blattlage) .laeutzeile .fusslinks { padding-left: 12px; }
+  :is(#zeile, .blattlage) .laeutzeile .tonaus { min-width: 104px; }
+  :is(#zeile, .blattlage) .laeutzeile .tonaus > span { padding: 0 12px; }
+}
+@media (max-width: 299px) {
+  .mitvorgang :is(.weiterkapsel, .timerkapsel) { display: none; }
+  .schmalkapsel { display: flex; flex: 1; padding: 6px 20px; }
+  .schmalkapsel b { line-height: 1.2; }
+  .kochzeile:not(.mitvorgang) .timerkapsel { padding: 6px 20px; flex-direction: column; align-items: flex-start; gap: 0; }
+  .kochzeile:not(.mitvorgang) .kapselkopf { flex: none; max-width: 100%; }
+}
+/* Niedrige Fenster (quer, 200 % Zoom): Die Zone steht am Ende der Seite; fest bleibt nur, was läutet */
+@media (max-height: 499px) {
+  html { --unten-zone: var(--unten); }
+  html:has(#zeile :is(.laeutzeile, .tonzeile.um)) { --unten-zone: calc(var(--unten) + 72px); }
+  .ansicht { padding-bottom: 24px; }
+  .unterzone { position: relative; z-index: auto; bottom: auto; margin-bottom: var(--unten-zone); }
+  .unterzone::before { display: none; }
+  #zeile:has(.laeutzeile, .tonzeile.um) { position: fixed; z-index: 3; left: 0; right: 0; bottom: var(--unten); margin: 0 auto; width: calc(min(100%, 480px) - 24px); }
+  .bereitteile .folgedauer { position: static; margin-bottom: 0; padding-bottom: 4px; }
+}
 
 /* Kochmodus: ein Bildschirm, kein Scrollen */
 body[data-ansicht="vollbild"] { overflow: hidden; overscroll-behavior: none; }
@@ -410,7 +442,6 @@ body:has(.kochmodus) .unterzone { display: none; }
 .nebenkapsel .punkt { margin-left: 3px; }
 .nebenkapsel .punkt.ring { box-shadow: 0 0 0 1px #FFFFFF, 0 0 0 3px var(--farbe); }
 .nebenkapsel .fussunten { gap: 6px; }
-.kochblatt > .laeutzeile { flex: none; }
 /* „3:30 Std. starten" braucht die ganze Knopfbreite */
 .schrittknopf .eng { display: none; }
 @media (max-width: 374px) {
@@ -469,7 +500,6 @@ body:has(.kochmodus.seitig) { overflow: visible; }
 .abdeckung { position: fixed; inset: 0; z-index: 4; background: rgba(17,17,17,.4); }
 /* Blatt über dem Kochmodus: Zutaten und Ablauf; immer gleich hoch, damit beim Umschalten nichts springt */
 .kochblatt { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; top: calc(56px + var(--oben)); margin: 0 auto; max-width: 480px; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 8px; background: var(--grund); border-radius: var(--radius) var(--radius) 0 0; }
-.kochblatt.niedrig { top: auto; max-height: calc(100dvh - 56px - var(--oben)); }
 .kochblattkopf { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .kochblattkopf .umschalter { flex: 1; border-radius: 26px; }
 .kochblattkopf .umschalter button { border-radius: 22px; }
@@ -488,10 +518,33 @@ body:has(.kochmodus.seitig) { overflow: visible; }
 .ablaufzeit { flex: none; }
 .getan .zweizeilig { color: var(--neben); }
 
-.hinweis { position: fixed; z-index: 6; left: 16px; right: 16px; bottom: calc(var(--unten-zone) + 8px); margin: 0 auto; max-width: 448px; padding: 14px 16px; border-radius: var(--radius); background: var(--schrift); color: #FFFFFF; }
 [hidden] { display: none !important; }
-.hinweis.unten { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; padding-bottom: 4px; }
-.hinweis.unten a, .hinweis.unten button { flex: none; min-height: 44px; padding: 0; display: inline-flex; align-items: center; color: #FFFFFF; font-weight: 600; text-decoration: underline; }
+
+/* Meldung: fest am oberen Rand, über dem Inhalt (V-B10 bis V-B13); im modalen Blatt unter dessen Kopf (V-B16) */
+.meldung { position: fixed; z-index: 6; left: 8px; right: 8px; top: calc(8px + var(--oben)); margin: 0 auto; max-width: 464px; }
+.meldungskarte { min-height: 64px; padding: 10px 4px 10px 14px; border: 1px solid rgba(17,17,17,.3); border-radius: var(--radius); background: #FFFFFF; box-shadow: 0 8px 28px rgba(0,0,0,.22); display: flex; align-items: center; gap: 4px; font-size: 17px; line-height: 1.3; }
+.meldungstext { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.meldungsknopf { flex: none; min-height: 44px; padding: 0 11px; border-radius: 22px; background: var(--flaeche); font-weight: 600; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
+.meldungzu { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.meldungzu svg { width: 18px; height: 18px; }
+/* Der Text braucht Platz für Wörter: Sonst rückt die Aktion in voller Breite darunter */
+@media (max-width: 299px) { .meldungskarte.mitknopf { flex-wrap: wrap; } .mitknopf .meldungsknopf { order: 1; flex: 1 0 calc(100% - 10px); margin-right: 10px; } }
+/* Im Kochmodus zwischen Kreuz und Blatt-Knopf (V-A47) */
+body:has(.kochmodus) .meldung { left: 68px; right: 68px; top: calc(4px + var(--oben)); }
+.kochmodus .meldungskarte, body:has(.kochmodus) .meldung .meldungskarte { min-height: 72px; padding: 5px 4px 5px 14px; line-height: 1.2; }
+body:has(.kochmodus) .meldung .mitknopf { flex-wrap: wrap; }
+body:has(.kochmodus) .meldung .mitknopf .meldungsknopf { order: 1; flex: 1 0 calc(100% - 10px); margin-right: 10px; }
+@media (max-width: 299px), (max-height: 499px) { body:has(.kochmodus) .meldung { left: 6px; right: 6px; top: calc(6px + var(--oben)); } }
+
+/* Oben in jedem modalen Blatt: die Ablaufzeile und, darüber gelegt, die Meldung */
+.blattlage { flex: none; position: relative; z-index: 2; }
+.blattlage [data-ablauf] { padding-bottom: 10px; }
+.blattlage [data-ablauf]:empty { display: none; }
+.blattlage [data-meldung] { position: absolute; left: 0; right: 0; top: 100%; }
+.bogen > .blattlage { position: sticky; top: 0; margin: 0 -4px -12px; }
+.kochblatt > .blattlage { margin: 0 -4px -8px; }
+.sicherblatt > .blattlage { margin: 0 12px; }
+.sicherblatt > .blattlage:first-child:has(:not(:empty)) { padding-top: 12px; }
 
 /* Kochmodus am Tablet (Maße aus entwurf-vorschau/T1–T2). `.kochtafel` gibt es nur in der Lage „hoch" oder „quer". */
 body:has(.kochtafel) { max-width: none; --strich: rgba(17,17,17,.45); }
@@ -684,15 +737,18 @@ body:has(.kochtafel) .kochblatt :is(.zeile, h2) { font-size: 28px; }
 body:has(.kochtafel) .kochblatt .ablaufkopf h2 { font-size: 20px; }
 body:has(.kochtafel) .kochblatt .zeile { min-height: 64px; }
 
-/* Meldung über Zurück und Weiter */
-body:has(.kochtafel) .hinweis { bottom: 116px; max-width: 560px; font-size: 20px; }
-body:has(.kochtafel.quer) .hinweis { left: 36px; right: 476px; }
+/* Meldung über dem Kopf der Karte, zwischen Kreuz und Blatt-Knopf (V-A41, V-A46) */
+body:has(.kochtafel) .meldung { left: 104px; right: 104px; top: calc(12px + var(--oben)); max-width: none; }
+body:has(.kochtafel.quer) .meldung { right: 544px; }
+body:has(.kochtafel) .meldungskarte { min-height: 96px; padding: 8px 8px 8px 20px; gap: 8px; font-size: 24px; line-height: 1.25; }
+body:has(.kochtafel) .meldungsknopf { min-height: 56px; padding: 0 20px; border-radius: 28px; }
+body:has(.kochtafel) .meldungzu { width: 56px; height: 56px; }
 
 /* Kleines Tablet quer */
 @media (max-width: 1150px), (max-height: 760px) {
   .kochtafel.quer { --rand-y: 20px; --rand-x: 32px; }
   .quer > .ablage { width: 400px; }
-  body:has(.kochtafel.quer) .hinweis { right: 432px; }
+  body:has(.kochtafel.quer) .meldung { left: 100px; right: 500px; }
 }
 /* Schmales Tablet hoch (iPad mini): der vollste Fall passt nur mit schmalerem Rand */
 @media (max-width: 800px) {
@@ -829,5 +885,54 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
 .sicherfuss { flex: none; padding: 10px 12px var(--unten); }
 .sicherfuss .aktion { padding: 0 20px; box-shadow: none; }
 .sicherblatt:has(.sicherfuss) .sicherinhalt { padding-bottom: 12px; }
-/* Lange Meldung neben „Sicherung laden": Auf schmalen Geräten rückt der Knopf darunter */
-@media (max-width: 359px) { .hinweis.unten { flex-wrap: wrap; gap: 0 12px; } }
+
+/* „Läuft gerade" (V-B14 bis V-B16, V-B40); Rahmen und Kopf wie „Sichern und übertragen" */
+.laeuftblatt { min-height: min(420px, 60dvh); }
+.sicherinhalt .laeufttitel { padding: 6px 4px 0; display: flex; justify-content: space-between; font-size: 14px; color: var(--neben); }
+.laeufttitel h3 { font-size: 14px; }
+.leise { color: var(--neben); }
+.laufend { padding: 6px 12px; gap: 12px; width: 100%; text-align: left; }
+.laufend .zeile-text { line-height: 1.25; }
+.vorgangszeile + .vorgangszeile { border-top: 1px solid var(--linie); }
+.vorgangskopf { min-height: 64px; padding: 0 16px 0 8px; display: flex; align-items: center; gap: 14px; }
+.vorgangsknoepfe { padding: 0 8px 10px; display: flex; gap: 24px; }
+.vorgangsknoepfe .wegwerfen { flex: 0 0 auto; min-width: 150px; }
+.umriss.weiterknopf { box-shadow: inset 0 0 0 1px rgba(17,17,17,.4); font-weight: 600; }
+.umriss.haupt { background: var(--schrift); box-shadow: none; color: #FFFFFF; font-weight: 600; }
+@media (max-width: 359px) {
+  /* Untereinander, „Weiterkochen" zuerst; der größere Abstand hält „Verwerfen" vom Daumen fern */
+  .vorgangsknoepfe { flex-direction: column-reverse; }
+  .vorgangsknoepfe .umriss { flex: none; width: 100%; flex-flow: row wrap; column-gap: 5px; }
+}
+@media (max-width: 299px) {
+  .laeuftblatt :is(.warteknoepfe) { flex-direction: column; }
+  .laeuftblatt .warteknoepfe .umriss { flex: none; }
+  .wartezeile .aufklappen { flex-wrap: wrap; padding: 6px 8px; row-gap: 0; }
+  .wartezeile .zeile-text { flex: 1 0 calc(100% - 64px); }
+}
+
+/* Zeile, Blatt und Meldung in Tablet-Schrift (V-B32 bis V-B34, konzept-tablet.md): Zeit 44 px, nichts unter 20 px */
+@media (min-width: 700px) and (orientation: portrait), (min-width: 900px) and (min-height: 700px) and (orientation: landscape) {
+  #zeile { font-size: 20px; }
+  :is(#zeile, .laeuftblatt) .zonenzeit, :is(#zeile, .blattlage) .fusszeit { font-size: 44px; }
+  :is(#zeile, .laeuftblatt, .blattlage) .std { font-size: 24px; }
+  .zonenkapsel, .tonzeile { min-height: 88px; border-radius: 44px; }
+  .weiterkapsel { padding: 0 22px; }
+  .weiterkapsel b { font-size: 24px; }
+  .weiterkapsel small { font-size: 20px; }
+  .timerkapsel { width: 196px; padding: 0 20px; }
+  .tonzeile { font-size: 24px; }
+  :is(#zeile, .blattlage) .laeutzeile { border-radius: 44px; font-size: 20px; }
+  :is(#zeile, .blattlage) .fusslinks { min-height: 88px; padding-left: 26px; border-radius: 44px; }
+  :is(#zeile, .blattlage) .fussoben { height: 1.35em; line-height: 1.35; }
+  :is(#zeile, .blattlage) .fussunten { height: 46px; line-height: 46px; }
+  :is(#zeile, .blattlage) .fussunten > * { line-height: 46px; }
+  :is(#zeile, .blattlage) .tonaus { min-width: 144px; padding: 8px; font-size: 24px; }
+  :is(#zeile, .blattlage) .tonaus > span { border-radius: 36px; }
+  .laeuftblatt { max-width: 600px; font-size: 20px; }
+  .laeuftblatt :is(small, .laeufttitel, .laeufttitel h3) { font-size: 20px; }
+  .laeuftblatt :is(h2, .zeile-text b, .vorgangskopf b) { font-size: 24px; }
+  .laeuftblatt .umriss { min-height: 64px; border-radius: 32px; }
+  .meldung { top: calc(16px + var(--oben)); max-width: 560px; }
+  .meldungskarte { font-size: 20px; }
+}

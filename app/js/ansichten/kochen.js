@@ -28,6 +28,7 @@ import { kochTelefon } from './teile/kochtelefon.js';
 import { kochTafel } from './teile/kochtafel.js';
 import { ablageBlatt } from './teile/kochablage.js';
 import { kochBlatt } from './teile/kochblatt.js';
+import { springe, oeffneLaeuft } from './teile/laeuftgerade.js';
 import { merkeKennung, vergissKennung, wennFrei, zeigeTippsperre } from './teile/tippsperre.js';
 import { merkeFokuskarte, merkeTipp, vergissFokus, fokusZiel } from './teile/kochfokus.js';
 
@@ -89,10 +90,11 @@ function aktionen({ r, bausteine, eltern, bild }) {
     }),
     timerSprung: wennFrei((ziel) => {
       const id = ziel.dataset.key;
-      schliesseBlatt(() => timer.springe(id));
+      schliesseBlatt(() => springe(id));
       return false;
     }),
-    timerBlatt: wennFrei(() => oeffne({ art: 'timer' })),
+    // Am Tablet liegt das Blatt mit den laufenden Timern über der Ablage, ohne den Rest zu verdecken.
+    timerBlatt: wennFrei(() => (amTablet() ? oeffne({ art: 'timer' }) : oeffneLaeuft())),
     alleZutaten: () => oeffne({ art: 'zutaten' }),
     folgeBlatt: (ziel) => {
       const reiter = ziel.dataset.key;
@@ -137,8 +139,8 @@ beiLagewechsel(() => {
   schliesseBlatt();
   neuZeichnen();
 });
-// Läuft ein Timer ab, darf am Tablet kein Blatt davor liegen.
-timer.beiAblauf(() => { if (amTablet()) schliesseBlatt(); });
+// Läuft ein Timer ab, darf am Tablet kein Blatt über der Ablage liegen; ein modales trägt die Ablaufzeile selbst.
+timer.beiAblauf(() => { if (document.querySelector('.ablageblatt')) schliesseBlatt(); });
 
 function frischeRest() {
   const bild = offen && folge.kochBild(offen.r, offen.bausteine);
@@ -175,7 +177,7 @@ export const kochen = {
     return {
       html: telefon ? kochTelefon(r, bild, bild.von ? zumStart(bild.von) : schliessen(eltern))
         : kochTafel(r, bild, { ziel: bild.von ? nameVon(bild.von) : herkunftName(eltern), quer: wo === 'quer' }),
-      blatt: kochBlatt(r, bild, telefon) || (telefon ? '' : ablageBlatt(r, bild)),
+      blatt: kochBlatt(r, bild) || (telefon ? '' : ablageBlatt(r, bild)),
       aktionen: aktionen({ r, bausteine, eltern, bild }),
       fokus: fokusZiel,
       danach: () => nachZeichnen(r, bausteine, bild)

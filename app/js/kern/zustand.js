@@ -13,6 +13,10 @@ export class Veraltet extends Error {}
 /** Der Stand hat ein neueres Format, als dieser Code kennt: Es wird nichts mehr geschrieben. */
 export class Gesperrt extends Error {}
 
+let geaendert = 0;
+/** Zählt, wie oft dieses Fenster gespeichert hat. */
+export const aenderungen = () => geaendert;
+
 /** So lange bleibt die Abschrift eines alten Formats liegen. */
 const AUFBEWAHRT = 30 * 24 * 3600000;
 
@@ -127,6 +131,7 @@ export function oeffneSpeicher(schluessel, form) {
     const text = JSON.stringify({ ...z, format: form.format, nr: nr + 1 });
     if (!schreibe(schluessel, text)) return false;
     nr += 1;
+    geaendert += 1;
     bekannt = text;
     alt = null;
     return true;

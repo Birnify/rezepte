@@ -10,8 +10,8 @@ app.js          Fassung wechseln, Daten laden, Routen, untere Zone, Timer und St
 js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
-js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, kochen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, fotos
+js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
+js/modell/      stand, rezepte, suche (mit oberbegriffe), einkauf, plan, tagesplan, einkaufsauftrag, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, fassung, dauerspeicher, datei, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -32,7 +32,7 @@ Abhängigkeiten zeigen nur nach unten: `app, routen → ansichten → dienste �
    dann die `aktionen` aus dem letzten `zeichne()`. Verdeckt ein Name einen anderen, warnt die Konsole.
 3. Die Aktion ruft eine Modellfunktion und liefert `true`, wenn neu gezeichnet werden soll.
 4. Beim Zeichnen: `betreten()` (nur bei neuer Seite) → `zeichne()` → `{ html, leiste, blatt, aktionen, danach }`
-   → Läufe aus `nachDemZeichnen` (untere Zone, Timer, Meldung der Route) → Rollstand → `danach()`
+   → Läufe aus `nachDemZeichnen` (untere Zone, Meldung, Zeile und Zeiten) → Rollstand → `danach()`
    → Fokus: nach einem Seitenwechsel auf die `h1` (dazu `document.title`), bei einem neuen Blatt ins Blatt. Unter einem Blatt mit
    `aria-modal` sind `#ansicht` und `.unterzone` `inert`.
 
@@ -47,16 +47,32 @@ Außerhalb einer Aktion (Wischen, Ziehen, Rückgängig) ruft man `neuZeichnen()`
 
 ## Untere Zone
 
-Von unten nach oben: **Reiter** (Orte), **Aktionsreihe** (Handlungen), **Kapseln** (Timer, „Weiterkochen").
+Von unten nach oben: **Reiter** (Orte), **Aktionsreihe** (Handlungen), **eine Zeile** (Ton, Ablauf oder Kochen).
 Die Ansicht beschreibt nur `leiste`: `{ reiter: true, aktionen: [{ text, symbol, href | aktion, haupt }] }`, dazu
 `kurz, label, aus, extern, ersetzen, symbolRechts`. Höchstens eine `haupt` (rechts, dunkel),
-davor höchstens zwei Nebenaktionen. `ui/unterzone.js` ergänzt Reiter und Kapsel; `messeZone()` misst die Höhe
+davor höchstens zwei Nebenaktionen. `ui/unterzone.js` ergänzt die Reiter; `messeZone()` misst die Höhe
 nach jedem Zeichnen und schreibt sie als `--zone-h`; `app.css` leitet daraus alle Abstände nach unten ab.
 Der Kochmodus liefert keine `leiste`: Dort stehen Timer und Knöpfe im Fluss der Seite; das Telefon baut sie in `teile/kochtelefon.js`, das Tablet in `teile/kochtafel.js`.
 
+- **Die Zeile** (`#zeile`): `untereZeile` (`modell/unterezeile.js`) sagt, welche steht: Ton gesperrt, Timer läutet, sonst „Weiterkochen" und der
+  dringendste Timer. `teile/unterezeile.js` zeichnet sie nach jedem Zeichnen und im Takt, auf allen Seiten mit Reitern; ohne Reiter (Bereitstellen)
+  und in jedem modalen Blatt nur Ton und Ablauf. Der Kochmodus hat seine eigene. Rückt eine andere Zeile nach, ruht der Bereich 1 s (`data-ruht`).
+- **Kein läutender Timer ohne „Ton aus":** `bogen()` setzt in jedes Blatt `blattlage` mit Plätzen für Ablaufzeile und Meldung. Geläutet wird nur, was
+  `timerListe` kennt (`laeutet`).
+- **Blatt „Läuft gerade"** (`teile/laeuftgerade.js`, Inhalt `modell/laeuftgerade.js`) liegt über jeder Seite: `registriereBlatt(art, html)` in der Bühne.
+  Ein Timer ohne Kochvorgang führt immer hierher (`springe`).
+- **Ton** (`dienste/ton.js`): `tonGesperrt` liest den wirklichen Zustand des Browsers. Ging das Freigeben 1 s lang nicht, weicht die Ton-Zeile „Ton aus".
+- Unter 500 px Höhe steht die Zone am Seitenende; fest bleibt nur, was läutet. Unter 300 px Breite (200 % Zoom) gibt es eine einzige Kapsel.
+
+## Meldungen
+
+`hinweis(text, { knopf, tun | href, nurHier })` aus `ui/hinweis.js`: eine zur Zeit, am oberen Rand, im modalen Blatt unter dessen Kopf. Keine Zeitgrenze:
+Sie geht mit ×, ihrem Knopf, Escape, einem Seitenwechsel oder der nächsten Änderung am Stand (`gilt` in `kern/meldung.js`; was binnen 1,5 s
+folgt, gehört zur selben Handlung).
+
 ## Vorlesen
 
-Feste Regionen außerhalb von `#ansicht`: `#hinweis` (`status`) für Meldungen, `#ablaufansage` (`alert`) nur für „<Teil> abgelaufen".
+Feste Regionen außerhalb von `#ansicht`: `#hinweis` (`status`, unsichtbar; die Karte steht in `#meldung`) für Meldungen, `#ablaufansage` (`alert`) nur für „<Teil> abgelaufen".
 Laufende Zeiten haben kein `aria-live`; `[data-name=Timer-Id]` bekommt im Takt den Namen mit Restzeit in Minuten (`kapselName`).
 
 ## Verlauf und Blätter
@@ -169,7 +185,7 @@ Lesen und Ändern als Funktionen im passenden Modell.
   nimmt auch nicht Begonnenes heraus. Adressen von früher (`kochen/<rezept>/<teile>`) führen über `routen.js` dorthin; die Adresse eines
   beendeten Vorgangs führt zum Bereitstellen und beginnt nichts.
 - **Lebenslauf** (`modell/lebenslauf.js`): begonnen, nach 24 Stunden ohne Handlung und laufenden Timer liegen geblieben (nicht mehr in der
-  Kapsel, beim Bereitstellen fortsetzbar), nach 7 Tagen verworfen. `ordneKochstand` räumt beim Start und beim Zurückkehren auf und bringt
+  Kochzeile, im Blatt „Läuft gerade" und beim Bereitstellen fortsetzbar), nach 7 Tagen verworfen. Ein wartender Teil verfällt nie von selbst. `ordneKochstand` räumt beim Start und beim Zurückkehren auf und bringt
   Stände früherer Fassungen in diese Form. Den Zustand samt „läuft" und „ruht" nennt `vorgangsZustand` (`laufend.js`).
 - **Wartender Teil:** „Fertig" hakt nur getane Teile ab. Läuft am Ende eines Teils noch eine Wartezeit, bleibt er offen und sein Timer läuft mit
   `vorgang: null` weiter (`wartenderTeil`). Er ist nie vorgewählt oder überfällig und öffnet nie den Kochmodus; „Erledigt" beendet ihn
@@ -190,8 +206,8 @@ Lesen und Ändern als Funktionen im passenden Modell.
   Eine Ansicht liefert dafür `fokus(vorher)` neben `html`.
 - Laufende Zeiten: `[data-rest=Timer-Id]` und `[data-bis=Zeitpunkt]` schreibt `teile/timer.js` alle 500 ms fort.
 - `teile/kochtelefon.js` (Telefon), `kochtafel.js` und `kochablage.js` (Tablet), `kochteile.js` (Gemeinsames),
-  `kochblatt.js` (Blatt „Zutaten | Ablauf" und „Alle Timer", alle Geräte).
-- Bereitstellen: `teileZurWahl` (`modell/bereit.js`) schlägt vor, was heute dran ist und wofür alles Gebrauchte (`braucht`) da ist.
+  `kochblatt.js` (Blatt „Zutaten | Ablauf", alle Geräte).
+- Bereitstellen: `teileZurWahl` (`modell/bereit.js`) schlägt vor, was heute dran ist und wofür alles Gebrauchte (`braucht`) erledigt oder mitgewählt ist; wartet es noch, nennt die Zeile den Grund (`wartetAuf`).
   Ein begonnenes Kochen des Gerichts geht vor (`kochAuswahl`): seine begonnenen Teile sind fest gewählt, und der Knopf
   heißt „Weiterkochen" oder „Dazunehmen und weiterkochen" (`losText`).
   Die Auswahl ist flüchtig; erst „Los geht's" legt den Kochvorgang für diese Teile an.

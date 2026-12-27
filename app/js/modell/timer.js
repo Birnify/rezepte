@@ -5,7 +5,7 @@
 // `still`: Es wird nicht mehr geläutet („Ton aus", oder die Karte des Teils ist erschienen).
 import { kurz, anzahl } from '../helfer.js';
 import { z, speichern } from './stand.js';
-import { rezept, baustein, erledigt } from './rezepte.js';
+import { rezept, baustein } from './rezepte.js';
 import { ausKey } from './vorgang.js';
 
 /** Wohin ein Timer gehört: { r, b, schritt }; was es im Rezept nicht mehr gibt, ist undefined. */
@@ -121,13 +121,18 @@ export function raeumeVorgaenger(r, bausteine, jetzt = Date.now()) {
   speichern();
 }
 
+/** Gehört der lose Timer zu einem Teil, der noch auf „Erledigt" wartet? Dann endet er nie von selbst. */
+export function wartetAufErledigt(t, haken = z.erledigt) {
+  const { r, b } = timerOrt(t);
+  return !!b && amEnde(t) && !haken[r.id]?.[b.id];
+}
+
 /**
  * Beim Verlassen des Kochmodus: Abgelaufene Timer ohne laufendes Kochen enden, wenn sie bemerkt wurden. Der eines wartenden
  * Teils bleibt: Erst „Erledigt" sagt, dass der Teil getan ist.
  */
 export function raeumeQuittierte(jetzt = Date.now()) {
-  const offenerTeil = (t) => { const { r, b } = timerOrt(t); return !!b && amEnde(t) && !erledigt(r, b); };
-  const bleibt = z.timer.filter((t) => !(quittiert(t, jetzt) && istLose(t) && !offenerTeil(t)));
+  const bleibt = z.timer.filter((t) => !(quittiert(t, jetzt) && istLose(t) && !wartetAufErledigt(t)));
   if (bleibt.length === z.timer.length) return;
   z.timer = bleibt;
   speichern();
@@ -138,6 +143,9 @@ export const abgelaufen = (t, jetzt = Date.now()) => t.ende <= jetzt;
 export const abgelaufeneIds = (jetzt = Date.now()) => z.timer.filter((t) => abgelaufen(t, jetzt)).map((t) => t.id);
 /** Höchstens eine Minute lang nach dem Ablauf wird geläutet. */
 export const klingelt = (jetzt = Date.now()) => z.timer.some((t) => !t.still && abgelaufen(t, jetzt) && jetzt - t.ende < 60000);
+
+/** Steht irgendwo „Ton aus"? Nur dann darf es läuten; ein Timer ohne Rezept hat keine Zeile. */
+export const laeutet = (jetzt = Date.now()) => timerListe().some((t) => !t.still && abgelaufen(t, jetzt));
 
 /** Ist der Ablauf eine Ansage wert? Ein längst abgelaufener, quittierter Timer (aus einer Sicherung) nicht. */
 export const anzusagen = (t, jetzt = Date.now()) => !t.still || jetzt - t.ende < 60000;

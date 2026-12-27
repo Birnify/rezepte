@@ -3,21 +3,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { speicher, mitIds } from './umgebung.mjs';
 import { fenster } from './fenster.mjs';
+import { Teil, meldungsKnopf, meldungsText } from './seite.mjs';
 
 const PLATZ = 'rezepte.zustand';
 localStorage.removeItem = (k) => { delete speicher[k]; };
 
 /** Gerade so viel Browser, wie Blatt und Meldung brauchen. */
-const element = () => ({
-  kinder: [], hidden: true, textContent: '', classList: { toggle() {} }, append(...x) { this.kinder.push(...x); },
-  addEventListener(art, tun) { if (art === 'click') this.click = tun; }
-});
-const meldung = element();
+const teile = { hinweis: new Teil(), meldung: new Teil() };
+const { meldung } = teile;
+globalThis.location = { hash: '#/plan' };
 const bestellt = [];
 let geteilt = null;
 globalThis.window = new EventTarget();
 globalThis.history = { state: null, pushState() {}, back() {} };
-globalThis.document = { visibilityState: 'visible', getElementById: () => meldung, createElement: element };
+globalThis.document = { visibilityState: 'visible', getElementById: (id) => teile[id], createElement: () => new Teil(), documentElement: new Teil(), querySelector: () => null };
 Object.defineProperty(globalThis, 'navigator', { configurable: true, value: {
   onLine: true, canShare: () => true, share: async ({ files }) => { geteilt = files[0]; },
   serviceWorker: { addEventListener() {}, ready: Promise.resolve({ active: { postMessage: ({ fotos }, [port]) => { bestellt.push(...fotos); port.postMessage(true); port.close(); } } }) }
@@ -50,10 +49,9 @@ async function geladen() {
   a.plan.ausDemPlan('r');
   a.plan.inDenPlan('zwei');
   a.kern.oeffneBlatt({ art: 'sicherung', seite: 'laden', gelesen });
-  meldung.kinder = [];
   assert.equal(a.knopf.sicherungErsetzen(), true);
-  assert.deepEqual([meldung.textContent, rezepteIn(a.stand.z)], ['Sicherung geladen.', ['r']]);
-  return { a, rueckgaengig: () => meldung.kinder.at(-1).click() };
+  assert.deepEqual([meldungsText(meldung), rezepteIn(a.stand.z)], ['Sicherung geladen.', ['r']]);
+  return { a, rueckgaengig: () => meldungsKnopf(meldung).horcher.click() };
 }
 
 test('Speichern: In die Datei kommt, was ein anderes Fenster zuletzt gespeichert hat', async () => {
@@ -92,7 +90,7 @@ test('„Rückgängig" nach einer Änderung sagt, dass es nicht mehr geht', asyn
   a.plan.inDenPlan('eins');
   rueckgaengig();
   assert.deepEqual(rezepteIn(a.stand.z), ['r', 'eins']);
-  assert.deepEqual([meldung.hidden, meldung.textContent], [false, 'Seit dem Laden wurde etwas geändert. Rückgängig geht nicht mehr.']);
+  assert.deepEqual([meldung.hidden, meldungsText(meldung)], [false, 'Seit dem Laden wurde etwas geändert. Rückgängig geht nicht mehr.']);
 });
 
 test('„Rückgängig" bei vollem Speicher sagt es', async () => {
@@ -102,5 +100,5 @@ test('„Rückgängig" bei vollem Speicher sagt es', async () => {
   try { rueckgaengig(); } finally { localStorage.setItem = setItem; }
   assert.deepEqual(rezepteIn(a.stand.z), ['r']);
   assert.equal(meldung.hidden, false);
-  assert.match(meldung.textContent, /^Der Speicher dieses Geräts ist voll\./);
+  assert.match(meldungsText(meldung), /^Der Speicher dieses Geräts ist voll\./);
 });

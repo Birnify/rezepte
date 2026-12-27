@@ -321,6 +321,20 @@ test('Übersicht: Gerichte, die diese Fassung nicht kennt, werden gezählt und b
   assert.deepEqual([u.gerichte.map((r) => r.id), u.unbekannt, u.vorgaenge, u.timer], [['r'], 1, 0, 0]);
 });
 
+test('Übersicht zählt nur, was nach dem Laden bleibt', async () => {
+  leeren();
+  const a = await oeffne();
+  const jetzt = Date.now();
+  const TAG = 86400000;
+  const key = `r/${rezept('r').bausteine[0].id}/s01`;
+  const v = (vor, mehr) => ({ anlass: { art: 'gericht', rezept: 'r' }, teile: [`r/${rezept('r').bausteine[0].id}`], fertig: [key], um: jetzt - vor * TAG, ...mehr });
+  const mit = (kochen, timer = []) => a.sicherung.standUebersicht({ ...structuredClone(a.stand.z), kochen, timer }, jetzt);
+  assert.deepEqual([mit({ 'r~1': v(8) }, [{ id: key, vorgang: 'r~1', ende: jetzt - 8 * TAG }]).vorgaenge, mit({ 'r~1': v(8) }, [{ id: key, vorgang: 'r~1', ende: jetzt - 8 * TAG }]).timer], [0, 0]);
+  assert.equal(mit({ 'r~1': v(2), 'r~2': v(0) }).vorgaenge, 2, 'liegen geblieben zählt mit');
+  assert.equal(mit({ 'r~1': v(0), 'r~2': v(0) }).vorgaenge, 1, 'zwei eines Gerichts werden einer');
+  assert.equal(mit({ 'r~1': v(0, { nurTimer: true }) }).vorgaenge, 0);
+});
+
 test('der Hinweis gilt nur für Safari am iPhone und iPad, nicht vom Home-Bildschirm und nicht in anderen Browsern', async () => {
   const { inSafari } = await import('../js/dienste/dauerspeicher.js');
   const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';

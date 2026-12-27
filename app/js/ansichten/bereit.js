@@ -3,7 +3,7 @@ import { woher, ersetze, verlasse } from '../kern/router.js';
 import { adresse } from '../adressen.js';
 import { esc, kurz, dauer, mengeText, zutatMenge, tagKurz, tagPlus, heute } from '../helfer.js';
 import { rezept, baustein, faktor, arbeitVon } from '../modell/rezepte.js';
-import { kochAuswahl, kocheTeile, merkeStartort } from '../modell/kochen.js';
+import { kochAuswahl, kocheTeile, merkeStartort, wartetAufAngabe } from '../modell/kochen.js';
 import { vorgang } from '../modell/vorgang.js';
 import { folgeDauer, LAENGER } from '../modell/kochfolge.js';
 import { laufAngabe } from '../modell/laufend.js';
@@ -35,6 +35,7 @@ function unterzeile(teil) {
   }
   if (laeuft) return '<small>läuft</small>';
   if (erledigt) return `<small>erledigt${b.vorab?.lagerung ? ` · ${esc(b.vorab.lagerung)}` : ''}</small>`;
+  if (teil.wartetAuf) return `<small>${esc(wartetAufAngabe(teil.wartetAuf))}</small>`;
   const geplant = tag && `${tag === tagPlus(heute(), 1) ? 'morgen' : tagKurz(tag)} geplant`;
   const arbeit = `${dauer(arbeitVon(b))} Arbeit`;
   return `<small>${!geplant ? arbeit : istGewaehlt(teil) ? `${arbeit} · ${geplant}` : geplant}</small>`;

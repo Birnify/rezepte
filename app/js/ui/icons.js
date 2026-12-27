@@ -23,6 +23,7 @@ const AKTIONEN = {
   timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
   geplant: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M8.5 15l2.5 2.5 4.5-4.5"/>',
   uebertragen: '<path d="M7 8h11M14.5 4.5L18 8l-3.5 3.5M17 16H6M9.5 12.5L6 16l3.5 3.5"/>',
+  tonaus: '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>',
   speichern: '<path d="M12 15V4M7.5 8L12 3.5 16.5 8M6 11H5v9h14v-9h-1"/>',
   ordner: '<path d="M4 7a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2z"/>'
 };

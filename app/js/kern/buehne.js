@@ -6,6 +6,7 @@ import { offenesBlatt, schliesseBlatt, verwerfeBlatt, verlaufGeaendert, schliess
 const el = (id) => document.getElementById(id);
 const globaleAktionen = new Map();
 const nachlaeufer = [];
+const globaleBlaetter = new Map();
 const rollstaende = new Map(); // Stelle im Verlauf → { hash, y }
 let gezeigt = null; // der gezeichnete Verlaufseintrag: { i, hash }
 let ansicht = null;
@@ -28,6 +29,10 @@ export function registriereAktion(name, tun) {
   if (globaleAktionen.has(name)) warne(`Aktion „${name}" ist zweimal für alle Seiten angemeldet.`);
   globaleAktionen.set(name, tun);
 }
+
+/** Ein Blatt (`art` in `oeffneBlatt`), das über jeder Seite liegen kann; `html()` liefert seinen Inhalt. */
+export const registriereBlatt = (art, html) => { globaleBlaetter.set(art, html); };
+const globalesBlatt = () => globaleBlaetter.get(offenesBlatt()?.art);
 
 /** Gleiche Namen an zwei Orten würden sich still verdecken: es gewinnt global, dann die Ansicht, dann das Gezeichnete. */
 function pruefeNamen(eigene = {}, gezeichnete = {}) {
@@ -99,6 +104,9 @@ function fuehreFokus(fokus, gewechselt) {
   blattDa = !!dialog;
 }
 
+/** Was den Fokus hat: { aktion, key, id }. */
+const fokusVon = (aktiv) => ({ aktion: aktiv.dataset.aktion, key: aktiv.dataset.key, id: aktiv.id });
+
 function male() {
   const [neu, werte, statt, meldung] = finde(location.hash);
   if (statt) berichtige(statt);
@@ -107,7 +115,7 @@ function male() {
   const rolle = rollziel(ort, gewechselt);
   if (gewechselt && gezeigt) verwerfeBlatt();
   const aktiv = !gewechselt && document.activeElement;
-  const fokus = aktiv && { aktion: aktiv.dataset.aktion, key: aktiv.dataset.key, id: aktiv.id };
+  const fokus = aktiv && fokusVon(aktiv);
   if (ansicht && ansicht !== neu) ansicht.verlassen?.();
   ansicht = neu;
   gezeigt = ort;
@@ -117,7 +125,7 @@ function male() {
   pruefeNamen(neu.aktionen, bild.aktionen);
   document.body.dataset.ansicht = neu.vollbild ? 'vollbild' : 'seite';
   el('ansicht').innerHTML = bild.html;
-  el('blatt').innerHTML = bild.blatt || '';
+  el('blatt').innerHTML = globalesBlatt()?.() ?? (bild.blatt || '');
   // Erst die untere Zone, dann rollen: sie bestimmt, wie weit die Seite reicht.
   nachlaeufer.forEach((tun) => tun(bild, meldung));
   window.scrollTo(0, rolle);
@@ -145,8 +153,22 @@ export const merkeRolle = () => history.replaceState({ ...history.state, rolle: 
 /** Nach Änderungen außerhalb einer Ansichts-Aktion (Wischen, Rückgängig). */
 export const neuZeichnen = () => window.dispatchEvent(new Event('neuzeichnen'));
 
-/** Ein Timer ist abgelaufen: Nur Ansichten mit `takt` zeichnen sich neu, unter einem Blatt nur der Kochmodus (es nähme die Eingabe weg). */
-export const takten = () => { if (ansicht?.takt && (ansicht.vollbild || !offenesBlatt())) zeichne(); };
+/** Nur das Blatt für alle Seiten neu; die Seite darunter bleibt stehen. */
+function zeichneBlatt() {
+  const fokus = fokusVon(document.activeElement);
+  el('blatt').innerHTML = globalesBlatt()();
+  nachlaeufer.forEach((tun) => tun(bild));
+  fuehreFokus(fokus, false);
+}
+
+/**
+ * Ein Timer ist abgelaufen: Nur Ansichten mit `takt` zeichnen sich neu, unter einem Blatt nur der Kochmodus (es nähme die
+ * Eingabe weg). Ein Blatt für alle Seiten zeichnet sich selbst neu.
+ */
+export const takten = () => {
+  if (!ansicht?.vollbild && globalesBlatt()) zeichneBlatt();
+  else if (ansicht?.takt && (ansicht.vollbild || !offenesBlatt())) zeichne();
+};
 
 // Gelten in jeder Ansicht: Blatt schließen, und Zurück-Knöpfe (Verweise mit der Elternseite als Rückfall).
 registriereAktion('blattZu', () => { schliesseBlatt(); return true; });
@@ -162,7 +184,11 @@ const ausfuehren = (ziel, ereignis) => sicher(async () => {
   if (tun && (await tun(ziel, ereignis)) === true) zeichne();
 });
 
+/** In `data-ruht` steht, bis wann ein Bereich keinen Tipp annimmt: Gerade ist dort etwas unter den Finger gerückt. */
+const ruht = (ziel) => Date.now() < Number(ziel.closest('[data-ruht]')?.dataset.ruht ?? 0);
+
 function beiKlick(ereignis) {
+  if (ruht(ereignis.target)) { ereignis.preventDefault(); return; }
   const tausch = ereignis.target.closest('a[data-ersetzen]');
   if (tausch) {
     ereignis.preventDefault();

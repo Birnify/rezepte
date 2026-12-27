@@ -171,6 +171,11 @@ export function wartetAngabe({ timer, fertig }, jetzt = Date.now()) {
   return { text: `${fertig ? 'wartet · fertig' : 'Timer läuft bis'} ${gegenText(timer.ende, jetzt)}`, um: false };
 }
 
+/** Warum ein Teil nicht vorgewählt ist (`wartetAuf` aus bereit.js): „wartet auf Pökeln · fertig gegen 18:40". */
+export function wartetAufAngabe({ b, ...w }, jetzt = Date.now()) {
+  return `wartet auf ${b.name} · ${wartetAngabe(w, jetzt).text.replace(/^wartet · /, '')}`;
+}
+
 /**
  * Richtwert für die Anzeige: auf 5 Minuten gerundet, ab 10 Stunden auf volle Stunden, dazu der Zeitpunkt, zu dem alles
  * fertig wäre, und dessen Text.

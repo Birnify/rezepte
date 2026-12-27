@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { speicher, mitIds } from './umgebung.mjs';
 import { baueVerlauf } from './verlauf.mjs';
 import { fenster } from './fenster.mjs';
+import { Teil, meldungsKnopf, meldungsText } from './seite.mjs';
 
 const PLATZ = 'rezepte.zustand';
 const T = 1_000_000_000;
@@ -12,17 +13,10 @@ localStorage.removeItem = (k) => { delete speicher[k]; };
 // Gerade so viel Seite, dass Bühne und Meldung laufen.
 baueVerlauf('#/plan');
 Object.assign(window, { scrollY: 0, scrollTo() {} });
-class Teil {
-  constructor() { this.dataset = {}; this.classList = { toggle() {}, add() {}, remove() {} }; this.horcher = {}; this.kinder = []; this.style = {}; }
-  addEventListener(art, tun) { this.horcher[art] = tun; }
-  append(k) { this.kinder.push(k); }
-  querySelector() { return null; }
-  querySelectorAll() { return []; }
-}
 const teile = new Map();
 const horcher = {};
 globalThis.document = {
-  body: new Teil(), visibilityState: 'visible',
+  body: new Teil(), documentElement: new Teil(), visibilityState: 'visible',
   getElementById: (id) => { if (!teile.has(id)) teile.set(id, new Teil()); return teile.get(id); },
   createElement: () => new Teil(),
   addEventListener: (art, tun) => { (horcher[art] ||= []).push(tun); },
@@ -258,7 +252,7 @@ test('„Rückgängig" auf veraltetem Stand nimmt nichts zurück', async () => {
     a.plan.inDenPlan('eins');
     const weg = a.plan.ausDemPlan('eins');
     mitRueckgaengig('Aus dem Plan genommen', () => weg.rueckgaengig());
-    const knopf = teile.get('hinweis').kinder.at(-1);
+    const knopf = meldungsKnopf(teile.get('meldung'));
     b.stand.neuLesen();
     b.plan.setzeTermin(['eins'], '2099-05-05', '18:00'); // B plant dasselbe Gericht neu
     if (schonGelesen) a.einstieg.schaueNach();
@@ -536,8 +530,7 @@ test('zweimal „Rückgängig": Was vor dem Neulesen entfernt wurde, kommt nicht
   const { richteRoutenEin } = await a.m('kern/router.js');
   richteRoutenEin({ routen: new Map(), standard: [{ bereich: 'plan', zeichne: () => ({ html: '' }) }, []], bereiche: [{ id: 'plan', adresse: '#/plan' }] });
   const rueckgaengig = () => {
-    const el = teile.get('hinweis');
-    if (!el.hidden) el.kinder.at(-1).horcher.click();
+    meldungsKnopf(teile.get('meldung'))?.horcher.click();
   };
   entfernen('eins');
   const b = await oeffne();
@@ -554,6 +547,26 @@ test('zweimal „Rückgängig": Was vor dem Neulesen entfernt wurde, kommt nicht
   assert.equal(gespeichert().plan.length, 1);
   rueckgaengig();
   assert.equal(gespeichert().plan.length, 2);
+});
+
+test('scheitert ein „Rückgängig", bleiben die übrigen zurückholbar', async () => {
+  leeren();
+  const a = await oeffne();
+  a.plan.inDenPlan('eins');
+  a.plan.inDenPlan('zwei');
+  const { entfernen } = await a.m('ansichten/teile/entfernen.js');
+  const { richteRoutenEin } = await a.m('kern/router.js');
+  richteRoutenEin({ routen: new Map(), standard: [{ bereich: 'plan', zeichne: () => ({ html: '' }) }, []], bereiche: [{ id: 'plan', adresse: '#/plan' }] });
+  const platz = teile.get('meldung');
+  const rueckgaengig = () => meldungsKnopf(platz)?.horcher.click();
+  entfernen('eins');
+  entfernen('zwei');
+  a.plan.setzeTermin(['zwei'], '2099-05-05', '18:00'); // passt nicht mehr zu dem, was „Rückgängig" zurückholen wollte
+  rueckgaengig();
+  assert.equal(meldungsText(platz), 'zwei geht nicht mehr zurück · noch 1 entfernt');
+  rueckgaengig();
+  assert.deepEqual(gespeichert().plan.map((e) => [e.rezept, e.datum]).sort(), [['eins', null], ['zwei', '2099-05-05']]);
+  assert.equal(platz.hidden, true);
 });
 
 test('Format-Sperre hält den Timer-Takt an: Es läutet nicht unter der Seite „aktualisiert"', async (t) => {

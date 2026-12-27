@@ -10,10 +10,9 @@ import { verteileEreignisse, starteBuehne, nachDemZeichnen, neuZeichnen, takten 
 import { wechsleBeimStart, sucheUnbekanntesRezept, beobachteFassung } from './js/dienste/fassung.js';
 import { beobachteFotos } from './js/dienste/fotos.js';
 import { ersetzeFehlendesFoto, merkeGeladenesFoto } from './js/ui/bausteine.js';
-import { hinweis } from './js/ui/hinweis.js';
+import { hinweis, pruefeMeldung, geradeGemeldet, schliesseMeldungMitEscape } from './js/ui/hinweis.js';
 import { unterzone, messeZone, beobachteZone } from './js/ui/unterzone.js';
-import { takt, zeichneKapseln } from './js/ansichten/teile/timer.js';
-import { weiterkochen } from './js/ansichten/teile/weiterkochen.js';
+import { takt, schreibeZeiten } from './js/ansichten/teile/timer.js';
 import { ladeVonDatei } from './js/ansichten/teile/sicherungsblatt.js';
 import { tabelle } from './js/routen.js';
 
@@ -24,27 +23,27 @@ richteRoutenEin(tabelle);
 richteEinstiegEin({
   neuLesen,
   zeichne: neuZeichnen,
-  melde: () => hinweis('In einem anderen Fenster wurde etwas geändert. Bitte noch einmal tippen.', { dauer: 6000 }),
+  melde: () => hinweis('In einem anderen Fenster wurde etwas geändert. Bitte noch einmal tippen.'),
   sperre: () => appStart.zeige('sperre')
 });
 verteileEreignisse();
-nachDemZeichnen(unterzone(weiterkochen));
-nachDemZeichnen(zeichneKapseln);
+nachDemZeichnen(unterzone);
+nachDemZeichnen(pruefeMeldung);
+nachDemZeichnen(schreibeZeiten);
 nachDemZeichnen(messeZone);
 let statt = ''; // ersetzt beim Start die Meldung der Route
 nachDemZeichnen((_, meldung) => {
-  if (meldung) hinweis(statt || meldung, { dauer: 6000 });
-  statt = '';
-});
-nachDemZeichnen(() => {
   const wie = beschaedigt();
+  const kochstand = kochstandMeldung();
+  // Eine zur Zeit: Ein kaputter Stand geht vor, dann das geänderte Rezept, dann die Route.
   if (wie) {
     hinweis(`Der gespeicherte Stand war beschädigt${wie === 'aufgehoben' ? ' und wurde beiseitegelegt' : ''}.`,
-      { knopf: 'Sicherung laden', tun: ladeVonDatei, dauer: 20000 });
-  }
-  const kochstand = kochstandMeldung();
-  if (kochstand) hinweis(kochstand, { dauer: 10000 });
+      { knopf: 'Sicherung laden', tun: ladeVonDatei });
+  } else if (kochstand) hinweis(kochstand);
+  else if (meldung && !geradeGemeldet()) hinweis(statt || meldung);
+  statt = '';
 });
+window.addEventListener('keydown', schliesseMeldungMitEscape);
 // Fehlende Fotos ersetzen
 document.addEventListener('error', ersetzeFehlendesFoto, true);
 document.addEventListener('load', merkeGeladenesFoto, true);

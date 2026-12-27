@@ -180,15 +180,15 @@ export const sicherungsAktionen = {
     const blatt = offenesBlatt();
     const { art, rueckgaengig } = ladeSicherung(blatt.gelesen);
     if (art === 'unlesbar') { blatt.seite = art; return true; }
-    if (art === 'voll') { hinweis('Der Speicher dieses Geräts ist voll. Es wurde nichts geändert.', { dauer: 6000 }); return false; }
+    if (art === 'voll') { hinweis('Der Speicher dieses Geräts ist voll. Es wurde nichts geändert.'); return false; }
     bitteUmDauerspeicher();
     ladeGeplanteFotos();
     schliesseBlatt();
     // Beides in einer Meldung: Eine zweite nähme „Rückgängig" weg.
     mitRueckgaengig(['Sicherung geladen.', kochstandMeldung()].filter(Boolean).join(' '), () => {
       const absage = ABSAGE[rueckgaengig()];
-      if (absage) hinweis(absage, { dauer: 6000 });
-    }, { dauer: 15000 });
+      if (absage) hinweis(absage);
+    });
     return true;
   },
   neuLaden: (knopf) => {

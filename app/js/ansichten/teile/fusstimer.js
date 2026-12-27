@@ -14,7 +14,7 @@ const laufend = ({ timer: t, weitere }) => `<div class="fusstimer"><button type=
       ${punkt(t.b, 40)}<span class="laufkapselname" lang="de">${esc(t.name)}</span>${zeit(t)}</button>
     ${weitere ? `<button type="button" class="laufkapsel mehr" data-aktion="timerBlatt" aria-label="${weitereTimer(weitere)}">+${weitere}</button>` : ''}</div>`;
 
-/** Links zum Teil, bei mehreren zu allen Timern. */
+/** Links zum Teil, bei mehreren ins Blatt „Läuft gerade". */
 const ziel = ({ zahl, timer }) => (zahl > 1 ? 'data-aktion="timerBlatt"' : sprung(timer));
 
 /** Name und „abgelaufen" oben, Zeit unten; gekürzt wird höchstens der Name. */
@@ -24,12 +24,15 @@ function abgelaufenText({ kopf, zahl, zusatz, laufen, timer }) {
   return `<span class="fussoben">${oben}</span><span class="fussunten${zahl > 1 ? ' mitname' : ''}">${zeit(timer)}${daneben}</span>`;
 }
 
-/** Rot, solange es läutet. `fest`: im Blatt „Alle Timer", dort führt der linke Teil nirgendwohin. */
-export function laeutzeile(zeile, fest = false) {
+/**
+ * Rot, solange es läutet; dieselbe Zeile im Kochmodus und überall sonst (unterezeile.js). `links`: Attribute des linken
+ * Knopfs, null: Er führt nirgendwohin; `aus`: die Aktion von „Ton aus".
+ */
+export function laeutzeile(zeile, links = ziel(zeile), aus = 'tonAus') {
   const text = abgelaufenText(zeile);
-  return `<div class="laeutzeile" role="group" aria-label="Timer abgelaufen">${fest ? `<div class="fusslinks">${text}</div>`
-    : `<button type="button" class="fusslinks" ${ziel(zeile)} aria-label="${esc(zeile.name)}">${text}</button>`}
-      <button type="button" class="tonaus" data-aktion="tonAus" aria-label="${zeile.tonName}"><span>Ton aus</span></button></div>`;
+  return `<div class="laeutzeile" role="group" aria-label="Timer abgelaufen">${links == null ? `<div class="fusslinks">${text}</div>`
+    : `<button type="button" class="fusslinks" ${links} aria-label="${esc(zeile.name)}">${text}</button>`}
+      <button type="button" class="tonaus" data-aktion="${aus}" aria-label="${zeile.tonName}"><span>Ton aus</span></button></div>`;
 }
 
 /** Nach „Ton aus": roter Rand, bis der Teil dran war; daneben der nächste laufende Timer mit Zeit. */
@@ -37,12 +40,12 @@ function quittiert(zeile) {
   const { zahl, kopf, zusatz, timer, daneben: t, weitere } = zeile;
   const unten = zahl > 1 ? `<span class="fussunten mitname">${zeit(timer)}<span class="kuerzbar" lang="de">${esc(zusatz)}</span></span>`
     : `${wort('abgelaufen')}${zeit(timer)}`;
-  const alle = `${weitere ? `${weitereTimer(weitere)}, ` : ''}alle Timer öffnen`;
+  const alle = `${weitere ? `${weitereTimer(weitere)}, ` : ''}Läuft gerade öffnen`;
   const kapsel = t ? `<button type="button" class="nebenkapsel" data-aktion="timerBlatt" ${name(t, alle)}>
       <span class="fussoben">${punkt(t.b, 18)}<span class="kuerzbar" lang="de">${esc(t.name)}</span></span><span class="fussunten">${zeit(t)}${weitere ? wort(`+${weitere}`) : ''}</span></button>` : '';
   return `<div class="fusstimer"><button type="button" class="quittiert${zahl > 1 ? ' mehrere' : ''}" ${ziel(zeile)} aria-label="${esc(zeile.name)}">
       <span class="${zahl > 1 ? '' : 'kuerzbar '}quittiertname" lang="de">${esc(kopf)}</span>${unten}</button>${kapsel}</div>`;
 }
 
-const ARTEN = { laeuft: laufend, laeutet: laeutzeile, quittiert };
+const ARTEN = { laeuft: laufend, laeutet: (zeile) => laeutzeile(zeile), quittiert };
 export const fussTimer = (zeile) => (zeile ? `<div class="timerplatz">${ARTEN[zeile.art](zeile)}</div>` : '');

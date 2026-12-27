@@ -4,11 +4,11 @@ import { anzahl, dauer } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { baustein, erledigt, hakeAb } from './rezepte.js';
 import { planEintrag, geplant, ausDemPlan } from './plan.js';
-import { vorgangFuer, vorgaengeVon } from './vorgang.js';
+import { vorgang, vorgangFuer, vorgaengeVon } from './vorgang.js';
 import { timerVon, wartenderTeil } from './lebenslauf.js';
 import { mitRuecknahme } from './ruecknahme.js';
-import { abschlussStand, LAENGER } from './kochfolge.js';
-import { timerOrt, abgelaufen, stelleStill, verlaengereTimer } from './timer.js';
+import { abschlussStand, timerBeenden, LAENGER } from './kochfolge.js';
+import { timerOrt, timerTeil, findeTimer, abgelaufen, stelleStill, verlaengereTimer, beendeTimer } from './timer.js';
 
 const beende = (timer) => { z.timer = z.timer.filter((t) => !timer.includes(t)); };
 
@@ -85,6 +85,23 @@ export function verlaengereWartenden(r, b, jetzt = Date.now()) {
   if (!w) return;
   w.alle.filter((t) => t !== w.timer && abgelaufen(t, jetzt)).forEach((t) => stelleStill(t.id));
   verlaengereTimer(w.timer.id, LAENGER, jetzt);
+}
+
+/**
+ * „Timer beenden" im Blatt „Läuft gerade". Im Kochvorgang ist ein Warteschritt danach wieder offen, wie auf seiner Karte.
+ * null, wenn es den Timer nicht mehr gibt.
+ */
+export function beendeEinzeln(id, jetzt = Date.now()) {
+  const timer = findeTimer(id);
+  if (!timer) return null;
+  const { rueckgaengig } = mitRuecknahme(() => {
+    const v = vorgang(timer.vorgang);
+    const eigener = v?.bausteine.includes(timerOrt(timer).b) && timerBeenden(v.r, v.bausteine, id, jetzt);
+    if (!eigener) { beendeTimer(id); return; }
+    delete z.kochen[v.id].ruecknahme; // zurück geht es über die Meldung, nicht auch noch auf der Karte
+    speichern();
+  });
+  return { text: `Timer ${timerTeil(timer).name} beendet`, rueckgaengig };
 }
 
 /** Der Haken an einem Teil im Plan. Ein erledigter Teil hat keinen Timer mehr; nur dann gibt es etwas zu sagen. */

@@ -3,15 +3,15 @@
 //   begonnen         ein Schritt ist getan oder ein Timer gestartet; nur geöffnet zählt nicht
 //   läuft, ruht      sagt `vorgangsZustand` in laufend.js, denn dafür braucht es die Kochfolge
 //   liegen geblieben 24 Stunden keine Handlung und kein laufender Timer; fortsetzen lässt er sich weiter
-//   verfallen        nach 7 Tagen: Er wird beim nächsten Start verworfen
+//   verfallen        nach 7 Tagen: Er wird beim nächsten Start verworfen; ein wartender Teil verfällt nie
 //   fertig, verworfen  der Eintrag in `z.kochen` ist weg (abschluss.js)
 //
 // Jedes Gericht hat höchstens einen Kochvorgang. Ein wartender Teil gehört zu keinem mehr: Seine Schritte sind getan, nur
 // sein letzter Timer läuft noch oder ist abgelaufen und wartet auf „Erledigt". Am Timer steht dann `vorgang: null`.
 import { z, speichern } from './stand.js';
 import { rezept, erledigt } from './rezepte.js';
-import { teilKey, ausKey, vorgaengeVon, istBegonnen, setzeTeile } from './vorgang.js';
-import { timerOrt, istLose, amEnde } from './timer.js';
+import { teilKey, schrittKey, ausKey, vorgaengeVon, istBegonnen, setzeTeile } from './vorgang.js';
+import { timerOrt, istLose, amEnde, wartetAufErledigt } from './timer.js';
 
 const STUNDE = 3600000;
 const LIEGEN_GEBLIEBEN = 24 * STUNDE;
@@ -22,7 +22,8 @@ export const timerVon = (id) => z.timer.filter((t) => t.vorgang === id);
 export const hatBegonnen = (id) => istBegonnen(z.kochen[id]) || timerVon(id).length > 0;
 
 /** Wann zuletzt etwas geschah: eine Handlung oder das Ende eines Timers. */
-export const zuletzt = (id) => Math.max(z.kochen[id].um ?? z.kochen[id].begonnen ?? 0, ...timerVon(id).map((t) => t.ende));
+const zuletztIn = ({ kochen, timer }, id) => Math.max(kochen[id].um ?? kochen[id].begonnen ?? 0, ...timer.filter((t) => t.vorgang === id).map((t) => t.ende));
+export const zuletzt = (id) => zuletztIn(z, id);
 export const liegtGeblieben = (id, jetzt = Date.now()) => jetzt - zuletzt(id) >= LIEGEN_GEBLIEBEN;
 
 /** Der begonnene Vorgang eines Gerichts, in dem noch etwas offen ist ({ id, s, bausteine }), auch ein liegen gebliebener; sonst null. */
@@ -35,7 +36,7 @@ export function begonneneTeile(id) {
   return new Set([...z.kochen[id].fertig, ...timerVon(id).map((t) => t.id)].map(teil));
 }
 
-/** Ein Gericht verlässt den Plan: Was von seinem Kochen noch nicht begonnen ist, entfällt. Speichert nicht. */
+/** Ein Gericht verlässt den Plan oder bekommt einen anderen Tag: Was von seinem Kochen noch nicht begonnen ist, entfällt. Speichert nicht. */
 export function nurBegonnenes(r) {
   for (const { id, bausteine } of vorgaengeVon(r)) {
     const teile = begonneneTeile(id);
@@ -46,6 +47,8 @@ export function nurBegonnenes(r) {
 
 // ---------- wartende Teile ----------
 
+/** Alle Timer ohne Kochvorgang, deren Teil es in diesem Gericht gibt. */
+export const wartendeTimer = (r) => z.timer.filter((t) => istLose(t) && r.bausteine.includes(timerOrt(t).b));
 const loseTimer = (r, b) => z.timer.filter((t) => istLose(t) && timerOrt(t).b === b).sort((x, y) => y.ende - x.ende);
 
 /**
@@ -65,18 +68,34 @@ export const wartet = (r, b) => !erledigt(r, b) && !!wartenderTeil(r, b)?.fertig
 
 const ordneZu = (von, nach) => { for (const t of timerVon(von)) t.vorgang = nach; };
 
-/** Zwei Kochvorgänge eines Gerichts aus einer früheren Fassung zu einem machen; bei gleichen Teilen gilt der jüngere. */
+/**
+ * Passt der Timer noch zum Stand seines Teils? Sein Schritt ist der nächste offene oder ein getaner, auf den noch keiner
+ * folgte; Schritte, die das Rezept in eine Wartezeit legt (`waehrend`), zählen dabei nicht.
+ */
+function passtZumStand(t, r, fertig) {
+  const { b, schritt } = timerOrt(t);
+  if (!schritt) return true;
+  const getan = (x) => fertig.includes(schrittKey(r, b, x));
+  if (!getan(schritt)) return schritt === b.schritte.find((x) => !getan(x));
+  return !b.schritte.slice(b.schritte.indexOf(schritt) + 1).some((x) => getan(x) && !x.waehrend);
+}
+
+/** Mehrere Kochvorgänge eines Gerichts aus einer früheren Fassung zu einem machen: Getan ist, was in einem davon getan ist. */
 function fuehreZusammen(r, [erster, ...weitere]) {
   const s = z.kochen[erster.id];
   for (const { id, s: alt } of weitere) {
-    const dazu = alt.teile.filter((t) => !s.teile.includes(t));
     const { fertig } = s;
-    setzeTeile(erster.id, r, r.bausteine.filter((b) => s.teile.includes(teilKey(r, b)) || dazu.includes(teilKey(r, b))));
-    s.fertig = [...alt.fertig.filter((key) => dazu.some((t) => key.startsWith(`${t}/`))), ...fertig];
+    setzeTeile(erster.id, r, r.bausteine.filter((b) => [s, alt].some((x) => x.teile.includes(teilKey(r, b)))));
+    s.fertig = [...new Set([...alt.fertig, ...fertig])];
+    if (s.fertig.length > fertig.length) delete s.jetzt; // die Kochfolge bestimmt die nächste Karte
     ordneZu(id, erster.id);
     delete z.kochen[id];
   }
+  z.timer = z.timer.filter((t) => t.vorgang !== erster.id || passtZumStand(t, r, s.fertig));
 }
+
+const verfallen = (id, jetzt) => jetzt - zuletzt(id) >= VERFALLEN;
+const verfaelltLose = (t, jetzt) => istLose(t) && jetzt - t.ende >= VERFALLEN && !wartetAufErledigt(t);
 
 /**
  * Den Kochstand in Ordnung bringen, beim Start und wenn die App wieder zu sehen ist: Verfallenes verwerfen, Stände früherer
@@ -85,12 +104,12 @@ function fuehreZusammen(r, [erster, ...weitere]) {
 export function ordneKochstand(jetzt = Date.now()) {
   const vorher = JSON.stringify([z.kochen, z.timer]);
   for (const id of Object.keys(z.kochen)) {
-    if (jetzt - zuletzt(id) < VERFALLEN) continue;
+    if (!verfallen(id, jetzt)) continue;
     const eigene = timerVon(id);
     z.timer = z.timer.filter((t) => !eigene.includes(t));
     delete z.kochen[id];
   }
-  z.timer = z.timer.filter((t) => !istLose(t) || jetzt - t.ende < VERFALLEN);
+  z.timer = z.timer.filter((t) => !verfaelltLose(t, jetzt));
   for (const rid of new Set(Object.values(z.kochen).map((s) => s.anlass.rezept))) {
     const r = rezept(rid);
     if (!r) continue;
@@ -106,3 +125,17 @@ export function ordneKochstand(jetzt = Date.now()) {
   return true;
 }
 
+/** Was `ordneKochstand` von einem anderen Stand (einer Sicherung) übrig ließe, ohne etwas zu ändern: { vorgaenge (Zahl), timer }. */
+export function bleibtBeimOrdnen(stand, jetzt = Date.now()) {
+  const alter = Object.fromEntries(Object.keys(stand.kochen).map((id) => [id, jetzt - zuletztIn(stand, id)]));
+  const frische = new Set();
+  let liegende = 0;
+  for (const [id, s] of Object.entries(stand.kochen)) {
+    if (alter[id] >= VERFALLEN || s.nurTimer || !istBegonnen(s) || !rezept(s.anlass.rezept)) continue;
+    if (alter[id] >= LIEGEN_GEBLIEBEN) liegende++;
+    else frische.add(s.anlass.rezept); // mehrere desselben Gerichts werden einer
+  }
+  const bleibt = (t) => (Object.hasOwn(alter, t.vorgang) ? alter[t.vorgang] < VERFALLEN
+    : jetzt - t.ende < VERFALLEN || wartetAufErledigt(t, stand.erledigt));
+  return { vorgaenge: frische.size + liegende, timer: stand.timer.filter(bleibt) };
+}

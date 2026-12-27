@@ -128,10 +128,16 @@ export function tagKnopf(iso, an, aktion, inhalt = '') {
   <span class="klein">${wochentag(iso)}</span><b>${alsDatum(iso).getDate()}</b>${inhalt}</button>`;
 }
 
+/**
+ * Platz für Ablaufzeile und Meldung in jedem modalen Blatt; gefüllt wird er von teile/unterezeile.js und hinweis.js. Ein
+ * Blatt mit eigenem Kopf setzt ihn selbst darunter.
+ */
+export const blattlage = '<div class="blattlage"><div data-ablauf></div><div data-meldung></div></div>';
+
 /** Blatt von unten; ein Tipp daneben löst die Aktion `blattZu` aus. */
 export const bogen = (name, inhalt, klasse = 'bogen') => `<div class="abdeckung" data-aktion="blattZu"></div>
   <div class="${klasse}" role="dialog" aria-modal="true" aria-label="${esc(name)}" tabindex="-1">`
-  + `${klasse === 'bogen' ? '<span class="griff" aria-hidden="true"></span>' : ''}${inhalt}</div>`;
+  + `${klasse === 'bogen' ? '<span class="griff" aria-hidden="true"></span>' : ''}${inhalt.includes(blattlage) ? '' : blattlage}${inhalt}</div>`;
 
 /** Derselbe Hinweis in Plan und Einkauf. */
 export const LEERER_PLAN = 'Noch nichts geplant. Öffne ein Rezept und tippe auf „Einplanen".';

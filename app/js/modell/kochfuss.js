@@ -26,7 +26,7 @@ export function timerZeile(leisten, kapseln) {
   const zahl = leisten.length;
   const zeile = {
     timer, zahl, kopf: zahl > 1 ? `${zahl} abgelaufen` : timer.name, zusatz: zahl > 1 ? timer.name : '',
-    name: zahl > 1 ? `${zahl} Timer abgelaufen, zuerst ${timer.name}, alle Timer öffnen` : `${timer.name} abgelaufen, Teil vorholen`
+    name: zahl > 1 ? `${zahl} Timer abgelaufen, zuerst ${timer.name}, Läuft gerade öffnen` : `${timer.name} abgelaufen, Teil vorholen`
   };
   if (!laeutend.length) return { art: 'quittiert', ...zeile, daneben: naechster, weitere: Math.max(0, kapseln.length - 1) };
   return {

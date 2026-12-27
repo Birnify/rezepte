@@ -1,7 +1,7 @@
-// Die untere Zone (Aktionsreihe, Reiter, Kapsel „Weiterkochen") und die Zurück-Knöpfe.
+// Die untere Zone (Aktionsreihe und Reiter) und die Zurück-Knöpfe.
 import { esc } from '../helfer.js';
 import { nameVon, woher } from '../kern/router.js';
-import { reiterSymbol, aktionsSymbol, pfeilLinks, kreuz, teilenSymbol } from './icons.js';
+import { reiterSymbol, aktionsSymbol, pfeilLinks, teilenSymbol } from './icons.js';
 
 /** Wie die Seite heißt, zu der „Zurück" führt. */
 export const herkunftName = (rueckfall) => nameVon(woher() ?? rueckfall);
@@ -57,8 +57,3 @@ export function untereLeiste({ aktionen = [], reiter }) {
     : '';
   return reihe + orte;
 }
-
-/** Schmale Kapsel zum laufenden Kochen; das Kreuz verwirft es samt seinen Timern (`timer`: wie viele). */
-export const weiterKapsel = ({ titel, stelle, href, key, timer }) => `<div class="weiterkapsel">`
-  + `<a href="${esc(href)}" aria-label="Weiterkochen: ${esc(titel)}, ${esc(stelle)}"><span class="weiter-wort">Weiterkochen ·</span><span class="weiter-titel">${esc(titel)}</span><span>· ${esc(stelle)}</span></a>`
-  + `<button type="button" data-aktion="verwerfen" data-key="${esc(key)}" aria-label="Weiterkochen verwerfen${timer ? `, beendet ${timer} Timer` : ''}">${kreuz}</button></div>`;

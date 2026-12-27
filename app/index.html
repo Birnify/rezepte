@@ -211,13 +211,14 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<div id="hinweis" class="nur-vorlesen" role="status"></div>
+<div id="meldung" class="meldung" hidden></div>
 <main id="ansicht" class="ansicht"><p class="leer">Lädt …</p></main>
 <div class="unterzone">
-<div class="kapselzeile"><div id="timerleiste"></div><div id="weiterkochen"></div></div>
+<div id="zeile"></div>
 <div id="leiste"></div>
 </div>
 <div id="blatt"></div>
-<div id="hinweis" class="hinweis" role="status" hidden></div>
 <div id="ablaufansage" class="nur-vorlesen" role="alert"></div>
 <script type="module" src="app.js" onload="appStart.geladen()"></script>
 </body>

@@ -47,7 +47,10 @@ export function verlaufGeaendert() {
   return true;
 }
 
-/** Escape wirkt wie ein Tipp neben das Blatt. */
+/** Escape wirkt wie ein Tipp neben das Blatt; die Taste ist damit verbraucht. */
 export function schliesseMitEscape(ereignis) {
-  if (ereignis.key === 'Escape') document.querySelector('.abdeckung')?.click();
+  const abdeckung = ereignis.key === 'Escape' && document.querySelector('.abdeckung');
+  if (!abdeckung) return;
+  ereignis.preventDefault();
+  abdeckung.click();
 }

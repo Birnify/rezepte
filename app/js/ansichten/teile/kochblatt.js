@@ -1,11 +1,10 @@
-// Blätter über dem Kochmodus: Zutaten und Ablauf (Telefon und Tablet), alle Timer (Telefon).
+// Blätter über dem Kochmodus: Zutaten und Ablauf (Telefon und Tablet).
 import { offenesBlatt } from '../../kern/blatt.js';
 import { esc, anzahl } from '../../helfer.js';
 import { faktor } from '../../modell/rezepte.js';
 import { punkt, zutatZeile, bogen, pfeil } from '../../ui/bausteine.js';
 import { kreuz, uhr } from '../../ui/icons.js';
-import { mitUhr, zeit, timerZeile } from './kochteile.js';
-import { laeutzeile } from './fusstimer.js';
+import { mitUhr, zeit } from './kochteile.js';
 
 const REITER = [['zutaten', 'Zutaten'], ['ablauf', 'Ablauf']];
 const schliesser = '<button type="button" class="rund" data-aktion="blattZu" aria-label="Schließen">' + `${kreuz}</button>`;
@@ -52,14 +51,8 @@ function folgeBlatt(r, bild, offen) {
     <div class="kochblattliste">${offen === 'ablauf' ? ablaufListe(bild) : zutatenListe(r, b)}</div>`, 'kochblatt');
 }
 
-/** Abgelaufene zuerst. Läutet einer, steht „Ton aus" oben im Blatt, weil die Zeile im Fuß darunter liegt. */
-const timerBlatt = ({ leisten, kapseln, timerZeile: zeile }) => bogen('Alle Timer', `${zeile?.art === 'laeutet' ? laeutzeile(zeile, true) : ''}
-    <div class="kochblattkopf"><h2>Alle Timer</h2>${schliesser}</div>
-    <div class="kochblattliste"><div class="karte">${[...leisten, ...kapseln].map(timerZeile).join('')}</div></div>`, 'kochblatt niedrig');
-
-/** Das gerade offene Blatt; `telefon`: Am Tablet zeigt die Ablage die Timer selbst. */
-export function kochBlatt(r, bild, telefon) {
+/** Das gerade offene Blatt. */
+export function kochBlatt(r, bild) {
   const { art, reiter } = offenesBlatt() || {};
-  if (art === 'folge') return folgeBlatt(r, bild, reiter);
-  return telefon && art === 'timer' ? timerBlatt(bild) : '';
+  return art === 'folge' ? folgeBlatt(r, bild, reiter) : '';
 }

@@ -44,7 +44,7 @@ export const rezeptAktionen = (r, b) => ({
     bitteUmDauerspeicher();
     ladeGeplanteFotos();
     abgelegtUm = Date.now();
-    hinweis(`Im Plan · ${gerichte(planListe().length)}`, { knopf: 'Zum Plan', href: adresse.plan(), dauer: 5000 });
+    hinweis(`Im Plan · ${gerichte(planListe().length)}`, { knopf: 'Zum Plan', href: adresse.plan(), nurHier: true });
     return true;
   },
   terminAendern: () => {

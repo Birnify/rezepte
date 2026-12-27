@@ -2,7 +2,7 @@
 import { heute, tagMinus, tagPlus, tageZwischen, tagDatum, wochentag } from '../helfer.js';
 import { z, speichern, STANDARD_ZEIT } from './stand.js';
 import { rezept, erledigt } from './rezepte.js';
-import { hatBegonnen, nurBegonnenes } from './lebenslauf.js';
+import { hatBegonnen, nurBegonnenes, wartendeTimer } from './lebenslauf.js';
 import { mitRuecknahme } from './ruecknahme.js';
 import { wirdGekauft, wirdEingekauft, leereAuswahl, uebertrageAuswahl } from './einkauf.js';
 
@@ -86,20 +86,24 @@ export function einplanStand(rid) {
 export const zuSchnell = (abgelegtUm, jetzt = Date.now()) => jetzt - abgelegtUm < 600;
 
 /**
- * Aus dem Plan nehmen. Begonnene Teile eines laufenden Kochens bleiben in ihm, die übrigen verlassen es. Liefert null, wenn
- * das Gericht nicht im Plan war, sonst { rueckgaengig } (siehe `mitRuecknahme`).
+ * Aus dem Plan nehmen. Begonnene Teile eines laufenden Kochens bleiben in ihm, die übrigen verlassen es; die Timer wartender
+ * Teile enden, neu eingeplant beginnt das Gericht von vorn. Liefert null, wenn das Gericht nicht im Plan war, sonst
+ * { timer (wie viele endeten), rueckgaengig } (siehe `mitRuecknahme`).
  */
 export function ausDemPlan(rid) {
   const stelle = z.plan.findIndex((e) => e.rezept === rid);
   if (stelle < 0) return null;
-  const { rueckgaengig } = mitRuecknahme(() => {
+  const { ergebnis, rueckgaengig } = mitRuecknahme(() => {
     mitAuswahl(() => z.plan.splice(stelle, 1));
     leereAuswahl(rid);
     delete z.erledigt[rid];
+    const wartend = rezept(rid) ? wartendeTimer(rezept(rid)) : [];
+    z.timer = z.timer.filter((t) => !wartend.includes(t));
     if (rezept(rid)) nurBegonnenes(rezept(rid));
     speichern();
+    return wartend.length;
   });
-  return { rueckgaengig };
+  return { timer: ergebnis, rueckgaengig };
 }
 
 /** Tage, an denen der Teil gemacht werden kann: ab heute, nicht länger vorher als er hält, spätestens am Esstag. */
@@ -133,7 +137,7 @@ function legeTageNeu(e, war) {
 
 /**
  * Essenstermin setzen (datum null: entfernen). Häkchen bleiben. Bei neuem Datum werden die Vorschläge neu berechnet und
- * von Hand gelegte Tage mitgenommen. Liefert die umgelegten Teile und wie man alles zurücknimmt.
+ * von Hand gelegte Tage mitgenommen; auf einen anderen Tag gelegt, verlassen nicht begonnene Teile das laufende Kochen. Liefert die umgelegten Teile und wie man alles zurücknimmt.
  */
 export function setzeTermin(ids, datum, zeit) {
   const { ergebnis, rueckgaengig } = mitRuecknahme(() => {
@@ -144,6 +148,7 @@ export function setzeTermin(ids, datum, zeit) {
       if (zeit) e.zeit = zeit;
       if (war === datum) return [];
       e.ab = heute();
+      if (war && datum) nurBegonnenes(rezept(rid));
       return datum ? legeTageNeu(e, war) : [];
     }));
     speichern();

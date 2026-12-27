@@ -1,13 +1,42 @@
-// Klingelton und Vibration.
+// Klingelton und Vibration. Ob es läutet, hängt am tatsächlichen Zustand des Tons: Nach Neuladen, Sperre, App-Wechsel oder
+// Anruf hält ihn der Browser an, bis wieder jemand tippt.
 let audio = null;
+let vergeblich = false; // Freigeben ging nicht (kein Tonausgang): Die Ton-Zeile stünde sonst für immer vor „Ton aus"
+let melder = () => {};
 
-/** Muss aus einer Berührung heraus aufgerufen werden, sonst bleibt der Ton stumm. */
+const kontext = () => globalThis.window?.AudioContext || globalThis.window?.webkitAudioContext;
+
+function wechsel() {
+  vergeblich = false;
+  melder();
+}
+
+/** Muss aus einem Tipp heraus aufgerufen werden (`click` oder `touchend`), sonst bleibt der Ton stumm. */
 export function tonFreigeben() {
   try {
-    const Kontext = window.AudioContext || window.webkitAudioContext;
-    if (!audio && Kontext) audio = new Kontext();
-    if (audio?.state === 'suspended') audio.resume();
+    const Kontext = kontext();
+    if (!Kontext || audio?.state === 'running') return;
+    if (!audio || audio.state === 'closed') {
+      audio = new Kontext();
+      audio.onstatechange = wechsel;
+    }
+    const dieser = audio;
+    dieser.resume().catch(() => {});
+    setTimeout(() => {
+      if (dieser.state === 'running' || vergeblich) return;
+      vergeblich = true;
+      melder();
+    }, 1000);
   } catch { /* ohne Ton */ }
+}
+
+/** Kann gerade nichts läuten, obwohl ein Tipp es ändern könnte? */
+export const tonGesperrt = () => !!kontext() && audio?.state !== 'running' && !vergeblich;
+
+/** `tun` läuft, wenn der Ton angehalten wird oder wieder geht. */
+export function beiTonwechsel(tun) {
+  melder = tun;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wechsel(); });
 }
 
 export function ton() {
