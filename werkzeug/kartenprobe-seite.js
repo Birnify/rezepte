@@ -53,7 +53,21 @@ async ({ faelle, nur }) => {
     };
   }
 
-  /** `fall`: { zeile, viele, ton, aktion, voll, rueckgaengig, knopf, nachher, ofen, portionen, gericht, gang }; siehe kartenprobe.mjs. */
+  /** Die echte Pause, während die Wartezeit dieses Schritts läuft; null, wenn er keine hat. Gekocht wird nur sein Teil. */
+  function pauseNach({ r, s }) {
+    if (!s.timer || s.frei !== true) return null;
+    const id = `${r.id}~probe`;
+    const davor = kochSchritte(r, [s.b]);
+    const fertig = davor.slice(0, davor.findIndex((x) => x.key === s.key) + 1).map((x) => x.key);
+    z.kochen = { [id]: { ...leererVorgang(r, [s.b]), fertig, jetzt: 'pause', vorher: s.teil } };
+    z.timer = [{ id: s.key, vorgang: id, ende: Date.now() + s.timer * 60000, dauer: s.timer }];
+    const bild = kochBild(r, [s.b]);
+    z.timer = [];
+    if (!bild.pause?.laeuft.length) throw new Error(`Keine Pause: ${s.key}`);
+    return bild;
+  }
+
+  /** `fall`: { zeile, viele, ton, aktion, voll, rueckgaengig, knopf, nachher, ofen, portionen, gericht, gang, pause }; siehe kartenprobe.mjs. */
   function stelle({ r, s, davor, letzter, bild }, fall) {
     const { karte } = bild;
     // Die Lagerzeile steht auch da, wo sie beim Kochen aller Teile entfiele oder erst beim Nachsehen käme.
@@ -62,6 +76,10 @@ async ({ faelle, nur }) => {
     const leisten = Array.from({ length: fall.viele || 0 }, (_, n) => timer(n, '+12:49', true));
     const kapseln = fall.zeile ? [timer(8, '1:12 Std.', false), timer(9, '1:20 Std.', false)] : [];
     const titel = `Wieder ${s.b.name}`;
+    if (fall.pause) {
+      const p = pauseNach({ r, s });
+      return p && { ...p, ton: null, leisten, kapseln, timerZeile: timerZeile(leisten, kapseln) };
+    }
     // „Rückgängig" steht im Wechselblock und sagt, was es zurücknimmt.
     const zurueck = fall.rueckgaengig && ruecknahmeText({ art: 'laenger', name: fremd.name, zustand: 'gart', minuten: 5 });
     // Die Karte zwischen zwei Gängen, mit jedem Gericht einmal als nächstem.
@@ -114,7 +132,7 @@ async ({ faelle, nur }) => {
     return raus;
   }
 
-  const aus = faelle.map(() => ({ stufen: [0, 0, 0, 0, 0, 0], seite: 0, rest: [], maengel: [] }));
+  const aus = faelle.map(() => ({ gemessen: 0, stufen: [0, 0, 0, 0, 0, 0], seite: 0, rest: [], maengel: [] }));
   let n = 0;
   const naechstesBild = () => new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))); });
   for (const x of schritte()) {
@@ -122,7 +140,10 @@ async ({ faelle, nur }) => {
     for (const [f, fall] of faelle.entries()) {
       vergissKarte(); // jede Karte ist noch ungelesen
       z.portionen = fall.portionen ? { [x.r.id]: fall.portionen } : {};
-      ansicht.innerHTML = kochTelefon(x.r, stelle(x, fall), kreuz);
+      const bild = stelle(x, fall);
+      if (!bild) continue;
+      aus[f].gemessen += 1;
+      ansicht.innerHTML = kochTelefon(x.r, bild, kreuz);
       passeSchriftAn();
       // Eine Karte, die schon ganz im Bild war, rollt danach höchstens; „Rest lesen" sperrt sie nicht noch einmal.
       const gesehen = fall.nachher && !ansicht.querySelector('.ungelesen');

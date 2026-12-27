@@ -72,16 +72,17 @@ export const hakenKnopf = ({ aktion, key, an, label }) => `<label class="haken-k
  * Die eine Zutatenzeile (V-D20), auf jeder Seite gleich: Menge links in fester Spalte, Name, rechts ein eckiges Kästchen. Ohne Menge
  * beginnt der Name in der Mengenspalte; so stehen auch die Geräte da.
  * `menge`: der fertige Text, `name` und `vorbereitung` wie aus `zutatAngabe`; `unter`: zweite Zeile, sonst die Vorbereitung.
- * `kasten` { aktion, key, an }: Kästchen; `knopf` { aktion, key, an }: die Zeile selbst ist der Knopf; `stand`: ein Wort statt des Kästchens.
+ * `kasten` { aktion, key, an }: Kästchen; `knopf` { aktion, key, an }: die Zeile selbst ist der Knopf; `stand`: ein Wort statt des Kästchens;
+ * `art`: 'li' in einer Liste.
  */
-export function zutatZeile({ name, menge, vorbereitung, unter = vorbereitung, kasten, knopf, stand }) {
+export function zutatZeile({ name, menge, vorbereitung, unter = vorbereitung, kasten, knopf, stand, art = 'div' }) {
   const inhalt = `<span class="zutat-innen">${menge ? `<span class="menge">${esc(menge)}</span> ` : ''}<span class="zeile-text"><span>${esc(name)}</span>`
     + `${unter ? `<small>${esc(unter)}</small>` : ''}</span></span>`;
   if (kasten) {
     return `<label class="zeile zutat">${kaestchen(kasten.aktion, kasten.key, kasten.an)}${inhalt}<span class="box" aria-hidden="true">${haken}</span></label>`;
   }
   if (knopf) return `<button type="button" class="zeile zutat" data-aktion="${knopf.aktion}" data-key="${esc(knopf.key)}" aria-pressed="${knopf.an}">${inhalt}</button>`;
-  return `<div class="zeile zutat${stand ? ' weg' : ''}">${inhalt}${stand ? ` <small class="ganz">${esc(stand)}</small>` : ''}</div>`;
+  return `<${art} class="zeile zutat${stand ? ' weg' : ''}">${inhalt}${stand ? ` <small class="ganz">${esc(stand)}</small>` : ''}</${art}>`;
 }
 
 /** Zeile eines Gerichts mit Foto; der runde Haken steht rechts. */

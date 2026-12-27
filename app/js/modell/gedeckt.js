@@ -79,7 +79,8 @@ function nachPosten(haken) {
 }
 /**
  * Haken einer alten Fassung: Ein Schlüssel nannte den Namen im Rezept und dessen Einheit. `eigene`: { Rezept: Haken } aus „Kaufen
- * <Gericht>"; sie gelten nur für die Mengen dieses Rezepts, und nur, wo sie von der Voreinstellung abweichen, dann aber immer.
+ * <Gericht>"; sie gelten nur für die Mengen dieses Rezepts, und nur, wo sie von der Voreinstellung abweichen. Steht die Zeile in der
+ * Liste des Plans ausdrücklich auf „brauche ich", gilt das: Im Zweifel bleibt sie offen.
  */
 function ausHaken(gedeckt, haken, eigene, rezepte, zaehlt) {
   const alt = nachPosten(haken);
@@ -93,7 +94,7 @@ function ausHaken(gedeckt, haken, eigene, rezepte, zaehlt) {
       const zeile = zeilen.get(key);
       const name = daten.alteNamen[`${r.id}/${b.id}`]?.[zutat.name] ?? zutat.name;
       const alterKey = postenVon(name, grundMenge(zutat, 1).einheit);
-      const eigen = seine[r.id]?.[alterKey] === vorrat;
+      const eigen = seine[r.id]?.[alterKey] === vorrat && alt[alterKey] !== true;
       const an = eigen ? vorrat : alt[alterKey];
       zeile.vorrat &&= vorrat;
       if (an === true) zeile.ja = true;

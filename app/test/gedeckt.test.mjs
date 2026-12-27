@@ -368,3 +368,11 @@ test('Eier aller Rezepte: ganze Eier plus das Größere aus Eigelb und Eiweiß',
   }
   assert.ok(gezaehlt > 20);
 });
+
+test('sagt die alte Liste des Plans ausdrücklich „brauche ich", überstimmt sie die alte Liste eines Gerichts', () => {
+  lade(gericht('a', { x: [[100, 'g', 'Zwiebeln'], [40, 'g', 'Dill']] }), gericht('b', { x: [[50, 'g', 'Zwiebeln']] }));
+  z.plan = ['a', 'b'].map((rid) => ({ rezept: rid, datum: null, tage: {} }));
+  z.einkauf = { a: { zukauf: {}, auswahl: { 'zwiebeln|g': false, 'dill|g': false } }, '*': { zukauf: {}, auswahl: { 'zwiebeln|g': true } } };
+  g.ordneEinkauf();
+  assert.deepEqual([offen('zwiebeln|g'), offen('dill|g')], [150, 0]);
+});

@@ -1126,6 +1126,15 @@ function ofenWarnung({ teile, s, jetzt, ofen, timer }, schritt) {
 }
 
 /**
+ * Was in der Pause läuft: [{ key, b, satz, hinweise }] je laufender Wartezeit. Im Satz kann stehen, was währenddessen zu tun ist
+ * („alle 15 Minuten rühren"); deshalb steht er immer da, nie nach Wortsuche.
+ */
+const laufendesBild = ({ r, teile, schritte, jetzt }) => laufende(teile, jetzt).map(({ key, b }) => {
+  const s = mitKey(schritte, key);
+  return { key, b, satz: schrittText(r, s), hinweise: [hinweisZeile(r, b, s), s.lage].filter(Boolean) };
+});
+
+/**
  * Die Pause. Ist kein Schritt mehr offen (`nurNochWarten`), kommt nichts Neues: `dann` ist null, solange es läuft, und
  * `ausserdem` nennt alles, was noch läuft. `b`: um welchen Teil es in der Pause geht, auch wenn beides leer ist.
  */
@@ -1161,7 +1170,7 @@ function pausenBild(k, voraus) {
   return {
     offenLassen: laeuft.some((t) => !istLangerTimer(t)), wecker: lang ? { ende: lang.ende } : null, laeutetUm: laeutet ? uhrzeit(laeutet.ende) : null,
     wechsel: ruecknahmeBlock(k), bereit: !!n.schritt, weiterUm: n.weiterUm, uhrBis: n.schritt || geschaetzt ? null : n.weiterUm,
-    b: dann?.b ?? ausserdem[0]?.b ?? schritt.b, gericht: r.gerichte && dann ? kurz(gerichtVon(r, dann.b)) : null, nurNochWarten, satz, anrichten, dann, ausserdem, ofen: n.schritt ? null : ofenGrund(amOfen, jetzt),
+    b: dann?.b ?? ausserdem[0]?.b ?? schritt.b, gericht: r.gerichte && dann ? kurz(gerichtVon(r, dann.b)) : null, nurNochWarten, satz, laeuft: laufendesBild(k), anrichten, dann, ausserdem, ofen: n.schritt ? null : ofenGrund(amOfen, jetzt),
     zurueckgestellt: n.zurueckgestellt.filter((x) => x.nach).map(({ schritt: x, nach }) => ({
       b: x.b, schritt: x, nach, text: `${x.b.name} (${timerDauer(x.timer)}, dabeibleiben) erst nach ${nach.name}.`
     }))

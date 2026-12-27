@@ -35,6 +35,10 @@ test('IDs: fehlend, falsch gebaut und doppelt sind Fehler; gleiche IDs in zwei T
   assert.match(fehlerVon(([a, b]) => { b.id = a.id; }).join(), /doppelt/);
 });
 
+test('Teile: „ganz" ist als Kennung vergeben (Adresse des ganzen Rezepts)', () => {
+  assert.match(fehlerVon((s, r) => { r.bausteine.at(-1).id = 'ganz'; }).join(), /„ganz" ist vergeben/);
+});
+
 test('waehrend: nur auf einen früheren Schritt mit Hände-frei-Timer, als „teil/schritt"', () => {
   const mitZiel = (schritte, r, waehrend) => {
     Object.assign(schritte[0], { timer: 10, frei: true, hinweis: 'Fertig, wenn weich.' });

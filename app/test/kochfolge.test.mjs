@@ -757,3 +757,12 @@ test('Weckzeit in Worten', () => {
   assert.deepEqual([7, 24, 36, 96, 24 * 14].map((h) => kochen.weckzeit(jetzt + h * 60 * MIN, jetzt)),
     ['heute 16:13', 'morgen 9:13', 'morgen 21:13', 'Mi. 9:13', 'Sa., 9.1. 9:13']);
 });
+
+test('Die Pause zeigt den ganzen Satz jeder laufenden Wartezeit, auch wenn er nebenbei etwas verlangt', () => {
+  const k = kunst('ruehren', { a: [warte(90, { text: 'Auf **Stufe 3** köcheln, alle **15 Minuten** rühren.', hinweis: 'Nicht zudecken.' }), hand], b: [warte(30, { text: 'Teig ruhen lassen.' }), hand] });
+  for (const text of ['Auf **Stufe 3** köcheln, alle **15 Minuten** rühren.', 'Teig ruhen lassen.']) k.tu('starteSchrittTimer', 0, k.key(text));
+  k.weiter(0);
+  while (k.karte(0) !== 'pause') k.weiter(0);
+  const satz = (m) => k.bild(m).pause.laeuft.map((x) => [x.b.name, x.satz, x.hinweise]);
+  assert.deepEqual(satz(0), [['B', 'Teig ruhen lassen.', []], ['A', 'Auf **Stufe 3** köcheln, alle **15 Minuten** rühren.', ['Nicht zudecken.']]]);
+});

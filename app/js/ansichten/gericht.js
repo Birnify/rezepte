@@ -66,16 +66,16 @@ const eineSpalte = (r, t) => `${zurueckZeile(adresse.plan())}
         ${teile(r, t)}
       </div>`;
 
-/** Am Tablet: Foto und Zutaten links, die Teile mit ihren Tagen rechts (V-D25, V-D32). */
+/** Am Tablet: Foto und Zutaten links, die Teile mit ihren Tagen rechts (V-D25, V-D32). Der Kopf steht rechts oben (app.css), im Dokument zuerst. */
 function zweiSpalten(r, t) {
   const { fertig, von } = fortschritt(r);
   const wann = t ? `Essen ${tagDatum(t.datum)} um ${esc(t.zeit)}` : 'ohne Termin';
   return `<div class="zweispalter gerichtseite" data-lage>
+      <div class="kopftext"><h1>${esc(kurz(r))}</h1><p class="neben">${wann} · ${fertig} von ${von} Teilen erledigt</p></div>
       <div class="spaltenteil"><div class="kopfbild">${titelfoto(r, 'kopf')}${zurueckKnopf(adresse.plan(), 'glas schwebt')}</div>
         ${kopfKarte(r, t, zeilenSymbol('rezepte'))}
         ${zutatenKarte(r)}</div>
       <div class="spaltenteil">
-        <div class="kopftext"><h1>${esc(kurz(r))}</h1><p class="neben">${wann} · ${fertig} von ${von} Teilen erledigt</p></div>
         ${teile(r, t)}
       </div></div>`;
 }

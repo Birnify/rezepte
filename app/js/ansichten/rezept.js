@@ -1,7 +1,8 @@
 // Ein Rezept: Kopfbild, Zeiten, Portionen mit der Gesamtliste, Vorabgruppen, Bausteine, Notizen, „Von mir".
-import { esc, dauer, anzahl, kurz } from '../helfer.js';
+import { esc, anzahl, kurz } from '../helfer.js';
 import { rezept, erledigt, tageText } from '../modell/rezepte.js';
 import { portionenWahl, stellePortionen } from '../modell/portionen.js';
+import { schrittZahl } from '../modell/ganzesrezept.js';
 import { adresse } from '../adressen.js';
 import { punkt, titelfoto, pfeil } from '../ui/bausteine.js';
 import { breit } from '../ui/lage.js';
@@ -9,6 +10,7 @@ import { zurueckKnopf, teilenKnopf } from '../ui/leisten.js';
 import { merkeRollstand, stelleRollstandHer } from '../ui/rollstand.js';
 import { rezeptAktionsreihe, rezeptAktionen } from './teile/rezeptleiste.js';
 import { zutatenListe, zutatenKarte } from './teile/allezutaten.js';
+import { zeitenReihe } from './teile/zeitangabe.js';
 import { portionenRegler } from './teile/portionswahl.js';
 import { vonMirAbschnitt, vonMirAktionen, vonMirEingaben, vonMirWahlen, vonMirFokus, sichereEntwurf } from './teile/vonmir.js';
 import { terminBlatt, blattEingaben } from './teile/terminblatt.js';
@@ -16,22 +18,25 @@ import { terminBlatt, blattEingaben } from './teile/terminblatt.js';
 let zutatenOffen = false;
 let offenFuer = null;
 
-const ZEITEN = [['arbeit', 'Arbeit'], ['gesamt', 'gesamt'], ['amTag', 'am Tag selbst']];
+/** Stehen als Marken über den Zeiten; die übrigen Merkmale klein unter dem Namen. */
+const MARKEN = ['vorbereitbar', 'einfrierbar'];
 
-const VORBEREITBAR = 'vorbereitbar';
-
-/** Arbeit, gesamt, am Tag; darüber die Marke „vorbereitbar". */
-const zeiten = (r) => `<div class="zeiten">${r.merkmale?.includes(VORBEREITBAR) ? `<div class="markenzeile"><span class="marke">${VORBEREITBAR}</span></div>` : ''}`
-  + `${ZEITEN.map(([k, t]) => `<div><b>${dauer(r.zeiten?.[k])}</b><small>${t}</small></div>`).join('')}</div>`;
+function zeiten(r) {
+  const marken = MARKEN.filter((m) => r.merkmale?.includes(m)).map((m) => `<span class="marke">${m}</span>`).join('');
+  return `<div class="zeiten">${marken && `<div class="markenzeile">${marken}</div>`}${zeitenReihe(r)}</div>`;
+}
 
 const regler = (r) => portionenRegler(portionenWahl(r, { mitTermin: true }), 'portion');
+
+/** Der Weg zum ganzen Rezept, gleich unter der anderen Gesamtsicht (V-G1). */
+const ganzZeile = (r) => `<a class="zeile" href="${esc(adresse.ganz(r.id))}"><b class="zeile-text">Ganzes Rezept</b><small>${anzahl(schrittZahl(r), 'Schritt', 'Schritte')}</small>${pfeil}</a>`;
 
 /** Eine Zahl für das ganze Gericht, darunter die Gesamtliste über alle Teile (V-C01 bis V-C03). */
 function portionenKarte(r) {
   const { zahl, zeilen } = zutatenListe(r);
   return `<div class="karte portionenkarte">${regler(r)}
           <button type="button" class="zeile aufklappen" data-aktion="alleZutaten" aria-expanded="${zutatenOffen}"><b class="zeile-text">Alle Zutaten</b>`
-    + `<small>${zahl}</small>${pfeil}</button>${zutatenOffen ? zeilen : ''}</div>`;
+    + `<small>${zahl}</small>${pfeil}</button>${zutatenOffen ? zeilen : ''}${ganzZeile(r)}</div>`;
 }
 
 /** Ein Feld je Vorlauf, das früheste zuerst. */
@@ -76,7 +81,7 @@ function notizen(r) {
 }
 
 function kopf(r) {
-  const uebrige = (r.merkmale ?? []).filter((m) => m !== VORBEREITBAR);
+  const uebrige = (r.merkmale ?? []).filter((m) => !MARKEN.includes(m));
   const merkmale = uebrige.length ? `<small>${esc(uebrige.join(' · '))}</small>` : '';
   return `<div class="kopftext"><h1>${esc(kurz(r))}</h1><p class="neben">${esc(r.untertitel)}</p>${merkmale}</div>`;
 }
@@ -97,11 +102,11 @@ const eineSpalte = (r) => `${titelbild(r)}
         ${teile(r)}
       </div>`;
 
-/** Am Tablet: Foto und Zutaten links, Teile rechts (V-D24, V-D31, V-D37). */
+/** Am Tablet: Foto und Zutaten links, Teile rechts (V-D24, V-D31, V-D37). Der Kopf steht rechts oben (app.css), im Dokument zuerst. */
 const zweiSpalten = (r) => `<div class="zweispalter rezeptseite" data-lage>
-      <div class="spaltenteil">${titelbild(r)}<div class="karte">${regler(r)}</div>${zutatenKarte(r)}</div>
+      ${kopf(r)}
+      <div class="spaltenteil">${titelbild(r)}<div class="karte portionenkarte">${regler(r)}${ganzZeile(r)}</div>${zutatenKarte(r)}</div>
       <div class="spaltenteil">
-        ${kopf(r)}
         ${zeiten(r)}
         ${teile(r)}
       </div></div>`;

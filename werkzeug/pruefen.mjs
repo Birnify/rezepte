@@ -146,6 +146,7 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
     const wo = `${datei}, Baustein „${b.id ?? i + 1}"`;
     const bf = (text) => fehler.push(`${wo}: ${text}`);
     if (!istText(b.id) || !ID_MUSTER.test(b.id)) bf('id fehlt oder enthält unerlaubte Zeichen.');
+    else if (b.id === 'ganz') bf('id „ganz" ist vergeben: Unter #/rezept/<rezept>/ganz steht das ganze Rezept.');
     else if (bausteinIds.has(b.id)) bf('id kommt im Rezept doppelt vor.');
     else bausteinIds.add(b.id);
     if (!istText(b.name)) bf('„name" fehlt.');

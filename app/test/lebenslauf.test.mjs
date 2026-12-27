@@ -184,7 +184,7 @@ test('Ein wartender Teil ist nie vorgewählt, nicht überfällig, ohne Minuten; 
 test('Wartender Teil in Worten, vor und nach dem Ablauf', () => {
   oelWartet();
   const w = l.wartenderTeil(r, oel);
-  assert.match(k.wartetAngabe(w, um(1)).text, /^wartet · fertig gegen \d{1,2}:\d\d$/);
+  assert.match(k.wartetAngabe(w, um(1)).text, /^wartet · fertig (morgen )?gegen \d{1,2}:\d\d$/);
   assert.deepEqual(k.wartetAngabe(w, um(31)), { text: 'abgelaufen', um: true });
 });
 
@@ -349,7 +349,7 @@ test('Wartet ein gebrauchter Teil noch, ist der Teil nicht vorgewählt, aber wä
   daten.rezepte = [gericht];
   const zeile = () => teileZurWahl(gericht, k.kochAuswahl(gericht)).find((x) => x.b === braucht);
   assert.deepEqual([zeile().vorgewaehlt, zeile().laeuft, zeile().wartet], [false, null, null]);
-  assert.match(k.wartetAufAngabe(zeile().wartetAuf, um(1)), /^wartet auf OEL · fertig gegen /);
+  assert.match(k.wartetAufAngabe(zeile().wartetAuf, um(1)), /^wartet auf OEL · fertig (morgen )?gegen /);
   assert.equal(k.wartetAufAngabe(zeile().wartetAuf, um(31)), 'wartet auf OEL · abgelaufen');
   hakeAb(gericht, 'oel', true);
   assert.deepEqual([zeile().vorgewaehlt, zeile().wartetAuf], [true, null]);
@@ -371,7 +371,7 @@ test('Auch ein halb fertiger Teil mit losem Timer ist noch nicht da; ebenso eine
   const id = k.oeffneVorgang(gericht, [oel], um(0));
   for (let i = 0; i < 2; i++) f.weiter(gericht, [oel], um(0));
   assert.equal(z.timer[0].vorgang, id);
-  assert.match(k.wartetAufAngabe(zeile().wartetAuf, um(1)), /^wartet auf OEL · fertig gegen /);
+  assert.match(k.wartetAufAngabe(zeile().wartetAuf, um(1)), /^wartet auf OEL · fertig (morgen )?gegen /);
 });
 
 test('Termin auf einen anderen Tag: Nicht Begonnenes verlässt das Kochen; Rückgängig; neue Uhrzeit oder erster Termin ändern nichts', () => {

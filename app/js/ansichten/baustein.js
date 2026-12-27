@@ -1,9 +1,9 @@
 // Ein Baustein: Zutaten oder Schritte, mit den Mengen für die eingestellten Portionen.
-import { esc, fett, kurz, heute, tagDatum, anzahl } from '../helfer.js';
+import { esc, kurz, heute, tagDatum, anzahl } from '../helfer.js';
 import { rezept, baustein, faktor, erledigt } from '../modell/rezepte.js';
 import { planEintrag, tagVon, geplant } from '../modell/plan.js';
 import { wartet } from '../modell/lebenslauf.js';
-import { schrittSatz, hinweisZeile, fertigZeile } from '../modell/schrittangaben.js';
+import { woher } from '../kern/router.js';
 import { adresse } from '../adressen.js';
 import { zutatAngabe } from '../modell/beugung.js';
 import { punkt, zutatZeile } from '../ui/bausteine.js';
@@ -14,6 +14,7 @@ import { teilAktionsreihe, rezeptAktionen } from './teile/rezeptleiste.js';
 import { hakeTeilAb, wartetUnter } from './teile/teilstand.js';
 import { teilHaken } from './teile/planteil.js';
 import { teilArbeit } from './teile/zeitangabe.js';
+import { schrittListe } from './teile/schrittzeile.js';
 import { portionenZeile } from './teile/portionswahl.js';
 
 // Zutaten oder Schritte. Bleibt beim Wechsel zwischen den Bausteinen eines Rezepts stehen, nicht darüber hinaus.
@@ -24,11 +25,6 @@ function umschalter(b) {
   const knoepfe = [['zutaten', `Zutaten ${b.zutaten.length}`], ['schritte', `Schritte ${b.schritte.length}`]]
     .map(([k, t]) => `<button type="button" data-aktion="umschalten" data-key="${k}" aria-pressed="${k === gezeigt}">${t}</button>`);
   return `<div class="umschalter">${knoepfe.join('')}</div>`;
-}
-
-function schrittZeile(r, b, s, i) {
-  const dazu = [hinweisZeile(r, b, s), fertigZeile(r, b, s)].filter(Boolean).map((x) => `<small>${fett(x)}</small>`).join('');
-  return `<div class="zeile schritt"><span class="nr">${i + 1}</span><span class="zeile-text" lang="de"><span>${fett(schrittSatz(r, b, s))}</span>${dazu}</span></div>`;
 }
 
 /** Ist das Gericht im Plan: wann der Teil dran ist, mit dem Haken (V-C23 bis V-C25). */
@@ -44,26 +40,28 @@ function planZeile(r, b) {
 }
 
 const zutaten = (r, b) => b.zutaten.map((x) => zutatZeile(zutatAngabe(x, faktor(r)))).join('');
-const schritte = (r, b) => b.schritte.map((s, i) => schrittZeile(r, b, s, i)).join('');
 
 const eineSpalte = (r, b) => `${planZeile(r, b)}
         ${umschalter(b)}
         <div class="karte">
           ${portionenZeile(r)}
-          ${gezeigt === 'zutaten' ? zutaten(r, b) : schritte(r, b)}
+          ${gezeigt === 'zutaten' ? zutaten(r, b) : schrittListe(r, b)}
         </div>`;
 
 const kartenkopf = (titel, zahl) => `<div class="kartenkopf"><h2>${titel}</h2><small>${zahl}</small></div>`;
 /** Am Tablet stehen Zutaten und Schritte nebeneinander (V-D26, V-D33). */
 const zweiSpalten = (r, b) => `<div class="zweispalter">
           <div class="spaltenteil">${planZeile(r, b)}<div class="karte">${kartenkopf('Zutaten', anzahl(b.zutaten.length, 'Zutat', 'Zutaten'))}${portionenZeile(r)}${zutaten(r, b)}</div></div>
-          <div class="spaltenteil"><div class="karte">${kartenkopf('Schritte', anzahl(b.schritte.length, 'Schritt', 'Schritte'))}${schritte(r, b)}</div></div>
+          <div class="spaltenteil"><div class="karte">${kartenkopf('Schritte', anzahl(b.schritte.length, 'Schritt', 'Schritte'))}${schrittListe(r, b)}</div></div>
         </div>`;
 
 export const bausteinSeite = {
   titel: (rid, bid) => baustein(rezept(rid), bid).name,
   betreten(rid) {
-    if (gezeigtFuer !== rid) { gezeigtFuer = rid; gezeigt = 'zutaten'; }
+    // Wer aus dem ganzen Rezept kommt, war beim Lesen der Schritte; für den nächsten Weg hierher gilt das nicht mehr.
+    const ausGanz = woher() === adresse.ganz(rid);
+    if (ausGanz || gezeigtFuer !== rid) gezeigt = ausGanz ? 'schritte' : 'zutaten';
+    gezeigtFuer = ausGanz ? null : rid;
   },
   zeichne(rid, bid) {
     merkeRollstand();

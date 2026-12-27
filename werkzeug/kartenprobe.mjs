@@ -41,7 +41,9 @@ const FAELLE = [
   { name: 'andere Portionszahl', portionen: 14, zeile: true },
   { name: 'Menü: Gericht hinter dem Teil', gericht: true, zeile: true },
   { name: 'Menü: Gericht, vollster Fall', gericht: true, zeile: true, aktion: true, voll: true },
-  { name: 'Menü: Gang-Karte', gang: true, zeile: true }
+  { name: 'Menü: Gang-Karte', gang: true, zeile: true },
+  { name: 'Pause: Der Warteschritt läuft, sein Satz steht da', pause: true },
+  { name: 'Pause mit Timerzeile', pause: true, zeile: true }
 ];
 
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json' };
@@ -73,9 +75,9 @@ function berichte(fenster, { schritte, faelle }) {
   console.log(`\n${fenster.name}, ${fenster.breite} × ${fenster.hoehe}, ${schritte} Schritte`);
   faelle.forEach((e, i) => {
     const { name } = FAELLE[i];
-    const ergebnis = fenster.niedrig ? `ganze Seite rollt ${e.seite}, Fuß steht fest ${schritte - e.seite}`
+    const ergebnis = fenster.niedrig ? `ganze Seite rollt ${e.seite}, Fuß steht fest ${e.gemessen - e.seite}`
       : `„Rest lesen" ${e.rest.length}${e.seite ? ` · ganze Seite rollt ${e.seite}` : ''} · Stufe 0–5: ${e.stufen.join(' ')}`;
-    console.log(`  ${name}: ${ergebnis}`);
+    console.log(`  ${name}${e.gemessen < schritte ? ` (${e.gemessen} Karten)` : ''}: ${ergebnis}`);
     if (e.rest.length <= 12) for (const { wo, ueber } of e.rest) console.log(`      ${wo} (${ueber} px)`);
     if ((e.rest.length || (e.seite && !fenster.niedrig)) && (fenster.niedrig || i < fenster.streng)) verstoesse.push(`${fenster.name}, ${name}: ${e.rest.length}-mal „Rest lesen", ${e.seite}-mal rollt die Seite`);
     for (const m of e.maengel.slice(0, 5)) verstoesse.push(`${fenster.name}, ${name}: ${m}`);

@@ -20,6 +20,8 @@ export const adresse = {
   plan: () => seite('plan'),
   rezept: (id) => seite('rezept', id),
   baustein: (id, bid) => seite('rezept', id, bid),
+  /** Das ganze Rezept zum Lesen; `pruefen.mjs` sperrt „ganz" als Kennung eines Teils. */
+  ganz: (id) => seite('rezept', id, 'ganz'),
   gericht: (id) => seite('plan', id),
   einkauf: (id) => seite('einkauf', id),
   bereit: (id, teile) => mitListe(seite('bereit', id), teile),

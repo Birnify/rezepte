@@ -2,7 +2,7 @@
 import { esc, fett } from '../../helfer.js';
 import { kreuz, aktionsSymbol, liste as listeSymbol } from '../../ui/icons.js';
 import {
-  fortschritt, kopfZeichen, kopfGericht, pausenHinweise, pausenDann, restAngabe, rueckText, umgerechnetZeile, gradFest, wechselBlock, farbBlock, mitUhr, kochKnoepfe, warnZeile, ofenZiel
+  fortschritt, kopfZeichen, kopfGericht, laeuftBloecke, pausenHinweise, pausenDann, restAngabe, rueckText, umgerechnetZeile, gradFest, wechselBlock, farbBlock, mitUhr, kochKnoepfe, warnZeile, ofenZiel
 } from './kochteile.js';
 import { kochAblage } from './kochablage.js';
 import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
@@ -27,7 +27,7 @@ function pausenFlaeche(pause) {
   const { wechsel, satz, uhrBis, ofen, zurueckgestellt, wecker } = pause;
   const dann = pausenDann(pause);
   const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
-  return `${wechselBlock({ wechsel })}<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="Pause"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${hinweise(pausenHinweise(pause, OFFEN_LASSEN), wecker)}`
+  return `${wechselBlock({ wechsel })}<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="Pause"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${laeuftBloecke(pause)}${hinweise(pausenHinweise(pause, OFFEN_LASSEN), wecker)}`
     + `<div class="pausenteil">${ofenZiel(ofen?.ziel)}${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}</div></div>`;
 }
 

@@ -1,5 +1,5 @@
 // Teile des Kochmodus, die Telefon und Tablet gemeinsam haben. `bild` ist überall `kochBild` aus modell/kochfolge.js.
-import { esc, dauer, kurz, portionenText } from '../../helfer.js';
+import { esc, fett, dauer, kurz, portionenText } from '../../helfer.js';
 import { faktor, portionen, andereZahl } from '../../modell/rezepte.js';
 import { vorgang } from '../../modell/vorgang.js';
 import { stelleText } from '../../modell/kochfolge.js';
@@ -62,6 +62,10 @@ export const zeit = (t, klasse = 'fusszeit') => `<b class="${klasse}" data-rest=
 /** Block mit Strich in der Farbe des Teils: Wechsel, Rückkehr und „Dann …" in der Pause. */
 export const farbBlock = (b, titel, text) => `<div class="farbblock" style="--farbe:${esc(b.farbe || '#6E7480')}">`
   + `<b lang="de">${esc(titel)}</b>${text ? `<span lang="de">${esc(text)}</span>` : ''}</div>`;
+
+/** In der Pause: was gerade läuft, mit dem ganzen Satz. Muss man dabei rühren oder abschäumen, steht es hier. */
+export const laeuftBloecke = ({ laeuft }) => laeuft.map(({ b, satz, hinweise }) => `<div class="farbblock laeuftblock" style="--farbe:${esc(b.farbe || '#6E7480')}">`
+  + `<b lang="de">Läuft gerade: ${esc(b.name)}</b><span lang="de">${gradFest(fett([satz, ...hinweise].join(' ')))}</span></div>`).join('');
 
 /** Links im Kopf: das Foto des Teils, sonst wofür die Karte steht. */
 export const kopfZeichen = ({ art, karte }) => (art === 'schritt' ? punkt(karte.b, 56) : `<span class="pausenpunkt">${art === 'gang' ? glocke : uhr}</span>`);

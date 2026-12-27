@@ -9,7 +9,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 150,
+    "arbeit": 180,
     "gesamt": 240,
     "amTag": 80
   },
@@ -203,11 +203,11 @@
           "id": "s11",
           "text": "Auf **Stufe 7** in ca. **30 Minuten** auf ca. **{120} ml** einkochen. Erst danach salzen.",
           "timer": 30,
-          "frei": true,
+          "frei": false,
           "waehrend": null
         }
       ],
-      "arbeit": 55
+      "arbeit": 85
     },
     {
       "id": "nudelteig",

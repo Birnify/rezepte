@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
+js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -258,6 +258,8 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - `modell/kochfolge.js` legt die Schritte aller gewählten Teile in eine Folge (Konzept `konzept-kochfolge.md`). `kochBild(r, teile, jetzt)`
   beschreibt den ganzen Bildschirm: Karte oder Pause, Hauptknopf, Nebenaktionen, Timer, Balken, Ablauf. Die Ansichten zeigen es nur an;
   Texte und Knopfarten kommen aus dem Modell. Eine neue Knopfart: im Modell `{ art, text }`, in `ansichten/kochen.js` die Funktion dazu.
+- **Pause:** `pause.laeuft` nennt je laufender Wartezeit den ganzen Satz samt Hinweis, immer und nie nach Wortsuche: Er kann etwas verlangen
+  („alle 15 Minuten rühren"). Er gehört zum gelesenen Text (`leseText`); die Maßprobe misst ihn in den Fällen „Pause".
 - Ansehen (Balken, Ablauf, Zurück) ändert nur die Anzeige; erledigt wird allein über den Hauptknopf und „Diesen jetzt machen".
 - **Ofen** (`modell/ofen.js`, rein; Konzept 5.2): `belegungVon` sagt, ob ein Teil den Ofen belegt (vom ersten Schritt mit `geraet`, bis der erste Schritt
   nach der Ofenzeit getan ist; der abgelaufene Timer allein gibt ihn nicht frei). Regel 8, 9 und die Blockade stehen in `jetztDran`
@@ -349,7 +351,11 @@ Lesen und Ändern als Funktionen im passenden Modell.
 
 - `ui/lage.js` liest die Lage (`telefon`, `hoch`, `quer`) aus der CSS-Variable `--lage`; die Grenzwerte stehen nur in `app.css`.
 - **Seiten am Tablet:** Übersicht, Plan und Einkauf ordnet allein `app.css` um. Rezept, Gericht und Teil haben je einen Aufbau für eine und für zwei Spalten (`breit()` aus `ui/lage.js`) und tragen `data-lage`: Wechselt beim Drehen die Lage, zeichnet `app.js` sie neu.
-- **Übersicht:** `ui/kartenhoehe.js` hält jede Rezeptkarte bei 100 px (Untertitel eine Zeile, zur Not keine), `ui/kapselreihe.js` lässt die Kapselreihe rechts auslaufen, solange dort noch Kapseln kommen.
+  Die Reihenfolge im Dokument ist die Lesereihenfolge (Überschrift, links, rechts), auch wenn `app.css` sie anders platziert: Nach dem Seitenwechsel hat die h1 den Fokus.
+- **Übersicht:** `ui/kartenhoehe.js` hält jede Rezeptkarte bei 100 px (Untertitel eine Zeile, zur Not keine), `ui/kapselreihe.js` lässt die Kapselreihe rechts auslaufen, solange dort noch Kapseln kommen, und rollt eine Kapsel mit Tastaturfokus ins Bild.
+- **Ganzes Rezept** (`ansichten/ganz.js`, `#/rezept/<rezept>/ganz`; Konzept `konzept-ganzes-rezept.md`): nur zum Lesen, keine Haken und Timer. Ablauf, längstes
+  Ruhen, „währenddessen", Geräte und Bildnachweis kommen aus `modell/ganzesrezept.js`. Der Sprung zum Teil ist eine Aktion, kein Anker. `ui/haftend.js` merkt,
+  welcher Teilkopf haftet. `teile/schrittzeile.js` ist die eine Schrittzeile für diese Seite und die Teilseite. „ganz" ist als Kennung eines Teils gesperrt.
 - **Teilfarben:** Ob Schwarz oder Weiß darauf steht, entscheidet `schriftAuf` (`helfer.js`) nach dem Kontrast; `werkzeug/format7.mjs` prüft mit derselben Funktion.
 - `modell/schrittzutaten.js`: Zutaten eines Schritts aus dem Satz, Mengen im Satz umrechnen. `modell/rangfolge.js`: was bei vollem Bildschirm weicht (`data-weg`: Ablage, `data-eng`: Kopf, Abstände, Knöpfe). Beide rein und getestet.
 - `ansichten/teile/kochtafel.js` (Karte mit Satz), `kochablage.js` (Timer, Zutaten des Schritts, „Danach"); `kochen.js` setzt sie je Lage zusammen.

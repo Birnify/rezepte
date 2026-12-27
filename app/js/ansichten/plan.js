@@ -9,6 +9,7 @@ import { arbeitText, fertigText, anfangFlaeche } from './teile/zeitangabe.js';
 import { posten, postenAmTag, nachGericht, tagOderHeute, tagArt, planGliederung, fortschritt } from '../modell/tagesplan.js';
 import { tagesRechnung, esstage, servierZeit } from '../modell/tagesrechnung.js';
 import { foto, pfeil, tagKnopf, warnFlaechen, LEERER_PLAN } from '../ui/bausteine.js';
+import { breit } from '../ui/lage.js';
 import { zeilenSymbol } from '../ui/icons.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import { wischbar } from '../ui/wischen.js';
@@ -100,11 +101,12 @@ function ohneTermin(offen, hatDatierte) {
 
 function seitenInhalt({ liste, datiert, tage, offen }, alle, ...heutiges) {
   if (!liste.length) return leererPlan() + sicherungsZeile();
-  return `${wochenLeiste(alle, datiert)}
-        ${tagesKarte(alle, ...heutiges)}
-        <div class="planliste">${tage.map(terminAbschnitt).join('')}
+  const karte = tagesKarte(alle, ...heutiges);
+  const gerichteListe = `<div class="planliste">${tage.map(terminAbschnitt).join('')}
         ${ohneTermin(offen, !!datiert.length)}
         ${sicherungsZeile()}</div>`;
+  // Am Tablet steht die Tageskarte rechts neben beidem: erst links zu Ende, dann rechts.
+  return wochenLeiste(alle, datiert) + (breit() ? gerichteListe + karte : karte + gerichteListe);
 }
 
 /**
@@ -144,7 +146,7 @@ export const plan = {
     const essen = esstage(alle, tag, rechnung?.warnungen ?? []);
     const kopfKnopf = gliederung.liste.length ? `<a class="pille" href="${esc(adresse.rezepte())}">Rezept hinzufügen</a>` : '';
     return {
-      html: `<div class="seite planseite${gliederung.liste.length ? '' : ' leerseite'}">
+      html: `<div class="seite planseite${gliederung.liste.length ? '' : ' leerseite'}" data-lage>
         <div class="planskopf"><h1>Plan</h1>${kopfKnopf}</div>
         ${seitenInhalt(gliederung, alle, tag, rechnung, essen)}
       </div>`,

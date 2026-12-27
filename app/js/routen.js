@@ -7,6 +7,7 @@ import { istMenueName } from './modell/menue.js';
 import { planListe, planEintrag, menues } from './modell/plan.js';
 import { uebersicht } from './ansichten/uebersicht.js';
 import { rezeptSeite } from './ansichten/rezept.js';
+import { ganzesRezept } from './ansichten/ganz.js';
 import { bausteinSeite } from './ansichten/baustein.js';
 import { plan } from './ansichten/plan.js';
 import { gericht } from './ansichten/gericht.js';
@@ -69,6 +70,7 @@ export const tabelle = {
     }],
     ['rezept', ([rid, bid]) => {
       if (!rezept(rid)) return rid ? fehlt() : null;
+      if (bid === 'ganz') return [ganzesRezept, [rid]];
       if (bid && baustein(rezept(rid), bid)) return [bausteinSeite, [rid, bid]];
       return bid ? [rezeptSeite, [rid], adresse.rezept(rid)] : [rezeptSeite, [rid]];
     }],

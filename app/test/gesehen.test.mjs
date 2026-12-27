@@ -88,3 +88,12 @@ test('Tippsperre: wird die Uhr zurückgestellt, gilt die Sperre nicht weiter', (
   assert.equal(sperre.rest(10400), 600);
   assert.equal(sperre.rest(11000), 0);
 });
+
+test('in der Pause zählt ein neuer laufender Schritt als neuer Text', () => {
+  const leser = neuerLeser();
+  const laeuft = (satz) => ({ laeuft: [{ satz, hinweise: [] }] });
+  leser.zeige(pause('Weiter in 9:59.', laeuft('Köcheln.')));
+  leser.sah();
+  assert.equal(leser.zeige(pause('Weiter in 9:58.', laeuft('Köcheln.'))), false);
+  assert.equal(leser.zeige(pause('Weiter in 9:57.', laeuft('Köcheln, dabei rühren.'))), true);
+});

@@ -22,6 +22,7 @@ body {
   -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 }
 h1, h2, p { margin: 0; }
+:is(ul, ol)[role="list"] { margin: 0; padding: 0; list-style: none; }
 h1 { font-size: 28px; font-weight: 600; line-height: 1.2; overflow-wrap: break-word; }
 h1:focus { outline: 0; } /* bekommt den Fokus nur zum Vorlesen */
 h3 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.3; }
@@ -57,7 +58,7 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
 .karten-titel { padding: 14px 16px; }
 
 .zeile { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 6px 16px; margin: 0; position: relative; }
-.zeile + .zeile, .kartenkopf ~ .zeile, .karten-titel ~ .zeile, .portionen ~ .zeile { border-top: 1px solid var(--linie); }
+.zeile + .zeile, .kartenkopf ~ .zeile, .karten-titel ~ .zeile, .portionen ~ .zeile, .kartenkopf ~ :is(ul, ol), .portionen ~ :is(ul, ol), .zeile + :is(ul, ol) { border-top: 1px solid var(--linie); }
 .zeile-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .menge { font-weight: 600; white-space: nowrap; }
 /* Die eine Zutatenzeile (V-D20): Menge links in fester Spalte, ohne Menge beginnt dort der Name; das Kästchen steht rechts */
@@ -116,7 +117,8 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .chips { display: flex; gap: 8px; overflow-x: auto; margin-right: -16px; padding-right: 16px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
 /* Rechts kommt noch etwas (ui/kapselreihe.js): Die Reihe läuft dort aus */
-.chips.mehr { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+.chips { scroll-padding-inline: 4px 16px; }
+.chips.mehr { scroll-padding-right: 56px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
 /* Mit der Maus gibt es kein Wischen: dort ein schmaler Rollbalken */
 @media (hover: hover) and (pointer: fine) { .chips { scrollbar-width: thin; scrollbar-color: #8A8A85 transparent; padding-bottom: 6px; } }
 .chip { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #FFFFFF; }
@@ -154,7 +156,7 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .zeiten { display: flex; flex-wrap: wrap; gap: 8px; }
 .zeiten > div { flex: 1; display: flex; flex-direction: column; }
 /* „vorbereitbar“, eine eigene Zeile über den Zeiten */
-.zeiten > .markenzeile { flex: 0 0 100%; align-items: flex-start; }
+.zeiten > .markenzeile { flex: 0 0 100%; flex-flow: row wrap; gap: 8px; }
 .marke { padding: 4px 12px; border-radius: 14px; background: var(--flaeche); font-size: 14px; line-height: 1.35; }
 .zeiten b { font-size: 20px; line-height: 1.3; white-space: nowrap; }
 .gruppen { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -199,6 +201,42 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .schritt { align-items: baseline; padding-top: 12px; padding-bottom: 12px; hyphens: auto; -webkit-hyphens: auto; }
 .schritt strong { white-space: nowrap; }
 .nr { flex: none; min-width: 20px; color: var(--neben); }
+
+/* Das ganze Rezept (V-G2 bis V-G7) */
+.ganzseite, .ganzseite .spaltenteil { gap: 16px; }
+.ganzseite .stapel > h2 { padding: 0 4px; }
+.info { padding-top: 12px; padding-bottom: 12px; }
+.info .zeile-text { gap: 2px; }
+.notizkopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; }
+.notizkopf .sterne { gap: 2px; }
+.notizkopf .stern { width: 20px; height: 20px; cursor: auto; }
+.notizkopf .stern svg { width: 20px; height: 20px; stroke: var(--neben); }
+.notizkopf .stern.voll svg { stroke: var(--schrift); }
+/* Ablauf: Tage als Marken, je Teil eine Zeile ohne Linie */
+.ablauf { padding-bottom: 4px; }
+.tagmarke { padding: 12px 16px 2px; font-size: 14px; color: var(--neben); }
+.sprungzeile + .tagmarke { border-top: 1px solid var(--linie); }
+.sprungzeile { width: 100%; padding-top: 5px; padding-bottom: 5px; text-align: left; }
+.sprungzeile + .sprungzeile { border-top: 0; }
+.sprungzeile .zeile-text, .teilkopf .zeile-text { line-height: 1.3; }
+.sprungzeile:focus-visible { outline-offset: -4px; }
+.vorlauftag { padding: 8px 4px 0; font-size: 17px; color: var(--neben); }
+.teil { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: var(--oben); }
+.teil + .teil { margin-top: 8px; }
+body:has(.meldungskarte) .teil { scroll-margin-top: calc(80px + var(--oben)); }
+/* Haftet beim Rollen, deckend: Darunter läuft Text durch */
+.teilkopf { position: sticky; top: var(--oben); z-index: 1; min-height: 64px; margin: 0 -16px; padding: 8px 20px; background: var(--grund); display: flex; align-items: center; gap: 14px; }
+.teilkopf h3 { overflow-wrap: break-word; }
+.teilkopf h3:focus { outline: 0; }
+.teilkopf:focus-visible { outline-offset: -4px; }
+.teilkopf.haftet { box-shadow: 0 1px 0 var(--linie); }
+.teilkopf.haftet::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--oben); background: var(--grund); }
+.ganzseite .aufklappen { min-height: 52px; }
+.ganzseite .aufklappen:focus-visible { outline-offset: -4px; }
+.lager { padding: 0 4px; font-size: 14px; color: var(--neben); }
+.nachweis { overflow-wrap: anywhere; }
+.ganzseite .ganz { display: inline-block; max-width: 100%; white-space: normal; }
+@media (max-width: 299px) { .ganzseite .schritt strong { white-space: normal; } .ganzseite :is(.zeile-text, h2) { overflow-wrap: anywhere; } }
 
 /* Plan */
 .planliste { display: contents; }
@@ -506,6 +544,9 @@ body:has(.kochmodus) .unterzone { display: none; }
 .farbblock b { font-size: 20px; line-height: 1.2; }
 .farbblock span { font-size: 17px; line-height: 1.3; color: var(--neben); }
 .kochmodus:not([data-stufe="0"]) :is(.kochkarte-innen > .farbblock:first-child:not(.mitknopf) span, .schritttitel) { display: none; }
+/* In der Pause: der Satz dessen, was läuft. Er ist eine Anweisung, deshalb schwarz und so groß wie ein Hinweis */
+.laeuftblock { margin-top: 12px; }
+.laeuftblock span { font-size: 20px; color: var(--schrift); }
 /* „Rückgängig" nach „5 Min. länger" und „Timer beenden": neben dem Grund, der sagt, was es zurücknimmt */
 .farbblock.mitknopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; }
 .farbblock.mitknopf b { grid-column: 1 / -1; }
@@ -535,6 +576,8 @@ body:has(.kochmodus) .unterzone { display: none; }
   #satz { line-height: 1.15; }
   .restzeit { padding-inline: 16px; }
   .hinweisblock { margin-top: 8px; padding-top: 8px; gap: 6px; line-height: 1.25; }
+  .laeuftblock { margin-top: 8px; }
+  .laeuftblock span { line-height: 1.25; }
   .mengenfluss { padding-top: 6px; }
   &:not(.seitig) .weckergrund { display: none; }
   .kochfuss { padding-top: 6px; gap: 8px; }
@@ -737,6 +780,8 @@ body:has(.kochtafel) .unterzone { display: none; }
 .kochtafel .farbblock { padding-left: 16px; border-left-width: 6px; }
 .kochtafel .farbblock b { font-size: 28px; }
 .kochtafel .farbblock span { font-size: 24px; }
+.kochtafel .laeuftblock { margin-top: 24px; }
+.kochtafel:is([data-eng="1"], [data-eng="2"], [data-eng="3"]) .laeuftblock { margin-top: 12px; }
 .kochtafel .farbblock.mitknopf { column-gap: 16px; }
 .kochtafel .farbblock.mitknopf b { grid-column: 1; }
 .kochtafel .rueckgaengig { grid-column: 2; grid-row: 1 / span 2; min-height: 56px; padding: 0 22px 0 18px; border-radius: 28px; box-shadow: inset 0 0 0 1.5px var(--strich); gap: 8px; }
@@ -1175,9 +1220,9 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
 /* Die Seiten am Tablet (V-D23 bis V-D40): Platz für zwei Spalten, Schrift und Zeilenhöhen wie am Telefon */
 @media (min-width: 700px) and (orientation: portrait), (min-width: 900px) and (min-height: 700px) and (orientation: landscape) {
   body:has(.uebersicht, .planseite, .einkaufseite, .zweispalter) { max-width: 1180px; }
-  :is(.uebersicht, .planseite, .einkaufseite, .teilseite) { padding-left: 32px; padding-right: 32px; }
+  :is(.uebersicht, .planseite, .einkaufseite, .teilseite, .ganzseite) { padding-left: 32px; padding-right: 32px; }
   .seite:is(.uebersicht, .planseite, .einkaufseite):not(.eng) { padding-top: calc(32px + var(--oben)); }
-  .kopfzeile:has(+ :is(.teilseite, .einkaufseite)) { padding: calc(32px + var(--oben)) 32px 0; }
+  .kopfzeile:has(+ :is(.teilseite, .einkaufseite, .ganzseite)) { padding: calc(32px + var(--oben)) 32px 0; }
   body:has(.uebersicht, .planseite, .einkaufseite, .zweispalter) .unterzone::before { left: calc(50% - 50vw); right: calc(50% - 50vw); }
   .leerseite > .karte { width: 100%; max-width: 480px; }
 
@@ -1194,11 +1239,17 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
   /* Rezept, Gericht, Teil: links Foto und Zutaten, rechts Teile und Schritte */
   .zweispalter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
   .spaltenteil { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-  .zweispalter:is(.rezeptseite, .gerichtseite) { padding: calc(32px + var(--oben)) 32px 0; }
+  /* Die Überschrift steht rechts oben, im Dokument aber zuerst: Sie bekommt den Fokus, danach geht es links weiter, dann rechts */
+  .zweispalter > .kopftext { grid-area: 1 / 2; }
+  .zweispalter > .kopftext + .spaltenteil { grid-area: 1 / 1 / span 2; }
+  .zweispalter > .kopftext ~ .spaltenteil:last-child { grid-area: 2 / 2; }
+  .zweispalter:is(.rezeptseite, .gerichtseite) { grid-template-rows: auto 1fr; row-gap: 12px; padding: calc(32px + var(--oben)) 32px 0; }
   .spaltenteil .kopf { height: 300px; border-radius: var(--radius); }
   .spaltenteil .schwebt { top: 16px; }
   .spaltenteil .zeiten { gap: 8px 24px; }
   .spaltenteil .zeiten > div:not(.markenzeile) { flex: none; }
+  .ganzseite .teilkopf { margin: 0; padding: 8px 4px; }
+  .ganzseite .vorlauftag:first-child { padding-top: 0; }
   .gruppe { gap: 10px; padding: 14px 16px 16px; }
   .gruppe .klein { font-size: 17px; font-weight: 600; }
   .gruppe .klein::first-letter { text-transform: uppercase; }
