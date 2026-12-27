@@ -7,7 +7,7 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 55,
+    "arbeit": 65,
     "gesamt": 120,
     "amTag": 120
   },
@@ -43,7 +43,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 20,
+      "arbeit": 30,
       "zutaten": [
         {
           "menge": 500,
@@ -127,7 +127,7 @@
           "id": "s08",
           "text": "In etwa **20 Minuten** auf **Stufe 6–7** auf ca. **{150} ml** einkochen.",
           "timer": 20,
-          "frei": true,
+          "frei": false,
           "waehrend": null
         }
       ]

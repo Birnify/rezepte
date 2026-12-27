@@ -35,12 +35,13 @@ test('Ablauf: der früheste Tag zuerst, jeder Teil einmal', () => {
   for (const x of daten.rezepte) assert.equal(g.ablauf(x).flatMap((t) => t.teile).length, x.bausteine.length, x.id);
 });
 
-test('ein gekaufter Teil steht ohne Zeiten da, seine Schritte zählen nicht; selbst gemacht zählen sie', () => {
+test('ein gekaufter Teil trägt nur die Marke: Die Seite zeigt das ganze Rezept, seine Schritte und Zeiten bleiben', () => {
   z.einkauf = {};
   const nudelteig = () => g.ablauf(RAVIOLO).flatMap((t) => t.teile).find((t) => t.b.id === 'nudelteig');
   const alle = RAVIOLO.bausteine.reduce((n, b) => n + b.schritte.length, 0);
-  assert.deepEqual([nudelteig().gekauft, nudelteig().zeit], [true, null]);
-  assert.equal(g.schrittZahl(RAVIOLO), alle - teil(RAVIOLO, 'nudelteig').schritte.length);
+  assert.equal(nudelteig().gekauft, true);
+  assert.ok(nudelteig().zeit);
+  assert.equal(g.schrittZahl(RAVIOLO), alle);
   z.einkauf = { 'eigelb-raviolo': { zukauf: { nudelteig: false }, auswahl: {} } };
   assert.equal(nudelteig().gekauft, false);
   assert.equal(g.schrittZahl(RAVIOLO), alle);
@@ -75,10 +76,10 @@ test('eine Wartezeit im selben Teil nennt den Schritt', () => {
   assert.deepEqual(texte(x, 'a'), [null, null, 'währenddessen: Schritt 2 läuft', null]);
 });
 
-test('Geräte: auch die ohne Teil; wird ein Teil gekauft, nur die der übrigen', () => {
+test('Geräte: auch die ohne Teil und die der Teile, die gekauft werden', () => {
   assert.ok(g.geraete(BOEUF).includes('Edelstahlpfanne'));
   const x = { id: 'x', geraete: ['Topf', 'Nudelmaschine'], bausteine: [{ id: 'a', geraete: ['Topf'], schritte: [], zukaufen: null }, { id: 'b', geraete: ['Nudelmaschine'], schritte: [], zukaufen: { name: 'Teig' } }] };
-  assert.deepEqual(g.geraete(x), ['Topf']);
+  assert.deepEqual(g.geraete(x), ['Topf', 'Nudelmaschine']);
 });
 
 test('der Bildnachweis steht nicht unter den Notizen', () => {

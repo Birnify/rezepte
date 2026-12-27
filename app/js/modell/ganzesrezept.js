@@ -1,6 +1,5 @@
 // Das ganze Rezept zum Lesen (konzept-ganzes-rezept.md): was einen erwartet und was ineinandergreift. Ändert nichts am Stand.
 import { dauer, zahl, minutenText } from '../helfer.js';
-import { geplant } from './plan.js';
 import { wirdGekauft } from './einkauf.js';
 import { geraeteFuer } from './bereit.js';
 import { teilZeit } from './tagesrechnung.js';
@@ -15,14 +14,11 @@ const vorlauf = (b) => b.vorab?.tage || 0;
 /** „am Tag", „am Vortag", „3 Tage vorher" */
 export const vorlaufWort = (tage) => (tage === 0 ? 'am Tag' : tage === 1 ? 'am Vortag' : `${tage} Tage vorher`);
 
-/** So viele Schritte zeigt die Seite: ohne die Teile, die gekauft werden. */
-export const schrittZahl = (r) => geplant(r).reduce((n, b) => n + b.schritte.length, 0);
+/** So viele Schritte zeigt die Seite: alle, auch die der Teile, die gekauft werden (die Seite zeigt das ganze Rezept). */
+export const schrittZahl = (r) => r.bausteine.reduce((n, b) => n + b.schritte.length, 0);
 
-/** Die Geräte, jedes einmal. Manche stehen nur am Rezept, ohne Teil; wird ein Teil gekauft, zählen nur die der übrigen Teile. */
-export function geraete(r) {
-  const teile = geplant(r);
-  return [...new Set([...(teile.length === r.bausteine.length ? r.geraete ?? [] : []), ...geraeteFuer(r, teile)])];
-}
+/** Die Geräte, jedes einmal, für alle Teile. Manche stehen nur am Rezept, ohne Teil. */
+export const geraete = (r) => [...new Set([...(r.geraete ?? []), ...geraeteFuer(r, r.bausteine)])];
 
 const inWorten = (min) => (Number.isInteger(min) ? dauer(min) : `${minutenText(min)} Min.`);
 /** „8–10 Min.", „12–24 Std.", „1 Std.–1 Std. 15 Min."; ohne Ende nur „45 Min." */
@@ -48,9 +44,7 @@ export function ablauf(r) {
   return tage.map((n) => ({
     tage: n,
     wort: vorlaufWort(n),
-    teile: r.bausteine.filter((b) => vorlauf(b) === n).map((b) => (wirdGekauft(r, b)
-      ? { b, gekauft: true, zeit: null, ruhen: null }
-      : { b, gekauft: false, zeit: teilZeit(r, b), ruhen: laengstesRuhen(b) }))
+    teile: r.bausteine.filter((b) => vorlauf(b) === n).map((b) => ({ b, gekauft: wirdGekauft(r, b), zeit: teilZeit(r, b), ruhen: laengstesRuhen(b) }))
   }));
 }
 

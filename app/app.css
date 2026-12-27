@@ -227,6 +227,8 @@ body:has(.meldungskarte) .teil { scroll-margin-top: calc(80px + var(--oben)); }
 /* Haftet beim Rollen, deckend: Darunter läuft Text durch */
 .teilkopf { position: sticky; top: var(--oben); z-index: 1; min-height: 64px; margin: 0 -16px; padding: 8px 20px; background: var(--grund); display: flex; align-items: center; gap: 14px; }
 .teilkopf h3 { overflow-wrap: break-word; }
+/* Sehr schmal (200 % Zoom): Der Kopf nähme das halbe Fenster, also haftet er nicht. */
+@media (max-width: 299px) { .teilkopf { position: static; } }
 .teilkopf h3:focus { outline: 0; }
 .teilkopf:focus-visible { outline-offset: -4px; }
 .teilkopf.haftet { box-shadow: 0 1px 0 var(--linie); }

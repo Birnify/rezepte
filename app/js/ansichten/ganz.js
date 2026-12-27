@@ -40,7 +40,7 @@ function meineNotiz(r) {
 }
 
 const ablaufZeile = ({ b, gekauft, zeit, ruhen }) => `<button type="button" class="zeile sprungzeile" data-aktion="zumTeil" data-key="${esc(b.id)}">${punkt(b, 32, '')}`
-  + `<span class="zeile-text"><b>${esc(b.name)}</b><small>${gekauft ? 'zugekauft' : umbruch([...arbeitGanz(zeit), ruhen])}</small></span></button>`;
+  + `<span class="zeile-text"><b>${esc(b.name)}</b><small>${umbruch([gekauft && 'wird zugekauft', ...arbeitGanz(zeit), ruhen].filter(Boolean))}</small></span></button>`;
 
 const ablaufKarte = (tage) => `<div class="karte ablauf">${tage.map(({ wort, teile }) => `<p class="tagmarke">${grossAnfang(wort)}</p>${teile.map(ablaufZeile).join('')}`).join('')}</div>`;
 
@@ -72,12 +72,12 @@ function lagerung(b) {
 const inhalt = (r, b) => `${lagerung(b)}${zutaten(r, b)}${schrittListe(r, b, { klasse: 'karte', nebenbei: (s) => nebenbei(r, b, s) })}`;
 
 function teilKopf(r, { b, gekauft, zeit }) {
-  const angaben = [...(gekauft ? ['zugekauft'] : arbeitGanz(zeit)), !gekauft && b.merkmale?.includes('einfrierbar') && 'einfrierbar', erledigt(r, b) && 'erledigt'];
+  const angaben = [gekauft && 'wird zugekauft', ...arbeitGanz(zeit), b.merkmale?.includes('einfrierbar') && 'einfrierbar', erledigt(r, b) && 'erledigt'];
   return `<a class="teilkopf" href="${esc(adresse.baustein(r.id, b.id))}">${punkt(b)}<div class="zeile-text"><h3 id="${esc(kopfId(b))}" tabindex="-1">${esc(b.name)}</h3>`
     + `<small>${umbruch(angaben)}</small></div>${pfeil}</a>`;
 }
 
-const teil = (r, x) => `<section class="teil" aria-labelledby="${esc(kopfId(x.b))}">${teilKopf(r, x)}${x.gekauft ? '' : inhalt(r, x.b)}</section>`;
+const teil = (r, x) => `<section class="teil" aria-labelledby="${esc(kopfId(x.b))}">${teilKopf(r, x)}${inhalt(r, x.b)}</section>`;
 
 const teile = (r, tage) => (r.bausteine.length > 1
   ? tage.map(({ wort, teile: liste }) => `<h2 class="vorlauftag">${grossAnfang(wort)}</h2>${liste.map((x) => teil(r, x)).join('')}`).join('')
