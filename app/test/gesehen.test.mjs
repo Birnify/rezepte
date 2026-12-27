@@ -80,3 +80,11 @@ test('nach dem Lesen ist nur gesperrt, was erst danach geht; „Ton aus", „Tim
   assert.deepEqual([sperre.rest(5400, true), sperre.rest(5400)], [800, 800]);
   assert.deepEqual([sperre.rest(6200, true), sperre.rest(6200)], [0, 0]);
 });
+
+test('Tippsperre: wird die Uhr zurückgestellt, gilt die Sperre nicht weiter', () => {
+  const sperre = neueSperre(1000);
+  sperre.alles(10000);
+  assert.equal(sperre.rest(10000 - 3600000), 0);
+  assert.equal(sperre.rest(10400), 600);
+  assert.equal(sperre.rest(11000), 0);
+});

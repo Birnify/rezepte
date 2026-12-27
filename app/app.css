@@ -386,6 +386,8 @@ body:has(.kochmodus) .unterzone { display: none; }
 .fussunten { height: 28px; flex-wrap: wrap; align-items: baseline; gap: 8px; line-height: 28px; overflow: hidden; }
 .fussunten.mitname { flex-wrap: nowrap; }
 .fussunten > * { line-height: 28px; }
+/* Rote Zeile: Passt „· +2 laufen" nicht mehr neben „Ton aus", entfällt es ganz statt angeschnitten zu werden */
+.laeutzeile .fussoben { height: 1.2em; flex-wrap: wrap; overflow: hidden; }
 .fusswort { flex: none; }
 .kuerzbar { flex: 0 1 auto; min-width: 0; margin-block: -3px; padding-block: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .laeutzeile { gap: 12px; border-radius: 32px; background: var(--abgelaufen); color: #FFFFFF; }
@@ -448,7 +450,7 @@ body:has(.kochmodus) .unterzone { display: none; }
   .rueckgaengig { justify-self: start; }
   .laeutzeile { flex-wrap: wrap; gap: 0; border-radius: 28px; }
   .laeutzeile .fusslinks { flex: 1 0 100%; padding: 8px 18px 0; }
-  .laeutzeile .fussoben { flex-wrap: wrap; gap: 0 5px; }
+  .laeutzeile .fussoben { height: auto; flex-wrap: wrap; gap: 0 5px; overflow: visible; }
   .tonaus { flex: 1 0 100%; min-height: 64px; }
 }
 

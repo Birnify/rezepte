@@ -62,6 +62,10 @@ export function neueSperre(dauer = 1000) {
     alles(jetzt) { alles = jetzt + dauer; },
     nachLesen(jetzt) { lesen = jetzt + dauer; },
     /** Millisekunden bis zum Ende; `nurLesen`: für einen Knopf, der erst nach dem Lesen geht. */
-    rest: (jetzt, nurLesen = false) => Math.max(0, (nurLesen ? Math.max(alles, lesen) : alles) - jetzt)
+    /* Mehr als `dauer` kann nicht übrig sein: Wird die Uhr zurückgestellt, bliebe sonst alles gesperrt. */
+    rest: (jetzt, nurLesen = false) => {
+      const rest = (nurLesen ? Math.max(alles, lesen) : alles) - jetzt;
+      return rest > 0 && rest <= dauer ? rest : 0;
+    }
   };
 }
