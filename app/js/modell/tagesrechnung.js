@@ -145,7 +145,7 @@ function esstagWarnungen(gegessen, { start, ofen, heutig, jetzt, teile: alle, st
       art: 'essen', e, text: wer ? wer + satz[0].toLowerCase() + satz.slice(1) : satz, grund: amOfen ? ofenSatz(sperre) : null,
       verspaetet: fertig - soll, beginn: soll - (fertig - start)
     };
-  }).filter(Boolean).sort((a, b) => b.verspaetet - a.verspaetet);
+  }).filter(Boolean).sort((a, b) => `${a.e.datum} ${a.e.zeit}`.localeCompare(`${b.e.datum} ${b.e.zeit}`) || b.verspaetet - a.verspaetet); // was zuerst gegessen wird, steht oben
 }
 
 function ofenSatz({ schritt, belegt: x, bis }) {
@@ -241,8 +241,11 @@ export function tagesRechnung(alle, tag, jetzt = Date.now(), mitNamen = null) {
   const stelle = gang.length ? kochstelle(gang[0].r, jetzt) : null;
   const x = lauf(teile, start, ofen, false, stelle);
   const bis = (y) => Math.max(y.gar, fertigVon(y, essen.map(schluessel)));
-  const arbeit = offen.reduce((n, p) => n + offeneArbeit(p, teile.find((t) => t.id === schluessel(p))), 0);
-  const genau = Math.max(arbeit, (bis(x) - start) / MINUTE);
+  const geschaetzt = offen.reduce((n, p) => n + offeneArbeit(p, teile.find((t) => t.id === schluessel(p))), 0);
+  const rest = (bis(x) - start) / MINUTE;
+  // Wird schon gekocht, gilt die Restzeit der Folge wie auf der Kochkarte; die geschätzte Arbeit schiebt das Ende nicht hinaus.
+  const arbeit = gang.length ? Math.min(geschaetzt, Math.max(0, runde5(rest))) : geschaetzt;
+  const genau = gang.length ? rest : Math.max(arbeit, rest);
   const minuten = richtwert(genau);
   const dauern = gang.map(({ r, id, bausteine }) => folgeDauer(r, bausteine, jetzt, id)).filter(Boolean);
   const ende = Math.max(rundeUhr(start + genau * MINUTE, jetzt), ...dauern.map((d) => d.fertigUm));

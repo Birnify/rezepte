@@ -269,6 +269,28 @@ test('K1 Eine Rundung: Plan, Bereitstellen und Kochkarte nennen dieselbe Minute'
   assert.equal(rundeUhr(uhr(10, 1), uhr(10)), uhr(10, 5), 'was noch kommt, ist nicht schon vorbei');
 });
 
+test('Mitten im Kochen, auch langsam gekocht: Der Plan nennt das Ende der Kochkarte, die geschätzte Arbeit schiebt es nicht hinaus', async () => {
+  const { beginneFolge, schrittMinuten } = await import('../js/modell/kochfolge.js');
+  for (const id of ['fatteh-makdous-syrische-gefuellte-auberginen', 'haehnchenschenkel-aus-dem-ofen']) {
+    for (const tempo of [1, 2.5]) {
+      const r = neu(mit(id));
+      plan.setzeTermin([r.id], heute(), '09:00');
+      let jetzt = uhr(8);
+      beginneFolge(r, r.bausteine, jetzt);
+      for (let i = 0; i < 40; i++) {
+        const bild = kochBild(r, r.bausteine, jetzt);
+        if (!bild.karte) break;
+        const x = t.tagesRechnung(posten(), heute(), jetzt);
+        assert.equal(x.fertig.gegen, bild.rest.gegen, `${id} Karte ${i} Tempo ${tempo}`);
+        assert.ok(x.arbeit <= Math.max(5, Math.ceil((bild.rest.fertigUm - jetzt) / 300000) * 5 + 5), `${id} Karte ${i}: Arbeit ${x.arbeit}`);
+        const s = bild.karte.schritt;
+        weiter(r, r.bausteine, jetzt);
+        jetzt += s.timer ? 30000 : 60000 * Math.round(schrittMinuten(s) * tempo);
+      }
+    }
+  }
+});
+
 test('K2 Von Hand gelegt: Liegt ein Teil später als einer, der ihn braucht, warnt dessen Tag', () => {
   const r = neu(mit('gans-mit-rosa-brust-confierten'));
   plan.setzeTermin([r.id], am(3), '19:00');
