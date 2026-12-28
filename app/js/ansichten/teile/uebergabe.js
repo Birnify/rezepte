@@ -20,6 +20,7 @@ import { ladeNeu } from '../../dienste/fassung.js';
 import { qrBild } from '../../ui/qrbild.js';
 import { aktionsSymbol } from '../../ui/icons.js';
 import { hinweis, mitRueckgaengig, sage } from '../../ui/hinweis.js';
+import { oeffneScan, schliesseScan } from './scannen.js';
 
 /** Der ganze Link zu einem Paket. */
 export const alsUrl = (paket) => new URL(adresse.uebernahme(paket), document.baseURI).href;
@@ -99,7 +100,8 @@ export function qrSeite({ code: links }) {
   let inhalt;
   if (code) {
     inhalt = `<div class="karte qrkarte">${qrBild(qrCode(code.url), 'QR-Code mit deinem Plan. Ohne Kamera geht es mit „Link teilen“.')}</div>
-      <p>Kamera auf den Code halten. Der Browser öffnet sich und zeigt, wie der Plan in die App kommt.</p>
+      <p>Auf dem anderen Gerät in der App „Plan übernehmen“ tippen, dann „QR-Code scannen“.</p>
+      <p class="neben">Mit der Kamera-App geht es auch: Dann öffnet sich der Browser und zeigt, wie der Plan in die App kommt.</p>
       <p class="neben">${wasDrinIst(da)}. ${nichtDabei('Code', code.ohne)}</p>${beenden}`;
   } else if (links) {
     inhalt = `<p role="alert">${links.link ? 'Der Plan ist zu groß für einen gut lesbaren QR-Code. Nimm „Kopieren“ oder „Link teilen“.' : ZU_GROSS}</p>${links.link ? beenden : ''}`;
@@ -108,10 +110,13 @@ export function qrSeite({ code: links }) {
     fuss: `${laeuftHier(da) && (!links || links.link) ? beendenKnopf : ''}<div class="knopfpaar">${kopierKnopf('planKopieren')}${umriss('planTeilen', 'Link teilen', 'teilen')}</div>` };
 }
 
-/** `fehler`: warum das Einfügen eben nicht ging; `text`: was im Feld steht. */
-export const einfuegenSeite = ({ fehler, text = '' }) => `<p>Auf dem anderen Gerät „Kopieren“ tippen, dann hier:</p>
+/** `fehler`: warum das Einfügen eben nicht ging; `kamera`: warum das Scannen nicht ging; `text`: was im Feld steht. */
+export const einfuegenSeite = ({ fehler, kamera, text = '' }) => `<p>Auf dem anderen Gerät „Kopieren“ tippen, dann hier:</p>
     <button type="button" class="umriss haupt" data-aktion="planEinfuegen">Aus der Zwischenablage einfügen</button>
     ${fehler ? `<p role="alert">${fehler}</p>` : ''}
+    <p>Oder dort „QR-Code“ tippen und ihn hier scannen:</p>
+    ${umriss('planScannen', 'QR-Code scannen', 'qrcode')}
+    ${kamera ? `<p role="alert">${kamera}</p>` : ''}
     <label class="linkfeld"><b>Oder den Link hier einsetzen</b>
       <textarea rows="3" data-eingabe="planLink" placeholder="${esc(document.baseURI.split('#')[0])}…" autocomplete="off" autocapitalize="off" spellcheck="false">${esc(text)}</textarea></label>
     ${umriss('planPruefen', 'Prüfen')}
@@ -175,6 +180,7 @@ const TEILEN = { geteilt: 'Geteilt', kopiert: 'Kopiert' };
 async function pruefe(text, leer) {
   const blatt = offenesBlatt();
   const paket = paketAus(text);
+  blatt.kamera = '';
   if (!paket) { blatt.fehler = leer; return true; }
   const gelesen = await liesLink(paket);
   if (offenesBlatt() !== blatt) return false;
@@ -197,6 +203,12 @@ export const uebergabeAktionen = {
     return pruefe(text, text == null ? 'Das Einfügen ging hier nicht. Setze den Link unten ein.' : 'In der Zwischenablage ist kein Link mit einem Plan.');
   },
   planPruefen: () => pruefe(offenesBlatt().text, 'Das ist kein Link mit einem Plan.'),
+  /** Der gelesene Code geht denselben Weg wie ein eingefügter Link; gelesen wird außerhalb einer Aktion, deshalb selbst zeichnen. */
+  planScannen: () => {
+    oeffneScan(offenesBlatt(), async (text) => { if (await pruefe(text, 'Das ist kein Code mit einem Plan.')) neuZeichnen(); });
+    return true;
+  },
+  scanZurueck: () => { schliesseScan(offenesBlatt()); return true; },
   /** Auf der Seite des Links bleibt das Paket über das Neuladen erhalten, im Blatt nicht. */
   planNeuLaden: () => {
     const { paket } = offenesBlatt();

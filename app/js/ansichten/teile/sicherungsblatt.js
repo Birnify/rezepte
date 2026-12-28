@@ -1,6 +1,6 @@
 // Blatt „Sichern und übertragen" am Ende der Planseite: Plan übertragen, Sicherung speichern und laden, Zustand von Speicher und App.
 // Mehrere Seiten in einem Blatt (`seite`): 'start'; für die Datei 'laden' (Gegenüberstellung), 'unlesbar', 'neuer'; für die
-// Übergabe 'qr', 'einfuegen', 'uebernehmen' (Gegenüberstellung), 'abgelehnt' (Inhalt und Aktionen: uebergabe.js).
+// Übergabe 'qr', 'einfuegen', 'scannen' (Kamera: scannen.js), 'uebernehmen' (Gegenüberstellung), 'abgelehnt' (Inhalt und Aktionen: uebergabe.js).
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../../kern/blatt.js';
 import { neuZeichnen } from '../../kern/buehne.js';
 import { schaueNach } from '../../kern/einstieg.js';
@@ -20,6 +20,7 @@ import { kreuz, pfeilLinks, warnung, zeilenSymbol } from '../../ui/icons.js';
 import { hinweis, mitRueckgaengig } from '../../ui/hinweis.js';
 import { ausDerSicherung, diesesGeraet, vomAnderenGeraet, wirdErsetzt, vonMirSatz, kenntNichtAlles, unbekanntHinweis } from './gegenueber.js';
 import { ABGELEHNT, KOPIE, sendeKarte, qrSeite, einfuegenSeite } from './uebergabe.js';
+import { scanSeite } from './scannen.js';
 
 const NAME = 'Sichern und übertragen';
 
@@ -37,6 +38,9 @@ export const uebernehmenZeile = (unter) => knopfZeile({ aktion: 'planUebernahme'
 
 const schliessen = `<button type="button" class="rund" data-aktion="blattZu" aria-label="Schließen">${kreuz}</button>`;
 const zurueck = `<button type="button" class="zurueck" data-aktion="sicherungZurueck" aria-label="Zurück: ${NAME}">${pfeilLinks}<span>Sichern</span></button>`; // der ganze Name passt bei 320 px nicht
+
+/** Von der Scan-Seite zurück zum Einfügen; die Kamera geht dabei aus. */
+const zumEinfuegen = `<button type="button" class="zurueck" data-aktion="scanZurueck" aria-label="Zurück: Plan übernehmen">${pfeilLinks}<span>Plan übernehmen</span></button>`;
 
 const fuss = (aktion, text) => `<div class="sicherfuss aktionen">
     <button type="button" class="aktion" data-aktion="blattZu">Abbrechen</button>
@@ -113,6 +117,8 @@ function abgelehnt({ gelesen }) {
 const SEITEN = {
   qr,
   einfuegen: (blatt) => seite('Plan übernehmen', zurueck, `<h2>Plan übernehmen</h2>${einfuegenSeite(blatt)}`),
+  scannen: (blatt) => seite('QR-Code scannen', zumEinfuegen, `<h2>QR-Code scannen</h2>${scanSeite(blatt)}`,
+    '<div class="sicherfuss stapel"><button type="button" class="umriss" data-aktion="scanZurueck">Abbrechen</button></div>'),
   uebernehmen,
   abgelehnt,
   start: startSeite,

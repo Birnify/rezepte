@@ -1166,9 +1166,13 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
 .heraus { padding-top: 14px; border-top: 1px solid var(--linie); display: flex; flex-direction: column; gap: 10px; }
 .qrkarte { align-self: center; width: 100%; max-width: 420px; }
 .qrbild { display: block; width: 100%; aspect-ratio: 1; }
+/* QR-Code scannen: das Kamerabild als Karte; gelesen wird genau dieses Quadrat (modell/scannen.js) */
+.scankarte { align-self: center; width: 100%; max-width: 420px; aspect-ratio: 1; background: var(--schrift); }
+.scankarte video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.scantext { padding: 0 4px; display: flex; flex-direction: column; gap: 4px; }
 .sicherfuss.stapel { gap: 8px; }
 /* Der Code muss ganz zu sehen sein: Im niedrigen Fenster rollen die Knöpfe mit, statt ihn zu verdecken */
-@media (max-height: 700px) { .sicherblatt:has(.qrkarte) { display: block; overflow-y: auto; } .sicherblatt:has(.qrkarte) .sicherinhalt { overflow: visible; } }
+@media (max-height: 700px) { .sicherblatt:has(.qrkarte, .scankarte) { display: block; overflow-y: auto; } .sicherblatt:has(.qrkarte, .scankarte) .sicherinhalt { overflow: visible; } }
 .sicherfuss .umriss { background: #FFFFFF; }
 .linkfeld { padding-top: 6px; display: flex; flex-direction: column; gap: 8px; }
 .linkfeld b { padding: 0 4px; }

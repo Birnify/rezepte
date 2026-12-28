@@ -11,10 +11,11 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, verteilen, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, topf, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
+js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, verteilen, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, topf, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, scannen, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
-js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
+js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, kamera, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
+js/fremd/       fremder Code, unverändert, mit Lizenz daneben: jsQR (liest QR-Codes). Kein Modul; nur dienste/kamera.js lädt ihn, und erst bei Bedarf
 test/           node --test app/test/
 ```
 
@@ -134,6 +135,14 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
   Gelesen wird mit `pruefeStand`, übernommen mit `tauscheAus`, beides aus `sicherung.js`. Seiten im Blatt und Aktionen: `teile/uebergabe.js`, die Gegenüberstellung `teile/gegenueber.js`,
   der geöffnete Link `ansichten/uebernahme.js`. Die Route nimmt das Paket sofort aus der Adresse; bis zur Entscheidung liegt es am Verlaufseintrag
   (`legeAb`, `kern/router.js`). `dienste/qr.js` erzeugt den Code selbst; `qr.test.mjs` vergleicht mit festen Mustern aus python-qrcode.
+- **QR-Code in der App scannen** (Seite `scannen` im Blatt, `teile/scannen.js`): Die Kamera-App des iPhones öffnet Safari, nicht die App auf dem Home-Bildschirm;
+  deshalb liest die App den Code selbst. `dienste/kamera.js` öffnet die Kamera, lädt `js/fremd/jsQR.js` erst jetzt als klassisches Skript (es steht in der
+  Dateiliste der Fassung, kommt also aus dem Speicher) und liest gut sechsmal je Sekunde das Quadrat in der Mitte des Bilds (`ausschnitt`, `modell/scannen.js`:
+  nie unter 1080 px Kante verkleinert, solange die Kamera so viel liefert). Ein Code mit Plan geht durch `pruefe` wie ein eingefügter Link; jeder andere wird
+  einmal genannt, und es wird weitergelesen. Fehler (`kameraFehler`) führen mit ihrem Satz zurück zum Einfügen.
+  **Die Kamera bleibt nie an:** `pflegeScanner` läuft nach jedem Zeichnen jeder Seite und beendet sie, sobald die Scan-Seite nicht mehr dasteht; sonst hängt es
+  dasselbe `<video>` wieder ein (es wird nie neu gebaut). Der Dienst beendet sie selbst, wenn die Seite verdeckt wird oder das Bild nicht mehr im Dokument steht.
+  Kein Bild wird gespeichert oder verschickt. `scannen.test.mjs` liest einen echten Link mit rund 1200 Zeichen aus dem eigenen Code zurück.
 - **Dauerhaft:** Nach dem Einplanen bittet `dienste/dauerspeicher.js` den Browser einmal je Start um dauerhaften Speicher.
 
 ## Portionen und „Von mir"
