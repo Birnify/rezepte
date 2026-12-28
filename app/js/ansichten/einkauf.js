@@ -94,7 +94,9 @@ function zukaufKarte({ r, b }, einzeln) {
 function zutat(x) {
   const zeile = ladenZeile(x);
   if (x.zustand === 'wagen') return zutatZeile({ ...zeile, stand: 'im Wagen' });
-  const unter = zeile.unter || (x.ausVorrat ? (istOffen(x) ? 'steht auf der Liste' : '') : herkunftText(x));
+  // `zeile.unter` trägt Rest und Ersatz („oder …"); ohne Rest steht davor, woher der Bedarf kommt.
+  const woher = x.zustand === 'rest' ? '' : (x.ausVorrat ? (istOffen(x) ? 'steht auf der Liste' : '') : herkunftText(x));
+  const unter = [woher, zeile.unter].filter(Boolean).join(' · ');
   return zutatZeile({ ...zeile, unter, kasten: { aktion: 'waehlen', key: x.key, an: istOffen(x) } });
 }
 

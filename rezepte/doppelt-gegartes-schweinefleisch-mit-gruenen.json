@@ -145,9 +145,6 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
-      "braucht": [
-        "fleisch"
-      ],
       "zutaten": [
         {
           "menge": 500,

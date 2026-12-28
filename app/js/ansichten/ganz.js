@@ -3,6 +3,7 @@
 import { esc, fett, kurz, anzahl, grossAnfang, portionenText } from '../helfer.js';
 import { rezept, baustein, faktor, erledigt, portionen } from '../modell/rezepte.js';
 import { ablauf, geraete, nebenbei, notizenVon, schrittZahl } from '../modell/ganzesrezept.js';
+import { topfHinweis } from '../modell/topf.js';
 import { lagerZeile } from '../modell/schrittangaben.js';
 import { zutatAngabe } from '../modell/beugung.js';
 import { vonMir } from '../modell/vonmir.js';
@@ -47,7 +48,9 @@ const ablaufKarte = (tage) => `<div class="karte ablauf">${tage.map(({ wort, tei
 /** Die Notiz zuerst, dann der Ablauf, dann die Geräte. Mit nur einem Teil gibt es nichts abzulaufen. */
 function erwartet(r, tage) {
   const liste = geraete(r);
-  const [notiz, brauchst] = [meineNotiz(r), liste.length ? infoZeile('Du brauchst', grossAnfang(liste.join(', '))) : ''];
+  // Reicht der Topf des Rezepts nicht, steht der Satz vom Portionsregler auch hier.
+  const topf = topfHinweis(r);
+  const [notiz, brauchst] = [meineNotiz(r), liste.length ? infoZeile('Du brauchst', grossAnfang(liste.join(', ')) + (topf ? `. ${topf}` : '')) : ''];
   const karte = (inhalt) => (inhalt ? `<div class="karte">${inhalt}</div>` : '');
   const inhalt = r.bausteine.length > 1 ? karte(notiz) + ablaufKarte(tage) + karte(brauchst) : karte(notiz + brauchst);
   return inhalt ? `<section class="stapel"><h2>Was dich erwartet</h2>${inhalt}</section>` : '';

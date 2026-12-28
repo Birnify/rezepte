@@ -114,7 +114,7 @@ test('`portionenBis` begrenzt nichts: Der Regler geht bis 48, Gespeichertes gilt
   daten.rezepte = [r];
   z.portionen = { schmor: 12 };
   assert.deepEqual([portionen(r), faktor(r)], [12, 3]);
-  const satz = 'Dafür braucht es einen Schnellkochtopf mit 10 l. Im 6-l-Topf in 2 Durchgängen kochen.';
+  const satz = 'Dafür braucht es einen Schnellkochtopf mit 10 l. Oder im 6-l-Topf in 2 Durchgängen kochen.';
   assert.deepEqual(portionenWahl(r), { zahl: 12, weniger: 11, mehr: 13, saetze: [satz] });
   assert.deepEqual(portionenWahl(r, { n: 8 }), { zahl: 8, weniger: 7, mehr: 9, saetze: [] }, 'bis zur Angabe reicht der Topf');
   assert.equal(z.portionen.schmor, 12, 'Ansehen ändert nichts');
@@ -134,7 +134,7 @@ test('Topfbedarf: Liter × Portionen ÷ `portionenBis`, aufgerundet auf die näc
   ]);
   const klein = { ...r, geraete: ['Schnellkochtopf (2,5 l)'] };
   assert.deepEqual([bei(7, klein), bei(8, klein), bei(12, klein)], [[3, false, 2], [4.5, false, 2], [6, false, 2]]);
-  assert.match(topfHinweis(klein, 8), /mit 4,5 l\. Im 2,5-l-Topf in 2 /);
+  assert.match(topfHinweis(klein, 8), /mit 4,5 l\. Oder im 2,5-l-Topf in 2 /);
   const fond = { ...r, portionen: 1.9, portionenBis: 1.9 };
   assert.deepEqual([bei(1.9, fond), bei(2, fond), bei(3, fond), bei(4, fond)], [[6, true, 1], [6, true, 1], [10, false, 2], [null, false, 3]], '„2" am Fond ist seine Grundmenge');
   const huhn = { ...r, portionen: 2, ansatz: 3, portionenBis: 3 };
@@ -162,7 +162,7 @@ test('Menü: Die Zahl gilt für alle Gerichte; je Gericht, dessen Topf nicht rei
   z.portionen = { suppe: 4, braten: 4 };
   const bei = (n) => menuePortionen({ gerichte: [braten, suppe] }, n);
   assert.deepEqual([bei(null).zahl, bei(null).mehr, bei(null).saetze], [4, 5, []]);
-  const satz = 'braten: Dafür braucht es einen Schnellkochtopf mit 10 l. Im 6-l-Topf in 2 Durchgängen kochen.';
+  const satz = 'braten: Dafür braucht es einen Schnellkochtopf mit 10 l. Oder im 6-l-Topf in 2 Durchgängen kochen.';
   assert.deepEqual([bei(6).zahl, bei(6).mehr, bei(6).saetze], [6, 7, [satz]]);
   z.portionen = { suppe: 8, braten: 6 };
   assert.deepEqual([bei(null).zahl, bei(null).saetze], [null, [satz]], 'verschieden gestellt: jedes mit seiner Zahl');

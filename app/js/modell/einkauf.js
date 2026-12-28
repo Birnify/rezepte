@@ -88,7 +88,9 @@ export function teilPosten(r, b) {
     const posten = kaufPosten(zutat, f);
     const vorrat = istVorrat(zutat);
     // „Muskat", nicht „1 Prise Muskat": Nachzusehen ist nur, ob er da ist.
-    return { ...posten, ...(vorrat && posten.einheit === 'Prise' && { menge: null }), zutat, vorrat };
+    // Was die Zutat ersetzen kann (`statt`), steht nicht auf der Liste, aber bei ihr: „oder 300 ml Kalbsfond, dunkel".
+    const oder = b.zutaten.filter((x) => x.statt === zutat.name).map((x) => ({ ...grundMenge(x, f), name: x.name }));
+    return { ...posten, ...(vorrat && posten.einheit === 'Prise' && { menge: null }), zutat, vorrat, ...(oder.length && { oder }) };
   });
 }
 
@@ -106,15 +108,20 @@ export function bedarfVon(rezepte, trotzdem = new Set(), ohne = new Set()) {
       // Bei mehreren Gerichten steht je Gericht eine Herkunft, sonst je Baustein.
       const zeile = zaehle(zeilen, posten, rezepte.length > 1 ? kurz(r) : b.name);
       zeile.vorrat = (zeile.vorrat ?? true) && posten.vorrat;
+      for (const x of posten.oder ?? []) {
+        const gleich = (zeile.oder ??= []).find((y) => y.name === x.name && y.einheit === x.einheit);
+        if (gleich) gleich.menge = gleich.menge == null || x.menge == null ? null : gleich.menge + x.menge;
+        else zeile.oder.push({ ...x });
+      }
     }
   }
   return zeilen;
 }
 
 /** Eine Bedarfszeile, wie sie in der Liste steht: Gezähltes ganz, Einheit und Name passend zur Zahl. */
-export function alsZeile({ key, name, einheit, menge, anders, teile }) {
+export function alsZeile({ key, name, einheit, menge, anders, teile, oder }) {
   const zahl = angabe(menge, einheit, { anders });
-  return { key, ...zahl, name: beugeName(name, zahl.menge, zahl.einheit), teile: teile.map((x) => ({ ...angabe(x.menge, einheit, { genau: true, anders }), woher: x.woher })) };
+  return { key, ...zahl, name: beugeName(name, zahl.menge, zahl.einheit), ...(oder && { oder }), teile: teile.map((x) => ({ ...angabe(x.menge, einheit, { genau: true, anders }), woher: x.woher })) };
 }
 
 /** Einkaufszeilen für ein oder mehrere Rezepte, ohne den Stand der Liste: gleiche Waren zusammengefasst, gemachte Bausteine ausgenommen. */
@@ -125,6 +132,9 @@ export function einkaufsListe(rezepte) {
 
 /** Die Grundnamen der Vorratszeilen, ohne Doppelte: „Salz, Pfeffer". */
 export const vorratsNamen = (zeilen) => [...new Set(zeilen.map((x) => x.name.split(',')[0]))].join(', ');
+
+/** Womit sich die Ware ersetzen lässt: „oder 300 ml Kalbsfond, dunkel". */
+export const oderText = (zeile) => (zeile.oder ?? []).map((x) => `oder ${x.menge != null ? `${mengeText(x.menge, x.einheit)} ` : ''}${x.name}`).join(', ');
 
 /** Bei mehreren Herkünften: wie viel woher. */
 export const herkunftText = (zeile) => (zeile.teile.length < 2 ? '' : zeile.teile

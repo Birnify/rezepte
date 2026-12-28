@@ -5,6 +5,7 @@
 // stand; `davor`: was da schon im Wagen lag; `reihe`: die Schlüssel im Wagen, wie sie stehen bleiben.
 import { mengeText } from '../helfer.js';
 import { einkaufsBild, istOffen, mitMenge, nachAbteilung, setzeImWagen } from './gedeckt.js';
+import { oderText } from './einkauf.js';
 
 const text = ({ menge, einheit }) => (menge == null ? '' : mengeText(menge, einheit));
 
@@ -16,7 +17,8 @@ export const restText = (x) => (x.zustand !== 'rest' ? '' : [
 /** Eine Zeile zum Zeigen: { key, name, menge (Text), unter }; in der Liste steht, was fehlt, im Wagen, was darin liegt. */
 export function ladenZeile(x) {
   const { key, name, menge, einheit } = mitMenge(x, x.fehlt ?? x.wagen ?? x);
-  return { key, name, menge: text({ menge, einheit }), unter: restText(x) };
+  // Der Ersatz („oder 300 ml Kalbsfond, dunkel") steht auch im Laden dabei.
+  return { key, name, menge: text({ menge, einheit }), unter: [restText(x), oderText(x)].filter(Boolean).join(' · ') };
 }
 
 /**

@@ -35,7 +35,7 @@ export function topfHinweis(r, n = portionen(r)) {
   if (!bedarf || bedarf.reicht) return '';
   const { liter, durchgaenge, genannt } = bedarf;
   return `${liter ? `Dafür braucht es einen Schnellkochtopf mit ${zahl(liter)} l.` : 'Dafür reicht kein üblicher Schnellkochtopf.'}`
-    + ` Im ${zahl(genannt)}-l-Topf in ${durchgaenge} Durchgängen kochen.`;
+    + ` ${liter ? 'Oder im' : 'Im'} ${zahl(genannt)}-l-Topf in ${durchgaenge} Durchgängen kochen.`;
 }
 
 /** Der Gerätename, wie er in der Liste steht: am Schnellkochtopf mit der Größe, die das anspruchsvollste dieser Gerichte braucht. */

@@ -87,3 +87,15 @@ test('Eine Zutat mit `statt` ersetzt eine andere: Gekauft wird nur die erste, im
   assert.deepEqual(e.einkaufsListe([r]).kaufen.map((x) => x.name), ['Demi-Glace']);
   assert.deepEqual(e.alleZutaten(r).map((x) => x.name), ['Demi-Glace', 'Kalbsfond, dunkel']);
 });
+
+test('Ersatzzutat (`statt`): steht nicht als eigene Zeile, aber als „oder …" bei der Ware, die sie ersetzt; Mengen wachsen mit', async () => {
+  const { einkaufsListe, oderText } = await import('../js/modell/einkauf.js');
+  const r = { id: 'oder-probe', titel: 'Probe', portionen: 2, bausteine: [{ id: 'sauce', name: 'Sauce', vorab: { tage: 0 }, schritte: [], zutaten: [
+    { menge: 120, einheit: 'ml', name: 'Demi-Glace' },
+    { menge: 300, einheit: 'ml', name: 'Kalbsfond, dunkel', statt: 'Demi-Glace' },
+    { menge: 100, einheit: 'ml', name: 'Sahne' }] }] };
+  const { kaufen } = einkaufsListe(r);
+  assert.deepEqual(kaufen.map((x) => x.name), ['Demi-Glace', 'Sahne']);
+  assert.equal(oderText(kaufen[0]), 'oder 300 ml Kalbsfond, dunkel');
+  assert.equal(oderText(kaufen[1]), '');
+});

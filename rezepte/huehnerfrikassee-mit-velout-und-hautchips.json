@@ -337,51 +337,6 @@
       ]
     },
     {
-      "id": "reis",
-      "name": "Basmatireis",
-      "kuerzel": "Ba",
-      "farbe": "#C05500",
-      "bild": null,
-      "vorab": {
-        "tage": 0,
-        "text": "am Tag",
-        "lagerung": null,
-        "hinweis": null
-      },
-      "merkmale": [],
-      "zukaufen": null,
-      "arbeit": 5,
-      "braucht": [
-        "huhn",
-        "garnitur"
-      ],
-      "zutaten": [
-        {
-          "menge": 150,
-          "einheit": "g",
-          "name": "Basmatireis"
-        }
-      ],
-      "schritte": [
-        {
-          "id": "s01",
-          "text": "Basmatireis waschen und nach Packungsangabe etwa **20 Minuten** garen.",
-          "timer": 20,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "die Körner gar sind und kein Wasser mehr steht"
-        },
-        {
-          "id": "s02",
-          "text": "Danach ca. **5 Minuten** zugedeckt ruhen lassen.",
-          "timer": 5,
-          "frei": true,
-          "waehrend": null,
-          "hinweis": "Deckel bis zum Anrichten geschlossen lassen."
-        }
-      ]
-    },
-    {
       "id": "hautchips",
       "name": "Hautchips",
       "kuerzel": "Ha",
@@ -642,7 +597,9 @@
           "id": "s06",
           "text": "**20 Minuten** leise köcheln und abschöpfen.",
           "timer": 20,
-          "frei": false,
+          "frei": true,
+          "dabei": "ab und zu rühren und abschöpfen",
+          "fertig": "die Sauce nicht mehr nach Mehl schmeckt",
           "waehrend": null
         },
         {
@@ -701,6 +658,49 @@
           "text": "Für eine schaumige Sauce kurz mit dem Stabmixer aufschäumen.",
           "timer": null,
           "waehrend": null
+        }
+      ]
+    },
+    {
+      "id": "reis",
+      "name": "Basmatireis",
+      "kuerzel": "Ba",
+      "farbe": "#C05500",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "braucht": [
+        "sauce"
+      ],
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Basmatireis"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "Basmatireis waschen und nach Packungsangabe etwa **20 Minuten** garen.",
+          "timer": 20,
+          "frei": true,
+          "waehrend": "sauce/s06",
+          "fertig": "die Körner gar sind und kein Wasser mehr steht"
+        },
+        {
+          "id": "s02",
+          "text": "Vom Herd nehmen und zugedeckt ruhen lassen, mindestens **5 Minuten**.",
+          "timer": null,
+          "waehrend": "sauce/s06",
+          "hinweis": "Deckel bis zum Anrichten geschlossen lassen."
         }
       ]
     },

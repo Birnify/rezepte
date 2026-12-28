@@ -75,7 +75,7 @@ test('„Größere Menge" nennt den Topf, wenn er nicht reicht und ein gewählte
   const [jus, teig] = r.bausteine;
   const bei = (n, teile, ...mehr) => { setzePortionen(r, n); return b.groessereMenge([{ r, bausteine: teile }, ...mehr]); };
   assert.deepEqual(bei(6, [jus]).slice(1), []);
-  const satz = 'Dafür braucht es einen Schnellkochtopf mit 8 l. Im 6-l-Topf in 2 Durchgängen kochen.';
+  const satz = 'Dafür braucht es einen Schnellkochtopf mit 8 l. Oder im 6-l-Topf in 2 Durchgängen kochen.';
   assert.deepEqual(bei(8, [jus]).slice(1), [satz], 'statt „Topf- und Pfannengröße prüfen"');
   assert.deepEqual(bei(8, [teig]).slice(1), ['Topf- und Pfannengröße prüfen.']);
   assert.deepEqual(bei(8, [jus], { r: probeRezept('andere'), bausteine: [] }).slice(1), [`druck: ${satz}`]);
