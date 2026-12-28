@@ -13,12 +13,13 @@
   "quelle": "https://www.chefkoch.de/rezepte/3904321595063751/Fatteh-Makdous-Syrische-gefuellte-Auberginen.html",
   "notizen": [
     "Fatteh aus Damaskus: geschmorte Auberginen mit Lammhack auf Röstbrot, darüber Tomatensauce, Joghurt und heiße Butter.",
-    "Mit Baby-Auberginen (je ca. 80 g): 4 Stück nehmen, sie sind nach etwa 15 Minuten Schmoren weich.",
-    "Kräftiger: bis 2 TL Tahin in den Joghurt und 1 TL Granatapfelsirup in die Tomatensauce."
+    "Mit Baby-Auberginen (je ca. 80 g): je Portion 2 Stück, sie sind nach etwa 15 Minuten Schmoren weich.",
+    "Kräftiger: bis 2 TL Tahin in den Joghurt, 1 TL Granatapfelsirup in die Tomatensauce, 0,5 TL Sieben-Gewürz ans Hack."
   ],
   "geraete": [
     "Edelstahlpfanne mit Deckel",
-    "Edelstahlpfanne",
+    "zweite Edelstahlpfanne mit Deckel",
+    "dritte Pfanne",
     "Topf mit Deckel",
     "Pfännchen",
     "Küchenpapier"
@@ -77,12 +78,12 @@
         },
         {
           "id": "s04",
-          "text": "**3 EL** Olivenöl in einer Pfanne auf **Stufe 6** erhitzen, Auberginen darin **5 Minuten** rundum anbraten.",
+          "text": "Auberginen in **3 EL** Olivenöl in einer Pfanne mit Deckel **5 Minuten** auf **Stufe 6** rundum anbraten.",
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Kein Öl nachgießen: Auberginen saugen es auf und geben es später wieder ab.",
-          "fertig": "die Auberginen rundum hellbraun sind"
+          "hinweis": "Kein Öl nachgießen, sie geben es später wieder ab.",
+          "fertig": "sie rundum hellbraun sind"
         },
         {
           "id": "s03",
@@ -91,7 +92,7 @@
           "frei": true,
           "dabei": "alle 5 Min. wenden",
           "waehrend": null,
-          "hinweis": "Dickere Auberginen brauchen bis zu 35 Minuten. Danach zugedeckt in der Pfanne lassen.",
+          "hinweis": "Dickere brauchen bis 35 Min. Danach Herd aus, zugedeckt in der Pfanne lassen.",
           "fertig": "ein Messer am dicken Ende ohne Widerstand hineingleitet"
         }
       ]
@@ -172,12 +173,13 @@
           "text": "Pinienkerne mit einem Löffel herausheben und auf Küchenpapier legen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Das Fett bleibt in der Pfanne."
+          "hinweis": "Das Fett bleibt in der Pfanne. Pfanne zum Zwiebelhacken vom Herd ziehen."
         },
         {
           "id": "s03",
           "text": "Zwiebel fein hacken und in derselben Pfanne ca. **3 Minuten** auf **Stufe 5** glasig braten.",
-          "timer": null,
+          "timer": 3,
+          "frei": false,
           "waehrend": null,
           "fertig": "die Zwiebel glasig ist"
         },
@@ -194,7 +196,7 @@
           "text": "**Die Hälfte** der Pinienkerne untermischen, kräftig mit Salz und Pfeffer abschmecken und die Pfanne vom Herd ziehen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Den Rest der Pinienkerne zum Bestreuen aufheben."
+          "hinweis": "Den Rest der Pinienkerne zum Bestreuen aufheben. Hack zudecken."
         }
       ]
     },
@@ -266,12 +268,12 @@
       "schritte": [
         {
           "id": "s02",
-          "text": "**150 g** Tomaten kreuzweise einritzen, in einer Schüssel kochend heiß überbrühen und **1 Minute** ziehen lassen.",
+          "text": "**150 g** Tomaten kreuzweise einritzen, kochend heiß überbrühen und **1 Minute** ziehen lassen.",
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Zum Überbrühen reichlich aus dem Kessel nehmen, es wird danach weggegossen.",
-          "fertig": "die Haut sich an den Schnitten löst"
+          "hinweis": "In einer Schüssel, reichlich aus dem Kessel.",
+          "fertig": "die Haut sich löst"
         },
         {
           "id": "s03",
@@ -297,7 +299,7 @@
         },
         {
           "id": "s06",
-          "text": "Tomatenwürfel, **1 Prise** Zucker, Salz, Pfeffer und **60 ml** Wasser zugeben und aufkochen.",
+          "text": "Tomatenwürfel, **1 Prise** Zucker, Salz, Pfeffer und **60 ml** Wasser zugeben und auf **Stufe 6** aufkochen.",
           "timer": null,
           "waehrend": null,
           "fertig": "die Sauce am Rand blubbert"
@@ -309,7 +311,7 @@
           "frei": true,
           "dabei": "gelegentlich umrühren",
           "waehrend": null,
-          "hinweis": "Zu flüssig? Die letzten Minuten ohne Deckel köcheln.",
+          "hinweis": "Zu flüssig? Zuletzt ohne Deckel köcheln. Danach Herd aus, Deckel drauf.",
           "fertig": "die Tomaten zerfallen sind und die Sauce leicht eingedickt ist"
         }
       ]
@@ -436,18 +438,18 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Fladenbrot in etwa **2 cm** große Quadrate schneiden.",
+          "text": "Fladenbrot in etwa **2 cm** große Quadrate schneiden, eine dritte Pfanne bereitstellen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Fladenbrot in **2 EL** Olivenöl und **1 EL** Ghee **4–6 Minuten** auf **Stufe 5** unter ständigem Wenden kross rösten.",
+          "text": "Fladenbrot in **2 EL** Olivenöl und **1 EL** Ghee **4–6 Minuten** auf **Stufe 5** kross rösten.",
           "timer": 4,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Heißes Fett. Am Ende bräunt das Brot sehr schnell.",
-          "fertig": "die Stücke goldbraun und kross sind"
+          "hinweis": "Ständig wenden, es bräunt am Ende schnell.",
+          "fertig": "die Stücke goldbraun sind"
         },
         {
           "id": "s03",
@@ -508,6 +510,7 @@
           "text": "**25 g** Butter in einem Pfännchen auf **Stufe 3** schmelzen.",
           "timer": null,
           "waehrend": "anrichten/s05",
+          "hinweis": "Danach auf Stufe 1 warm halten, sie soll nicht bräunen.",
           "fertig": "die Butter geschmolzen ist und leicht schäumt"
         },
         {
