@@ -13,8 +13,14 @@ import { breit } from '../ui/lage.js';
 import { zeilenSymbol } from '../ui/icons.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import { wischbar } from '../ui/wischen.js';
+import { ziehbar } from '../ui/ziehen.js';
+import { mitRueckgaengig } from '../ui/hinweis.js';
+import { planEintrag } from '../modell/plan.js';
+import { ziehTage, zieheAufTag } from '../modell/verteilen.js';
+import { bitteUmDauerspeicher } from '../dienste/dauerspeicher.js';
+import { ladeGeplanteFotos } from '../dienste/fotos.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
-import { oeffneVerteilen, verteilBlatt, verteilAktionen, verteilEingaben } from './teile/verteilblatt.js';
+import { oeffneVerteilen, verteilBlatt, verteilAktionen, verteilEingaben, verteilZiehen } from './teile/verteilblatt.js';
 import { entfernen } from './teile/entfernen.js';
 import { sicherungsZeile, uebernehmenZeile, sicherungsBlatt, sicherungsAktionen, zeigeGemerktes } from './teile/sicherungsblatt.js';
 import { haltLinksFrisch, uebergabeAktionen, uebergabeEingaben } from './teile/uebergabe.js';
@@ -128,13 +134,41 @@ function kochAktion(tag, essen) {
   return [{ text, symbol: 'kochen', href: adresse.bereit(wohin) }];
 }
 
+/**
+ * Ein Gericht der Liste halten und auf einen Tag ziehen (Tagesfeld oder Wochenleiste): Es bekommt diesen Termin zu seiner Uhrzeit.
+ * Der gewählte Tag der Seite bleibt. Zeilen in der Tageskarte lassen sich nicht ziehen.
+ */
+function macheZiehbar(huelle) {
+  const rid = huelle.dataset.wisch;
+  ziehbar(huelle.querySelector('.wisch-zeile'), {
+    ziele: '.woche .tag',
+    aufnehmen: () => {
+      const r = rezept(rid);
+      const e = r && planEintrag(r);
+      return e ? { foto: foto(r, 'zeilenbild', 'width="40" height="40" draggable="false"'), name: kurz(r), tage: ziehTage([rid]), eigen: e.datum } : null;
+    },
+    ablegen: (tag) => {
+      const gesetzt = zieheAufTag(rid, tag);
+      if (!gesetzt) return;
+      bitteUmDauerspeicher();
+      ladeGeplanteFotos();
+      mitRueckgaengig(gesetzt.text, gesetzt.rueckgaengig);
+      neuZeichnen();
+    }
+  });
+}
+
 function nachZeichnen() {
   stelleRollstandHer();
   haltLinksFrisch();
-  document.querySelectorAll('.wisch').forEach((huelle) => wischbar(huelle, () => {
-    entfernen(huelle.dataset.wisch);
-    neuZeichnen();
-  }));
+  document.querySelectorAll('.wisch').forEach((huelle) => {
+    wischbar(huelle, () => {
+      entfernen(huelle.dataset.wisch);
+      neuZeichnen();
+    });
+    macheZiehbar(huelle);
+  });
+  verteilZiehen();
 }
 
 export const plan = {

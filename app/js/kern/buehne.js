@@ -158,8 +158,25 @@ function male() {
   fuehreFokus(fokus, gewechselt);
 }
 
+/**
+ * Solange etwas am Finger hängt (ui/ziehen.js), wird nicht neu gezeichnet: Die Zeile unter dem Finger bliebe sonst nicht dieselbe.
+ * `haltZeichnenAn()` schiebt jedes Zeichnen und den Takt auf, `lassZeichnen()` holt es einmal nach.
+ */
+let angehalten = false;
+let aufgeschoben = null; // 'ganz' oder 'takt'
+export const haltZeichnenAn = () => { angehalten = true; };
+export function lassZeichnen() {
+  if (!angehalten) return;
+  angehalten = false;
+  const was = aufgeschoben;
+  aufgeschoben = null;
+  if (was === 'ganz') zeichne();
+  else if (was === 'takt') takten();
+}
+
 /** Auch Betreten und Verlassen speichern: War ein anderes Fenster schneller, dasselbe noch einmal mit dem neuen Stand. */
 function zeichne() {
+  if (angehalten) { aufgeschoben = 'ganz'; return; }
   const vorher = [gezeigt, ansicht];
   try {
     male();
@@ -191,6 +208,7 @@ function zeichneBlatt() {
  * Eingabe weg). Ein Blatt für alle Seiten zeichnet sich selbst neu.
  */
 export const takten = () => {
+  if (angehalten) { aufgeschoben ??= 'takt'; return; }
   if (!ansicht?.vollbild && globalesBlatt()) zeichneBlatt();
   else if (ansicht?.takt && (ansicht.vollbild || !offenesBlatt())) zeichne();
 };

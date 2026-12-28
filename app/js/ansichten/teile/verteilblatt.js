@@ -3,12 +3,13 @@
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../../kern/blatt.js';
 import { esc, tagKurz, tageAbHeute, alsDatum, wochentag } from '../../helfer.js';
 import { zuSchnell } from '../../modell/plan.js';
-import { setzeTermine, zuordnungVon, ordneZu, termineText, vergebenAn, verteilBild } from '../../modell/verteilen.js';
+import { setzeTermine, zuordnungVon, ordneZu, legeAuf, ziehTage, termineText, vergebenAn, verteilBild } from '../../modell/verteilen.js';
 import { STANDARD_ZEIT } from '../../modell/stand.js';
 import { tagArtOhne, tagArtText } from '../../modell/tagesplan.js';
 import { foto, warnFlaechen, bogen, blattlage, tagZeichen, tagLegende } from '../../ui/bausteine.js';
 import { kreuz } from '../../ui/icons.js';
 import { vergissRollstand } from '../../ui/rollstand.js';
+import { ziehbar } from '../../ui/ziehen.js';
 import { bitteUmDauerspeicher } from '../../dienste/dauerspeicher.js';
 import { ladeGeplanteFotos } from '../../dienste/fotos.js';
 import { hinweis, mitRueckgaengig, schliesseMeldung } from '../../ui/hinweis.js';
@@ -54,7 +55,7 @@ const warnHtml = ({ warnung, mehr }) => (warnung ? `${warnFlaechen([warnung], {}
 
 const gerichtZeile = (x) => `<div class="verteilgericht">`
   + `<button type="button" class="karte zeile gross-zeile knopfzeile verteilzeile" data-aktion="verteilGericht" data-key="${esc(x.id)}" aria-pressed="${x.aktiv}" aria-label="${esc(x.ansage)}">`
-  + `${foto(x.r, 'zeilenbild', 'width="48" height="48"')}<span class="zeile-text"><b class="mitpunkten">${esc(x.name)}</b><small>${esc(x.unter)}</small></span></button>`
+  + `${foto(x.r, 'zeilenbild', 'width="48" height="48" draggable="false"')}<span class="zeile-text"><b class="mitpunkten">${esc(x.name)}</b><small>${esc(x.unter)}</small></span></button>`
   + `<div class="verteilwarnung">${warnHtml(x)}</div></div>`;
 
 /**
@@ -105,13 +106,40 @@ export function verteilBlatt() {
   const bild = verteilBild(blatt);
   return bogen(TITEL, `<div class="verteilkopf"><div class="blattkopf"><h2>${TITEL}</h2><button type="button" class="rund" data-aktion="blattZu" aria-label="Schließen">${kreuz}</button></div>
       ${blattlage}
-      <p class="neben">Tag antippen, das nächste Gericht folgt von selbst.</p>
+      <p class="neben">Tag antippen oder Gericht halten und ziehen.</p>
       ${tagesReihe(blatt, bild)}</div>
     <p class="nur-vorlesen" role="status" id="verteilstatus"></p>
     <div id="verteilliste">${bild.zeilen.map(gerichtZeile).join('')}</div>
     <p class="neben" id="verteilhinweis"${bild.gewarnt ? '' : ' hidden'}>Setzen geht trotzdem. Der Plan zeigt die Warnungen dann auch.</p>
     <div class="karte"><label class="zeile uhrzeit"><span class="zeile-text">Essen um</span><input type="time" data-eingabe="verteilZeit" value="${esc(blatt.zeit)}"></label></div>
     <button type="button" class="umriss haupt" data-aktion="verteilSetzen">${esc(bild.haupt)}</button>`, 'bogen verteilblatt');
+}
+
+/**
+ * Nach dem Zeichnen: Jede Gerichtszeile lässt sich halten und auf einen Tag ziehen (Tagesfeld oder Tagesreihe des Blatts). Zugeordnet
+ * wird genau das gezogene Gericht; gesetzt wird wie beim Tippen erst mit der Hauptaktion.
+ */
+export function verteilZiehen() {
+  document.querySelectorAll('.verteilblatt .verteilzeile').forEach((zeile) => {
+    const rid = zeile.dataset.key;
+    const offen = () => { const blatt = offenesBlatt(); return blatt?.art === 'verteilen' && blatt.ids.includes(rid) ? blatt : null; };
+    ziehbar(zeile, {
+      ziele: '.verteilblatt .tagreihe button.tag',
+      aufnehmen: () => {
+        const blatt = offen();
+        const x = blatt && verteilBild(blatt).zeilen.find((y) => y.id === rid);
+        return x ? { foto: foto(x.r, 'zeilenbild', 'width="40" height="40" draggable="false"'), name: x.name, tage: ziehTage(blatt.ids), eigen: x.datum } : null;
+      },
+      ablegen: (tag) => {
+        const blatt = offen();
+        const neu = blatt && legeAuf(blatt, rid, tag);
+        if (!neu) return;
+        Object.assign(blatt, { tage: neu.tage, aktiv: neu.aktiv, zuletzt: null });
+        if (blatt.gemahnt) { blatt.gemahnt = false; schliesseMeldung(); }
+        zeige({ ansage: neu.ansage });
+      }
+    });
+  });
 }
 
 /** Keine dieser Aktionen zeichnet neu, außer dem Setzen: siehe `zeige`. */

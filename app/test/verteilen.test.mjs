@@ -7,6 +7,7 @@ const { z } = await import('../js/modell/stand.js');
 const r = await import('../js/modell/rezepte.js');
 const plan = await import('../js/modell/plan.js');
 const v = await import('../js/modell/verteilen.js');
+const tr = await import('../js/modell/tagesrechnung.js');
 const { heute, tagPlus, tagDatum, tagKurz } = await import('../js/helfer.js');
 
 r.daten.rezepte = ['a', 'b', 'c', 'd'].map((id) => ({ ...probeRezept(id), titel: id.toUpperCase() }));
@@ -150,5 +151,85 @@ test('verteilBild: Warnung je Gericht, wenn der Termin so nicht zu halten ist', 
     assert.equal(zeile.mehr, '');
     assert.ok(zeile.ansage.startsWith(`Lang, ${tagKurz(heute())}, ${zeile.warnung.text}`));
     assert.equal(bild.zeilen[0].warnung, null);
+  } finally { r.daten.rezepte = alle; }
+});
+
+test('legeAuf (Ziehen): ordnet genau das gezogene Gericht zu und springt weiter; der eigene Tag ändert nichts', () => {
+  leer('a', 'b', 'c');
+  const ids = ['a', 'b', 'c'];
+  // Aktiv ist a, gezogen wird c: Der Tag gehört c, weiter geht es hinter c, also von vorn bei a.
+  const eins = v.legeAuf({ ids, tage: {}, aktiv: 'a' }, 'c', am(2));
+  assert.deepEqual(eins.tage, { c: am(2) });
+  assert.equal(eins.aktiv, 'a');
+  assert.equal(eins.ansage, `C: ${tagKurz(am(2))} Jetzt A.`);
+  const zwei = v.legeAuf({ ids, tage: eins.tage, aktiv: 'a' }, 'a', am(2));
+  assert.deepEqual(zwei.tage, { c: am(2), a: am(2) }, 'derselbe Tag für zwei Gerichte bleibt beiden');
+  assert.equal(zwei.aktiv, 'b');
+  // Der eigene Tag: Ziehen nimmt nie einen Tag weg (anders als der Tipp).
+  assert.equal(v.legeAuf({ ids, tage: zwei.tage, aktiv: 'b' }, 'c', am(2)), null);
+  // Ein anderer Tag ersetzt ihn; haben alle einen, bleibt das gezogene aktiv.
+  const alle = { a: am(2), b: am(3), c: am(2) };
+  const drei = v.legeAuf({ ids, tage: alle, aktiv: 'b' }, 'c', am(5));
+  assert.deepEqual(drei.tage, { a: am(2), b: am(3), c: am(5) });
+  assert.equal(drei.aktiv, 'c');
+  assert.equal(drei.ansage, `C: ${tagKurz(am(5))}`);
+  assert.deepEqual(alle, { a: am(2), b: am(3), c: am(2) }, 'der Stand des Blatts wird nicht verändert');
+  assert.equal(v.legeAuf({ ids, tage: {}, aktiv: 'a' }, 'd', am(1)), null, 'ein fremdes Gericht');
+});
+
+test('ziehTage: zwei Wochen ab heute, Punkt und Ring ohne das gezogene Gericht', () => {
+  leer('a', 'b');
+  plan.setzeTermin(['a'], am(2), '19:00');
+  plan.setzeTermin(['b'], am(4), '19:00');
+  const feld = v.ziehTage(['a']);
+  assert.equal(feld.length, 14);
+  assert.deepEqual(feld.map((t) => t.iso), Array.from({ length: 14 }, (_, i) => am(i)));
+  assert.equal(feld[0].oben, 'Heute');
+  assert.equal(feld[1].oben, tagDatum(am(1)).slice(0, 2));
+  assert.equal(feld[1].zahl, `${Number(am(1).slice(8))}.`);
+  assert.equal(feld[2].essen, false, 'der eigene Termin zählt nicht');
+  assert.equal(feld[4].essen, true);
+  assert.equal(v.ziehTage(['b'])[2].essen, true);
+  assert.ok(feld.every((t) => typeof t.vorab === 'boolean'));
+});
+
+test('zieheAufTag: setzt den Termin zur bisherigen Uhrzeit, mit einer Rücknahme; der eigene Tag ändert nichts', () => {
+  leer('a', 'b');
+  plan.setzeTermin(['b'], am(3), '12:30');
+  const davor = structuredClone(z);
+  const eins = v.zieheAufTag('a', am(4));
+  assert.deepEqual(terminVon('a'), [am(4), '19:00'], 'ohne Termin: die übliche Uhrzeit');
+  assert.equal(eins.text, `A: Termin ${tagDatum(am(4))}`);
+  const zwei = v.zieheAufTag('b', am(6));
+  assert.deepEqual(terminVon('b'), [am(6), '12:30'], 'mit Termin: die Uhrzeit bleibt');
+  assert.ok(zwei.text.startsWith(`B: Termin ${tagDatum(am(6))}`));
+  const stand = structuredClone(z);
+  assert.equal(v.zieheAufTag('b', am(6)), null);
+  assert.equal(v.zieheAufTag('c', am(6)), null, 'nicht im Plan');
+  assert.deepEqual(z, stand);
+  assert.equal(zwei.rueckgaengig(), true);
+  assert.equal(eins.rueckgaengig(), true);
+  assert.deepEqual(z, davor);
+});
+
+test('ziehText: Name, Termin, Portionen, erste Warnung', () => {
+  const a = r.rezept('a');
+  assert.equal(v.ziehText(a, am(9)), `A: Termin ${tagDatum(am(9))}`);
+  assert.equal(v.ziehText(a, am(9), { umgelegt: [], zahl: 6 }, { text: 'Das wird zu spät.', grund: 'x' }), `A: Termin ${tagDatum(am(9))} · 6\u00a0Portionen · Das wird zu spät.`);
+});
+
+test('zieheAufTag: nennt die erste Warnung, die der Termin auslöst', () => {
+  const lang = { id: 'lang', titel: 'Lang', portionen: 2, bausteine: [{ id: 't', name: 'T', arbeit: 10, zutaten: [], vorab: { tage: 0, lagerung: null, hinweis: null },
+    schritte: [{ id: 's01', text: 'Schmoren.', timer: 600, frei: true, waehrend: null }, { id: 's02', text: 'Anrichten.', waehrend: null }] }] };
+  const alle = r.daten.rezepte;
+  r.daten.rezepte = [...alle, lang];
+  try {
+    leer('lang');
+    const jetzt = new Date(); jetzt.setHours(18, 55, 0, 0);
+    const [warnung] = tr.terminProbe(['lang'], heute(), '19:00', jetzt.getTime()).warnungen;
+    assert.ok(warnung?.text, 'die Probe warnt');
+    const { text } = v.zieheAufTag('lang', heute(), jetzt.getTime());
+    assert.deepEqual(terminVon('lang'), [heute(), '19:00']);
+    assert.equal(text, `Lang: Termin ${tagDatum(heute())} · ${warnung.text}`);
   } finally { r.daten.rezepte = alle; }
 });

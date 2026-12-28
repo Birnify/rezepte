@@ -1,6 +1,6 @@
 // Blatt „Auf Tage verteilen": mehrere Gerichte ohne Termin in einem Zug auf verschiedene Tage legen.
 // Der Stand des Blatts ist flüchtig: { ids (Reihenfolge wie im Plan), tage { rezept: datum }, aktiv (Rezept-ID), zeit }.
-import { tagDatum, tagKurz, kurz, portionenText } from '../helfer.js';
+import { tagDatum, tagKurz, kurz, portionenText, tageAbHeute, wochentag, alsDatum } from '../helfer.js';
 import { STANDARD_ZEIT } from './stand.js';
 import { rezept, portionen, passendeZahl } from './rezepte.js';
 import { planListe, setzeTermin, terminText, zahlFuerTermin } from './plan.js';
@@ -8,6 +8,7 @@ import { mitRuecknahme } from './ruecknahme.js';
 import { portionenSperre } from './portionen.js';
 import { zaehltMit } from './menue.js';
 import { terminProbe } from './tagesrechnung.js';
+import { tagArtOhne } from './tagesplan.js';
 
 const uhr = (zeit) => zeit || STANDARD_ZEIT;
 
@@ -50,6 +51,45 @@ export function ordneZu({ ids, tage, aktiv }, datum) {
   const neu = { ...tage, [aktiv]: datum };
   const dran = naechstesAktive(ids, neu, aktiv);
   return { tage: neu, aktiv: dran, ansage: `${name}: ${tagKurz(datum)}${dran === aktiv ? '' : ` Jetzt ${kurz(rezept(dran))}.`}` };
+}
+
+/**
+ * Ein Gericht wurde auf einen Tag gezogen: Der Tag gehört jetzt diesem Gericht (`rid`), gleich welches aktiv war, und es geht weiter wie
+ * beim Tippen (das nächste ohne Tag hinter ihm wird aktiv). Ziehen nimmt nie einen Tag weg: Auf den eigenen Tag gezogen, ändert sich
+ * nichts, und es kommt null. Sonst { tage, aktiv, ansage }.
+ */
+export function legeAuf({ ids, tage }, rid, datum) {
+  if (!ids.includes(rid) || !datum || tage[rid] === datum) return null;
+  const neu = { ...tage, [rid]: datum };
+  const dran = naechstesAktive(ids, neu, rid);
+  return { tage: neu, aktiv: dran, ansage: `${kurz(rezept(rid))}: ${tagKurz(datum)}${dran === rid ? '' : ` Jetzt ${kurz(rezept(dran))}.`}` };
+}
+
+/**
+ * Das Tagesfeld beim Ziehen: zwei Wochen ab heute, je Tag { iso, oben („Heute", „Di"), zahl („29."), essen, vorab }. Punkt und Ring
+ * zeigen den Plan ohne die gezogenen Gerichte (`ohne`: Rezept-IDs), wie in den Tagesreihen der Blätter.
+ */
+export function ziehTage(ohne, anzahl = 14) {
+  const art = tagArtOhne(new Set(ohne));
+  return tageAbHeute(anzahl).map((iso, i) => ({ iso, oben: i ? wochentag(iso) : 'Heute', zahl: `${alsDatum(iso).getDate()}.`, ...art(iso) }));
+}
+
+/** Die Meldung nach dem Ablegen im Plan: „Risotto: Termin Do 31.12. · 6 Portionen", dahinter die erste Warnung, die der Termin auslöst. */
+export const ziehText = (r, datum, { umgelegt = [], zahl = null } = {}, warnung = null) =>
+  [`${kurz(r)}: ${terminText(datum, umgelegt, zahl)}`, warnung?.text].filter(Boolean).join(' · ');
+
+/**
+ * Ein Gericht im Plan wurde auf einen Tag gezogen: Es bekommt diesen Termin zu seiner bisherigen Uhrzeit (sonst der üblichen). Liegt es
+ * schon dort oder nicht mehr im Plan, geschieht nichts, und es kommt null. Sonst { text, rueckgaengig } für die Meldung; gewarnt wird wie
+ * im Termin-Blatt (`terminProbe`, vor dem Setzen gefragt).
+ */
+export function zieheAufTag(rid, datum, jetzt = Date.now()) {
+  const e = planListe().find((x) => x.rezept === rid);
+  if (!e || !datum || e.datum === datum) return null;
+  const zeit = uhr(e.zeit);
+  const [warnung = null] = terminProbe([rid], datum, zeit, jetzt).warnungen;
+  const { rueckgaengig, ...ergebnis } = setzeTermin([rid], datum, zeit);
+  return { text: ziehText(rezept(rid), datum, ergebnis, warnung), rueckgaengig };
 }
 
 /** Die Gerichte, die an diesem Tag zur selben Uhrzeit schon gegessen werden: im Blatt zugeordnet oder im Plan. */
