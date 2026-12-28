@@ -29,6 +29,21 @@ export function topfBedarf(r, n = portionen(r)) {
   return { liter: GROESSEN.find((x) => x >= genannt * mal - 1e-9) ?? null, reicht: false, durchgaenge: Math.ceil(mal - 1e-9), genannt };
 }
 
+const FUELLEN = /schnellkochtopf|zwei-drittel|zwei dritteln/i;
+const DRUCK = /ring\*{0,2} 2|zweiten\*{0,2} ring/i;
+const nennt = (s, wort) => wort.test(`${s.text} ${s.hinweis ?? ''}`);
+/**
+ * Die Zeile auf der Kochkarte, wenn der Topf des Rezepts für die gestellten Portionen nicht reicht. Sie steht an den Schritten des
+ * Teils, die den Topf füllen (sie nennen ihn oder die Zwei-Drittel-Marke), sonst am ersten, der den Druck nennt („Ring 2").
+ */
+export function topfZeile(r, b, s) {
+  const bedarf = topfBedarf(r);
+  if (!bedarf || bedarf.reicht) return null;
+  const fuellen = b.schritte.filter((x) => nennt(x, FUELLEN));
+  const stellen = fuellen.length ? fuellen : b.schritte.filter((x) => nennt(x, DRUCK)).slice(0, 1);
+  return stellen.some((x) => x.id === s.id) ? `**Zu viel für einen Topf:** in ${bedarf.durchgaenge} Durchgängen kochen.` : null;
+}
+
 /** Der Satz am Portionsregler und beim Bereitstellen, wenn der Topf des Rezepts nicht reicht, sonst leer. */
 export function topfHinweis(r, n = portionen(r)) {
   const bedarf = topfBedarf(r, n);

@@ -294,3 +294,16 @@ test('Portionsregler an krummer Grundmenge: jeder Tipp ändert die Anzeige, „1
   assert.equal(naechstePortionen({ ...frei, portionenBis: 6 }, 1, 6), 7);
   assert.equal(naechstePortionen({ ...frei, portionenBis: 6 }, 1, 5), 6);
 });
+
+test('Kochkarte: Reicht der Topf nicht, steht an den Füll-Schritten des Teils „in 2 Durchgängen kochen", sonst am ersten mit „Ring"', async () => {
+  const { topfZeile } = await import('../js/modell/topf.js');
+  const teil = (schritte) => ({ id: 'fond', name: 'Fond', schritte: mitIds(schritte) });
+  const fuellen = teil([{ text: 'Zwiebeln schneiden.' }, { text: 'Alles in den Schnellkochtopf gießen.' }, { text: 'Wasser zugeben.', hinweis: 'Höchstens Zwei-Drittel-Marke (4 l)' }, { text: 'Auf Ring 2 garen.' }]);
+  const druck = teil([{ text: 'Zwiebelringe schneiden.' }, { text: 'Deckel schließen, auf **Ring 2** bringen.' }, { text: 'Noch 5 Min. auf Ring 2 garen.' }]);
+  const r = (portionen, b) => ({ id: 'topf-karte', portionen, portionenBis: 6, geraete: ['Schnellkochtopf (6 l)'], bausteine: [b] });
+  const zeile = '**Zu viel für einen Topf:** in 2 Durchgängen kochen.';
+  assert.deepEqual(fuellen.schritte.map((s) => topfZeile(r(12, fuellen), fuellen, s)), [null, zeile, zeile, null]);
+  assert.deepEqual(druck.schritte.map((s) => topfZeile(r(12, druck), druck, s)), [null, zeile, null]);
+  assert.deepEqual(fuellen.schritte.map((s) => topfZeile(r(6, fuellen), fuellen, s)), [null, null, null, null]);
+  assert.equal(topfZeile({ ...r(12, druck), portionenBis: undefined, geraete: [] }, druck, druck.schritte[1]), null);
+});

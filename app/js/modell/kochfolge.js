@@ -31,6 +31,7 @@
 import { timerDauer, timerKurz, kurz, grossAnfang, zahl, isoTag } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { arbeitVon, dabeiVon, faktor, erledigt, gerichtVon, rezept } from './rezepte.js';
+import { topfZeile } from './topf.js';
 import { teilKey, vorgang, vorgangFuer, neueKennung, leererVorgang } from './vorgang.js';
 import { menuePlan, mitGaengen, naechsterGang, imSchlussstueck, istGangKey, fuerSich } from './menue.js';
 import { kochSchritte, schrittText, gerundeteRestzeit, gegenText, rundeUhr } from './kochen.js';
@@ -1245,7 +1246,7 @@ function hinweiseVon(k, schritt, rueck, nachsehen, voraus) {
   const gilt = rueck && !k.timer(schritt.key) && !(schritt.fertig && istVorheizen(rueck.warteschritt));
   const gewartet = gilt ? vorherZeile(r, b, rueck.warteschritt) : null;
   const eigene = nachsehen ? nachsehZeilen(r, b, schritt, false)
-    : [gewartet, hinweisZeile(r, b, schritt), schritt.lage, !gewartet && fertigZeile(r, b, schritt)];
+    : [gewartet, hinweisZeile(r, b, schritt), topfZeile(gerichtVon(r, b), b, schritt), schritt.lage, !gewartet && fertigZeile(r, b, schritt)];
   return [...eigene, lager].filter(Boolean);
 }
 
