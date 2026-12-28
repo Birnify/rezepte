@@ -80,10 +80,10 @@ function beugeZeile(zeile) {
 /** Was gekauft wird. Eine Zutat mit `statt` (sie ersetzt eine andere des Teils) gehört nie dazu, sonst stünden beide auf der Liste. */
 export const gekaufteZutaten = (b) => b.zutaten.filter((zutat) => !zutat.statt);
 
-/** Was für einen Teil zu kaufen ist, als Posten: seine Zutaten, oder er selbst, wenn er zugekauft wird. `zutat`: wie im Rezept. */
-export function teilPosten(r, b) {
+/** Was für einen Teil zu kaufen ist, als Posten: seine Zutaten, oder er selbst, wenn er zugekauft wird. `zutat`: wie im Rezept. `kaufen`: so gefragt, als wäre so entschieden (zukaufwahl.js). */
+export function teilPosten(r, b, kaufen = wirdGekauft(r, b)) {
   const f = faktor(r);
-  if (wirdGekauft(r, b)) return [{ ...kaufPosten(b.zukaufen, f), zutat: b.zukaufen, vorrat: false }];
+  if (kaufen) return [{ ...kaufPosten(b.zukaufen, f), zutat: b.zukaufen, vorrat: false }];
   return gekaufteZutaten(b).map((zutat) => {
     const posten = kaufPosten(zutat, f);
     const vorrat = istVorrat(zutat);

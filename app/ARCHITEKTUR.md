@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, verteilen, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, topf, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, scannen, pruefung, fotos
+js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, zukaufwahl, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, verteilen, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, topf, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, scannen, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, kamera, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -171,6 +171,9 @@ Die Zeit ist `zeiten.amTag`. Merkmale filtern über `r.merkmale`; Regeln und Wor
   (Gezähltes ganz, g und ml glatt nach oben). Mengen einer Ware nur mit `addiere` zusammenzählen: Eigelb und Eiweiß (`teilVon`) stecken im
   selben Ei, es zählt das Größere von beiden. Geht ein Haken zurück, verteilt `gleicheEierAus` (`gedeckt.js`) die Eier zwischen offenen und gemachten Teilen neu.
 - **Bedarf** (`modell/einkauf.js`): `bedarfVon(rezepte)` zählt genau, ohne Zutaten mit `statt` (`gekaufteZutaten`, auch für Bring und `r/<Rezept>/`); `einkaufsListe` macht daraus Zeilen ohne Stand.
+- **Selbst machen oder zukaufen?** (`modell/zukaufwahl.js`, rein; `plan/zukauf.md`): `zukaufWahlen(rezepte, einzeln)` liefert je offenem Teil beide Antworten mit Titel und Folgezeilen
+  („200 g Nudelteig, frisch, auf die Liste“, „Alles aus dem Vorrat: …“, „Auf die Liste: …“, „Aus dem Vorrat: …“, gekürzt mit „und N weitere“). Es fragt `teilPosten(r, b, kaufen)`, als wäre so entschieden.
+  Die Ansicht zeichnet daraus eine Karte mit je einer Radiogruppe (echte Radiofelder, `data-wahl="zukauf"`, Aktion in `wahlen`); gesetzt wird mit `setzeZukauf`. Jedes Feld hat eine `id`, damit der Fokus das Neuzeichnen übersteht.
 - **Was schon da ist** (`modell/gedeckt.js`): „habe ich" und „im Wagen" als Mengen je Posten; offen ist der Rest. Alle Gerichte im Plan
   teilen sich die Liste `*`, auch „Kaufen <Gericht>" zeigt sie. Nur ein Rezept außerhalb des Plans hat eine eigene, sie verfällt nach 7 Tagen.
   Kommt es in den Plan, geht ihr Stand für seine Menge in `*` über (`uebernimm`).

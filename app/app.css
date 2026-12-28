@@ -342,9 +342,19 @@ body:has(.meldungskarte) .teil { scroll-margin-top: calc(80px + var(--oben)); }
 .ansichtswahl button[aria-pressed="true"] { box-shadow: 0 1px 4px rgba(0,0,0,.14); }
 .bestellen, .einkaufswahl, .ladenoben { display: flex; flex-direction: column; gap: 12px; }
 .einkaufswahl:empty, .ladenoben:empty, .ladenliste:empty { display: none; }
-.wahlpaar { display: flex; gap: 8px; }
-.wahlpaar button { flex: 1 1 auto; min-height: 44px; padding: 0 12px; border-radius: 22px; box-shadow: inset 0 0 0 1px rgba(17,17,17,.3); }
-.wahlpaar button[aria-pressed="true"] { font-weight: 600; color: #FFFFFF; background: var(--schrift); box-shadow: none; }
+/* „Selbst machen oder zukaufen?" (plan/zukauf.md): je Teil eine Radiogruppe, nichts schwarz gefüllt; gewählt heißt Punkt im dunklen Ring und Titel halbfett */
+.zukaufkarte .kartenkopf { padding-bottom: 14px; }
+.zukaufteil { border-top: 1px solid var(--linie); }
+.kaufwahl { padding: 8px 16px; cursor: pointer; }
+.kaufwahl .zeile-text { line-height: 1.3; overflow-wrap: break-word; }
+.wahltitel { display: grid; }
+.wahltitel > span, .wahltitel::after { grid-area: 1 / 1; }
+.wahltitel::after { content: attr(data-fett); font-weight: 600; visibility: hidden; }
+.cb:checked ~ .zeile-text .wahltitel > span { font-weight: 600; }
+.wahlring { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #8A8A85; display: flex; align-items: center; justify-content: center; }
+.cb:checked ~ .wahlring { border-color: var(--schrift); }
+.cb:checked ~ .wahlring::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--schrift); }
+.cb:focus-visible ~ .wahlring { outline: 2px solid var(--schrift); outline-offset: 2px; }
 .laden, .ladenliste, .laden section { display: flex; flex-direction: column; gap: 8px; }
 .ladenliste h2 { padding: 8px 4px 0; }
 .ladenhinweis { padding: 0 4px; }

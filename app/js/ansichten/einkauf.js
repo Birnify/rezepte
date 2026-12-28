@@ -1,10 +1,11 @@
 // Einkauf: eine Liste, zwei Ansichten (konzept-verbesserung.md 7.1). „Bestellen": Gerichte wählen, entscheiden, an die Einkaufsdienste geben;
 // „Im Laden": abstreichen (teile/ladenliste.js). Maße: entwurf-vorschau V-D01 bis V-D36.
 import { adresse } from '../adressen.js';
-import { esc, tagKurz, tagDatum, mengeText, gerichte, portionenText, kurz, anzahl, dauer } from '../helfer.js';
+import { esc, tagKurz, tagDatum, mengeText, gerichte, portionenText, kurz, anzahl } from '../helfer.js';
 import { rezept, portionen, andereZahl } from '../modell/rezepte.js';
 import { planEintrag, terminFuer, waehleFuerEinkauf } from '../modell/plan.js';
-import { einkaufsWahl, erstSpaeter, wirdGekauft, setzeZukauf, zukaufbare, herkunftText } from '../modell/einkauf.js';
+import { einkaufsWahl, erstSpaeter, setzeZukauf, herkunftText } from '../modell/einkauf.js';
+import { zukaufWahlen } from '../modell/zukaufwahl.js';
 import { einkaufsBild, istOffen, offeneZeilen, setzeAuswahl } from '../modell/gedeckt.js';
 import { ladenZeile } from '../modell/laden.js';
 import { einkaufsAuftrag, gebrauchtAb } from '../modell/einkaufsauftrag.js';
@@ -79,15 +80,24 @@ const leiste = (aus = false) => ({
   aktionen: EINKAUFSDIENSTE.map((d) => ({ text: `An ${d.name}`, symbol: d.symbol, aktion: `an-${d.id}`, haupt: d.haupt, aus }))
 });
 
-/** „Selbst machen oder Zukaufen" für einen Teil. */
-function zukaufKarte({ r, b }, einzeln) {
-  const knoepfe = [[false, 'Selbst machen'], [true, 'Zukaufen']].map(([w, text]) =>
-    `<button type="button" data-aktion="zukauf" data-key="${esc(r.id)}/${esc(b.id)}" data-wert="${w}" `
-    + `aria-pressed="${wirdGekauft(r, b) === w}">${text}</button>`);
-  const unter = [b.arbeit && `${dauer(b.arbeit)} Arbeit`, !einzeln && `für ${esc(kurz(r))}`].filter(Boolean).join(' · ');
-  return `<div class="karte innen"><div class="titelzeile">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>`
-    + `${unter ? `<small>${unter}</small>` : ''}</span></div>
-          <div class="wahlpaar" role="group" aria-label="${esc(b.name)}">${knoepfe.join('')}</div></div>`;
+/** Eine der beiden Antworten: die ganze Zeile ist das Feld, rechts der Ring. Der Titel hält den Platz der fetten Schrift frei, damit nichts springt. */
+function kaufWahl({ r, b }, wert, { titel, folgen }, an) {
+  const key = `${r.id}/${b.id}`;
+  return `<label class="zeile kaufwahl"><input type="radio" class="cb" name="zukauf-${esc(key)}" id="zukauf-${esc(key)}-${wert}" value="${wert}" `
+    + `data-wahl="zukauf" data-key="${esc(key)}"${an ? ' checked' : ''}><span class="zeile-text"><span class="wahltitel" data-fett="${esc(titel)}"><span>${esc(titel)}</span></span>`
+    + `${folgen.map((x) => `<small>${esc(x)}</small>`).join('')}</span><span class="wahlring" aria-hidden="true"></span></label>`;
+}
+
+/** „Selbst machen oder zukaufen?": eine Karte für alle Teile, je Teil eine Radiogruppe; „Zukaufen" steht oben (plan/zukauf.md). */
+function zukaufKarte(wahlen) {
+  if (!wahlen.length) return '';
+  const teile = wahlen.map((x) => {
+    const name = [x.b.name, x.fuer].filter(Boolean).join(' ');
+    return `<div class="zukaufteil" role="radiogroup" aria-label="${esc(name)}"><div class="zeile gross-zeile">${punkt(x.b)}`
+      + `<span class="zeile-text"><b>${esc(x.b.name)}</b>${x.fuer ? `<small>${esc(x.fuer)}</small>` : ''}</span></div>`
+      + `${kaufWahl(x, 'kaufen', x.zukaufen, x.kaufen)}${kaufWahl(x, 'selbst', x.selbst, !x.kaufen)}</div>`;
+  });
+  return `<div class="karte zukaufkarte"><div class="kartenkopf"><h2>Selbst machen oder zukaufen?</h2></div>${teile.join('')}</div>`;
 }
 
 /** Der Haken heißt „brauche ich", im Vorrat „fehlt". Was im Wagen liegt, hat keinen. Steht ein Rest da, ist es die Menge, die noch fehlt. */
@@ -115,11 +125,20 @@ function vorratKarte(vorrat) {
 }
 
 const bestellen = ({ rezepte, eintraege, einzeln }, bild) => `<div class="bestellen">
-        <div class="einkaufswahl">${gerichtListe(eintraege)}${zukaufbare(rezepte).map((x) => zukaufKarte(x, einzeln)).join('')}</div>
+        <div class="einkaufswahl">${gerichtListe(eintraege)}${zukaufKarte(zukaufWahlen(rezepte, einzeln))}</div>
         ${kaufKarte(bild.kaufen)}
         ${vorratKarte(bild.vorrat)}</div>`;
 
 // ---------- Aktionen ----------
+
+/** Die Radiofelder der Zukauf-Karte (`data-wahl`): Die Liste rechnet sofort mit. */
+const wahlen = {
+  zukauf: (el) => {
+    const [rid, bid] = el.dataset.key.split('/');
+    setzeZukauf(rid, bid, el.value === 'kaufen');
+    return true;
+  }
+};
 
 const gerichtWahl = (el) => { waehleFuerEinkauf(el.dataset.key, el.checked); return true; };
 /** Die Ansicht zu wechseln führt nirgendwohin: Man bleibt auf der Seite. */
@@ -135,11 +154,6 @@ const dienstAktion = (dienst, rezepte, bild) => async () => {
 const aktionen = ({ rezepte, stand }, bild) => ({
   ansicht,
   gerichtWahl,
-  zukauf: (el) => {
-    const [rid, bid] = el.dataset.key.split('/');
-    setzeZukauf(rid, bid, el.dataset.wert === 'true');
-    return true;
-  },
   vorrat: () => { vorratOffen = !vorratOffen; return true; },
   waehlen: (el) => { setzeAuswahl(stand, el.dataset.key, el.checked); return true; },
   imWagen: (el) => streiche(stand, el.dataset.key),
@@ -181,6 +195,7 @@ function listenSeite(auftrag) {
     wach: imLaden,
     blatt: einkaufsBlatt({ rezepte, bild, zeile: zutat }),
     aktionen: aktionen(auftrag, bild),
+    wahlen,
     fokus: ladenFokus
   };
 }
