@@ -28,6 +28,7 @@
   "Ghee": { "gramm": { "ml": 0.9 }, "einheit": "g" },
   "Hähnchenbrust": { "kauf": "Hähnchenbrustfilet" },
   "Honig": { "gramm": { "ml": 1.4 }, "einheit": "g" },
+  "Feigen": { "gramm": { "Stück": 50 }, "einheit": "Stück" },
   "Fleischtomaten": { "gramm": { "Stück": 200 }, "einheit": "Stück" },
   "Ingwer": { "gramm": { "ml": 0.6 }, "einheit": "g" },
   "Ingwer, Stück": { "gramm": { "Stück": 15 }, "kauf": "Ingwer" },
