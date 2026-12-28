@@ -40,12 +40,13 @@ const feldHtml = ({ tage, eigen }) => `<p>Daneben loslassen bricht ab</p><div cl
 
 const kapselHtml = ({ foto, name }) => `${foto}<span><b>${esc(name)}</b><small></small></span>`;
 
-/** Die Kapsel über dem Finger, nie über den Fensterrand hinaus. */
+/** Die Kapsel über dem Finger, nie über den Fensterrand hinaus. Ist der Finger im Tagesfeld, steht sie darüber: Sonst verdeckte sie Tage. */
 function rueckt() {
-  const { kapsel, x, y } = zug;
+  const { kapsel, feld, x, y } = zug;
   const [b, h] = [kapsel.offsetWidth, kapsel.offsetHeight];
   const links = Math.max(RAND, Math.min(x - b / 2, window.innerWidth - b - RAND));
-  const oben = Math.max(RAND, Math.min(y - UEBER - h, window.innerHeight - h - RAND));
+  const kante = feld?.getBoundingClientRect().top ?? Infinity;
+  const oben = Math.max(RAND, Math.min(y >= kante ? kante - h - RAND : y - UEBER - h, window.innerHeight - h - RAND));
   kapsel.style.transform = `translate(${Math.round(links)}px, ${Math.round(oben)}px)`;
 }
 
@@ -97,7 +98,8 @@ function raeume(gleiten) {
   zeile.classList.remove('gezogen');
   document.documentElement.classList.remove('zieht');
   try { zeile.releasePointerCapture(id); } catch { /* war nicht mehr gehalten */ }
-  feld.remove();
+  feld?.remove();
+  if (!kapsel) return;
   if (!gleiten || !zeile.isConnected || ruhig()) { kapsel.remove(); return; }
   const platz = zeile.getBoundingClientRect();
   kapsel.classList.add('zurueck');
@@ -129,8 +131,8 @@ function richteEin() {
   eingerichtet = true;
   document.addEventListener('pointerdown', (e) => {
     klickBis = 0;
-    // Zweiter Finger.
-    if (zug && e.pointerId !== zug.id) brichAb(true);
+    // Zweiter Finger. Oder ein neuer Tipp, während noch gezogen wird: Dann ging das Loslassen verloren.
+    if (zug && (e.pointerId !== zug.id || zug.aktiv)) brichAb(true);
   }, true);
   window.addEventListener('click', (e) => {
     if (Date.now() >= klickBis) return;
