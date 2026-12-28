@@ -10,7 +10,7 @@
   "boeuf-bourguignon": {"schmorfleisch":26,"perlzwiebeln":5,"champignons":5,"anrichten":8},
   "burger-buns-aus-brioche-teig": {"teig":13,"backen":11},
   "burrata-mit-tomaten-tomatenvinaigrette-und": {"basilikumoel":5,"tomaten":8,"roestbrot":3,"anrichten":7},
-  "butter-chicken-aus-dem-ofen": {"marinade":4,"sauce":6,"anrichten":5},
+  "butter-chicken-aus-dem-ofen": {"marinade":5,"sauce":7,"anrichten":5,"ofen":2},
   "chinesisches-knoblauchfleisch": {"knoblauchfleisch":8},
   "coq-au-vin-aus-dem": {"schmorhuhn":30,"perlzwiebeln":5,"champignons":5,"anrichten":8},
   "cr-me-br-l-e": {"creme":17,"karamell":9},
@@ -108,6 +108,7 @@
   "weizenbaguette-mit-kalter-uebernachtgare-sterne": {"teig":13,"backen":22},
   "wiener-schnitzel-mit-petersilienkartoffeln-sterne": {"kartoffeln":5,"vorbereiten":6,"anrichten":16},
   "wildschweingulasch-aus-dem-schnellkochtopf-sterne": {"gulasch":25,"garnitur":7,"anrichten":13},
-  "yogurtlu-eriste-tuerkische-joghurtnudeln-mit": {"eriste":13},
-  "zimtschnecken": {"teig":4,"fuellung":7,"backen":5}
+  "yogurtlu-eriste-tuerkische-joghurtnudeln-mit": {"eriste":14},
+  "zimtschnecken": {"teig":4,"fuellung":7,"backen":5},
+  "risotto-mit-gorgonzola-birne-und-walnuessen": {"risotto":14}
 }

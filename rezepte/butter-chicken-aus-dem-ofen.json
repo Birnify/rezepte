@@ -2,25 +2,28 @@
   "id": "butter-chicken-aus-dem-ofen",
   "titel": "Butter Chicken aus dem Ofen",
   "kurztitel": "Butter Chicken",
-  "untertitel": "indisches Hähnchen aus dem Ofen in würziger Tomaten-Sahne-Sauce",
+  "untertitel": "Indisches Hähnchen in würziger Tomaten-Sahne-Sauce",
   "kategorie": "Hauptspeise",
   "merkmale": [
     "vorbereitbar"
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 55,
-    "gesamt": 120,
-    "amTag": 90
+    "arbeit": 45
   },
   "bild": "bilder/butter-chicken-aus-dem-ofen.jpg",
-  "quelle": "https://www.chefkoch.de/rezepte/2766911428603391/Indisches-Butter-Chicken-aus-dem-Ofen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
+  "quelle": "https://www.chefkoch.de/rezepte/2766911428603391/Indisches-Butter-Chicken-aus-dem-Ofen.html",
   "notizen": [
-    "Dazu passt Reis oder Naan."
+    "Dazu passt Reis oder Naan: für zwei etwa 150 g Basmatireis oder 2–4 Naan.",
+    "Die Sauce ist kräftig scharf. Milder: Cayennepfeffer in Marinade und Sauce halbieren.",
+    "Typisch dazu: 1 EL Kasuri Methi (getrockneter Bockshornklee), zerrieben mit der Sahne einrühren.",
+    "Für eine samtige Sauce vor Butter und Sahne pürieren. Saftiger: Hähnchenschenkel ohne Knochen, dann bis 80 °C im Kern."
   ],
   "geraete": [
     "Auflaufform",
-    "Fleischthermometer"
+    "Fleischthermometer",
+    "Topf mit Deckel",
+    "Reibe"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -45,8 +48,7 @@
         {
           "menge": 500,
           "einheit": "g",
-          "name": "Hähnchenbrust",
-          "vorbereitung": "in Stücken"
+          "name": "Hähnchenbrust"
         },
         {
           "menge": 1,
@@ -68,8 +70,7 @@
         {
           "menge": 150,
           "einheit": "g",
-          "name": "Joghurt",
-          "vorbereitung": "1 kleiner Becher hat ca. 150 g"
+          "name": "Joghurt"
         },
         {
           "menge": 1,
@@ -82,10 +83,10 @@
           "name": "Garam Masala"
         },
         {
-          "menge": 1,
-          "einheit": null,
-          "name": "Ingwer, Stück",
-          "vorbereitung": "daumengroß, fein gerieben"
+          "menge": 15,
+          "einheit": "g",
+          "name": "Ingwer",
+          "vorbereitung": "geschält, fein gerieben"
         },
         {
           "menge": 1,
@@ -97,29 +98,36 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Ingwer und Knoblauch fein reiben.",
+          "text": "**15 g** Ingwer schälen und mit **1 Zehe** Knoblauch fein reiben.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Mit Joghurt, Limettensaft, Salz, Paprikapulver, Cayennepfeffer und Garam Masala zur Marinade rühren.",
+          "text": "Ingwer und Knoblauch mit **150 g** Joghurt, **1 EL** Limettensaft und **1 TL** Salz verrühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s05",
+          "text": "**1 TL** Paprikapulver, **1 TL** Cayennepfeffer und **1 EL** Garam Masala unterrühren.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Hähnchenbrust in Stücken mit der Marinade mischen.",
+          "text": "**500 g** Hähnchenbrust in **3 cm** große Stücke schneiden und mit der Marinade mischen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Fleisch nicht waschen. Danach Brett, Messer und Hände heiß reinigen."
         },
         {
           "id": "s04",
-          "text": "Mindestens **1 Stunde** im Kühlschrank durchziehen lassen.",
+          "text": "Zugedeckt mindestens **1 Stunde** im Kühlschrank durchziehen lassen.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Besser über Nacht."
+          "hinweis": "Besser über Nacht, höchstens 24 Stunden."
         }
       ]
     },
@@ -137,12 +145,12 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 30,
+      "arbeit": 20,
       "zutaten": [
         {
           "menge": 1,
           "einheit": null,
-          "name": "Zwiebel",
+          "name": "Zwiebeln",
           "vorbereitung": "fein gehackt"
         },
         {
@@ -173,10 +181,10 @@
           "name": "Cayennepfeffer"
         },
         {
-          "menge": 1,
-          "einheit": null,
-          "name": "Ingwer, Stück",
-          "vorbereitung": "daumengroß, fein gerieben"
+          "menge": 15,
+          "einheit": "g",
+          "name": "Ingwer",
+          "vorbereitung": "geschält, fein gerieben"
         },
         {
           "menge": 1,
@@ -198,19 +206,28 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Zwiebel fein hacken, Ingwer und Knoblauch reiben.",
+          "text": "Zwiebel fein hacken, **15 g** Ingwer schälen und mit **1 Zehe** Knoblauch fein reiben.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Zwiebel in **2 EL** Butter auf **Stufe 4–5** glasig anschwitzen.",
+          "text": "Zwiebel in **2 EL** Butter im Topf **5 Minuten** auf **Stufe 4** anschwitzen.",
+          "timer": 5,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Zwiebel glasig ist, aber nicht braun"
+        },
+        {
+          "id": "s07",
+          "text": "Ingwer, Knoblauch, **1 TL** Zimt und **2 TL** Cayennepfeffer zugeben und kurz rühren, bis es duftet.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nur etwa 30 Sekunden, die Gewürze verbrennen schnell."
         },
         {
           "id": "s03",
-          "text": "Tomaten, Zimt, Salz, Cayennepfeffer, Ingwer und Knoblauch zugeben.",
+          "text": "**500 g** Tomaten und **1 TL** Salz einrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -221,27 +238,77 @@
           "frei": true,
           "dabei": "ab und zu rühren",
           "waehrend": null,
-          "fertig": "die Zwiebel weich und die Sauce sämig ist"
+          "fertig": "die Zwiebel weich ist"
         },
         {
           "id": "s05",
-          "text": "Restliche **2 EL** Butter, Honig und Sahne einrühren.",
+          "text": "Restliche **2 EL** Butter, **1 EL** Honig und **150 ml** Sahne einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s06",
-          "text": "Weitere **3 Minuten** köcheln.",
+          "text": "Offen **3 Minuten** auf **Stufe 3** köcheln, dann zugedeckt vom Herd ziehen.",
           "timer": 3,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Sauce sämig ist"
+        }
+      ]
+    },
+    {
+      "id": "ofen",
+      "name": "Hähnchen aus dem Ofen",
+      "kuerzel": "Ho",
+      "farbe": "#C05500",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "braucht": [
+        "marinade"
+      ],
+      "zutaten": [],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": {
+            "name": "ofen",
+            "grad": 200,
+            "art": "Ober-/Unterhitze"
+          }
+        },
+        {
+          "id": "s02",
+          "text": "Fleisch mit der anhaftenden Marinade nebeneinander in die Auflaufform legen und **25 Minuten** garen.",
+          "timer": 25,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Mittlere Schiene. Sind 65 °C nicht erreicht, 5 Minuten länger garen.",
+          "fertig": "das dickste Stück im Kern 3 Minuten lang 65 °C hat",
+          "geraet": {
+            "name": "ofen",
+            "grad": 200,
+            "art": "Ober-/Unterhitze"
+          }
         }
       ]
     },
     {
       "id": "anrichten",
-      "name": "Ofen und Anrichten",
-      "kuerzel": "Oa",
+      "name": "Anrichten",
+      "kuerzel": "An",
       "farbe": "#111111",
       "bild": null,
       "vorab": {
@@ -252,10 +319,10 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 10,
+      "arbeit": 5,
       "braucht": [
-        "marinade",
-        "sauce"
+        "sauce",
+        "ofen"
       ],
       "zutaten": [
         {
@@ -267,32 +334,16 @@
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
-          "timer": 15,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "der Ofen die Temperatur erreicht hat",
-          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
-        },
-        {
-          "id": "s02",
-          "text": "Fleisch samt Marinade in einer Auflaufform **25 Minuten** garen.",
-          "timer": 25,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "das Fleisch im Kern 3 Minuten lang 65 °C hat",
-          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
-        },
-        {
           "id": "s03",
-          "text": "Fleisch aus der Marinade heben, in die Sauce geben und kurz umrühren.",
+          "text": "Die Sauce auf **Stufe 4** erhitzen, das Fleisch aus der Form heben und in die Sauce geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Flüssigkeit in der Form wegschütten.",
+          "fertig": "die Sauce wieder köchelt"
         },
         {
           "id": "s04",
-          "text": "**2 Minuten** in der Sauce mitköcheln lassen.",
+          "text": "**2 Minuten** auf **Stufe 3** in der Sauce mitköcheln lassen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
