@@ -389,9 +389,11 @@
         },
         {
           "id": "s02",
-          "text": "Sauce mit Salz und Pfeffer abschmecken und bis zum Anrichten bei Zimmertemperatur stehen lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Sauce mit Salz und Pfeffer abschmecken und mindestens **30 Minuten** bei Zimmertemperatur ziehen lassen.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Sie darf länger stehen, bis angerichtet wird."
         }
       ]
     },
