@@ -5,6 +5,12 @@ import { daten } from './rezepte.js';
 import { trefferRang, unbekannteWorte } from './suche.js';
 
 export const KATEGORIEN = ['Vorspeise', 'Hauptspeise', 'Dessert', 'Backen', 'Beilage', 'Soßen', 'Fonds'];
+/**
+ * Die Zeitfilter fragen „Was steht in einer halben Stunde auf dem Tisch?": Sie zählen die ganze Zeit von jetzt bis zum Servieren
+ * (`zeiten.gesamt`, also auch Kühlen, Ruhen, Einkochen) und zeigen nur, was man isst. Soßen, Fonds und Gebackenes kommen nur, wenn
+ * ihre Kategorie gewählt ist (Sören, 29.12.2026).
+ */
+export const ZEIT_KATEGORIEN = ['Vorspeise', 'Hauptspeise', 'Dessert', 'Beilage'];
 /** Mit `minuten` eine Zeit, sonst ein Merkmal, das am Rezept steht. */
 export const FILTER = [
   { id: 'bis30', name: 'bis 30 Min.', minuten: 30 },
@@ -30,22 +36,27 @@ export const ohneFilter = (auswahl) => ({ ...ALLES, suche: auswahl.suche });
 export const gefiltert = ({ kategorie, filter }) => !!kategorie || filter.length > 0;
 const eingeengt = (auswahl) => gefiltert(auswahl) || !!auswahl.suche.trim();
 
-/** Wie lange es am Tag des Essens bis zum Servieren dauert, und ob vorher schon etwas zu tun ist: { minuten, vorbereitung }. */
-export function tagesZeit(r) {
+/**
+ * Die Zeit auf der Karte: { gesamt, amTag, vorbereitung }. `gesamt`: von jetzt bis zum Servieren; `vorbereitung`: Ein Teil liegt an
+ * einem früheren Tag, dann sagt `amTag`, was am Tag des Essens bleibt.
+ */
+export function kartenZeit(r) {
   const tage = r.bausteine.map((b) => b.vorab?.tage || 0);
-  return { minuten: r.zeiten?.amTag ?? null, vorbereitung: Math.max(0, ...tage) > Math.min(...tage) };
+  return { gesamt: r.zeiten?.gesamt ?? null, amTag: r.zeiten?.amTag ?? null, vorbereitung: Math.max(0, ...tage) > Math.min(...tage) };
 }
 
-const passt = (r, f) => (f.minuten ? (r.zeiten?.amTag ?? Infinity) <= f.minuten : !!r.merkmale?.includes(f.id));
+const passt = (r, f, kategorie) => (f.minuten
+  ? (r.zeiten?.gesamt ?? Infinity) <= f.minuten && (!!kategorie || ZEIT_KATEGORIEN.includes(r.kategorie))
+  : !!r.merkmale?.includes(f.id));
 
 /** Mit Zeitfilter das Kürzeste zuerst, sonst Wortanfänge vor Treffern im Wortinneren; bei Gleichstand nach Namen. */
 export function trefferListe(auswahl) {
   const { suche, kategorie } = auswahl;
   const filter = gewaehlt(auswahl);
   const vertippt = unbekannteWorte(daten.rezepte, suche);
-  const nachZeit = zeitVon(auswahl) ? (a, b) => a.r.zeiten.amTag - b.r.zeiten.amTag : () => 0;
+  const nachZeit = zeitVon(auswahl) ? (a, b) => a.r.zeiten.gesamt - b.r.zeiten.gesamt : () => 0;
   return daten.rezepte
-    .filter((r) => (!kategorie || r.kategorie === kategorie) && filter.every((f) => passt(r, f)))
+    .filter((r) => (!kategorie || r.kategorie === kategorie) && filter.every((f) => passt(r, f, kategorie)))
     .map((r) => ({ r, rang: trefferRang(r, suche, vertippt) })).filter((x) => x.rang != null)
     .sort((a, b) => nachZeit(a, b) || a.rang - b.rang || kurz(a.r).localeCompare(kurz(b.r), 'de')).map((x) => x.r);
 }

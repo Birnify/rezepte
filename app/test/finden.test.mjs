@@ -10,8 +10,8 @@ const f = await import('../js/modell/finden.js');
 const { rezeptZeiten } = await import('../js/modell/tagesrechnung.js');
 const { warnFlaechen } = await import('../js/ui/bausteine.js');
 
-const rezept = (titel, kategorie, amTag, merkmale = [], tage = [0], zutaten = []) => ({ id: titel, titel, untertitel: '', kategorie, merkmale,
-  zeiten: { arbeit: 5, gesamt: 500, amTag }, bausteine: tage.map((n) => ({ id: `t${n}`, name: 'Teil', vorab: { tage: n }, zutaten: zutaten.map((name) => ({ name })), schritte: [] })) });
+const rezept = (titel, kategorie, amTag, merkmale = [], tage = [0], zutaten = [], gesamt = amTag) => ({ id: titel, titel, untertitel: '', kategorie, merkmale,
+  zeiten: { arbeit: 5, gesamt, amTag }, bausteine: tage.map((n) => ({ id: `t${n}`, name: 'Teil', vorab: { tage: n }, zutaten: zutaten.map((name) => ({ name })), schritte: [] })) });
 const ordner = new URL('../../rezepte/', import.meta.url);
 const echte = readdirSync(ordner).filter((d) => d.endsWith('.json')).map((d) => JSON.parse(readFileSync(new URL(d, ordner), 'utf8')));
 
@@ -35,7 +35,8 @@ test('Ohne Filter alle nach Namen; Kategorie, Merkmale und Suche schränken geme
 
 test('Zeitfilter: die Grenze gehört dazu, das Kürzeste zuerst, bei Gleichstand nach Namen; ohne Zeitangabe nicht dabei', () => {
   assert.deepEqual(treffer({ filter: ['bis30'] }), ['Kürbissuppe', 'Ananas', 'Apfelkompott']);
-  assert.deepEqual(treffer({ filter: ['bis60'] }), ['Kürbissuppe', 'Ananas', 'Apfelkompott', 'Zwiebelkuchen']);
+  assert.deepEqual(treffer({ filter: ['bis60'] }), ['Kürbissuppe', 'Ananas', 'Apfelkompott'], 'Gebackenes nur mit seiner Kategorie');
+  assert.deepEqual(treffer({ filter: ['bis60'], kategorie: 'Backen' }), ['Zwiebelkuchen']);
   assert.deepEqual(treffer({ filter: ['bis60'], suche: 'ku' }), ['Kürbissuppe'], 'nach Zeit auch in der Suche');
 });
 
@@ -63,10 +64,24 @@ test('Trefferzeile: Zahl und was eingeengt ist; nichts gefunden nennt den Grund;
   assert.deepEqual(zeile({ suche: 'Kürbis', kategorie: 'Dessert', filter: ['bis30'] }, 0), { titel: 'Nichts gefunden', text: 'für „Kürbis" in Dessert, bis 30 Min.' });
 });
 
-test('Tageszeit: „mit Vorbereitung", sobald ein Teil an einem früheren Tag liegt als der letzte', () => {
-  assert.deepEqual(f.tagesZeit(kunst[1]), { minuten: 30, vorbereitung: true });
-  assert.deepEqual(f.tagesZeit(kunst[0]), { minuten: 60, vorbereitung: false });
-  assert.deepEqual(f.tagesZeit(rezept('Beides gestern', 'Dessert', 20, [], [1, 1])), { minuten: 20, vorbereitung: false });
+test('Zeit auf der Karte: Vorbereitung, sobald ein Teil an einem früheren Tag liegt als der letzte', () => {
+  assert.deepEqual(f.kartenZeit(kunst[1]), { gesamt: 30, amTag: 30, vorbereitung: true });
+  assert.deepEqual(f.kartenZeit(kunst[0]), { gesamt: 60, amTag: 60, vorbereitung: false });
+  assert.deepEqual(f.kartenZeit(rezept('Beides gestern', 'Dessert', 20, [], [1, 1], [], 900)), { gesamt: 900, amTag: 20, vorbereitung: false });
+});
+
+test('Zeitfilter: zählt die Gesamtzeit und zeigt nur, was man isst; eine gewählte Kategorie gilt', () => {
+  const alt = daten.rezepte;
+  daten.rezepte = [
+    rezept('Schnitzel', 'Hauptspeise', 25), rezept('Reis', 'Beilage', 20), rezept('Salat', 'Vorspeise', 10), rezept('Waffeln', 'Dessert', 30),
+    rezept('Vinaigrette', 'Soßen', 10), rezept('Brühe', 'Fonds', 15), rezept('Fladen', 'Backen', 25),
+    rezept('Mousse', 'Dessert', 5, [], [1, 0], [], 300), rezept('Schmorbraten', 'Hauptspeise', 20, [], [0], [], 240)
+  ];
+  const namen = (auswahl) => f.trefferListe({ ...f.ALLES, ...auswahl }).map((r) => r.titel);
+  assert.deepEqual(namen({ filter: ['bis30'] }), ['Salat', 'Reis', 'Schnitzel', 'Waffeln'], 'ohne Soße, Fond, Gebackenes; nichts mit langer Gesamtzeit');
+  assert.deepEqual(namen({ filter: ['bis30'], kategorie: 'Soßen' }), ['Vinaigrette']);
+  assert.deepEqual(namen({ filter: ['bis30'], kategorie: 'Dessert' }), ['Waffeln']);
+  daten.rezepte = alt;
 });
 
 test('Die Sammlung: Suche nach 9.1, Filter treffen, Kategorien bekannt', () => {
@@ -79,7 +94,7 @@ test('Die Sammlung: Suche nach 9.1, Filter treffen, Kategorien bekannt', () => {
   assert.ok(ids({ suche: 'schnell' }).includes('schnelles-haehnchenfrikassee'));
   assert.ok(!ids({ suche: 'schnell' }).includes('boeuf-bourguignon'), 'nicht der Schnellkochtopf');
   assert.deepEqual(ids({ suche: 'vegetarisch' }).length, ids({ filter: ['vegetarisch'] }).length);
-  const kurze = f.trefferListe({ ...f.ALLES, filter: ['bis30'] }).map((r) => r.zeiten.amTag);
+  const kurze = f.trefferListe({ ...f.ALLES, filter: ['bis30'] }).map((r) => r.zeiten.gesamt);
   assert.ok(kurze.length > 5 && kurze.every((m, i) => m <= 30 && (!i || kurze[i - 1] <= m)));
   assert.ok(echte.every((r) => f.KATEGORIEN.includes(r.kategorie)));
 });

@@ -2,7 +2,7 @@
 import { esc, dauer, tagKurz, kurz, grossAnfang, kleinesFoto } from '../helfer.js';
 import { adresse } from '../adressen.js';
 import { karussellWahl } from '../modell/rezepte.js';
-import { KATEGORIEN, FILTER, ALLES, schalteKategorie, schalteFilter, ohneFilter, gefiltert, tagesZeit, trefferListe, trefferZeile } from '../modell/finden.js';
+import { KATEGORIEN, FILTER, ALLES, schalteKategorie, schalteFilter, ohneFilter, gefiltert, kartenZeit, trefferListe, trefferZeile } from '../modell/finden.js';
 import { termin } from '../modell/plan.js';
 import { heuteDran } from '../modell/kochen.js';
 import { lupe, kreuz } from '../ui/icons.js';
@@ -69,10 +69,10 @@ function karussell(liste) {
     dias.map((r, i) => dia(r, i, r === gross ? t.datum : null)).join('')}</div>`;
 }
 
-/** „45 Min." oder „45 Min. · mit Vorbereitung", umbrochen wird hinter dem Punkt. */
+/** „45 Min." oder „18 Std. · am Tag 10 Min.", umbrochen wird hinter dem Punkt. */
 function zeitText(r) {
-  const { minuten, vorbereitung } = tagesZeit(r);
-  return vorbereitung ? `<span class="ganz">${dauer(minuten)} ·</span> <span class="ganz">mit Vorbereitung</span>` : dauer(minuten);
+  const { gesamt, amTag, vorbereitung } = kartenZeit(r);
+  return vorbereitung && amTag != null && amTag < gesamt ? `<span class="ganz">${dauer(gesamt)} ·</span> <span class="ganz">am Tag ${dauer(amTag)}</span>` : dauer(gesamt);
 }
 
 /** „mit Petersilienkartoffeln" wird „Petersilienkartoffeln"; vor einem gebeugten Wort („mit cremigem …") bleibt das „Mit". */

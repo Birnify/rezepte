@@ -507,7 +507,7 @@ Bring: Frage 6. Picnic: Der Knopf bleibt „An Picnic"; danach die Meldung „Li
 ### 9.2 Schnell etwas für heute Abend (S42)
 
 - **Eine** rollbare Kapselreihe unter dem Suchfeld: die vorhandenen Kategorien, ein Trennstrich, dann höchstens vier Filter („bis 30 Min.", „bis 60 Min.", „vegetarisch", „vorbereitbar"). Eine Auswahlform für alle: gewählt ist dunkel gefüllt wie heute; `aria-pressed`, die Reihe ist eine benannte Gruppe.
-- Die Zeit ist die Dauer am Tag bis zum Servieren (6.2). Die Listenzeile zeigt sie: „45 Min." oder „45 Min. · mit Vorbereitung".
+- Die Zeit ist die Gesamtzeit von jetzt bis zum Servieren (Sören, 29.12.2026; vorher die Dauer am Tag). Die Listenzeile zeigt sie: „45 Min." oder, mit Vorbereitung an einem früheren Tag, „18 Std. · am Tag 10 Min.". Zeitfilter zeigen nur Vorspeise, Hauptspeise, Dessert und Beilage, solange keine andere Kategorie gewählt ist.
 - Mit Zeitfilter ist die Liste nach Dauer sortiert, sonst alphabetisch.
 - „vegetarisch" wird im Durchgang als Merkmal gesetzt; es bleibt bei höchstens drei Merkmalen je Rezept.
 
