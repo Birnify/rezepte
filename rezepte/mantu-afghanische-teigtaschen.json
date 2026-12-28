@@ -7,18 +7,22 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 78,
-    "gesamt": 120,
-    "amTag": 120
+    "arbeit": 94
   },
   "bild": "bilder/mantu-afghanische-teigtaschen.jpg",
   "quelle": "",
   "notizen": [
-    "Statt selbst gemachtem Teig können fertige Wan-Tan-Blätter verwendet werden."
+    "Gedämpfte Teigtaschen mit roher, kräftig gewürzter Hackfüllung, serviert auf Knoblauchjoghurt mit Tomatensauce.",
+    "Statt selbst gemachtem Teig gehen fertige Wan-Tan-Blätter (ca. 36 Stück); sie sind dünner, die Dämpfzeit ist dann 12–15 Minuten.",
+    "Die Tomatensauce ist knapp bemessen: Wer mehr mag, verdoppelt ihre Zutaten.",
+    "Typisch obenauf: Chiliflocken und etwas getrocknete Minze."
   ],
   "geraete": [
     "Nudelmaschine",
-    "Dämpfeinsatz"
+    "Dämpfeinsatz",
+    "Topf mit Deckel",
+    "Topf, klein",
+    "Küchentuch"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -47,7 +51,7 @@
           "vorrat": true
         },
         {
-          "menge": 1,
+          "menge": 0.5,
           "einheit": "TL",
           "name": "Salz",
           "vorrat": true
@@ -56,35 +60,35 @@
           "menge": 1,
           "einheit": "EL",
           "name": "Öl, neutral",
-          "vorrat": true,
-          "vorbereitung": "Pflanzenöl"
+          "vorrat": true
         },
         {
-          "menge": 150,
+          "menge": 90,
           "einheit": "ml",
           "name": "Wasser",
           "vorrat": true,
-          "vorbereitung": "nach und nach, evtl. nicht alles"
+          "vorbereitung": "lauwarm"
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Mehl, Salz und Öl mischen und das Wasser nach und nach zugeben.",
+          "text": "**180 g** Mehl, **0,5 TL** Salz und **1 EL** Öl mischen, **90 ml** Wasser nach und nach zugeben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Evtl. wird nicht alles gebraucht."
+          "hinweis": "Bleibt der Teig krümelig, teelöffelweise mehr Wasser zugeben."
         },
         {
           "id": "s02",
-          "text": "**6–7 Minuten** von Hand oder mit der Küchenmaschine elastisch und fest kneten.",
+          "text": "**6–7 Minuten** von Hand oder mit der Küchenmaschine kneten.",
           "timer": 6,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "der Teig glatt und fest ist und nicht klebt"
         },
         {
           "id": "s03",
-          "text": "Abgedeckt mindestens **30 Minuten** ruhen lassen, bis Sauce und Füllung fertig sind.",
+          "text": "Luftdicht abgedeckt mindestens **30 Minuten** ruhen lassen.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
@@ -106,14 +110,16 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 8,
+      "arbeit": 12,
+      "geraete": [
+        "Topf, klein"
+      ],
       "zutaten": [
         {
           "menge": 1.5,
           "einheit": "TL",
           "name": "Öl, neutral",
-          "vorrat": true,
-          "vorbereitung": "Pflanzenöl"
+          "vorrat": true
         },
         {
           "menge": 20,
@@ -153,47 +159,49 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Zwiebel fein würfeln.",
+          "text": "**20 g** Zwiebel fein würfeln.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Das Öl in einem kleinen Topf auf **Stufe 5** erhitzen.",
+          "text": "**1,5 TL** Öl in einem kleinen Topf auf **Stufe 5** erhitzen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Die Zwiebelwürfel **2 Minuten** anbraten.",
+          "text": "Die Zwiebelwürfel **2 Minuten** darin anbraten.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Zwiebel glasig ist"
         },
         {
           "id": "s04",
-          "text": "Passierte Tomaten, Knoblauchpulver und Pfeffer einrühren.",
+          "text": "**115 g** passierte Tomaten, **0,5 TL** Knoblauchpulver und **0,5 TL** Pfeffer einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s05",
-          "text": "**5 Minuten** auf **Stufe 3** köcheln lassen.",
+          "text": "**5 Minuten** auf **Stufe 3** köcheln lassen, den Deckel halb auflegen.",
           "timer": 5,
-          "frei": true,
+          "frei": false,
           "waehrend": null,
           "fertig": "die Sauce leicht eingedickt ist"
         },
         {
           "id": "s06",
-          "text": "Essig unterrühren und weitere **2 Minuten** kochen.",
+          "text": "**1,5 TL** Weißweinessig unterrühren und weitere **2 Minuten** auf **Stufe 3** köcheln.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Sauce sämig ist"
         },
         {
           "id": "s07",
-          "text": "Mit Salz abschmecken und beiseitestellen.",
+          "text": "Mit Salz abschmecken und zugedeckt beiseitestellen.",
           "timer": null,
           "waehrend": null
         }
@@ -213,13 +221,13 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 10,
+      "arbeit": 12,
       "zutaten": [
         {
           "menge": 225,
           "einheit": "g",
           "name": "Hackfleisch",
-          "vorbereitung": "Lamm oder Rind, roh"
+          "vorbereitung": "Rind oder Lamm"
         },
         {
           "menge": 150,
@@ -260,22 +268,24 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Zwiebeln sehr fein würfeln, die Chili fein hacken.",
+          "text": "**150 g** Zwiebeln sehr fein würfeln, **0,5** Chili fein hacken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Hackfleisch mit Zwiebeln, Chili, Salz und Gewürzen in eine Schüssel geben.",
+          "text": "**225 g** Hackfleisch mit Zwiebeln, Chili, Salz, Koriander, Kreuzkümmel und Pfeffer in eine Schüssel geben.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Mehrere Minuten sehr gründlich kneten, bis alles gleichmäßig verbunden ist.",
-          "timer": null,
+          "text": "**3 Minuten** sehr gründlich mit der Hand kneten.",
+          "timer": 3,
+          "frei": false,
           "waehrend": null,
-          "hinweis": "Rohes Hackfleisch: bis zum Füllen abgedeckt kalt stellen."
+          "hinweis": "Rohes Hackfleisch: abgedeckt kalt stellen, danach Hände und Brett waschen.",
+          "fertig": "die Masse bindet und leicht klebt"
         }
       ]
     },
@@ -304,11 +314,11 @@
           "menge": 1,
           "einheit": "Zehe",
           "name": "Knoblauch",
-          "vorbereitung": "gehackt"
+          "vorbereitung": "fein gerieben"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "Prise",
           "name": "Salz",
           "vorrat": true
         },
@@ -321,9 +331,10 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**250 g** Naturjoghurt mit **1 Zehe** gehacktem Knoblauch, **1 Prise** Salz und **1 TL** getrockneter Minze verrühren.",
+          "text": "**250 g** Naturjoghurt mit **1 Zehe** fein geriebenem Knoblauch, **1 Prise** Salz und **1 TL** getrockneter Minze verrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Abgedeckt kalt stellen, so zieht die Sauce durch."
         }
       ]
     },
@@ -341,61 +352,79 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 45,
+      "arbeit": 55,
       "braucht": ["teig", "tomatensauce", "fuellung", "joghurtsauce"],
       "geraete": [
         "Nudelmaschine",
-        "Dämpfeinsatz"
+        "Dämpfeinsatz",
+        "Topf mit Deckel",
+        "Küchentuch"
       ],
       "zutaten": [
         {
           "menge": null,
           "einheit": null,
           "name": "Koriander"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Öl, neutral",
+          "vorrat": true
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Den Teig in **{2} Portionen** teilen.",
+          "text": "Den Teig in **{4} Stücke** teilen und die Stücke, die warten, wieder abdecken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Jede Portion mit der Nudelmaschine zu einer großen, sehr dünnen Platte ausrollen.",
+          "text": "Ein Stück flach drücken, leicht bemehlen und mit der Nudelmaschine Stufe für Stufe bis zur vorletzten Stufe ausrollen.",
           "timer": null,
           "waehrend": null,
-          "fertig": "der Teig beinahe durchsichtig ist"
+          "hinweis": "Anfangs falten und quer durchlassen, bis die Platte die volle Walzenbreite hat.",
+          "fertig": "die Finger durch den Teig schimmern"
         },
         {
           "id": "s03",
-          "text": "Die Platten in gleichmäßige Quadrate schneiden.",
+          "text": "Die Platte längs halbieren und in Quadrate mit **7 cm** Kantenlänge schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nur eine Platte schneiden und füllen, sonst trocknet sie aus. Abschnitte sammeln."
         },
         {
           "id": "s04",
-          "text": "Je einen Löffel Füllung mittig auf ein Quadrat setzen.",
+          "text": "Je **1 TL** Füllung, leicht gehäuft, mittig auf jedes Quadrat setzen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s05",
-          "text": "Gegenüberliegende Ecken über der Füllung zusammenführen.",
+          "text": "Gegenüberliegende Ecken über der Füllung zusammendrücken, dann das andere Eckenpaar dazunehmen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s06",
-          "text": "Die Kanten fest zusammendrücken, sodass kleine, geschlossene Päckchen entstehen.",
+          "text": "Die offenen Kanten fest zusammendrücken, sodass ein geschlossenes Päckchen entsteht.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Klebt der Teig nicht, die Ränder mit Wasser betupfen."
+        },
+        {
+          "id": "s14",
+          "text": "Fertige Mantu auf ein bemehltes Brett setzen und feucht abdecken, übrige Teigstücke und zuletzt die verkneteten Abschnitte ebenso verarbeiten.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Ergibt ca. {36} Mantu. Dauert das Falten lange, die fertigen kühl stellen."
         },
         {
           "id": "s08",
-          "text": "Wasser im Topf auf **Stufe 9** aufkochen.",
-          "timer": 10,
+          "text": "Wasser bis knapp unter den Einsatz, höchstens **3 cm** hoch, in den Topf füllen und zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 5,
           "frei": true,
           "waehrend": null,
           "hinweis": "Das Wasser darf den Dämpfeinsatz nicht berühren.",
@@ -403,25 +432,42 @@
         },
         {
           "id": "s07",
-          "text": "Einen Dämpfeinsatz leicht einfetten und die Teigtaschen hineinsetzen.",
+          "text": "Den Dämpfeinsatz mit **0,5 TL** Öl einfetten und die Hälfte der Mantu mit etwas Abstand hineinsetzen.",
           "timer": null,
           "waehrend": "anrichten/s08",
-          "hinweis": "Mit Abstand, sonst kleben sie zusammen."
+          "hinweis": "Mit Abstand. Passt die Hälfte nicht hinein, öfter dämpfen. Die übrigen bleiben abgedeckt."
         },
         {
-          "id": "s09",
-          "text": "**30–35 Minuten** zugedeckt auf **Stufe 5** über Dampf garen.",
-          "timer": 30,
+          "id": "s15",
+          "text": "Die erste Ladung zugedeckt **20–25 Minuten** auf **Stufe 6** über Dampf garen.",
+          "timer": 20,
           "frei": true,
           "waehrend": null,
           "hinweis": "Verdampft zu viel Wasser, heißes nachgießen.",
-          "fertig": "der Teig weich und die Füllung nicht mehr rosa ist"
+          "fertig": "eine aufgeschnittene Mantu innen nicht mehr rosa ist und klarer Saft austritt (70 °C)"
+        },
+        {
+          "id": "s16",
+          "text": "Die erste Ladung nebeneinander auf einen Teller mit **0,5 TL** Öl legen und abdecken, die übrigen Mantu in den Einsatz setzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s09",
+          "text": "Die restliche Ladung zugedeckt **20–25 Minuten** auf **Stufe 6** über Dampf garen.",
+          "timer": 20,
+          "frei": true,
+          "dabei": "am Ende erste Ladung obenauf",
+          "waehrend": null,
+          "hinweis": "3 Min. vor Ende die erste Ladung obenauf legen und mit erhitzen.",
+          "fertig": "eine aufgeschnittene Mantu innen nicht mehr rosa ist und klarer Saft austritt (70 °C)"
         },
         {
           "id": "s10",
-          "text": "Die Tomatensauce kurz vor dem Servieren auf **Stufe 3** wieder erwärmen.",
+          "text": "Die Tomatensauce zugedeckt auf **Stufe 2** erwärmen, die Joghurtsauce aus dem Kühlschrank nehmen.",
           "timer": null,
-          "waehrend": "anrichten/s09"
+          "waehrend": "anrichten/s09",
+          "fertig": "die Tomatensauce heiß ist"
         },
         {
           "id": "s11",
