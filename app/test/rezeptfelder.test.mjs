@@ -235,3 +235,21 @@ test('Kreis ohne Foto: das Kürzel, sonst der Anfangsbuchstabe; Schwarz auf Gelb
   assert.match(punkt({ name: 'Jus', kuerzel: 'Ju', bild: 'x.jpg' }), /data-buchstabe="Ju"/);
   assert.deepEqual(['#A87900', '#1F4E9C', '#C05500', '#177E7E', '#6B4FA3', '#6E7480', '#111111'].map((f) => schriftAuf(f) === '#111111'), [true, false, false, false, false, false, false]);
 });
+
+test('Portionsregler an krummer Grundmenge: jeder Tipp ändert die Anzeige, „1" rechnet mit 1', async () => {
+  const { naechstePortionen } = await import('../js/modell/rezepte.js');
+  const fond = { id: 'x', kategorie: 'Basics', portionen: 2.2, portionenBis: 2.2, bausteine: [] };
+  assert.equal(naechstePortionen(fond, -1, 2.2), 1);
+  assert.equal(naechstePortionen(fond, -1, 1), 1);
+  assert.equal(naechstePortionen(fond, 1, 1), 2.2);
+  assert.equal(naechstePortionen(fond, 1, 2.2), 2.2);
+  const kalb = { ...fond, portionen: 1.9, portionenBis: 1.9 };
+  assert.equal(naechstePortionen(kalb, -1, 1.9), 1);
+  assert.equal(naechstePortionen(kalb, 1, 1), 1.9);
+  const frei = { ...fond, portionen: 4, portionenBis: undefined };
+  assert.equal(naechstePortionen(frei, 1, 4), 5);
+  assert.equal(naechstePortionen(frei, -1, 4), 3);
+  assert.equal(naechstePortionen(frei, 1, 48), 48);
+  assert.equal(naechstePortionen({ ...frei, portionenBis: 6 }, 1, 6), 6);
+  assert.equal(naechstePortionen({ ...frei, portionenBis: 6 }, 1, 5), 6);
+});

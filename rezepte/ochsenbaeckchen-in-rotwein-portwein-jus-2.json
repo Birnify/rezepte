@@ -193,6 +193,7 @@
           "text": "**24 Stunden** kalt stellen und einmal wenden.",
           "timer": 1440,
           "frei": true,
+          "dabei": "einmal wenden",
           "waehrend": null,
           "fertig": "das Fleisch außen tief weinrot gefärbt ist"
         }

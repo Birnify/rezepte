@@ -189,6 +189,7 @@
           "text": "**50 Minuten** auf **Stufe 5** auf Ring 2 halten.",
           "timer": 50,
           "frei": true,
+          "dabei": "Druck auf Ring 2 halten",
           "waehrend": null,
           "hinweis": "Achtung: Druck"
         },
@@ -449,6 +450,7 @@
           "text": "Mindestens **4 Stunden**, besser über Nacht, ziehen lassen und einmal wenden.",
           "timer": 240,
           "frei": true,
+          "dabei": "einmal wenden",
           "waehrend": null,
           "hinweis": "Eier höchstens 12 Stunden, sonst werden sie salzig und fest."
         }

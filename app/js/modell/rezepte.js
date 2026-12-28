@@ -1,5 +1,5 @@
 // Rezeptdaten und das, was je Rezept auf diesem Gerät eingestellt oder abgehakt ist.
-import { anzahl } from '../helfer.js';
+import { anzahl, portionenZahl } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { istGebunden } from './kochteil.js';
 
@@ -62,7 +62,16 @@ export function ansatzHinweis(r, zahl = portionen(r)) {
 
 /** Nächste Portionszahl nach `n`; richtung ist -1 oder 1. */
 export function naechstePortionen(r, richtung, n = portionen(r)) {
-  if (r.kategorie !== 'Backen') return begrenzt(r, Math.min(48, Math.max(1, n + richtung)));
+  if (r.kategorie !== 'Backen') {
+    // Gestellt wird in ganzen Portionen. Von einer krummen Zahl (Fond: 2,2) geht es zur nächsten ganzen, deren Anzeige sich ändert,
+    // nach oben höchstens bis zur Grenze: Jeder Tipp ändert, was dasteht, und „1 Portion" rechnet mit 1.
+    let k = richtung < 0 ? Math.ceil(n) - 1 : Math.floor(n) + 1;
+    while (richtung < 0 && k > 1 && portionenZahl(k) === portionenZahl(n)) k -= 1;
+    if (k < 1 || k > 48) return n;
+    const bis = r.portionenBis ?? Infinity;
+    const x = k > bis || portionenZahl(bis) === portionenZahl(k) ? bis : k;
+    return portionenZahl(x) === portionenZahl(n) ? n : x;
+  }
   const stufen = backstufen(r).filter((x) => begrenzt(r, x) === x);
   return stufen[Math.min(stufen.length - 1, Math.max(0, stufen.indexOf(n) + richtung))];
 }

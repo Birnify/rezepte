@@ -431,5 +431,7 @@ export function tagesWahl(r, b, jetzt = Date.now()) {
       minuten: arbeitDer(alle.filter((p) => p !== da && zuTun(p) && p.tag === iso))
     };
   });
-  return { tage, zuFrueh: zuFrueh(t, b), vorbei };
+  // Käme der Teil an jedem Tag zu spät, bleibt keiner gesperrt: Die Warnung im Plan sagt, um wie viel es später wird.
+  const alleZuSpaet = tage.length > 0 && tage.every((x) => x.zuSpaet);
+  return { tage: alleZuSpaet ? tage.map((x) => ({ ...x, zuSpaet: false })) : tage, zuFrueh: zuFrueh(t, b), vorbei };
 }

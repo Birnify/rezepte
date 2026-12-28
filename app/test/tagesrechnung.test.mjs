@@ -377,7 +377,7 @@ test('„… machen am": Tage, an denen der Teil nicht mehr rechtzeitig fertig w
   assert.deepEqual(t.tagesWahl(r, teller, uhr(8)).tage.map((x) => x.zuSpaet), [false]);
   plan.setzeTermin(['kuehl'], am(1), '19:00');
   assert.deepEqual(t.tagesWahl(r, creme, uhr(8)).tage.map((x) => x.zuSpaet), [false, true]);
-  assert.deepEqual(t.tagesWahl(r, creme, uhr(21)).tage.map((x) => x.zuSpaet), [true, true], 'um 21 Uhr wird es auch heute zu spät');
+  assert.deepEqual(t.tagesWahl(r, creme, uhr(21)).tage.map((x) => x.zuSpaet), [false, false], 'wäre jeder Tag zu spät, bleibt keiner gesperrt: Die Warnung im Plan sagt es');
 });
 
 test('„… machen am": am Esstag steht der Beginn mit dem verlegten Teil; vor dem Teil, der ihn braucht, geht es nicht', () => {
