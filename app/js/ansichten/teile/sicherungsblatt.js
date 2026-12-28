@@ -69,7 +69,7 @@ function startSeite({ dauerhaft, neue, heraus, ohne }) {
   return seite(NAME, `<h2>${NAME}</h2>`, `${safari}
     <h3 class="abschnittsname">Übertragen</h3>
     ${sendeKarte({ heraus, ohne })}
-    <div class="karte">${uebernehmenZeile('dort „Kopieren“, dann hier tippen')}</div>
+    <div class="karte">${uebernehmenZeile('Link oder QR-Code vom anderen Gerät')}</div>
     <p class="neben">Kein Abgleich: Nach der Übergabe laufen beide Geräte getrennt weiter. Notizen und Sterne gehen nicht mit.</p>
     <h3 class="abschnittsname">Sicherung</h3>
     <div class="karte">

@@ -5,7 +5,7 @@ import { ausschnitt, KEINE_KAMERA, KEIN_LESER } from '../modell/scannen.js';
 
 /** Relativ zur Seite: So liefert der Service Worker die Datei aus dem Speicher der Fassung. */
 const LESER = 'js/fremd/jsQR.js';
-/** Millisekunden zwischen zwei Leseversuchen: gut sechsmal je Sekunde, nicht jedes Bild der Kamera. */
+/** Millisekunden Pause nach einem Leseversuch: höchstens gut sechsmal je Sekunde, und langsame Geräte bekommen Luft für Tipps. */
 const TAKT = 160;
 
 const fehler = (name) => Object.assign(new Error(name), { name });
@@ -54,7 +54,7 @@ export function beendeScanner() {
   if (!alt) return;
   scanner = null;
   alt.aus = true;
-  clearInterval(alt.takt);
+  clearTimeout(alt.takt);
   beendeStrom(alt.strom);
   alt.video.srcObject = null;
   alt.video.remove();
@@ -96,6 +96,7 @@ export function starteScanner({ beiCode, beiFehler, beiEnde }) {
   // iOS zeigt das Bild nur so in der Seite statt im Vollbild und spielt es ohne Tipp ab.
   for (const merkmal of ['playsinline', 'muted', 'autoplay']) video.setAttribute(merkmal, '');
   Object.assign(video, { muted: true, playsInline: true, autoplay: true });
+  video.setAttribute('aria-label', 'Kamerabild');
   const dieser = { video, strom: null, takt: 0, lauf: 0, aus: false, beiEnde };
   scanner = dieser;
   const scheitere = (grund) => {
@@ -114,7 +115,12 @@ export function starteScanner({ beiCode, beiFehler, beiEnde }) {
     if (dieser.aus) return;
     video.srcObject = strom;
     video.play?.()?.catch(() => {});
-    dieser.takt = setInterval(() => liesBild(dieser, lies, beiCode), TAKT);
+    const runde = () => {
+      if (dieser.aus) return;
+      liesBild(dieser, lies, beiCode);
+      if (!dieser.aus) dieser.takt = setTimeout(runde, TAKT);
+    };
+    dieser.takt = setTimeout(runde, TAKT);
   }).catch(scheitere);
   return video;
 }
