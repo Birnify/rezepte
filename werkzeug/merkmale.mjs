@@ -1,9 +1,8 @@
 // Merkmale der Rezepte: Die Übersicht filtert danach, also müssen sie stimmen.
 //
-// „vegetarisch": nichts vom getöteten Tier unter den Zutaten, auch nicht im Fond, im Fett oder in der Würze. Milch, Ei und Honig sind
-// erlaubt. Käse zählt nur dann nicht als vegetarisch, wenn es ihn unter seinem Namen nur mit tierischem Lab gibt (Parmesan, Grana Padano,
-// Pecorino, Appenzeller); wo es auch mikrobielles gibt (Mozzarella, Feta, Bergkäse), entscheidet der Einkauf. Nicht betrachtet wird, womit
-// Wein und Saft geklärt sind. Vorschläge in den Notizen („dazu Speck") zählen nicht.
+// „vegetarisch": nichts vom getöteten Tier unter den Zutaten, auch nicht im Fond, im Fett oder in der Würze. Milch, Ei, Honig und
+// jeder Käse sind erlaubt, auch Käse mit tierischem Lab (Sören, 28.12.2026). Nicht betrachtet wird, womit Wein und Saft geklärt sind.
+// Vorschläge in den Notizen („dazu Speck") zählen nicht.
 
 export const MERKMALE = ['vorbereitbar', 'einfrierbar', 'vegetarisch', 'vegan'];
 const HOECHSTENS = 3;
@@ -20,9 +19,7 @@ const TIER = new RegExp([
   'austern', 'shrimp', 'scampi', 'oktopus', 'calamar', 'kaviar', 'matjes', 'hering', 'makrele', 'zander', 'dorade', 'saibling', 'thunfisch', 'krebs',
   'lardo', 'coppa', 'mortadella', 'leberkäse', 'leberwurst',
   // Was daraus gekocht ist
-  '(?<!gemüse|pilz)(brühe|fond)(?!ant)', 'demi-glace', 'knochen', '(?<!butter|pflanzen)schmalz', 'gelatine',
-  // Käse nur mit tierischem Lab
-  'parmesan', 'parmigiano', 'grana padano', 'pecorino', 'appenzeller', 'emmentaler, allgäuer', 'allgäuer emmentaler', 'bergkäse', 'gruyère', 'comté'
+  '(?<!gemüse|pilz)(brühe|fond)(?!ant)', 'demi-glace', 'knochen', '(?<!butter|pflanzen)schmalz', 'gelatine'
 ].join('|'), 'iu');
 const ERSATZ = /vegan|vegetarisch|pflanzlich/i;
 

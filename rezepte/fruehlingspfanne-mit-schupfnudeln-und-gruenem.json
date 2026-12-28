@@ -4,7 +4,7 @@
   "kurztitel": "Frühlingspfanne",
   "untertitel": "mit Schupfnudeln und grünem Spargel",
   "kategorie": "Hauptspeise",
-  "merkmale": [],
+  "merkmale": ["vegetarisch"],
   "portionen": 2,
   "zeiten": {
     "arbeit": 35,

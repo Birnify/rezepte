@@ -93,13 +93,13 @@ test('Suche: Ein Merkmal zählt nur als ganzes Wort; nur Satzzeichen finden nich
   assert.equal(trefferRang(r, '  '), 0);
 });
 
-test('Merkmal „vegetarisch": Fleisch, Fisch, Fond, Gelatine, Schmalz, Worcestersauce und Parmesan nicht; pflanzlicher Ersatz schon', () => {
+test('Merkmal „vegetarisch": Fleisch, Fisch, Fond, Gelatine, Schmalz, Worcestersauce nicht; Käse und pflanzlicher Ersatz schon', () => {
   const tier = (...namen) => vomTier(rezept('x', 'Beilage', 5, [], [0], namen));
   const nein = ['Speck, Südtiroler', 'Hühnerfond, hell', 'Kalbsfond', 'Brühe', 'Fleischbrühe', 'Blattgelatine', 'Gänseschmalz', 'Worcestershiresauce', 'Fischsauce',
-    'Parmesan', 'Parmigiano Reggiano', 'Pecorino Romano DOP', 'Demi-Glace', 'Entenbrust, Barbarie', 'Mettenden', 'Brühefett, abgeschöpft', 'Garnelen, roh, mit Kopf', 'Kalbsoberschale', 'Bergkäse', 'Emmentaler, Allgäuer', 'Austernsauce', 'Matjes'];
+    'Demi-Glace', 'Entenbrust, Barbarie', 'Mettenden', 'Brühefett, abgeschöpft', 'Garnelen, roh, mit Kopf', 'Kalbsoberschale', 'Austernsauce', 'Matjes'];
   assert.deepEqual(tier(...nein), nein);
   assert.deepEqual(tier('Gemüsebrühe', 'Gemüsefond', 'Gemüsebrühepulver', 'Fischsauce, vegan', 'Butterschmalz', 'Weißbrot ohne Rinde', 'Tomatenfruchtfleisch', 'Fleischtomaten',
-    'Mozzarella', 'Emmentaler', 'Vollei', 'Honig', 'Pflanzenöl', 'Polenta', 'Fondant'), []);
+    'Mozzarella', 'Emmentaler', 'Parmesan', 'Parmigiano Reggiano', 'Pecorino Romano DOP', 'Bergkäse', 'Emmentaler, Allgäuer', 'Vollei', 'Honig', 'Pflanzenöl', 'Polenta', 'Fondant'), []);
 });
 
 test('Merkmale prüfen: höchstens drei, bekannte, „vorbereitbar" passend zu den Teilen, „vegetarisch" passend zu den Zutaten', () => {

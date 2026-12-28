@@ -18,7 +18,7 @@
   "notizen": [
     "Ergibt ca. 150 ml.",
     "Ohne Mehl, gebunden durch reduzierte Demi-Glace, Sahne und kalte Butter. Schwarzer Pfeffer: Schärfe, grüner: Frische.",
-    "Basis: Demi-Glace (2 Würfel à 50 ml, Rezept Demi-Glace) oder 300 ml dunklen Kalbsfond einkochen. Demi-Glace wird dichter.",
+    "Basis: Demi-Glace (2 Würfel à 60 ml, Rezept Demi-Glace) oder 300 ml dunklen Kalbsfond einkochen. Demi-Glace wird dichter.",
     "Mit Steak rückwärts gegart: Basis kochen, während die Steaks garen. Fertigstellen (4–5 Min.) passt in die Ruhezeit (5–6 Min.).",
     "Ohne Steakpfanne: alles in der Sauteuse. Nach dem Pfeffer vom Feld ziehen, 40 ml Cognac 1 Min. auf Stufe 7 fast ganz einkochen.",
     "Ohne Steakpfanne weiter: Demi-Glace oder Fond und Sahne 4–5 Min. auf Stufe 5 einkochen, grünen Pfeffer und Lake dazu.",
@@ -70,10 +70,10 @@
           "name": "Pfefferkörner, schwarz"
         },
         {
-          "menge": 100,
+          "menge": 120,
           "einheit": "ml",
           "name": "Demi-Glace",
-          "vorbereitung": "Würfel à 50 ml; alternativ Fond"
+          "vorbereitung": "Würfel à 60 ml; alternativ Fond"
         },
         {
           "menge": 300,
