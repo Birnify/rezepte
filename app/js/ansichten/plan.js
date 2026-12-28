@@ -6,9 +6,9 @@ import { rezept, portionen } from '../modell/rezepte.js';
 import { hakeTeilAb } from './teile/teilstand.js';
 import { planTeil } from './teile/planteil.js';
 import { arbeitText, fertigText, anfangFlaeche } from './teile/zeitangabe.js';
-import { posten, postenAmTag, nachGericht, tagOderHeute, tagArt, planGliederung, fortschritt, istUeberfaellig } from '../modell/tagesplan.js';
+import { posten, postenAmTag, nachGericht, tagOderHeute, tagArt, tagArtText, planGliederung, fortschritt, istUeberfaellig } from '../modell/tagesplan.js';
 import { tagesRechnung, esstage, servierZeit } from '../modell/tagesrechnung.js';
-import { foto, pfeil, tagKnopf, warnFlaechen, LEERER_PLAN } from '../ui/bausteine.js';
+import { foto, pfeil, tagKnopf, tagZeichen, warnFlaechen, LEERER_PLAN } from '../ui/bausteine.js';
 import { breit } from '../ui/lage.js';
 import { zeilenSymbol } from '../ui/icons.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
@@ -26,8 +26,8 @@ function wochenLeiste(alle, datiert) {
   const tage = tageAbHeute(14).map((iso) => {
     const { essen, vorab } = tagArt(iso, alle, datiert);
     return tagKnopf(iso, iso === tagOderHeute(gewaehlterTag), 'tagAnsehen',
-      `<span class="zeichen">${essen ? '<i class="esstag"></i>' : ''}${vorab ? '<i class="esstag vorab"></i>' : ''}</span>`,
-      [essen && 'Essen', vorab && 'Vorbereitung offen'].filter(Boolean).join(', '));
+      tagZeichen({ essen, vorab }),
+      tagArtText({ essen, vorab }));
   });
   return `<div class="karte"><div class="woche">${tage.join('')}</div></div>`;
 }

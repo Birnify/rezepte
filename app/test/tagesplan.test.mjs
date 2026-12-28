@@ -89,3 +89,24 @@ test('Einkaufsauftrag: ein Rezept, der Plan, und ab wann gebraucht', () => {
   plan.ausDemPlan('b');
   assert.equal(einkaufsAuftrag(null).stand, '*', 'auch bei einem Gericht die Liste des Plans');
 });
+
+test('Zeichen im Termin-Blatt: wie im Plan, aber ohne die Gerichte, die gerade ihren Termin bekommen', async () => {
+  const { tagArtOhne, tagArtText } = await import('../js/modell/tagesplan.js');
+  const { z } = await import('../js/modell/stand.js');
+  const { daten } = await import('../js/modell/rezepte.js');
+  const { heute, tagPlus } = await import('../js/helfer.js');
+  const [vorher, rezepte] = [z.plan, daten.rezepte];
+  const teil = (id, tage) => ({ id, name: id, vorab: { tage }, arbeit: 10, zutaten: [], schritte: [{ id: 's01', text: 'Tun.', timer: null }] });
+  daten.rezepte = [{ id: 'marken-a', titel: 'A', portionen: 2, bausteine: [teil('jus', 2), teil('anrichten', 0)] }, { id: 'marken-b', titel: 'B', portionen: 2, bausteine: [teil('anrichten', 0)] }];
+  const [esstag, btag] = [tagPlus(heute(), 5), tagPlus(heute(), 3)];
+  z.plan = [{ rezept: 'marken-a', datum: esstag, zeit: '19:00' }, { rezept: 'marken-b', datum: btag, zeit: '19:00' }];
+  try {
+    const alle = tagArtOhne(new Set());
+    assert.deepEqual([alle(esstag), alle(btag)], [{ essen: true, vorab: false }, { essen: true, vorab: true }]);
+    // Wird A gerade terminiert, zählen sein Esstag und sein Vorbereitungstag nicht.
+    const ohneA = tagArtOhne(new Set(['marken-a']));
+    assert.deepEqual([ohneA(esstag), ohneA(btag)], [{ essen: false, vorab: false }, { essen: true, vorab: false }]);
+    assert.equal(tagArtText(alle(btag)), 'Essen geplant, Vorbereitung offen');
+    assert.equal(tagArtText(ohneA(esstag)), '');
+  } finally { z.plan = vorher; daten.rezepte = rezepte; }
+});

@@ -34,6 +34,19 @@ export const tagArt = (iso, alle, eintraege) => ({
   essen: eintraege.some((e) => e.datum === iso), vorab: alle.some((p) => p.tag === iso && p.e.datum !== iso && zuTun(p))
 });
 
+/** Was der Bildschirmleser zu den Zeichen eines Tages sagt: „Essen geplant, Vorbereitung offen". */
+export const tagArtText = ({ essen, vorab }) => [essen && 'Essen geplant', vorab && 'Vorbereitung offen'].filter(Boolean).join(', ');
+
+/**
+ * Die Zeichen für eine Tagesreihe, in der gerade Gerichte terminiert werden: wie `tagArt`, aber ohne diese Gerichte (`ohne`: ihre
+ * Rezept-IDs). Ihr eigener alter Termin sähe sonst aus wie etwas anderes, das an dem Tag schon geplant ist.
+ */
+export function tagArtOhne(ohne) {
+  const liste = planListe().filter((e) => !ohne.has(e.rezept));
+  const [alle, datiert] = [posten(liste), liste.filter((e) => e.datum)];
+  return (iso) => tagArt(iso, alle, datiert);
+}
+
 /**
  * Die Posten eines Tages je Gericht, das nächste Essen zuerst: [{ e, r, posten }]. Überfälliges steht im Gericht vorn, Erledigtes am Ende.
  */

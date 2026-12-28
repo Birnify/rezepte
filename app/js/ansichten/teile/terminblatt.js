@@ -1,13 +1,14 @@
 // Blatt „Termin": Datum, Uhrzeit und für wie viele, für ein oder mehrere Gerichte (Maße: entwurf-vorschau V-C05 bis V-C08).
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../../kern/blatt.js';
-import { esc, tagDatum, tageAbHeute, heute, tagPlus, alsDatum, wochentag, kurz, portionenText } from '../../helfer.js';
+import { esc, tagDatum, tagKurz, tageAbHeute, heute, tagPlus, alsDatum, wochentag, kurz, portionenText } from '../../helfer.js';
 import { rezept, portionen } from '../../modell/rezepte.js';
 import { portionenWahl, menuePortionen } from '../../modell/portionen.js';
 import { setzeTermin, terminText, terminVorgabe, menueMit, zahlFuerTermin } from '../../modell/plan.js';
 import { zaehltMit } from '../../modell/menue.js';
 import { terminProbe, anfangAngabe } from '../../modell/tagesrechnung.js';
 import { STANDARD_ZEIT } from '../../modell/stand.js';
-import { fotoHakenZeile, warnFlaechen, bogen, blattlage } from '../../ui/bausteine.js';
+import { tagArtOhne, tagArtText } from '../../modell/tagesplan.js';
+import { fotoHakenZeile, warnFlaechen, bogen, blattlage, tagZeichen, TAG_LEGENDE } from '../../ui/bausteine.js';
 import { kreuz, zeilenSymbol } from '../../ui/icons.js';
 import { vergissRollstand } from '../../ui/rollstand.js';
 import { bitteUmDauerspeicher } from '../../dienste/dauerspeicher.js';
@@ -70,15 +71,18 @@ function tagWort(iso) {
   return nah ? `${d.getDate()}.` : `${d.getDate()}.${d.getMonth() + 1}.`;
 }
 
-function tagesReihe({ datum }) {
+/** Die Zeichen zeigen, was sonst schon geplant ist: ohne die Gerichte, die hier gerade ihren Termin bekommen. */
+function tagesReihe({ datum, an }) {
   const tage = tageAbHeute(WOCHEN * 7);
+  const art = tagArtOhne(an);
+  const ansage = (iso, i) => [i ? '' : 'Heute', tagKurz(iso), tagArtText(art(iso))].filter(Boolean).join(', ');
   const zellen = tage.map((iso, i) => `<div class="terminzelle"><span class="monat">${!i || alsDatum(iso).getDate() === 1 ? MONATE[alsDatum(iso).getMonth()] : ''}</span>`
-    + `<button type="button" class="tag" data-aktion="blattDatum" data-key="${iso}" aria-pressed="${iso === datum}" aria-label="${tagDatum(iso)}">`
-    + `<span class="klein">${i ? wochentag(iso) : 'Heute'}</span><b>${tagWort(iso)}</b></button></div>`);
+    + `<button type="button" class="tag" data-aktion="blattDatum" data-key="${iso}" aria-pressed="${iso === datum}" aria-label="${ansage(iso, i)}">`
+    + `<span class="klein">${i ? wochentag(iso) : 'Heute'}</span><b>${tagWort(iso)}</b>${tagZeichen(art(iso))}</button></div>`);
   const anders = !tage.includes(datum);
   return `<div class="tagreihe" role="group" aria-label="Tag">${zellen.join('')}<div class="terminzelle anders"><span class="monat"></span>`
     + `<label class="tag${anders ? ' gewaehlt' : ''}">${zeilenSymbol('plan')}<b>${anders ? tagDatum(datum) : 'Anderes Datum'}</b>`
-    + `<input type="date" data-eingabe="datum" min="${heute()}" value="${anders ? datum : ''}" aria-label="Anderes Datum"></label></div></div>`;
+    + `<input type="date" data-eingabe="datum" min="${heute()}" value="${anders ? datum : ''}" aria-label="Anderes Datum"></label></div></div>${TAG_LEGENDE}`;
 }
 
 function gerichtListe(blatt) {

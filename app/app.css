@@ -256,7 +256,10 @@ body:has(.meldungskarte) .teil { scroll-margin-top: calc(80px + var(--oben)); }
 .terminzelle { flex: 0 0 56px; display: flex; flex-direction: column; gap: 4px; }
 .terminzelle.anders { flex-basis: auto; }
 .monat { height: 20px; padding-left: 4px; font-size: 14px; color: var(--neben); white-space: nowrap; }
-.tagreihe .tag { flex: none; min-height: 64px; background: #FFFFFF; }
+.tagreihe .tag { flex: none; min-height: 72px; background: #FFFFFF; }
+.taglegende { display: flex; gap: 16px; padding: 0 4px; }
+.taglegende span { display: inline-flex; align-items: center; gap: 6px; }
+.taglegende i { color: var(--schrift); flex: none; }
 .terminzelle b { font-weight: 600; white-space: nowrap; }
 .anders .tag { position: relative; padding: 8px 16px; cursor: pointer; }
 .anders input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
