@@ -7,8 +7,8 @@
   "merkmale": [
     "vorbereitbar"
   ],
-  "portionen": 2,
-  "portionenBis": 2,
+  "portionen": 4,
+  "portionenBis": 4,
   "zeiten": {
     "arbeit": 160,
     "gesamt": 540,
@@ -17,7 +17,7 @@
   "bild": "bilder/shoyu-ramen-mit-bruehe-aus.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Brühe, Tare und Chashu reichen für 4 Schalen (ca. 1,6 l, 150 ml); für 4 Esser nur Eier, Nudeln und Toppings verdoppeln.",
+    "Grundmenge: 4 Schalen. Für 2 Esser die halbe Brühe, Tare und Chashu einfrieren oder Portionen auf 2 stellen.",
     "Brühe bleibt ungesalzen, 35 ml Tare auf 350 ml ergeben ca. 1 % Salz. Milder: erst 30 ml probieren.",
     "Topf: ca. 3,6 l von 4 l. Schäumt die Brühe stark, gründlich abschäumen, im Zweifel 200–300 ml Wasser weniger.",
     "Länger als 50 Minuten unter Druck zerfällt die Bauchrolle und lässt sich nicht schneiden.",
@@ -27,7 +27,7 @@
     "Nudeln frisch aus dem Asia-Laden (130 g je Schale), getrocknet 80 g. Selbstgemachte: Kansui, ca. 38 % Wasser.",
     "Brühe 3 Tage gekühlt, 3 Monate gefroren (350 ml). Tare 4 Wochen. Chashu im Sud 4 Tage, in Scheiben 2 Monate gefroren.",
     "Sud einmal aufkochen für eine zweite Runde Eier. Toppings: Menma (20 g je Schale), Sesam, Chiliöl.",
-    "Fehlt Fett (unter 40 g), mit neutralem Öl auffüllen. Schale heiß, alles bereit, bevor die Nudeln ins Wasser gehen.",
+    "Fehlt Fett (unter 80 g), mit neutralem Öl auffüllen. Schale heiß, alles bereit, bevor die Nudeln ins Wasser gehen.",
     "Bild: https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg (CC BY-SA 4.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -224,7 +224,7 @@
         },
         {
           "id": "s16",
-          "text": "Brühe fettfrei abgießen, das Fett auffangen und **{40} g** davon abwiegen.",
+          "text": "Brühe fettfrei abgießen, das Fett auffangen und **{80} g** davon abwiegen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Das Fett wird zum Aromaöl. Es bleiben ca. {1,6} l Brühe, genug für {4} Schalen."
@@ -363,7 +363,7 @@
           "vorbereitung": "aus dem Baustein Brühe"
         },
         {
-          "menge": 2,
+          "menge": 4,
           "einheit": null,
           "name": "Ei, Größe M",
           "vorrat": true,
@@ -408,7 +408,7 @@
         },
         {
           "id": "s06",
-          "text": "Die **2** kalten Eier mit einem Löffel einlegen.",
+          "text": "Die **4** kalten Eier mit einem Löffel einlegen.",
           "timer": null,
           "waehrend": null
         },
@@ -479,7 +479,7 @@
       ],
       "zutaten": [
         {
-          "menge": 40,
+          "menge": 80,
           "einheit": "g",
           "name": "Brühefett, abgeschöpft",
           "vorrat": true,
@@ -492,13 +492,13 @@
           "vorbereitung": "Weißes der Stangen aus der Brühe, 2 cm"
         },
         {
-          "menge": 2,
+          "menge": 4,
           "einheit": "Zehen",
           "name": "Knoblauch",
           "vorbereitung": "in Scheiben"
         },
         {
-          "menge": 10,
+          "menge": 20,
           "einheit": "g",
           "name": "Ingwer",
           "vorbereitung": "in Scheiben"
@@ -552,26 +552,26 @@
       ],
       "zutaten": [
         {
-          "menge": 1,
+          "menge": 2,
           "einheit": "TL",
           "name": "Öl, neutral",
           "vorrat": true,
           "vorbereitung": "zum Anrösten"
         },
         {
-          "menge": 260,
+          "menge": 520,
           "einheit": "g",
           "name": "Ramen-Nudeln, frisch"
         },
         {
-          "menge": 2,
+          "menge": 4,
           "einheit": null,
           "name": "Frühlingszwiebeln",
           "vorbereitung": "in feinen Ringen",
           "skalierung": "ganz"
         },
         {
-          "menge": 1,
+          "menge": 2,
           "einheit": "Blatt",
           "name": "Nori",
           "vorbereitung": "halbiert"
@@ -580,7 +580,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**{700} ml** Brühe auf **Stufe 7** aufkochen, zugedeckt auf **Stufe 2** heiß halten.",
+          "text": "**{1400} ml** Brühe auf **Stufe 7** aufkochen, zugedeckt auf **Stufe 2** heiß halten.",
           "timer": null,
           "waehrend": null
         },
@@ -606,7 +606,7 @@
         },
         {
           "id": "s05",
-          "text": "Scheiben mit **1 TL** Öl je Seite **30–40 Sekunden** auf **Stufe 6** anrösten.",
+          "text": "Scheiben mit **2 TL** Öl je Seite **30–40 Sekunden** auf **Stufe 6** anrösten.",
           "timer": 0.5,
           "frei": false,
           "waehrend": "anrichten/s02",

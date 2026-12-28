@@ -512,7 +512,7 @@
           "timer": 15,
           "frei": false,
           "waehrend": null,
-          "fertig": "der Kern 65 °C hat und die Bäckchen tief glänzen",
+          "fertig": "der Kern 3 Minuten lang 65 °C hat und die Bäckchen tief glänzen",
           "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
         },
         {
@@ -536,7 +536,7 @@
         },
         {
           "id": "s09",
-          "text": "Je ein Bäckchen auf vorgewärmte Teller legen und mit Jus überziehen.",
+          "text": "Je Teller 2–3 Stücke auf vorgewärmte Teller legen und mit Jus überziehen.",
           "timer": null,
           "waehrend": null
         },

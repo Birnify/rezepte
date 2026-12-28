@@ -313,7 +313,7 @@
           "frei": false,
           "waehrend": "huhn/s02",
           "hinweis": "Braucht ca. 12–15 Minuten. Ab 3 Portionen beide Brüste je Hähnchen.",
-          "fertig": "die Brust im Kern 65 °C hat"
+          "fertig": "die Brust im Kern 3 Minuten lang 65 °C hat"
         },
         {
           "id": "s04",
@@ -351,6 +351,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "braucht": [
+        "huhn",
+        "garnitur"
+      ],
       "zutaten": [
         {
           "menge": 150,

@@ -281,7 +281,7 @@
           "timer": 25,
           "frei": true,
           "waehrend": null,
-          "fertig": "das Fleisch im Kern 65 °C hat",
+          "fertig": "das Fleisch im Kern 3 Minuten lang 65 °C hat",
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {

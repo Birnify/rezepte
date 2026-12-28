@@ -577,7 +577,7 @@
           "timer": 25,
           "frei": false,
           "waehrend": null,
-          "fertig": "der Kern 65 °C hat und die Bäckchen tief glänzen",
+          "fertig": "der Kern 3 Minuten lang 65 °C hat und die Bäckchen tief glänzen",
           "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
         },
         {

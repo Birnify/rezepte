@@ -146,11 +146,45 @@
         },
         {
           "id": "s07",
-          "text": "**90 Minuten** bei Raumtemperatur gehen lassen; nach **30, 60 und 90 Minuten** jede der {=vier} Seiten nass hochziehen und über die Mitte legen.",
-          "timer": 90,
+          "text": "Abgedeckt **30 Minuten** bei Raumtemperatur gehen lassen.",
+          "timer": 30,
           "frei": true,
+          "waehrend": null
+        },
+        {
+          "id": "s09",
+          "text": "Jede der {=vier} Seiten nass hochziehen und über die Mitte legen.",
+          "timer": null,
           "waehrend": null,
-          "hinweis": "Dehnen und falten"
+          "hinweis": "Erstes Dehnen und Falten"
+        },
+        {
+          "id": "s10",
+          "text": "Abgedeckt **30 Minuten** bei Raumtemperatur gehen lassen.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": null
+        },
+        {
+          "id": "s11",
+          "text": "Jede der {=vier} Seiten nass hochziehen und über die Mitte legen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Zweites Dehnen und Falten"
+        },
+        {
+          "id": "s12",
+          "text": "Abgedeckt **30 Minuten** bei Raumtemperatur gehen lassen.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": null
+        },
+        {
+          "id": "s13",
+          "text": "Jede der {=vier} Seiten nass hochziehen und über die Mitte legen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Drittes und letztes Dehnen und Falten"
         },
         {
           "id": "s08",

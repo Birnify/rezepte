@@ -2,20 +2,25 @@
   "id": "fatteh-makdous-syrische-gefuellte-auberginen",
   "titel": "Fatteh Makdous – syrische gefüllte Auberginen",
   "kurztitel": "Fatteh Makdous",
-  "untertitel": "Syrische gefüllte Auberginen mit Joghurtdip und Brotchips",
+  "untertitel": "Mit Lammhack, Tomatensauce, Joghurt-Tahin-Sauce und Röstbrot",
   "kategorie": "Hauptspeise",
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 75,
-    "gesamt": 100,
-    "amTag": 100
+    "arbeit": 61
   },
   "bild": "bilder/fatteh-makdous-syrische-gefuellte-auberginen.jpg",
-  "quelle": "https://www.chefkoch.de/rezepte/3904321595063751/Fatteh-Makdous-Syrische-gefuellte-Auberginen.html?utm_source=com.apple.UIKit.activity.CopyToPasteboard&utm_medium=Social%2520Sharing%2520CTA&utm_campaign=Sharing-iOS",
-  "notizen": [],
+  "quelle": "https://www.chefkoch.de/rezepte/3904321595063751/Fatteh-Makdous-Syrische-gefuellte-Auberginen.html",
+  "notizen": [
+    "Fatteh aus Damaskus: geschmorte Auberginen mit Lammhack auf Röstbrot, darüber Tomatensauce, Joghurt und heiße Butter.",
+    "Mit Baby-Auberginen (je ca. 80 g): 4 Stück nehmen, sie sind nach etwa 15 Minuten Schmoren weich.",
+    "Kräftiger: bis 2 TL Tahin in den Joghurt und 1 TL Granatapfelsirup in die Tomatensauce."
+  ],
   "geraete": [
-    "Edelstahlpfannen",
+    "Edelstahlpfanne mit Deckel",
+    "Edelstahlpfanne",
+    "Topf mit Deckel",
+    "Pfännchen",
     "Küchenpapier"
   ],
   "bewertung": null,
@@ -36,13 +41,13 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 25,
+      "arbeit": 12,
       "zutaten": [
         {
           "menge": 2,
           "einheit": null,
           "name": "Auberginen",
-          "vorbereitung": "klein"
+          "vorbereitung": "klein und schlank, 1 Stück wiegt ca. 200 g"
         },
         {
           "menge": null,
@@ -51,33 +56,43 @@
           "vorrat": true
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 3,
+          "einheit": "EL",
           "name": "Olivenöl",
-          "vorrat": true,
-          "vorbereitung": "zum Braten"
+          "vorrat": true
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Auberginenstiele abschneiden und etwa die Hälfte der Schale abschälen.",
+          "text": "Von den Auberginen die Stiele abschneiden und die Schale längs in Streifen abschälen, jeden zweiten Streifen stehen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Auberginen rundherum salzen.",
+          "text": "Auberginen mit Küchenpapier trockentupfen und rundherum leicht mit Salz einreiben.",
           "timer": null,
           "waehrend": null
         },
         {
-          "id": "s03",
-          "text": "Auberginen in Olivenöl **20–30 Minuten** auf **Stufe 5** rundherum braten und schmoren.",
-          "timer": 20,
+          "id": "s04",
+          "text": "**3 EL** Olivenöl in einer Pfanne auf **Stufe 6** erhitzen, Auberginen darin **5 Minuten** rundum anbraten.",
+          "timer": 5,
           "frei": false,
           "waehrend": null,
-          "fertig": "sie überall weich und zusammengefallen sind"
+          "hinweis": "Kein Öl nachgießen: Auberginen saugen es auf und geben es später wieder ab.",
+          "fertig": "die Auberginen rundum hellbraun sind"
+        },
+        {
+          "id": "s03",
+          "text": "Auberginen zugedeckt **20–25 Minuten** auf **Stufe 4** schmoren, alle 5 Minuten wenden.",
+          "timer": 20,
+          "frei": true,
+          "dabei": "alle 5 Min. wenden",
+          "waehrend": null,
+          "hinweis": "Dickere Auberginen brauchen bis zu 35 Minuten. Danach zugedeckt in der Pfanne lassen.",
+          "fertig": "ein Messer am dicken Ende ohne Widerstand hineingleitet"
         }
       ]
     },
@@ -103,17 +118,15 @@
           "name": "Pinienkerne"
         },
         {
-          "menge": null,
-          "einheit": null,
-          "name": "Ghee",
-          "vorbereitung": "zum Braten"
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Ghee"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "TL",
           "name": "Olivenöl",
-          "vorrat": true,
-          "vorbereitung": "zum Braten"
+          "vorrat": true
         },
         {
           "menge": 0.5,
@@ -148,27 +161,29 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Pinienkerne in zweiter Pfanne in Olivenöl und Ghee auf **Stufe 4** vorsichtig anbraten.",
+          "text": "**12 g** Pinienkerne in **1 TL** Ghee und **1 TL** Olivenöl in einer zweiten Pfanne auf **Stufe 4** unter Rühren rösten.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Dabeibleiben, sie verbrennen schnell.",
+          "hinweis": "Dabeibleiben, sie verbrennen schnell. Dauert 2–3 Minuten.",
           "fertig": "die Pinienkerne goldbraun sind"
         },
         {
           "id": "s02",
-          "text": "Pinienkerne auf Küchenpapier beiseitelegen.",
+          "text": "Pinienkerne mit einem Löffel herausheben und auf Küchenpapier legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Das Fett bleibt in der Pfanne."
         },
         {
           "id": "s03",
-          "text": "Zwiebel fein hacken und in derselben Pfanne auf **Stufe 5** glasig braten.",
+          "text": "Zwiebel fein hacken und in derselben Pfanne ca. **3 Minuten** auf **Stufe 5** glasig braten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Zwiebel glasig ist"
         },
         {
           "id": "s04",
-          "text": "Lammhackfleisch und **1 Prise** Zimt zugeben und **5 Minuten** auf **Stufe 6** braten.",
+          "text": "**100 g** Lammhackfleisch und **1 Prise** Zimt zugeben und **5 Minuten** auf **Stufe 6** krümelig braten.",
           "timer": 5,
           "frei": false,
           "waehrend": null,
@@ -176,10 +191,10 @@
         },
         {
           "id": "s05",
-          "text": "**Die Hälfte** der Pinienkerne untermischen, mit Salz und Pfeffer abschmecken.",
+          "text": "**Die Hälfte** der Pinienkerne untermischen, kräftig mit Salz und Pfeffer abschmecken und die Pfanne vom Herd ziehen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Den Rest zum Bestreuen aufheben."
+          "hinweis": "Den Rest der Pinienkerne zum Bestreuen aufheben."
         }
       ]
     },
@@ -197,16 +212,13 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 15,
-      "geraete": [
-        "Topf"
-      ],
+      "arbeit": 13,
       "zutaten": [
         {
-          "menge": 1,
-          "einheit": null,
+          "menge": 150,
+          "einheit": "g",
           "name": "Tomaten",
-          "vorbereitung": "groß"
+          "vorbereitung": "reif"
         },
         {
           "menge": 0.5,
@@ -215,11 +227,10 @@
           "vorbereitung": "in feinen Streifen"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "EL",
           "name": "Olivenöl",
-          "vorrat": true,
-          "vorbereitung": "zum Anschwitzen"
+          "vorrat": true
         },
         {
           "menge": 1,
@@ -254,56 +265,58 @@
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "Wasser in einem Topf auf **Stufe 9** aufkochen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s02",
-          "text": "Tomate einritzen und etwa **1 Minute** überbrühen.",
+          "text": "**150 g** Tomaten kreuzweise einritzen, in einer Schüssel kochend heiß überbrühen und **1 Minute** ziehen lassen.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Zum Überbrühen reichlich aus dem Kessel nehmen, es wird danach weggegossen.",
+          "fertig": "die Haut sich an den Schnitten löst"
         },
         {
           "id": "s03",
-          "text": "Tomate abschrecken, schälen und klein würfeln.",
+          "text": "Tomaten abgießen, kalt abschrecken, häuten und klein würfeln.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "Zwiebel in feine Streifen schneiden und in Olivenöl auf **Stufe 5** anschwitzen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Zwiebel in feine Streifen schneiden und in **1 EL** Olivenöl im Topf **4 Minuten** auf **Stufe 5** anschwitzen.",
+          "timer": 4,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Zwiebel weich und glasig ist"
         },
         {
           "id": "s05",
-          "text": "Tomatenmark zugeben und etwa **1 Minute** mitrösten.",
+          "text": "**1 TL** Tomatenmark zugeben und **1 Minute** unter Rühren mitrösten.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Tomatenmark dunkler ist und leicht am Topfboden ansetzt"
         },
         {
           "id": "s06",
-          "text": "Tomatenwürfel, **1 Prise** Zucker, Salz, Pfeffer und **60 ml** Wasser zugeben.",
+          "text": "Tomatenwürfel, **1 Prise** Zucker, Salz, Pfeffer und **60 ml** Wasser zugeben und aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Sauce am Rand blubbert"
         },
         {
           "id": "s07",
-          "text": "Zugedeckt **10–15 Minuten** auf **Stufe 3** köcheln, regelmäßig umrühren.",
+          "text": "Zugedeckt **10–15 Minuten** auf **Stufe 3** köcheln, gelegentlich umrühren.",
           "timer": 10,
-          "frei": false,
+          "frei": true,
+          "dabei": "gelegentlich umrühren",
           "waehrend": null,
-          "fertig": "die Sauce leicht eingedickt ist"
+          "hinweis": "Zu flüssig? Die letzten Minuten ohne Deckel köcheln.",
+          "fertig": "die Tomaten zerfallen sind und die Sauce leicht eingedickt ist"
         }
       ]
     },
     {
       "id": "joghurtdip",
-      "name": "Joghurtdip",
+      "name": "Joghurt-Tahin-Sauce",
       "kuerzel": "Jo",
       "farbe": "#177E7E",
       "bild": null,
@@ -334,10 +347,9 @@
           "vorbereitung": "fein gehackt"
         },
         {
-          "menge": null,
-          "einheit": null,
-          "name": "Zitronensaft",
-          "vorbereitung": "spritzerweise, nach Geschmack"
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zitronensaft"
         },
         {
           "menge": 2,
@@ -368,13 +380,14 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Naturjoghurt mit Tahin, Knoblauch, Zitronensaft, Minze und **25 ml** Wasser verrühren.",
+          "text": "Knoblauch und Minze fein hacken, mit **125 g** Naturjoghurt, **0,5 TL** Tahin, **1 TL** Zitronensaft und **25 ml** Wasser glatt rühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Roher Knoblauch wird beim Stehen schärfer, lieber sparsam."
         },
         {
           "id": "s02",
-          "text": "Dip mit Salz und Pfeffer abschmecken.",
+          "text": "Sauce mit Salz und Pfeffer abschmecken und bis zum Anrichten bei Zimmertemperatur stehen lassen.",
           "timer": null,
           "waehrend": null
         }
@@ -382,7 +395,7 @@
     },
     {
       "id": "brotchips",
-      "name": "Brotchips",
+      "name": "Röstbrot",
       "kuerzel": "Br",
       "farbe": "#6E7480",
       "bild": null,
@@ -399,21 +412,25 @@
         {
           "menge": 1,
           "einheit": null,
-          "name": "Fladenbrot",
-          "vorbereitung": "dünn"
+          "name": "Fladenbrot, arabisch",
+          "vorbereitung": "dünn (Pita), 1 Stück wiegt ca. 80 g"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 2,
+          "einheit": "EL",
           "name": "Olivenöl",
-          "vorrat": true,
-          "vorbereitung": "reichlich, zum Rösten"
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Ghee"
         },
         {
           "menge": null,
           "einheit": null,
-          "name": "Ghee",
-          "vorbereitung": "reichlich, zum Rösten"
+          "name": "Salz",
+          "vorrat": true
         }
       ],
       "schritte": [
@@ -425,14 +442,16 @@
         },
         {
           "id": "s02",
-          "text": "Brotstücke in reichlich Olivenöl und Ghee auf **Stufe 6** kross rösten.",
-          "timer": null,
+          "text": "Fladenbrot in **2 EL** Olivenöl und **1 EL** Ghee **4–6 Minuten** auf **Stufe 5** unter ständigem Wenden kross rösten.",
+          "timer": 4,
+          "frei": false,
           "waehrend": null,
+          "hinweis": "Heißes Fett. Am Ende bräunt das Brot sehr schnell.",
           "fertig": "die Stücke goldbraun und kross sind"
         },
         {
           "id": "s03",
-          "text": "Brotchips auf Küchenpapier entfetten.",
+          "text": "Fladenbrot auf Küchenpapier entfetten und leicht mit Salz bestreuen.",
           "timer": null,
           "waehrend": null
         }
@@ -452,7 +471,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 7,
+      "arbeit": 8,
       "braucht": [
         "auberginen",
         "fuellung",
@@ -468,8 +487,8 @@
           "vorrat": true
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 2,
+          "einheit": "Zweige",
           "name": "Petersilie, glatt",
           "vorbereitung": "fein gehackt"
         }
@@ -477,33 +496,42 @@
       "schritte": [
         {
           "id": "s05",
-          "text": "Auberginen und Hackfüllung zugedeckt in ihren Pfannen auf **Stufe 3** erwärmen, ca. **5 Minuten**.",
-          "timer": 5,
+          "text": "Auberginen, Hackfüllung und Tomatensauce zugedeckt **8 Minuten** auf **Stufe 3** erwärmen, zum Hack **{2} EL** Wasser geben.",
+          "timer": 8,
           "frei": true,
+          "dabei": "Hack einmal umrühren",
           "waehrend": null,
-          "fertig": "beides durch und durch heiß ist"
+          "fertig": "alles durch und durch heiß ist"
         },
         {
           "id": "s01",
-          "text": "Butter in einem Pfännchen auf **Stufe 3** schmelzen.",
+          "text": "**25 g** Butter in einem Pfännchen auf **Stufe 3** schmelzen.",
+          "timer": null,
+          "waehrend": "anrichten/s05",
+          "fertig": "die Butter geschmolzen ist und leicht schäumt"
+        },
+        {
+          "id": "s06",
+          "text": "Petersilie fein hacken.",
           "timer": null,
           "waehrend": "anrichten/s05"
         },
         {
           "id": "s02",
-          "text": "Brotchips auf **{2}** Teller verteilen, Joghurtdip und Tomatensauce darübergeben.",
+          "text": "Röstbrot auf **{2}** Teller verteilen, Tomatensauce und Joghurt-Tahin-Sauce darübergeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Erst jetzt anrichten und sofort essen, das Brot weicht schnell durch."
         },
         {
           "id": "s03",
-          "text": "Je eine Aubergine daraufsetzen, längs einritzen und mit der Hackmischung füllen.",
+          "text": "Je eine Aubergine daraufsetzen, längs einschneiden und mit der Hackfüllung füllen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "Mit restlichen Pinienkernen und Petersilie bestreuen und mit Butter übergießen.",
+          "text": "Mit restlichen Pinienkernen und Petersilie bestreuen und mit der heißen Butter übergießen.",
           "timer": null,
           "waehrend": null
         }

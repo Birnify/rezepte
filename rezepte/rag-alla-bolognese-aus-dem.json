@@ -18,7 +18,7 @@
   "quelle": "Claude",
   "notizen": [
     "Maximale Füllmenge im 6-l-Vitaquick ist zwei Drittel, das passt hier gut.",
-    "Gegen Anbrennen: vor dem Schließen den Boden ablöschen und abkratzen, nach den Tomaten nicht mehr bis zum Boden umrühren.",
+    "Gegen Anbrennen: den Boden beim Ablöschen gründlich lösen und nach den Tomaten noch einmal abkratzen.",
     "Am nächsten Tag schmeckt das Ragù noch besser.",
     "Lässt sich gut in 2er-Portionen einfrieren (ca. 3 Monate).",
     "Bild: https://commons.wikimedia.org/wiki/File:Tagliatelle_al_rag%C3%B9_(image_modified).jpg (CC BY-SA 3.0)"
@@ -354,10 +354,10 @@
           "vorbereitung": "schwarz, frisch gemahlen"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 600,
+          "einheit": "g",
           "name": "Pasta",
-          "vorbereitung": "z. B. Tagliatelle, ca. 100 g je Portion"
+          "vorbereitung": "z. B. Tagliatelle"
         },
         {
           "menge": null,

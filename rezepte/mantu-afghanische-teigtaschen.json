@@ -296,13 +296,13 @@
       "arbeit": 3,
       "zutaten": [
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 250,
+          "einheit": "g",
           "name": "Naturjoghurt"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "Zehe",
           "name": "Knoblauch",
           "vorbereitung": "gehackt"
         },
@@ -313,15 +313,15 @@
           "vorrat": true
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "TL",
           "name": "Minze, getrocknet"
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Joghurt mit gehacktem Knoblauch, Salz und getrockneter Minze verrühren.",
+          "text": "**250 g** Naturjoghurt mit **1 Zehe** gehacktem Knoblauch, **1 Prise** Salz und **1 TL** getrockneter Minze verrühren.",
           "timer": null,
           "waehrend": null
         }
