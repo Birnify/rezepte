@@ -285,8 +285,8 @@ export const bereit = {
     return {
       html: `${kopf(r, eltern, kopfDauer(r, bausteine, lauf, warnungen.length > 0))}
       <div class="seite eng bereitseite${bausteine.length ? ' zweispaltig' : ' ohnewahl'}">${oben(paare, lauf, warnungen)}
-        <div class="bereitlinks">${einleitung(paare)}${teileWahl(paare, kannZu(paare, lauf))}${bausteine.length ? geraeteTeil(paare) : ''}</div>
-        ${bausteine.length ? zutatenTeil(paare) : ''}</div>`,
+        <div class="bereitlinks">${einleitung(paare)}${teileWahl(paare, kannZu(paare, lauf))}</div>
+        ${bausteine.length ? zutatenTeil(paare) + geraeteTeil(paare) : ''}</div>`,
       leiste: {
         hinweis: bausteine.length ? '' : 'Erst einen Teil wählen',
         aktionen: [{ text: losText(lauf && lauf.bausteine, bausteine), symbol: 'kochen', aktion: 'losGehts', aus: !bausteine.length, haupt: true }]

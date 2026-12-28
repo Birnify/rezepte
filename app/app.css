@@ -1145,6 +1145,13 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
   .teilzeile { min-height: 76px; }
   .zweispaltig { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
   .zweispaltig > .bereitoben { grid-column: 1 / -1; margin-bottom: -12px; }
+  /* Im Dokument stehen die Zutaten vor den Geräten (so untereinander am Telefon und hochkant); quer stehen die Geräte links unter der Auswahl. */
+  .zweispaltig { grid-template-rows: auto auto 1fr; }
+  .zweispaltig > .bereitoben { grid-row: 1; }
+  .zweispaltig:not(:has(> .bereitoben)) { margin-top: -28px; }
+  .zweispaltig > .bereitlinks { grid-column: 1; grid-row: 2; }
+  .zweispaltig > .bereitzutaten { grid-column: 2; grid-row: 2 / span 2; }
+  .zweispaltig > .bereitgeraete { grid-column: 1; grid-row: 3; margin-top: -16px; }
   .ohnewahl .teilkarten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; border-radius: 0; background: none; overflow: visible; }
   .bereitgericht { padding: 16px 20px 4px; font-size: 20px; }
   .ohnewahl .teilkarten.menue { display: block; border-radius: var(--radius); background: #FFFFFF; overflow: hidden; }
