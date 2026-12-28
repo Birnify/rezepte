@@ -1,20 +1,30 @@
 {
   "id": "yogurtlu-eriste-tuerkische-joghurtnudeln-mit",
-  "titel": "Yogurtlu Eriste – türkische Joghurtnudeln mit Hackfleisch",
-  "kurztitel": "Yogurtlu Eriste",
+  "titel": "Yoğurtlu Erişte – türkische Joghurtnudeln mit Hackfleisch",
+  "kurztitel": "Yoğurtlu Erişte",
   "untertitel": "türkische Joghurtnudeln mit Hackfleisch und Paprikabutter",
   "kategorie": "Hauptspeise",
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 25,
-    "gesamt": 35,
-    "amTag": 35
+    "arbeit": 30
   },
   "bild": "bilder/yogurtlu-eriste-tuerkische-joghurtnudeln-mit.jpg",
-  "quelle": "https://www.chefkoch.de/rezepte/279982666451/Yogurtlu-Eriste-Turkish-Pasta.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
-  "notizen": [],
-  "geraete": [],
+  "quelle": "https://www.chefkoch.de/rezepte/279982666451/Yogurtlu-Eriste-Turkish-Pasta.html",
+  "notizen": [
+    "Erişte sind kurze türkische Eiernudeln (türkischer Laden). Ersatz: Eliche, Fusilli oder kurze Bandnudeln.",
+    "Statt Rinderhack geht Lammhack, gleiche Menge.",
+    "Typisch in der Butter: 0,5 TL Pul Biber und 1 TL getrocknete Minze, vom Herd genommen einrühren.",
+    "Obenauf passen Sumak und gehackte Walnüsse. Im Winter statt Fleischtomaten Rispentomaten nehmen."
+  ],
+  "geraete": [
+    "Topf, groß",
+    "Pfanne",
+    "Topf, klein",
+    "Sieb",
+    "Wasserkocher",
+    "Knoblauchpresse"
+  ],
   "bewertung": null,
   "gekocht": [],
   "status": "aktiv",
@@ -33,13 +43,13 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 25,
+      "arbeit": 30,
       "zutaten": [
         {
           "menge": 250,
           "einheit": "g",
           "name": "Nudeln",
-          "vorbereitung": "z. B. Eliche oder Fusilli"
+          "vorbereitung": "Erişte, ersatzweise Eliche oder Fusilli"
         },
         {
           "menge": null,
@@ -50,8 +60,7 @@
         {
           "menge": 2,
           "einheit": null,
-          "name": "Fleischtomaten",
-          "vorbereitung": "enthäutet, gewürfelt"
+          "name": "Fleischtomaten"
         },
         {
           "menge": 0.5,
@@ -60,17 +69,15 @@
           "vorbereitung": "groß, fein gewürfelt"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "EL",
           "name": "Öl, neutral",
-          "vorrat": true,
-          "vorbereitung": "zum Braten"
+          "vorrat": true
         },
         {
           "menge": 250,
           "einheit": "g",
-          "name": "Rinderhackfleisch",
-          "vorbereitung": "oder Lammhackfleisch"
+          "name": "Rinderhackfleisch"
         },
         {
           "menge": null,
@@ -82,7 +89,8 @@
         {
           "menge": 250,
           "einheit": "g",
-          "name": "Joghurt"
+          "name": "Joghurt",
+          "vorbereitung": "türkisch oder griechisch, vollfett"
         },
         {
           "menge": 2,
@@ -91,96 +99,103 @@
           "vorbereitung": "gepresst"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 30,
+          "einheit": "g",
           "name": "Butter",
           "vorrat": true
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "TL",
           "name": "Paprikapulver, edelsüß"
         },
         {
-          "menge": null,
-          "einheit": null,
-          "name": "Petersilie, glatt",
-          "vorbereitung": "zum Garnieren"
+          "menge": 4,
+          "einheit": "Zweige",
+          "name": "Petersilie, glatt"
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Salzwasser für die Nudeln auf **Stufe 9** aufkochen.",
+          "text": "Einen großen Topf Wasser mit Salz auf **Stufe 9** aufkochen, den Joghurt aus dem Kühlschrank nehmen.",
           "timer": 10,
           "frei": true,
           "waehrend": null,
+          "hinweis": "Kalter Joghurt kühlt die Nudeln später zu stark aus.",
           "fertig": "das Wasser sprudelnd kocht"
         },
         {
           "id": "s02",
-          "text": "Die Fleischtomaten enthäuten und würfeln.",
+          "text": "Die Fleischtomaten überbrühen, enthäuten, entkernen und würfeln.",
           "timer": null,
           "waehrend": "eriste/s01",
-          "hinweis": "Kurz mit kochendem Wasser aus dem Wasserkocher überbrühen, dann löst sich die Haut."
+          "hinweis": "Haut kreuzweise einritzen, kurz mit kochendem Wasser überbrühen, kalt abschrecken."
         },
         {
-          "id": "s03",
-          "text": "Die Nudeln nach Packungsanleitung kochen, ca. **10 Minuten**.",
-          "timer": 10,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "die Nudeln al dente sind"
-        },
-        {
-          "id": "s04",
-          "text": "Etwas Öl in einer Pfanne auf **Stufe 7** erhitzen.",
+          "id": "s14",
+          "text": "Zwiebel fein würfeln, **2 Zehen** Knoblauch pressen, Petersilie hacken.",
           "timer": null,
-          "waehrend": "eriste/s03"
-        },
-        {
-          "id": "s05",
-          "text": "Rinderhackfleisch mit der Zwiebel darin anbraten.",
-          "timer": null,
-          "waehrend": "eriste/s03",
-          "fertig": "das Hackfleisch gebräunt ist"
-        },
-        {
-          "id": "s06",
-          "text": "Die Hälfte der Fleischtomaten zugeben und weiterbraten.",
-          "timer": null,
-          "waehrend": "eriste/s03"
-        },
-        {
-          "id": "s07",
-          "text": "Mit Salz und Pfeffer würzen.",
-          "timer": null,
-          "waehrend": "eriste/s03"
+          "waehrend": "eriste/s01"
         },
         {
           "id": "s08",
-          "text": "Den Joghurt mit dem Knoblauch verrühren.",
+          "text": "**250 g** Joghurt mit dem Knoblauch und etwas Salz glatt rühren.",
           "timer": null,
-          "waehrend": "eriste/s03"
+          "waehrend": "eriste/s01"
         },
         {
-          "id": "s09",
-          "text": "Nudeln abgießen, abtropfen lassen und den Knoblauchjoghurt untermischen.",
+          "id": "s05",
+          "text": "**1 EL** Öl in der Pfanne auf **Stufe 7** erhitzen, **250 g** Rinderhackfleisch mit der Zwiebel **7 Minuten** braten.",
+          "timer": 7,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Erst 3 Minuten liegen lassen, dann krümelig braten.",
+          "fertig": "das Hackfleisch gebräunt und nirgends mehr rosa ist"
+        },
+        {
+          "id": "s06",
+          "text": "Auf **Stufe 5** schalten, die Hälfte der Fleischtomaten zugeben und **4 Minuten** mitbraten.",
+          "timer": 4,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Flüssigkeit der Tomaten fast verkocht ist"
+        },
+        {
+          "id": "s07",
+          "text": "Mit Salz und Pfeffer würzen und auf **Stufe 1** warm halten.",
           "timer": null,
           "waehrend": null
         },
         {
-          "id": "s10",
-          "text": "Die Nudeln auf das Hackfleisch geben.",
-          "timer": null,
-          "waehrend": null
+          "id": "s03",
+          "text": "**250 g** Nudeln im Salzwasser nach Packungsanleitung kochen, ca. **10 Minuten**.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Anfangs umrühren. Vor dem Abgießen eine Tasse Nudelwasser abnehmen.",
+          "fertig": "die Nudeln al dente sind"
         },
         {
           "id": "s11",
-          "text": "Butter im kleinen Topf auf **Stufe 5** schmelzen, Paprika darin kurz rösten.",
+          "text": "**30 g** Butter im kleinen Topf auf **Stufe 4** schmelzen, vom Herd nehmen und **1 TL** Paprikapulver einrühren.",
+          "timer": null,
+          "waehrend": "eriste/s03",
+          "hinweis": "Nicht auf dem Herd rösten, das Pulver wird sonst bitter.",
+          "fertig": "die Butter rot ist und duftet"
+        },
+        {
+          "id": "s09",
+          "text": "Nudeln abgießen, kurz ausdampfen lassen und den Knoblauchjoghurt untermischen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "nur kurz, sonst wird er bitter"
+          "hinweis": "Wird es zu fest, etwas Nudelwasser unterrühren."
+        },
+        {
+          "id": "s10",
+          "text": "Die Joghurtnudeln auf Teller geben und das Hackfleisch darauf verteilen.",
+          "timer": null,
+          "waehrend": null
         },
         {
           "id": "s12",
@@ -190,7 +205,7 @@
         },
         {
           "id": "s13",
-          "text": "Mit den restlichen Fleischtomaten und Petersilie garnieren.",
+          "text": "Mit den restlichen Fleischtomaten und Petersilie bestreuen.",
           "timer": null,
           "waehrend": null
         }

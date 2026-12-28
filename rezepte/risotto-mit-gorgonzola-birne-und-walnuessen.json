@@ -1,0 +1,232 @@
+{
+  "id": "risotto-mit-gorgonzola-birne-und-walnuessen",
+  "titel": "Risotto mit Gorgonzola, Birne und Walnüssen",
+  "kurztitel": "Gorgonzola-Risotto",
+  "untertitel": "mit gebratener Birne und gerösteten Walnüssen",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vegetarisch"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 45
+  },
+  "bild": "bilder/risotto-mit-gorgonzola-birne-und-walnuessen.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Cremiges Risotto mit mildem Gorgonzola, dazu in Butter gebratene Birne und geröstete Walnüsse.",
+    "Gorgonzola piccante statt dolce ist kräftiger und salziger: dann 55 g einrühren, 15 g obenauf, nicht nachsalzen.",
+    "Birne: fest-reife Sorte wie Abate Fetel oder Williams. Weiche Birnen zerfallen in der Pfanne.",
+    "Fond ungesalzen nehmen, bei gesalzenem Fond gar nicht salzen. Meist bleibt ein Rest Fond übrig.",
+    "Enthält Walnüsse. Risotto wartet nicht: sofort servieren."
+  ],
+  "geraete": [
+    "breiter Topf",
+    "kleiner Topf mit Deckel",
+    "Pfanne",
+    "feine Reibe",
+    "Kelle"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "risotto",
+      "name": "Risotto",
+      "kuerzel": "Ri",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 45,
+      "zutaten": [
+        {
+          "menge": 750,
+          "einheit": "ml",
+          "name": "Gemüsefond",
+          "vorbereitung": "ungesalzen"
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Walnusskerne"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Schalotten",
+          "vorbereitung": "1 Schalotte wiegt ca. 30 g"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Birne",
+          "vorbereitung": "reif, aber fest; 1 Birne wiegt ca. 180 g"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Parmigiano Reggiano"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Gorgonzola, dolce",
+          "vorbereitung": "ohne Rinde"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Butter, kalt",
+          "vorrat": true
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 180,
+          "einheit": "g",
+          "name": "Risottoreis, Carnaroli",
+          "vorbereitung": "ungewaschen"
+        },
+        {
+          "menge": 80,
+          "einheit": "ml",
+          "name": "Weißwein, trocken"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch grob gemahlen",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**750 ml** Gemüsefond im kleinen Topf auf **Stufe 7** aufkochen, ca. **8 Minuten**.",
+          "timer": 8,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Danach zugedeckt auf **Stufe 3** heiß halten.",
+          "fertig": "der Fond sprudelnd kocht"
+        },
+        {
+          "id": "s02",
+          "text": "**40 g** Walnusskerne grob hacken und **30 g** Schalotten sehr fein würfeln.",
+          "timer": null,
+          "waehrend": "risotto/s01"
+        },
+        {
+          "id": "s03",
+          "text": "Birne schälen, entkernen und in ca. **1 cm** große Würfel schneiden.",
+          "timer": null,
+          "waehrend": "risotto/s01"
+        },
+        {
+          "id": "s04",
+          "text": "Parmesan fein reiben, Gorgonzola in grobe Stücke zupfen, **20 g** kalte Butter würfeln und kalt stellen.",
+          "timer": null,
+          "waehrend": "risotto/s01",
+          "hinweis": "Tiefe Teller bei 60 °C im Backofen vorwärmen."
+        },
+        {
+          "id": "s05",
+          "text": "Walnusskerne in der Pfanne ohne Fett **3–4 Minuten** auf **Stufe 5** rösten, dann herausnehmen.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Oft schwenken, sie verbrennen schnell.",
+          "fertig": "sie duften und leicht gebräunt sind"
+        },
+        {
+          "id": "s06",
+          "text": "Birne in **10 g** Butter **2–3 Minuten** auf **Stufe 6** in der Pfanne braten, dann vom Herd ziehen.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Würfel goldene Kanten haben und noch fest sind"
+        },
+        {
+          "id": "s07",
+          "text": "Schalotten in **15 g** Butter im breiten Topf **3 Minuten** auf **Stufe 4** ohne Farbe anschwitzen.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "sie glasig sind"
+        },
+        {
+          "id": "s08",
+          "text": "Risottoreis zugeben und **2 Minuten** auf **Stufe 6** unter Rühren anrösten.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Körner heiß und am Rand glasig sind"
+        },
+        {
+          "id": "s09",
+          "text": "Mit **80 ml** Weißwein ablöschen und unter Rühren ca. **1 Minute** einkochen.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "der Wein fast ganz verkocht ist"
+        },
+        {
+          "id": "s10",
+          "text": "Auf **Stufe 5** Gemüsefond kellenweise zugeben und den Reis **16–18 Minuten** rühren.",
+          "timer": 16,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Nachgießen, sobald der Löffel am Boden eine Spur zieht.",
+          "fertig": "das Korn noch Biss hat und das Risotto fließt"
+        },
+        {
+          "id": "s11",
+          "text": "Vom Herd ziehen und **1 Minute** zugedeckt ruhen lassen, dabei die Birne auf **Stufe 5** erwärmen.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": null
+        },
+        {
+          "id": "s12",
+          "text": "**80 g** Gorgonzola, kalte Butter und Parmesan kräftig einrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht mehr kochen, sonst trennt sich der Käse.",
+          "fertig": "das Risotto cremig vom Löffel fließt"
+        },
+        {
+          "id": "s13",
+          "text": "Mit Pfeffer und nur bei Bedarf Salz abschmecken; ist es zu fest, etwas heißen Gemüsefond einrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Erst probieren: Gorgonzola und Parmesan salzen kräftig."
+        },
+        {
+          "id": "s14",
+          "text": "Sofort auf die vorgewärmten Teller geben, Birne, Walnusskerne und **20 g** Gorgonzola darauf verteilen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Zum Schluss grob pfeffern."
+        }
+      ]
+    }
+  ]
+}
