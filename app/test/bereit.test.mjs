@@ -59,7 +59,7 @@ test('Teile zur Wahl: mit `braucht` nur, wenn das Gebrauchte erledigt, gekauft o
 
 test('„Größere Menge" ab der anderthalbfachen, Gefäße ab der doppelten', () => {
   const r = probeRezept('portionen');
-  const bei = (n) => { setzePortionen(r, n); return b.groessereMenge(r).length; };
+  const bei = (n) => { setzePortionen(r, n); return b.groessereMenge([{ r, bausteine: r.bausteine }]).length; };
   assert.equal(bei(2), 0);
   assert.equal(bei(3), 1);
   assert.equal(bei(4), 2);
@@ -67,6 +67,25 @@ test('„Größere Menge" ab der anderthalbfachen, Gefäße ab der doppelten', (
   r.ansatz = 6;
   assert.equal(bei(6), 0, 'ein Ansatz ist die einfache Menge');
   assert.equal(bei(7), 2);
+});
+
+test('„Größere Menge" nennt den Topf, wenn er nicht reicht und ein gewählter Teil ihn braucht; der Haken bleibt am Gerät', () => {
+  const r = { ...probeRezept('druck'), portionen: 4, portionenBis: 6 };
+  r.bausteine[0].geraete = ['Schnellkochtopf (6 l)'];
+  const [jus, teig] = r.bausteine;
+  const bei = (n, teile, ...mehr) => { setzePortionen(r, n); return b.groessereMenge([{ r, bausteine: teile }, ...mehr]); };
+  assert.deepEqual(bei(6, [jus]).slice(1), []);
+  const satz = 'Dafür braucht es einen Schnellkochtopf mit 8 l. Im 6-l-Topf in 2 Durchgängen kochen.';
+  assert.deepEqual(bei(8, [jus]).slice(1), [satz], 'statt „Topf- und Pfannengröße prüfen"');
+  assert.deepEqual(bei(8, [teig]).slice(1), ['Topf- und Pfannengröße prüfen.']);
+  assert.deepEqual(bei(8, [jus], { r: probeRezept('andere'), bausteine: [] }).slice(1), [`druck: ${satz}`]);
+  const knapp = { ...r, id: 'knapp', portionenBis: 4 };
+  setzePortionen(knapp, 5);
+  assert.deepEqual(b.groessereMenge([{ r: knapp, bausteine: [jus] }]), [satz], 'auch unter der anderthalbfachen Menge');
+  bei(6, [jus]);
+  b.setzeGeraet([{ r, bausteine: [jus] }], b.geraetSchluessel('Schnellkochtopf (6 l)'), true);
+  bei(8, [jus]);
+  assert.deepEqual(b.geraeteZeilen([{ r, bausteine: [jus] }]), [{ name: 'Schnellkochtopf (8 l)', key: 'geraet:Schnellkochtopf (6 l)', an: true }]);
 });
 
 // ---------- Vorauswahl (konzept-verbesserung.md 6.7) ----------

@@ -1,5 +1,5 @@
 // Bereitstellen: welche Teile, abzuhakende Zutaten, Geräte und für welchen Tag.
-import { heute } from '../helfer.js';
+import { heute, kurz } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { erledigt, faktor } from './rezepte.js';
 import { terminFuer, tagVon, geplant } from './plan.js';
@@ -10,6 +10,7 @@ import { kochAuswahl } from './kochen.js';
 import { wirdGekauft } from './einkauf.js';
 import { zutatAngabe } from './beugung.js';
 import { folgeMinuten } from './tagesrechnung.js';
+import { istDrucktopf, topfHinweis, topfName } from './topf.js';
 
 export const bereitHaken = (r) => z.bereit[r.id] || {};
 export function setzeBereit(r, key, an) {
@@ -47,22 +48,29 @@ const zaehle = (r, zeilen) => ({ fertig: zeilen.filter((k) => bereitHaken(r)[k])
 export const bereitStand = (r, bausteine) => zaehle(r, bereitSchluessel(r, bausteine));
 /**
  * Die Geräte mehrerer Gerichte, jedes einmal: [{ name, key, an }]. `paare`: [{ r, bausteine }]. Der Haken steht bei jedem Gericht, das
- * das Gerät braucht; so bleibt er, wenn man eines davon für sich öffnet.
+ * das Gerät braucht; so bleibt er, wenn man eines davon für sich öffnet. Der Schlüssel nennt das Gerät, wie es im Rezept steht, `name` den
+ * Schnellkochtopf in der nötigen Größe: Der Haken bleibt, wenn sich die Portionen ändern.
  */
 export function geraeteZeilen(paare) {
   const brauchen = (name) => paare.filter(({ r, bausteine }) => geraeteFuer(r, bausteine).includes(name));
   const namen = [...new Set(paare.flatMap(({ r, bausteine }) => geraeteFuer(r, bausteine)))];
-  return namen.map((name) => ({ name, key: geraetSchluessel(name), an: brauchen(name).every(({ r }) => bereitHaken(r)[geraetSchluessel(name)]) }));
+  return namen.map((name) => ({ name: topfName(name, brauchen(name).map(({ r }) => r)), key: geraetSchluessel(name), an: brauchen(name).every(({ r }) => bereitHaken(r)[geraetSchluessel(name)]) }));
 }
 export function setzeGeraet(paare, key, an) {
   for (const { r, bausteine } of paare) if (geraeteFuer(r, bausteine).some((name) => geraetSchluessel(name) === key)) setzeBereit(r, key, an);
 }
 
-/** Was bei größerer Menge anders ist, ab der anderthalbfachen: Sätze für die graue Zeile „Größere Menge". */
-export function groessereMenge(r) {
-  const f = faktor(r);
-  if (f < 1.5) return [];
-  return ['Aufkochen und Einkochen dauern länger. Es gilt das Fertig-Zeichen, nicht die Zeit.', ...(f >= 2 ? ['Topf- und Pfannengröße prüfen.'] : [])];
+/**
+ * Was bei größerer Menge anders ist: Sätze für die graue Zeile „Größere Menge", ab der anderthalbfachen des Gerichts, das am stärksten
+ * wächst. Reicht der Schnellkochtopf nicht, den ein gewählter Teil braucht, steht das je Gericht da, statt der allgemeinen Gefäßzeile.
+ */
+export function groessereMenge(paare) {
+  const topf = new Map(paare.filter(({ r, bausteine }) => geraeteFuer(r, bausteine).some(istDrucktopf)).map(({ r }) => [r, topfHinweis(r)]).filter(([, satz]) => satz));
+  return [
+    ...(paare.some(({ r }) => faktor(r) >= 1.5) ? ['Aufkochen und Einkochen dauern länger. Es gilt das Fertig-Zeichen, nicht die Zeit.'] : []),
+    ...[...topf].map(([r, satz]) => (paare.length > 1 ? `${kurz(r)}: ${satz}` : satz)),
+    ...(paare.some(({ r }) => faktor(r) >= 2 && !topf.has(r)) ? ['Topf- und Pfannengröße prüfen.'] : [])
+  ];
 }
 
 /** Länger als das ist kein Gericht für einen Tag, in Minuten bis zum letzten Handgriff. */

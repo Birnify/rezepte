@@ -6,7 +6,8 @@ import { probeRezept, mitIds } from './umgebung.mjs';
 const h = await import('../js/helfer.js');
 const { loeseKlammern, ohneKlammern } = await import('../js/modell/klammern.js');
 const { satzUmgerechnet, zutatenImSchritt } = await import('../js/modell/schrittzutaten.js');
-const { daten, faktor, portionen, setzePortionen, naechstePortionen, ansatzHinweis, grenzHinweis } = await import('../js/modell/rezepte.js');
+const { daten, faktor, portionen, setzePortionen, naechstePortionen, ansatzHinweis } = await import('../js/modell/rezepte.js');
+const { topfBedarf, topfHinweis, topfName, topfLiter } = await import('../js/modell/topf.js');
 const { timerBis, nachsehZeilen, lagerZeile, fertigZeile } = await import('../js/modell/schrittangaben.js');
 const { kochBild, weiter, zustandText, zustandMitGrad } = await import('../js/modell/kochfolge.js');
 const { z } = await import('../js/modell/stand.js');
@@ -108,36 +109,74 @@ test('Ansatz beim Backen: keine halbe Springform, auch nicht aus einem älteren 
   assert.equal(naechstePortionen(brot, -1), 1, 'ohne Ansatz bleibt die halbe Menge');
 });
 
-test('Grenze (`portionenBis`): Der Regler endet dort und sagt, warum; Gespeichertes darüber gilt als die Grenze und bleibt unberührt', () => {
+test('`portionenBis` begrenzt nichts: Der Regler geht bis 48, Gespeichertes gilt voll, ein Satz nennt den Topf', () => {
   const r = { ...probeRezept('schmor'), portionen: 4, portionenBis: 8, geraete: ['Schnellkochtopf (6 l)'] };
   daten.rezepte = [r];
   z.portionen = { schmor: 12 };
-  assert.deepEqual([portionen(r), faktor(r)], [8, 2]);
-  const satz = 'Mehr passt nicht in den Schnellkochtopf. Für mehr zweimal kochen.';
-  assert.deepEqual(portionenWahl(r), { zahl: 8, weniger: 7, mehr: null, saetze: [satz] });
-  assert.deepEqual(portionenWahl(r, { n: 7 }), { zahl: 7, weniger: 6, mehr: 8, saetze: [] });
+  assert.deepEqual([portionen(r), faktor(r)], [12, 3]);
+  const satz = 'Dafür braucht es einen Schnellkochtopf mit 10 l. Im 6-l-Topf in 2 Durchgängen kochen.';
+  assert.deepEqual(portionenWahl(r), { zahl: 12, weniger: 11, mehr: 13, saetze: [satz] });
+  assert.deepEqual(portionenWahl(r, { n: 8 }), { zahl: 8, weniger: 7, mehr: 9, saetze: [] }, 'bis zur Angabe reicht der Topf');
   assert.equal(z.portionen.schmor, 12, 'Ansehen ändert nichts');
   stellePortionen(r, 1);
-  assert.equal(z.portionen.schmor, 12, 'mehr geht nicht');
-  stellePortionen(r, -1);
-  assert.equal(z.portionen.schmor, 7);
-  setzePortionen(r, 20);
-  assert.equal(z.portionen.schmor, 8);
-  assert.equal(grenzHinweis({ ...r, geraete: ['Bräter'] }), 'Mehr passt nicht in den Topf. Für mehr zweimal kochen.');
-  assert.equal(ansatzHinweis({ ...r, id: 'huhn', portionen: 2, ansatz: 3, portionenBis: 3 }), 'Das Rezept reicht bis 3 Portionen.', 'verdoppelt wird nie');
+  assert.equal(z.portionen.schmor, 13);
+  setzePortionen(r, 48);
+  assert.deepEqual([portionenWahl(r).mehr, portionenWahl(r).saetze], [null, ['Dafür reicht kein üblicher Schnellkochtopf. Im 6-l-Topf in 6 Durchgängen kochen.']]);
+  assert.equal(ansatzHinweis({ ...r, id: 'huhn', portionen: 2, ansatz: 3, portionenBis: 3 }), 'Das Rezept reicht bis 3 Portionen. Ab 4 wird alles verdoppelt.');
+  z.portionen = {};
 });
 
-test('Grenze im Menü: Das begrenzte Gericht bleibt stehen, die anderen gehen weiter', () => {
-  const [suppe, braten] = [{ ...probeRezept('suppe'), portionen: 2 }, { ...probeRezept('braten'), portionen: 2, portionenBis: 4 }].map((r) => ({ ...r, kategorie: 'Hauptspeise' }));
+test('Topfbedarf: Liter × Portionen ÷ `portionenBis`, aufgerundet auf die nächste übliche Größe', () => {
+  const r = { ...probeRezept('schmor'), portionen: 4, portionenBis: 6, geraete: ['Schnellkochtopf'] };
+  const bei = (n, x = r) => { const { liter, reicht, durchgaenge } = topfBedarf(x, n); return [liter, reicht, durchgaenge]; };
+  assert.deepEqual([4, 6, 7, 8, 9, 10, 12, 13].map((n) => bei(n)), [
+    [6, true, 1], [6, true, 1], [8, false, 2], [8, false, 2], [10, false, 2], [10, false, 2], [12, false, 2], [null, false, 3]
+  ]);
+  const klein = { ...r, geraete: ['Schnellkochtopf (2,5 l)'] };
+  assert.deepEqual([bei(7, klein), bei(8, klein), bei(12, klein)], [[3, false, 2], [4.5, false, 2], [6, false, 2]]);
+  assert.match(topfHinweis(klein, 8), /mit 4,5 l\. Im 2,5-l-Topf in 2 /);
+  const fond = { ...r, portionen: 1.9, portionenBis: 1.9 };
+  assert.deepEqual([bei(1.9, fond), bei(2, fond), bei(3, fond), bei(4, fond)], [[6, true, 1], [6, true, 1], [10, false, 2], [null, false, 3]], '„2" am Fond ist seine Grundmenge');
+  const huhn = { ...r, portionen: 2, ansatz: 3, portionenBis: 3 };
+  assert.deepEqual([bei(3, huhn), bei(4, huhn)], [[6, true, 1], [12, false, 2]], 'im Ansatz wird gleich verdoppelt');
+  assert.equal(topfBedarf({ ...r, portionenBis: undefined }, 20), null);
+  assert.equal(topfHinweis({ ...r, portionenBis: undefined }, 20), '');
+});
+
+test('Topf in der Geräteliste: Die Größe wächst mit; solange er reicht, bleibt der Text des Rezepts', () => {
+  const r = { ...probeRezept('schmor'), portionen: 4, portionenBis: 6 };
+  const bei = (n, name, ...mehr) => { z.portionen = { schmor: n, zwei: 12 }; return topfName(name, [r, ...mehr]); };
+  assert.equal(bei(6, 'Schnellkochtopf (Vitaquick)'), 'Schnellkochtopf (Vitaquick)');
+  for (const name of ['Schnellkochtopf', 'Schnellkochtopf (6 l)', 'Schnellkochtopf (Vitaquick)']) assert.equal(bei(8, name), 'Schnellkochtopf (8 l)', name);
+  assert.equal(bei(8, 'Schnellkochtopf (6 l) mit Einsatz'), 'Schnellkochtopf (8 l) mit Einsatz');
+  assert.equal(bei(20, 'Schnellkochtopf'), 'Schnellkochtopf (mehr als 12 l)');
+  assert.equal(bei(8, 'Breiter Topf'), 'Breiter Topf');
+  assert.equal(bei(8, 'Schnellkochtopf', { ...r, id: 'zwei' }), 'Schnellkochtopf (12 l)', 'im Menü zählt der größte');
+  assert.deepEqual(['Schnellkochtopf (6 l)', 'Schnellkochtopf (4,5 Liter)', 'Schnellkochtopf', 'Bräter (5 l)'].map(topfLiter), [6, 4.5, null, null]);
+  z.portionen = {};
+});
+
+test('Menü: Die Zahl gilt für alle Gerichte; je Gericht, dessen Topf nicht reicht, ein Satz', () => {
+  const [suppe, braten] = [{ ...probeRezept('suppe'), portionen: 2 }, { ...probeRezept('braten'), portionen: 2, portionenBis: 4, geraete: ['Schnellkochtopf'] }].map((r) => ({ ...r, kategorie: 'Hauptspeise' }));
   daten.rezepte = [suppe, braten];
   z.portionen = { suppe: 4, braten: 4 };
   const bei = (n) => menuePortionen({ gerichte: [braten, suppe] }, n);
-  assert.deepEqual([bei(null).zahl, bei(null).mehr], [4, 5]);
-  const { zahl, mehr, saetze } = bei(6);
-  assert.deepEqual([zahl, mehr], [6, 7]);
-  assert.deepEqual(saetze, ['braten: höchstens 4 Portionen. Mehr passt nicht in den Topf. Für mehr zweimal kochen.']);
-  z.portionen = { suppe: 6, braten: 4 };
-  assert.equal(bei(null).zahl, 6, 'an der Grenze gilt als einig');
+  assert.deepEqual([bei(null).zahl, bei(null).mehr, bei(null).saetze], [4, 5, []]);
+  const satz = 'braten: Dafür braucht es einen Schnellkochtopf mit 10 l. Im 6-l-Topf in 2 Durchgängen kochen.';
+  assert.deepEqual([bei(6).zahl, bei(6).mehr, bei(6).saetze], [6, 7, [satz]]);
+  z.portionen = { suppe: 8, braten: 6 };
+  assert.deepEqual([bei(null).zahl, bei(null).saetze], [null, [satz]], 'verschieden gestellt: jedes mit seiner Zahl');
+  z.portionen = {};
+});
+
+test('Menü mit Fond: „2" ist seine Grundmenge und gilt als einig', () => {
+  const [fond, suppe] = [{ ...probeRezept('fond'), portionen: 1.9, portionenBis: 1.9 }, { ...probeRezept('suppe'), portionen: 2 }].map((r) => ({ ...r, kategorie: 'Hauptspeise' }));
+  daten.rezepte = [fond, suppe];
+  z.portionen = {};
+  const { zahl, weniger, mehr, saetze } = menuePortionen({ gerichte: [fond, suppe] });
+  assert.deepEqual([zahl, weniger, mehr, saetze], [2, 1, 3, []]);
+  setzePortionen(fond, 2);
+  assert.deepEqual([portionen(fond), faktor(fond)], [1.9, 1]);
   z.portionen = {};
 });
 
@@ -242,14 +281,16 @@ test('Portionsregler an krummer Grundmenge: jeder Tipp ändert die Anzeige, „1
   assert.equal(naechstePortionen(fond, -1, 2.2), 1);
   assert.equal(naechstePortionen(fond, -1, 1), 1);
   assert.equal(naechstePortionen(fond, 1, 1), 2.2);
-  assert.equal(naechstePortionen(fond, 1, 2.2), 2.2);
+  assert.equal(naechstePortionen(fond, 1, 2.2), 3);
+  assert.equal(naechstePortionen(fond, -1, 3), 2.2);
   const kalb = { ...fond, portionen: 1.9, portionenBis: 1.9 };
   assert.equal(naechstePortionen(kalb, -1, 1.9), 1);
   assert.equal(naechstePortionen(kalb, 1, 1), 1.9);
+  assert.equal(naechstePortionen(kalb, 1, 1.9), 3);
   const frei = { ...fond, portionen: 4, portionenBis: undefined };
   assert.equal(naechstePortionen(frei, 1, 4), 5);
   assert.equal(naechstePortionen(frei, -1, 4), 3);
   assert.equal(naechstePortionen(frei, 1, 48), 48);
-  assert.equal(naechstePortionen({ ...frei, portionenBis: 6 }, 1, 6), 6);
+  assert.equal(naechstePortionen({ ...frei, portionenBis: 6 }, 1, 6), 7);
   assert.equal(naechstePortionen({ ...frei, portionenBis: 6 }, 1, 5), 6);
 });

@@ -1,7 +1,7 @@
 // Der Plan: welche Gerichte, wann gegessen und an welchem Tag welcher Baustein gemacht wird.
 import { heute, tagMinus, tagPlus, tageZwischen, tagDatum, wochentag, portionenText } from '../helfer.js';
 import { z, speichern, STANDARD_ZEIT } from './stand.js';
-import { rezept, erledigt, portionen, begrenzt, setzePortionen } from './rezepte.js';
+import { rezept, erledigt, portionen, passendeZahl, setzePortionen } from './rezepte.js';
 import { gerichteIn, setzeTeile } from './vorgang.js';
 import { alsGericht, anrichtenVon, servierzeiten, zaehltMit } from './menue.js';
 import { gleicherTermin, hatBegonnen, menueVorgang, nurBegonnenes, wartendeTimer, gibPortionenFrei } from './lebenslauf.js';
@@ -197,7 +197,7 @@ function neueZahl(ids, datum, zeit, zahl) {
   const alle = eigene.length + partner.length > 1 ? [...eigene, ...(gedreht ? partner : [])].filter(zaehltMit) : eigene;
   const neue = zahl == null && datum ? eigene.filter((r) => !gleicherTermin(planEintrag(r) ?? {}, { datum, zeit })).filter(zaehltMit) : [];
   const gilt = zahl ?? (neue.length ? zahlAmTermin(ids, datum, zeit) : null);
-  return { zahl: gilt, gerichte: gilt == null ? [] : (zahl == null ? neue : alle).filter((r) => portionen(r) !== begrenzt(r, gilt) && !portionenSperre(r)) };
+  return { zahl: gilt, gerichte: gilt == null ? [] : (zahl == null ? neue : alle).filter((r) => portionen(r) !== passendeZahl(r, gilt) && !portionenSperre(r)) };
 }
 /** Für wie viele die Gerichte `ids` an diesem Termin gekocht werden, wenn im Blatt auf `zahl` gedreht ist (null: gar nicht); null, wenn jedes bleibt, wie es ist. */
 export const zahlFuerTermin = (ids, datum, zeit, zahl = null) => neueZahl(ids, datum, zeit, zahl).zahl;

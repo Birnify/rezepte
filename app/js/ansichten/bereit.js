@@ -2,7 +2,7 @@
 import { woher, ersetze, verlasse } from '../kern/router.js';
 import { adresse } from '../adressen.js';
 import { esc, fett, kurz, dauer, tagDatum, anzahl, grossAnfang, portionenText, heute } from '../helfer.js';
-import { rezept, baustein, portionen, faktor } from '../modell/rezepte.js';
+import { rezept, baustein, portionen } from '../modell/rezepte.js';
 import { terminFuer, menues } from '../modell/plan.js';
 import { menuePortionen } from '../modell/portionen.js';
 import { posten } from '../modell/tagesplan.js';
@@ -83,10 +83,8 @@ const laufKarte = ({ id, titel, stelle, verwerfen }) => `<div class="karte laufk
 
 const abschnitt = (titel, rechts) => `<div class="abschnitt bereitabschnitt"><h2>${titel}</h2><span>${rechts}</span></div>`;
 
-/** Beim Menü sagt es das Gericht mit der größten Vervielfachung. */
 function mengenZeile(paare) {
-  const [{ r }] = [...paare].sort((a, b) => faktor(b.r) - faktor(a.r));
-  const [satz, ...weitere] = groessereMenge(r);
+  const [satz, ...weitere] = groessereMenge(paare).map(esc);
   return satz ? `<div class="tonhinweis">${warnung}<div><p><b>Größere Menge:</b> ${satz}</p>${weitere.map((x) => `<p>${x}</p>`).join('')}</div></div>` : '';
 }
 

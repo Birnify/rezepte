@@ -6,6 +6,7 @@ import { mengenzahlen } from './mengenzahlen.mjs';
 import { fehlendeKuerzel } from './teilangaben.mjs';
 
 export const { kontrast, schriftAuf } = await import('../app/js/helfer.js');
+const { drucktoepfe, istDrucktopf, topfLiter } = await import('../app/js/modell/topf.js');
 
 export const UMRECHNUNG = 'daten/umrechnung.json';
 export const LAENGEN = { text: 160, hinweis: 90, fertig: 90, dabei: 40, 'vorab.hinweis': 60 };
@@ -37,6 +38,7 @@ export const REGELN = {
   'gezaehlt-bruch': 'gezählte Zutaten: ganze oder halbe Stück',
   ansatz: '„ansatz" ist eine ganze Zahl und nicht kleiner als „portionen"',
   'portionen-bis': '„portionenBis" ist eine Zahl und nicht kleiner als „portionen"',
+  'topf-liter': 'der Schnellkochtopf unter „geraete" nennt seine Größe („Schnellkochtopf (6 l)"); ohne Angabe gelten 6 l',
   statt: '„statt" nennt die Zutat desselben Teils, die ersetzt wird; „nur statt …" braucht es',
   kuerzel: 'Teil ohne Foto hat ein eigenes Kürzel aus zwei Zeichen',
   farbkontrast: 'Teilfarbe 3:1 zu Karte und Seitengrund, Schrift darauf 4,5:1',
@@ -46,7 +48,7 @@ export const REGELN = {
 };
 
 /** Diese sind nur Hinweise, keine Fehler: Ob etwas zu ändern ist, entscheidet der Blick ins Rezept. */
-export const HINWEISE = ['zahl-vorbereitung', 'bruchteil', 'brat-ende', 'eier-teig', 'zeiten'];
+export const HINWEISE = ['zahl-vorbereitung', 'bruchteil', 'brat-ende', 'eier-teig', 'topf-liter', 'zeiten'];
 /** `fertig-im-hinweis` ist beides: ohne das Wort „Fertig" nur ein Verdacht, die Meldung trägt dann `hinweis`. */
 export const istHinweis = (m) => HINWEISE.includes(m.regel) || m.hinweis === true;
 
@@ -350,12 +352,13 @@ function pruefeFarbe(b, melde) {
 
 // ---- Rezept und Sammlung ----
 
-const DRUCKTOPF = /schnellkochtopf|vitaquick/i;
 /** Kocht das Rezept im Schnellkochtopf, ohne zu sagen, wie viel hineinpasst? Nur erwähnt (Notizen, gekaufter Fond) zählt nicht. */
 export function ohneTopfgrenze(rezept) {
   const orte = [...(rezept.geraete ?? []), ...rezept.bausteine.flatMap((b) => [...(b.geraete ?? []), ...b.schritte.map((s) => s.text)])];
-  return rezept.portionenBis === undefined && orte.some((x) => DRUCKTOPF.test(x));
+  return rezept.portionenBis === undefined && orte.some(istDrucktopf);
 }
+/** Der Schnellkochtopf, bei dem eine Zahl steht, die sich nicht als Liter lesen lässt, sonst null. */
+export const topfOhneLiter = (rezept) => drucktoepfe(rezept).find((name) => /\d/.test(name) && !topfLiter(name)) ?? null;
 
 /** Alle Meldungen zu einem Rezept: [{ regel, rezept, teil, schritt, feld, text }]. */
 export function pruefeRezept7(rezept, umrechnung = {}) {
@@ -369,6 +372,7 @@ export function pruefeRezept7(rezept, umrechnung = {}) {
   if (rezept.portionenBis !== undefined && !(Number.isFinite(rezept.portionenBis) && rezept.portionenBis >= rezept.portionen)) {
     melde('portionen-bis', null, null, 'portionenBis', `muss eine Zahl ab ${alsText(rezept.portionen)} (portionen) sein`);
   }
+  if (drucktoepfe(rezept).length && !drucktoepfe(rezept).some((name) => /\d/.test(name))) melde('topf-liter', null, null, 'geraete', 'der Schnellkochtopf steht ohne Größe da, gerechnet wird mit 6 l');
   const arbeit = rezept.bausteine.map((b) => b.arbeit);
   const summe = arbeit.reduce((a, b) => a + b, 0);
   if (Number.isFinite(summe) && Number.isFinite(rezept.zeiten?.arbeit) && summe !== rezept.zeiten.arbeit) {

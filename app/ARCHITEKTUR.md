@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
+js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, topf, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -351,7 +351,9 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - **`dabei`** an einer laufenden Wartezeit macht die Pause zu „Nebenbei: …"; „Gerade ist nichts zu tun" steht nur da, wenn nichts zu tun ist (`pausenBild`).
 - **Runden** steht allein in `skaliere` und `mengeText` (`helfer.js`), nach Einheit und Größe; nie 0. Der Satz rundet wie die Zutatenliste.
 - **`ansatz`:** `faktor(r)` liefert ganze Ansätze, `ansatzHinweis(r)` den Satz am Regler. Wer Mengen braucht, nimmt `faktor`, nie Portionen durch Portionen.
-- **`portionenBis`:** `begrenzt` (`rezepte.js`) wirkt in `portionen(r)`, also überall. Ein gespeicherter Wert darüber bleibt stehen, gerechnet und gezeigt wird die Grenze; den Satz am Regler liefert `grenzHinweis`.
+- **`portionenBis`** begrenzt nichts, es sagt, bis wohin der Schnellkochtopf des Rezepts reicht. `modell/topf.js` rechnet daraus: `topfBedarf` (nötige Größe, Durchgänge),
+  `topfHinweis` (Satz am Regler, im Termin-Blatt, beim Bereitstellen über `groessereMenge`), `topfName` (Gerätelisten). Der Haken am Gerät hängt am Namen im Rezept, nicht an der gezeigten Größe.
+- **Krumme Grundmenge** (Fond: 1,9 steht als „2" da): `passendeZahl` setzt die Zahl des Rezepts ein, sobald eine Zahl genauso dasteht.
 - `timerBis` schreibt der Bau in `daten.json` (oberes Ende der Spanne); der Timer steht auf der unteren Grenze. `geraet` kann fehlen oder `null` sein.
 - `test/alle-portionen.test.mjs` prüft alle Texte aller Rezepte bei 1 bis 12 Portionen.
 

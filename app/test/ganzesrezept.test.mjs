@@ -107,6 +107,8 @@ test('Geräte: auch die ohne Teil und die der Teile, die gekauft werden', () => 
   assert.ok(g.geraete(BOEUF).includes('Edelstahlpfanne'));
   const x = { id: 'x', geraete: ['Topf', 'Nudelmaschine'], bausteine: [{ id: 'a', geraete: ['Topf'], schritte: [], zukaufen: null }, { id: 'b', geraete: ['Nudelmaschine'], schritte: [], zukaufen: { name: 'Teig' } }] };
   assert.deepEqual(g.geraete(x), ['Topf', 'Nudelmaschine']);
+  const topf = { ...x, portionen: 8, portionenBis: 6, geraete: ['Schnellkochtopf'], bausteine: [{ id: 'a', geraete: ['Schnellkochtopf'], schritte: [], zukaufen: null }] };
+  assert.deepEqual(g.geraete(topf), ['Schnellkochtopf (8 l)'], 'die Größe wächst mit');
 });
 
 test('der Bildnachweis steht nicht unter den Notizen', () => {

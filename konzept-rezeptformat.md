@@ -39,7 +39,7 @@ Stand 27.12.2026 (Abschnitt 8 neu: Felder der Stufe 7). Ergänzt `plan/bauplan.m
 | `vorrat` je Name überall gleich und in `daten/vorrat.json` | Salz | Butter mal Vorrat, mal nicht |
 | `zukaufen` nur, wenn das Produkt Zutaten und Schritte vollständig ersetzt; Name wie im Laden | „Nudelteig, frisch", 200 g | „Jus" |
 
-Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahlen in `{…}` (8.1). Gefäße rechnet sie nicht um; ab doppelter Menge zeigt sie „Topf- und Pfannengröße prüfen".
+Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahlen in `{…}` (8.1). Gefäße rechnet sie nicht um, nur den Schnellkochtopf in der Geräteliste (`portionenBis`, 8.4); sonst zeigt sie ab doppelter Menge „Topf- und Pfannengröße prüfen".
 
 ## 4. Schritte im Kochmodus
 
@@ -87,7 +87,7 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 | Schritt `dabei` ≤ 40 Zeichen, nur bei `frei: true`; kurzer Text ohne Punkt, der Satz nennt es ebenfalls | Hände frei heißt nicht: gar nichts tun | Teilseite und ganzes Rezept: „Hände frei · 1 Std. 30 Min. · alle 15 Min. rühren" |
 | Schritt `geraet` (8.3) | Ofen wird nicht doppelt belegt | Kochfolge, Ablauf-Blatt |
 | Rezept `ansatz` (8.4) | Unteilbares rechnet in ganzen Ansätzen | Portionsregler |
-| Rezept `portionenBis` (8.4) | Mehr passt nicht in den Topf | Portionsregler endet dort und sagt, warum |
+| Rezept `portionenBis` (8.4) | Bis hierhin reicht der genannte Schnellkochtopf | darüber nennen Portionsregler, Geräteliste und Bereitstellen die nötige Topfgröße |
 | Zutat `statt` (8.4) | Ersatz für eine andere Zutat desselben Teils | steht im Rezept, wird nicht gekauft |
 | Baustein `kuerzel` (8.5) | Kreis ohne Foto | alle Listen |
 | Schritt `frei` (Pflicht bei Timer) | Wartezeit lässt sich mit anderen Teilen füllen | Kochfolge |
@@ -201,7 +201,7 @@ Portionen, für die ein ganzer Ansatz reicht; nur bei unteilbarer Hauptzutat. Ga
 
 Ob ein Rezept `ansatz` braucht, erkennt die Prüfung nicht.
 
-**`portionenBis` (Rezept):** höchste Portionszahl, nicht kleiner als `portionen`. Pflicht (Warnung), sobald ein Schnellkochtopf unter `geraete` oder in einem Schritt steht. Gerechnet wird mit 6 l Inhalt (Fissler Vitaquick, höchstens zwei Drittel, also 4 l) und allem, was im Topf ist: Knochen, Fleisch, Gemüse, Flüssigkeit. Schäumt der Inhalt (Milch, Hülsenfrüchte), etwa die Hälfte, rund 3 l. Abgerundet auf ganze Portionen; ist der Topf schon mit der Grundmenge voll, ist `portionenBis` gleich `portionen`. Hinweise an den Schritten sagen dann nicht mehr „in zwei Durchgängen“, sondern nennen den Füllstand.
+**`portionenBis` (Rezept):** So viele Portionen fasst der Schnellkochtopf, den das Rezept nennt, in einem Durchgang; nicht kleiner als `portionen`. Es begrenzt nichts: Der Regler geht weiter, die App nennt darüber die nötige Größe (Liter × Portionen ÷ `portionenBis`, aufgerundet auf 2,5 / 3 / 4,5 / 6 / 8 / 10 / 12 l; mit `ansatz` zählt die Menge in ganzen Ansätzen) und die Zahl der Durchgänge. Die Liter stehen am Gerät: „Schnellkochtopf (6 l)“; ohne Angabe gelten 6 l (Hinweis in `pruefen.mjs`), eine unlesbare ist eine Warnung. Pflicht (Warnung), sobald ein Schnellkochtopf unter `geraete` oder in einem Schritt steht. Gerechnet wird mit 6 l Inhalt (Fissler Vitaquick, höchstens zwei Drittel, also 4 l) und allem, was im Topf ist: Knochen, Fleisch, Gemüse, Flüssigkeit. Schäumt der Inhalt (Milch, Hülsenfrüchte), etwa die Hälfte, rund 3 l. Abgerundet auf ganze Portionen; ist der Topf schon mit der Grundmenge voll, ist `portionenBis` gleich `portionen`. Hinweise an den Schritten sagen dann nicht mehr „in zwei Durchgängen“, sondern nennen den Füllstand.
 
 **`statt` (Zutat):** Name einer anderen Zutat desselben Teils, die diese ersetzt („Kalbsfond, dunkel“ mit `"statt": "Demi-Glace"`). Gekauft wird nur die genannte. Pflicht, wenn die `vorbereitung` „nur statt …“ sagt. Die Zutat bleibt an ihrem Platz in der Liste.
 

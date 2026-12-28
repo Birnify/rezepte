@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import './umgebung.mjs';
 import { WURZEL, pruefeAlles } from '../../werkzeug/pruefen.mjs';
 import { mengenzahlen } from '../../werkzeug/mengenzahlen.mjs';
-import { pruefeRezept7, pruefeFormat7, pruefeUmrechnung, kontrast, schriftAuf, zaehlung, zeile, istHinweis, ohneTopfgrenze, REGELN } from '../../werkzeug/format7.mjs';
+import { pruefeRezept7, pruefeFormat7, pruefeUmrechnung, kontrast, schriftAuf, zaehlung, zeile, istHinweis, ohneTopfgrenze, topfOhneLiter, REGELN } from '../../werkzeug/format7.mjs';
 import { kuerzelVorschlag, fehlendeKuerzel, setzeKuerzel, setzeFarben, TEILFARBEN } from '../../werkzeug/teilangaben.mjs';
 import { vergibIds, ZAEHLER } from '../../werkzeug/schritt-ids.mjs';
 
@@ -287,6 +287,14 @@ test('portionenBis: Zahl ab der Grundmenge; ein Schnellkochtopf ohne Grenze fäl
   assert.ok(ohneTopfgrenze(rezept(teil(), { geraete: ['Schnellkochtopf (6 l)'] })));
   assert.ok(ohneTopfgrenze(rezept(teil({ schritte: [{ text: 'Im Schnellkochtopf garen.' }] }))));
   assert.ok(!ohneTopfgrenze(rezept(teil(), { geraete: ['Vitaquick'], portionenBis: 4 })));
+});
+
+test('Topfgröße: Eine unlesbare Angabe fällt auf, eine fehlende ist nur ein Hinweis (dann gelten 6 l)', () => {
+  const mit = (...geraete) => rezept(teil(), { geraete, portionenBis: 4 });
+  assert.deepEqual(['Schnellkochtopf (6 l)', 'Schnellkochtopf (4,5 Liter)', 'Schnellkochtopf', 'Schnellkochtopf (6 ltr.)'].map((g) => topfOhneLiter(mit(g))), [null, null, null, 'Schnellkochtopf (6 ltr.)']);
+  const fehlt = pruefeRezept7(mit('Schnellkochtopf')).filter((m) => m.regel === 'topf-liter');
+  assert.deepEqual([fehlt.length, fehlt.every(istHinweis)], [1, true]);
+  assert.equal(pruefeRezept7(mit('Schnellkochtopf (6 l)')).filter((m) => m.regel === 'topf-liter').length, 0);
 });
 
 test('statt: nennt eine andere Zutat des Teils; „nur statt …" allein genügt nicht', () => {

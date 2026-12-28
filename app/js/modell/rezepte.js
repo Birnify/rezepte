@@ -22,23 +22,17 @@ export const gerichtVon = (r, b) => r.gerichte?.find((x) => x.bausteine.includes
 /** Backen: nur halbe, einfache, doppelte Menge; einen Ansatz (die Springform) gibt es nicht halb. */
 const backstufen = (r) => [...(r.ansatz ? [] : [r.portionen / 2]), r.portionen, r.portionen * 2];
 
-/** Die Zahl `n`, höchstens so viele, wie in einem Durchgang in den Topf passen (`portionenBis` im Rezept). */
-export const begrenzt = (r, n) => Math.min(n, r.portionenBis ?? Infinity);
-/** Der Satz am Regler, sobald `zahl` die Grenze erreicht, sonst leer. */
-export const grenzHinweis = (r, zahl = portionen(r)) => (zahl < (r.portionenBis ?? Infinity) ? ''
-  : `Mehr passt nicht in den ${r.geraete?.some((g) => /schnellkochtopf/i.test(g)) ? 'Schnellkochtopf' : 'Topf'}. Für mehr zweimal kochen.`);
+/** Die Zahl `n`; steht sie genauso da wie die des Rezepts (Fond: 1,9 heißt „2"), gilt die des Rezepts. */
+export const passendeZahl = (r, n) => (portionenZahl(n) === portionenZahl(r.portionen) ? r.portionen : n);
 
-/**
- * Eine früher eingestellte halbe Menge gilt nicht mehr, wenn das Rezept inzwischen in Ansätzen rechnet, und eine zu große nicht, wenn es
- * inzwischen eine Grenze hat. Gespeichert bleibt sie, bis jemand am Regler dreht.
- */
+/** Eine früher eingestellte halbe Menge gilt nicht mehr, wenn das Rezept inzwischen in Ansätzen rechnet. Gespeichert bleibt sie, bis jemand am Regler dreht. */
 export function portionen(r) {
-  const n = begrenzt(r, z.portionen[r.id] || r.portionen);
+  const n = z.portionen[r.id] ? passendeZahl(r, z.portionen[r.id]) : r.portionen;
   return r.ansatz && r.kategorie === 'Backen' && n < r.portionen ? r.portionen : n;
 }
 
 /** Wie viele ganze Ansätze diese Portionszahl braucht (`ansatz`: für wie viele einer reicht). */
-const ansaetze = (r, n) => Math.max(1, Math.ceil(n / r.ansatz - 1e-9));
+export const ansaetze = (r, n) => Math.max(1, Math.ceil(n / r.ansatz - 1e-9));
 /** Womit alle Mengen malgenommen werden: Mit `ansatz` nur ganze Vielfache, denn eine Gans gibt es nicht anderthalbmal. */
 export const faktor = (r) => (r.ansatz ? ansaetze(r, portionen(r)) : portionen(r) / r.portionen);
 
@@ -54,7 +48,7 @@ export function ansatzHinweis(r, zahl = portionen(r)) {
   const n = ansaetze(r, zahl);
   if (n === 1) {
     const reicht = ansatz === 1 ? '1 Portion ist das ganze Rezept.' : `Das Rezept reicht bis ${ansatz} Portionen.`;
-    return begrenzt(r, ansatz + 1) > ansatz ? `${reicht} Ab ${ansatz + 1} wird alles verdoppelt.` : reicht;
+    return `${reicht} Ab ${ansatz + 1} wird alles verdoppelt.`;
   }
   const [von, bis] = [ansatz * (n - 1) + 1, ansatz * n];
   return `Für ${von === bis ? von : `${von} bis ${bis}`} Portionen wird alles ${MAL[n] ?? `mal ${n} genommen`}.`;
@@ -63,16 +57,13 @@ export function ansatzHinweis(r, zahl = portionen(r)) {
 /** Nächste Portionszahl nach `n`; richtung ist -1 oder 1. */
 export function naechstePortionen(r, richtung, n = portionen(r)) {
   if (r.kategorie !== 'Backen') {
-    // Gestellt wird in ganzen Portionen. Von einer krummen Zahl (Fond: 2,2) geht es zur nächsten ganzen, deren Anzeige sich ändert,
-    // nach oben höchstens bis zur Grenze: Jeder Tipp ändert, was dasteht, und „1 Portion" rechnet mit 1.
+    // Gestellt wird in ganzen Portionen. Eine Zahl, die genauso dasteht wie die jetzige, wird übersprungen, und wo die krumme des
+    // Rezepts (Fond: 2,2) als „2" dasteht, gilt sie: Jeder Tipp ändert, was dasteht, und „1 Portion" rechnet mit 1.
     let k = richtung < 0 ? Math.ceil(n) - 1 : Math.floor(n) + 1;
-    while (richtung < 0 && k > 1 && portionenZahl(k) === portionenZahl(n)) k -= 1;
-    if (k < 1 || k > 48) return n;
-    const bis = r.portionenBis ?? Infinity;
-    const x = k > bis || portionenZahl(bis) === portionenZahl(k) ? bis : k;
-    return portionenZahl(x) === portionenZahl(n) ? n : x;
+    while (k >= 1 && portionenZahl(k) === portionenZahl(n)) k += richtung;
+    return k < 1 || k > 48 ? n : passendeZahl(r, k);
   }
-  const stufen = backstufen(r).filter((x) => begrenzt(r, x) === x);
+  const stufen = backstufen(r);
   return stufen[Math.min(stufen.length - 1, Math.max(0, stufen.indexOf(n) + richtung))];
 }
 /**
@@ -80,7 +71,7 @@ export function naechstePortionen(r, richtung, n = portionen(r)) {
  * zu dem Durchgang, der den Plan verlassen hat (`auslaufend`): Sein Ende nimmt sie nicht mit.
  */
 export function setzePortionen(r, n) {
-  z.portionen[r.id] = begrenzt(r, n);
+  z.portionen[r.id] = passendeZahl(r, n);
   delete z.auslaufend[r.id];
   speichern();
 }

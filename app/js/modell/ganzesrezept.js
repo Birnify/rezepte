@@ -2,6 +2,7 @@
 import { dauer, zahl, minutenText } from '../helfer.js';
 import { wirdGekauft } from './einkauf.js';
 import { geraeteFuer } from './bereit.js';
+import { topfName } from './topf.js';
 import { teilZeit } from './tagesrechnung.js';
 import { gartNoch, ruhewort } from './kochfolge.js';
 import { istFrei } from './kochteil.js';
@@ -17,8 +18,8 @@ export const vorlaufWort = (tage) => (tage === 0 ? 'am Tag' : tage === 1 ? 'am V
 /** So viele Schritte zeigt die Seite: alle, auch die der Teile, die gekauft werden (die Seite zeigt das ganze Rezept). */
 export const schrittZahl = (r) => r.bausteine.reduce((n, b) => n + b.schritte.length, 0);
 
-/** Die Geräte, jedes einmal, für alle Teile. Manche stehen nur am Rezept, ohne Teil. */
-export const geraete = (r) => [...new Set([...(r.geraete ?? []), ...geraeteFuer(r, r.bausteine)])];
+/** Die Geräte, jedes einmal, für alle Teile, der Schnellkochtopf in der nötigen Größe. Manche stehen nur am Rezept, ohne Teil. */
+export const geraete = (r) => [...new Set([...(r.geraete ?? []), ...geraeteFuer(r, r.bausteine)].map((name) => topfName(name, [r])))];
 
 const inWorten = (min) => (Number.isInteger(min) ? dauer(min) : `${minutenText(min)} Min.`);
 /** „8–10 Min.", „12–24 Std.", „1 Std.–1 Std. 15 Min."; ohne Ende nur „45 Min." */
