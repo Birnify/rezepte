@@ -1,5 +1,6 @@
 {
   "Backpulver": { "gramm": { "ml": 0.8 }, "einheit": "g" },
+  "Bärlauchbutter": { "gramm": { "ml": 0.95 }, "einheit": "g" },
   "Basilikum": { "gramm": { "Bund": 20, "Zweig": 2, "Blatt": 0.4 }, "einheit": "Bund" },
   "Bio-Orange": { "gramm": { "Stück": 200 }, "einheit": "Stück" },
   "Bio-Orange, Schale": { "gramm": { "Stück": 25 }, "kauf": "Bio-Orange" },

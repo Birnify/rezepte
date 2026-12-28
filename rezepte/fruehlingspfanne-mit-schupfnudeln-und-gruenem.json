@@ -2,20 +2,24 @@
   "id": "fruehlingspfanne-mit-schupfnudeln-und-gruenem",
   "titel": "Frühlingspfanne mit Schupfnudeln und grünem Spargel",
   "kurztitel": "Frühlingspfanne",
-  "untertitel": "mit Schupfnudeln und grünem Spargel",
+  "untertitel": "mit Kräuterseitlingen, Salbei und Cherrytomaten",
   "kategorie": "Hauptspeise",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 35,
-    "gesamt": 35,
-    "amTag": 35
+    "arbeit": 35
   },
   "bild": "bilder/fruehlingspfanne-mit-schupfnudeln-und-gruenem.jpg",
-  "quelle": "https://www.chefkoch.de/rezepte/4030571620506729/Fruehlingspfanne-mit-Schupfnudeln-und-gruenem-Spargel.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
-  "notizen": [],
+  "quelle": "https://www.chefkoch.de/rezepte/4030571620506729/Fruehlingspfanne-mit-Schupfnudeln-und-gruenem-Spargel.html",
+  "notizen": [
+    "Schupfnudeln, grüner Spargel und Kräuterseitlinge werden nacheinander gebraten, die Bärlauchbutter kommt erst zum Schluss dazu.",
+    "Statt Bärlauchbutter geht Kräuterbutter, statt Olivenöl auch Chiliöl.",
+    "Frischer: zum Schluss etwas Zitronenabrieb oder ein Spritzer Zitronensaft."
+  ],
   "geraete": [
-    "große Pfanne"
+    "große beschichtete Pfanne"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -66,8 +70,7 @@
         {
           "menge": 1.5,
           "einheit": "EL",
-          "name": "Bärlauchbutter",
-          "vorbereitung": "oder Kräuterbutter"
+          "name": "Bärlauchbutter"
         },
         {
           "menge": 250,
@@ -76,11 +79,10 @@
           "vorbereitung": "aus dem Kühlregal"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 2,
+          "einheit": "EL",
           "name": "Olivenöl",
-          "vorrat": true,
-          "vorbereitung": "oder Chiliöl, etwas bei Bedarf"
+          "vorrat": true
         },
         {
           "menge": 100,
@@ -88,74 +90,108 @@
           "name": "Cherrytomaten"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 25,
+          "einheit": "g",
           "name": "Parmesan",
           "vorbereitung": "gehobelt"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "frisch gemahlen"
         }
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "Pinienkerne ohne Fett auf **Stufe 5** goldbraun rösten und beiseitestellen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s02",
-          "text": "Schalotte abziehen und fein hacken.",
+          "text": "Schalotte abziehen und fein hacken, Salbei waschen und die Blätter abzupfen, Cherrytomaten waschen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Spargelenden großzügig abschneiden, Stangen in mundgerechte Stücke schneiden.",
+          "text": "Spargel waschen, unten **2–3 cm** abschneiden und die Stangen in **3 cm** lange Stücke schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Dicke Stangen längs halbieren, nur faserige im unteren Drittel schälen."
         },
         {
           "id": "s04",
-          "text": "Kräuterseitlinge putzen und längs in dünne Scheiben schneiden.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s05",
-          "text": "Salbeiblätter grob zupfen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s06",
-          "text": "Bärlauchbutter in der großen Pfanne auf **Stufe 5** schmelzen.",
+          "text": "Kräuterseitlinge trocken abreiben und längs in dünne Scheiben schneiden.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Kräuterbutter geht auch."
+          "hinweis": "Nicht waschen, sie saugen sich voll."
+        },
+        {
+          "id": "s01",
+          "text": "**15 g** Pinienkerne in der großen Pfanne ohne Fett **3 Minuten** auf **Stufe 5** unter Rühren rösten, in eine Schale geben.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Dabeibleiben, sie verbrennen schnell. Die Pfanne wird gleich weiterbenutzt.",
+          "fertig": "die Pinienkerne goldbraun sind und duften"
+        },
+        {
+          "id": "s11",
+          "text": "**1 EL** Olivenöl auf **Stufe 6** erhitzen, **250 g** Schupfnudeln **6–8 Minuten** braten, auf einen Teller geben.",
+          "timer": 6,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Nur alle 2 Minuten wenden.",
+          "fertig": "sie rundum goldbraun sind"
         },
         {
           "id": "s07",
-          "text": "Schalotte, Schupfnudeln und Spargel **5–10 Minuten** in der Butter schwenken.",
-          "timer": 5,
+          "text": "**1 EL** Olivenöl in die Pfanne geben und **250 g** Spargel **4 Minuten** auf **Stufe 6** braten, ab und zu schwenken.",
+          "timer": 4,
           "frei": false,
           "waehrend": null,
-          "fertig": "der Spargel etwas weicher ist, aber noch Biss hat"
+          "fertig": "der Spargel Farbe hat, aber noch Biss"
         },
         {
           "id": "s08",
-          "text": "Kräuterseitlinge und Salbei mitbraten, dabei immer wieder durchschwenken.",
+          "text": "**75 g** Kräuterseitlinge neben den Spargel legen und **3 Minuten** braten, einmal wenden.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Liegen lassen, damit sie braten und nicht dünsten.",
+          "fertig": "die Pilze goldbraun sind"
+        },
+        {
+          "id": "s12",
+          "text": "Auf **Stufe 4** zurückschalten, Schalotte und Salbei zugeben und **2 Minuten** mitbraten.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Schalotte glasig ist"
+        },
+        {
+          "id": "s06",
+          "text": "Schupfnudeln zurück in die Pfanne geben, **1,5 EL** Bärlauchbutter zugeben und alles darin schwenken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Etwas Öl zugeben, falls die Schupfnudeln die Butter schon aufgenommen haben"
+          "fertig": "die Butter geschmolzen ist und alles überzieht"
         },
         {
           "id": "s09",
-          "text": "Haben die Pilze die gewünschte Konsistenz, Cherrytomaten im Ganzen zugeben und kurz warm dünsten.",
-          "timer": null,
-          "waehrend": null
+          "text": "**100 g** Cherrytomaten zugeben, **2 Minuten** auf **Stufe 4** schwenken, mit Salz und Pfeffer abschmecken.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Vorsichtig salzen, vieles ist schon gesalzen.",
+          "fertig": "die Tomaten heiß und leicht weich sind"
         },
         {
           "id": "s10",
-          "text": "Pinienkerne unterheben und mit gehobeltem Parmesan bestreut servieren.",
+          "text": "Pinienkerne unterheben und mit **25 g** gehobeltem Parmesan bestreut servieren.",
           "timer": null,
           "waehrend": null
         }
