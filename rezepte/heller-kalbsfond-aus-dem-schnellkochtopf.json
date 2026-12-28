@@ -230,6 +230,7 @@
           "text": "Auf **Stufe 5** zurückschalten und **90 Minuten** auf **Ring 2** halten.",
           "timer": 90,
           "frei": true,
+          "dabei": "Ring 2 im Blick behalten",
           "waehrend": null
         },
         {

@@ -183,6 +183,7 @@
           "text": "Auf **Ring 2** bringen und **35 Minuten** auf **Stufe 5** halten.",
           "timer": 35,
           "frei": true,
+          "dabei": "Ring 2 im Blick behalten",
           "waehrend": null,
           "hinweis": "Sinkt der Ring, eine Stufe höher stellen."
         },

@@ -281,6 +281,7 @@
           "text": "Auf **Stufe 2–3** zurückschalten und **35 Minuten** unter Druck garen.",
           "timer": 35,
           "frei": true,
+          "dabei": "Ring 2 im Blick behalten",
           "waehrend": null,
           "hinweis": "Ring 2 halten"
         },

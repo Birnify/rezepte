@@ -214,6 +214,7 @@
           "text": "Deckel schließen, auf **Ring 2** bringen und **50 Minuten** auf **Stufe 5** halten.",
           "timer": 50,
           "frei": true,
+          "dabei": "Ring 2 im Blick behalten",
           "waehrend": null,
           "hinweis": "Hitze so regeln, dass der Ring stehen bleibt."
         },

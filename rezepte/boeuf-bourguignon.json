@@ -294,6 +294,7 @@
           "text": "Deckel schließen, auf **Stufe 9** bis **Ring 2** ankochen, dann **45 Minuten** auf **Stufe 5** halten.",
           "timer": 45,
           "frei": true,
+          "dabei": "Ring 2 im Blick behalten",
           "waehrend": null,
           "hinweis": "Dabei auf Ring 2 halten"
         },

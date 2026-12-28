@@ -302,6 +302,7 @@
           "text": "Auf **Stufe 5** zurückschalten und **2 Stunden** auf **Ring 2** halten.",
           "timer": 120,
           "frei": true,
+          "dabei": "Ring 2 im Blick behalten",
           "waehrend": null
         },
         {
@@ -309,6 +310,7 @@
           "text": "Weitere **30 Minuten** auf **Ring 2** halten.",
           "timer": 30,
           "frei": true,
+          "dabei": "Ring 2 im Blick behalten",
           "waehrend": null,
           "hinweis": "Insgesamt 2 Stunden 30 Minuten"
         },

@@ -290,6 +290,7 @@
           "text": "Deckel schließen, auf **Ring 2** bringen und **30 Minuten** auf **Stufe 5** garen.",
           "timer": 30,
           "frei": true,
+          "dabei": "Ring 2 im Blick behalten",
           "waehrend": null,
           "hinweis": "Achtung: Topf steht unter Druck"
         },

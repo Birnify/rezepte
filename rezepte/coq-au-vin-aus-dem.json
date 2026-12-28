@@ -303,6 +303,7 @@
           "text": "**12 Minuten** auf **Ring 2** halten, dafür auf **Stufe 5** zurückschalten.",
           "timer": 12,
           "frei": true,
+          "dabei": "Ring 2 im Blick behalten",
           "waehrend": null,
           "hinweis": "Einzelne Keulen über {=350} g: 14 Minuten"
         },

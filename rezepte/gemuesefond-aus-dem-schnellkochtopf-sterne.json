@@ -233,6 +233,7 @@
           "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen (ca. **10 Minuten**).",
           "timer": 10,
           "frei": true,
+          "dabei": "Ring 2 im Blick behalten",
           "waehrend": null,
           "hinweis": "Achtung: Topf steht unter Druck"
         },
@@ -241,6 +242,7 @@
           "text": "Auf **Stufe 5** zurückschalten und **15 Minuten** auf **Ring 2** halten.",
           "timer": 15,
           "frei": true,
+          "dabei": "Ring 2 im Blick behalten",
           "waehrend": null
         },
         {
