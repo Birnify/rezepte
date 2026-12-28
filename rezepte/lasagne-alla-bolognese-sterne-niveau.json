@@ -10,7 +10,7 @@
   "portionen": 2,
   "ansatz": 3,
   "zeiten": {
-    "arbeit": 80,
+    "arbeit": 95,
     "gesamt": 140,
     "amTag": 140
   },
@@ -21,7 +21,7 @@
     "Bologneser Art: dünne Eierpasta, wenig, aber kräftiges Ragù, Béchamel, Parmesan; kein Mozzarella, keine dicke Sauce.",
     "Ragù: aus dem Schnellkochtopf (Ragù alla Bolognese), aufgetaut; dick und saftig, nicht suppig.",
     "Béchamel: Teilmenge von Béchamel (Sterne-Niveau). Aus Vorrat 400 ml mit 2–3 EL Milch auf Stufe 4 erwärmen.",
-    "200 g Pastateig (Eiteig) entsprechen etwa 130 g Mehl. Spinatteig ist klassisch. Platten so dünn, dass die Hand durchscheint.",
+    "Pastateig: 130 g Mehl und 75 g Ei ergeben ca. 200 g Teig. Spinatteig ist klassisch. Platten so dünn, dass die Hand durchscheint.",
     "Form ca. 20 × 15 cm, mind. 5 cm hoch (ca. 1,5 l). Größere Form: nur 3–4 Schichten, Mengen je Schicht anpassen.",
     "Notfalls 120 g getrocknete Platten: vorkochen, oder Ragù mit 100 ml Wasser verdünnen und 10 Min. länger backen,",
     "dabei die ersten 20 Minuten mit Alufolie abdecken.",
@@ -35,7 +35,8 @@
     "Nudelmaschine",
     "Auflaufform",
     "Palette",
-    "Kernthermometer"
+    "Kernthermometer",
+    "Frischhaltefolie"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -226,16 +227,17 @@
         "menge": 200,
         "einheit": "g"
       },
-      "arbeit": 25,
+      "arbeit": 40,
       "geraete": [
-        "Nudelmaschine"
+        "Nudelmaschine",
+        "Frischhaltefolie"
       ],
       "zutaten": [
         {
-          "menge": 200,
+          "menge": 90,
           "einheit": "g",
-          "name": "Pastateig",
-          "vorbereitung": "Eiteig, oder frische Lasagneplatten"
+          "name": "Mehl Tipo 00",
+          "vorrat": true
         },
         {
           "menge": null,
@@ -257,9 +259,50 @@
           "name": "Wasser",
           "vorrat": true,
           "vorbereitung": "Kochwasser"
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Semola rimacinata"
+        },
+        {
+          "menge": 75,
+          "einheit": "g",
+          "name": "Vollei",
+          "vorrat": true,
+          "vorbereitung": "1 Ei Größe M wiegt ca. 50 g, zimmerwarm"
         }
       ],
       "schritte": [
+        {
+          "id": "s07",
+          "text": "**90 g** Mehl Tipo 00 und **40 g** Semola rimacinata mischen, häufen und eine Mulde drücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s08",
+          "text": "**75 g** Vollei verquirlen, in die Mulde gießen und mit der Gabel von innen nach außen zu dickem Brei rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s09",
+          "text": "Den Mehlrand darüberschieben, zum Kloß drücken und **10 Minuten** kneten, bis der Pastateig glatt und seidig matt ist.",
+          "timer": 10,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Bröselt er nach 3 Min. noch: Hände anfeuchten, weiterkneten.",
+          "fertig": "eine Delle im Teig langsam zurückfedert"
+        },
+        {
+          "id": "s10",
+          "text": "Den Pastateig luftdicht in Folie **45 Minuten** bei Raumtemperatur ruhen lassen.",
+          "timer": 45,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Mindestens 30 Min., höchstens 2 Std."
+        },
         {
           "id": "s04",
           "text": "**3 l** Wasser mit **30 g** Salz auf **Stufe 9** aufkochen.",
@@ -270,7 +313,7 @@
         },
         {
           "id": "s01",
-          "text": "Teig mit der Nudelmaschine bis zur vorletzten Stufe ausrollen (ca. **1 mm**).",
+          "text": "Den Pastateig mit der Nudelmaschine bis zur vorletzten Stufe ausrollen (ca. **1 mm**).",
           "timer": null,
           "waehrend": "pasta/s04"
         },
