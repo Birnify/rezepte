@@ -15,7 +15,7 @@
   "quelle": "https://www.chefkoch.de/rezepte/2766911428603391/Indisches-Butter-Chicken-aus-dem-Ofen.html",
   "notizen": [
     "Dazu passt Reis oder Naan: für zwei etwa 150 g Basmatireis oder 2–4 Naan.",
-    "Die Sauce ist kräftig scharf. Milder: Cayennepfeffer in Marinade und Sauce halbieren.",
+    "Mild gewürzt. Schärfer: Cayennepfeffer in Marinade und Sauce verdoppeln.",
     "Typisch dazu: 1 EL Kasuri Methi (getrockneter Bockshornklee), zerrieben mit der Sahne einrühren.",
     "Für eine samtige Sauce vor Butter und Sahne pürieren. Saftiger: Hähnchenschenkel ohne Knochen, dann bis 80 °C im Kern."
   ],
@@ -73,7 +73,7 @@
           "name": "Joghurt"
         },
         {
-          "menge": 1,
+          "menge": 0.5,
           "einheit": "TL",
           "name": "Cayennepfeffer"
         },
@@ -110,7 +110,7 @@
         },
         {
           "id": "s05",
-          "text": "**1 TL** Paprikapulver, **1 TL** Cayennepfeffer und **1 EL** Garam Masala unterrühren.",
+          "text": "**1 TL** Paprikapulver, **0,5 TL** Cayennepfeffer und **1 EL** Garam Masala unterrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -165,7 +165,7 @@
           "name": "Tomaten, passiert"
         },
         {
-          "menge": 1,
+          "menge": 0.5,
           "einheit": "TL",
           "name": "Zimt"
         },
@@ -176,7 +176,7 @@
           "vorrat": true
         },
         {
-          "menge": 2,
+          "menge": 0.5,
           "einheit": "TL",
           "name": "Cayennepfeffer"
         },
@@ -220,7 +220,7 @@
         },
         {
           "id": "s07",
-          "text": "Ingwer, Knoblauch, **1 TL** Zimt und **2 TL** Cayennepfeffer zugeben und kurz rühren, bis es duftet.",
+          "text": "Ingwer, Knoblauch, **0,5 TL** Zimt und **0,5 TL** Cayennepfeffer zugeben und kurz rühren, bis es duftet.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nur etwa 30 Sekunden, die Gewürze verbrennen schnell."
