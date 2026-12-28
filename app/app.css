@@ -1,7 +1,7 @@
 /* Maße und Farben aus entwurf-vorschau/F1–F7 */
 :root {
   --grund: #FAFAF7; --schrift: #111111; --neben: #5C5C5C; --flaeche: rgba(17,17,17,.06);
-  --linie: rgba(17,17,17,.08); --radius: 20px; --abgelaufen: #B3261E;
+  --linie: rgba(17,17,17,.08); --radius: 20px; --abgelaufen: #B3261E; --weg: #B3261E; /* Herausnehmen und Löschen: dasselbe Rot, eigener Name */
   --unten: max(22px, calc(env(safe-area-inset-bottom) + 6px));
   --oben: env(safe-area-inset-top);
 }
@@ -305,7 +305,7 @@ body:has(.meldungskarte) .teil { scroll-margin-top: calc(80px + var(--oben)); }
 .zeilenbild { flex: none; width: 48px; height: 48px; border-radius: 14px; object-fit: cover; }
 .wisch { position: relative; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .wisch + .wisch { border-top: 1px solid var(--linie); }
-.wisch-flaeche { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 16px; background: var(--schrift); color: #FFFFFF; font-weight: 600; visibility: hidden; }
+.wisch-flaeche { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 16px; background: var(--weg); color: #FFFFFF; font-weight: 600; visibility: hidden; }
 .wisch.offen .wisch-flaeche { visibility: visible; }
 .wisch-zeile { background: #FFFFFF; touch-action: pan-y; transition: transform .2s; }
 .wisch-zeile.zieht { transition: none; }
