@@ -60,6 +60,9 @@ function zeigeMeldung() {
 }
 
 /** Nach jedem Zeichnen: Gilt die Meldung noch, und ist ihr Platz noch da? */
+/** Schließt die Meldung, die gerade steht: wenn das, was sie sagt, nicht mehr stimmt. */
+export const schliesseMeldung = () => { if (da) schliesse(); };
+
 export function pruefeMeldung() {
   if (!da) return;
   const weiter = gilt(da, lage());

@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, topf, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
+js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, verteilen, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, topf, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -317,6 +317,9 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - `zeiten` in `daten.json` errechnet der Bau (`rezeptZeiten`). `zeiten.gesamt` und `zeiten.amTag` in den Rezepten liest nur noch `pruefen.mjs`, zum Vergleich.
 - `tagesWahl` liefert die Tage für „… machen am": Was mit dieser Wahl nicht rechtzeitig fertig würde, ist `zuSpaet` und nicht wählbar, nach derselben Rechnung wie die Warnung. Ist der Termin vorbei, stehen dort heute und die nächsten 6 Tage.
 - `anfangAngabe` nennt keinen Beginn neben einer Warnung.
+- **Blatt „Auf Tage verteilen“** (`teile/verteilblatt.js`, Art `verteilen`; Inhalt `modell/verteilen.js`): legt die Gerichte ohne Termin von der Planseite aus in einem Zug auf verschiedene Tage.
+  Der Stand ist flüchtig am Blatt (`ids`, `tage`, `aktiv`, `zeit`); `verteilBild` liefert Zeilen, Warnungen (je Gericht einzeln mit `terminProbe`) und Texte, `ordneZu` den Tipp auf einen Tag.
+  `setzeTermine` ruft je Tag `setzeTermin` in **einem** `mitRuecknahme`: ein „Rückgängig“ für alles. Ein Tipp zeichnet nicht neu (`zeige` ändert nur Marken und Texte), so bleiben Rollstellen und Fokus.
 - `terminProbe` zeigt im Termin-Blatt, was der Termin auslöst, ohne ihn zu setzen: nur Warnungen, die ohne ihn nicht oder deutlich kleiner da wären; sie legt die Tage mit derselben Funktion wie `setzeTermin` (`probeEintrag`).
 - Feste Annahmen: Ein künftiger Kochtag beginnt um 8:00 (nie vor jetzt), ein Vorbereitungstag endet um 22:00, unter 10 Minuten Verspätung wird nicht gewarnt.
 - Ein Teil sieht im Plan und auf der Gerichtseite gleich aus (`ansichten/teile/planteil.js`); die Worte dazu stehen in `teile/zeitangabe.js`.

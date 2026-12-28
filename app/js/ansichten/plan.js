@@ -14,6 +14,7 @@ import { zeilenSymbol } from '../ui/icons.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import { wischbar } from '../ui/wischen.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
+import { oeffneVerteilen, verteilBlatt, verteilAktionen, verteilEingaben } from './teile/verteilblatt.js';
 import { entfernen } from './teile/entfernen.js';
 import { sicherungsZeile, uebernehmenZeile, sicherungsBlatt, sicherungsAktionen, zeigeGemerktes } from './teile/sicherungsblatt.js';
 import { haltLinksFrisch, uebergabeAktionen, uebergabeEingaben } from './teile/uebergabe.js';
@@ -90,20 +91,24 @@ const terminAbschnitt = ({ datum, zeit, gerichte: amTag }) =>
   `<div class="abschnitt"><h2>${tagKurz(datum)}</h2><span class="neben">${amTag.some(istUeberfaellig) ? 'überfällig' : `Essen um ${esc(zeit)}`}</span></div>
           <div class="karte">${amTag.map((e) => gerichtZeile(e, zeit)).join('')}</div>`;
 
+const knopf = (aktion, text, klasse = '') =>
+  `<button type="button" class="${klasse}zeile knopfzeile" data-aktion="${aktion}">${zeilenSymbol('plan')}<b class="zeile-text">${text}</b>${pfeil}</button>`;
+
+/** Steht vor den datierten Abschnitten: Von hier aus bekommen die Gerichte ihren Termin. */
 function ohneTermin(offen, hatDatierte) {
   if (!offen.length) return '';
   const erklaerung = '<p class="neben">Ohne Termin bleiben die Gerichte hier liegen, bis du einen Termin setzt oder sie aus dem Plan nimmst.</p>';
   return `<div class="abschnitt"><h2>Noch ohne Termin</h2><span class="neben">${gerichte(offen.length)}</span></div>
           <div class="karte">${offen.map((e) => gerichtZeile(e)).join('')}</div>
-          <button type="button" class="karte zeile knopfzeile" data-aktion="terminAlle">${zeilenSymbol('plan')}<b class="zeile-text">${offen.length > 1 ? 'Gemeinsamen Termin setzen' : 'Termin setzen'}</b>${pfeil}</button>
+          ${offen.length > 1 ? `<div class="karte">${knopf('verteilen', 'Auf Tage verteilen')}${knopf('terminAlle', 'Alle an einem Tag')}</div>` : knopf('terminAlle', 'Termin setzen', 'karte ')}
           ${hatDatierte ? '' : erklaerung}`;
 }
 
 function seitenInhalt({ liste, datiert, tage, offen }, alle, ...heutiges) {
   if (!liste.length) return leererPlan() + sicherungsZeile();
   const karte = tagesKarte(alle, ...heutiges);
-  const gerichteListe = `<div class="planliste">${tage.map(terminAbschnitt).join('')}
-        ${ohneTermin(offen, !!datiert.length)}
+  const gerichteListe = `<div class="planliste">${ohneTermin(offen, !!datiert.length)}
+        ${tage.map(terminAbschnitt).join('')}
         ${sicherungsZeile()}</div>`;
   // Am Tablet steht die Tageskarte rechts neben beidem: erst links zu Ende, dann rechts.
   return wochenLeiste(alle, datiert) + (breit() ? gerichteListe + karte : karte + gerichteListe);
@@ -151,14 +156,16 @@ export const plan = {
         ${seitenInhalt(gliederung, alle, tag, rechnung, essen)}
       </div>`,
       leiste: { reiter: true, aktionen: kochAktion(tag, essen) },
-      blatt: terminBlatt() || sicherungsBlatt(),
+      blatt: terminBlatt() || verteilBlatt() || sicherungsBlatt(),
       aktionen: {
         ...blattAktionen(),
+        ...verteilAktionen,
         ...sicherungsAktionen,
         ...uebergabeAktionen,
         tagAnsehen: (el) => { gewaehlterTag = el.dataset.key; warnungenOffen = false; return true; },
         planWarnungen: () => { warnungenOffen = !warnungenOffen; return true; },
         terminAlle: () => { oeffneTermin(gliederung.offen.map((e) => e.rezept), true, tagOderHeute(gewaehlterTag)); return true; },
+        verteilen: () => { oeffneVerteilen(gliederung.offen.map((e) => e.rezept)); return true; },
         teilAbhaken: (el) => {
           const [rid, bid] = el.dataset.key.split('/');
           hakeTeilAb(rezept(rid), bid, el.checked);
@@ -168,7 +175,7 @@ export const plan = {
       danach: nachZeichnen
     };
   },
-  eingaben: { ...blattEingaben, ...uebergabeEingaben },
+  eingaben: { ...blattEingaben, ...verteilEingaben, ...uebergabeEingaben },
   zuruecksetzen() {
     gewaehlterTag = null;
     warnungenOffen = false;

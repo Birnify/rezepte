@@ -62,10 +62,10 @@ function zeigeFolgen() {
   }
 }
 
-const WOCHEN = 8;
-const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+export const WOCHEN = 8;
+export const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 /** „27." in den nächsten sieben Tagen, danach und in einem anderen Monat „2.1." */
-function tagWort(iso) {
+export function tagWort(iso) {
   const nah = iso < tagPlus(heute(), 7) && iso.slice(0, 7) === heute().slice(0, 7);
   const d = alsDatum(iso);
   return nah ? `${d.getDate()}.` : `${d.getDate()}.${d.getMonth() + 1}.`;

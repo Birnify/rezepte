@@ -120,8 +120,9 @@ export function warteZeile({ aktion, key, b, unter, zeit, offen, inhalt }) {
 
 /** Die Zeichen eines Tages: Punkt = hier wird gegessen, Ring = Vorbereitung offen. Die Zeile hält immer ihren Platz. */
 export const tagZeichen = ({ essen, vorab }) => `<span class="zeichen">${essen ? '<i class="esstag"></i>' : ''}${vorab ? '<i class="esstag vorab"></i>' : ''}</span>`;
-/** Die Erklärung der Zeichen unter einer Tagesreihe; die Tage sagen es dem Bildschirmleser selbst. */
-export const TAG_LEGENDE = '<p class="neben taglegende" aria-hidden="true"><span><i class="esstag"></i>Essen geplant</span><span><i class="esstag vorab"></i>Vorbereitung offen</span></p>';
+/** Die Erklärung der Zeichen unter einer Tagesreihe; die Tage sagen es dem Bildschirmleser selbst. `dazu`: weitere Einträge (HTML). */
+export const tagLegende = (dazu = '') => `<p class="neben taglegende" aria-hidden="true"><span><i class="esstag"></i>Essen geplant</span><span><i class="esstag vorab"></i>Vorbereitung offen</span>${dazu}</p>`;
+export const TAG_LEGENDE = tagLegende();
 
 /** Ein Tag in der Wochenleiste; `dazu`: was der Bildschirmleser außer dem Datum sagt. */
 export function tagKnopf(iso, an, aktion, inhalt = '', dazu = '') {
