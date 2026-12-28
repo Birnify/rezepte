@@ -70,7 +70,7 @@ function pausenInhalt(pause) {
   const dann = pausenDann(pause);
   const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
   const bereitlegen = dann?.zutaten.length ? `<div><h2 class="kleintitel">Dafür bereitlegen</h2>${mengen(dann.zutaten)}</div>` : '';
-  return `${wechselBlock({ wechsel })}<div class="satzteil"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${laeuftBloecke(pause, 'timerzeit')}${hinweisBlock(pausenHinweise(pause, OFFEN_LASSEN), wecker)}</div>${ofenZiel(ofen?.ziel)}`
+  return `${wechselBlock({ wechsel })}<div class="satzteil"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${laeuftBloecke(pause, 'timerzeit', true)}${hinweisBlock(pausenHinweise(pause, OFFEN_LASSEN), wecker)}</div>${ofenZiel(ofen?.ziel)}`
     + `${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}${bereitlegen}`;
 }
 

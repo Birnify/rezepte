@@ -1,12 +1,12 @@
 // Der Plan: welche Gerichte, wann gegessen und an welchem Tag welcher Baustein gemacht wird.
 import { heute, tagMinus, tagPlus, tageZwischen, tagDatum, wochentag, portionenText } from '../helfer.js';
 import { z, speichern, STANDARD_ZEIT } from './stand.js';
-import { rezept, erledigt, portionen, setzePortionen } from './rezepte.js';
+import { rezept, erledigt, portionen, begrenzt, setzePortionen } from './rezepte.js';
 import { gerichteIn, setzeTeile } from './vorgang.js';
 import { alsGericht, anrichtenVon, servierzeiten, zaehltMit } from './menue.js';
 import { gleicherTermin, hatBegonnen, menueVorgang, nurBegonnenes, wartendeTimer, gibPortionenFrei } from './lebenslauf.js';
 import { mitRuecknahme } from './ruecknahme.js';
-import { portionenSperre } from './portionen.js';
+import { portionenSperre, gemeinsameZahl } from './portionen.js';
 import { wirdGekauft } from './einkauf.js';
 import { leereAuswahl } from './gedeckt.js';
 
@@ -116,13 +116,15 @@ export function ausDemPlan(rid) {
   return { timer: ergebnis, rueckgaengig };
 }
 
-/** Tage, an denen der Teil gemacht werden kann: ab heute, nicht länger vorher als er hält, spätestens am Esstag. */
+/** So viele Tage ab heute stehen zur Wahl, wenn das Essen schon zurückliegt. */
+const NACHHOLEN = 7;
+/** Tage, an denen der Teil gemacht werden kann: ab heute, nicht länger vorher als er hält, spätestens am Esstag; ist der vorbei, die nächsten Tage. */
 export function moeglicheTage(t, b) {
   const frueh = tagMinus(t.datum, b.vorab?.tage || 0);
   const ab = frueh > heute() ? frueh : heute();
+  const bis = t.datum < heute() ? tagPlus(heute(), NACHHOLEN - 1) : t.datum;
   const tage = [];
-  // Liegt das Essen schon zurück, bleibt nur der Esstag.
-  for (let iso = ab < t.datum ? ab : t.datum; iso <= t.datum; iso = tagPlus(iso, 1)) tage.push(iso);
+  for (let iso = ab; iso <= bis; iso = tagPlus(iso, 1)) tage.push(iso);
   return tage;
 }
 
@@ -184,9 +186,7 @@ const stelleImPlan = (rid) => { const i = z.plan.findIndex((e) => e.rezept === r
 
 /** Die gemeinsame Zahl der anderen Gerichte dieses Termins; null, wenn es keine gibt oder sie sich unterscheiden. */
 function zahlAmTermin(ids, datum, zeit) {
-  const zahlen = new Set(planListe().filter((e) => gleicherTermin(e, { datum, zeit }) && !ids.includes(e.rezept)).map((e) => rezept(e.rezept))
-    .filter(zaehltMit).map((r) => portionen(r)));
-  return zahlen.size === 1 ? [...zahlen][0] : null;
+  return gemeinsameZahl(planListe().filter((e) => gleicherTermin(e, { datum, zeit }) && !ids.includes(e.rezept)).map((e) => rezept(e.rezept)).filter(zaehltMit));
 }
 /** Wessen Portionen sich mit diesem Termin ändern: { zahl, gerichte }. */
 function neueZahl(ids, datum, zeit, zahl) {
@@ -197,7 +197,7 @@ function neueZahl(ids, datum, zeit, zahl) {
   const alle = eigene.length + partner.length > 1 ? [...eigene, ...(gedreht ? partner : [])].filter(zaehltMit) : eigene;
   const neue = zahl == null && datum ? eigene.filter((r) => !gleicherTermin(planEintrag(r) ?? {}, { datum, zeit })).filter(zaehltMit) : [];
   const gilt = zahl ?? (neue.length ? zahlAmTermin(ids, datum, zeit) : null);
-  return { zahl: gilt, gerichte: gilt == null ? [] : (zahl == null ? neue : alle).filter((r) => portionen(r) !== gilt && !portionenSperre(r)) };
+  return { zahl: gilt, gerichte: gilt == null ? [] : (zahl == null ? neue : alle).filter((r) => portionen(r) !== begrenzt(r, gilt) && !portionenSperre(r)) };
 }
 /** Für wie viele die Gerichte `ids` an diesem Termin gekocht werden, wenn im Blatt auf `zahl` gedreht ist (null: gar nicht); null, wenn jedes bleibt, wie es ist. */
 export const zahlFuerTermin = (ids, datum, zeit, zahl = null) => neueZahl(ids, datum, zeit, zahl).zahl;
@@ -225,7 +225,8 @@ export function setzeTermin(ids, datum, zeit, zahl = null) {
     ordneMenues();
     anders.forEach((r) => setzePortionen(r, neu));
     speichern();
-    return { umgelegt, zahl: anders.length ? neu : null };
+    // Bleiben alle an ihrer Grenze stehen, ist das die Zahl.
+    return { umgelegt, zahl: anders.length ? Math.max(...anders.map((r) => portionen(r))) : null };
   });
   return { ...ergebnis, rueckgaengig };
 }

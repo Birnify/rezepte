@@ -6,7 +6,7 @@ import { rezept, portionen } from '../modell/rezepte.js';
 import { hakeTeilAb } from './teile/teilstand.js';
 import { planTeil } from './teile/planteil.js';
 import { arbeitText, fertigText, anfangFlaeche } from './teile/zeitangabe.js';
-import { posten, postenAmTag, nachGericht, tagOderHeute, tagArt, planGliederung, fortschritt } from '../modell/tagesplan.js';
+import { posten, postenAmTag, nachGericht, tagOderHeute, tagArt, planGliederung, fortschritt, istUeberfaellig } from '../modell/tagesplan.js';
 import { tagesRechnung, esstage, servierZeit } from '../modell/tagesrechnung.js';
 import { foto, pfeil, tagKnopf, warnFlaechen, LEERER_PLAN } from '../ui/bausteine.js';
 import { breit } from '../ui/lage.js';
@@ -34,7 +34,7 @@ function wochenLeiste(alle, datiert) {
 
 /** Zwischenzeile je Gericht; darunter seine Teile. */
 function gerichtTeile({ e, r, posten: liste }, tag) {
-  const wann = e.datum !== tag ? `für ${tagDatum(e.datum)}` : `Essen ${tag === heute() ? 'heute ' : ''}${servierZeit(e)}`;
+  const wann = e.datum < heute() ? `überfällig, war für ${tagDatum(e.datum)}` : e.datum !== tag ? `für ${tagDatum(e.datum)}` : `Essen ${tag === heute() ? 'heute ' : ''}${servierZeit(e)}`;
   return `<a class="zeile gross-zeile gerichtkopf" href="${esc(adresse.gericht(r.id))}">${foto(r, 'zeilenbild', 'width="48" height="48"')}
       <span class="zeile-text"><b>${esc(kurz(r))}</b><small>${wann} · <span class="ganz">${portionenText(portionen(r))}</span></small></span>${pfeil}</a>`
     + liste.map(({ b, alt, tag: seit, fertig, wartet }) => planTeil(r, b, {
@@ -87,7 +87,7 @@ const leererPlan = () => `<div class="karte">`
   + `${uebernehmenZeile('auf dem anderen Gerät „Kopieren“, dann hier tippen')}</div>`;
 
 const terminAbschnitt = ({ datum, zeit, gerichte: amTag }) =>
-  `<div class="abschnitt"><h2>${tagKurz(datum)}</h2><span class="neben">Essen um ${esc(zeit)}</span></div>
+  `<div class="abschnitt"><h2>${tagKurz(datum)}</h2><span class="neben">${amTag.some(istUeberfaellig) ? 'überfällig' : `Essen um ${esc(zeit)}`}</span></div>
           <div class="karte">${amTag.map((e) => gerichtZeile(e, zeit)).join('')}</div>`;
 
 function ohneTermin(offen, hatDatierte) {

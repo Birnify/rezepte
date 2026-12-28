@@ -335,6 +335,14 @@ export function zutatenImSchritt(schritt, baustein, faktor = 1) {
   }));
 }
 
+const HERAUS = /(?<!\p{L}|\b(?:vom|von|von de[nrm]|aus de[nrm]) )((?:\p{Lu}[\p{L}-]*(?:, | und )?)+) (?:wieder )?(?:entfernen|herausnehmen|herausfischen|herausheben)/gu;
+/** Was für den Schritt bereitzulegen ist: ohne das, was er nur herausnimmt („Lorbeer und Thymian entfernen"). `zutaten`: seine Zutaten. */
+export function bereitzulegen({ text }, zutaten) {
+  const klein = (x) => x.toLocaleLowerCase('de');
+  const heraus = [...text.replaceAll('**', '').matchAll(HERAUS)].flatMap(([, namen]) => namen.split(/, | und /)).map(klein);
+  return zutaten.filter(({ name }) => !heraus.some((x) => { const ware = klein(name.split(',')[0]); return ware.startsWith(x) || x.startsWith(ware); }));
+}
+
 /**
  * Der Text eines Schritts (Satz, Hinweis, Fertig-Zeichen) für die gewählten Portionen: fette Mengen umgerechnet, Klammern
  * aufgelöst. Eine fette Gramm- oder Löffelangabe, die zu keiner Zutat gehört und nicht als `{…}` oder `{=…}` ausgezeichnet

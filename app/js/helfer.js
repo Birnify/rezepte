@@ -45,11 +45,6 @@ export const tagDatum = (iso) => { const d = alsDatum(iso); return `${wochentag(
 export const tagKnapp = (iso) => (iso >= heute() && iso < tagPlus(heute(), 7) ? `${wochentag(iso)} ${alsDatum(iso).getDate()}.` : tagDatum(iso));
 /** Heute und die Tage danach, zusammen `n`. */
 export const tageAbHeute = (n) => Array.from({ length: n }, (_, i) => tagPlus(heute(), i));
-export const uhrMinus = (zeit, minuten) => {
-  const [h, m] = zeit.split(':').map(Number);
-  const x = (((h * 60 + m - minuten) % 1440) + 1440) % 1440;
-  return `${zwei(Math.floor(x / 60))}:${zwei(x % 60)}`;
-};
 
 export function dauer(min) {
   if (min == null) return '–';
@@ -122,7 +117,9 @@ export const gerichte = (n, viele = 'Gerichte') => anzahl(n, 'Gericht', viele);
 /** So lang darf „Meine Notiz" sein, in Zeichen. */
 export const NOTIZ_HOECHSTENS = 280;
 
-export const portionenText = (n) => `${zahl(n)} ${n === 1 ? 'Portion' : 'Portionen'}`;
+/** Eine Portionszahl, auf halbe gerundet: Ein Fond ergibt 1,9 l, das sind „2 Portionen". Gerechnet wird mit der genauen. */
+export const portionenZahl = (n) => zahl(Math.max(0.5, Math.round(n * 2) / 2));
+export const portionenText = (n) => `${portionenZahl(n)} ${portionenZahl(n) === '1' ? 'Portion' : 'Portionen'}`;
 
 export const grossAnfang = (s) => s.charAt(0).toLocaleUpperCase('de') + s.slice(1);
 

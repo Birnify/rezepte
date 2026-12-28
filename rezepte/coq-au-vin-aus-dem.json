@@ -8,6 +8,7 @@
     "vorbereitbar"
   ],
   "portionen": 2,
+  "portionenBis": 6,
   "zeiten": {
     "arbeit": 110,
     "gesamt": 165,
@@ -552,8 +553,9 @@
           "text": "Zugedeckt **5 Minuten** auf **Stufe 3** erwärmen, dabei mehrmals übergießen.",
           "timer": 5,
           "frei": true,
+          "dabei": "mehrmals übergießen",
           "waehrend": null,
-          "hinweis": "Vom Vortag: 10 Minuten aufwärmen",
+          "hinweis": "Vom Vortag kalt: noch ca. 5 Minuten länger.",
           "fertig": "das Fleisch am Knochen heiß ist (mind. 70 °C)"
         },
         {

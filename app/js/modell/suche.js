@@ -44,22 +44,40 @@ function rangAlsStueck(wort, { titel, stuecke }) {
 }
 
 /** 0: am Wortanfang (oder über einen Oberbegriff), 1: im Wortinneren, null: nicht gefunden. */
-function rangVon(wort, liste) {
+function genauerRang(wort, liste) {
   if (STUECK.has(wort)) return rangAlsStueck(wort, liste);
   const beginnt = (x) => liste.worte.some((w) => w.startsWith(x));
+  const gemeint = (x) => (x.length < INNEN_AB ? liste.worte.includes(x) : beginnt(x));
   // Ein Merkmal zählt nur als ganzes Wort, sonst fände „Ei" alles Einfrierbare.
-  if (beginnt(wort) || liste.geraete.includes(wort) || liste.merkmale.includes(wort) || BEGRIFFE.get(wort)?.some(beginnt)) return 0;
+  if (beginnt(wort) || liste.geraete.includes(wort) || liste.merkmale.includes(wort) || BEGRIFFE.get(wort)?.some(gemeint)) return 0;
   if (wort.length < INNEN_AB) return null;
   return liste.worte.some((w) => w.includes(wort)) || liste.geraete.some((w) => w.endsWith(wort)) ? 1 : null;
 }
 
-/** Jedes Suchwort muss vorkommen. Liefert null oder den Rang des Treffers: je kleiner, desto weiter oben. */
-export function trefferRang(r, suche) {
+/** Kürzere Wörter sind zu vielen anderen ähnlich. */
+const TIPPFEHLER_AB = 4;
+/** Ein Buchstabe zu viel, zu wenig, anders oder zwei vertauscht. */
+function fastGleich(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const [x, y] = [a.slice(i), b.slice(i)];
+  return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+}
+/** Beginnt ein Wort fast so („spazle", „Spätzle")? Der erste Buchstabe muss stimmen. */
+const aehnlich = (wort, { worte: alle, geraete }) => wort.length >= TIPPFEHLER_AB && [...alle, ...geraete]
+  .some((w) => w[0] === wort[0] && [-1, 0, 1].some((n) => fastGleich(wort, w.slice(0, wort.length + n))));
+const rangVon = (wort, liste, vertippt) => genauerRang(wort, liste) ?? (vertippt.includes(wort) && aehnlich(wort, liste) ? 2 : null);
+/** Die Suchwörter, die in keinem dieser Rezepte so stehen: Nur bei ihnen kann es ein Tippfehler sein. */
+export const unbekannteWorte = (rezepte, suche) => worte(suche).filter((wort) => !BEGRIFFE.has(wort) && !rezepte.some((r) => genauerRang(wort, wortlisteVon(r)) != null));
+
+/** Jedes Suchwort muss vorkommen. Liefert null oder den Rang des Treffers: je kleiner, desto weiter oben. `vertippt`: Bei diesen Wörtern geht ein Tippfehler durch. */
+export function trefferRang(r, suche, vertippt = []) {
   const liste = wortlisteVon(r);
   let rang = 0;
   if (suche.trim() && !worte(suche).length) return null; // nur Satzzeichen: nichts gefunden
   for (const wort of worte(suche)) {
-    const x = rangVon(wort, liste);
+    const x = rangVon(wort, liste, vertippt);
     if (x == null) return null;
     rang += x;
   }

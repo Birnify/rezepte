@@ -36,6 +36,8 @@ export const REGELN = {
   'eier-teig': 'Eier neben Mehl stehen in Gramm',
   'gezaehlt-bruch': 'gezählte Zutaten: ganze oder halbe Stück',
   ansatz: '„ansatz" ist eine ganze Zahl und nicht kleiner als „portionen"',
+  'portionen-bis': '„portionenBis" ist eine Zahl und nicht kleiner als „portionen"',
+  statt: '„statt" nennt die Zutat desselben Teils, die ersetzt wird; „nur statt …" braucht es',
   kuerzel: 'Teil ohne Foto hat ein eigenes Kürzel aus zwei Zeichen',
   farbkontrast: 'Teilfarbe 3:1 zu Karte und Seitengrund, Schrift darauf 4,5:1',
   zeiten: '„zeiten" und „arbeit" passen zu den Teilen und ihren Schritten',
@@ -304,6 +306,11 @@ function bleibtGanz(z, baustein, titel) {
 function pruefeZutaten(baustein, umrechnung, titel, melde) {
   const teig = baustein.zutaten.some(istMehl) && !baustein.zutaten.some(istPanade);
   for (const z of baustein.zutaten) {
+    if (z.statt !== undefined && !baustein.zutaten.some((x) => x !== z && x.name === z.statt && !x.statt)) {
+      melde('statt', null, 'zutaten', `„${z.name}": „statt" nennt „${z.statt}", keine andere Zutat dieses Teils`);
+    } else if (z.statt === undefined && /^nur statt /i.test(z.vorbereitung ?? '')) {
+      melde('statt', null, 'zutaten', `„${z.name}", „${z.vorbereitung}": ohne „statt" kauft die Liste beides`);
+    }
     if (z.einheit !== null || z.menge === null) continue;
     if (teig && EI.test(grundname(z)) && !bleibtGanz(z, baustein, titel)) {
       const name = /^ei(er)?$/i.test(grundname(z)) ? 'Vollei' : grundname(z);
@@ -343,6 +350,13 @@ function pruefeFarbe(b, melde) {
 
 // ---- Rezept und Sammlung ----
 
+const DRUCKTOPF = /schnellkochtopf|vitaquick/i;
+/** Kocht das Rezept im Schnellkochtopf, ohne zu sagen, wie viel hineinpasst? Nur erwähnt (Notizen, gekaufter Fond) zählt nicht. */
+export function ohneTopfgrenze(rezept) {
+  const orte = [...(rezept.geraete ?? []), ...rezept.bausteine.flatMap((b) => [...(b.geraete ?? []), ...b.schritte.map((s) => s.text)])];
+  return rezept.portionenBis === undefined && orte.some((x) => DRUCKTOPF.test(x));
+}
+
 /** Alle Meldungen zu einem Rezept: [{ regel, rezept, teil, schritt, feld, text }]. */
 export function pruefeRezept7(rezept, umrechnung = {}) {
   const meldungen = [];
@@ -351,6 +365,9 @@ export function pruefeRezept7(rezept, umrechnung = {}) {
 
   if (rezept.ansatz !== undefined && !(Number.isInteger(rezept.ansatz) && rezept.ansatz >= rezept.portionen)) {
     melde('ansatz', null, null, 'ansatz', `muss eine ganze Zahl ab ${alsText(rezept.portionen)} (portionen) sein`);
+  }
+  if (rezept.portionenBis !== undefined && !(Number.isFinite(rezept.portionenBis) && rezept.portionenBis >= rezept.portionen)) {
+    melde('portionen-bis', null, null, 'portionenBis', `muss eine Zahl ab ${alsText(rezept.portionen)} (portionen) sein`);
   }
   const arbeit = rezept.bausteine.map((b) => b.arbeit);
   const summe = arbeit.reduce((a, b) => a + b, 0);

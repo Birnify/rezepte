@@ -87,6 +87,25 @@ test('Nach 7 Tagen verfällt ein Vorgang samt Timern; auch ein loser Timer mitte
   assert.equal(l.ordneKochstand(), false, 'nichts zu tun, nichts gespeichert');
 });
 
+test('Abgelaufen und stumm: nach 24 Stunden weg, auch im liegen gebliebenen Kochen; ein lauter und der eines wartenden Teils bleiben', () => {
+  for (const still of [true, false]) {
+    neu({ geplant: true });
+    koche([teig], 1);
+    if (still) t.stelleStill('lauf/teig/s01');
+    l.ordneKochstand(um(45) + TAG - 1);
+    assert.equal(z.timer.length, 1);
+    l.ordneKochstand(um(45) + TAG);
+    assert.equal(z.timer.length, still ? 0 : 1);
+    assert.equal(Object.keys(z.kochen).length, 1, 'fortsetzen lässt es sich weiter');
+  }
+  neu({ geplant: true });
+  koche([oel], 2);
+  a.fertigGekocht(r, [oel], um(1));
+  t.stelleStill('lauf/oel/s02');
+  l.ordneKochstand(um(30) + 3 * TAG);
+  assert.equal(z.timer.length, 1, 'erst „Erledigt" beendet ihn');
+});
+
 test('Ein wartender Teil verfällt nie von selbst; „Erledigt" im Plan beendet das', () => {
   oelWartet({ geplant: true });
   t.stelleAlleStill(um(31));

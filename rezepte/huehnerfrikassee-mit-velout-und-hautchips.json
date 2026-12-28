@@ -9,6 +9,7 @@
   ],
   "portionen": 2,
   "ansatz": 3,
+  "portionenBis": 3,
   "zeiten": {
     "arbeit": 135,
     "gesamt": 240,
@@ -180,7 +181,7 @@
           "text": "Mit **1,8 l** kaltem Wasser bedecken, höchstens bis zur Zwei-Drittel-Markierung.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Doppelter Ansatz: in 2 Durchgängen kochen."
+          "hinweis": "Sonst etwas Wasser weglassen."
         },
         {
           "id": "s10",

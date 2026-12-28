@@ -6,6 +6,7 @@ import { probeRezept } from './umgebung.mjs';
 const { daten, hakeAb } = await import('../js/modell/rezepte.js');
 const plan = await import('../js/modell/plan.js');
 const m = await import('../js/modell/tagesplan.js');
+const { tagesWahl } = await import('../js/modell/tagesrechnung.js');
 const { einkaufsAuftrag, gebrauchtAb } = await import('../js/modell/einkaufsauftrag.js');
 const { heute, tagPlus, tagMinus } = await import('../js/helfer.js');
 
@@ -38,11 +39,11 @@ test('nachGericht: das nächste Essen zuerst, Erledigtes am Ende seines Gerichts
   plan.ausDemPlan('b');
 });
 
-test('moeglicheTage: ab Haltbarkeit, nie vor heute, nach dem Essen nur der Esstag', () => {
+test('moeglicheTage: ab Haltbarkeit, nie vor heute, ist das Essen vorbei, heute und die Tage danach', () => {
   assert.deepEqual(m.moeglicheTage({ datum: am(10) }, jus), [am(7), am(8), am(9), am(10)]);
   assert.deepEqual(m.moeglicheTage({ datum: am(1) }, jus), [am(0), am(1)]);
   assert.deepEqual(m.moeglicheTage({ datum: am(5) }, teller), [am(5)]);
-  assert.deepEqual(m.moeglicheTage({ datum: am(-2) }, jus), [am(-2)]);
+  assert.deepEqual(m.moeglicheTage({ datum: am(-2) }, jus), [0, 1, 2, 3, 4, 5, 6].map(am));
 });
 
 test('Tagesliste, Markierung, Gliederung und Tageswahl', () => {
@@ -57,9 +58,21 @@ test('Tagesliste, Markierung, Gliederung und Tageswahl', () => {
   assert.deepEqual(m.tagArt(am(1), alle, datiert), { essen: false, vorab: false });
   assert.deepEqual(m.fortschritt(a), { fertig: 0, von: 3 });
   assert.deepEqual(m.teileNachTag(a, null).map((x) => x.id), ['jus', 'teig', 'teller']);
-  const wahl = m.tagesWahl(a, teig);
+  const wahl = tagesWahl(a, teig);
   assert.deepEqual(wahl.tage.map((t) => [t.iso, t.vorschlag, t.esstag]), [[am(2), true, false], [am(3), false, true]]);
   assert.equal(wahl.zuFrueh, am(1));
+});
+
+test('Vergangener Termin: überfällig, solange etwas offen ist; der Teil lässt sich auf heute oder später legen', () => {
+  plan.setzeTermin(['a'], am(-2), '19:00');
+  const e = plan.terminFuer(a);
+  assert.ok(m.istUeberfaellig(e));
+  const wahl = tagesWahl(a, jus);
+  assert.deepEqual([wahl.vorbei, wahl.tage[0].iso, wahl.tage.some((t) => t.zuSpaet || t.esstag)], [true, heute(), false]);
+  plan.setzeTag(a, jus, am(1));
+  assert.equal(plan.tagVon(plan.terminFuer(a), jus), am(1));
+  assert.ok(!m.istUeberfaellig({ ...e, datum: heute() }));
+  plan.setzeTermin(['a'], am(3), '19:00');
 });
 
 test('Einkaufsauftrag: ein Rezept, der Plan, und ab wann gebraucht', () => {

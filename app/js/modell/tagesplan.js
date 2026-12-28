@@ -1,17 +1,19 @@
 // Was an welchem Tag zu tun ist: Posten, Tagesliste, nächste Schritte und mögliche Tage.
-import { heute, tagMinus, uhrMinus } from '../helfer.js';
+import { heute, tagMinus } from '../helfer.js';
 import { rezept, erledigt, arbeitVon } from './rezepte.js';
 import { wartet } from './lebenslauf.js';
-import { planListe, nachDatum, terminFuer, geplant, tagVon, vorschlagTag, moeglicheTage } from './plan.js';
+import { planListe, nachDatum, geplant, tagVon, moeglicheTage } from './plan.js';
 
 export { moeglicheTage };
+/** Der Termin ist vorbei, und es ist noch etwas zu tun: Im Plan steht „überfällig". */
+export const istUeberfaellig = (e) => !!e.datum && e.datum < heute() && geplant(rezept(e.rezept)).some((b) => !erledigt(rezept(e.rezept), b) && !wartet(rezept(e.rezept), b));
 
 /** Alle geplanten Bausteine aller Gerichte mit Termin (`liste`: Plan-Einträge), je mit ihrem Tag. `wartet`: Nur sein letzter Timer ist noch offen. */
 export const posten = (liste = planListe()) => liste.filter((e) => e.datum).flatMap((e) => {
   const r = rezept(e.rezept);
   return geplant(r).map((b) => ({ e, r, b, tag: tagVon(e, b), fertig: erledigt(r, b), wartet: wartet(r, b) }));
 });
-const arbeit = (liste) => liste.reduce((n, p) => n + arbeitVon(p.b), 0);
+export const arbeitDer = (liste) => liste.reduce((n, p) => n + arbeitVon(p.b), 0);
 
 /** Ist an dem Posten noch zu arbeiten? */
 export const zuTun = (p) => !p.fertig && !p.wartet;
@@ -64,22 +66,7 @@ export function teileNachTag(r, t) {
 }
 
 /** Der Tag vor dem frühesten möglichen, wenn er noch bevorsteht: zur Erklärung gesperrt gezeigt. */
-function zuFrueh(t, b) {
+export function zuFrueh(t, b) {
   const davor = tagMinus(t.datum, (b.vorab?.tage || 0) + 1);
   return davor < heute() || davor >= t.datum ? null : davor;
-}
-
-/** Alles für die Wahl des Tages eines Bausteins: je Tag Vorschlag, Esstag oder was dort schon liegt. */
-export function tagesWahl(r, b) {
-  const t = terminFuer(r);
-  const andere = posten().filter((p) => zuTun(p) && !(p.r.id === r.id && p.b.id === b.id));
-  const tage = moeglicheTage(t, b).map((iso) => ({
-    iso,
-    gewaehlt: iso === tagVon(t, b),
-    vorschlag: iso === vorschlagTag(t, b),
-    esstag: iso === t.datum,
-    vorUhr: iso === t.datum && r.zeiten?.amTag ? uhrMinus(t.zeit, r.zeiten.amTag) : null,
-    minuten: arbeit(andere.filter((p) => p.tag === iso))
-  }));
-  return { tage, zuFrueh: zuFrueh(t, b) };
 }

@@ -8,6 +8,7 @@
     "einfrierbar"
   ],
   "portionen": 2,
+  "portionenBis": 2,
   "zeiten": {
     "arbeit": 50,
     "gesamt": 335,

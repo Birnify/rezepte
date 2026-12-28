@@ -509,7 +509,7 @@ body:has(.kochmodus) .unterzone { display: none; }
 :is(.kochkarte-rolle, .satzflaeche)[tabindex="-1"]:focus { outline: 0; }
 .kochkarte-rolle:focus-visible { outline-offset: -2px; }
 .kochkarte-rolle.rollt { overflow-y: auto; }
-.kochkarte-rolle.rollt:not(.am-ende) { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); }
+:is(.kochkarte-rolle.rollt, .satzflaeche.rollt, .ablage.rollt .schrittteil):not(.am-ende) { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); }
 .kochkarte-innen { min-height: 100%; padding: 0 20px 2px; display: flex; flex-direction: column; gap: 14px; }
 .kochkarte-innen > * { flex: none; }
 .kochkarte-innen > .satzteil { flex: 1 0 auto; }
@@ -549,6 +549,7 @@ body:has(.kochmodus) .unterzone { display: none; }
 /* In der Pause: der Satz dessen, was läuft. Er ist eine Anweisung, deshalb schwarz und so groß wie ein Hinweis */
 .laeuftblock { margin-top: 12px; }
 .laeuftblock span { font-size: 20px; color: var(--schrift); }
+.laeuftblock .einzeilig { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Laufen mehrere, steht die Restzeit neben dem Namen; die Zeile führt zur Karte des Schritts */
 .laeuftkopf { width: 100%; min-height: 48px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; text-align: left; }
 .laeuftkopf b:first-child { flex: 1; min-width: min-content; }
@@ -603,7 +604,8 @@ body:has(.kochmodus) .unterzone { display: none; }
 .schrittknopf.haupt { background: var(--schrift); box-shadow: none; color: #FFFFFF; font-weight: 600; }
 .schrittknopf.restlesen { box-shadow: inset 0 0 0 2px var(--schrift); font-weight: 600; }
 .schrittknopf:disabled { background: #E6E6E6; box-shadow: none; color: #5C5C5C; cursor: default; }
-.kochmodus.ungelesen .schrittknopf[data-aktion="kochHaupt"], .kochmodus:not(.ungelesen) .restlesen { display: none; }
+.ungelesen :is(.schrittknopf, .tafelknopf)[data-aktion="kochHaupt"], :is(.kochmodus, .kochtafel):not(.ungelesen) .restlesen { display: none; }
+.ungelesen .tafelknopf[data-erst-lesen] { background: #E6E6E6; border-color: #E6E6E6; color: var(--neben); cursor: default; }
 /* Tippsperre: 1 s nach jeder Änderung; was bis zum Lesen gesperrt ist, bleibt grau und nennt den Grund */
 .tippsperre :is(.schrittknopf:not(:disabled), .breitknopf, .tonaus > span, .tafelknopf:not(:disabled), .aus, .eigener.start, .beenden) { opacity: .4; }
 .lesesperre :is([data-aktion="kochHaupt"]:not(:disabled), .breitknopf[data-erst-lesen]) { opacity: .4; }
@@ -741,11 +743,11 @@ body:has(.kochmodus) .meldung .mitknopf { flex-wrap: wrap; }
 body:has(.kochmodus) .meldung .mitknopf .meldungsknopf { order: 1; flex: 1 0 calc(100% - 10px); margin-right: 10px; }
 @media (max-width: 299px), (max-height: 499px) { body:has(.kochmodus) .meldung { left: 6px; right: 6px; top: calc(6px + var(--oben)); } }
 
-/* Oben in jedem modalen Blatt: die Ablaufzeile und, darüber gelegt, die Meldung */
+/* Oben in jedem modalen Blatt: die Ablaufzeile und die Meldung; das Blatt beginnt darunter, sein Titel bleibt zu lesen */
 .blattlage { flex: none; position: relative; z-index: 2; }
 .blattlage [data-ablauf] { padding-bottom: 10px; }
 .blattlage [data-ablauf]:empty { display: none; }
-.blattlage [data-meldung] { position: absolute; left: 0; right: 0; top: 100%; }
+.blattlage [data-meldung]:not(:empty) { padding-bottom: 12px; }
 .bogen > .blattlage { position: sticky; top: 0; margin: 0 -4px -12px; }
 .kochblatt > .blattlage { margin: 0 -4px -8px; }
 .sicherblatt > .blattlage { margin: 0 12px; }

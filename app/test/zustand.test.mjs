@@ -38,3 +38,25 @@ test('Migration: der gemerkte Einzel-Einkauf entfällt, der Kochstand hängt an 
   assert.ok(!('einkaufRezept' in stand));
   assert.deepEqual(stand.kochen.a, { 'jus,teig': { i: 4 } });
 });
+
+test('Voller Speicher: `speichern` liefert false und meldet es an einer Stelle; `ersetze` meldet selbst', async () => {
+  const { oeffneSpeicher, beiVollemSpeicher } = await import('../js/kern/zustand.js');
+  const { setItem } = localStorage;
+  const s = oeffneSpeicher('voll', { format: 1, leer: { a: [] }, schritte: [] });
+  let gemeldet = 0;
+  beiVollemSpeicher(() => { gemeldet += 1; });
+  try {
+    assert.equal(s.speichern(), true);
+    assert.equal(gemeldet, 0);
+    localStorage.setItem = () => { throw new Error('QuotaExceededError'); };
+    s.z.a.push(1);
+    assert.equal(s.speichern(), false);
+    assert.equal(gemeldet, 1);
+    assert.deepEqual(s.z.a, [1], 'gekocht wird weiter');
+    assert.equal(s.ersetze({ a: [2] }), false);
+    assert.equal(gemeldet, 1);
+  } finally {
+    localStorage.setItem = setItem;
+    beiVollemSpeicher(() => {});
+  }
+});

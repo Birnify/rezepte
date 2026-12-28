@@ -12,6 +12,8 @@ export const schrittSatz = (r, b, s) => umgerechnet(r, b, s.text);
 export const hinweisZeile = (r, b, s) => umgerechnet(r, b, s.hinweis);
 /** „Fertig, wenn der Sellerie weich ist." Im Rezept steht nur der Nebensatz. */
 export const fertigZeile = (r, b, s) => (s?.fertig ? `**Fertig, wenn** ${umgerechnet(r, b, s.fertig)}.` : null);
+/** Dasselbe auf der Karte danach: „Vorher: fertig, wenn der Sellerie weich ist." */
+export const vorherZeile = (r, b, s) => (s?.fertig ? `**Vorher:** fertig, wenn ${umgerechnet(r, b, s.fertig)}.` : null);
 /** „Aufbewahren: Kühlschrank · abgedeckt". Ohne Lagerort ist `vorab.hinweis` eine Angabe für den Plan und steht nicht auf der Karte. */
 export const lagerZeile = (b) => (b.vorab?.lagerung ? `**Aufbewahren:** ${zeilen(b.vorab.lagerung, b.vorab.hinweis).join(' · ')}` : null);
 

@@ -23,7 +23,7 @@ const gruppe = (titel, rechts, zeilen, klasse = '') => (zeilen.length ? `<div cl
 function jetztGruppe({ aktuell, gesamt, ablauf, pause }) {
   if (ablauf.jetzt) return gruppe(`Jetzt · Schritt ${ablauf.jetzt.nummer} von ${gesamt}`, '', [ablaufZeile(ablauf.jetzt, { fest: aktuell })]);
   if (ablauf.gang) return gruppe('Jetzt', '', [ablaufZeile(ablauf.gang, { fest: aktuell })]);
-  const text = pause ? mitUhr(esc(pause.satz.replaceAll('**', '')), pause.uhrBis) : 'Gerade ist nichts zu tun.';
+  const text = pause ? mitUhr(esc(pause.satz.replaceAll('**', '')), pause.uhrBis) : 'Pause';
   const inhalt = `<span class="pausenpunkt">${uhr}</span><span class="ablaufworte"><span>${text}</span></span>`;
   return gruppe('Jetzt · Pause', '', [aktuell ? `<div class="ablaufzeile">${inhalt}</div>`
     : `<button type="button" class="ablaufzeile" data-aktion="schrittAnsehen" data-key="pause">${inhalt}${pfeil}</button>`]);

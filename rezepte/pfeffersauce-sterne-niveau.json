@@ -79,7 +79,8 @@
           "menge": 300,
           "einheit": "ml",
           "name": "Kalbsfond, dunkel",
-          "vorbereitung": "nur statt Demi-Glace"
+          "vorbereitung": "nur statt Demi-Glace",
+          "statt": "Demi-Glace"
         },
         {
           "menge": 15,

@@ -9,6 +9,7 @@
     "einfrierbar"
   ],
   "portionen": 4,
+  "portionenBis": 6,
   "zeiten": {
     "arbeit": 125,
     "gesamt": 270,
@@ -286,7 +287,7 @@
           "text": "Fleisch samt Saft, Thymian, Lorbeer, Petersilienstiele und Pfeffer zugeben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Topf ist etwa ein Drittel voll"
+          "hinweis": "Topf höchstens zu zwei Dritteln füllen"
         },
         {
           "id": "s15",
@@ -551,8 +552,9 @@
           "text": "**8–10 Minuten** auf **Stufe 3** erwärmen, nicht mehr kochen.",
           "timer": 8,
           "frei": true,
+          "dabei": "vorsichtig umrühren",
           "waehrend": null,
-          "hinweis": "Vom Vortag: 15 Minuten. Zwischendurch vorsichtig umrühren.",
+          "hinweis": "Vom Vortag kalt: noch ca. 7 Minuten länger. Zwischendurch vorsichtig umrühren.",
           "fertig": "das Fleisch bis in die Mitte heiß ist"
         },
         {

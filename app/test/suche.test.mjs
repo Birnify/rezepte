@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import './umgebung.mjs';
 
 const { daten } = await import('../js/modell/rezepte.js');
-const { ALLES, trefferListe } = await import('../js/modell/finden.js');
+const { ALLES, trefferListe, trefferZeile } = await import('../js/modell/finden.js');
 
 const rezept = (titel, mehr = {}, teile = []) => ({ id: titel, titel, untertitel: '', kategorie: 'Hauptgerichte', merkmale: [], bausteine: [], ...mehr,
   ...(teile.length && { bausteine: teile.map(([name, ...zutaten]) => ({ id: name, name, zutaten: zutaten.map((z) => ({ name: z })), schritte: [{ text: 'Paprika erwähnt' }] })) }) });
@@ -69,4 +69,15 @@ test('Oberbegriffe und Kategorie', () => {
   assert.deepEqual(suche('Fisch'), ['Pasta']);
   assert.deepEqual(suche('Geflügel'), ['Schnelles Hähnchenfrikassee']);
   assert.deepEqual(suche('sahne', 'Hauptgerichte'), []);
+});
+
+test('Ein Tippfehler je Wort geht durch, aber nur, wenn es das Wort so nirgends gibt', () => {
+  const vorher = daten.rezepte;
+  daten.rezepte = [rezept('Spätzle'), rezept('Lauchsuppe'), rezept('Lachs'), rezept('Rührei', {}, [['Ei', 'Eier'], ['Eiswasser', 'Eiswürfel']]), rezept('Mousse', {}, [['Mousse', 'Eigelb']]), rezept('Sorbet', {}, [['Eisbad', 'Eiswürfel']])];
+  for (const wort of ['Spazle', 'Spätlze', 'Spätzzle', 'Spötzle']) assert.deepEqual(suche(wort), ['Spätzle'], wort);
+  assert.deepEqual(suche('Lauch'), ['Lauchsuppe'], 'genau gefunden: Lachs ist nicht gemeint');
+  for (const wort of ['Xpätzle', 'Spx1', 'Lxchx']) assert.deepEqual(suche(wort), [], wort);
+  assert.deepEqual(suche('Eier'), ['Mousse', 'Rührei'], 'auch „Ei" und „Eigelb", nicht „Eiswürfel"');
+  assert.deepEqual(trefferZeile({ ...ALLES, suche: 'Spazle' }, 1), { titel: '1 Rezept', text: 'ähnlich wie „Spazle"' });
+  daten.rezepte = vorher;
 });

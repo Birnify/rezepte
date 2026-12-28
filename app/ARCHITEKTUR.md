@@ -79,6 +79,7 @@ Der Kochmodus liefert keine `leiste`: Dort stehen Timer und Knöpfe im Fluss der
 Sie geht mit ×, ihrem Knopf, Escape, einem Seitenwechsel oder der nächsten Änderung am Stand (`gilt` in `kern/meldung.js`). Was binnen 1,5 s
 folgt, gehört zur selben Handlung, außer es wurde inzwischen etwas angetippt (`beiTipp`). Einen Timer zu quittieren zählt nicht als Änderung:
 `speichern({ nebenbei: true })`.
+Im Blatt steht die Meldung im Fluss (`.blattlage [data-meldung]`) und schiebt den Titel nach unten.
 
 ## Vorlesen
 
@@ -107,6 +108,8 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
   Wischen, Balken, „Rückgängig", Timer-Takt). Dort wird neu gelesen, neu gezeichnet und gemeldet. **Ein neuer Einstieg**
   (`addEventListener`, `setTimeout`, `setInterval`), der etwas ändern kann, braucht `sicher()`. `betreten`/`verlassen` wiederholt die Bühne still.
   Wer sich etwas für später merkt (auch einen Stapel), vergleicht `lesung()`. `schaueNach()` liest bei `storage`, `visibilitychange` und `pageshow` neu.
+- **Voller Speicher:** Schlägt das Schreiben fehl, ruft `speichern()` das, was `beiVollemSpeicher` bekommen hat (`sageVoll` in `ui/hinweis.js`): „Nicht gespeichert: …"
+  ersetzt die Erfolgsmeldung derselben Handlung. Kein Aufrufer prüft das selbst. Der Stand bleibt im Fenster, gekocht wird weiter. `ersetze()` (Laden einer Sicherung) meldet eigens.
 - **Format-Sperre:** Steht im Speicher ein höheres `format` als `FORM.format`, schreibt der Code nichts und zeigt „Die App wurde aktualisiert". Der Timer-Takt hält dann an.
 - **Kaputter Stand:** Passt die Form nicht (`FORM.gueltig`), wird der Text unter `rezepte.zustand.defekt` (`.defekt.2` …) aufgehoben, und die App startet leer.
   Unpassende Einträge in `kochen`, `timer`, `bereit` und `einkauf` kosten nur sich selbst (`FORM.saeubere`); beim Kochen sagt die App es.
@@ -149,6 +152,7 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
 `modell/finden.js` kennt die Auswahl { suche, kategorie, filter } und liefert Treffer, Reihenfolge und Trefferzeile; `modell/suche.js` nur, ob und wie gut ein
 Rezept zum Suchwort passt. Die Übersicht hält die Auswahl flüchtig, der Reiter setzt sie zurück. Sie zeichnet bei Suche und Kapseln nicht neu, sondern
 tauscht nur den Inhalt (`zeige`): Die Zeile mit `role="status"` muss dasselbe Element bleiben, sonst wird sie nicht vorgelesen.
+Tippfehler: Nur Wörter, die in keinem Rezept so stehen (`unbekannteWorte`), dürfen um einen Buchstaben abweichen, ab 4 Zeichen und mit gleichem Anfang; die Trefferzeile sagt dann „ähnlich wie".
 Die Zeit ist `zeiten.amTag`. Merkmale filtern über `r.merkmale`; Regeln und Wortliste für „vegetarisch" stehen in `werkzeug/merkmale.mjs`.
 
 ## Einkauf
@@ -157,7 +161,7 @@ Die Zeit ist `zeiten.amTag`. Merkmale filtern über `r.merkmale`; Regeln und Wor
   („36 g Eigelb" → 2 Eier). Regeln und Gewichte stehen in `daten/umrechnung.json`. Gerechnet wird genau; was man kauft, rundet `ganze`
   (Gezähltes ganz, g und ml glatt nach oben). Mengen einer Ware nur mit `addiere` zusammenzählen: Eigelb und Eiweiß (`teilVon`) stecken im
   selben Ei, es zählt das Größere von beiden. Geht ein Haken zurück, verteilt `gleicheEierAus` (`gedeckt.js`) die Eier zwischen offenen und gemachten Teilen neu.
-- **Bedarf** (`modell/einkauf.js`): `bedarfVon(rezepte)` zählt genau; `einkaufsListe` macht daraus Zeilen ohne Stand.
+- **Bedarf** (`modell/einkauf.js`): `bedarfVon(rezepte)` zählt genau, ohne Zutaten mit `statt` (`gekaufteZutaten`, auch für Bring und `r/<Rezept>/`); `einkaufsListe` macht daraus Zeilen ohne Stand.
 - **Was schon da ist** (`modell/gedeckt.js`): „habe ich" und „im Wagen" als Mengen je Posten; offen ist der Rest. Alle Gerichte im Plan
   teilen sich die Liste `*`, auch „Kaufen <Gericht>" zeigt sie. Nur ein Rezept außerhalb des Plans hat eine eigene, sie verfällt nach 7 Tagen.
   Kommt es in den Plan, geht ihr Stand für seine Menge in `*` über (`uebernimm`).
@@ -311,6 +315,8 @@ Lesen und Ändern als Funktionen im passenden Modell.
   Zwei stehen da, der Rest als „und n weitere" (`warnFlaechen`). `reihenfolgeWarnungen`: Ein Teil liegt von Hand später als einer, der ihn braucht.
 - Wird schon gekocht, gilt das Ende aus dem Vorgang (`folgeDauer`), und die Rechnung beginnt an dessen Karte (`kochstelle`).
 - `zeiten` in `daten.json` errechnet der Bau (`rezeptZeiten`). `zeiten.gesamt` und `zeiten.amTag` in den Rezepten liest nur noch `pruefen.mjs`, zum Vergleich.
+- `tagesWahl` liefert die Tage für „… machen am": Was mit dieser Wahl nicht rechtzeitig fertig würde, ist `zuSpaet` und nicht wählbar, nach derselben Rechnung wie die Warnung. Ist der Termin vorbei, stehen dort heute und die nächsten 6 Tage.
+- `anfangAngabe` nennt keinen Beginn neben einer Warnung.
 - `terminProbe` zeigt im Termin-Blatt, was der Termin auslöst, ohne ihn zu setzen: nur Warnungen, die ohne ihn nicht oder deutlich kleiner da wären; sie legt die Tage mit derselben Funktion wie `setzeTermin` (`probeEintrag`).
 - Feste Annahmen: Ein künftiger Kochtag beginnt um 8:00 (nie vor jetzt), ein Vorbereitungstag endet um 22:00, unter 10 Minuten Verspätung wird nicht gewarnt.
 - Ein Teil sieht im Plan und auf der Gerichtseite gleich aus (`ansichten/teile/planteil.js`); die Worte dazu stehen in `teile/zeitangabe.js`.
@@ -322,7 +328,7 @@ Lesen und Ändern als Funktionen im passenden Modell.
   Die Reihenfolge steht in `waehleTelefon` (`modell/rangfolge.js`), gemessen wird in `teile/kochanzeige.js`.
 - **„Rest lesen":** Passt auch Stufe 5 nicht, rollt die Karte. Bis ihr Ende im Bild war, trägt `.kochmodus` die Klasse `ungelesen`: Rechts steht
   „Rest lesen", und Knöpfe mit `data-erst-lesen` sind gesperrt. `modell/gesehen.js` weiß, welche Karte gelesen ist und welche Kartenaktion warten muss;
-  `teile/lesestand.js` setzt es um. In `kochen.js` stehen solche Aktionen in `wennGelesen(…)`. Der Lesestand wird nicht gespeichert.
+  `teile/lesestand.js` setzt es um, am Tablet für `#satzflaeche`; was dort oder in der Ablage rollt, läuft unten aus (`zeigeRollende`). In `kochen.js` stehen solche Aktionen in `wennGelesen(…)`. Der Lesestand wird nicht gespeichert.
 - **Niedrige Fenster** (`--niedrig` in `app.css`, gelesen in `ui/lage.js`): gleich Stufe 4; passt es nicht, rollt die ganze Seite (`seitig`).
 - **Einpassen ohne Zeichnen:** Ein `ResizeObserver` an Karte und Inhalt passt neu ein, wenn sich Höhen im Takt ändern (`mussEinpassen`). Die Restzeit
   bricht nie um. Bliebe der Karte weniger als `MINDESTHOEHE`, rollt die ganze Seite (`seitig`), wie im niedrigen Fenster.
@@ -341,9 +347,11 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - „Aufbewahren: …" (`lagerZeile`) steht am letzten Schritt eines Teils, nur mit `vorab.lagerung`; `wirdGelagert` (`kochfolge.js`) lässt sie weg,
   wenn der Teil binnen 2 Stunden gebraucht wird. `nachsehZeilen` gilt für Nachsehen, Bereitstellen und „Läuft gerade".
 - **Einzahl und Mehrzahl** gezählter Zutaten beugt `modell/beugung.js`; jede Liste zeigt `zutatAngabe`. Ein neues Wort kommt dort in `MEHRZAHL` oder `GLEICH`.
-- **Höchstens ein „Fertig, wenn"** je Karte: beim Zurückkommen das der Wartezeit, sonst das eigene (`hinweiseVon`).
+- **Höchstens ein Fertig-Zeichen** je Karte: beim Zurückkommen das der Wartezeit als „Vorher: fertig, wenn …" (`vorherZeile`), sonst das eigene als „Fertig, wenn …" (`hinweiseVon`).
+- **`dabei`** an einer laufenden Wartezeit macht die Pause zu „Nebenbei: …"; „Gerade ist nichts zu tun" steht nur da, wenn nichts zu tun ist (`pausenBild`).
 - **Runden** steht allein in `skaliere` und `mengeText` (`helfer.js`), nach Einheit und Größe; nie 0. Der Satz rundet wie die Zutatenliste.
 - **`ansatz`:** `faktor(r)` liefert ganze Ansätze, `ansatzHinweis(r)` den Satz am Regler. Wer Mengen braucht, nimmt `faktor`, nie Portionen durch Portionen.
+- **`portionenBis`:** `begrenzt` (`rezepte.js`) wirkt in `portionen(r)`, also überall. Ein gespeicherter Wert darüber bleibt stehen, gerechnet und gezeigt wird die Grenze; den Satz am Regler liefert `grenzHinweis`.
 - `timerBis` schreibt der Bau in `daten.json` (oberes Ende der Spanne); der Timer steht auf der unteren Grenze. `geraet` kann fehlen oder `null` sein.
 - `test/alle-portionen.test.mjs` prüft alle Texte aller Rezepte bei 1 bis 12 Portionen.
 

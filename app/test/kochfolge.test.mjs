@@ -83,7 +83,7 @@ test('Regel 2 und 4: Warten heißt wechseln, Abgelaufenes geht vor, der laufende
   assert.equal(k.weiter(30.5), 'a2');
   const { karte, leisten, neben } = k.bild(30.5);
   assert.deepEqual(karte.wechsel, { art: 'rueckkehr', titel: 'Wieder A', grund: 'Der Timer ist abgelaufen.' });
-  assert.deepEqual(karte.hinweise, ['**Fertig, wenn** er goldbraun ist.']);
+  assert.deepEqual(karte.hinweise, ['**Vorher:** fertig, wenn er goldbraun ist.']);
   assert.equal(leisten.length, 0, 'auf der Rückkehrkarte steht der Timer nicht mehr');
   assert.equal(neben[0].text, 'Noch nicht fertig · 5 Min. länger');
   assert.ok(!t.laeutet(um(30.5)), 'das Läuten endet');
@@ -171,7 +171,7 @@ test('waehrend: Schritte in der Wartezeit des eigenen Teils kommen gleich, erst 
   assert.equal(k.weiter(2), 'pause');
   assert.equal(k.bild(2).pause.weiterUm, um(25), 'nur die Ruhezeit zählt');
   assert.equal(k.weiter(25), 'teig6');
-  assert.deepEqual(k.bild(25).karte.hinweise, ['**Fertig, wenn** er entspannt ist.']);
+  assert.deepEqual(k.bild(25).karte.hinweise, ['**Vorher:** fertig, wenn er entspannt ist.']);
 });
 
 test('waehrend: ohne laufenden Warteschritt ändert es nichts; Regel 5 entfällt nur für die Wartezeit, in die er gelegt ist', () => {
@@ -224,7 +224,7 @@ test('waehrend: läuft die Zeit vorher ab, ist schon der gelegte Schritt die Rü
   assert.equal(k.bild(5).erledigt, 1);
   assert.equal(k.weiter(5), 'a3');
   assert.equal(k.weiter(16), 'a4');
-  assert.deepEqual(k.bild(16).karte.hinweise, ['**Fertig, wenn** er fest ist.']);
+  assert.deepEqual(k.bild(16).karte.hinweise, ['**Vorher:** fertig, wenn er fest ist.']);
 });
 
 test('„5 Min. länger" stellt den Timer neu, es geht anderswo weiter und läutet wieder', () => {
@@ -523,7 +523,7 @@ test('Gelegter Schritt nach Ablauf: keine Rückkehr, kein „länger"; beides nu
   assert.deepEqual(k.bild(11).karte.hinweise, []);
   assert.equal(k.tu('laenger', 11), false);
   assert.equal(k.weiter(12), 'a3');
-  assert.deepEqual(k.bild(12).karte.hinweise, ['**Fertig, wenn** er fest ist.']);
+  assert.deepEqual(k.bild(12).karte.hinweise, ['**Vorher:** fertig, wenn er fest ist.']);
   assert.equal(k.bild(12).leisten.length, 0);
   assert.equal(k.weiter(13), 'a4');
   assert.deepEqual(k.bild(13).karte.hinweise, [], 'nie auf zwei Karten nacheinander');
@@ -788,4 +788,34 @@ test('Die Pause zeigt den ganzen Satz jeder laufenden Wartezeit, auch wenn er ne
   while (k.karte(0) !== 'pause') k.weiter(0);
   const satz = (m) => k.bild(m).pause.laeuft.map((x) => [x.b.name, x.satz, x.hinweise]);
   assert.deepEqual(satz(0), [['B', 'Teig ruhen lassen.', []], ['A', 'Auf **Stufe 3** köcheln, alle **15 Minuten** rühren.', ['Nicht zudecken.']]]);
+});
+
+test('Pause mit etwas nebenbei: Sie sagt, was zu tun bleibt, nicht „nichts zu tun"; bei mehreren das Erste', () => {
+  const k = kunst('nebenbei', { a: [warte(8, { text: 'Fett erhitzen.', dabei: 'Fett im Blick behalten' }), hand], b: [warte(5), hand], c: [warte(20, { dabei: 'dabei abschäumen' }), hand] });
+  for (let i = 0; i < 3; i++) k.weiter(0);
+  assert.equal(k.karte(0), 'pause');
+  const { pause } = k.bild(0);
+  assert.equal(pause.satz, 'Nebenbei: Fett im Blick behalten. Weiter in **5:00**.');
+  assert.deepEqual(pause.laeuft.map((x) => x.dabei), [null, 'Fett im Blick behalten', 'abschäumen']);
+  const html = kochTelefon(k.r, k.bild(0), '');
+  assert.match(html, /Nebenbei: abschäumen/, 'ab der zweiten Wartezeit nur, was nebenbei zu tun ist');
+  assert.doesNotMatch(html, /Fett erhitzen/);
+  const e = kunst('nebenbeischluss', { a: [warte(8, { text: 'Fett erhitzen.', dabei: 'Fett im Blick behalten' })] });
+  e.weiter(0);
+  assert.equal(e.bild(0).pause.satz, 'Nebenbei: Fett im Blick behalten. Jetzt wartet nur noch: A.');
+});
+
+test('Pause: Bereitzulegen ist nicht, was der nächste Schritt herausnimmt', () => {
+  const k = kunst('heraus', { a: [warte(30), { text: 'Lorbeer und Thymian herausnehmen und **20 g** Butter zugeben.' }] });
+  k.bausteine[0].zutaten = [{ name: 'Lorbeerblatt', menge: 1, einheit: null }, { name: 'Thymian', menge: 2, einheit: 'Zweige' }, { name: 'Butter', menge: 20, einheit: 'g' }];
+  k.weiter(0);
+  assert.deepEqual(k.bild(0).pause.dann.zutaten.map((x) => x.name), ['Butter']);
+});
+
+test('Ein stummer Timer von früher steht nicht auf den Karten eines neuen Kochens, ein lauter schon', () => {
+  const k = kunst('neuesKochen', { a: [hand, hand] });
+  z.timer = [{ id: 'weg/x/s01', vorgang: null, ende: um(-30), dauer: 5, still: true }, { id: 'weg/y/s01', vorgang: null, ende: um(-20), dauer: 5 }];
+  kochen.oeffneVorgang(k.r, k.bausteine, um(0));
+  assert.deepEqual(k.bild(1).leisten.map((x) => x.id), ['weg/y/s01']);
+  z.timer = [];
 });

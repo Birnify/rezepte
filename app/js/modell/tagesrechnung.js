@@ -13,9 +13,9 @@ import { vorgang } from './vorgang.js';
 import { servierzeiten, istGangKey, fuerSich } from './menue.js';
 import { AUS } from './ofen.js';
 import { offener } from './kochteil.js';
-import { planListe, probeEintrag, menues } from './plan.js';
+import { planListe, probeEintrag, menues, terminFuer, tagVon, vorschlagTag, moeglicheTage } from './plan.js';
 import { STANDARD_ZEIT } from './stand.js';
-import { posten, postenAmTag, zuTun } from './tagesplan.js';
+import { posten, postenAmTag, zuTun, arbeitDer, zuFrueh } from './tagesplan.js';
 
 const MINUTE = 60000;
 /** Erst ab so viel Verspätung wird gewarnt: Genauer ist die Rechnung nicht. */
@@ -325,15 +325,16 @@ const RUHIG = 60000;
 export const gaengeText = (gaenge) => gaenge.map((g) => `${g.art === 'Hauptspeise' ? kurz(g.gerichte[0]) : g.name} ${uhr(g.um)}`).join(' · ');
 /**
  * Der Vorschlag in Worten: { text, unter }. „Anfangen um 16:20", an einem anderen Tag als `tag` „Anfangen Sa 21:35"; ist die Zeit gerade
- * vorbei und trotzdem alles zu schaffen, „Jetzt anfangen". null, wenn es dafür zu spät ist (`zuSpaet`): Dann sagt es die Warnung.
+ * vorbei und trotzdem alles zu schaffen, „Jetzt anfangen". null, wenn der Termin so nicht zu halten ist (`zuSpaet`): Dann sagt es die
+ * Warnung, und ein Vorschlag mit Puffer daneben widerspräche ihr.
  */
 export function anfangAngabe(an, tag, zuSpaet, jetzt = Date.now(), wort = 'um') {
-  if (!an) return null;
+  if (!an || zuSpaet) return null;
   if (an.um + RUHIG > jetzt) {
     const wann = isoTag(new Date(an.um)) === tag ? `${wort} ${uhr(an.um)}` : tagUhr(an.um);
-    return { text: `Anfangen ${wann}`, unter: `Vorschlag, mit ${an.puffer} Min. Puffer.` };
+    return { text: `Anfangen ${wann}`, unter: `Vorschlag, mit ${dauer(an.puffer)} Puffer.` };
   }
-  return zuSpaet ? null : { text: 'Jetzt anfangen', unter: 'Der Puffer ist fast aufgebraucht.' };
+  return { text: 'Jetzt anfangen', unter: 'Der Puffer ist fast aufgebraucht.' };
 }
 
 /**
@@ -394,4 +395,41 @@ export function terminProbe(ids, datum, zeit, jetzt = Date.now()) {
       return { text, grund: [anfang, grund].filter(Boolean).join(' ') || null };
     })
   };
+}
+
+/**
+ * Käme der Teil an diesem Tag zu spät? `da`: sein Posten, `iso`: der Tag. Ja, wenn ihn ein anderer schon früher braucht, wenn seinetwegen eine
+ * Warnung dazukommt oder deutlich schlimmer wird oder wenn er auch ganz allein nicht fertig würde.
+ */
+function kaemeZuSpaet(alle, da, iso, jetzt) {
+  const gebraucht = alle.filter((q) => q.e === da.e && !q.fertig && q.b.braucht?.includes(da.b.id)).map((q) => (q.tag < heute() ? heute() : q.tag));
+  if (gebraucht.some((tag) => tag < iso)) return true;
+  const warnt = (liste) => (tagesRechnung(liste, iso, jetzt)?.warnungen ?? []).filter((w) => w.e === da.e && ['essen', 'vorab'].includes(w.art));
+  const dort = { ...da, tag: iso };
+  const uebrige = alle.filter((p) => p !== da);
+  const mit = warnt([...uebrige, dort]);
+  if (!mit.length) return false;
+  const ohne = warnt(uebrige);
+  return mit.some((w) => !ohne.some((v) => v.art === w.art && w.verspaetet < v.verspaetet + DEUTLICH)) || warnt([dort]).length > 0;
+}
+
+/**
+ * Alles für „… machen am": { tage, zuFrueh }. `tage`: [{ iso, gewaehlt, vorschlag, esstag, zuSpaet, anfang, minuten }]. `zuSpaet`: Dort würde
+ * der Teil nicht mehr rechtzeitig fertig; `anfang`: am Esstag, wann man dann beginnt („anfangen um 14:20"); `minuten`: Arbeit, die dort schon liegt.
+ */
+export function tagesWahl(r, b, jetzt = Date.now()) {
+  const t = terminFuer(r);
+  const alle = posten();
+  const da = alle.find((p) => p.r === r && p.b === b);
+  const vorbei = t.datum < heute();
+  const tage = moeglicheTage(t, b).map((iso) => {
+    const esstag = iso === t.datum;
+    const zuSpaet = !vorbei && !!da && zuTun(da) && kaemeZuSpaet(alle, da, iso, jetzt);
+    const an = esstag && da && !zuSpaet ? anfangAngabe(anfangenUm(r, alle.map((p) => (p === da ? { ...p, tag: iso } : p))), iso, false, jetzt) : null;
+    return {
+      iso, gewaehlt: iso === tagVon(t, b), vorschlag: iso === vorschlagTag(t, b), esstag, zuSpaet, anfang: an ? an.text[0].toLowerCase() + an.text.slice(1) : null,
+      minuten: arbeitDer(alle.filter((p) => p !== da && zuTun(p) && p.tag === iso))
+    };
+  });
+  return { tage, zuFrueh: zuFrueh(t, b), vorbei };
 }

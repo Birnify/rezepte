@@ -120,7 +120,7 @@
         },
         {
           "menge": 2,
-          "einheit": "Blätter",
+          "einheit": null,
           "name": "Lorbeerblatt",
           "skalierung": "fest",
           "vorrat": true

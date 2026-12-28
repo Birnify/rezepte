@@ -70,8 +70,10 @@ export function passeSchriftAn() {
     const flaeche = document.getElementById('satzflaeche');
     const rolle = flaeche.scrollTop;
     flaeche.classList.remove('rollt');
-    passeTafelAn(flaeche.closest('.kochtafel'), flaeche, satz);
+    const tafel = flaeche.closest('.kochtafel');
+    passeTafelAn(tafel, flaeche, satz);
     flaeche.scrollTop = rolle;
+    if (!tafel.classList.contains('schrittvorschau')) zeigeLesestand(tafel, flaeche, { passt: !flaeche.classList.contains('rollt'), seite: false });
   }
   beobachteGroesse(satz);
 }
@@ -131,6 +133,12 @@ function stelleAktion(tafel, ablage, rechts) {
   if (rechts) ablage.append(knopf); else ziel.querySelector('.tafelpaar').before(knopf);
 }
 
+/** Rollt ein Stück der Ablage, läuft es unten aus, bis sein Ende zu sehen ist. */
+function zeigeRollende(teil) {
+  teil.onscroll = () => teil.classList.toggle('am-ende', teil.scrollTop + teil.clientHeight >= teil.scrollHeight - 2);
+  teil.onscroll();
+}
+
 /** Rangfolge „Was immer sichtbar bleibt": hoch teilen sich Satz und Ablage den Platz, quer hat jede Spalte ihren. */
 function passeTafelAn(tafel, flaeche, satz) {
   const ablage = tafel.querySelector('.ablage');
@@ -159,7 +167,10 @@ function passeTafelAn(tafel, flaeche, satz) {
       return passtSatz(flaeche, satz);
     }), stufen, !!tafel.querySelector('.verschiebbar'));
     if (!wahl.passt) flaeche.classList.add('rollt');
-    if (!waehle({ saetze: [null], zutaten }, () => ablage.scrollHeight <= ablage.clientHeight + 1)) ablage.classList.add('rollt');
+    if (!waehle({ saetze: [null], zutaten }, () => ablage.scrollHeight <= ablage.clientHeight + 1)) {
+      ablage.classList.add('rollt');
+      ablage.querySelectorAll('.schrittteil').forEach(zeigeRollende);
+    }
   } else {
     const passt = mitGericht(() => passtSatz(flaeche, satz));
     if (!stufen.some((eng) => { tafel.dataset.eng = eng; return waehle({ zutaten }, passt); })) flaeche.classList.add('rollt');

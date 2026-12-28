@@ -80,3 +80,10 @@ test('Einkauf-Vorauswahl: die nächsten 7 Tage und alles ohne Termin; Antippen g
   assert.deepEqual(wahl(eintrag('einzig', null, { einkauf: false })), []);
   assert.deepEqual(wahl(eintrag('bald', 1), eintrag('dazu', 40, { einkauf: true })), ['bald', 'dazu']);
 });
+
+test('Eine Zutat mit `statt` ersetzt eine andere: Gekauft wird nur die erste, im Rezept stehen beide', () => {
+  const r = { id: 'sauce', titel: 'Sauce', portionen: 2, bausteine: [{ id: 'basis', name: 'Basis', schritte: [], zutaten: [
+    { menge: 100, einheit: 'ml', name: 'Demi-Glace' }, { menge: 300, einheit: 'ml', name: 'Kalbsfond, dunkel', statt: 'Demi-Glace' }] }] };
+  assert.deepEqual(e.einkaufsListe([r]).kaufen.map((x) => x.name), ['Demi-Glace']);
+  assert.deepEqual(e.alleZutaten(r).map((x) => x.name), ['Demi-Glace', 'Kalbsfond, dunkel']);
+});

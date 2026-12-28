@@ -68,9 +68,15 @@ const laeuftKopf = ({ b, timer, mitZeit }, klasse) => {
   const name = `<b lang="de">Läuft gerade: ${esc(b.name)}</b>`;
   return mitZeit ? `<button type="button" class="laeuftkopf" data-aktion="timerSprung" data-key="${esc(timer.id)}">${name}${zeit(timer, klasse)}</button>` : name;
 };
-/** In der Pause: was gerade läuft, jeder Teil einmal, mit Restzeit und ganzem Satz. Muss man dabei rühren oder abschäumen, steht es hier. */
-export const laeuftBloecke = ({ laeuft }, klasse) => laeuft.map(({ b, satz, hinweise, ...x }) => `<div class="farbblock laeuftblock" style="--farbe:${esc(b.farbe || '#6E7480')}">`
-  + `${laeuftKopf({ b, ...x }, klasse)}<span lang="de">${gradFest(fett([satz, ...hinweise].join(' ')))}</span></div>`).join('');
+/** Nur, was man nebenbei tut, sonst eine Zeile des Satzes; ein Tipp auf den Kopf zeigt die ganze Karte. */
+const knapperBlock = ({ b, satz, dabei, ...x }, klasse) => `<div class="farbblock laeuftblock" style="--farbe:${esc(b.farbe || '#6E7480')}">`
+  + `${laeuftKopf({ b, ...x }, klasse)}<span${dabei ? '' : ' class="einzeilig"'} lang="de">${gradFest(dabei ? `Nebenbei: ${esc(dabei)}` : fett(satz))}</span></div>`;
+/**
+ * In der Pause: was gerade läuft, jeder Teil einmal, mit Restzeit und ganzem Satz. Muss man dabei rühren oder abschäumen, steht es hier.
+ * `knapp` (Telefon): ab dem zweiten nur das Nötigste, sonst reicht die Karte über mehrere Bildschirme.
+ */
+export const laeuftBloecke = ({ laeuft }, klasse, knapp = false) => laeuft.map(({ b, satz, dabei, hinweise, ...x }, i) => (knapp && i ? knapperBlock({ b, satz, dabei, ...x }, klasse) : `<div class="farbblock laeuftblock" style="--farbe:${esc(b.farbe || '#6E7480')}">`
+  + `${laeuftKopf({ b, ...x }, klasse)}<span lang="de">${gradFest(fett([satz, ...hinweise].join(' ')))}</span></div>`)).join('');
 
 /** Links im Kopf: das Foto des Teils, sonst wofür die Karte steht. */
 export const kopfZeichen = ({ art, karte }) => (art === 'schritt' ? punkt(karte.b, 56) : `<span class="pausenpunkt">${art === 'gang' ? glocke : uhr}</span>`);

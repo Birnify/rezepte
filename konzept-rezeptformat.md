@@ -87,6 +87,8 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 | Schritt `dabei` ≤ 40 Zeichen, nur bei `frei: true`; kurzer Text ohne Punkt, der Satz nennt es ebenfalls | Hände frei heißt nicht: gar nichts tun | Teilseite und ganzes Rezept: „Hände frei · 1 Std. 30 Min. · alle 15 Min. rühren" |
 | Schritt `geraet` (8.3) | Ofen wird nicht doppelt belegt | Kochfolge, Ablauf-Blatt |
 | Rezept `ansatz` (8.4) | Unteilbares rechnet in ganzen Ansätzen | Portionsregler |
+| Rezept `portionenBis` (8.4) | Mehr passt nicht in den Topf | Portionsregler endet dort und sagt, warum |
+| Zutat `statt` (8.4) | Ersatz für eine andere Zutat desselben Teils | steht im Rezept, wird nicht gekauft |
 | Baustein `kuerzel` (8.5) | Kreis ohne Foto | alle Listen |
 | Schritt `frei` (Pflicht bei Timer) | Wartezeit lässt sich mit anderen Teilen füllen | Kochfolge |
 | Baustein `braucht` (IDs anderer Teile, ohne Kreis) | Anrichten und Füllen kommen erst, wenn diese Teile fertig sind | Kochfolge, Bereitstellen |
@@ -199,6 +201,10 @@ Portionen, für die ein ganzer Ansatz reicht; nur bei unteilbarer Hauptzutat. Ga
 
 Ob ein Rezept `ansatz` braucht, erkennt die Prüfung nicht.
 
+**`portionenBis` (Rezept):** höchste Portionszahl, nicht kleiner als `portionen`. Pflicht (Warnung), sobald ein Schnellkochtopf unter `geraete` oder in einem Schritt steht. Gerechnet wird mit 6 l Inhalt (Fissler Vitaquick, höchstens zwei Drittel, also 4 l) und allem, was im Topf ist: Knochen, Fleisch, Gemüse, Flüssigkeit. Schäumt der Inhalt (Milch, Hülsenfrüchte), etwa die Hälfte, rund 3 l. Abgerundet auf ganze Portionen; ist der Topf schon mit der Grundmenge voll, ist `portionenBis` gleich `portionen`. Hinweise an den Schritten sagen dann nicht mehr „in zwei Durchgängen“, sondern nennen den Füllstand.
+
+**`statt` (Zutat):** Name einer anderen Zutat desselben Teils, die diese ersetzt („Kalbsfond, dunkel“ mit `"statt": "Demi-Glace"`). Gekauft wird nur die genannte. Pflicht, wenn die `vorbereitung` „nur statt …“ sagt. Die Zutat bleibt an ihrem Platz in der Liste.
+
 ### 8.5 `kuerzel` (Teil)
 
 Zwei Buchstaben für den Kreis ohne Foto, der erste groß, der zweite klein (Entwurf E3, gilt vor Abschnitt 15 des Verbesserungskonzepts). Pflicht bei Teilen ohne `bild`, eindeutig im Rezept.
@@ -257,4 +263,4 @@ Hinweise sind `zahl-vorbereitung`, `bruchteil`, `brat-ende`, `eier-teig` und `ze
 
 Arbeiten mehrere zugleich im selben Ordner, vergibt jeder IDs mit `--ids --nur <datei>`: Der Lauf fasst nur dieses Rezept an und sperrt solange die Zählerdatei.
 
-Die Regeln gelten immer: `zahl`, `zahl-vorbereitung`, `bruchteil`, `zahlwort`, `zahl-nicht-fett`, `klammer`, `portionen-zusatz`, `fertig-form`, `fertig-fehlt`, `fertig-im-hinweis`, `dabei-form`, `geraet-form`, `geraet-grad`, `geraet-fehlt`, `vorheizen`, `laenge`, `abkuehlen`, `brat-ende`, `eier-teig`, `gezaehlt-bruch`, `ansatz`, `kuerzel`, `farbkontrast`, `zeiten`, `einheiten`, `umrechnung`.
+Die Regeln gelten immer: `zahl`, `zahl-vorbereitung`, `bruchteil`, `zahlwort`, `zahl-nicht-fett`, `klammer`, `portionen-zusatz`, `fertig-form`, `fertig-fehlt`, `fertig-im-hinweis`, `dabei-form`, `geraet-form`, `geraet-grad`, `geraet-fehlt`, `vorheizen`, `laenge`, `abkuehlen`, `brat-ende`, `eier-teig`, `gezaehlt-bruch`, `ansatz`, `portionen-bis`, `statt`, `kuerzel`, `farbkontrast`, `zeiten`, `einheiten`, `umrechnung`.

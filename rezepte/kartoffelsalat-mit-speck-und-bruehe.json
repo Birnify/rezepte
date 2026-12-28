@@ -190,6 +190,7 @@
           "text": "Ca. **2 Stunden** ziehen lassen, gelegentlich durchmischen.",
           "timer": 120,
           "frei": true,
+          "dabei": "gelegentlich durchmischen",
           "waehrend": null,
           "fertig": "die Marinade ganz eingezogen ist"
         }

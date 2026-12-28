@@ -2,7 +2,7 @@
 // Seite r/<Rezept>/ steht (werkzeug/bauen.mjs): alle Zutaten aller Teile, keine zugekauften Teile. Rein.
 import { zutatMenge } from '../helfer.js';
 import { faktor } from './rezepte.js';
-import { schonGemacht, wirdGekauft } from './einkauf.js';
+import { schonGemacht, wirdGekauft, gekaufteZutaten } from './einkauf.js';
 import { kaufPosten } from './posten.js';
 import { beugeName } from './beugung.js';
 import { istOffen, mitMenge } from './gedeckt.js';
@@ -25,7 +25,7 @@ export function bringHinweis(r, { kaufen, vorrat }) {
   const waren = new Map(); // Posten → { namen, noetig, unnoetig }
   for (const b of r.bausteine) {
     const kocht = !schonGemacht(r, b) && !wirdGekauft(r, b);
-    for (const zutat of b.zutaten) {
+    for (const zutat of gekaufteZutaten(b)) {
       const { key } = kaufPosten(zutat, faktor(r));
       if (!waren.has(key)) waren.set(key, { namen: new Set(), noetig: false, unnoetig: false });
       const ware = waren.get(key);

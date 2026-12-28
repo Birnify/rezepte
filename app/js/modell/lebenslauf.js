@@ -181,6 +181,9 @@ const istFremd = (s) => !gerichteIn(s).some(rezept);
 const verfallen = (id, jetzt) => !istFremd(z.kochen[id]) && jetzt - zuletzt(id) >= VERFALLEN;
 const verfaelltLose = (t, jetzt) => istLose(t) && jetzt - t.ende >= VERFALLEN && !wartetAufErledigt(t);
 
+/** Seit 24 Stunden abgelaufen und stumm, auch in einem liegen gebliebenen Kochen. Ein wartender Teil behält seinen bis „Erledigt". */
+const laengstBemerkt = (t, jetzt) => !!t.still && jetzt - t.ende >= LIEGEN_GEBLIEBEN && !(istLose(t) && wartetAufErledigt(t));
+
 /**
  * Den Kochstand in Ordnung bringen, beim Start und wenn die App wieder zu sehen ist: Verfallenes verwerfen, Stände früherer
  * Fassungen auf „ein Vorgang je Gericht" und „wartender Teil" bringen. Liefert, ob sich etwas geändert hat.
@@ -194,7 +197,7 @@ export function ordneKochstand(jetzt = Date.now()) {
     z.timer = z.timer.filter((t) => !eigene.includes(t));
     delete z.kochen[id];
   }
-  z.timer = z.timer.filter((t) => !verfaelltLose(t, jetzt));
+  z.timer = z.timer.filter((t) => !verfaelltLose(t, jetzt) && !laengstBemerkt(t, jetzt));
   for (const rid of new Set(Object.values(z.kochen).flatMap(gerichteIn))) {
     const r = rezept(rid);
     if (!r) continue;
@@ -223,7 +226,7 @@ export function bleibtBeimOrdnen(stand, jetzt = Date.now()) {
     if (alter[id] >= LIEGEN_GEBLIEBEN) liegende.push({ id, liegt: true });
     else frische.set(istFremd(s) || s.anlass.art === 'menue' ? id : s.anlass.rezept, { id, liegt: false });
   }
-  const bleibt = (t) => (Object.hasOwn(alter, t.vorgang) ? !verfaellt(t.vorgang)
+  const bleibt = (t) => (Object.hasOwn(alter, t.vorgang) ? !verfaellt(t.vorgang) && !(t.still && jetzt - t.ende >= LIEGEN_GEBLIEBEN)
     : jetzt - t.ende < VERFALLEN || wartetAufErledigt(t, stand.erledigt));
   return { vorgaenge: [...frische.values(), ...liegende], timer: stand.timer.filter(bleibt) };
 }

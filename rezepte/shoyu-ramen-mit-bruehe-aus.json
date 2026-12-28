@@ -8,6 +8,7 @@
     "vorbereitbar"
   ],
   "portionen": 2,
+  "portionenBis": 2,
   "zeiten": {
     "arbeit": 160,
     "gesamt": 540,
@@ -168,7 +169,7 @@
           "text": "**1,8 l** kaltes Wasser angießen, höchstens bis zur **Zwei-Drittel-Markierung** (4 l) füllen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Sonst etwas Wasser weglassen. Größere Mengen in zwei Durchgängen kochen."
+          "hinweis": "Sonst etwas Wasser weglassen."
         },
         {
           "id": "s09",

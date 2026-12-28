@@ -11,7 +11,7 @@ import { vergibIds, nummer, TABELLE, ZAEHLER } from './schritt-ids.mjs';
 import { ohneKlammern } from './klammern.mjs';
 import { setzeKuerzel, setzeFarben } from './teilangaben.mjs';
 import { pruefeMerkmale } from './merkmale.mjs';
-import { pruefeFormat7, zaehlung, zeile, istHinweis, UMRECHNUNG } from './format7.mjs';
+import { pruefeFormat7, ohneTopfgrenze, zaehlung, zeile, istHinweis, UMRECHNUNG } from './format7.mjs';
 import { pruefeWaren, ABTEILUNGEN, VERSCHIEDEN, ALTE_NAMEN } from './waren.mjs';
 
 const { rezeptZeiten } = await import('../app/js/modell/tagesrechnung.js');
@@ -301,6 +301,8 @@ export function pruefeAlles(wurzel = WURZEL, nur = null) {
   // Fehlt die Datei, meldet das die Regel „umrechnung".
   const umrechnung = liesJson(join(wurzel, UMRECHNUNG), UMRECHNUNG, []);
   const meldungen = pruefeFormat7(ergebnis.rezepte, umrechnung, !!nur);
+  ergebnis.warnungen.push(...ergebnis.rezepte.filter(ohneTopfgrenze)
+    .map((r) => `${r.id}.json: kocht im Schnellkochtopf, aber „portionenBis" fehlt (so viele Portionen passen in einem Durchgang hinein).`));
   // Die Waren lassen sich nur über alle Rezepte vergleichen.
   if (!nur && umrechnung) ergebnis.warnungen.push(...pruefeWaren(ergebnis.rezepte, { ...ergebnis, umrechnung }));
   meldungen.push(...ergebnis.rezepte.flatMap(zeitHinweise));

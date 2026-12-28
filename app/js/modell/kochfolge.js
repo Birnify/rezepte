@@ -34,8 +34,8 @@ import { arbeitVon, dabeiVon, faktor, erledigt, gerichtVon, rezept } from './rez
 import { teilKey, vorgang, vorgangFuer, neueKennung, leererVorgang } from './vorgang.js';
 import { menuePlan, mitGaengen, naechsterGang, imSchlussstueck, istGangKey, fuerSich } from './menue.js';
 import { kochSchritte, schrittText, gerundeteRestzeit, gegenText, rundeUhr } from './kochen.js';
-import { zutatenImSchritt } from './schrittzutaten.js';
-import { hinweisZeile, fertigZeile, lagerZeile, nachsehZeilen } from './schrittangaben.js';
+import { zutatenImSchritt, bereitzulegen } from './schrittzutaten.js';
+import { hinweisZeile, fertigZeile, vorherZeile, lagerZeile, nachsehZeilen } from './schrittangaben.js';
 import {
   findeTimer, timerListe, timerOrt, istLose, timerTeil, starteTimer, beendeTimer, setzeTimerZurueck, stelleTimerHer, verlaengereTimer, stelleStill,
   timerDesTeils, gehoertZu, raeumeVorgaenger, istLangeDauer, istLangerTimer, istPausenTimer, stellePausenTimer,
@@ -1126,14 +1126,18 @@ function ofenWarnung({ teile, s, jetzt, ofen, timer }, schritt) {
 }
 
 /**
- * Was in der Pause läuft: [{ key, b, satz, hinweise, timer }] je laufender Wartezeit, die kürzeste zuerst. Im Satz kann stehen, was währenddessen zu tun ist
+ * Was in der Pause läuft: [{ key, b, satz, dabei, hinweise, timer }] je laufender Wartezeit, die kürzeste zuerst. Im Satz kann stehen, was währenddessen zu tun ist
  * („alle 15 Minuten rühren"); deshalb steht er immer da, nie nach Wortsuche.
  */
 const laufendesBild = (k) => laufende(k.teile, k.jetzt).map(({ key, b }) => {
   const { r, jetzt } = k;
   const s = mitKey(k.schritte, key);
-  return { key, b, satz: schrittText(r, s), hinweise: [hinweisZeile(r, b, s), s.lage].filter(Boolean), timer: timerAngabe(k.timer(key), k, jetzt) };
+  // „dabei abschäumen" steht hinter „Nebenbei:"; dort wäre das Wort doppelt.
+  return { key, b, satz: schrittText(r, s), dabei: s.dabei?.replace(/^dabei /, '') ?? null, hinweise: [hinweisZeile(r, b, s), s.lage].filter(Boolean), timer: timerAngabe(k.timer(key), k, jetzt) };
 });
+
+/** „Jetzt läuft nur noch Gans: im Ofen."; sagt der Schritt nicht, was geschieht: „Jetzt wartet nur noch: Fondant-Masse." */
+const nurNoch = ({ b, timer: { zustand } }) => (zustand && zustand !== 'wartet' ? `Jetzt läuft nur noch ${b.name}: ${zustand}.` : `Jetzt wartet nur noch: ${b.name}.`);
 
 /**
  * Die Pause. Ist kein Schritt mehr offen (`nurNochWarten`), kommt nichts Neues, und `dann` ist null, solange es läuft. `laeuft` nennt jede
@@ -1153,7 +1157,7 @@ function pausenBild(k, voraus) {
     titel: `Dann ${schritt.b.name}`, b: schritt.b, schritt, nachsehen,
     // Der Schritt selbst ist längst getan; sein Satz läse sich wie eine neue Aufgabe.
     satz: nachsehen ? nachsehZeilen(r, schritt.b, schritt, false)[0] || 'Kurz nachsehen.' : schrittText(r, schritt),
-    zutaten: nachsehen ? [] : zutatenVon(r, schritt)
+    zutaten: nachsehen ? [] : bereitzulegen(schritt, zutatenVon(r, schritt))
   };
   const wartezeiten = laufendesBild(k);
   // Bei Stunden sagt die Uhrzeit mehr als der Countdown.
@@ -1161,11 +1165,15 @@ function pausenBild(k, voraus) {
   // Worauf der Ofen eines anderen Kochens warten lässt, ist nur geschätzt: Uhrzeit statt Countdown.
   const geschaetzt = !n.schritt && !laufende(teile, jetzt).some((w) => w.ende === n.weiterUm);
   const weiterText = geschaetzt ? gegenText(n.weiterUm, jetzt).replace(/\d+:\d\d/, '**$&**') : `in **${uhrText(Math.ceil((n.weiterUm - jetzt) / 1000))}**${wann}`;
-  let satz = `${amOfen.length ? 'Der Ofen ist noch belegt.' : 'Gerade ist nichts zu tun.'} Weiter ${weiterText}.`;
+  // „Gerade ist nichts zu tun" stimmt nur, wenn man auch nichts nebenbei tut; mehr als das Erste steht in den Blöcken.
+  const nebenbei = wartezeiten.find((x) => x.dabei);
+  const tuNebenbei = nebenbei && `Nebenbei: ${nebenbei.dabei}.`;
+  const nichts = tuNebenbei ?? 'Gerade ist nichts zu tun.';
+  let satz = `${amOfen.length ? ['Der Ofen ist noch belegt.', tuNebenbei].filter(Boolean).join(' ') : nichts} Weiter ${weiterText}.`;
   const anrichten = anrichtenPause(k, n);
   if (n.schritt) satz = anrichten ? 'Jetzt anrichten.' : 'Der Timer ist abgelaufen.';
-  else if (anrichten) satz = `${anrichten.vorbereitet ? 'Alles vorbereitet.' : 'Gerade ist nichts zu tun.'} Anrichten ab **${uhrzeit(anrichten.ab)}**.`;
-  else if (nurNochWarten) satz = wartezeiten.length > 1 ? 'Jetzt laufen nur noch Wartezeiten.' : `Jetzt läuft nur noch ${wartezeiten[0].b.name}: ${wartezeiten[0].timer.zustand}.`;
+  else if (anrichten) satz = `${anrichten.vorbereitet && !nebenbei ? 'Alles vorbereitet.' : nichts} Anrichten ab **${uhrzeit(anrichten.ab)}**.`;
+  else if (nurNochWarten) satz = [tuNebenbei, wartezeiten.length > 1 ? 'Jetzt laufen nur noch Wartezeiten.' : nurNoch(wartezeiten[0])].filter(Boolean).join(' ');
   const imSatz = !n.schritt && !anrichten && !nurNochWarten && !geschaetzt && wartezeiten.length === 1;
   const laeuft = timerListe().filter((t) => gehoertZu(t, k.id) && !abgelaufen(t, jetzt)).sort((a, b) => a.ende - b.ende);
   const lang = laeuft.find(istLangerTimer);
@@ -1226,7 +1234,8 @@ function wirdGelagert({ teile, jetzt }, teil, voraus) {
 /**
  * Alles, was man vor dem Handeln wissen muss, in fester Reihenfolge: das Fertig-Zeichen der abgelaufenen Wartezeit, die
  * Warnung, das eigene Fertig-Zeichen, am Ende des Teils die Lagerzeile. Endet er mit einer Wartezeit, kommt sie beim Nachsehen.
- * Von zwei Fertig-Zeichen steht nur das da, was gerade gilt: beim Zurückkommen das der Wartezeit, bis der eigene Timer läuft.
+ * Von zwei Fertig-Zeichen steht nur das da, was gerade gilt: beim Zurückkommen das der Wartezeit, bis der eigene Timer läuft, mit
+ * „Vorher:" davor, denn der Satz der Karte handelt schon vom nächsten Schritt.
  * Ein heißer Ofen ist dagegen schon abgehakt.
  */
 function hinweiseVon(k, schritt, rueck, nachsehen, voraus) {
@@ -1234,7 +1243,7 @@ function hinweiseVon(k, schritt, rueck, nachsehen, voraus) {
   const { b } = schritt;
   const lager = schritt.key === teilVon(k.teile, schritt).schritte.at(-1).key && (nachsehen || !istFrei(schritt)) && wirdGelagert(k, schritt.teil, voraus) && lagerZeile(b);
   const gilt = rueck && !k.timer(schritt.key) && !(schritt.fertig && istVorheizen(rueck.warteschritt));
-  const gewartet = gilt ? fertigZeile(r, b, rueck.warteschritt) : null;
+  const gewartet = gilt ? vorherZeile(r, b, rueck.warteschritt) : null;
   const eigene = nachsehen ? nachsehZeilen(r, b, schritt, false)
     : [gewartet, hinweisZeile(r, b, schritt), schritt.lage, !gewartet && fertigZeile(r, b, schritt)];
   return [...eigene, lager].filter(Boolean);
@@ -1277,11 +1286,13 @@ function timerBild(k, schritt, pause) {
   const alle = timerListe().sort((a, b) => a.ende - b.ende);
   // Auf der Rückkehrkarte steht der Timer, der zu ihr geführt hat, nicht mehr.
   const erschienen = (t) => !s.ansicht && !!s.erschienen?.includes(t.id);
+  // Stumm und abgelaufen, ehe dieses Kochen begann: Der gehört nicht hierher.
+  const vonFrueher = (t) => !!t.still && !gehoertZu(t, id) && t.ende <= (s.begonnen ?? 0);
   const angabe = (t) => timerAngabe(t, k, jetzt);
   const inPause = (t) => !!pause && gehoertZu(t, id)
     && (pause.laeuft.some((x) => x.timer.id === t.id) || (!!pause.dann && timerOrt(t).b === pause.dann.b && t.ende === pause.weiterUm));
   return {
-    leisten: alle.filter((t) => abgelaufen(t, jetzt) && !erschienen(t)).map(angabe),
+    leisten: alle.filter((t) => abgelaufen(t, jetzt) && !erschienen(t) && !vonFrueher(t)).map(angabe),
     kapseln: alle.filter((t) => !abgelaufen(t, jetzt) && t.id !== eigener && !inPause(t)).map(angabe)
   };
 }

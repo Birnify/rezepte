@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import './umgebung.mjs';
 import { WURZEL, pruefeAlles } from '../../werkzeug/pruefen.mjs';
 import { mengenzahlen } from '../../werkzeug/mengenzahlen.mjs';
-import { pruefeRezept7, pruefeFormat7, pruefeUmrechnung, kontrast, schriftAuf, zaehlung, zeile, istHinweis, REGELN } from '../../werkzeug/format7.mjs';
+import { pruefeRezept7, pruefeFormat7, pruefeUmrechnung, kontrast, schriftAuf, zaehlung, zeile, istHinweis, ohneTopfgrenze, REGELN } from '../../werkzeug/format7.mjs';
 import { kuerzelVorschlag, fehlendeKuerzel, setzeKuerzel, setzeFarben, TEILFARBEN } from '../../werkzeug/teilangaben.mjs';
 import { vergibIds, ZAEHLER } from '../../werkzeug/schritt-ids.mjs';
 
@@ -279,6 +279,22 @@ test('eier-teig und gezaehlt-bruch', () => {
   assert.deepEqual(satz('Ei und Mehl verkneten. Mit Milch bestreichen.'), ['eier-teig'], 'anderer Satz');
   assert.deepEqual(mit([0.25, null, 'Salatgurke']).map((x) => x.regel), ['gezaehlt-bruch']);
   assert.deepEqual(mit([0.5, null, 'Zwiebeln'], [0.25, 'TL', 'Salz']), []);
+});
+
+test('portionenBis: Zahl ab der Grundmenge; ein Schnellkochtopf ohne Grenze fällt auf', () => {
+  for (const [portionenBis, n] of [[2, 0], [4.5, 0], [1, 1], ['8', 1], [null, 1]]) assert.equal(regeln(rezept(teil(), { portionenBis })).length, n, String(portionenBis));
+  assert.ok(!ohneTopfgrenze(rezept(teil())));
+  assert.ok(ohneTopfgrenze(rezept(teil(), { geraete: ['Schnellkochtopf (6 l)'] })));
+  assert.ok(ohneTopfgrenze(rezept(teil({ schritte: [{ text: 'Im Schnellkochtopf garen.' }] }))));
+  assert.ok(!ohneTopfgrenze(rezept(teil(), { geraete: ['Vitaquick'], portionenBis: 4 })));
+});
+
+test('statt: nennt eine andere Zutat des Teils; „nur statt …" allein genügt nicht', () => {
+  const mit = (mehr) => regeln(rezept(teil({ zutaten: [zutat([100, 'ml', 'Demi-Glace']), { ...zutat([300, 'ml', 'Fond']), ...mehr }] })));
+  assert.deepEqual(mit({ statt: 'Demi-Glace', vorbereitung: 'nur statt Demi-Glace' }), []);
+  assert.deepEqual(mit({ statt: 'Jus' }), ['statt']);
+  assert.deepEqual(mit({ statt: 'Fond' }), ['statt']);
+  assert.deepEqual(mit({ vorbereitung: 'nur statt Demi-Glace' }), ['statt']);
 });
 
 test('ansatz, kuerzel und farbkontrast', () => {

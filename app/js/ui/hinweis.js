@@ -77,14 +77,28 @@ export function sage(text) {
 
 /**
  * Eine Meldung zeigen; sie ersetzt die vorige. Mit Knopf (`tun`) oder Verweis (`href`); `nurHier`: nie auf einer anderen
- * Seite. Liefert sie, für `istGezeigt`.
+ * Seite. Liefert sie, für `istGezeigt`. Gleich nach `sageVoll` bleibt dessen Meldung stehen.
  */
 export function hinweis(text, { knopf, href, tun, nurHier } = {}) {
+  if (da?.voll && !da.vorbei && geradeGemeldet()) return null;
   da = neueMeldung({ text, karte: baueKarte({ text, knopf, href, tun }) }, { ...lage(), nurHier });
   const { um } = da;
   sage(text);
   zeigeMeldung();
   return um;
+}
+
+const VOLL = 'Nicht gespeichert: Der Speicher des Geräts ist voll.';
+/**
+ * Das Speichern ging nicht. Kommt nach allem, was die Handlung selbst meldet („Im Plan"), und ersetzt es: Es stimmt nicht. Steht es
+ * schon da, wird es nicht noch einmal vorgelesen.
+ */
+export function sageVoll() {
+  queueMicrotask(() => {
+    if (da?.voll) { da = { ...da, um: Date.now(), vorbei: false }; return; }
+    hinweis(VOLL);
+    da = { ...da, voll: true };
+  });
 }
 
 /** Steht diese Meldung noch da? `um` hat `hinweis` geliefert. */

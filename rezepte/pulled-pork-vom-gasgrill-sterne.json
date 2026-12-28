@@ -337,6 +337,7 @@
           "text": "Den Deckel weitere **2 Stunden** geschlossen lassen.",
           "timer": 120,
           "frei": true,
+          "dabei": "Garraumfühler im Blick behalten",
           "waehrend": null,
           "hinweis": "Den Garraumfühler im Blick behalten: 110–120 °C."
         },

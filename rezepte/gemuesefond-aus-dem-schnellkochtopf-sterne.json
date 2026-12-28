@@ -9,6 +9,7 @@
     "vegetarisch"
   ],
   "portionen": 2.2,
+  "portionenBis": 2.2,
   "zeiten": {
     "arbeit": 35,
     "gesamt": 135,

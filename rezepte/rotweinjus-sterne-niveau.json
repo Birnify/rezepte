@@ -131,7 +131,8 @@
           "menge": 400,
           "einheit": "ml",
           "name": "Kalbsfond, dunkel",
-          "vorbereitung": "nur Fond-Variante, ungesalzen"
+          "vorbereitung": "nur Fond-Variante, ungesalzen",
+          "statt": "Demi-Glace"
         }
       ],
       "schritte": [

@@ -13,6 +13,10 @@ export class Veraltet extends Error {}
 /** Der Stand hat ein neueres Format, als dieser Code kennt: Es wird nichts mehr geschrieben. */
 export class Gesperrt extends Error {}
 
+let beiVollem = () => {};
+/** `tun` läuft nach jedem `speichern`, das nichts schreiben konnte. Eine Stelle für alle Handlungen; gesetzt in app.js. */
+export const beiVollemSpeicher = (tun) => { beiVollem = tun; };
+
 let geaendert = 0;
 /** Zählt, wie oft dieses Fenster gespeichert hat. */
 export const aenderungen = () => geaendert;
@@ -79,7 +83,7 @@ function kopf(text) {
  * Der Stand unter `schluessel`. Ohne Speicher (privater Modus, Node) beginnt er leer. Liefert
  * z             der Stand; bleibt immer dasselbe Objekt
  * speichern({ nebenbei }) der einzige Weg in den Speicher; wirft `Veraltet` oder `Gesperrt`, statt Fremdes zu überschreiben. Liefert,
- *               ob es geklappt hat (false: Speicher voll oder gesperrt; `z` gilt dann nur bis zum Schließen)
+ *               ob es geklappt hat (false: Speicher voll oder gesperrt; `z` gilt dann nur bis zum Schließen, und `beiVollemSpeicher` läuft)
  * ersetze(stand, { aufheben }) alles auf einmal austauschen und speichern. Vorher kommt der bisherige Text unter `.ersetzt`
  *               (30 Tage); `aufheben: false` lässt das weg. false: Es war kein Platz, und alles ist wie zuvor
  * neuLesen()    `z` aus dem Speicher füllen; true, wenn ein anderes Fenster etwas geändert hatte; wirft `Gesperrt`
@@ -211,7 +215,11 @@ export function oeffneSpeicher(schluessel, form) {
 
   return {
     z,
-    speichern,
+    speichern(wie) {
+      const geklappt = speichern(wie);
+      if (!geklappt) beiVollem();
+      return geklappt;
+    },
     ersetze,
     neuLesen() {
       const text = lies();

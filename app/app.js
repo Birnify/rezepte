@@ -8,12 +8,13 @@ import { ordneKochstand } from './js/modell/lebenslauf.js';
 import { ordnePausen } from './js/modell/kochfolge.js';
 import { stelleAlteStill } from './js/modell/timer.js';
 import { richteRoutenEin, finde } from './js/kern/router.js';
+import { beiVollemSpeicher } from './js/kern/zustand.js';
 import { richteEinstiegEin, schaueNach, sicher } from './js/kern/einstieg.js';
 import { verteileEreignisse, starteBuehne, nachDemZeichnen, neuZeichnen, takten } from './js/kern/buehne.js';
 import { wechsleBeimStart, sucheUnbekanntesRezept, beobachteFassung } from './js/dienste/fassung.js';
 import { beobachteFotos } from './js/dienste/fotos.js';
 import { ersetzeFehlendesFoto, merkeGeladenesFoto } from './js/ui/bausteine.js';
-import { hinweis, pruefeMeldung, geradeGemeldet, schliesseMeldungMitEscape, beiTipp } from './js/ui/hinweis.js';
+import { hinweis, sageVoll, pruefeMeldung, geradeGemeldet, schliesseMeldungMitEscape, beiTipp } from './js/ui/hinweis.js';
 import { beiLagewechsel } from './js/ui/lage.js';
 import { unterzone, messeZone, beobachteZone } from './js/ui/unterzone.js';
 import { takt, schreibeZeiten } from './js/ansichten/teile/timer.js';
@@ -24,6 +25,7 @@ const { appStart } = globalThis;
 appStart.meldeAn();
 
 richteRoutenEin(tabelle);
+beiVollemSpeicher(sageVoll);
 richteEinstiegEin({
   neuLesen,
   zeichne: neuZeichnen,

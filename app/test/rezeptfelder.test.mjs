@@ -6,10 +6,11 @@ import { probeRezept, mitIds } from './umgebung.mjs';
 const h = await import('../js/helfer.js');
 const { loeseKlammern, ohneKlammern } = await import('../js/modell/klammern.js');
 const { satzUmgerechnet, zutatenImSchritt } = await import('../js/modell/schrittzutaten.js');
-const { daten, faktor, portionen, setzePortionen, naechstePortionen, ansatzHinweis } = await import('../js/modell/rezepte.js');
+const { daten, faktor, portionen, setzePortionen, naechstePortionen, ansatzHinweis, grenzHinweis } = await import('../js/modell/rezepte.js');
 const { timerBis, nachsehZeilen, lagerZeile, fertigZeile } = await import('../js/modell/schrittangaben.js');
 const { kochBild, weiter, zustandText, zustandMitGrad } = await import('../js/modell/kochfolge.js');
 const { z } = await import('../js/modell/stand.js');
+const { portionenWahl, menuePortionen, stellePortionen } = await import('../js/modell/portionen.js');
 const { punkt } = await import('../js/ui/bausteine.js');
 const { schriftAuf } = await import('../js/helfer.js');
 
@@ -107,6 +108,43 @@ test('Ansatz beim Backen: keine halbe Springform, auch nicht aus einem älteren 
   assert.equal(naechstePortionen(brot, -1), 1, 'ohne Ansatz bleibt die halbe Menge');
 });
 
+test('Grenze (`portionenBis`): Der Regler endet dort und sagt, warum; Gespeichertes darüber gilt als die Grenze und bleibt unberührt', () => {
+  const r = { ...probeRezept('schmor'), portionen: 4, portionenBis: 8, geraete: ['Schnellkochtopf (6 l)'] };
+  daten.rezepte = [r];
+  z.portionen = { schmor: 12 };
+  assert.deepEqual([portionen(r), faktor(r)], [8, 2]);
+  const satz = 'Mehr passt nicht in den Schnellkochtopf. Für mehr zweimal kochen.';
+  assert.deepEqual(portionenWahl(r), { zahl: 8, weniger: 7, mehr: null, saetze: [satz] });
+  assert.deepEqual(portionenWahl(r, { n: 7 }), { zahl: 7, weniger: 6, mehr: 8, saetze: [] });
+  assert.equal(z.portionen.schmor, 12, 'Ansehen ändert nichts');
+  stellePortionen(r, 1);
+  assert.equal(z.portionen.schmor, 12, 'mehr geht nicht');
+  stellePortionen(r, -1);
+  assert.equal(z.portionen.schmor, 7);
+  setzePortionen(r, 20);
+  assert.equal(z.portionen.schmor, 8);
+  assert.equal(grenzHinweis({ ...r, geraete: ['Bräter'] }), 'Mehr passt nicht in den Topf. Für mehr zweimal kochen.');
+  assert.equal(ansatzHinweis({ ...r, id: 'huhn', portionen: 2, ansatz: 3, portionenBis: 3 }), 'Das Rezept reicht bis 3 Portionen.', 'verdoppelt wird nie');
+});
+
+test('Grenze im Menü: Das begrenzte Gericht bleibt stehen, die anderen gehen weiter', () => {
+  const [suppe, braten] = [{ ...probeRezept('suppe'), portionen: 2 }, { ...probeRezept('braten'), portionen: 2, portionenBis: 4 }].map((r) => ({ ...r, kategorie: 'Hauptspeise' }));
+  daten.rezepte = [suppe, braten];
+  z.portionen = { suppe: 4, braten: 4 };
+  const bei = (n) => menuePortionen({ gerichte: [braten, suppe] }, n);
+  assert.deepEqual([bei(null).zahl, bei(null).mehr], [4, 5]);
+  const { zahl, mehr, saetze } = bei(6);
+  assert.deepEqual([zahl, mehr], [6, 7]);
+  assert.deepEqual(saetze, ['braten: höchstens 4 Portionen. Mehr passt nicht in den Topf. Für mehr zweimal kochen.']);
+  z.portionen = { suppe: 6, braten: 4 };
+  assert.equal(bei(null).zahl, 6, 'an der Grenze gilt als einig');
+  z.portionen = {};
+});
+
+test('Portionen stehen ohne krumme Nachkommastelle da', () => {
+  assert.deepEqual([1.9, 2.2, 1, 0.5, 1.5, 5.9].map(h.portionenText), ['2 Portionen', '2 Portionen', '1 Portion', '0,5 Portionen', '1,5 Portionen', '6 Portionen']);
+});
+
 test('timerBis: das obere Ende der Spanne, auf deren unteres der Timer gestellt ist', () => {
   assert.equal(timerBis({ text: '**20–30 Minuten** köcheln.', timer: 20 }), 30);
   assert.equal(timerBis({ text: 'Keulen **3–4 Stunden** garen.', timer: 180 }), 240);
@@ -144,7 +182,7 @@ test('Karte: Fertig-Zeichen der Wartezeit statt des eigenen, Warnung, Lagerzeile
   k.weiter(20);
   assert.equal(k.bild(20).karte.wechsel.grund, 'Der Timer ist abgelaufen (20–30 Min.).');
   z.portionen.probe7 = 4;
-  assert.deepEqual(k.bild(20).karte.hinweise, ['**Fertig, wenn** er weich ist.', 'Brennt **schnell** an.', LAGER], 'nie zwei Fertig-Zeichen auf einer Karte');
+  assert.deepEqual(k.bild(20).karte.hinweise, ['**Vorher:** fertig, wenn er weich ist.', 'Brennt **schnell** an.', LAGER], 'nie zwei Fertig-Zeichen auf einer Karte');
   const eins = k.r.bausteine[0];
   assert.equal(fertigZeile(k.r, eins, eins.schritte[1]), '**Fertig, wenn** es 200 ml sind.');
 });

@@ -365,3 +365,36 @@ test('W3 Was später gegessen wird, macht ein früheres Gericht nicht zu spät: 
   plan.setzeTermin(['abend'], heute(), '19:00');
   assert.deepEqual(texte(t.tagesRechnung(posten(), heute(), uhr(11, 15))), []);
 });
+
+test('„… machen am": Tage, an denen der Teil nicht mehr rechtzeitig fertig würde, sind zu spät', () => {
+  const r = neu(kunst('kuehl', {
+    creme: { tage: 3, schritte: [hand, { text: 'Kalt stellen.', timer: 1440, frei: true }] },
+    teller: { braucht: ['creme'], schritte: [hand] }
+  }));
+  plan.setzeTermin(['kuehl'], am(3), '19:00');
+  const [creme, teller] = r.bausteine;
+  assert.deepEqual(t.tagesWahl(r, creme, uhr(8)).tage.map((x) => [x.iso, x.zuSpaet]), [[am(0), false], [am(1), false], [am(2), false], [am(3), true]]);
+  assert.deepEqual(t.tagesWahl(r, teller, uhr(8)).tage.map((x) => x.zuSpaet), [false]);
+  plan.setzeTermin(['kuehl'], am(1), '19:00');
+  assert.deepEqual(t.tagesWahl(r, creme, uhr(8)).tage.map((x) => x.zuSpaet), [false, true]);
+  assert.deepEqual(t.tagesWahl(r, creme, uhr(21)).tage.map((x) => x.zuSpaet), [true, true], 'um 21 Uhr wird es auch heute zu spät');
+});
+
+test('„… machen am": am Esstag steht der Beginn mit dem verlegten Teil; vor dem Teil, der ihn braucht, geht es nicht', () => {
+  const r = neu(kunst('vor', {
+    jus: { tage: 2, schritte: [hand, { text: 'Köcheln.', timer: 180, frei: true }, hand] },
+    fuellung: { tage: 1, braucht: ['jus'], schritte: [hand] },
+    teller: { braucht: ['fuellung'], schritte: [hand] }
+  }));
+  plan.setzeTermin(['vor'], am(2), '19:00');
+  const [jus, fuellung] = r.bausteine;
+  assert.deepEqual(t.tagesWahl(r, jus, uhr(8)).tage.map((x) => x.zuSpaet), [false, false, true], 'die Füllung am Vortag braucht sie');
+  const esstag = t.tagesWahl(r, fuellung, uhr(8)).tage.at(-1);
+  assert.match(esstag.anfang, /^anfangen um 18:\d\d$/);
+});
+
+test('„Anfangen um": nicht neben einer Warnung, und der Puffer in Worten', () => {
+  const an = { um: uhr(12), puffer: 290, gaenge: [] };
+  assert.deepEqual(t.anfangAngabe(an, heute(), false, uhr(8)), { text: 'Anfangen um 12:00', unter: 'Vorschlag, mit 4 Std. 50 Min. Puffer.' });
+  assert.equal(t.anfangAngabe(an, heute(), true, uhr(8)), null);
+});

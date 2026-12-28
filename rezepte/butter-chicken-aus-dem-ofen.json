@@ -218,8 +218,10 @@
           "id": "s04",
           "text": "Zugedeckt **20 Minuten** auf **Stufe 3** köcheln, ab und zu rühren.",
           "timer": 20,
-          "frei": false,
-          "waehrend": null
+          "frei": true,
+          "dabei": "ab und zu rühren",
+          "waehrend": null,
+          "fertig": "die Zwiebel weich und die Sauce sämig ist"
         },
         {
           "id": "s05",

@@ -2,7 +2,7 @@
 // Eine Auswahl ist { suche, kategorie, filter }: höchstens eine Kategorie (null: alle), höchstens eine Zeit, dazu die Merkmale.
 import { anzahl, kurz } from '../helfer.js';
 import { daten } from './rezepte.js';
-import { trefferRang } from './suche.js';
+import { trefferRang, unbekannteWorte } from './suche.js';
 
 export const KATEGORIEN = ['Vorspeise', 'Hauptspeise', 'Dessert', 'Backen', 'Beilage', 'Soßen', 'Fonds'];
 /** Mit `minuten` eine Zeit, sonst ein Merkmal, das am Rezept steht. */
@@ -42,16 +42,17 @@ const passt = (r, f) => (f.minuten ? (r.zeiten?.amTag ?? Infinity) <= f.minuten 
 export function trefferListe(auswahl) {
   const { suche, kategorie } = auswahl;
   const filter = gewaehlt(auswahl);
+  const vertippt = unbekannteWorte(daten.rezepte, suche);
   const nachZeit = zeitVon(auswahl) ? (a, b) => a.r.zeiten.amTag - b.r.zeiten.amTag : () => 0;
   return daten.rezepte
     .filter((r) => (!kategorie || r.kategorie === kategorie) && filter.every((f) => passt(r, f)))
-    .map((r) => ({ r, rang: trefferRang(r, suche) })).filter((x) => x.rang != null)
+    .map((r) => ({ r, rang: trefferRang(r, suche, vertippt) })).filter((x) => x.rang != null)
     .sort((a, b) => nachZeit(a, b) || a.rang - b.rang || kurz(a.r).localeCompare(kurz(b.r), 'de')).map((x) => x.r);
 }
 
 /**
  * Die Zeile über den Treffern: { titel, text }, null ohne Suche und Filter. „5 Rezepte" und „Vorspeise, bis 30 Min. · kürzeste zuerst",
- * bei nichts „Nichts gefunden" und „für „Kürbis" in Dessert, bis 30 Min.".
+ * bei einem Tippfehler „ähnlich wie „Spazle"", bei nichts „Nichts gefunden" und „für „Kürbis" in Dessert, bis 30 Min.".
  */
 export function trefferZeile(auswahl, n) {
   if (!eingeengt(auswahl)) return null;
@@ -59,6 +60,8 @@ export function trefferZeile(auswahl, n) {
   const wort = auswahl.suche.trim() && `„${auswahl.suche.trim()}"`;
   const namen = gewaehlt(auswahl).map((f) => f.name);
   const liste = (...teile) => teile.filter(Boolean).join(', ');
+  const vertippt = unbekannteWorte(daten.rezepte, auswahl.suche);
+  const aehnlich = vertippt.length > 0 && daten.rezepte.some((r) => trefferRang(r, auswahl.suche, vertippt) != null);
   if (!n) return { titel: 'Nichts gefunden', text: liste([wort && `für ${wort}`, kategorie && `in ${kategorie}`].filter(Boolean).join(' '), ...namen) };
-  return { titel: anzahl(n, 'Rezept', 'Rezepte'), text: [liste(wort, kategorie, ...namen), n > 1 && zeitVon(auswahl) && 'kürzeste zuerst'].filter(Boolean).join(' · ') };
+  return { titel: anzahl(n, 'Rezept', 'Rezepte'), text: [liste(aehnlich ? `ähnlich wie ${wort}` : wort, kategorie, ...namen), n > 1 && zeitVon(auswahl) && 'kürzeste zuerst'].filter(Boolean).join(' · ') };
 }

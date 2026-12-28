@@ -8,6 +8,7 @@
     "vorbereitbar"
   ],
   "portionen": 6,
+  "portionenBis": 9,
   "zeiten": {
     "arbeit": 85,
     "gesamt": 180,
@@ -273,7 +274,7 @@
           "text": "Deckel schließen und auf **Stufe 8** bis zum **zweiten Ring** aufheizen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Ab 10 Portionen in zwei Durchgängen: Topf höchstens zu zwei Dritteln füllen."
+          "hinweis": "Topf höchstens zu zwei Dritteln füllen."
         },
         {
           "id": "s18",

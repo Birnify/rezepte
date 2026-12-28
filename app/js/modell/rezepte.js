@@ -22,9 +22,18 @@ export const gerichtVon = (r, b) => r.gerichte?.find((x) => x.bausteine.includes
 /** Backen: nur halbe, einfache, doppelte Menge; einen Ansatz (die Springform) gibt es nicht halb. */
 const backstufen = (r) => [...(r.ansatz ? [] : [r.portionen / 2]), r.portionen, r.portionen * 2];
 
-/** Eine früher eingestellte halbe Menge gilt nicht mehr, wenn das Rezept inzwischen in Ansätzen rechnet. */
+/** Die Zahl `n`, höchstens so viele, wie in einem Durchgang in den Topf passen (`portionenBis` im Rezept). */
+export const begrenzt = (r, n) => Math.min(n, r.portionenBis ?? Infinity);
+/** Der Satz am Regler, sobald `zahl` die Grenze erreicht, sonst leer. */
+export const grenzHinweis = (r, zahl = portionen(r)) => (zahl < (r.portionenBis ?? Infinity) ? ''
+  : `Mehr passt nicht in den ${r.geraete?.some((g) => /schnellkochtopf/i.test(g)) ? 'Schnellkochtopf' : 'Topf'}. Für mehr zweimal kochen.`);
+
+/**
+ * Eine früher eingestellte halbe Menge gilt nicht mehr, wenn das Rezept inzwischen in Ansätzen rechnet, und eine zu große nicht, wenn es
+ * inzwischen eine Grenze hat. Gespeichert bleibt sie, bis jemand am Regler dreht.
+ */
 export function portionen(r) {
-  const n = z.portionen[r.id] || r.portionen;
+  const n = begrenzt(r, z.portionen[r.id] || r.portionen);
   return r.ansatz && r.kategorie === 'Backen' && n < r.portionen ? r.portionen : n;
 }
 
@@ -43,15 +52,18 @@ export function ansatzHinweis(r, zahl = portionen(r)) {
   if (!r.ansatz) return '';
   const { ansatz } = r;
   const n = ansaetze(r, zahl);
-  if (n === 1) return `${ansatz === 1 ? '1 Portion ist das ganze Rezept.' : `Das Rezept reicht bis ${ansatz} Portionen.`} Ab ${ansatz + 1} wird alles verdoppelt.`;
+  if (n === 1) {
+    const reicht = ansatz === 1 ? '1 Portion ist das ganze Rezept.' : `Das Rezept reicht bis ${ansatz} Portionen.`;
+    return begrenzt(r, ansatz + 1) > ansatz ? `${reicht} Ab ${ansatz + 1} wird alles verdoppelt.` : reicht;
+  }
   const [von, bis] = [ansatz * (n - 1) + 1, ansatz * n];
   return `Für ${von === bis ? von : `${von} bis ${bis}`} Portionen wird alles ${MAL[n] ?? `mal ${n} genommen`}.`;
 }
 
 /** Nächste Portionszahl nach `n`; richtung ist -1 oder 1. */
 export function naechstePortionen(r, richtung, n = portionen(r)) {
-  if (r.kategorie !== 'Backen') return Math.min(48, Math.max(1, n + richtung));
-  const stufen = backstufen(r);
+  if (r.kategorie !== 'Backen') return begrenzt(r, Math.min(48, Math.max(1, n + richtung)));
+  const stufen = backstufen(r).filter((x) => begrenzt(r, x) === x);
   return stufen[Math.min(stufen.length - 1, Math.max(0, stufen.indexOf(n) + richtung))];
 }
 /**
@@ -59,7 +71,7 @@ export function naechstePortionen(r, richtung, n = portionen(r)) {
  * zu dem Durchgang, der den Plan verlassen hat (`auslaufend`): Sein Ende nimmt sie nicht mit.
  */
 export function setzePortionen(r, n) {
-  z.portionen[r.id] = n;
+  z.portionen[r.id] = begrenzt(r, n);
   delete z.auslaufend[r.id];
   speichern();
 }

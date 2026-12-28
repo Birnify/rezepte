@@ -11,8 +11,9 @@ const SEITE_URL = (process.env.SEITE_URL || 'https://birnify.github.io/rezepte/'
 const html = (text) => String(text)
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const { rezeptZeiten } = await import('../app/js/modell/tagesrechnung.js');
-const { dauer } = await import('../app/js/helfer.js');
+const { dauer, portionenText: portionenWort } = await import('../app/js/helfer.js');
 const { timerBis } = await import('../app/js/modell/schrittangaben.js');
+const { gekaufteZutaten } = await import('../app/js/modell/einkauf.js');
 const { beuge, beugeName } = await import('../app/js/modell/beugung.js');
 
 const ohneMarken = (text) => ohneKlammern(text).replaceAll('**', '');
@@ -22,13 +23,14 @@ const zutatZeile = (z) => [z.menge === null ? null : zahl(z.menge), z.menge === 
   .filter(Boolean).join(' ');
 
 /** Zeile unter dem Namen in der Vorschaukarte eines Chats. */
-const vorschauText = (r) => [r.untertitel, portionenText(r), r.zeiten?.arbeit ? `${dauer(r.zeiten.arbeit)} Arbeit` : null]
+const vorschauText = (r) => [r.untertitel, portionenWort(r.portionen), r.zeiten?.arbeit ? `${dauer(r.zeiten.arbeit)} Arbeit` : null]
   .filter(Boolean).join(' · ');
 
+/** Für Bring genau, denn danach rechnet es um (js/dienste/bring.js). */
 const portionenText = (r) => `${r.portionen} ${r.portionen === 1 ? 'Portion' : 'Portionen'}`;
 
 function rezeptSeite(r) {
-  const zutaten = r.bausteine.flatMap((b) => b.zutaten.map(zutatZeile));
+  const zutaten = r.bausteine.flatMap((b) => gekaufteZutaten(b).map(zutatZeile));
   const schritte = r.bausteine.flatMap((b) => b.schritte.map((s) => ohneMarken(s.text)));
   const bild = r.bild ? new URL(r.bild, SEITE_URL).href : null;
   const name = r.kurztitel || r.titel;
@@ -73,7 +75,7 @@ ${jsonLd}
 <body>
 <p><a href="../../#/rezept/${r.id}">In der App öffnen</a></p>
 <h1>${html(r.titel)}</h1>
-${r.bild ? `<img src="../../${html(r.bild)}" alt="">\n` : ''}<p>${portionenText(r)}</p>
+${r.bild ? `<img src="../../${html(r.bild)}" alt="">\n` : ''}<p>${portionenWort(r.portionen)}</p>
 <h2>Zutaten</h2>
 <ul>
 ${zutaten.map((z) => `<li>${html(z)}</li>`).join('\n')}

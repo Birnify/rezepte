@@ -5,6 +5,7 @@ import {
   fortschritt, kopfZeichen, kopfGericht, laeuftBloecke, pausenHinweise, pausenDann, restAngabe, rueckText, umgerechnetZeile, gradFest, wechselBlock, farbBlock, mitUhr, kochKnoepfe, warnZeile, ofenZiel
 } from './kochteile.js';
 import { kochAblage } from './kochablage.js';
+import { erstLesen } from '../../modell/gesehen.js';
 import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
 
 /**
@@ -12,14 +13,14 @@ import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
  * „Noch nicht fertig" als `verschiebbar` in die Ablage (kochanzeige.js) und steht dort zweizeilig.
  */
 const nebenKnopf = ({ neben }) => neben.filter((x) => !x.amSchritt).slice(0, 1)
-  .map(({ art, text, bis }) => `<button type="button" class="tafelknopf neben-aktion${art === 'laenger' ? ' verschiebbar' : ''}" data-aktion="kochNeben" data-key="${art}">`
+  .map(({ art, text, bis }) => `<button type="button" class="tafelknopf neben-aktion${art === 'laenger' ? ' verschiebbar' : ''}" data-aktion="kochNeben" data-key="${art}"${erstLesen(art) ? ' data-erst-lesen' : ''}>`
     + `<span>${mitUhr(esc(text), bis).replace(' · ', '<span class="trenner"> · </span>')}</span></button>`).join('');
 
 const hinweise = (texte, wecker) => texte.map((h) => `<p class="kochhinweis" lang="de">${gradFest(fett(h))}</p>`).join('')
   + (wecker ? `<p class="kochhinweis">${weckerSatz(wecker)}</p>` : '');
 
 /** Satz mit Hinweisen; `zusatz` steht dazwischen. */
-const satzFlaeche = (karte, name, zusatz = '') => `<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="${esc(name)}"><p id="satz" lang="de">${fett(karte.satz)}</p>`
+const satzFlaeche = (karte, name, zusatz = '') => `<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" data-name="${esc(name)}" aria-label="${esc(name)}"><p id="satz" lang="de">${fett(karte.satz)}</p>`
   + `${zusatz}${warnZeile(karte.warnung, 'kochhinweis')}${hinweise(karte.hinweise, karte.wecker)}</div>`;
 
 /** Der Satz der Pause und was danach kommt. */
@@ -27,7 +28,7 @@ function pausenFlaeche(pause) {
   const { wechsel, satz, uhrBis, ofen, zurueckgestellt, wecker } = pause;
   const dann = pausenDann(pause);
   const spaeter = zurueckgestellt.map((x) => `<p class="zurueckgestellt" lang="de">${esc(x.text)}</p>`).join('');
-  return `${wechselBlock({ wechsel })}<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" aria-label="Pause"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${laeuftBloecke(pause, 'ablagezeit')}${hinweise(pausenHinweise(pause, OFFEN_LASSEN), wecker)}`
+  return `${wechselBlock({ wechsel })}<div id="satzflaeche" class="satzflaeche" role="group" tabindex="-1" data-name="Pause" aria-label="Pause"><p id="satz" lang="de">${mitUhr(fett(satz), uhrBis)}</p>${laeuftBloecke(pause, 'ablagezeit')}${hinweise(pausenHinweise(pause, OFFEN_LASSEN), wecker)}`
     + `<div class="pausenteil">${ofenZiel(ofen?.ziel)}${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}</div></div>`;
 }
 
@@ -43,11 +44,13 @@ function kopf(bild, ziel) {
       <button type="button" class="rund" data-aktion="folgeBlatt" data-key="ablauf" aria-label="Ablauf">${listeSymbol}</button></div>`;
 }
 
-function tafelKnopf({ text, symbol, symbolRechts, aktion, aus, klasse }) {
+function tafelKnopf({ text, symbol, symbolRechts, aktion, aus, klasse, label }) {
   const bild = symbol ? aktionsSymbol(symbol, !!klasse) : '';
-  return `<button type="button" class="tafelknopf ${klasse}" data-aktion="${aktion}"${aus ? ' disabled' : ''}>`
+  return `<button type="button" class="tafelknopf ${klasse}" data-aktion="${aktion}"${label ? ` aria-label="${label}"` : ''}${aus ? ' disabled' : ''}>`
     + `${symbolRechts ? '' : bild}<span>${esc(text)}</span>${symbolRechts ? bild : ''}</button>`;
 }
+
+const REST_LESEN = { text: 'Rest lesen', symbol: 'runter', aktion: 'restLesen', label: 'Rest lesen, Rest der Karte zeigen', klasse: 'rand restlesen' };
 
 /** Nach dem Sprung in ein anderes Gericht ist „Fertig" hell: Wer nur nachsieht, schließt nicht versehentlich ab. */
 function knoepfe(r, bild) {
@@ -59,7 +62,7 @@ function knoepfe(r, bild) {
   const pfeil = bild.haupt.art === 'schonWeiter' ? { symbol: 'weiter', symbolRechts: true } : {};
   const dunkel = haupt.haupt && !(merke && bild.haupt.art === 'fertig');
   return `<div class="tafelfuss">${rueck}${nebenKnopf(bild)}<div class="tafelpaar">`
-    + `${tafelKnopf({ ...zurueck, klasse: '' })}${tafelKnopf({ ...haupt, ...pfeil, klasse: dunkel ? 'haupt' : 'rand' })}</div></div>`;
+    + `${tafelKnopf({ ...zurueck, klasse: '' })}${tafelKnopf({ ...haupt, ...pfeil, klasse: dunkel ? 'haupt' : 'rand' })}${tafelKnopf(REST_LESEN)}</div></div>`;
 }
 
 /** `ziel`: Name der Seite, zu der das Kreuz führt; `quer`: Ablage neben statt unter der Karte. */

@@ -1,5 +1,5 @@
 // „Portionen − 4 +" auf der Rezeptseite und „Für wie viele?" im Termin-Blatt, und wo die Zahl nur gezeigt wird (V-C03, V-C23).
-import { esc, portionenText, zahl } from '../../helfer.js';
+import { esc, portionenText, portionenZahl } from '../../helfer.js';
 import { portionen } from '../../modell/rezepte.js';
 import { adresse } from '../../adressen.js';
 import { pfeil } from '../../ui/bausteine.js';
@@ -13,7 +13,7 @@ const knopf = (aktion, richtung, n, geht) => `<button type="button" class="rund"
 
 /** `wahl`: siehe `portionenWahl` und `menuePortionen`; stehen die Gerichte eines Menüs verschieden, sind alle Zahlen unter der Beschriftung zu sehen: „6 · 4“. Die Aktion bekommt in `data-key` -1 oder 1. */
 export const portionenRegler = ({ zahl: n, zahlen, weniger, mehr, saetze }, aktion, name = 'Portionen') => `<div class="portionen" role="group" aria-label="${name}">
-      <span class="zeile-text">${name}${n == null ? `<b class="zahlenreihe">${zahlen.map((x) => zahl(x)).join(' · ')}</b>` : ''}</span>${knopf(aktion, -1, n ?? zahlen[0], weniger != null)}${n == null ? '' : `<b>${zahl(n)}</b>`}${knopf(aktion, 1, n ?? zahlen[0], mehr != null)}</div>
+      <span class="zeile-text">${name}${n == null ? `<b class="zahlenreihe">${zahlen.map(portionenZahl).join(' · ')}</b>` : ''}</span>${knopf(aktion, -1, n ?? zahlen[0], weniger != null)}${n == null ? '' : `<b>${portionenZahl(n)}</b>`}${knopf(aktion, 1, n ?? zahlen[0], mehr != null)}</div>
       ${saetze.length ? `<p class="ansatzsatz">${saetze.map(esc).join('<br>')}</p>` : ''}`;
 
 /** Auf der Teilseite wird die Zahl nur gezeigt; geändert wird sie im Rezept. */
