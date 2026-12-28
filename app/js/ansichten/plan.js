@@ -183,10 +183,9 @@ export const plan = {
     const tag = tagOderHeute(gewaehlterTag);
     const rechnung = tagesRechnung(alle, tag);
     const essen = esstage(alle, tag, rechnung?.warnungen ?? []);
-    const kopfKnopf = gliederung.liste.length ? `<a class="pille" href="${esc(adresse.rezepte())}">Rezept hinzufügen</a>` : '';
     return {
       html: `<div class="seite planseite${gliederung.liste.length ? '' : ' leerseite'}" data-lage>
-        <div class="planskopf"><h1>Plan</h1>${kopfKnopf}</div>
+        <div class="planskopf"><h1>Plan</h1></div>
         ${seitenInhalt(gliederung, alle, tag, rechnung, essen)}
       </div>`,
       leiste: { reiter: true, aktionen: kochAktion(tag, essen) },
