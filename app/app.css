@@ -1043,6 +1043,7 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
 .bereitabschnitt { font-size: 14px; color: var(--neben); }
 .bereitabschnitt h2 { font-size: 17px; color: var(--schrift); }
 .bereitteile, .bereitzutaten { display: flex; flex-direction: column; gap: 10px; }
+.geraetegruppe { scroll-margin-top: 96px; }
 .bereitlinks { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .teilkarten { border-radius: var(--radius); background: #FFFFFF; overflow: hidden; }
 .wahlzeile + .teilkarte, .teilkarte + .teilkarte { border-top: 1px solid var(--linie); }

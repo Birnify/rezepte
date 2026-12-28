@@ -247,7 +247,12 @@ const aktionen = ({ r, paare, bausteine, eltern }) => ({
     return true;
   },
   wahlOeffnen: () => { wahlOffen = !wahlOffen; return true; },
-  geraeteOeffnen: () => { geraeteOffen = !geraeteOffen; return true; },
+  geraeteOeffnen: () => {
+    geraeteOffen = !geraeteOffen;
+    // Die Gruppe steht am Ende der Seite: Aufgeklappt läge sie sonst unter „Los geht's“.
+    if (geraeteOffen) setTimeout(() => document.querySelector('.geraetegruppe')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 0); // nach dem Zeichnen und seinem Rollstand
+    return true;
+  },
   bereitWarnungen: () => { warnungenOffen = !warnungenOffen; return true; },
   wartetAuf: (el) => {
     const { r: x, rest } = ausKey(el.dataset.key);
