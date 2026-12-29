@@ -16,9 +16,11 @@
   },
   "bild": "bilder/suesse-auberginen-mit-knoblauch.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/366731122194046/Suesse-Auberginen-mit-Knoblauch.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
-  "notizen": [],
+  "notizen": [
+    "Dazu passt gekochter Reis."
+  ],
   "geraete": [
-    "Wok"
+    "Wok oder große Pfanne"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -40,7 +42,7 @@
       "zukaufen": null,
       "arbeit": 25,
       "geraete": [
-        "Wok"
+        "Wok oder große Pfanne"
       ],
       "zutaten": [
         {
@@ -87,15 +89,16 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Auberginen längs halbieren und in 3 cm breite Streifen schneiden.",
+          "text": "Auberginen längs in {=3} cm breite Streifen und quer in {=3} cm lange Stücke schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
-          "id": "s02",
-          "text": "Die Streifen in 3 cm lange Stücke schneiden.",
+          "id": "s09",
+          "text": "Den Knoblauch fein hacken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Zucker, Sojasauce, Essig und Sherry bereitstellen, später geht es schnell."
         },
         {
           "id": "s03",
@@ -105,11 +108,11 @@
         },
         {
           "id": "s04",
-          "text": "Auberginen **5 Minuten** unter Rühren braten.",
+          "text": "Auberginen **5–8 Minuten** unter Rühren braten.",
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "fertig": "die Stücke gebräunt sind und das Öl aufgesogen ist"
+          "fertig": "die Stücke gebräunt und innen weich sind"
         },
         {
           "id": "s05",
@@ -119,13 +122,14 @@
         },
         {
           "id": "s06",
-          "text": "**0,5 EL** Öl im Wok erhitzen und den Knoblauch darin anbraten.",
+          "text": "Auf **Stufe 4** zurückschalten, **0,5 EL** Öl in den Wok geben und den Knoblauch kurz anbraten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "der Knoblauch duftet, aber noch nicht braun ist"
         },
         {
           "id": "s07",
-          "text": "Zucker, Sojasauce, Essig und Sherry zugeben und unter Rühren aufkochen.",
+          "text": "Zucker, Sojasauce, Essig und Sherry zugeben und auf **Stufe 5** unter Rühren aufkochen.",
           "timer": null,
           "waehrend": null
         },
@@ -135,7 +139,8 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "fertig": "die Auberginen die Sauce aufgenommen haben"
+          "fertig": "die Auberginen die Sauce aufgenommen haben",
+          "hinweis": "Danach den Herd ausschalten."
         }
       ]
     },
@@ -165,7 +170,7 @@
           "text": "Die Auberginen bei Zimmertemperatur servieren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Gekühlte ca. 30 Minuten vorher aus dem Kühlschrank nehmen."
+          "hinweis": "Frisch gekocht erst abkühlen lassen, gekühlte 30 Min. vorher herausnehmen."
         }
       ]
     }
