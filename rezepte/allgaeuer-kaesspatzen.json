@@ -4,7 +4,9 @@
   "kurztitel": "Kässpatzen",
   "untertitel": "geschichtet mit Emmentaler, Bergkäse, Romadur und Röstzwiebeln",
   "kategorie": "Hauptspeise",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 60,
@@ -21,7 +23,9 @@
     "Spätzlehobel",
     "großer Topf",
     "Schaumlöffel",
-    "Auflaufform"
+    "Auflaufform",
+    "Pfanne",
+    "Reibe"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -84,19 +88,25 @@
           "menge": 75,
           "einheit": "g",
           "name": "Emmentaler, Allgäuer",
-          "vorbereitung": "gerieben"
+          "vorbereitung": "am Stück"
         },
         {
           "menge": 50,
           "einheit": "g",
           "name": "Bergkäse",
-          "vorbereitung": "gerieben"
+          "vorbereitung": "am Stück"
         },
         {
           "menge": 25,
           "einheit": "g",
           "name": "Romadur oder Weißlacker",
-          "vorbereitung": "gerieben, nach Geschmack mehr"
+          "vorbereitung": "am Stück, nach Geschmack mehr"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true
         }
       ],
       "schritte": [
@@ -107,6 +117,15 @@
           "waehrend": null
         },
         {
+          "id": "s02",
+          "text": "Die Zwiebeln in einer Pfanne in reichlich Butter in ca. **15 Minuten** auf **Stufe 5** goldbraun braten, öfter wenden.",
+          "timer": 15,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Nach Geschmack auch dunkler. Danach Herd aus, Pfanne offen stehen lassen.",
+          "fertig": "die Zwiebeln weich und goldbraun sind"
+        },
+        {
           "id": "s03",
           "text": "Mehl in eine Schüssel sieben. **150 g** Vollei, Mineralwasser und eine gute Prise Salz zugeben.",
           "timer": null,
@@ -114,10 +133,11 @@
         },
         {
           "id": "s04",
-          "text": "Schlagen, bis der Teig Blasen schlägt und schwer reißend vom Löffel fällt.",
+          "text": "Den Teig von Hand oder mit dem Handrührgerät kräftig schlagen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Von Hand oder Handrührgerät; sonst mit Wasser oder Mehl ausgleichen"
+          "hinweis": "Zu fest: etwas Wasser. Zu dünn: etwas Mehl.",
+          "fertig": "er Blasen wirft und schwer reißend vom Löffel fällt"
         },
         {
           "id": "s05",
@@ -135,32 +155,22 @@
         },
         {
           "id": "s07",
-          "text": "Reichlich Wasser auf **Stufe 9** aufkochen, salzen und auf **Stufe 3–4** simmern lassen.",
+          "text": "Im großen Topf reichlich Wasser auf **Stufe 9** aufkochen, salzen und auf **Stufe 6** leicht wallen lassen.",
           "timer": null,
-          "waehrend": "spatzen/s05",
-          "hinweis": "Im großen Topf"
-        },
-        {
-          "id": "s02",
-          "text": "Die Zwiebeln in einer Pfanne in reichlich Butter in ca. **15 Minuten** auf **Stufe 5** goldbraun braten, öfter wenden.",
-          "timer": 15,
-          "frei": false,
-          "waehrend": "spatzen/s05",
-          "hinweis": "Nach Geschmack auch etwas dunkler. Danach in der Pfanne warm halten.",
-          "fertig": "die Zwiebeln weich und goldbraun sind"
+          "waehrend": "spatzen/s05"
         },
         {
           "id": "s08",
-          "text": "Emmentaler, Bergkäse und Romadur reiben und vermengen.",
+          "text": "Emmentaler und Bergkäse reiben, Romadur klein würfeln und alles vermengen.",
           "timer": null,
           "waehrend": "spatzen/s05"
         },
         {
           "id": "s09",
-          "text": "Teig portionsweise in den Spätzlehobel füllen und ins simmernde Wasser hobeln.",
+          "text": "Teig portionsweise in den Spätzlehobel füllen und ins leicht wallende Wasser hobeln.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Dürfen nicht am Topfboden ansetzen"
+          "hinweis": "Einmal sanft umrühren, damit nichts am Topfboden ansetzt."
         },
         {
           "id": "s10",
@@ -177,7 +187,7 @@
         },
         {
           "id": "s12",
-          "text": "Eine Lage Käse darüberstreuen. Wiederholen, bis der Teig verbraucht ist.",
+          "text": "Eine Lage Käse darüberstreuen und pfeffern. Hobeln, abschöpfen und Käse wiederholen, bis kein Teig mehr da ist.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Die Form zwischen den Lagen in den Ofen stellen.",
@@ -187,7 +197,8 @@
           "id": "s13",
           "text": "Die gebräunten Zwiebeln auf den Kässpatzen verteilen und sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ofen und Herd ausschalten."
         }
       ]
     }
