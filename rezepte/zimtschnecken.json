@@ -4,7 +4,9 @@
   "kurztitel": "Zimtschnecken",
   "untertitel": "Hefeschnecken mit Zimtbutter und Frischkäseglasur",
   "kategorie": "Backen",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 10,
   "ansatz": 10,
   "zeiten": {
@@ -15,14 +17,16 @@
   "bild": "bilder/zimtschnecken.jpg",
   "quelle": "https://www.einfachbacken.de/rezepte/zimtschnecken-einfach-selbstgemacht",
   "notizen": [
-    "Ergibt 10 Stück",
-    "Am besten direkt servieren."
+    "Ergibt 10 Stück. Am besten direkt servieren.",
+    "Bei Umluft nur 160 °C."
   ],
   "geraete": [
     "Küchenmaschine",
     "Auflaufform Ø 30 cm",
     "Nudelholz",
-    "scharfes Messer"
+    "scharfes Messer",
+    "kleiner Topf",
+    "Schüssel"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -44,7 +48,8 @@
       "zukaufen": null,
       "arbeit": 15,
       "geraete": [
-        "Küchenmaschine"
+        "Küchenmaschine",
+        "kleiner Topf"
       ],
       "zutaten": [
         {
@@ -90,20 +95,20 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Milch mit der Butter auf **Stufe 3** erwärmen, bis die Butter zerlassen ist.",
+          "text": "**270 ml** Milch mit **60 g** Butter in einem kleinen Topf auf **Stufe 3** nur lauwarm erwärmen, bis die Butter schmilzt.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "nur lauwarm"
+          "hinweis": "Herd aus. Höchstens 37 °C. Butter für Füllung und Glasur jetzt herausnehmen."
         },
         {
           "id": "s02",
-          "text": "Mehl, Zucker, Vanillinzucker und Salz mischen und die Hefe hineinbröckeln.",
+          "text": "Mehl, Zucker, Vanillinzucker und Salz in der Rührschüssel mischen und die Hefe hineinbröckeln.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Lauwarme Milch zugeben und **5 Minuten** glatt kneten (Knethaken oder Spiralkneter).",
+          "text": "Lauwarme Milch-Butter-Mischung zugeben und mit dem Knethaken **5 Minuten** glatt kneten.",
           "timer": 5,
           "frei": false,
           "waehrend": null
@@ -139,7 +144,8 @@
       "geraete": [
         "Auflaufform Ø 30 cm",
         "Nudelholz",
-        "scharfes Messer"
+        "scharfes Messer",
+        "Schüssel"
       ],
       "zutaten": [
         {
@@ -179,21 +185,23 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Je Teigrolle eine runde Auflaufform mit Butter fetten.",
+          "text": "Die runde Auflaufform mit Butter fetten.",
           "timer": null,
-          "waehrend": "teig/s04"
+          "waehrend": "teig/s04",
+          "hinweis": "Bei doppelter Menge {=zwei} Formen nehmen."
         },
         {
           "id": "s02",
-          "text": "Die weiche Butter aufschlagen und Zucker und Zimt unterrühren.",
+          "text": "**100 g** weiche Butter aufschlagen, **70 g** Zucker und **2 TL** Zimt unterrühren.",
           "timer": null,
           "waehrend": "teig/s04"
         },
         {
           "id": "s03",
-          "text": "Teig auf leicht bemehlter Fläche durchkneten und je Form zu ca. **40 × 30 cm** ausrollen.",
+          "text": "Den Teig auf leicht mit Mehl bestäubter Fläche durchkneten und zu ca. **40 × 30 cm** ausrollen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Bei doppelter Menge vorher halbieren und {=zwei} Platten ausrollen."
         },
         {
           "id": "s04",
@@ -209,9 +217,10 @@
         },
         {
           "id": "s06",
-          "text": "Jede Rolle mit scharfem Messer in **{=10} Scheiben** schneiden und in ihre Form legen.",
+          "text": "Je Rolle mit scharfem Messer **{=10} Scheiben** schneiden und mit etwas Abstand in die Form legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Schnittfläche nach oben."
         },
         {
           "id": "s07",
@@ -243,7 +252,8 @@
         "fuellung"
       ],
       "geraete": [
-        "Auflaufform Ø 30 cm"
+        "Auflaufform Ø 30 cm",
+        "Schüssel"
       ],
       "zutaten": [
         {
@@ -268,14 +278,14 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Backofen auf **180 °C** Ober-/Unterhitze (oder **160 °C** Umluft) vorheizen.",
+          "text": "Backofen auf **180 °C** Ober-/Unterhitze vorheizen, die Form kommt später auf die mittlere Schiene.",
           "timer": null,
           "waehrend": "fuellung/s07",
           "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
-          "text": "Die Zimtschnecken ca. **25 Minuten** backen.",
+          "text": "Die Zimtschnecken ca. **25 Minuten** bei **180 °C** Ober-/Unterhitze backen.",
           "timer": 25,
           "frei": true,
           "waehrend": null,
@@ -288,7 +298,8 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "fertig": "die Schnecken nur noch lauwarm sind"
+          "fertig": "die Schnecken nur noch lauwarm sind",
+          "hinweis": "Den Ofen ausschalten."
         },
         {
           "id": "s04",
@@ -298,7 +309,7 @@
         },
         {
           "id": "s05",
-          "text": "Dünn auf die lauwarmen Zimtschnecken streichen.",
+          "text": "Die Glasur dünn auf die lauwarmen Zimtschnecken streichen.",
           "timer": null,
           "waehrend": null
         }
