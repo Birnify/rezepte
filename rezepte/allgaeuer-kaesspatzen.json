@@ -85,19 +85,19 @@
           "vorrat": true
         },
         {
-          "menge": 75,
+          "menge": 100,
           "einheit": "g",
           "name": "Emmentaler, Allgäuer",
           "vorbereitung": "am Stück"
         },
         {
-          "menge": 50,
+          "menge": 70,
           "einheit": "g",
           "name": "Bergkäse",
           "vorbereitung": "am Stück"
         },
         {
-          "menge": 25,
+          "menge": 30,
           "einheit": "g",
           "name": "Romadur oder Weißlacker",
           "vorbereitung": "am Stück, nach Geschmack mehr"
