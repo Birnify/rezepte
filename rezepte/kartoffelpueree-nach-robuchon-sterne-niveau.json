@@ -4,7 +4,9 @@
   "kurztitel": "Kartoffelpüree",
   "untertitel": "seidiges Butterpüree nach Joël Robuchon",
   "kategorie": "Beilage",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 30,
@@ -14,18 +16,11 @@
   "bild": "bilder/kartoffelpueree-nach-robuchon-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "25 % Butter vom Rohgewicht, gut 60 g je Portion. Als kleine Beilage reicht es auch für 3.",
-    "Robuchon nahm 250 g Butter auf 1 kg, in seinen Restaurants zeitweise noch mehr.",
-    "Leichter: 60 g kalte Butter und 150 ml heiße Milch. Bleibt glatt, schmeckt mehr nach Kartoffel.",
-    "In der Schale garen: Geschälte saugen Wasser, nehmen weniger Butter auf und schmecken wässrig.",
-    "Nie Stabmixer, Thermomix oder Food Processor: Die Stärke reißt, das Püree wird zäh wie Kleister.",
-    "Robuchon nahm La Ratte (festkochend). Mehlige (Agria, Bintje, Adretta) sind lockerer und sicherer.",
-    "Glänzt fettig und trennt sich (Butter zu schnell oder warm): 1–2 EL heiße Milch kräftig einschlagen.",
-    "Zu fest: esslöffelweise heiße Milch. Zu weich: 2–3 Minuten auf Stufe 3 rührend trocknen.",
-    "Warmhalten bis 30 Min. im Wasserbad auf Stufe 2, mit 1 EL heißer Milch bedeckt, dann aufschlagen.",
-    "Reste am nächsten Tag mit 2–3 EL heißer Milch auf Stufe 2 rührend wärmen. Nicht einfrieren.",
-    "Anrichten: Nocke mit heißem Löffel auf den warmen Teller, Mulde für den Jus ziehen.",
-    "Passt zu Geschmortem mit Rotweinjus oder Demi-Glace, Kurzgebratenem, Fisch mit Beurre blanc.",
+    "Nie Stabmixer oder Küchenmaschine, sonst wird das Püree zäh. Kartoffeln immer in der Schale garen.",
+    "Leichter: 60 g kalte Butter und 150 ml heiße Milch. Als kleine Beilage reicht es für 3.",
+    "Trennt es sich: 1–2 EL heiße Milch kräftig einschlagen. Zu weich: 2–3 Minuten auf Stufe 3 rührend trocknen.",
+    "Bis 30 Minuten im Wasserbad auf Stufe 2 warm halten. Reste mit 2–3 EL heißer Milch wärmen, nicht einfrieren.",
+    "Passt zu Geschmortem mit Rotweinjus, Kurzgebratenem und Fisch mit Beurre blanc.",
     "Bild: https://commons.wikimedia.org/wiki/File:Sous_vide_mashed_potatoes.jpg (CC BY 2.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -112,7 +107,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Kartoffeln waschen, ungeschält mit kaltem Wasser bedecken, salzen.",
+          "text": "Kartoffeln waschen, ungeschält in **1,5 l** kaltem Wasser mit **15 g** Salz aufsetzen.",
           "timer": null,
           "waehrend": null
         },
@@ -132,7 +127,7 @@
         },
         {
           "id": "s04",
-          "text": "Butter würfeln und zurück in den Kühlschrank stellen.",
+          "text": "Butter in **1 cm** große Würfel schneiden und zurück in den Kühlschrank stellen.",
           "timer": null,
           "waehrend": "pueree/s03"
         },
@@ -151,7 +146,7 @@
         },
         {
           "id": "s07",
-          "text": "Heiß pellen und sofort in einen breiten Topf pressen.",
+          "text": "Kartoffeln heiß pellen und sofort durch die Presse in einen breiten Topf drücken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Mit Küchentuch oder Gabel halten"
@@ -162,18 +157,19 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "fertig": "kein Dampf mehr aufsteigt und am Boden ein heller Film liegt"
+          "fertig": "kein Dampf mehr aufsteigt und am Boden ein heller Film liegt",
+          "hinweis": "Danach den Topf vom Herd ziehen."
         },
         {
           "id": "s09",
-          "text": "Milch auf **Stufe 5** rührend bis kurz vors Kochen erhitzen.",
+          "text": "**100 ml** Milch in einem kleinen Topf auf **Stufe 5** rührend bis kurz vors Kochen erhitzen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Dann beiseitestellen"
+          "hinweis": "Dann beiseitestellen und die Platte ausschalten."
         },
         {
           "id": "s10",
-          "text": "Auf **Stufe 2** zurückschalten.",
+          "text": "Den Püreetopf bei **Stufe 2** wieder auf den Herd stellen.",
           "timer": null,
           "waehrend": null
         },
@@ -192,24 +188,26 @@
         },
         {
           "id": "s13",
-          "text": "Portionsweise mit der Teigkarte durch das feine Sieb streichen.",
+          "text": "Portionsweise mit der Teigkarte durch das feine Sieb in den zweiten Topf streichen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Nicht rühren, nur streichen"
+          "hinweis": "Den Püreetopf vom Herd ziehen. Nur streichen, nicht rühren."
         },
         {
           "id": "s14",
-          "text": "**1 Minute** auf **Stufe 2** kräftig mit dem Schneebesen aufschlagen.",
+          "text": "Den zweiten Topf auf **Stufe 2** stellen und **1 Minute** kräftig mit dem Schneebesen aufschlagen.",
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "fertig": "das Püree seidig glänzt"
+          "fertig": "das Püree seidig glänzt",
+          "hinweis": "Wenn nötig länger, bis das Püree richtig heiß ist."
         },
         {
           "id": "s15",
-          "text": "Mit Salz und Muskat abschmecken, sofort servieren.",
+          "text": "Mit Salz und Muskat abschmecken, sofort auf heiß ausgespülten Tellern servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         }
       ]
     }
