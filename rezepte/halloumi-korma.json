@@ -149,6 +149,11 @@
           "einheit": "EL",
           "name": "Öl, neutral",
           "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch"
         }
       ],
       "schritte": [
@@ -168,7 +173,13 @@
         },
         {
           "id": "s13",
-          "text": "Halloumi **1 cm** groß würfeln, Zwiebeln, Paprika und Zucchini klein schneiden, Ingwer schälen und grob schneiden.",
+          "text": "Halloumi **1 cm** groß würfeln, Zwiebeln, Paprika und Zucchini klein schneiden.",
+          "timer": null,
+          "waehrend": "korma/s02"
+        },
+        {
+          "id": "s16",
+          "text": "Ingwer schälen und grob schneiden, Knoblauch fein hacken.",
           "timer": null,
           "waehrend": "korma/s02"
         },
@@ -187,10 +198,10 @@
         },
         {
           "id": "s05",
-          "text": "Die Zwiebeln in **1 EL** Öl in der Pfanne auf **Stufe 4** dünsten.",
+          "text": "Die Zwiebeln in **1 EL** Öl in der Pfanne auf **Stufe 4** dünsten, den Knoblauch zuletzt **1 Minute** mitdünsten.",
           "timer": null,
           "waehrend": "korma/s02",
-          "fertig": "sie glasig sind"
+          "fertig": "die Zwiebeln glasig sind und der Knoblauch duftet"
         },
         {
           "id": "s06",

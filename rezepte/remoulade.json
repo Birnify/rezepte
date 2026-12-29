@@ -1,0 +1,192 @@
+{
+  "id": "remoulade",
+  "titel": "Remoulade",
+  "kurztitel": "Remoulade",
+  "untertitel": "Mit Ei, Kapern, Cornichons und Kräutern",
+  "kategorie": "Soßen",
+  "merkmale": [
+    "vegetarisch"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 15,
+    "gesamt": 60,
+    "amTag": 60
+  },
+  "bild": "bilder/remoulade.jpg",
+  "quelle": "",
+  "notizen": [
+    "Ergibt ca. 170 g.",
+    "Mayonnaise selbst machen: Rezept „Mayonnaise (Sterne-Niveau)“ vorher zubereiten und 80 g abnehmen.",
+    "Mit selbst gemachter Mayonnaise am selben Tag essen, mit gekaufter hält sie 2 Tage im Kühlschrank. Nicht einfrieren.",
+    "Selbst gemachte Mayonnaise enthält rohes Ei: nichts für Schwangere, Kleinkinder, Ältere und Immungeschwächte.",
+    "Passt zu Schnitzel, gebackenem Fisch, Roastbeef und Bratkartoffeln."
+  ],
+  "geraete": [
+    "kleiner Topf",
+    "Schüssel"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "remoulade",
+      "name": "Remoulade",
+      "kuerzel": "Re",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 15,
+      "geraete": [
+        "kleiner Topf",
+        "Schüssel"
+      ],
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Ei, Größe M",
+          "vorrat": true
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Cornichons",
+          "vorbereitung": "abgetropft"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Kapern, klein",
+          "vorbereitung": "abgetropft"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "gehackt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Schnittlauch",
+          "vorbereitung": "in Röllchen"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Estragon",
+          "vorbereitung": "gehackt"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Mayonnaise"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Dijonsenf"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Zitronensaft",
+          "vorbereitung": "einige Tropfen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "In einem kleinen Topf Wasser auf **Stufe 9** aufkochen.",
+          "timer": 5,
+          "waehrend": null,
+          "frei": true,
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
+          "id": "s02",
+          "text": "Das Ei mit einem Löffel hineinlegen und **10 Minuten** auf **Stufe 6** hart kochen.",
+          "timer": 10,
+          "waehrend": null,
+          "frei": true,
+          "fertig": "die Zeit um ist; dann ist das Eigelb fest"
+        },
+        {
+          "id": "s03",
+          "text": "Cornichons sehr fein würfeln, Kapern fein hacken.",
+          "timer": null,
+          "waehrend": "remoulade/s02"
+        },
+        {
+          "id": "s04",
+          "text": "Petersilie und Estragon fein hacken, Schnittlauch in feine Röllchen schneiden.",
+          "timer": null,
+          "waehrend": "remoulade/s02"
+        },
+        {
+          "id": "s05",
+          "text": "Herd ausschalten. Das Ei **10 Minuten** in kaltem Wasser abkühlen lassen, das Wasser einmal wechseln.",
+          "timer": 10,
+          "waehrend": null,
+          "frei": true,
+          "hinweis": "Es muss ganz kalt sein, sonst wird die Mayonnaise dünn."
+        },
+        {
+          "id": "s06",
+          "text": "**80 g** Mayonnaise und **5 g** Dijonsenf in einer Schüssel glatt rühren.",
+          "timer": null,
+          "waehrend": "remoulade/s05"
+        },
+        {
+          "id": "s07",
+          "text": "Cornichons, Kapern, Petersilie, Schnittlauch und Estragon unterheben.",
+          "timer": null,
+          "waehrend": "remoulade/s05"
+        },
+        {
+          "id": "s08",
+          "text": "Das Ei pellen, fein hacken und vorsichtig unterheben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s09",
+          "text": "Mit einigen Tropfen Zitronensaft, Pfeffer und wenig Salz abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Erst kosten: Kapern und Cornichons sind schon salzig."
+        },
+        {
+          "id": "s10",
+          "text": "Abgedeckt **30 Minuten** im Kühlschrank durchziehen lassen.",
+          "timer": 30,
+          "waehrend": null,
+          "frei": true,
+          "hinweis": "Mit selbst gemachter Mayonnaise (rohes Ei) heute essen."
+        }
+      ]
+    }
+  ]
+}

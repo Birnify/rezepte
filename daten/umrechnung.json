@@ -22,6 +22,7 @@
   "Eigelb, sehr frisch": { "gramm": { "Stück": 18 }, "teilVon": "Ei, sehr frisch" },
   "Eiswürfel": { "gramm": { "Stück": 20 }, "einheit": "Stück" },
   "Eiweiß": { "gramm": { "Stück": 32 }, "teilVon": "Ei" },
+  "Estragon": { "gramm": { "Bund": 20, "Zweig": 1.5, "ml": 0.2 }, "einheit": "Bund" },
   "Fladenbrot, arabisch": { "gramm": { "Stück": 80 }, "einheit": "Stück" },
   "Fladenbrot, türkisch": { "gramm": { "Stück": 500 }, "einheit": "Stück" },
   "Geflügelfond": { "kauf": "Geflügelfond, ungesalzen" },

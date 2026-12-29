@@ -39,7 +39,7 @@
   "gruenkohl-mit-kasseler-mettwuerstchen-und": {"gruenkohl":8,"anrichten":10},
   "hackfleischbaellchen-mit-schafskaese-in-tomatensauce": {"baellchen":11,"sauce":7,"anrichten":5},
   "haehnchenschenkel-aus-dem-ofen": {"schenkel":11},
-  "halloumi-korma": {"reis":2,"korma":15,"anrichten":4},
+  "halloumi-korma": {"reis":2,"korma":16,"anrichten":4},
   "heller-huehnerfond-aus-dem-schnellkochtopf": {"fond":24},
   "heller-kalbsfond-aus-dem-schnellkochtopf": {"fond":24},
   "hollandaise-sterne-niveau": {"hollandaise":14},
@@ -111,5 +111,7 @@
   "yogurtlu-eriste-tuerkische-joghurtnudeln-mit": {"eriste":14},
   "zimtschnecken": {"teig":4,"fuellung":7,"backen":5},
   "risotto-mit-gorgonzola-birne-und-walnuessen": {"risotto":14},
-  "risotto-mit-gorgonzola-feigen-und-walnuessen": {"risotto":15}
+  "risotto-mit-gorgonzola-feigen-und-walnuessen": {"risotto":15},
+  "remoulade": {"remoulade":10},
+  "weissweinsauce": {"sauce":9}
 }
