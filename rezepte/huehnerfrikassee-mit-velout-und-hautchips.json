@@ -11,7 +11,7 @@
   "ansatz": 3,
   "portionenBis": 3,
   "zeiten": {
-    "arbeit": 135,
+    "arbeit": 175,
     "gesamt": 240,
     "amTag": 120
   },
@@ -52,10 +52,11 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 35,
+      "arbeit": 65,
       "geraete": [
         "Schnellkochtopf (6 l)",
-        "Fetttrennkanne"
+        "Fetttrennkanne",
+        "Sieb mit Tuch"
       ],
       "zutaten": [
         {
@@ -172,7 +173,7 @@
         },
         {
           "id": "s08",
-          "text": "Flügel, Karkasse und Keulenknochen in den Vitaquick geben.",
+          "text": "Flügel, Karkasse, Keulenknochen, Herz und Magen in den Schnellkochtopf geben.",
           "timer": null,
           "waehrend": null
         },
@@ -200,8 +201,7 @@
           "id": "s12",
           "text": "Zwiebel, Frühlingszwiebeln, Knollensellerie und Lorbeerblatt dazugeben.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "Nicht mehr Sellerie nehmen"
+          "waehrend": null
         },
         {
           "id": "s13",
@@ -210,13 +210,19 @@
           "waehrend": null
         },
         {
+          "id": "s22",
+          "text": "Deckel schließen und auf **Stufe 8** bis **Ring 2** aufheizen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s14",
-          "text": "Deckel schließen, auf **Ring 2** bringen und **50 Minuten** auf **Stufe 5** halten.",
+          "text": "**50 Minuten** auf **Ring 2** halten, dafür auf **Stufe 5** zurückschalten.",
           "timer": 50,
           "frei": true,
           "dabei": "Ring 2 im Blick behalten",
           "waehrend": null,
-          "hinweis": "Hitze so regeln, dass der Ring stehen bleibt."
+          "hinweis": "Steigt der Ring höher: Stufe senken. Sinkt er: Stufe erhöhen."
         },
         {
           "id": "s15",
@@ -249,22 +255,23 @@
         },
         {
           "id": "s19",
-          "text": "Über den Bodenauslass abgießen, bis das Fett kurz vor dem Ausguss ist.",
+          "text": "Über den Bodenauslass in einen breiten Topf abgießen, bis das Fett kurz vor dem Ausguss ist.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s20",
-          "text": "Fond in etwa **20 Minuten** auf ca. **{600} ml** einkochen.",
-          "timer": 20,
-          "frei": true,
+          "text": "Fond offen auf **Stufe 8** in etwa **30 Minuten** auf ca. **{600} ml** einkochen.",
+          "timer": 30,
+          "frei": false,
           "waehrend": null
         },
         {
           "id": "s21",
           "text": "Restliche Fettaugen abschöpfen und mit wenig Salz würzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Für morgen: abkühlen lassen, binnen 2 Std. kalt stellen."
         }
       ]
     },
@@ -282,7 +289,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 20,
+      "arbeit": 30,
       "braucht": [
         "fond"
       ],
@@ -293,26 +300,34 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Fond auf ca. **80 °C** bringen, er soll nicht blubbern.",
+          "text": "Fond auf **Stufe 3** auf ca. **85 °C** bringen, er soll nicht blubbern.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Kalt vom Vortag dauert das 10–15 Minuten."
         },
         {
           "id": "s02",
-          "text": "Das Keulenfleisch einlegen und **25 Minuten** ziehen lassen.",
-          "timer": 25,
+          "text": "Das Keulenfleisch einlegen und **30 Minuten** ziehen lassen.",
+          "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Nach 10 Minuten kommt eine Brust dazu",
-          "fertig": "das Keulenfleisch zart ist und im Kern 75 °C hat"
+          "hinweis": "Fond auf 80–85 °C halten, Thermometer nutzen. Nach 10 Min. kommt die Brust dazu.",
+          "fertig": "das Keulenfleisch zart ist und im Kern 80 °C hat"
         },
         {
           "id": "s03",
-          "text": "Nach **10 Minuten** je Hähnchen eine Brust dazugeben und bis **65 °C** Kern pochieren.",
+          "text": "Nach **10 Minuten** je Hähnchen eine Brust dazugeben.",
           "timer": 10,
           "frei": false,
           "waehrend": "huhn/s02",
-          "hinweis": "Braucht ca. 12–15 Minuten. Ab 3 Portionen beide Brüste je Hähnchen.",
+          "hinweis": "Bis 2 Portionen die zweite Brust einfrieren, sonst beide mitgaren."
+        },
+        {
+          "id": "s07",
+          "text": "Die Brust **12–15 Minuten** bis **65 °C** Kern pochieren, dann herausnehmen.",
+          "timer": 12,
+          "frei": false,
+          "waehrend": "huhn/s02",
           "fertig": "die Brust im Kern 3 Minuten lang 65 °C hat"
         },
         {
@@ -330,9 +345,10 @@
         },
         {
           "id": "s06",
-          "text": "Den restlichen Fond auffangen.",
+          "text": "Den restlichen Fond auffangen und zugedeckt auf **Stufe 2** heiß halten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Er wird gleich zur Velouté."
         }
       ]
     },
@@ -375,7 +391,7 @@
         },
         {
           "id": "s02",
-          "text": "Keulenhaut flach auf Backpapier legen, mit zweitem Papier und Blech beschweren.",
+          "text": "Keulen- und Brusthaut flach auf Backpapier legen, mit zweitem Papier und Blech beschweren.",
           "timer": null,
           "waehrend": "hautchips/s01"
         },
@@ -392,8 +408,12 @@
           "id": "s04",
           "text": "Auf Küchenpapier abtropfen lassen und mit etwas Salz bestreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ofen ausschalten."
         }
+      ],
+      "geraete": [
+        "Backpapier"
       ]
     },
     {
@@ -437,6 +457,12 @@
           "einheit": "TL",
           "name": "Zucker",
           "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
         }
       ],
       "schritte": [
@@ -448,29 +474,31 @@
         },
         {
           "id": "s02",
-          "text": "Schalotten mit **10 g** Butter, **0,5 TL** Zucker und **{3} EL** Fond ansetzen.",
+          "text": "Schalotten schälen, mit **10 g** Butter, **0,5 TL** Zucker und **{3} EL** Fond in einen kleinen Topf geben.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Zugedeckt **10–12 Minuten** weich garen.",
+          "text": "Zugedeckt **10–12 Minuten** auf **Stufe 3** weich garen.",
           "timer": 10,
           "frei": true,
           "waehrend": null,
           "fertig": "ein Messer leicht hineingleitet"
         },
         {
-          "id": "s04",
-          "text": "Dann offen glänzend glasieren.",
+          "id": "s05",
+          "text": "Champignonköpfe in einer Pfanne in **10 g** Butter auf **Stufe 6** hell anschwitzen und salzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "garnitur/s03",
+          "hinweis": "Danach vom Herd nehmen."
         },
         {
-          "id": "s05",
-          "text": "Champignonköpfe in **10 g** Butter hell anschwitzen und salzen.",
+          "id": "s04",
+          "text": "Dann offen auf **Stufe 6** glänzend glasieren.",
           "timer": null,
-          "waehrend": "garnitur/s03"
+          "waehrend": null,
+          "hinweis": "Danach vom Herd nehmen."
         }
       ]
     },
@@ -564,7 +592,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**20 g** Butter aufschäumen.",
+          "text": "In einem Topf **20 g** Butter auf **Stufe 4** aufschäumen.",
           "timer": null,
           "waehrend": null
         },
@@ -591,11 +619,12 @@
           "id": "s05",
           "text": "Nach und nach **{500} ml** heißen Pochierfond einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Fehlt etwas Fond, mit Wasser auffüllen."
         },
         {
           "id": "s06",
-          "text": "**20 Minuten** leise köcheln und abschöpfen.",
+          "text": "**20 Minuten** auf **Stufe 3** leise köcheln und abschöpfen.",
           "timer": 20,
           "frei": true,
           "dabei": "ab und zu rühren und abschöpfen",
@@ -604,27 +633,27 @@
         },
         {
           "id": "s07",
-          "text": "Sahne bis auf **{2} EL** zugeben.",
+          "text": "**140 ml** Sahne zugeben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Den Rest Sahne für das Eigelb aufheben."
+          "hinweis": "Den Rest, {2} EL, für das Eigelb aufheben."
         },
         {
           "id": "s08",
-          "text": "In etwa **8 Minuten** einkochen, bis die Sauce den Löffelrücken überzieht.",
+          "text": "Auf **Stufe 5** in etwa **8 Minuten** unter Rühren einkochen, bis die Sauce den Löffelrücken überzieht.",
           "timer": 8,
           "frei": false,
           "waehrend": null
         },
         {
           "id": "s09",
-          "text": "Die Sauce durch ein feines Sieb passieren.",
+          "text": "Die Sauce durch ein feines Sieb in einen zweiten Topf passieren.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s10",
-          "text": "Eigelb mit **2 EL** Sahne verquirlen, etwas heiße Sauce einrühren, alles zurück in den Topf.",
+          "text": "Vom Herd ziehen. Eigelb mit **2 EL** Sahne verquirlen, etwas heiße Sauce einrühren, alles zurück in den Topf.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: ab jetzt nicht mehr kochen"
@@ -637,21 +666,10 @@
         },
         {
           "id": "s12",
-          "text": "Mit **1 TL** Zitronensaft und **1 TL** Salz abschmecken.",
+          "text": "Mit **1 TL** Zitronensaft und nach und nach höchstens **1 TL** Salz abschmecken.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s13",
-          "text": "Pfeffer nur nach Wunsch und sehr sparsam zugeben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s14",
-          "text": "Wirkt die Sauce flach, einen kleinen Schuss Martini nachgeben.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Wirkt sie flach: ein kleiner Schuss Martini. Pfeffer nur sehr sparsam."
         },
         {
           "id": "s15",
@@ -659,6 +677,10 @@
           "timer": null,
           "waehrend": null
         }
+      ],
+      "geraete": [
+        "feines Sieb",
+        "Stabmixer"
       ]
     },
     {
@@ -689,18 +711,19 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Basmatireis waschen und nach Packungsangabe etwa **20 Minuten** garen.",
+          "text": "Basmatireis waschen, nach Packung aufkochen, etwa **20 Minuten** auf **Stufe 2** garen und zugedeckt vom Herd ziehen.",
           "timer": 20,
           "frei": true,
           "waehrend": "sauce/s06",
-          "fertig": "die Körner gar sind und kein Wasser mehr steht"
+          "fertig": "die Körner gar sind und kein Wasser mehr steht",
+          "hinweis": "Beim Timer-Ende sofort vom Herd, sonst brennt er an."
         },
         {
           "id": "s02",
-          "text": "Vom Herd nehmen und zugedeckt ruhen lassen, mindestens **5 Minuten**.",
+          "text": "Den Reis zugedeckt neben dem Feld mindestens **5 Minuten** ruhen lassen, dann auflockern.",
           "timer": null,
           "waehrend": "sauce/s06",
-          "hinweis": "Deckel bis zum Anrichten geschlossen lassen."
+          "hinweis": "Vor dem Anrichten bei Bedarf kurz auf Stufe 2 erwärmen."
         }
       ]
     },
@@ -737,6 +760,13 @@
       ],
       "schritte": [
         {
+          "id": "s05",
+          "text": "Tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen.",
+          "timer": null,
+          "waehrend": "sauce/s06",
+          "geraet": { "name": "ofen", "grad": 60, "art": "Ober-/Unterhitze" }
+        },
+        {
           "id": "s01",
           "text": "Das Fleisch in mundgerechte Stücke schneiden.",
           "timer": null,
@@ -744,17 +774,18 @@
         },
         {
           "id": "s02",
-          "text": "Mit Pilzen und Schalotten **3–5 Minuten** auf **Stufe 2** in der Sauce erwärmen.",
+          "text": "Fleisch mit Pilzen und Schalotten **3–5 Minuten** auf **Stufe 2** in der Sauce erwärmen.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Nicht kochen"
+          "hinweis": "Nicht kochen. Rühren, bis das Fleisch heiß ist."
         },
         {
           "id": "s03",
           "text": "Mit Reis anrichten und mit **1 EL** Kerbel oder Petersilie bestreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ofen ausschalten."
         },
         {
           "id": "s04",
