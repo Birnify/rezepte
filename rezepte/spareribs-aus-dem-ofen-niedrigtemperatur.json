@@ -16,9 +16,8 @@
   "bild": "bilder/spareribs-aus-dem-ofen-niedrigtemperatur.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/1426751247563051/Spareribs-NT-im-Bratschlauch.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [
-    "Vorbereiten: bis vor dem Grillen fertigstellen; ausgekühlte Rippchen bei 100 °C anwärmen, dann Grill zuschalten.",
+    "Vorbereiten: bis vor dem Grillen fertigstellen; später bei 100 °C Ober-/Unterhitze anwärmen, dann grillen.",
     "Mit der vollen Menge Chilipulver und Tabasco wird die Sauce recht scharf.",
-    "Zum Glasieren wird nicht die ganze Sauce gebraucht. Den Rest als Dip dazu reichen.",
     "Geht auch auf dem Grill fertig; Vorsicht, die Rippchen sind sehr mürbe und fallen fast auseinander.",
     "Dazu passen Ofenkartoffelecken, Brot und Salat."
   ],
@@ -94,9 +93,10 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Die Spareribs in Stücke zu je **4–5** Rippchen teilen.",
+          "text": "Die Silberhaut auf der Knochenseite abziehen und die Spareribs in Stücke zu je **4–5** Rippchen teilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Haut mit einem Messer anheben und mit Küchenpapier greifen."
         },
         {
           "id": "s02",
@@ -178,17 +178,17 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Weißwein, Weißweinessig, Tabasco, Honig, Knoblauch, Worcestershiresauce und Sojasauce verrühren.",
+          "text": "Knoblauch fein hacken und mit Weißwein, Weißweinessig, Tabasco, Honig, Worcestershiresauce und Sojasauce verrühren.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Ebenfalls über Nacht im Kühlschrank ziehen lassen.",
+          "text": "Die Würzsauce über Nacht im Kühlschrank ziehen lassen.",
           "timer": 480,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Abgedeckt, neben den Rippchen."
+          "hinweis": "Abgedeckt."
         }
       ]
     },
@@ -242,7 +242,8 @@
           "id": "s04",
           "text": "**{1–2}** Schlauchstücke in Blechlänge abschneiden, an einem Ende verknoten.",
           "timer": null,
-          "waehrend": "garen/s03"
+          "waehrend": "garen/s03",
+          "hinweis": "Genug Länge für beide Knoten lassen."
         },
         {
           "id": "s05",
@@ -260,7 +261,8 @@
           "id": "s07",
           "text": "Mit der Naht nach oben aufs Blech legen und oben **1 cm** breit einschneiden.",
           "timer": null,
-          "waehrend": "garen/s03"
+          "waehrend": "garen/s03",
+          "hinweis": "Mittlere Schiene. Der Schlauch darf Wände und Heizstäbe nicht berühren."
         },
         {
           "id": "s08",
@@ -273,7 +275,7 @@
         },
         {
           "id": "s09",
-          "text": "Auf **120–150 °C** Ober-/Unterhitze erhöhen und **1 Stunde** weitergaren.",
+          "text": "Auf **130 °C** Ober-/Unterhitze erhöhen und **1 Stunde** weitergaren.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
@@ -324,7 +326,7 @@
         },
         {
           "id": "s02",
-          "text": "Aufschneiden und die Sauce in einem Topf auffangen.",
+          "text": "Den Schlauch aufschneiden und die Sauce in einem Topf auffangen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Vorsicht, heißer Dampf."
@@ -334,11 +336,11 @@
           "text": "Die Rippchen vorsichtig herausheben und beiseitestellen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Achtung: sie zerfallen leicht"
+          "hinweis": "Sie zerfallen leicht. Mit Alufolie abdecken, damit sie warm bleiben."
         },
         {
           "id": "s04",
-          "text": "Die Sauce **5–8 Minuten** auf **Stufe 8** unter häufigem Rühren sirupartig einkochen.",
+          "text": "Die Sauce **5–8 Minuten** auf **Stufe 7** unter häufigem Rühren sirupartig einkochen, dann den Herd ausschalten.",
           "timer": 5,
           "frei": false,
           "waehrend": null,
@@ -349,15 +351,15 @@
           "text": "Die Rippchen beidseitig mit Sauce bepinseln und auf ein Blech mit Alufolie legen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Kein Backpapier: Es kann unter dem Grill Feuer fangen."
+          "hinweis": "Rest als Dip aufheben. Kein Backpapier: Es kann Feuer fangen."
         },
         {
           "id": "s06",
-          "text": "Unter dem Backofengrill **3–5 Minuten** grillen, bis die Glasur dunkel ist.",
+          "text": "Die Rippchen auf der zweiten Schiene von oben unter dem Grill **3–5 Minuten** grillen.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Dabeibleiben, der Honig verbrennt schnell.",
+          "hinweis": "Dabeibleiben, der Honig verbrennt schnell. Danach Ofen ausschalten.",
           "fertig": "die Glasur dunkel glänzt und Blasen wirft",
           "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         }
