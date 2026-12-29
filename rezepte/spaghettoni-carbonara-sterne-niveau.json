@@ -14,11 +14,10 @@
   "bild": "bilder/spaghettoni-carbonara-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Klassische Carbonara ohne Sahne, Knoblauch und Zwiebel.",
-    "Getrocknete, bronzegezogene Pasta hält die Sauce besser als frische Eiernudeln und bleibt bissfester.",
-    "Guanciale (Schweinebacke) gibt es beim italienischen Feinkosthändler oder online.",
+    "Klassische Carbonara ohne Sahne, Knoblauch und Zwiebel. Bronzegezogene Pasta hält die Sauce besser als frische Eiernudeln.",
+    "Guanciale (Schweinebacke) gibt es beim italienischen Feinkosthändler oder online. Mit Schwarte ca. 140 g kaufen.",
     "Ersatz: 120 g Pancetta am Stück, magerer und milder, die Carbonara wird etwas weniger reichhaltig.",
-    "Das Ei wird nur ca. 63–65 °C warm, deshalb nur sehr frische Eier verwenden.",
+    "Das Ei wird nur ca. 62–65 °C warm: nur sehr frische Eier nehmen, nicht für Schwangere, kleine Kinder, Ältere und Immungeschwächte.",
     "Bild: https://commons.wikimedia.org/wiki/File:Autentica_Carbonara.jpg (CC BY-SA 4.0)"
   ],
   "geraete": [
@@ -27,7 +26,8 @@
     "Edelstahlpfanne",
     "Metallschüssel",
     "Thermometer",
-    "Fleischgabel"
+    "Zange",
+    "Schöpfkelle"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -125,14 +125,14 @@
         },
         {
           "id": "s02",
-          "text": "**60 g** Pecorino und **20 g** Parmigiano fein reiben.",
+          "text": "**60 g** Pecorino und **20 g** Parmigiano sehr fein reiben, dazu etwas Pecorino zum Servieren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "schmilzt dann ohne Klümpchen"
+          "hinweis": "Fein gerieben schmilzt er ohne Klümpchen."
         },
         {
           "id": "s03",
-          "text": "Für **4** Eigelb die Eier trennen, das ganze Ei beiseitelegen.",
+          "text": "**4** Eigelb abtrennen, **1** Ei ganz lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Das Eiweiß hält 3 Tage im Kühlschrank oder lässt sich einfrieren."
@@ -147,7 +147,7 @@
         },
         {
           "id": "s06",
-          "text": "Sofort herausnehmen und im Mörser grob zerstoßen.",
+          "text": "Pfefferkörner sofort herausnehmen und im Mörser grob zerstoßen.",
           "timer": null,
           "waehrend": null
         },
@@ -157,7 +157,7 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Wenig Wasser, so wird es stärkereicher. Kocht es zu früh, eine Stufe herunter.",
+          "hinweis": "Zugedeckt. Kocht es zu früh: auf Stufe 3 warten lassen.",
           "fertig": "das Wasser sprudelnd kocht"
         },
         {
@@ -168,40 +168,36 @@
           "geraet": { "name": "ofen", "grad": 60, "art": "Ober-/Unterhitze" }
         },
         {
-          "id": "s08",
-          "text": "Guanciale in eine kalte Edelstahlpfanne geben.",
-          "timer": null,
-          "waehrend": "carbonara/s07"
-        },
-        {
           "id": "s09",
-          "text": "Ca. **12 Minuten** auf **Stufe 4** auslassen, gelegentlich wenden.",
+          "text": "Guanciale in die kalte Edelstahlpfanne geben und ca. **12 Minuten** auf **Stufe 4** auslassen, gelegentlich wenden.",
           "timer": 12,
           "frei": false,
           "waehrend": "carbonara/s07",
-          "fertig": "der Guanciale goldbraun und außen knusprig ist"
+          "fertig": "der Guanciale goldbraun und außen knusprig ist",
+          "hinweis": "Die Pfeffer-Pfanne geht, vorher abkühlen lassen."
         },
         {
           "id": "s10",
-          "text": "Ein Drittel der knusprigsten Stücke zur Garnitur auf Küchenpapier legen.",
+          "text": "Ein Drittel vom Guanciale, die knusprigsten Stücke, für die Garnitur auf Küchenpapier legen.",
           "timer": null,
           "waehrend": "carbonara/s07"
         },
         {
           "id": "s11",
-          "text": "Herd aus, die Hälfte des Pfeffers ins heiße Fett geben und ziehen lassen.",
+          "text": "Herd ausschalten, die Hälfte der Pfefferkörner ins heiße Fett geben und ziehen lassen.",
           "timer": null,
           "waehrend": "carbonara/s07"
         },
         {
           "id": "s12",
-          "text": "Eigelbe, das ganze Ei und den Großteil des Pecorino in die Metallschüssel geben.",
+          "text": "**4** Eigelb, **1** Ei und **60 g** Pecorino in die Metallschüssel geben.",
           "timer": null,
-          "waehrend": "carbonara/s07"
+          "waehrend": "carbonara/s07",
+          "hinweis": "Rohes Ei: nicht für Schwangere, kleine Kinder, Ältere, Immungeschwächte."
         },
         {
           "id": "s13",
-          "text": "Parmigiano, restlichen Pfeffer und **{1} EL** Guanciale-Fett dazugeben.",
+          "text": "Parmigiano, restliche Pfefferkörner bis auf eine Prise und **{1} EL** Guanciale-Fett dazugeben.",
           "timer": null,
           "waehrend": "carbonara/s07"
         },
@@ -213,34 +209,36 @@
         },
         {
           "id": "s15",
-          "text": "Pasta ins sprudelnde Wasser geben, **2 Minuten** kürzer als auf der Packung kochen.",
+          "text": "**200 g** Spaghettoni ins sprudelnde Salzwasser geben, **2 Minuten** kürzer als auf der Packung kochen.",
           "timer": 9,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "Richtwert ca. 9 Minuten"
+          "hinweis": "Vorher Stufe 9, dann Stufe 7. Timer gilt für 11 Min. laut Packung.",
+          "dabei": "anfangs umrühren"
         },
         {
           "id": "s16",
           "text": "**{2–3} EL** heißes Nudelwasser nach und nach in die Eiercreme rühren.",
           "timer": null,
-          "waehrend": null,
-          "fertig": "die Creme glänzt und wie dicke Sahne fließt"
+          "waehrend": "carbonara/s15",
+          "fertig": "die Creme glänzt und wie dicke Sahne fließt",
+          "hinweis": "Erst in den letzten 2 Minuten, dann hat das Wasser genug Stärke."
         },
         {
           "id": "s17",
-          "text": "Pasta mit der Zange direkt in die Guanciale-Pfanne heben.",
+          "text": "Spaghettoni mit der Zange direkt in die Guanciale-Pfanne heben.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s18",
-          "text": "Eine kleine Kelle Nudelwasser dazugeben, Topf auf **Stufe 3** stehen lassen.",
+          "text": "**{=1} Tasse** Nudelwasser abschöpfen, davon eine kleine Kelle in die Pfanne geben. Topf auf **Stufe 3** stellen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s19",
-          "text": "**1–2 Minuten** auf **Stufe 6** schwenken, bis das Wasser fast eingekocht ist.",
+          "text": "**1–2 Minuten** auf **Stufe 6** schwenken, bis die Flüssigkeit fast eingekocht ist.",
           "timer": 1,
           "frei": false,
           "waehrend": null,
@@ -255,7 +253,7 @@
         },
         {
           "id": "s21",
-          "text": "Alles in die Schüssel mit der Eiercreme geben.",
+          "text": "Alles aus der Pfanne in die Schüssel mit der Eiercreme geben und sofort kräftig durchschwenken.",
           "timer": null,
           "waehrend": null
         },
@@ -263,32 +261,34 @@
           "id": "s22",
           "text": "Die Schüssel auf den Topf mit dem dampfenden Nudelwasser setzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Sie darf das Wasser nicht berühren."
         },
         {
           "id": "s23",
-          "text": "Ca. **2 Minuten** ununterbrochen kräftig schwenken, bis die Sauce cremig haftet.",
+          "text": "Schüssel mit Topflappen halten, Pasta ca. **2 Minuten** ununterbrochen mit der Zange wenden.",
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Achtung: ab ca. 70 °C stockt das Ei. Zu dick: löffelweise Nudelwasser zugeben",
+          "hinweis": "Ab ca. 70 °C stockt das Ei. Zu dick: löffelweise Nudelwasser aus der Tasse zugeben.",
           "fertig": "die Sauce 62–65 °C hat und cremig an der Pasta haftet"
         },
         {
           "id": "s24",
-          "text": "Mit Gabel oder Zange hohe Nester auf die warmen Teller drehen.",
+          "text": "Schüssel sofort vom Topf nehmen, Herd ausschalten. Hohe Nester auf die warmen Teller drehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Teller mit Topflappen aus dem Ofen holen, Ofen ausschalten."
         },
         {
           "id": "s25",
-          "text": "Restliche Sauce darübergeben und die knusprigen Guanciale-Stücke aufsetzen.",
+          "text": "Restliche Sauce darübergeben und die knusprigen Stücke vom Küchenpapier aufsetzen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s26",
-          "text": "Mit etwas Pecorino und einem Hauch Pfeffer vollenden, sofort servieren.",
+          "text": "Mit dem übrigen Pecorino und der Prise Pfeffer vollenden, sofort servieren.",
           "timer": null,
           "waehrend": null
         }
