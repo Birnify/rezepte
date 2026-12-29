@@ -7,18 +7,20 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 20,
+    "arbeit": 25,
     "gesamt": 35,
     "amTag": 35
   },
   "bild": "bilder/pfeffersauce.jpg",
   "quelle": "https://die-frau-am-grill.de/pfeffersauce-rezept/",
   "notizen": [
-    "Die Sauce entsteht im Bratensatz der Steakpfanne, während die Steaks im Backofen auf Kerntemperatur ziehen.",
-    "Statt Butter geht Butterschmalz, statt Rinderfond Kalbsfond oder Rinderbrühe, statt der halben Zwiebel 1–2 Schalotten."
+    "Die Sauce entsteht im Bratensatz der Steakpfanne. Beginnen, sobald die Steaks aus der Pfanne sind.",
+    "Steaks vorher fertig: nach Kerntemperatur herausnehmen und locker abgedeckt warm halten.",
+    "Statt Rinderfond geht Kalbsfond oder Rinderbrühe, statt der Zwiebel 1–2 Schalotten."
   ],
   "geraete": [
-    "Steakpfanne"
+    "Steakpfanne",
+    "Schneebesen"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -38,9 +40,10 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 20,
+      "arbeit": 25,
       "geraete": [
-        "Steakpfanne"
+        "Steakpfanne",
+        "Schneebesen"
       ],
       "zutaten": [
         {
@@ -127,41 +130,55 @@
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "Butter in der ungereinigten Steakpfanne auf **Stufe 5** zergehen lassen.",
+          "id": "s12",
+          "text": "Zwiebel fein würfeln, **2 Zehen** Knoblauch fein hacken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Vor dem Braten der Steaks erledigen. Die Sauce braucht danach ca. 20 Minuten."
+        },
+        {
+          "id": "s01",
+          "text": "Bratfett der Steaks bis auf einen Film abgießen und Butter in der Pfanne auf **Stufe 5** zergehen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Pfanne vorher kurz abkühlen lassen. Der Bratensatz bleibt drin."
         },
         {
           "id": "s02",
-          "text": "Zwiebelwürfel und Knoblauch zugeben und kurz anschwitzen.",
-          "timer": null,
+          "text": "Zwiebel und Knoblauch zugeben und **2 Minuten** glasig anschwitzen.",
+          "timer": 2,
           "waehrend": null,
-          "fertig": "die Zwiebel und der Knoblauch duften"
+          "fertig": "die Zwiebel und der Knoblauch duften",
+          "frei": false
         },
         {
           "id": "s03",
-          "text": "Tomatenmark unterrühren und anrösten.",
-          "timer": null,
-          "waehrend": null
+          "text": "Tomatenmark unterrühren und **1 Minute** anrösten.",
+          "timer": 1,
+          "waehrend": null,
+          "frei": false,
+          "fertig": "es etwas dunkler ist"
         },
         {
           "id": "s04",
-          "text": "Mehl darüberstäuben und ebenfalls etwas anrösten.",
-          "timer": null,
-          "waehrend": null
+          "text": "Mehl darüberstäuben und **1 Minute** unter Rühren anrösten.",
+          "timer": 1,
+          "waehrend": null,
+          "frei": false
         },
         {
           "id": "s05",
-          "text": "Unter Rühren mit dem Rotwein ablöschen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Mit Rotwein ablöschen, Bratensatz lösen und auf **Stufe 6** **2 Minuten** fast ganz einkochen.",
+          "timer": 2,
+          "waehrend": null,
+          "frei": false
         },
         {
           "id": "s06",
-          "text": "Mit dem Rinderfond aufgießen.",
+          "text": "Rinderfond nach und nach mit dem Schneebesen einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "So klumpt das Mehl nicht."
         },
         {
           "id": "s07",
@@ -171,17 +188,11 @@
         },
         {
           "id": "s08",
-          "text": "**15–20 Minuten** auf **Stufe 3** köcheln lassen.",
-          "timer": 15,
-          "frei": true,
+          "text": "**8–10 Minuten** auf **Stufe 4** offen köcheln lassen, ab und zu am Boden rühren.",
+          "timer": 8,
+          "frei": false,
           "waehrend": null,
           "fertig": "die Sauce sämig ist"
-        },
-        {
-          "id": "s09",
-          "text": "Mit Salz und Pfeffer abschmecken.",
-          "timer": null,
-          "waehrend": null
         },
         {
           "id": "s10",
@@ -190,10 +201,17 @@
           "waehrend": null
         },
         {
-          "id": "s11",
-          "text": "Zu den fertig gegarten Steaks servieren.",
+          "id": "s09",
+          "text": "Mit Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null
+        },
+        {
+          "id": "s11",
+          "text": "Pfanne vom Herd nehmen, Fleischsaft der Steaks einrühren und die Sauce zu den Steaks servieren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         }
       ]
     }
