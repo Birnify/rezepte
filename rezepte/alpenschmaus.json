@@ -82,8 +82,8 @@
           "vorbereitung": "in hauchdünnen Scheiben"
         },
         {
-          "menge": 0.25,
-          "einheit": "Bund",
+          "menge": 1,
+          "einheit": "EL",
           "name": "Schnittlauch",
           "vorbereitung": "in Röllchen"
         }
@@ -105,53 +105,65 @@
           "waehrend": "alpenschmaus/s01"
         },
         {
+          "id": "s10",
+          "text": "Schnittlauch in feine Röllchen schneiden.",
+          "timer": null,
+          "waehrend": "alpenschmaus/s01"
+        },
+        {
           "id": "s03",
-          "text": "**1 EL** Butter in der beschichteten Pfanne auf **Stufe 6** erhitzen.",
+          "text": "**1 EL** Butter in der beschichteten Pfanne auf **Stufe 5** erhitzen.",
           "timer": null,
           "waehrend": "alpenschmaus/s01"
         },
         {
           "id": "s04",
-          "text": "Gnocchi darin rundum braten.",
-          "timer": null,
+          "text": "Die Gnocchi darin ca. **8 Minuten** rundum braten, dabei öfter wenden.",
+          "timer": 8,
           "waehrend": "alpenschmaus/s01",
-          "fertig": "sie goldbraun und außen knusprig sind"
+          "fertig": "sie goldbraun und außen knusprig sind",
+          "frei": false
         },
         {
           "id": "s05",
           "text": "Mit Salz, Pfeffer und Muskat würzen.",
           "timer": null,
-          "waehrend": "alpenschmaus/s01"
+          "waehrend": "alpenschmaus/s01",
+          "hinweis": "Sparsam salzen, Käse und Speck sind salzig."
         },
         {
           "id": "s06",
-          "text": "In einer flachen Auflaufform verteilen und den Appenzeller darüberstreuen.",
+          "text": "Die Gnocchi in der flachen Auflaufform verteilen und den Appenzeller darüberstreuen.",
           "timer": null,
-          "waehrend": "alpenschmaus/s01"
+          "waehrend": "alpenschmaus/s01",
+          "hinweis": "Herd ausschalten."
         },
         {
           "id": "s07",
-          "text": "Im Ofen unter dem Grill ca. **5 Minuten** überbacken.",
-          "timer": 5,
-          "frei": false,
-          "waehrend": null,
-          "fertig": "der Käse ganz geschmolzen ist und Blasen wirft",
-          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
-        },
-        {
-          "id": "s08",
-          "text": "Speck in Scheiben darauflegen und noch einmal ca. **3 Minuten** in den Ofen geben.",
+          "text": "Im Ofen unter dem Grill **3–4 Minuten** überbacken.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "fertig": "der Käse ganz geschmolzen ist und Blasen wirft",
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" },
+          "hinweis": "Ins obere Drittel schieben, nicht direkt unter die Grillstäbe."
+        },
+        {
+          "id": "s08",
+          "text": "Den Speck darauflegen und noch einmal **1–2 Minuten** in den Ofen geben.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": null,
           "fertig": "der Speck glasig ist und an den Rändern knusprig wird",
-          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" },
+          "hinweis": "Dabeibleiben, dünner Speck verbrennt schnell. Die Form ist heiß."
         },
         {
           "id": "s09",
-          "text": "Schnittlauch in Röllchen schneiden und über die Gnocchi streuen.",
+          "text": "Den Schnittlauch über die Gnocchi streuen und sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ofen ausschalten."
         }
       ]
     }
