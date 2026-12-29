@@ -17,26 +17,19 @@
   "bild": "bilder/rotweinjus-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Zwei Varianten: 2 Demi-Glace-Würfel mit Wasser oder 400 ml dunkler Kalbsfond. Nur eine davon nehmen.",
-    "Tiefdunkel und spiegelnd. Ergibt ca. 100 ml vor dem Montieren, also gut 50 ml pro Portion.",
-    "Verhältnis: 200 ml Wein auf 3 EL eingekocht, 120 ml Demi-Glace oder 400 ml Fond, am Ende 20 g Butter auf 100 ml Jus.",
-    "Würfel-Variante: in 20 Min. fertig, bindet sicher. Fond-Variante braucht gelierenden, ungesalzenen Fond (Schnellkochtopf).",
-    "Gekaufter gesalzener Fond wird beim Einkochen auf ein Viertel ungenießbar salzig.",
-    "Zu dünn trotz 100 ml: 2 g Stärke in 1 EL kaltem Portwein anrühren, 1 Min. mitkochen, erst danach Butter einmontieren.",
-    "Zu dick oder klebrig: 1–2 EL Wasser oder Fond einrühren.",
-    "Bitter oder spitz (zu weit reduziert, Wein zu tanninreich): 1 Prise Zucker und 10 g Butter mildern, ganz retten lässt es sich nicht.",
-    "Gebrochen (Fettaugen, zu heiß montiert): 1 EL kaltes Wasser zugeben und mit dem Stabmixer kurz aufmixen.",
-    "Passiert hält der Jus 3 Tage im Kühlschrank oder 3 Monate eingefroren. Butter, Essig und Salz erst kurz vor dem Servieren.",
-    "Warmhalten: ohne Butter bis 1 Stunde auf Stufe 1–2 zugedeckt. Mit Butter höchstens 15 Min. bei 60–70 °C.",
-    "Bratensatz nutzen: Fleischpfanne mit 2 EL Wasser lösen, durchs Sieb zum Jus geben. Auch den Fleischsaft vom Ruhen einrühren.",
-    "Portweinjus: 150 ml Portwein, 50 ml Rotwein. Schalottenjus: 1 Schalotte fein gewürfelt, in 10 g Butter geschmort, am Ende dazu.",
-    "Pfefferjus: 1 TL grob zerstoßenen schwarzen Pfeffer 2 Min. im fertigen Jus ziehen lassen.",
-    "Passt zu Rinderfilet, Entrecôte, Kalbsrücken, Lamm, Entenbrust, Reh und Ochsenbäckchen.",
+    "Ergibt ca. 100 ml, gut 50 ml je Portion. Nur eine Variante nehmen: Demi-Glace mit Wasser oder Kalbsfond.",
+    "Der Fond muss ungesalzen sein und kalt gelieren. Gesalzener wird beim Einkochen ungenießbar.",
+    "Zu dünn: 2 g Stärke in 1 EL kaltem Portwein anrühren, 1 Min. mitkochen, erst danach die Butter.",
+    "Bratensatz der Fleischpfanne mit 2 EL Wasser lösen und samt Fleischsaft durchs Sieb zum Jus geben.",
+    "Ohne Butter 3 Tage im Kühlschrank, 3 Monate eingefroren.",
     "Bild: https://commons.wikimedia.org/wiki/File:Steak_with_creamy_mash,_buttered_broccolini_and_red_wine_jus_-_main_course_for_the_ACM_national_conference_gala_dinner_(38105102096).jpg (CC BY-SA 2.0)"
   ],
   "geraete": [
     "Sauteuse",
-    "feines Sieb"
+    "feines Sieb",
+    "kleiner Topf",
+    "Kelle",
+    "Küchenthermometer"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -61,7 +54,9 @@
       "arbeit": 35,
       "geraete": [
         "Sauteuse",
-        "feines Sieb"
+        "feines Sieb",
+        "kleiner Topf",
+        "Kelle"
       ],
       "zutaten": [
         {
@@ -137,6 +132,12 @@
       ],
       "schritte": [
         {
+          "id": "s12",
+          "text": "**60 g** Schalotten in feine Scheiben schneiden, **5** Pfefferkörner andrücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s01",
           "text": "**10 g** Butter in einer Sauteuse auf **Stufe 5** aufschäumen lassen.",
           "timer": null,
@@ -144,14 +145,14 @@
         },
         {
           "id": "s02",
-          "text": "Schalotten mit Zucker **5–6 Minuten** weich und goldbraun schwitzen.",
+          "text": "Schalotten und Zucker zugeben und **5–6 Minuten** weich und goldbraun schwitzen.",
           "timer": 5,
           "frei": false,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Pfeffer, Thymian und Lorbeer zugeben, **30 Sekunden** mitschwitzen.",
+          "text": "Pfefferkörner, Thymian und Lorbeerblatt zugeben, **30 Sekunden** mitschwitzen.",
           "timer": null,
           "waehrend": null
         },
@@ -172,44 +173,32 @@
         },
         {
           "id": "s06",
-          "text": "Würfel-Variante: Demi-Glace und **80 ml** Wasser auf **Stufe 6** aufkochen.",
+          "text": "Demi-Glace und **80 ml** Wasser zugeben. Oder stattdessen: **400 ml** Kalbsfond. Aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s07",
-          "text": "Würfel-Variante: in **6–8 Minuten** auf ca. **{100} ml** einkochen.",
+          "text": "Auf **Stufe 7** in **6–8 Minuten** auf ca. **{100} ml** einkochen, mit Fond in **15–20 Minuten**.",
           "timer": 6,
           "frei": false,
-          "waehrend": null
-        },
-        {
-          "id": "s08",
-          "text": "Fond-Variante: stattdessen **400 ml** Kalbsfond zugeben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s09",
-          "text": "Fond-Variante: **15–20 Minuten** auf **Stufe 7** auf ca. **{100} ml** einkochen.",
-          "timer": 15,
-          "frei": false,
           "waehrend": null,
-          "hinweis": "Dabei Schaum abheben"
+          "hinweis": "Schaum abheben. Mit Fond nach dem Timer noch ca. 9 Minuten weiter einkochen."
         },
         {
           "id": "s10",
-          "text": "Nappe-Probe: Jus überzieht den Löffelrücken dunkel glänzend, ein Tropfen verläuft nicht wässrig.",
+          "text": "Vom Herd ziehen. Nappe-Probe: Löffel eintauchen und mit dem Finger einen Strich über den Rücken ziehen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Fingerstrich bleibt stehen; Tropfen auf kaltem Teller prüfen"
+          "hinweis": "Läuft der Strich zu, 1–2 Minuten weiter einkochen.",
+          "fertig": "der Strich stehen bleibt"
         },
         {
           "id": "s11",
-          "text": "Durch ein feines Sieb in einen kleinen Topf passieren, Schalotten kräftig ausdrücken.",
+          "text": "Mit der Kelle durch ein feines Sieb in einen kleinen Topf passieren, Schalotten kräftig ausdrücken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Mit einer Kelle. Es sollen ca. {100} ml sein."
+          "hinweis": "Den Herd ausschalten. Es sollen ca. {100} ml sein."
         }
       ]
     },
@@ -228,8 +217,13 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
-      "braucht": ["jus"],
-      "geraete": [],
+      "braucht": [
+        "jus"
+      ],
+      "geraete": [
+        "kleiner Topf",
+        "Küchenthermometer"
+      ],
       "zutaten": [
         {
           "menge": 20,
@@ -252,17 +246,23 @@
       ],
       "schritte": [
         {
+          "id": "s04",
+          "text": "**20 g** Butter würfeln und bis zum Einrühren kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s01",
-          "text": "Jus auf **Stufe 4** erhitzen, bis er gerade aufwallt, dann auf **Stufe 2** zurückschalten.",
+          "text": "Jus im kleinen Topf auf **Stufe 4** erhitzen, bis er gerade aufwallt.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "**20 g** eiskalte Butter würfelweise einschwenken, danach unter **80 °C** halten.",
+          "text": "Vom Herd ziehen und **20 g** kalte Butter würfelweise einschwenken, danach unter **80 °C** halten.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Nicht mehr kochen, sonst trennt sich die Butter.",
+          "hinweis": "Den Herd ausschalten. Nicht mehr kochen, sonst trennt sich die Butter.",
           "fertig": "der Jus spiegelt"
         },
         {
