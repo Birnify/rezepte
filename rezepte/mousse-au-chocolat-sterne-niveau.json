@@ -17,17 +17,11 @@
   "bild": "bilder/mousse-au-chocolat-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 360 g (3–4 Portionen)",
-    "Dichte, zugleich luftige Mousse aus dunkler Kuvertüre, gebunden mit einer über dem Wasserbad aufgeschlagenen Pâte à bombe und halbsteifer Sahne, ohne rohes Ei und ohne Gelatine. Kühlzeit mindestens 6 Stunden, am besten über Nacht.",
-    "Verhältnis: 110 g Kuvertüre auf 180 g Sahne, das sind rund 30 % Schokolade in der fertigen Mousse. Das reicht mit 65–70 % Kakao für standfeste Nocken.",
-    "Die Temperaturen entscheiden: Kuvertüre 45 °C beim Einrühren der ersten Sahne, 35–38 °C beim Unterheben der restlichen Sahne. Zu kalt, und die Schokolade zieht in Körnchen an; zu warm, und die Sahne fällt zusammen.",
-    "Sahne nur halbsteif schlagen. Steif geschlagene Sahne lässt sich nicht glatt unterheben und macht die Mousse fettig-körnig.",
-    "Pâte à bombe über dem Wasserbad statt mit auf 118 °C gekochtem Zuckersirup: Bei 2 Eigelb lässt sich so wenig Sirup nicht zuverlässig messen. Das Ergebnis ist gleichwertig, das Eigelb ist bei 78 °C pasteurisiert.",
-    "Bei Kuvertüre mit 55–60 % Kakao die Menge auf 125 g erhöhen und den Zucker auf 15 g senken. Milchkuvertüre bindet deutlich schwächer und braucht ein anderes Rezept.",
-    "Fehlerbild körnig: Schokolade beim Unterheben zu kalt oder Sahne zu steif. Fehlerbild flach und schwer: zu lange gerührt oder Masse zu warm.",
-    "Ableitungen: 15 ml Rum, Cognac oder Espresso statt 15 ml des Wassers in der Pâte à bombe; Abrieb von einer halben Bio-Orange in die geschmolzene Kuvertüre.",
-    "Haltbarkeit: abgedeckt im Kühlschrank 3 Tage. Am zweiten Tag lässt sie sich am besten abstechen.",
-    "Anrichten: 2 Nocken leicht versetzt auf einem kalten Teller, einige Flocken Fleur de Sel und ein paar Tropfen gutes Olivenöl darüber, dazu Orangenfilets, Himbeeren oder die Himbeersauce der Panna cotta.",
+    "Ohne rohes Ei: Das Eigelb wird bei 78 °C erhitzt. Abgedeckt 3 Tage im Kühlschrank, am zweiten Tag am besten.",
+    "Körnig: Schokolade zu kalt oder Sahne zu steif. Flach und schwer: zu lange gerührt oder Masse zu warm.",
+    "Kuvertüre mit 55–60 % Kakao: 125 g nehmen und nur 15 g Zucker. Milchkuvertüre bindet zu schwach.",
+    "Varianten: 15 ml Rum, Cognac oder Espresso statt 15 ml Wasser; Abrieb von einer halben Bio-Orange in die Kuvertüre.",
+    "Dazu: Fleur de Sel und ein paar Tropfen Olivenöl, Orangenfilets oder Himbeeren.",
     "Bild: https://commons.wikimedia.org/wiki/File:Chocolate_coffee_mousse.jpg (CC BY 2.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -113,6 +107,12 @@
           "waehrend": null
         },
         {
+          "id": "s18",
+          "text": "**110 g** Kuvertüre fein hacken und in eine Metallschüssel geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s03",
           "text": "Ein Wasserbad **3 cm** hoch auf **Stufe 9** aufkochen, auf **Stufe 3** schalten.",
           "timer": null,
@@ -120,33 +120,21 @@
         },
         {
           "id": "s04",
-          "text": "Kuvertüre darüber unter Rühren schmelzen, bis sie **45–50 °C** hat.",
+          "text": "Kuvertüre darüber unter Rühren auf **45–50 °C** schmelzen, dann die Schüssel vom Topf nehmen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Schüssel berührt das Wasser nicht"
         },
         {
-          "id": "s05",
-          "text": "Die Schüssel vom Topf nehmen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s06",
-          "text": "Eigelb, **25 g** Zucker, **20 ml** Wasser und Salz in Metallschüssel verrühren.",
+          "text": "Eigelb, **25 g** Zucker, **20 ml** Wasser und Salz in einer zweiten Metallschüssel verrühren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "ergibt die Pâte à bombe"
-        },
-        {
-          "id": "s07",
-          "text": "Das Wasserbad auf **Stufe 4** stellen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Ca. {2} Eigelb. Das wird die Pâte à bombe."
         },
         {
           "id": "s08",
-          "text": "Eigelbmasse **3–4 Minuten** darüber aufschlagen.",
+          "text": "Eigelbmasse über dem Wasserbad auf **Stufe 4** mit dem Schneebesen **3–4 Minuten** aufschlagen.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
@@ -165,7 +153,8 @@
           "id": "s10",
           "text": "Kuvertüre prüfen: Sie soll **45 °C** haben, sonst kurz nachwärmen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach den Herd ausschalten."
         },
         {
           "id": "s11",
@@ -175,10 +164,10 @@
         },
         {
           "id": "s12",
-          "text": "Pâte à bombe in zwei Portionen mit dem Teigschaber unterheben.",
+          "text": "Pâte à bombe in zwei Portionen mit dem Teigschaber unter die Kuvertüre heben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Masse jetzt 35–38 °C"
+          "hinweis": "Die Masse soll jetzt 35–38 °C haben."
         },
         {
           "id": "s13",
@@ -229,15 +218,18 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
-      "braucht": ["mousse"],
+      "braucht": [
+        "mousse"
+      ],
       "geraete": [],
       "zutaten": [],
       "schritte": [
         {
           "id": "s01",
-          "text": "Einen großen Löffel in heißes Wasser tauchen und abtrocknen.",
+          "text": "Ein hohes Glas mit heißem Wasser füllen, einen großen Löffel eintauchen und abtrocknen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Zuerst die Teller kalt stellen."
         },
         {
           "id": "s02",
@@ -247,7 +239,7 @@
         },
         {
           "id": "s03",
-          "text": "Nocke am Schüsselrand abstreifen und auf den Teller gleiten lassen.",
+          "text": "Nocke am Schalenrand abstreifen und auf den Teller gleiten lassen.",
           "timer": null,
           "waehrend": null
         },
