@@ -16,25 +16,18 @@
   "bild": "bilder/velout-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 500 ml.",
-    "Helle Grundsoße: seidig, glänzend, ohne Mehlgeschmack. Die Qualität hängt fast ganz am Fond, deshalb den eigenen hellen Fond aus dem Schnellkochtopf nehmen.",
-    "Verhältnis: 60 g Mehlschwitze (30 g Butter und 30 g Mehl) je 1 l Fond am Anfang, danach um gut ein Drittel einkochen. Für eine dickere Basis (Füllungen, Ragout fin) 30 g Butter und 30 g Mehl auf 800 ml nehmen.",
-    "Sauce suprême (2 Portionen): 250 ml Geflügelvelouté mit 100 ml Sahne auf Stufe 5 auf ca. 250 ml einkochen, vom Herd nehmen, 20 g kalte Butter einschwenken, mit Zitronensaft und Salz abschmecken. Zu Geflügel, Kalbsbries, Spargel.",
-    "Sauce allemande (2 Portionen): 1 Eigelb mit 50 ml Sahne verrühren, 3 EL von 250 ml heißer Velouté einrühren und alles zurück in den Topf geben. Auf Stufe 3 unter Rühren auf 82–85 °C erhitzen, nicht kochen, mit Zitronensaft und 1 Prise Muskat abschmecken, passieren. Zu Kalb, Zunge, Frikassee.",
-    "Weißweinsauce (2 Portionen): 1 fein gewürfelte Schalotte mit 100 ml trockenem Weißwein und 50 ml Noilly Prat auf ca. 3 EL einkochen, 250 ml Velouté und 80 ml Sahne zugeben, 5 Minuten auf Stufe 3 simmern, passieren und 20 g kalte Butter einmixen. Zu Fisch die Velouté mit Fischfond ansetzen.",
-    "Fehlerbild Klümpchen: Fond zu schnell oder zu heiß angegossen. Rettung: kräftig aufkochen, mit dem Stabmixer glatt mixen und passieren.",
-    "Fehlerbild Mehlgeschmack oder stumpfer Glanz: zu kurz ausgekocht. Weitere 10–15 Minuten simmern und abschäumen.",
-    "Zu dick: mit heißem Fond esslöffelweise verdünnen. Zu dünn: weiter einkochen, nicht nachträglich Mehl zugeben.",
-    "Angebrannter Boden: nicht kratzen, sofort in einen sauberen Topf umgießen. Schmeckt die Sauce danach bitter, ist sie nicht zu retten.",
-    "Haltbarkeit: abgedeckt 3 Tage im Kühlschrank, eingefroren 3 Monate (z. B. in Portionen à 250 ml). Beim Erwärmen auf Stufe 4 mit dem Schneebesen aufrühren, bei Bedarf einen Schuss Fond zugeben.",
-    "Warmhalten: bis 1 Stunde auf Stufe 1–2 mit Butterflöckchen oder direkt aufliegender Folie.",
-    "Kalbsvelouté: nur mit hellem, ungeröstetem Kalbsfond (Knochen blanchiert, kein Tomatenmark). Der dunkle Kalbsfond der Sammlung ist dafür ungeeignet.",
+    "Ergibt ca. 500 ml. Eigenen hellen Fond nehmen; der dunkle Kalbsfond der Sammlung ist ungeeignet.",
+    "Sauce suprême: 250 ml mit 100 ml Sahne auf Stufe 5 auf 250 ml einkochen, 20 g kalte Butter, Zitronensaft, Salz.",
+    "Klümpchen: aufkochen, mixen, passieren. Mehlgeschmack: 10–15 Min. länger simmern. Zu dick: heißen Fond zugeben.",
+    "3 Tage gekühlt, 3 Monate eingefroren. Warmhalten: bis 1 Stunde auf Stufe 1–2 mit Butterflöckchen.",
     "Bild: https://commons.wikimedia.org/wiki/File:Making_White_sauce_5.jpg (CC BY-SA 3.0)"
   ],
   "geraete": [
     "Topf mit schwerem Boden",
     "Schneebesen",
-    "feines Sieb"
+    "feines Sieb",
+    "Kelle",
+    "zweiter Topf"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -61,7 +54,8 @@
         "Topf mit schwerem Boden",
         "Schneebesen",
         "Kelle",
-        "feines Sieb"
+        "feines Sieb",
+        "zweiter Topf"
       ],
       "zutaten": [
         {
@@ -112,17 +106,16 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Fond abmessen und kalt oder zimmerwarm bereitstellen.",
+          "text": "**800 ml** Hühnerfond abmessen und zimmerwarm, also flüssig, bereitstellen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "So klumpt die Mehlschwitze nicht"
+          "hinweis": "So klumpt die Sauce später nicht."
         },
         {
           "id": "s02",
-          "text": "**24 g** Butter auf **Stufe 4** schmelzen, bis sie aufschäumt.",
+          "text": "**24 g** Butter in einem Topf mit schwerem Boden auf **Stufe 4** aufschäumen lassen.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "Topf mit schwerem Boden"
+          "waehrend": null
         },
         {
           "id": "s03",
@@ -148,14 +141,14 @@
         },
         {
           "id": "s06",
-          "text": "Ein Drittel des Fonds angießen und sofort glatt rühren.",
+          "text": "Ein Drittel des Hühnerfonds angießen und sofort glatt rühren.",
           "timer": null,
           "waehrend": null,
           "fertig": "eine dicke, klümpchenfreie Paste entstanden ist"
         },
         {
           "id": "s07",
-          "text": "Übrigen Fond in zwei Portionen einrühren.",
+          "text": "Übrigen Hühnerfond in zwei Portionen einrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -181,16 +174,18 @@
         },
         {
           "id": "s11",
-          "text": "Nappe-Probe: Die Sauce überzieht den Löffelrücken dünn und gleichmäßig.",
+          "text": "Nappe-Probe: Löffel eintauchen und mit dem Finger einen Strich über den Rücken ziehen.",
           "timer": null,
           "waehrend": null,
-          "fertig": "ein Fingerstrich auf dem Löffelrücken stehen bleibt"
+          "fertig": "der Strich stehen bleibt",
+          "hinweis": "Läuft der Strich zu, 5–10 Minuten weiter simmern."
         },
         {
           "id": "s12",
           "text": "Durch ein feines Sieb in einen sauberen Topf passieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         },
         {
           "id": "s13",
@@ -201,14 +196,14 @@
         },
         {
           "id": "s14",
-          "text": "Butterflöckchen auf der heißen Oberfläche schmelzen lassen.",
+          "text": "**10 g** Butterflöckchen auf der heißen Oberfläche schmelzen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "So bildet sich keine Haut"
         },
         {
           "id": "s15",
-          "text": "Sofort weiterverarbeiten oder abkühlen lassen.",
+          "text": "Sofort weiterverarbeiten oder im kalten Wasserbad rasch abkühlen und kalt stellen.",
           "timer": null,
           "waehrend": null
         }
