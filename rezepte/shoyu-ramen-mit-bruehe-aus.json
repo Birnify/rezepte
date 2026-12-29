@@ -17,17 +17,10 @@
   "bild": "bilder/shoyu-ramen-mit-bruehe-aus.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Grundmenge: 4 Schalen. Für 2 Esser die halbe Brühe, Tare und Chashu einfrieren oder Portionen auf 2 stellen.",
-    "Brühe bleibt ungesalzen, 35 ml Tare auf 350 ml ergeben ca. 1 % Salz. Milder: erst 30 ml probieren.",
-    "Topf: ca. 3,6 l von 4 l. Schäumt die Brühe stark, gründlich abschäumen, im Zweifel 200–300 ml Wasser weniger.",
-    "Länger als 50 Minuten unter Druck zerfällt die Bauchrolle und lässt sich nicht schneiden.",
-    "Schweinefuß gibt Gelatine; beim Metzger vorbestellen. Ersatz: 400 g Hähnchenflügel mehr, Brühe wird dünner.",
-    "Klassisch 5 g Katsuobushi (Thunfischflocken) in der Tare, hier Shiitake. Kombu nie kochen: schleimig und bitter.",
-    "Eier: Größe M 6,5 Min., L 7 Min.; wachsweicher Dotter. Länger als 12 Std. im Sud werden sie salzig und fest.",
-    "Nudeln frisch aus dem Asia-Laden (130 g je Schale), getrocknet 80 g. Selbstgemachte: Kansui, ca. 38 % Wasser.",
-    "Brühe 3 Tage gekühlt, 3 Monate gefroren (350 ml). Tare 4 Wochen. Chashu im Sud 4 Tage, in Scheiben 2 Monate gefroren.",
-    "Sud einmal aufkochen für eine zweite Runde Eier. Toppings: Menma (20 g je Schale), Sesam, Chiliöl.",
-    "Fehlt Fett fürs Aromaöl, mit neutralem Öl auffüllen. Schale heiß, alles bereit, bevor die Nudeln ins Wasser gehen.",
+    "Grundmenge 4 Schalen; Brühe ungesalzen, 35 ml Tare auf 350 ml Brühe, milder mit 30 ml.",
+    "Schweinefuß beim Metzger vorbestellen. Ersatz: 400 g Hähnchenflügel mehr, die Brühe wird dünner.",
+    "Gekühlt: Brühe 3 Tage, Tare 4 Wochen, Chashu im Sud 4 Tage. Gefroren: Brühe 3 Monate, Chashu in Scheiben 2 Monate.",
+    "Toppings: Menma (20 g je Schale), Sesam, Chiliöl. Statt frischer Nudeln je Schale 80 g getrocknete.",
     "Bild: https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg (CC BY-SA 4.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -37,7 +30,8 @@
     "feines Sieb",
     "Fetttrennkanne",
     "Gefrierbeutel",
-    "Edelstahlpfanne"
+    "Edelstahlpfanne",
+    "Kerntemperaturthermometer"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -121,13 +115,14 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Hähnchenflügel und Schweinefuß im großen Topf mit kaltem Wasser bedecken.",
+          "text": "Hähnchenflügel und Schweinefuß im großen Topf knapp mit Leitungswasser bedecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Dieses Blanchierwasser wird weggegossen."
         },
         {
           "id": "s02",
-          "text": "Auf **Stufe 9** aufkochen und **3 Minuten** kochen.",
+          "text": "Auf **Stufe 9** aufkochen, **3 Minuten** kochen und den Herd ausschalten.",
           "timer": 3,
           "frei": false,
           "waehrend": null
@@ -191,7 +186,7 @@
           "frei": true,
           "dabei": "Druck auf Ring 2 halten",
           "waehrend": null,
-          "hinweis": "Achtung: Druck"
+          "hinweis": "Achtung: Druck. Länger als 50 Minuten zerfällt die Bauchrolle."
         },
         {
           "id": "s12",
@@ -227,7 +222,14 @@
           "text": "Brühe fettfrei abgießen, das Fett auffangen und **{80} g** davon abwiegen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Das Fett wird zum Aromaöl. Es bleiben ca. {1,6} l Brühe, genug für {4} Schalen."
+          "hinweis": "Zu wenig Fett? Mit neutralem Öl auffüllen."
+        },
+        {
+          "id": "s17",
+          "text": "Brühe und Fett im kalten Wasserbad abkühlen, dann abgedeckt kalt stellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Binnen 2 Std. Für den Chashu-Sud vorher {100} ml Brühe abnehmen."
         }
       ]
     },
@@ -247,7 +249,8 @@
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
-        "feines Sieb"
+        "feines Sieb",
+        "Kerntemperaturthermometer"
       ],
       "zutaten": [
         {
@@ -305,10 +308,10 @@
         },
         {
           "id": "s04",
-          "text": "Vom Herd durch ein feines Sieb gießen und die Shiitake ausdrücken.",
+          "text": "Die Tare vom Herd durch ein feines Sieb gießen und die Shiitake ausdrücken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "ergibt ca. {150} ml"
+          "hinweis": "Ergibt ca. {150} ml. Abkühlen lassen und kalt stellen."
         }
       ]
     },
@@ -331,7 +334,8 @@
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
-        "Gefrierbeutel"
+        "Gefrierbeutel",
+        "Kerntemperaturthermometer"
       ],
       "zutaten": [
         {
@@ -360,7 +364,7 @@
           "einheit": "ml",
           "name": "Brühe, selbst gekocht",
           "vorrat": true,
-          "vorbereitung": "aus dem Baustein Brühe"
+          "vorbereitung": "aus dem Teil Brühe"
         },
         {
           "menge": 4,
@@ -374,7 +378,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Sojasauce, Mirin, Sake, Zucker und **100 ml** Brühe aufkochen.",
+          "text": "Sojasauce, Mirin, Sake, Zucker und **100 ml** Brühe auf **Stufe 7** aufkochen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Topf, in den die Rolle knapp passt"
@@ -397,34 +401,38 @@
           "id": "s04",
           "text": "In **20–30 Minuten** auf unter **30 °C** abkühlen, zweimal wenden.",
           "timer": 20,
-          "frei": false,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "dabei": "zweimal wenden",
+          "fertig": "der Sud unter 30 °C hat"
         },
         {
           "id": "s05",
           "text": "Wasser in einem kleinen Topf auf **Stufe 9** sprudelnd aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "chashu/s04",
+          "hinweis": "Eine Schüssel mit frischem Eiswasser für die Eier bereitstellen."
         },
         {
           "id": "s06",
           "text": "Die **4** kalten Eier mit einem Löffel einlegen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "chashu/s04"
         },
         {
           "id": "s07",
           "text": "Genau **6,5 Minuten** auf **Stufe 7** kochen.",
           "timer": 6.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": "chashu/s04",
+          "hinweis": "Danach Herd aus."
         },
         {
           "id": "s08",
           "text": "Sofort in Eiswasser legen und mindestens **5 Minuten** darin lassen.",
           "timer": 5,
           "frei": true,
-          "waehrend": null,
+          "waehrend": "chashu/s04",
           "hinweis": "Sonst garen sie nach und der Dotter wird fest."
         },
         {
@@ -447,7 +455,7 @@
         },
         {
           "id": "s12",
-          "text": "Mindestens **4 Stunden**, besser über Nacht, ziehen lassen und einmal wenden.",
+          "text": "Im Kühlschrank mindestens **4 Stunden**, besser über Nacht, ziehen lassen und einmal wenden.",
           "timer": 240,
           "frei": true,
           "dabei": "einmal wenden",
@@ -483,7 +491,7 @@
           "einheit": "g",
           "name": "Brühefett, abgeschöpft",
           "vorrat": true,
-          "vorbereitung": "aus dem Baustein Brühe"
+          "vorbereitung": "aus dem Teil Brühe"
         },
         {
           "menge": null,
@@ -513,16 +521,17 @@
         },
         {
           "id": "s02",
-          "text": "**8–10 Minuten** auf **Stufe 3** erhitzen, bis alles goldbraun ist.",
+          "text": "Den Topf fürs Aromaöl **8–10 Minuten** auf **Stufe 3** erhitzen, bis alles goldbraun ist.",
           "timer": 8,
           "frei": false,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Durch ein feines Sieb gießen.",
+          "text": "Das Aromaöl durch ein feines Sieb gießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Steht es länger als 2 Std.: abgedeckt kalt stellen."
         }
       ]
     },
@@ -599,6 +608,13 @@
           "waehrend": "anrichten/s02"
         },
         {
+          "id": "s15",
+          "text": "Die ganzen Eier in eine Schüssel mit heißem, nicht kochendem Wasser legen.",
+          "timer": null,
+          "waehrend": "anrichten/s02",
+          "hinweis": "Sie sollen nur ihre Kälte verlieren, etwa 5 Minuten."
+        },
+        {
           "id": "s04",
           "text": "Das Küchengarn von der Rolle entfernen und je Portion **3 Scheiben** von **5 mm** abschneiden.",
           "timer": null,
@@ -614,20 +630,13 @@
         },
         {
           "id": "s06",
-          "text": "Die Eier längs halbieren.",
+          "text": "Die Eier längs halbieren, Frühlingszwiebeln in feine Ringe schneiden, Nori halbieren.",
           "timer": null,
           "waehrend": "anrichten/s02"
         },
         {
-          "id": "s07",
-          "text": "Die Ramen-Nudeln nach Packungsangabe garen, meist **1,5–2 Minuten**.",
-          "timer": 1.5,
-          "frei": false,
-          "waehrend": null
-        },
-        {
           "id": "s08",
-          "text": "Die Schalen ausgießen.",
+          "text": "Die vorgewärmten Schalen ausgießen.",
           "timer": null,
           "waehrend": null
         },
@@ -638,14 +647,21 @@
           "waehrend": null
         },
         {
-          "id": "s10",
-          "text": "Die Nudeln im Sieb kräftig abschütteln.",
+          "id": "s11",
+          "text": "Je **350 ml** kochend heiße Brühe aufgießen und umrühren.",
           "timer": null,
           "waehrend": null
         },
         {
-          "id": "s11",
-          "text": "Je **350 ml** kochend heiße Brühe aufgießen und umrühren.",
+          "id": "s07",
+          "text": "Die Ramen-Nudeln im kochenden Wasser nach Packungsangabe garen, meist **1,5–2 Minuten**.",
+          "timer": 1.5,
+          "frei": false,
+          "waehrend": null
+        },
+        {
+          "id": "s10",
+          "text": "Die Nudeln in ein Sieb abgießen und kräftig abschütteln.",
           "timer": null,
           "waehrend": null
         },
@@ -666,7 +682,8 @@
           "id": "s14",
           "text": "Je Schale Frühlingszwiebeln in Ringen und ein halbes Blatt Nori auflegen, sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Herd ausschalten."
         }
       ]
     }
