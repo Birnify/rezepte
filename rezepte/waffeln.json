@@ -4,7 +4,9 @@
   "kurztitel": "Waffeln",
   "untertitel": "aus Rührteig mit Vanillinzucker und Rum, heiß serviert",
   "kategorie": "Dessert",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 30,
@@ -99,13 +101,19 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Vollei mit **50 g** Zucker und Margarine mit dem Handrührgerät glatt und schaumig rühren.",
+          "text": "Vollei mit **50 g** Zucker und **50 g** Margarine mit dem Handrührgerät glatt und schaumig rühren.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
           "text": "Vanillinzucker und Rum hinzufügen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s05",
+          "text": "Das Waffeleisen aufheizen.",
           "timer": null,
           "waehrend": null
         },
@@ -123,17 +131,13 @@
           "waehrend": null
         },
         {
-          "id": "s05",
-          "text": "Das Waffeleisen aufheizen und bei Bedarf fetten.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s06",
-          "text": "Den Teig portionsweise zu Waffeln backen und heiß servieren.",
-          "timer": null,
+          "text": "Waffeleisen bei Bedarf mit Fett einstreichen und den Teig portionsweise je **3–5 Minuten** backen.",
+          "timer": 3,
           "waehrend": null,
-          "fertig": "die Waffeln goldbraun sind"
+          "fertig": "die Waffeln goldbraun sind",
+          "frei": false,
+          "hinweis": "Auf ein Gitter legen, nicht stapeln, heiß servieren. Danach das Eisen ausschalten."
         }
       ]
     }
