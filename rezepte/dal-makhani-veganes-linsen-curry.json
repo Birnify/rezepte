@@ -4,10 +4,12 @@
   "kurztitel": "Dal Makhani",
   "untertitel": "veganes Linsen-Curry mit Belugalinsen und Süßkartoffel",
   "kategorie": "Hauptspeise",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 65,
+    "arbeit": 30,
     "gesamt": 65,
     "amTag": 65
   },
@@ -17,7 +19,11 @@
     "Statt Reis passt auch Naan; das Curry eignet sich auch als Füllung für Tortillas.",
     "Rest Kokosmilch (Dose 400 ml) und passierte Tomaten anderweitig verwenden oder gleich die dreifache Menge kochen."
   ],
-  "geraete": [],
+  "geraete": [
+    "große Pfanne mit Deckel",
+    "Topf mit Deckel",
+    "feines Sieb"
+  ],
   "bewertung": null,
   "gekocht": [],
   "status": "aktiv",
@@ -36,7 +42,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 65,
+      "arbeit": 30,
       "zutaten": [
         {
           "menge": 1,
@@ -71,7 +77,7 @@
           "menge": 1.5,
           "einheit": "TL",
           "name": "Currypaste",
-          "vorbereitung": "oder Currypulver"
+          "vorbereitung": "indisch, oder Currypulver"
         },
         {
           "menge": 100,
@@ -141,8 +147,8 @@
           "name": "Sesam, hell"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 120,
+          "einheit": "g",
           "name": "Reis",
           "vorbereitung": "als Beilage"
         }
@@ -150,9 +156,10 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Zwiebel, Knoblauch, Ingwer, Karotte und Süßkartoffel schneiden.",
+          "text": "Gemüse schälen, Zwiebel, Knoblauch, Ingwer und Karotte klein schneiden, Süßkartoffel **1,5 cm** groß würfeln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Süßkartoffel getrennt halten. Belugalinsen im Sieb abspülen."
         },
         {
           "id": "s02",
@@ -169,7 +176,7 @@
         },
         {
           "id": "s04",
-          "text": "Currypaste und Linsen **1 Minute** mit anschwitzen.",
+          "text": "Currypaste und **100 g** Belugalinsen **1 Minute** mit anschwitzen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
@@ -188,38 +195,43 @@
         },
         {
           "id": "s07",
-          "text": "Zugedeckt **20–25 Minuten** auf **Stufe 3** köcheln, ab und zu rühren, restliche Brühe nach und nach zugeben.",
+          "text": "Zugedeckt **20–25 Minuten** auf **Stufe 3** köcheln, ab und zu rühren, restliche **105 ml** Gemüsebrühe nach und nach zugeben.",
           "timer": 20,
-          "frei": false,
-          "waehrend": null
-        },
-        {
-          "id": "s08",
-          "text": "Den Reis nach Packungsangabe garen.",
-          "timer": null,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "dabei": "ab und zu rühren, Brühe zugeben",
+          "fertig": "die Linsen fast weich sind"
         },
         {
           "id": "s09",
-          "text": "Süßkartoffel zugeben und ca. **15 Minuten** weiterkochen.",
+          "text": "Süßkartoffel zugeben und zugedeckt ca. **15 Minuten** auf **Stufe 3** weiterkochen, ab und zu rühren.",
           "timer": 15,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
           "hinweis": "Zu dick? Etwas Wasser zugeben.",
-          "fertig": "die Linsen und Süßkartoffeln weich sind und das Curry dick und cremig ist"
+          "fertig": "die Linsen und Süßkartoffeln weich sind und das Curry dick und cremig ist",
+          "dabei": "ab und zu rühren"
+        },
+        {
+          "id": "s08",
+          "text": "**120 g** Reis nach Packungsangabe garen.",
+          "timer": null,
+          "waehrend": "dal/s09",
+          "hinweis": "Danach zugedeckt stehen lassen, Herd aus."
         },
         {
           "id": "s10",
-          "text": "Mit Salz, Pfeffer und Zitronen- oder Limettensaft abschmecken.",
+          "text": "Mit Salz, Pfeffer und **2 TL** Zitronensaft abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s11",
-          "text": "Spinat unterheben und **1 Minute** zusammenfallen lassen.",
+          "text": "**20 g** Babyspinat unterheben und **1 Minute** zusammenfallen lassen.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach Herd aus."
         },
         {
           "id": "s12",
