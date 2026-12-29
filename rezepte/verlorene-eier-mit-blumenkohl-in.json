@@ -68,23 +68,24 @@
           "id": "s01",
           "text": "Die Gemüsebrühe auf **Stufe 9** aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Brühe sprudelnd kocht"
         },
         {
           "id": "s02",
-          "text": "Blumenkohlröschen darin **5–7 Minuten** auf **Stufe 5** bissfest kochen, nach Belieben mit **1 Prise** Salz.",
-          "timer": 5,
+          "text": "Blumenkohlröschen darin zugedeckt **4–5 Minuten** auf **Stufe 5** bissfest kochen, nach Belieben mit **1 Prise** Salz.",
+          "timer": 4,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Nicht zu lange, er gart noch nach",
+          "hinweis": "Nicht zu lange, er gart noch nach.",
           "fertig": "ein Messer mit leichtem Widerstand in den Stiel gleitet"
         },
         {
           "id": "s03",
-          "text": "Abgießen und das Kochwasser auffangen.",
+          "text": "Den Blumenkohl abgießen und das Kochwasser auffangen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "**{300} ml** Kochwasser werden für die Sauce gebraucht"
+          "hinweis": "**{300} ml** Kochwasser werden für die Sauce gebraucht."
         }
       ]
     },
@@ -171,7 +172,8 @@
           "id": "s01",
           "text": "Butter in einer tiefen, weiten Pfanne auf **Stufe 5** erhitzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Butter geschmolzen ist und schäumt"
         },
         {
           "id": "s02",
@@ -179,7 +181,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Das Mehl soll hell bleiben"
+          "hinweis": "Das Mehl soll hell bleiben."
         },
         {
           "id": "s03",
@@ -189,7 +191,7 @@
         },
         {
           "id": "s04",
-          "text": "Die Milch zufügen.",
+          "text": "Die Milch unter Rühren zugießen.",
           "timer": null,
           "waehrend": null
         },
@@ -199,12 +201,12 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "weiterrühren, damit nichts ansetzt",
+          "hinweis": "Weiterrühren, damit nichts ansetzt.",
           "fertig": "sie sämig ist und nicht mehr nach Mehl schmeckt"
         },
         {
           "id": "s06",
-          "text": "Bei Bedarf etwas Brühe oder Milch zufügen.",
+          "text": "Ist die Sauce zu dick, einen Schuss vom restlichen Kochwasser einrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -216,24 +218,31 @@
         },
         {
           "id": "s08",
-          "text": "Blumenkohl hineingeben und dabei Platz für die Eier lassen.",
+          "text": "Den Blumenkohl in die Sauce geben und dabei {4} Mulden freilassen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s09",
-          "text": "Eier aufschlagen und einzeln mit einer Kelle in die Sauce setzen.",
+          "text": "Die Eier einzeln in eine Tasse aufschlagen und in die Mulden gleiten lassen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s10",
-          "text": "Deckel auflegen, je nach Eigröße **10–15 Minuten** auf **Stufe 2** ziehen lassen.",
-          "timer": 10,
+          "text": "Deckel auflegen und die Eier je nach Größe **8–12 Minuten** auf **Stufe 2** ziehen lassen.",
+          "timer": 8,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Ab 10 Minuten prüfen, sonst wird das Eigelb fest",
+          "hinweis": "Ab 8 Minuten prüfen, sonst wird das Eigelb fest.",
           "fertig": "das Eiweiß fest gestockt und das Eigelb noch weich ist"
+        },
+        {
+          "id": "s11",
+          "text": "Eier, Blumenkohl und Sauce mit der Kelle auf tiefe Teller heben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Herd ausschalten."
         }
       ]
     }
