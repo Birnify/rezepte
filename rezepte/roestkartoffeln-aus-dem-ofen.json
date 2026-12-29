@@ -4,7 +4,9 @@
   "kurztitel": "Röstkartoffeln",
   "untertitel": "Knusprige Würfel vom Blech mit Rosmarin und Kräutern der Provence",
   "kategorie": "Beilage",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 15,
@@ -95,21 +97,23 @@
         },
         {
           "id": "s03",
-          "text": "Kartoffeln schälen und in kleine Würfel schneiden.",
+          "text": "Kartoffeln schälen, in **2 cm** große Würfel schneiden und trocken tupfen.",
           "timer": null,
           "waehrend": "roestkartoffeln/s01"
         },
         {
           "id": "s04",
-          "text": "Mit Gemüsebrühepulver, Rosmarin, Kräutern der Provence, Öl, Salz und Pfeffer vermengen.",
+          "text": "In einer großen Schüssel mit Gemüsebrühepulver, Rosmarin, Kräutern der Provence, Öl und Pfeffer mischen.",
           "timer": null,
-          "waehrend": "roestkartoffeln/s01"
+          "waehrend": "roestkartoffeln/s01",
+          "hinweis": "Noch nicht salzen, das Brühepulver ist salzig."
         },
         {
           "id": "s05",
-          "text": "Auf dem Blech verteilen.",
+          "text": "In einer Lage auf dem Blech verteilen.",
           "timer": null,
-          "waehrend": "roestkartoffeln/s01"
+          "waehrend": "roestkartoffeln/s01",
+          "hinweis": "Nicht übereinander, sonst dämpfen sie. Große Menge: auf mehrere Bleche."
         },
         {
           "id": "s06",
@@ -118,7 +122,15 @@
           "frei": true,
           "waehrend": null,
           "fertig": "die Kartoffeln außen knusprig und innen weich sind",
-          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" },
+          "dabei": "nach 15 Min. wenden",
+          "hinweis": "Danach den Ofen ausschalten."
+        },
+        {
+          "id": "s07",
+          "text": "Probieren, bei Bedarf mit Salz abschmecken und sofort servieren.",
+          "timer": null,
+          "waehrend": null
         }
       ]
     }
