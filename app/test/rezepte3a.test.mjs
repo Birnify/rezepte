@@ -67,16 +67,16 @@ test('Gans: Krone vorbereiten liegt im Weichwerden des Schmalzes, der Grill in d
   assert.deepEqual(folge(GANS, ['anrichten']).namen, [ofen, ...rest].map((s) => `anrichten/${s.id}`));
 });
 
-test('Raviolo: Pilze, Püree und Jus liegen in dieser Reihenfolge in der Wartezeit des Wassers', () => {
+test('Raviolo: Teller, Püree, Jus und zuletzt die Pilze liegen in der Wartezeit des Wassers', () => {
   const wasser = schritt(RAVIOLO, 'raviolo', 'reichlich Wasser');
   assert.ok(wasser.timer === 15 && wasser.frei);
   const drin = teil(RAVIOLO, 'raviolo').schritte.filter((s) => s.waehrend === `raviolo/${wasser.id}`);
-  assert.deepEqual(drin.map((s) => /^(Kräuterseitlinge|Die Pilze wenden|\*\*25 g\*\* Butter|Püree|Jus|Vom Herd|Mit dem Balsamico)/.exec(s.text)?.[1]),
-    ['Kräuterseitlinge', 'Die Pilze wenden', '**25 g** Butter', 'Püree', 'Jus', 'Vom Herd', 'Mit dem Balsamico']);
+  assert.deepEqual(drin.map((s) => /^(Tiefe Teller|Püree|Speisestärke|Die Jus vom Herd|Mit dem Balsamico|Kräuterseitlinge|Die Pilze wenden|\*\*25 g\*\* Butter)/.exec(s.text)?.[1]),
+    ['Tiefe Teller', 'Püree', 'Speisestärke', 'Die Jus vom Herd', 'Mit dem Balsamico', 'Kräuterseitlinge', 'Die Pilze wenden', '**25 g** Butter']);
   const { namen } = folge(RAVIOLO);
   const ab = namen.indexOf(`raviolo/${wasser.id}`);
   // Die Butter schäumt, bevor die Ravioli ins Wasser gehen: Danach gart das Eigelb nach.
-  const erwartet = [...drin, ...['nur sieden', 'in einer breiten Pfanne', 'Steinpilzpulver', 'nacheinander einlegen', 'überglänzen']
+  const erwartet = [...drin, ...['nur sieden', 'in einer breiten Pfanne', 'Steinpilzpulver', 'als Spiegel', 'nacheinander einlegen', 'überglänzen']
     .map((text) => schritt(RAVIOLO, 'raviolo', text))];
   assert.deepEqual(namen.slice(ab + 1, ab + 1 + erwartet.length), erwartet.map((s) => `raviolo/${s.id}`));
 });

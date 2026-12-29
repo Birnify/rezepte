@@ -19,7 +19,6 @@
   "quelle": "Claude",
   "notizen": [
     "Großer Raviolo mit flüssigem Eigelb auf Selleriepüree, dazu eine vegetarische Pilzjus aus dem Schnellkochtopf.",
-    "Parmigiano Reggiano enthält Kälberlab und ist streng genommen nicht vegetarisch.",
     "Das Eigelb wird nicht durchgegart und ist deshalb nichts für Schwangere, kleine Kinder oder Immungeschwächte.",
     "Die Jus enthält verkochten Wein, ein Rest Alkohol bleibt.",
     "Bild: https://www.flickr.com/photos/63311602@N08/44437382001"
@@ -34,7 +33,9 @@
     "Nudelmaschine",
     "breite Pfanne",
     "größter Topf",
-    "Schaumlöffel"
+    "Schaumlöffel",
+    "Ausstecher (10–11 cm)",
+    "feines Sieb"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -141,10 +142,11 @@
         },
         {
           "id": "s02",
-          "text": "Mit **30 ml** Öl im Bräter auf **Stufe 8** in zwei Portionen **30 Minuten** kräftig dunkelbraun rösten.",
+          "text": "Das Gemüse mit **30 ml** Öl im Bräter auf **Stufe 8** in zwei Portionen **30 Minuten** kräftig dunkelbraun rösten.",
           "timer": 30,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Erste Portion herausnehmen, am Ende alles zurück in den Bräter."
         },
         {
           "id": "s03",
@@ -164,33 +166,33 @@
           "id": "s05",
           "text": "Alles in den Schnellkochtopf umfüllen.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "Topf höchstens zu zwei Dritteln füllen."
+          "waehrend": null
         },
         {
           "id": "s06",
           "text": "**20 g** getrocknete Steinpilze, Sojasauce, **2 Zweige** Thymian, Lorbeerblatt und **1,2 l** kaltes Wasser zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Topf höchstens zu zwei Dritteln füllen."
         },
         {
-          "id": "s07",
-          "text": "Den Topf höchstens bis zur **Zwei-Drittel-Markierung** füllen.",
+          "id": "s12",
+          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s08",
-          "text": "Auf **Ring 2** bringen und **35 Minuten** auf **Stufe 5** halten.",
+          "text": "**35 Minuten** auf **Ring 2** halten, dafür auf **Stufe 5** zurückschalten.",
           "timer": 35,
           "frei": true,
           "dabei": "Ring 2 im Blick behalten",
           "waehrend": null,
-          "hinweis": "Sinkt der Ring, eine Stufe höher stellen."
+          "hinweis": "Steigt der Ring höher: Stufe senken. Sinkt er: Stufe erhöhen."
         },
         {
           "id": "s09",
-          "text": "Danach den Druck ca. **15 Minuten** natürlich abbauen lassen.",
+          "text": "Herd ausschalten, Druck ca. **15 Minuten** von selbst abbauen lassen.",
           "timer": 15,
           "frei": true,
           "waehrend": null,
@@ -204,10 +206,11 @@
         },
         {
           "id": "s11",
-          "text": "Auf **Stufe 7** in ca. **30 Minuten** auf ca. **{120} ml** einkochen. Erst danach salzen.",
+          "text": "Im Bräter offen auf **Stufe 7** in ca. **30 Minuten** auf ca. **{120} ml** einkochen, vom Herd nehmen und erst dann salzen.",
           "timer": 30,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Gegen Ende Stufe 5, sonst brennt sie an. Für später: binnen 2 Std. kalt stellen."
         }
       ],
       "arbeit": 85
@@ -262,11 +265,11 @@
         },
         {
           "id": "s02",
-          "text": "In Folie **60 Minuten** bei Zimmertemperatur ruhen lassen, über Nacht im Kühlschrank.",
+          "text": "In Folie **60 Minuten** bei Zimmertemperatur ruhen lassen.",
           "timer": 60,
           "frei": true,
           "waehrend": "jus/s08",
-          "hinweis": "Luftdicht einwickeln, sonst trocknet er an."
+          "hinweis": "Luftdicht einwickeln, sonst trocknet er an. Für morgen danach kalt stellen."
         }
       ],
       "arbeit": 15
@@ -331,19 +334,20 @@
         },
         {
           "id": "s02",
-          "text": "Mit Parmigiano Reggiano, Schnittlauch, dem Zitronenabrieb und wenig Muskat verrühren.",
+          "text": "Ricotta mit Parmigiano Reggiano, Schnittlauch, wenig Muskat, Abrieb und Saft der Bio-Zitrone verrühren.",
           "timer": null,
           "waehrend": "jus/s08"
         },
         {
           "id": "s03",
-          "text": "Erst probieren, dann höchstens **0,5 g** Salz zugeben, der Parmesan würzt schon kräftig.",
+          "text": "Erst probieren, dann höchstens **0,5 g** Salz zugeben.",
           "timer": null,
-          "waehrend": "jus/s08"
+          "waehrend": "jus/s08",
+          "hinweis": "Der Käse würzt schon kräftig."
         },
         {
           "id": "s04",
-          "text": "In den Spritzbeutel füllen.",
+          "text": "Die Füllung in den Spritzbeutel geben und kalt stellen.",
           "timer": null,
           "waehrend": "jus/s08"
         }
@@ -407,11 +411,12 @@
         },
         {
           "id": "s03",
-          "text": "In Sahne, Milch und **3 g** Salz **25 Minuten** auf **Stufe 3** weich garen.",
+          "text": "Sellerie in Sahne, Milch und **3 g** Salz auf **Stufe 5** aufkochen, dann **25 Minuten** auf **Stufe 3** weich garen.",
           "timer": 25,
           "frei": true,
           "waehrend": null,
-          "fertig": "sich der Sellerie ohne Widerstand zerdrücken lässt"
+          "fertig": "sich der Sellerie ohne Widerstand zerdrücken lässt",
+          "dabei": "ab und zu rühren"
         },
         {
           "id": "s04",
@@ -429,7 +434,8 @@
           "id": "s06",
           "text": "So viel Garflüssigkeit zugeben, dass das Püree cremig fließt.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Für morgen: abkühlen lassen, binnen 2 Std. kalt stellen."
         }
       ],
       "arbeit": 15
@@ -612,7 +618,8 @@
           "id": "s04",
           "text": "Je **1** sehr frisches Eigelb hineingleiten lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Eigelb bleibt flüssig: nicht für Schwangere, kleine Kinder, Immungeschwächte."
         },
         {
           "id": "s05",
@@ -633,6 +640,40 @@
           "frei": true,
           "waehrend": null,
           "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
+          "id": "s23",
+          "text": "Tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen.",
+          "timer": null,
+          "waehrend": "raviolo/s11",
+          "geraet": { "name": "ofen", "grad": 60, "art": "Ober-/Unterhitze" }
+        },
+        {
+          "id": "s10",
+          "text": "Püree auf **Stufe 2** erwärmen.",
+          "timer": null,
+          "waehrend": "raviolo/s11",
+          "hinweis": "Zugedeckt lassen, ab und zu rühren."
+        },
+        {
+          "id": "s07",
+          "text": "Speisestärke mit etwas kaltem Wasser anrühren, Jus auf **Stufe 5** aufkochen und damit leicht binden.",
+          "timer": null,
+          "waehrend": "raviolo/s11"
+        },
+        {
+          "id": "s08",
+          "text": "Die Jus vom Herd ziehen und **30 g** kalte Butter in Würfeln einschwenken.",
+          "timer": null,
+          "waehrend": "raviolo/s11",
+          "hinweis": "Nicht mehr kochen, sonst trennt sich die Butter."
+        },
+        {
+          "id": "s09",
+          "text": "Mit dem Balsamico tropfenweise abschmecken. Nicht mehr kochen.",
+          "timer": null,
+          "waehrend": "raviolo/s11",
+          "hinweis": "Zugedeckt stehen lassen, vor dem Gießen kurz auf Stufe 2 erwärmen."
         },
         {
           "id": "s19",
@@ -657,33 +698,6 @@
           "fertig": "sie innen weich sind"
         },
         {
-          "id": "s10",
-          "text": "Püree auf **Stufe 2** erwärmen.",
-          "timer": null,
-          "waehrend": "raviolo/s11",
-          "hinweis": "Zugedeckt lassen, ab und zu rühren."
-        },
-        {
-          "id": "s07",
-          "text": "Jus auf **Stufe 5** aufkochen und mit der Speisestärke, in etwas kaltem Wasser angerührt, leicht binden.",
-          "timer": null,
-          "waehrend": "raviolo/s11"
-        },
-        {
-          "id": "s08",
-          "text": "Vom Herd ziehen und **30 g** kalte Butter in Würfeln einschwenken.",
-          "timer": null,
-          "waehrend": "raviolo/s11",
-          "hinweis": "Nicht mehr kochen, sonst trennt sich die Butter."
-        },
-        {
-          "id": "s09",
-          "text": "Mit dem Balsamico tropfenweise abschmecken. Nicht mehr kochen.",
-          "timer": null,
-          "waehrend": "raviolo/s11",
-          "hinweis": "Zugedeckt am Herdrand warm halten."
-        },
-        {
           "id": "s21",
           "text": "Das Wasser auf **Stufe 3–4** stellen, es soll nur sieden.",
           "timer": null,
@@ -704,6 +718,13 @@
           "waehrend": null
         },
         {
+          "id": "s16",
+          "text": "Püree als Spiegel in die warmen Teller geben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Ofen ausschalten."
+        },
+        {
           "id": "s12",
           "text": "Ravioli mit dem Schaumlöffel nacheinander einlegen und **2 Minuten 45 Sekunden** garen. Der Kern bleibt flüssig.",
           "timer": 2.75,
@@ -712,13 +733,7 @@
         },
         {
           "id": "s15",
-          "text": "Die Ravioli abtropfen lassen, mit **{2} EL** Nudelwasser in die Pfanne geben und mit den **20 g** aufgeschäumter Butter überglänzen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s16",
-          "text": "Püree als Spiegel in die vorgewärmten tiefen Teller geben.",
+          "text": "Die Ravioli abtropfen lassen, mit **{2} EL** Nudelwasser in die Pfanne geben und in der Steinpilzbutter überglänzen.",
           "timer": null,
           "waehrend": null
         },
