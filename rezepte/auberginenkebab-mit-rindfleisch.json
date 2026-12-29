@@ -13,7 +13,9 @@
   },
   "bild": "bilder/auberginenkebab-mit-rindfleisch.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/3183991473924187/Auberginenkebab-mit-Rindfleisch.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
-  "notizen": [],
+  "notizen": [
+    "Dazu passen Reis oder Fladenbrot."
+  ],
   "geraete": [
     "Auflaufform"
   ],
@@ -55,14 +57,14 @@
           "menge": 35,
           "einheit": "ml",
           "name": "Wasser",
-          "vorbereitung": "kochend, bei Bedarf",
+          "vorbereitung": "kochend",
           "vorrat": true
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Rindfleisch in kleine Stücke schneiden.",
+          "text": "Rindfleisch in ca. {=2} cm große Stücke schneiden.",
           "timer": null,
           "waehrend": null
         },
@@ -71,16 +73,18 @@
           "text": "Rindfleisch in einem Topf in Olivenöl auf **Stufe 8** anbraten.",
           "timer": null,
           "waehrend": null,
-          "fertig": "das Fleisch rundum gebräunt ist"
+          "fertig": "das Fleisch rundum gebräunt ist",
+          "hinweis": "Inzwischen Wasser im Wasserkocher aufkochen."
         },
         {
           "id": "s03",
-          "text": "Zugedeckt **60–90 Minuten** auf **Stufe 3** köcheln.",
+          "text": "**35 ml** kochendes Wasser zugeben und zugedeckt **60–90 Minuten** auf **Stufe 3** köcheln.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Wird es trocken: ca. **35 ml** kochendes Wasser zugeben.",
-          "fertig": "das Fleisch weich ist und leicht zerfällt"
+          "hinweis": "Wird es trocken, noch einen Schluck kochendes Wasser zugeben.",
+          "fertig": "das Fleisch weich ist und leicht zerfällt",
+          "dabei": "alle 20 Min. rühren"
         }
       ]
     },
@@ -131,13 +135,13 @@
         },
         {
           "id": "s02",
-          "text": "In kleine Stücke schneiden.",
+          "text": "Die Aubergine in ca. {=2} cm große Stücke schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "**10 Minuten** in Salzwasser legen, damit die Bitterstoffe austreten.",
+          "text": "Die Aubergine in einer Schüssel **10 Minuten** in Salzwasser legen, damit die Bitterstoffe austreten.",
           "timer": 10,
           "frei": true,
           "waehrend": null,
@@ -154,7 +158,7 @@
         },
         {
           "id": "s05",
-          "text": "Aubergine aus dem Salzwasser in eine Auflaufform geben.",
+          "text": "Aubergine abgießen, gut trocken tupfen und in eine Auflaufform geben.",
           "timer": null,
           "waehrend": "auberginen/s04"
         },
@@ -162,7 +166,8 @@
           "id": "s06",
           "text": "Salzen und mit **1 EL** Öl beträufeln.",
           "timer": null,
-          "waehrend": "auberginen/s04"
+          "waehrend": "auberginen/s04",
+          "hinweis": "Nur sparsam salzen, die Stücke lagen schon in Salzwasser."
         },
         {
           "id": "s07",
@@ -254,9 +259,10 @@
         },
         {
           "id": "s03",
-          "text": "Zwiebel, gehackte Peperoni, Knoblauch in Olivenöl auf **Stufe 6** anbraten.",
+          "text": "Zwiebel, die gehackte Hälfte der Peperoni und Knoblauch in einer Pfanne in Olivenöl auf **Stufe 6** anbraten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Zwiebel weich und glasig ist"
         },
         {
           "id": "s04",
@@ -266,9 +272,10 @@
         },
         {
           "id": "s05",
-          "text": "Das weich gegarte Fleisch zugeben und kurz mitbraten.",
+          "text": "Das weiche Fleisch samt Bratensaft zugeben und kurz mitbraten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach beide Platten ausschalten. Für die Sauce neu Wasser aufkochen."
         }
       ]
     },
@@ -330,9 +337,10 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Tomatenmark und Paprikamark in Olivenöl auf **Stufe 5** anbraten.",
+          "text": "Tomatenmark und Paprikamark in einem kleinen Topf in Olivenöl auf **Stufe 5** anbraten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Mark duftet und dunkler wird"
         },
         {
           "id": "s02",
@@ -342,10 +350,13 @@
         },
         {
           "id": "s03",
-          "text": "Mit Salz und Pfeffer abschmecken und aufkochen.",
+          "text": "Mit Salz und Pfeffer abschmecken, aufkochen und den Herd ausschalten.",
           "timer": null,
           "waehrend": null
         }
+      ],
+      "braucht": [
+        "pfanne"
       ]
     },
     {
@@ -384,12 +395,12 @@
         {
           "id": "s06",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
-          "timer": 15,
-          "frei": true,
+          "timer": 10,
           "waehrend": null,
           "hinweis": "Läuft er noch von den Auberginen, gleich weiter.",
-          "fertig": "der Ofen die Temperatur erreicht hat",
-          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" },
+          "frei": true,
+          "fertig": "der Ofen die Temperatur erreicht hat"
         },
         {
           "id": "s01",
@@ -399,9 +410,10 @@
         },
         {
           "id": "s02",
-          "text": "Das Fleisch auf den Auberginen in der Auflaufform verteilen.",
+          "text": "Das Fleisch aus der Pfanne auf den Auberginen in der Auflaufform verteilen.",
           "timer": null,
-          "waehrend": "anrichten/s06"
+          "waehrend": "anrichten/s06",
+          "hinweis": "Vorsicht, die Form ist noch heiß."
         },
         {
           "id": "s03",
@@ -417,12 +429,13 @@
         },
         {
           "id": "s05",
-          "text": "Weitere **30 Minuten** bei **200 °C** Ober-/Unterhitze garen.",
+          "text": "Die Form für weitere **30 Minuten** bei **200 °C** Ober-/Unterhitze in den Ofen schieben.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
           "fertig": "die Sauce blubbert und die Tomatenscheiben weich sind",
-          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" },
+          "hinweis": "Danach den Ofen ausschalten."
         }
       ]
     }
