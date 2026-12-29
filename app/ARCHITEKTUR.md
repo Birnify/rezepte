@@ -332,11 +332,11 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - **Blatt „Auf Tage verteilen“** (`teile/verteilblatt.js`, Art `verteilen`; Inhalt `modell/verteilen.js`): legt die Gerichte ohne Termin von der Planseite aus in einem Zug auf verschiedene Tage.
   Der Stand ist flüchtig am Blatt (`ids`, `tage`, `aktiv`, `zeit`); `verteilBild` liefert Zeilen, Warnungen (je Gericht einzeln mit `terminProbe`) und Texte, `ordneZu` den Tipp auf einen Tag.
   `setzeTermine` ruft je Tag `setzeTermin` in **einem** `mitRuecknahme`: ein „Rückgängig“ für alles. Ein Tipp zeichnet nicht neu (`zeige` ändert nur Marken und Texte), so bleiben Rollstellen und Fokus.
-- **Gericht auf einen Tag ziehen** (`ui/ziehen.js`, `ziehbar(zeile, { aufnehmen, ablegen, ziele })`): Gerichtszeilen der Planseite (nicht die der Tageskarte) und des Blatts „Auf Tage verteilen“
+- **Gericht auf einen Tag ziehen** (`ui/ziehen.js`, `ziehbar(zeile, { aufnehmen, ablegen, ziele })`): Gerichtszeilen der Planseite, offene Teile der Tageskarte und die Zeilen des Blatts „Auf Tage verteilen“
   lassen sich 300 ms halten und auf einen Tag ziehen; Tippen, Rollen und Wischen bleiben. Das Modul kennt kein Modell: Kapsel und Tagesfeld (`.ziehkapsel`, `.ziehfeld`, am `body`,
   nur während des Ziehens; eigene Klassen, damit `rollstand.js` sie nicht für eine Tagesreihe hält) bekommt es von `aufnehmen()`, das Feld aus `ziehTage` (`modell/verteilen.js`).
   Ziele sind die Zellen des Felds und die sichtbaren der Wochenleiste oder Tagesreihe, ab 24 px Bewegung; der eigene Tag ist keines. Planseite: `zieheAufTag` setzt den Termin
-  zur bisherigen Uhrzeit und liefert Meldung (`ziehText`, mit der ersten Warnung aus `terminProbe`) und Rücknahme. Blatt: `legeAuf` ordnet genau das gezogene Gericht zu und nimmt nie einen Tag weg.
+  zur bisherigen Uhrzeit und liefert Meldung (`ziehText`, mit der ersten Warnung aus `terminProbe`) und Rücknahme. Teil: `ziehTeilTage` sperrt Tage, an denen er nicht geht (`tagesWahl`), `zieheTeilAufTag` legt nur ihn um. Blatt: `legeAuf` ordnet genau das gezogene Gericht zu und nimmt nie einen Tag weg.
   Solange etwas am Finger hängt, zeichnet die Bühne nicht (`haltZeichnenAn`, `lassZeichnen` in `kern/buehne.js`: Zeichnen und Takt werden einmal nachgeholt). Abbruch: daneben loslassen,
   Escape, zweiter Finger, `pointercancel`, verdeckte Seite, Seitenwechsel. Dem Loslassen folgt nie ein Klick. Der Wisch erfährt von der Bewegung nach dem Aufnehmen nichts (`stopPropagation` an der Zeile).
 - `terminProbe` zeigt im Termin-Blatt, was der Termin auslöst, ohne ihn zu setzen: nur Warnungen, die ohne ihn nicht oder deutlich kleiner da wären; sie legt die Tage mit derselben Funktion wie `setzeTermin` (`probeEintrag`).

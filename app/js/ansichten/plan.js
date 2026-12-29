@@ -2,13 +2,13 @@
 import { neuZeichnen } from '../kern/buehne.js';
 import { adresse } from '../adressen.js';
 import { esc, tagKurz, tagDatum, heute, tageAbHeute, gerichte, kurz, portionenText } from '../helfer.js';
-import { rezept, portionen } from '../modell/rezepte.js';
+import { rezept, baustein, portionen } from '../modell/rezepte.js';
 import { hakeTeilAb } from './teile/teilstand.js';
 import { planTeil } from './teile/planteil.js';
 import { arbeitText, fertigText, anfangFlaeche } from './teile/zeitangabe.js';
 import { posten, postenAmTag, nachGericht, tagOderHeute, tagArt, tagArtText, planGliederung, fortschritt, istUeberfaellig } from '../modell/tagesplan.js';
 import { tagesRechnung, esstage, servierZeit } from '../modell/tagesrechnung.js';
-import { foto, pfeil, tagKnopf, tagZeichen, warnFlaechen, LEERER_PLAN } from '../ui/bausteine.js';
+import { foto, punkt, pfeil, tagKnopf, tagZeichen, warnFlaechen, LEERER_PLAN } from '../ui/bausteine.js';
 import { breit } from '../ui/lage.js';
 import { zeilenSymbol } from '../ui/icons.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
@@ -16,7 +16,7 @@ import { wischbar } from '../ui/wischen.js';
 import { ziehbar } from '../ui/ziehen.js';
 import { mitRueckgaengig } from '../ui/hinweis.js';
 import { planEintrag } from '../modell/plan.js';
-import { ziehTage, zieheAufTag } from '../modell/verteilen.js';
+import { ziehTage, zieheAufTag, ziehTeilTage, zieheTeilAufTag } from '../modell/verteilen.js';
 import { bitteUmDauerspeicher } from '../dienste/dauerspeicher.js';
 import { ladeGeplanteFotos } from '../dienste/fotos.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
@@ -136,7 +136,7 @@ function kochAktion(tag, essen) {
 
 /**
  * Ein Gericht der Liste halten und auf einen Tag ziehen (Tagesfeld oder Wochenleiste): Es bekommt diesen Termin zu seiner Uhrzeit.
- * Der gewählte Tag der Seite bleibt. Zeilen in der Tageskarte lassen sich nicht ziehen.
+ * Der gewählte Tag der Seite bleibt.
  */
 function macheZiehbar(huelle) {
   const rid = huelle.dataset.wisch;
@@ -158,6 +158,25 @@ function macheZiehbar(huelle) {
   });
 }
 
+/** Ein offener Teil der Tageskarte: Er kommt auf einen anderen Tag, der Termin des Gerichts bleibt. Tage, an denen er nicht geht, sind gesperrt. */
+function macheTeilZiehbar(zeile) {
+  const [rid, bid] = zeile.dataset.teil.split('/');
+  ziehbar(zeile.querySelector('.zeile-ziel'), {
+    ziele: '.woche .tag',
+    aufnehmen: () => {
+      const feld = ziehTeilTage(rid, bid);
+      const b = feld && baustein(rezept(rid), bid);
+      return feld ? { foto: punkt(b), name: b.name, ...feld } : null;
+    },
+    ablegen: (tag) => {
+      const gelegt = zieheTeilAufTag(rid, bid, tag);
+      if (!gelegt) return;
+      mitRueckgaengig(gelegt.text, gelegt.rueckgaengig);
+      neuZeichnen();
+    }
+  });
+}
+
 function nachZeichnen() {
   stelleRollstandHer();
   haltLinksFrisch();
@@ -168,6 +187,7 @@ function nachZeichnen() {
     });
     macheZiehbar(huelle);
   });
+  document.querySelectorAll('.tageskarte .planteil:not(.erledigt)').forEach(macheTeilZiehbar);
   verteilZiehen();
 }
 

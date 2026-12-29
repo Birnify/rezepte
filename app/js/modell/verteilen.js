@@ -2,12 +2,13 @@
 // Der Stand des Blatts ist flüchtig: { ids (Reihenfolge wie im Plan), tage { rezept: datum }, aktiv (Rezept-ID), zeit }.
 import { tagDatum, tagKurz, kurz, portionenText, tageAbHeute, wochentag, alsDatum } from '../helfer.js';
 import { STANDARD_ZEIT } from './stand.js';
-import { rezept, portionen, passendeZahl } from './rezepte.js';
-import { planListe, setzeTermin, terminText, zahlFuerTermin } from './plan.js';
+import { rezept, baustein, erledigt, portionen, passendeZahl } from './rezepte.js';
+import { planListe, setzeTermin, setzeTag, tagVon, terminFuer, terminText, zahlFuerTermin } from './plan.js';
+import { wartet } from './lebenslauf.js';
 import { mitRuecknahme } from './ruecknahme.js';
 import { portionenSperre } from './portionen.js';
 import { zaehltMit } from './menue.js';
-import { terminProbe } from './tagesrechnung.js';
+import { terminProbe, tagesWahl } from './tagesrechnung.js';
 import { tagArtOhne } from './tagesplan.js';
 
 const uhr = (zeit) => zeit || STANDARD_ZEIT;
@@ -90,6 +91,36 @@ export function zieheAufTag(rid, datum, jetzt = Date.now()) {
   const [warnung = null] = terminProbe([rid], datum, zeit, jetzt).warnungen;
   const { rueckgaengig, ...ergebnis } = setzeTermin([rid], datum, zeit);
   return { text: ziehText(rezept(rid), datum, ergebnis, warnung), rueckgaengig };
+}
+
+/** Der Teil, wenn er sich auf einen anderen Tag legen lässt (wie am Tagesknopf der Gerichtseite): { r, b, t, frei (seine möglichen Tage) }; sonst null. */
+function verschiebbar(rid, bid, jetzt) {
+  const r = rezept(rid);
+  const b = r && baustein(r, bid);
+  const t = r && terminFuer(r);
+  if (!b || !t || erledigt(r, b) || wartet(r, b)) return null;
+  return { r, b, t, frei: tagesWahl(r, b, jetzt).tage.filter((x) => !x.zuSpaet).map((x) => x.iso) };
+}
+
+/**
+ * Das Tagesfeld für einen einzelnen Teil: { tage (wie `ziehTage`, dazu `gesperrt`, wo der Teil nicht gemacht werden kann), eigen, satz }.
+ * Null, wenn sich der Teil nicht verschieben lässt.
+ */
+export function ziehTeilTage(rid, bid, jetzt = Date.now()) {
+  const x = verschiebbar(rid, bid, jetzt);
+  if (!x) return null;
+  const eigen = tagVon(x.t, x.b);
+  const andere = x.frei.filter((iso) => iso !== eigen);
+  const satz = andere.length ? `Möglich bis ${tagDatum(x.frei.at(-1))} Daneben loslassen bricht ab` : 'Dieser Teil geht nur an diesem Tag';
+  return { tage: ziehTage([]).map((tag) => ({ ...tag, gesperrt: !x.frei.includes(tag.iso) })), eigen, satz };
+}
+
+/** Ein Teil im Plan wurde auf einen Tag gezogen: { text, rueckgaengig }; null, wenn er dort schon liegt oder dort nicht geht. */
+export function zieheTeilAufTag(rid, bid, datum, jetzt = Date.now()) {
+  const x = verschiebbar(rid, bid, jetzt);
+  if (!x || !x.frei.includes(datum) || tagVon(x.t, x.b) === datum) return null;
+  const { rueckgaengig } = mitRuecknahme(() => setzeTag(x.r, x.b, datum));
+  return { text: `${x.b.name}: ${tagDatum(datum)}`, rueckgaengig };
 }
 
 /** Die Gerichte, die an diesem Tag zur selben Uhrzeit schon gegessen werden: im Blatt zugeordnet oder im Plan. */

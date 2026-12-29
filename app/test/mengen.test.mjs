@@ -17,6 +17,9 @@ test('skaliere rundet küchentauglich', () => {
   assert.equal(h.skaliere(3, 1.1, 'g'), 3.5);
   assert.equal(h.skaliere(1, 1.33, 'kg'), 1.35000000000000009);
   assert.equal(h.skaliere(3, 0.4, 'Stück'), 1);
+  assert.equal(h.skaliere(0.5, 0.5, 'Bund'), 0.25);
+  assert.equal(h.skaliere(1, 0.5, 'Dose'), 0.5);
+  assert.equal(h.skaliere(0.5, 0.5, 'Zehe'), 0.5);
   assert.equal(h.skaliere(null, 2, 'g'), null);
 });
 

@@ -21,6 +21,6 @@ function unterzeile(r, b, { fertig, wartet, ueberfaelligSeit }) {
 }
 
 /** `stand`: { fertig, wartet, ueberfaelligSeit, aktion, key }; `knopf`: HTML unter dem Text (der Tag auf der Gerichtseite). */
-export const planTeil = (r, b, stand, knopf = '') => `<div class="zeile planteil${stand.fertig ? ' erledigt' : ''}">
-      <div class="planteil-mitte"><a class="zeile-ziel" href="${esc(adresse.baustein(r.id, b.id))}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>${unterzeile(r, b, stand)}</span></a>${knopf}</div>
+export const planTeil = (r, b, stand, knopf = '') => `<div class="zeile planteil${stand.fertig ? ' erledigt' : ''}" data-teil="${esc(`${r.id}/${b.id}`)}">
+      <div class="planteil-mitte"><a class="zeile-ziel" draggable="false" href="${esc(adresse.baustein(r.id, b.id))}">${punkt(b)}<span class="zeile-text"><b>${esc(b.name)}</b>${unterzeile(r, b, stand)}</span></a>${knopf}</div>
       ${teilHaken(r, b, stand)}</div>`;

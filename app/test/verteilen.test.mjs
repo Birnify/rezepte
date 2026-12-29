@@ -233,3 +233,31 @@ test('zieheAufTag: nennt die erste Warnung, die der Termin auslöst', () => {
     assert.equal(text, `Lang: Termin ${tagDatum(heute())} · ${warnung.text}`);
   } finally { r.daten.rezepte = alle; }
 });
+
+test('Ein Teil auf einen anderen Tag: nur er wandert, gesperrte Tage nehmen ihn nicht an, eine Rücknahme', () => {
+  const teil = (id, tage, braucht) => ({ id, name: id.toUpperCase(), arbeit: 10, zutaten: [], vorab: { tage, lagerung: null, hinweis: null }, ...(braucht && { braucht }), schritte: [{ id: 's01', text: 'Rühren.', waehrend: null }] });
+  const gericht = { id: 'g', titel: 'G', portionen: 2, bausteine: [teil('jus', 3), teil('teller', 0, ['jus'])] };
+  const alle = r.daten.rezepte;
+  r.daten.rezepte = [...alle, gericht];
+  try {
+    leer('g');
+    assert.equal(v.ziehTeilTage('g', 'jus'), null, 'ohne Termin gibt es keinen Tag');
+    plan.setzeTermin(['g'], am(4), '19:00');
+    const feld = v.ziehTeilTage('g', 'jus');
+    assert.equal(feld.eigen, am(1));
+    assert.deepEqual(feld.tage.filter((x) => !x.gesperrt).map((x) => x.iso), [1, 2, 3, 4].map(am));
+    assert.match(feld.satz, /^Möglich bis /);
+    assert.match(v.ziehTeilTage('g', 'teller').satz, /nur an diesem Tag/);
+    const davor = structuredClone(z);
+    for (const tag of [am(0), am(1), am(5)]) assert.equal(v.zieheTeilAufTag('g', 'jus', tag), null);
+    assert.deepEqual(z, davor);
+    const { text, rueckgaengig } = v.zieheTeilAufTag('g', 'jus', am(3));
+    assert.equal(text, `JUS: ${tagDatum(am(3))}`);
+    assert.equal(plan.tagVon(plan.terminFuer(gericht), gericht.bausteine[0]), am(3));
+    assert.deepEqual(terminVon('g'), [am(4), '19:00'], 'der Termin bleibt');
+    assert.equal(rueckgaengig(), true);
+    assert.deepEqual(z, davor);
+    z.erledigt = { g: { jus: true } };
+    assert.equal(v.ziehTeilTage('g', 'jus'), null, 'erledigt');
+  } finally { r.daten.rezepte = alle; }
+});

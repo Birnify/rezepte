@@ -72,6 +72,8 @@ export function skaliere(menge, faktor, einheit, basis = menge) {
   if (e === 'el') return raster(x >= 1 ? 0.5 : x >= 0.5 ? 0.25 : 1 / 12);
   if (e === 'tl') return raster(x >= 1 ? 0.5 : x >= 0.2 ? 0.25 : 0.125);
   if (!e || e === 'stück') return raster([menge, basis].every(Number.isInteger) ? 1 : 0.5);
+  // Packungen lassen sich vierteln: ein halber Bund für die halbe Portion ist ein Viertel.
+  if (['bund', 'dose', 'dosen', 'päckchen', 'packung', 'glas', 'becher'].includes(e)) return raster(x >= 1 ? 0.5 : 0.25);
   return raster(0.5);
 }
 

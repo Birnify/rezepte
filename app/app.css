@@ -312,8 +312,8 @@ body:has(.meldungskarte) .teil { scroll-margin-top: calc(80px + var(--oben)); }
 .wisch-zeile:focus-visible { outline-offset: -4px; }
 @media (prefers-reduced-motion: reduce) { .wisch-zeile { transition: none; } }
 /* Gericht halten und auf einen Tag ziehen (ui/ziehen.js): Kapsel über dem Finger, Tagesfeld unten; beides liegt am body und nur während des Ziehens */
-.verteilzeile { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-:is(.wisch-zeile, .verteilzeile) img { -webkit-user-drag: none; -webkit-touch-callout: none; pointer-events: none; }
+:is(.verteilzeile, .tageskarte .planteil) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:is(.wisch-zeile, .verteilzeile, .tageskarte .planteil) img { -webkit-user-drag: none; -webkit-touch-callout: none; pointer-events: none; }
 .zieht, .zieht * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .gezogen { opacity: .35; }
 .ziehkapsel { position: fixed; z-index: 8; left: 0; top: 0; max-width: min(300px, calc(100vw - 16px)); min-height: 56px; padding: 8px 20px 8px 8px; display: flex; align-items: center; gap: 12px; border-radius: var(--radius); background: #FFFFFF; box-shadow: 0 8px 28px rgba(0,0,0,.22); pointer-events: none; }
@@ -330,6 +330,7 @@ body:has(.meldungskarte) .teil { scroll-margin-top: calc(80px + var(--oben)); }
 .ziehtage { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .ziehtag { min-height: 68px; padding: 8px 0; border-radius: 16px; background: var(--flaeche); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; transition: transform .1s; }
 .ziehtag b { font-weight: 600; }
+.ziehtag.gesperrt { background: none; color: var(--neben); opacity: .45; }
 .ziehtag.eigen { box-shadow: inset 0 0 0 2px var(--schrift); }
 :is(.ziehtag, .tag).ziehziel { background: var(--schrift); color: #FFFFFF; transform: scale(1.08); }
 @media (max-width: 339px) { .ziehfeld { padding: 6px; } .ziehtage { gap: 2px; } }

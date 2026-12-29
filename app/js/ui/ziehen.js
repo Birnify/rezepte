@@ -34,9 +34,9 @@ function baue(klasse, html) {
   return el;
 }
 
-/** Zwei Wochen als 2 × 7 Zellen; der Tag, an dem das Gericht schon liegt, trägt einen Rahmen und ist kein Ziel. */
-const feldHtml = ({ tage, eigen }) => `<p>Daneben loslassen bricht ab</p><div class="ziehtage">${tage.map((t) =>
-  `<div class="ziehtag${t.iso === eigen ? ' eigen' : ''}" data-ziehtag="${esc(t.iso)}"><span class="klein">${esc(t.oben)}</span><b>${esc(t.zahl)}</b>${tagZeichen(t)}</div>`).join('')}</div>`;
+/** Zwei Wochen als 2 × 7 Zellen; der Tag, an dem das Gericht schon liegt, trägt einen Rahmen und ist kein Ziel. `gesperrt`: geht dort nicht. */
+const feldHtml = ({ tage, eigen, satz }) => `<p>${esc(satz || 'Daneben loslassen bricht ab')}</p><div class="ziehtage">${tage.map((t) =>
+  `<div class="ziehtag${t.iso === eigen ? ' eigen' : ''}${t.gesperrt ? ' gesperrt' : ''}" data-ziehtag="${esc(t.iso)}"><span class="klein">${esc(t.oben)}</span><b>${esc(t.zahl)}</b>${tagZeichen(t)}</div>`).join('')}</div>`;
 
 const kapselHtml = ({ foto, name }) => `${foto}<span><b>${esc(name)}</b><small></small></span>`;
 
@@ -57,7 +57,7 @@ function verfolge() {
   const unten = zug.weit ? document.elementFromPoint(x, y) : null;
   const zelle = unten?.closest('[data-ziehtag]') || (opts.ziele && unten?.closest(opts.ziele)) || null;
   const iso = zelle ? zelle.dataset.ziehtag ?? zelle.dataset.key : null;
-  const ziel = iso && iso !== zug.eigen ? iso : null;
+  const ziel = iso && iso !== zug.eigen && !zug.gesperrt.has(iso) ? iso : null;
   if (ziel !== zug.ziel) {
     zug.zelle?.classList.remove('ziehziel');
     zug.zelle = ziel ? zelle : null;
@@ -76,9 +76,9 @@ function verwirf() {
 
 function nimmAuf() {
   const { zeile, opts } = zug;
-  const bild = zeile.isConnected ? opts.aufnehmen() : null; // { foto, name, tage, eigen }
+  const bild = zeile.isConnected ? opts.aufnehmen() : null; // { foto, name, tage, eigen, satz }
   if (!bild) { verwirf(); return; }
-  Object.assign(zug, { aktiv: true, x0: zug.x, y0: zug.y, eigen: bild.eigen ?? null, weit: false, ziel: null, zelle: null });
+  Object.assign(zug, { aktiv: true, x0: zug.x, y0: zug.y, eigen: bild.eigen ?? null, gesperrt: new Set(bild.tage.filter((t) => t.gesperrt).map((t) => t.iso)), weit: false, ziel: null, zelle: null });
   haltZeichnenAn();
   // Erst jetzt: Vorher gehört die Berührung dem Tipp, dem Rollen und dem Wischen.
   try { zeile.setPointerCapture(zug.id); } catch { /* der Zeiger ist schon fort */ }
@@ -155,7 +155,8 @@ function richteEin() {
 
 /**
  * Macht eine Zeile ziehbar. `aufnehmen()` liefert beim Aufnehmen { foto (HTML, 40 px), name, tage: [{ iso, oben, zahl, essen, vorab }],
- * eigen (der Tag, an dem das Gericht schon liegt, oder null) } oder null, wenn es nichts zu ziehen gibt; `ablegen(iso)` läuft, wenn auf
+ * eigen (der Tag, an dem das Gericht schon liegt, oder null), satz (statt „Daneben loslassen bricht ab“) } oder null, wenn es nichts zu
+ * ziehen gibt; ein Tag mit `gesperrt` ist blass und kein Ziel, auch nicht in der Reihe der Seite; `ablegen(iso)` läuft, wenn auf
  * einem anderen Tag losgelassen wurde; `ziele`: Selektor für Tageszellen der Seite (`data-key` = Datum), die neben dem Tagesfeld gelten.
  */
 export function ziehbar(zeile, opts) {
