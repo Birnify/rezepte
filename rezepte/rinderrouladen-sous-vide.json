@@ -18,7 +18,7 @@
     "Zahnstocher",
     "Edelstahlpfanne",
     "Vakuumierer",
-    "Thermomix"
+    "Sous-vide-Gerät"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -43,7 +43,7 @@
         "Zahnstocher",
         "Edelstahlpfanne",
         "Vakuumierer",
-        "Thermomix"
+        "Sous-vide-Gerät"
       ],
       "zutaten": [
         {
@@ -111,11 +111,11 @@
       "schritte": [
         {
           "id": "s08",
-          "text": "Das Wasserbad im Thermomix auf **68 °C** erhitzen.",
+          "text": "Das Wasserbad mit dem Sous-vide-Gerät auf **68 °C** erhitzen.",
           "timer": 10,
           "waehrend": null,
           "frei": true,
-          "hinweis": "Messerabdeckung einsetzen. Die Beutel müssen später ganz unter Wasser liegen.",
+          "hinweis": "Die Beutel müssen später ganz unter Wasser liegen.",
           "fertig": "das Wasser 68 °C hat"
         },
         {

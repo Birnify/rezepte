@@ -17,12 +17,11 @@
   "quelle": "https://twokooksinthekitchen.com/sous-vide-beef-ribs-mouthwatering/",
   "notizen": [
     "Statt Ahornsirup geht brauner Zucker. Wer es weniger süß mag, nimmt weniger.",
-    "Passt nicht alles in den Mixtopf: weniger Rippen garen oder einen Sous-vide-Stab im großen Topf nehmen.",
     "Ohne Gasgrill: beidseitig glasiert auf Alufolie bei 260 °C Ober-/Unterhitze 6–10 Minuten bräunen.",
     "Oder unter dem Backofengrill: Fleischseite oben, 15 cm Abstand, 2–3 Minuten, dann die restliche Glasur darauf."
   ],
   "geraete": [
-    "Thermomix",
+    "Sous-vide-Gerät",
     "Vakuumierer",
     "feines Sieb",
     "Gasgrill",
@@ -48,7 +47,7 @@
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
-        "Thermomix",
+        "Sous-vide-Gerät",
         "Vakuumierer"
       ],
       "zutaten": [
@@ -68,11 +67,11 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Das Wasserbad im Thermomix auf **68 °C** erhitzen.",
+          "text": "Das Wasserbad mit dem Sous-vide-Gerät auf **68 °C** erhitzen.",
           "timer": 10,
           "waehrend": null,
           "frei": true,
-          "hinweis": "Nur so viel Wasser, dass der Topf mit den Beuteln nicht überläuft.",
+          "hinweis": "Nur so viel Wasser, dass es mit den Beuteln nicht überläuft.",
           "fertig": "das Wasser 68 °C hat"
         },
         {
@@ -112,7 +111,7 @@
           "timer": 1080,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Höchstens 36 Stunden. Wasserstand prüfen, den Thermomix bei Bedarf neu starten.",
+          "hinweis": "Höchstens 36 Stunden. Ab und zu den Wasserstand prüfen.",
           "fertig": "sich das Fleisch durch den Beutel weich eindrücken lässt"
         }
       ]
@@ -137,7 +136,7 @@
       "zukaufen": null,
       "geraete": [
         "feines Sieb",
-        "Thermomix"
+        "Sous-vide-Gerät"
       ],
       "zutaten": [
         {
@@ -181,7 +180,7 @@
           "text": "**120 ml** Fleischsaft durch ein feines Sieb in einen kleinen Topf gießen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Rippen im offenen Beutel, Öffnung oben, zurück ins Bad. Thermomix bleibt auf 68 °C."
+          "hinweis": "Rippen im offenen Beutel, Öffnung oben, zurück ins Bad. Es bleibt auf 68 °C."
         },
         {
           "id": "s03",
@@ -248,7 +247,7 @@
       "geraete": [
         "Gasgrill",
         "Grillpinsel",
-        "Thermomix"
+        "Sous-vide-Gerät"
       ],
       "zutaten": [
         {
@@ -273,7 +272,7 @@
           "text": "Die Rippen aus den Beuteln nehmen, beidseitig mit Glasur bestreichen und leicht mit Öl beträufeln.",
           "timer": null,
           "waehrend": "grillen/s01",
-          "hinweis": "Thermomix ausschalten. Etwas Glasur zum Wenden aufheben."
+          "hinweis": "Sous-vide-Gerät ausschalten. Etwas Glasur zum Wenden aufheben."
         },
         {
           "id": "s05",
