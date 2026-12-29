@@ -635,7 +635,8 @@ test('Jeder Vorheiz-Satz lässt sich anpassen: ersetzt oder mit Hinweis, nie lä
   let n = 0;
   for (const s of alle.flatMap((r) => r.bausteine).flatMap((b) => b.schritte).filter(istVorheizen)) for (const art of ['kuehlt', 'laeuft']) {
     const neu = angepasst(s, art);
-    n++;
+    // Karten zum Tellerwärmen behalten ihren Satz und bekommen den Hinweis; für die Quote zählen nur echte Vorheiz-Karten.
+    if (!/Teller/.test(s.text)) n++;
     if (neu.text !== s.text) ersetzt++; else assert.ok(neu.lage.length <= 90);
     assert.ok(neu.text.replaceAll('**', '').length <= 160 && !/undefined|null/.test(neu.text), neu.text);
     if (/hineinstellen|mindestens/.test(s.text)) assert.equal(neu.text, s.text);
