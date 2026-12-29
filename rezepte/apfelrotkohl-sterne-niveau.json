@@ -16,20 +16,11 @@
   "bild": "bilder/apfelrotkohl-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Menge: 500 g geputzter Kohl ergeben zwei großzügige Beilagenportionen (ca. 600 g fertig).",
-    "Der Kohl wird durch das Marinieren mürbe, behält die Farbe und schmeckt bis in den Kern. Ohne Essig wird er beim Garen blaugrau.",
-    "Größere Menge lohnt: alles verdoppeln oder verdreifachen, Schmorzeit bleibt, das offene Einkochen dauert länger.",
-    "Salz: 6 g auf 500 g Kohl sind 1,2 %. Erst nach dem Einkochen nachsalzen, die Reduktion konzentriert.",
-    "Fond: selbstgemachter heller Hühnerfond (Schnellkochtopf), vegetarisch Gemüsefond oder Apfelsaft; Schmalz dann durch 25 g Butter.",
-    "Schnellkochtopf (ab doppelter Menge): im Bräter anschwitzen, mit Marinade, Fond, Gewürzen umfüllen; mind. 300 ml Flüssigkeit.",
-    "Bei einfacher Menge 30 ml Wasser ergänzen. Stufe 9 bis Ring 2 ankochen, 10 Min. auf Stufe 5 halten, natürlich abdampfen.",
-    "Danach offen im Bräter 15–20 Min. auf Stufe 6 einkochen und fertigstellen. Der Kohl wird weicher als beim langsamen Schmoren.",
-    "Schmeckt am 2. und 3. Tag am besten: bis zum Einkochen fertigstellen, kühlen, auf Stufe 4 mit Gelee, Butter, Essig vollenden.",
-    "Hält 5 Tage im Kühlschrank und 6 Monate eingefroren.",
-    "Varianten: 1 EL Preiselbeeren statt Gelee; 1 Streifen Orangenschale ins Säckchen; 1 EL fein gewürfelten rohen Apfel unterheben.",
-    "Anrichten: mit der Fleischgabel als kleines Nest neben das Fleisch drehen, so läuft kein violetter Saft in die Sauce.",
-    "Passt zu Gans, Ente, Rinderroulade, Sauerbraten, Reh und Ochsenbäckchen, dazu Kartoffelklöße oder Semmelknödel.",
-    "Bild: https://commons.wikimedia.org/wiki/File:02021_0921_(3)_Grilled_pork_neck_fillet_steak_witt_red_cabbage.jpg (CC BY-SA 4.0, Wikimedia Commons)"
+    "Ergibt ca. 600 g. Das Marinieren macht den Kohl mürbe; ohne Essig wird er beim Garen blaugrau.",
+    "Vegetarisch: Gemüsefond oder Apfelsaft statt Hühnerfond, 25 g Butter statt Gänseschmalz.",
+    "Am 2. und 3. Tag am besten: auf Stufe 4 erwärmen und abschmecken. Hält 5 Tage gekühlt, 6 Monate eingefroren.",
+    "Schnellkochtopf (ab doppelter Menge): mind. 300 ml Flüssigkeit, Stufe 9 bis Ring 2, 10 Min. auf Stufe 5, abdampfen, offen einkochen.",
+    "Varianten: 1 EL Preiselbeeren statt Gelee, 1 Streifen Orangenschale ins Säckchen. Passt zu Gans, Ente und Rouladen."
   ],
   "geraete": [
     "große Schüssel",
@@ -117,7 +108,7 @@
         },
         {
           "id": "s03",
-          "text": "Kohl mit **6 g** Salz und **15 g** Zucker bestreuen.",
+          "text": "Kohl in einer großen Schüssel mit **6 g** Salz und **15 g** Zucker bestreuen.",
           "timer": null,
           "waehrend": null
         },
@@ -252,13 +243,19 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Lorbeer, Nelken, Wacholder und Zimtstange in ein Stück Passiertuch binden.",
+          "text": "Lorbeer, Nelken, angedrückte Wacholderbeeren und Zimtstange in ein Stück Passiertuch binden.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Den Kohl in ein Sieb geben und die Marinade auffangen.",
+          "text": "Kohl in ein Sieb über einer Schüssel geben und die Marinade auffangen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s12",
+          "text": "Zwiebeln in feine Streifen schneiden.",
           "timer": null,
           "waehrend": null
         },
@@ -270,7 +267,7 @@
         },
         {
           "id": "s04",
-          "text": "Zwiebel **5 Minuten** auf **Stufe 5** glasig schwitzen, ohne Farbe.",
+          "text": "Zwiebeln **5 Minuten** auf **Stufe 5** glasig schwitzen, ohne Farbe.",
           "timer": 5,
           "frei": false,
           "waehrend": null
@@ -300,15 +297,16 @@
         },
         {
           "id": "s08",
-          "text": "Probieren, Deckel abnehmen und **10 Minuten** (bis 15) auf **Stufe 5** einkochen.",
+          "text": "Deckel abnehmen und **10–15 Minuten** auf **Stufe 5** unter Rühren einkochen.",
           "timer": 10,
           "frei": false,
           "waehrend": null,
-          "fertig": "der Saft sirupartig ist und kaum noch am Boden steht"
+          "fertig": "der Saft sirupartig ist und kaum noch am Boden steht",
+          "hinweis": "Kohl noch zu fest? Erst zugedeckt auf Stufe 3 weitergaren, dann einkochen."
         },
         {
           "id": "s09",
-          "text": "Gewürzsäckchen entfernen. Gelee einrühren und schmelzen lassen.",
+          "text": "Gewürzsäckchen entfernen. **30 g** Johannisbeergelee einrühren und schmelzen lassen.",
           "timer": null,
           "waehrend": null
         },
@@ -320,7 +318,7 @@
         },
         {
           "id": "s11",
-          "text": "Mit **1 TL** Essig, Salz und Pfeffer deutlich süß-sauer abschmecken.",
+          "text": "Herd aus. Mit **1 TL** Essig, Salz und Pfeffer deutlich süß-sauer abschmecken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Fehlt Frische: tropfenweise Essig. Fehlt Rundung: **{1} TL** Gelee dazu"
