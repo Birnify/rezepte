@@ -17,15 +17,11 @@
   "bild": "bilder/schokoladenfondant-mit-fluessigem-kern-sterne.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Warmer Schokoladenkuchen mit dünner gebackener Hülle und fließendem Kern. Der Kern ist keine Füllung, sondern nicht durchgebackener Teig; deshalb entscheidet die Backzeit auf die Minute. Vorbereitung bis 2 Tage im Kühlschrank oder 4 Wochen gefroren.",
-    "Probe backen: Jeder Ofen und jede Form backt anders. Beim ersten Mal die doppelte Menge ansetzen und einen Fondant vorab zur Probe backen, die Zeit notieren und danach nur in Schritten von 1 Minute ändern.",
-    "Gefroren backen ist die sicherste Methode: Der Rand bäckt fest, während der Kern noch kalt ist, und das Zeitfenster wird größer.",
-    "In Förmchen statt Ringen (Porzellan oder Metall, 150–180 ml): genauso buttern und ausstäuben, 1 Minute länger backen, 1 Minute ruhen lassen, mit einem Messer am Rand lösen, Teller auflegen und stürzen.",
-    "Fehlerbild läuft beim Abheben des Rings auseinander: zu kurz gebacken oder nicht geruht. Fehlerbild kein flüssiger Kern: 1–2 Minuten zu lang; schmeckt dann wie ein saftiger Schokoladenkuchen.",
-    "Fehlerbild klebt am Ring: Butter zu dünn oder Kakao lückenhaft. Die Ringe nach dem Buttern 5 Minuten kalt stellen und ein zweites Mal buttern, dann ausstäuben.",
-    "Mit Kakao statt Mehl ausstäuben, damit keine weißen Ränder entstehen.",
-    "Variante mit sicherem Kern: 2 Kugeln Ganache (je 15 g, aus 18 g Kuvertüre und 12 g Sahne, gefroren) in die Mitte der Masse drücken. Dann darf der Fondant 1 Minute länger backen.",
-    "Anrichten: Fondant leicht aus der Tellermitte versetzt, daneben eine Nocke Vanilleeis oder leicht geschlagene, ungesüßte Sahne und einige Himbeeren. 1 Prise Fleur de Sel auf den Fondant.",
+    "Der Kern ist nicht durchgebackener Teig, jede Minute zählt. Beim ersten Mal einen Fondant mehr zur Probe backen.",
+    "Gefroren backen ist am sichersten. In Förmchen (150–180 ml): 1 Min. länger, 1 Min. ruhen, Rand lösen, stürzen.",
+    "Läuft er aus: zu kurz oder nicht geruht. Kein Kern: 1–2 Min. zu lang. Klebt er: Ringe kalt stellen, zweimal buttern.",
+    "Sicherer Kern: je Fondant eine gefrorene Ganache-Kugel (9 g Kuvertüre, 6 g Sahne) hineindrücken, 1 Min. länger backen.",
+    "Dazu: Vanilleeis oder ungesüßte Sahne, Himbeeren und eine Prise Fleur de Sel.",
     "Bild: https://commons.wikimedia.org/wiki/File:Chocolate_Fondant.jpg (CC BY-SA 2.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -33,7 +29,8 @@
     "Backpapier",
     "Handrührgerät",
     "Metallschüssel",
-    "Palette"
+    "Palette",
+    "Küchenthermometer"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -60,7 +57,8 @@
         "Dessertringe (7–7,5 cm), je Portion einer",
         "Backpapier",
         "Handrührgerät",
-        "Metallschüssel"
+        "Metallschüssel",
+        "Küchenthermometer"
       ],
       "zutaten": [
         {
@@ -125,41 +123,27 @@
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "**{2}** Ringe innen mit **10 g** Butter in senkrechten Strichen dick auspinseln.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Ringe 7–7,5 cm, mind. 4,5 cm hoch"
-        },
-        {
-          "id": "s02",
-          "text": "Mit Backkakao ausstäuben und drehen, bis die Wand lückenlos bedeckt ist.",
+          "id": "s12",
+          "text": "**60 g** Kuvertüre hacken und mit **60 g** Butter in eine Metallschüssel geben.",
           "timer": null,
           "waehrend": null
         },
         {
-          "id": "s03",
-          "text": "Den Überschuss ausklopfen.",
+          "id": "s13",
+          "text": "Wenig Wasser in einem Topf auf **Stufe 9** aufkochen, dann auf **Stufe 3** schalten.",
           "timer": null,
           "waehrend": null
-        },
-        {
-          "id": "s04",
-          "text": "Jeden Ring auf Backpapier (ca. **12 cm**) auf einen flachen Teller setzen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Teller muss in den Tiefkühler passen"
         },
         {
           "id": "s05",
-          "text": "Kuvertüre und **60 g** Butter auf **Stufe 3** schmelzen, glatt rühren, bei **45–50 °C** abnehmen.",
+          "text": "Kuvertüre und **60 g** Butter in der Schüssel darüber schmelzen, glatt rühren und bei **45–50 °C** abnehmen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Metallschüssel über dem leicht simmernden Wasser"
+          "hinweis": "Die Schüssel darf das Wasser nicht berühren. Danach Platte aus."
         },
         {
           "id": "s06",
-          "text": "Vollei, Eigelb, Zucker und Salz **3 Minuten** auf höchster Stufe aufschlagen.",
+          "text": "Vollei, Eigelb, Zucker und Salz **3 Minuten** mit dem Handrührgerät auf höchster Stufe aufschlagen.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
@@ -186,6 +170,32 @@
           "fertig": "die Masse dick wie Pudding ist"
         },
         {
+          "id": "s01",
+          "text": "**{2}** Ringe innen mit **10 g** Butter in senkrechten Strichen dick auspinseln.",
+          "timer": null,
+          "waehrend": "fondants/s09",
+          "hinweis": "Ringe 7–7,5 cm, mind. 4,5 cm hoch"
+        },
+        {
+          "id": "s02",
+          "text": "Mit Backkakao ausstäuben und drehen, bis die Wand lückenlos bedeckt ist.",
+          "timer": null,
+          "waehrend": "fondants/s09"
+        },
+        {
+          "id": "s03",
+          "text": "Den Überschuss ausklopfen.",
+          "timer": null,
+          "waehrend": "fondants/s09"
+        },
+        {
+          "id": "s04",
+          "text": "Jeden Ring auf Backpapier (ca. **12 cm**) auf einen flachen Teller setzen.",
+          "timer": null,
+          "waehrend": "fondants/s09",
+          "hinweis": "Teller muss in den Tiefkühler passen"
+        },
+        {
           "id": "s10",
           "text": "In die Ringe füllen (je ca. **115 g**, 2,5–3 cm hoch) und glatt streichen.",
           "timer": null,
@@ -197,7 +207,7 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "gefroren in Folie: 4 Wochen haltbar"
+          "hinweis": "Mit Folie abdecken. Der Timer gilt für den Kühlschrank. Gefroren 4 Wochen haltbar."
         }
       ]
     },
@@ -242,7 +252,7 @@
         },
         {
           "id": "s03",
-          "text": "Die Ringe mit dem Backpapier direkt auf das heiße Blech ziehen.",
+          "text": "Die Ringe aus der Kälte holen und samt Backpapier direkt auf das heiße Blech ziehen.",
           "timer": null,
           "waehrend": null,
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
@@ -253,7 +263,7 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Ofentür zu. Mitte gibt noch deutlich nach; glänzt sie feucht: 1 Minute länger",
+          "hinweis": "Gefroren: nach dem Timer 4 Min. länger. Mitte gibt nach; glänzt sie feucht: 1 Min. mehr.",
           "fertig": "die Oberfläche matt und feinrissig ist und sich der feste Rand (ca. 1 cm) vom Ring löst",
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
@@ -262,18 +272,19 @@
           "text": "Herausnehmen und genau **1 Minute** stehen lassen.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Ofen ausschalten."
         },
         {
           "id": "s06",
-          "text": "Mit einer Palette samt Ring auf den Teller heben und stürzen.",
+          "text": "Mit der Palette unter das Papier fahren, den Ring mit einem Tuch fassen und umgedreht auf den Teller setzen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Unterseite liegt dann oben"
+          "hinweis": "Der Ring ist heiß."
         },
         {
           "id": "s07",
-          "text": "Backpapier abziehen, Ring vorsichtig senkrecht abheben.",
+          "text": "Backpapier abziehen, Ring mit dem Tuch vorsichtig senkrecht abheben.",
           "timer": null,
           "waehrend": null
         },
