@@ -12,31 +12,25 @@
   "portionenBis": 2.2,
   "zeiten": {
     "arbeit": 35,
-    "gesamt": 135,
+    "gesamt": 75,
     "amTag": 135
   },
   "bild": "bilder/gemuesefond-aus-dem-schnellkochtopf-sterne.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 2,2 l",
-    "Klarer, goldener Gemüsefond mit Tiefe durch Champignons, Steinpilze und Tomate. Grundlage für Risotto, Gemüsesuppen, vegetarische Saucen, zum Pochieren und zum Glasieren von Gemüse.",
-    "Füllmenge im 6-l-Topf: ca. 1,3 kg Gemüse (ca. 1,3 l) plus 2,3 l Wasser ergeben etwa 3,6 l und bleiben unter der Zwei-Drittel-Grenze von 4 l.",
-    "Nicht salzen. Der Fond wird in Risotto und Saucen eingekocht, dabei würde sich das Salz vervielfachen. Gesalzen wird erst das fertige Gericht.",
-    "Gemüse wird hier ausnahmsweise direkt im Schnellkochtopf angeschwitzt, weil nichts bräunen und kein Bratensatz entstehen soll.",
-    "Nicht länger als 15–20 Minuten unter Druck garen. Danach verliert der Fond die Frische und wird dumpf.",
-    "Einkauf: nur frisches, festes Gemüse nehmen, keine Reste und keine Schalen. Kein Kohl, kein Brokkoli, keine Paprika und keine Kartoffeln, sie machen den Fond dominant oder trüb. Sellerie nicht über die angegebene Menge erhöhen.",
-    "Mehr Umami: 1 Stück Kombu (5 g) mit einweichen und mitgaren, oder 1 EL helle Sojasauce erst im fertigen Gericht.",
-    "Dunkle Variante für vegetarische Jus: Zwiebeln halbieren und die Schnittflächen ohne Fett in einer Edelstahlpfanne auf Stufe 7 fast schwarz rösten, das übrige Gemüse 25 Minuten bei 200 °C Umluft im Ofen bräunen, mit 20 g Tomatenmark im Bräter rösten und ablöschen, dann wie beschrieben garen.",
-    "Haltbarkeit: im Kühlschrank 3–4 Tage, im Tiefkühler 6 Monate. Vor dem Kühlen im Eiswasserbad rasch herunterkühlen.",
-    "Portionieren: in Gefrierbeuteln zu 250 ml oder 500 ml flach einfrieren. Gemüsefond geliert nicht, zum Vakuumieren deshalb erst im offenen Beutel anfrieren und dann verschweißen. Eingekochten Fond in Silikonformen mit je 60 ml zu Würfeln frieren.",
-    "Füllmenge: Fissler nennt für stark schäumendes Gargut nur die halbe Füllung. Deshalb vor dem Verschließen gründlich abschäumen und den Füllstand prüfen; liegt er über der Zwei-Drittel-Markierung, Wasser abnehmen.",
+    "Ergibt ca. 2,2 l, für Risotto, Suppen und vegetarische Saucen. Kein Kohl, keine Paprika, keine Kartoffeln.",
+    "Höchstens 20 Min. unter Druck, danach wird er dumpf. Mehr Umami: 5 g Kombu mitgaren.",
+    "Dunkle Variante: Gemüse 25 Min. bei 200 °C Umluft bräunen, mit 20 g Tomatenmark rösten, dann wie hier.",
+    "Nicht salzen. Für Saucen offen auf Stufe 6 auf gut die Hälfte einkochen, ca. 40 Min.",
+    "Kalten Fond in Beuteln zu 250 oder 500 ml flach einfrieren, eingekochten in 60-ml-Würfeln.",
     "Bild: https://commons.wikimedia.org/wiki/File:K%C3%A9sz%C3%BCl_a_h%C3%BAsleves.jpg (CC BY-SA 4.0)"
   ],
   "geraete": [
     "Schnellkochtopf (6 l)",
     "feines Sieb",
     "Passiertuch",
-    "Fetttrennkanne"
+    "Fetttrennkanne",
+    "zweiter großer Topf"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -189,7 +183,7 @@
         },
         {
           "id": "s06",
-          "text": "Zwiebeln, Karotten, Lauch, Sellerie, Fenchel, Champignons und Knoblauch zugeben.",
+          "text": "Zwiebeln, Karotten, Lauch, Knollensellerie, Fenchel, Champignons und Knoblauch zugeben.",
           "timer": null,
           "waehrend": null
         },
@@ -223,17 +217,15 @@
         },
         {
           "id": "s17",
-          "text": "Lorbeer, **8** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
+          "text": "**2** Lorbeerblätter, **8** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": null
+          "hinweis": "Bei starkem Schäumen nennt Fissler nur die halbe Füllung."
         },
         {
           "id": "s11",
-          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen (ca. **10 Minuten**).",
-          "timer": 10,
-          "frei": true,
-          "dabei": "bei Ring 2 zurückschalten",
+          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
+          "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: Topf steht unter Druck"
         },
@@ -255,26 +247,32 @@
           "fertig": "die Kochanzeige am Deckel ganz abgesenkt ist"
         },
         {
+          "id": "s18",
+          "text": "Ein feines Sieb mit feuchtem Passiertuch auslegen und auf einen zweiten großen Topf setzen.",
+          "timer": null,
+          "waehrend": "fond/s13",
+          "hinweis": "Eiswürfel bereithalten: Der Fond wird danach rasch gekühlt."
+        },
+        {
           "id": "s14",
-          "text": "Sofort durch ein feines Sieb mit feuchtem Passiertuch gießen, **10 Minuten** abtropfen lassen. Gemüse nicht im Fond stehen lassen.",
+          "text": "Sofort durch das Sieb gießen und **10 Minuten** abtropfen lassen.",
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Nicht ausdrücken, sonst trüb; Gemüse im Fond macht ihn kohlig"
+          "hinweis": "Gemüse nicht ausdrücken und nicht im Fond lassen, sonst wird er trüb und dumpf."
         },
         {
           "id": "s15",
-          "text": "Fettaugen mit der Fetttrennkanne abtrennen oder nach dem Kaltstellen abheben.",
+          "text": "Fettaugen mit der Fetttrennkanne abtrennen oder mit Küchenpapier abziehen.",
           "timer": null,
           "waehrend": null
         },
         {
-          "id": "s16",
-          "text": "Für Saucen und Risotto auf **Stufe 6** offen auf **{1,2} l** einkochen (ca. **40 Minuten**).",
-          "timer": 40,
-          "frei": true,
+          "id": "s19",
+          "text": "Den Fond im Eiswasserbad rasch abkühlen, dann abgedeckt kalt stellen oder flach einfrieren.",
+          "timer": null,
           "waehrend": null,
-          "hinweis": "Nur nach Wunsch, im breiten Topf. Nicht salzen"
+          "hinweis": "Kühlschrank 3–4 Tage, Tiefkühler 6 Monate."
         }
       ]
     }
