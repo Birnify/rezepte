@@ -4,7 +4,9 @@
   "kurztitel": "Ofengemüse",
   "untertitel": "Wurzelgemüse und Kürbis mit Nussbutter, Sherryessig und Honig",
   "kategorie": "Beilage",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 30,
@@ -14,20 +16,11 @@
   "bild": "bilder/ofengemuese-mit-beurre-noisette-sterne.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Röstaromen statt Dünsten: Blech vorheizen, Gemüse trocken und einlagig mit Abstand, hohe Hitze.",
-    "850 g Gemüse sind das Maximum je Blech. Für 4 Portionen zwei Bleche, nach halber Zeit tauschen.",
-    "Hartes (Möhre, Pastinake, Sellerie, Rote Bete, Petersilienwurzel): 30–35 Minuten.",
-    "Mittleres (Kürbis, Zwiebel, Fenchel, Blumenkohl, halbierter Rosenkohl): 18–20 Minuten.",
-    "Zartes (Zucchini, Paprika, grüner Spargel, Brokkoli): 10–12 Minuten. Gestaffelt aufs Blech geben.",
-    "Frühjahr: Möhren, Fenchel, Spargel, Frühlingszwiebeln. Sommer: Zucchini, Paprika, Aubergine, Kirschtomate.",
-    "Herbst/Winter: diese Fassung, auch mit Rosenkohl oder Roter Bete (getrennt marinieren, färbt).",
-    "Salz knapp 0,6 %, Fleur de Sel erst am Schluss. Honig erst in die Butter, bei 200 °C wird er bitter.",
-    "Ohne Umluft: 220 °C Ober-/Unterhitze, Blech unterste Schiene, gleiche Zeiten.",
-    "Nussbutter genauer im Rezept Beurre noisette. Alternativ Zitronensaft; Kerbel, Schnittlauch, Dill.",
-    "Dazu: 30 g Feta oder Ziegenfrischkäse, 20 g Walnüsse oder Kürbiskerne, 2 EL Joghurt mit Zitronenschale.",
-    "Locker und hoch auf warmer Platte anrichten, Nussbutter vom Schüsselboden darüberträufeln.",
-    "Passt zu Lamm, Geflügel, Bratfisch; mit Burrata oder Joghurt als vegetarisches Hauptgericht.",
-    "Bild: https://commons.wikimedia.org/wiki/File:95870_jaffa_dish_of_hummus_PikiWiki_Israel.jpg (CC BY 2.5, Wikimedia Commons)"
+    "Röstaromen statt Dünsten: Gemüse trocken und einlagig, höchstens 850 g je Blech. Fleur de Sel erst am Schluss.",
+    "Garzeiten: Wurzelgemüse 30–35 Minuten, Kürbis, Zwiebel, Fenchel 18–20, Zucchini, Paprika, Spargel 10–12.",
+    "Ohne Umluft: 220 °C Ober-/Unterhitze, unterste Schiene. Rote Bete getrennt marinieren, sie färbt.",
+    "Dazu: 30 g Feta, 20 g Walnüsse oder 2 EL Joghurt mit Zitronenschale. Statt Essig geht Zitronensaft.",
+    "Passt zu Lamm, Geflügel und Bratfisch; mit Burrata als vegetarisches Hauptgericht."
   ],
   "geraete": [
     "Backblech",
@@ -162,7 +155,13 @@
         },
         {
           "id": "s03",
-          "text": "Gemüse zuschneiden und mit Küchenpapier gut trocken tupfen.",
+          "text": "Karotten, Pastinaken und Knollensellerie schälen und trocken tupfen.",
+          "timer": null,
+          "waehrend": "gemuese/s01"
+        },
+        {
+          "id": "s20",
+          "text": "Karotten 6 cm lang schneiden und längs vierteln, Pastinaken in 1,5 cm dicke Stifte, Knollensellerie in 2 cm große Würfel.",
           "timer": null,
           "waehrend": "gemuese/s01"
         },
@@ -191,10 +190,18 @@
           "geraet": { "name": "ofen", "grad": 200, "art": "Umluft" }
         },
         {
+          "id": "s18",
+          "text": "Hokkaido-Kürbis entkernen und mit Schale in **2 cm** dicke, Zwiebeln in {=6} Spalten schneiden.",
+          "timer": null,
+          "waehrend": "gemuese/s06",
+          "hinweis": "Zwiebel schälen, den Wurzelansatz dranlassen."
+        },
+        {
           "id": "s07",
           "text": "Hokkaido-Kürbis, Zwiebel, Knoblauch und Thymian in derselben Schüssel mit **10 ml** Öl und **2 g** Salz mischen.",
           "timer": null,
-          "waehrend": "gemuese/s06"
+          "waehrend": "gemuese/s06",
+          "hinweis": "Den Knoblauch nicht schälen, nur andrücken."
         },
         {
           "id": "s08",
@@ -210,6 +217,13 @@
           "waehrend": null,
           "fertig": "der Kürbis an der Unterseite Farbe hat",
           "geraet": { "name": "ofen", "grad": 200, "art": "Umluft" }
+        },
+        {
+          "id": "s19",
+          "text": "Petersilie fein schneiden.",
+          "timer": null,
+          "waehrend": "gemuese/s09",
+          "hinweis": "Die Servierschüssel zum Vorwärmen mit heißem Wasser füllen."
         },
         {
           "id": "s17",
@@ -239,19 +253,14 @@
           "text": "Vom Herd nehmen, Essig und Honig einrühren.",
           "timer": null,
           "waehrend": "gemuese/s17",
-          "hinweis": "Achtung: Es spritzt"
+          "hinweis": "Achtung: Es spritzt. Danach den Herd ausschalten."
         },
         {
           "id": "s13",
-          "text": "Gemüse in eine vorgewärmte Schüssel geben, Thymian entfernen.",
+          "text": "Gemüse in die warme, trockene Schüssel geben, Thymian entfernen, Knoblauch aus der Schale drücken und untermischen.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s14",
-          "text": "Knoblauch aus der Schale drücken und untermischen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Schüssel vorher leeren und abtrocknen. Den Ofen ausschalten."
         },
         {
           "id": "s15",
