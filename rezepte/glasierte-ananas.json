@@ -10,24 +10,22 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 70,
+    "arbeit": 58,
     "gesamt": 280,
     "amTag": 30
   },
   "bild": "bilder/glasierte-ananas.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Warme glasierte Ananas mit kalter Schokoladencreme, ohne Alkohol. Die Creme braucht 4 Stunden Kühlzeit, am besten über Nacht.",
-    "Sirup und Creme kalt stellen, Brösel luftdicht bei Zimmertemperatur lagern.",
-    "Die Creme 10 Minuten vor dem Servieren aus dem Kühlschrank nehmen.",
-    "Bild: https://www.flickr.com/photos/10219195@N06/2321231628"
+    "Warme glasierte Ananas mit kalter Schokoladencreme, ohne Alkohol."
   ],
   "geraete": [
     "hoher Becher",
     "feines Sieb",
     "Stabmixer",
     "Passiertuch",
-    "große beschichtete Pfanne"
+    "große beschichtete Pfanne",
+    "Küchenthermometer"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -50,7 +48,8 @@
       "geraete": [
         "hoher Becher",
         "feines Sieb",
-        "Stabmixer"
+        "Stabmixer",
+        "Küchenthermometer"
       ],
       "zutaten": [
         {
@@ -97,7 +96,7 @@
         },
         {
           "id": "s02",
-          "text": "Sahne und Milch auf **Stufe 4** erhitzen.",
+          "text": "Sahne und Milch in einem kleinen Topf auf **Stufe 4** erhitzen, bis am Rand Bläschen aufsteigen.",
           "timer": null,
           "waehrend": null
         },
@@ -109,9 +108,10 @@
         },
         {
           "id": "s04",
-          "text": "Alles im Topf auf **Stufe 3** unter Rühren auf **82 °C** bringen, nicht kochen.",
+          "text": "Alles zurück in den Topf geben und auf **Stufe 3** unter Rühren auf **82 °C** bringen, nicht kochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Topf sofort vom Herd ziehen, Platte ausschalten."
         },
         {
           "id": "s05",
@@ -128,7 +128,7 @@
         },
         {
           "id": "s07",
-          "text": "Folie direkt auf die Oberfläche legen und die Creme **4 Stunden** durchkühlen, am besten über Nacht.",
+          "text": "Folie direkt auf die Creme legen und **4 Stunden** in den Kühlschrank stellen, am besten über Nacht.",
           "timer": 240,
           "frei": true,
           "waehrend": null,
@@ -193,7 +193,7 @@
         },
         {
           "id": "s02",
-          "text": "Mit **30 g** Zucker und der Vanilleschote auf **Stufe 6** in ca. **12 Minuten** auf ca. **{80} ml** einkochen.",
+          "text": "Saft mit **30 g** Zucker und der aufgeschnittenen Vanilleschote im Topf auf **Stufe 6** in ca. **12 Minuten** auf ca. **{80} ml** einkochen.",
           "timer": 12,
           "frei": false,
           "waehrend": "creme/s07"
@@ -203,7 +203,8 @@
           "text": "Sirup vom Herd nehmen, die Hälfte des Kardamoms einrühren und **5 Minuten** ziehen lassen.",
           "timer": 5,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Platte ausschalten."
         },
         {
           "id": "s04",
@@ -215,7 +216,8 @@
           "id": "s05",
           "text": "Bei Bedarf den restlichen Kardamom zugeben. Er soll nur im Hintergrund schmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Abkühlen lassen und binnen 2 Stunden in den Kühlschrank stellen."
         }
       ],
       "arbeit": 20
@@ -284,16 +286,17 @@
         },
         {
           "id": "s03",
-          "text": "**16 Minuten** bei **160 °C** backen, nach der Hälfte einmal wenden.",
+          "text": "Streusel auf ein Blech mit Backpapier geben und **16 Minuten** bei **160 °C** backen.",
           "timer": 16,
-          "frei": false,
+          "frei": true,
           "waehrend": "creme/s07",
-          "hinweis": "Knusprig werden sie erst beim Auskühlen",
+          "hinweis": "Danach Ofen aus. Erst beim Auskühlen knusprig, dann luftdicht lagern.",
           "fertig": "die Brösel trocken sind und nach Kakao duften",
-          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" },
+          "dabei": "nach 8 Min. einmal wenden"
         }
       ],
-      "arbeit": 20
+      "arbeit": 8
     },
     {
       "id": "ananas",
@@ -321,9 +324,10 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Ananas ohne Strunk in **{4}** gleichmäßige Riegel schneiden (ca. **2,5 cm** dick) und trocken tupfen.",
+          "text": "Ananas schälen, ohne Strunk in **{4}** gleichmäßige Riegel (ca. **2,5 cm** dick) schneiden und trocken tupfen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Falls nicht gleich gebraten wird: abgedeckt kalt stellen."
         }
       ],
       "arbeit": 3
@@ -386,11 +390,11 @@
         },
         {
           "id": "s06",
-          "text": "Ananas mit Abstand ohne Fett auf **Stufe 7** goldbraun braten, je Seite ca. **2 Minuten**, insgesamt **8 Minuten**.",
+          "text": "Ananas mit Abstand ohne Fett auf **Stufe 6** goldbraun braten, je Seite ca. **2 Minuten**, insgesamt **8 Minuten**.",
           "timer": 8,
           "frei": false,
           "waehrend": "anrichten/s05",
-          "hinweis": "Große beschichtete Pfanne",
+          "hinweis": "Große beschichtete Pfanne, nicht leer vorheizen.",
           "fertig": "die Riegel rundum kräftig gebräunt sind"
         },
         {
@@ -405,7 +409,8 @@
           "timer": 3,
           "frei": false,
           "waehrend": "anrichten/s05",
-          "fertig": "sie glänzt und der Sirup leicht dickt"
+          "fertig": "sie glänzt und der Sirup leicht dickt",
+          "hinweis": "Danach den Herd ausschalten."
         },
         {
           "id": "s02",
