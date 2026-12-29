@@ -10,7 +10,7 @@
   ],
   "portionen": 12,
   "zeiten": {
-    "arbeit": 195,
+    "arbeit": 220,
     "gesamt": 2400,
     "amTag": 140
   },
@@ -21,15 +21,17 @@
     "Aus 5 kg roh bleiben etwa 2,6–3 kg, das reicht für rund 12 großzügige oder 15 feine Portionen.",
     "Ohne Demi-Glace die Jus einfach etwas länger einkochen.",
     "Reste vakuumiert mit Jus einfrieren, ideal als Portionen für zwei.",
+    "Dazu passt Sellerie- oder Kartoffelpüree.",
     "Bild: https://commons.wikimedia.org/wiki/File:Joue_de_boeuf_en_daube.JPG (CC BY-SA 4.0)"
   ],
   "geraete": [
-    "Honesuki",
     "Bräter",
     "Ofenthermometer",
     "Passiertuch",
     "Rouladennadel",
-    "Kiritsuke"
+    "feines Sieb",
+    "Auflaufform",
+    "Kerntemperaturthermometer"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -50,9 +52,6 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 60,
-      "geraete": [
-        "Honesuki"
-      ],
       "zutaten": [
         {
           "menge": 2.25,
@@ -141,7 +140,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Rotwein und Port mit Lorbeer, Pfeffer, Wacholder, Piment und Nelken auf **Stufe 8** aufkochen.",
+          "text": "Rotwein und Port mit Lorbeerblättern, Pfefferkörnern, Wacholderbeeren, Pimentkörnern und Gewürznelken auf **Stufe 8** aufkochen.",
           "timer": null,
           "waehrend": null
         },
@@ -154,20 +153,6 @@
           "hinweis": "Die Marinade schmeckt dann runder."
         },
         {
-          "id": "s03",
-          "text": "Bäckchen mit dem Honesuki von Silberhaut und dickem Außenfett befreien, Abschnitte aufheben.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Sehnige Mittelplatte bleibt dran (wird gelatinös). Abschnitte werden angebraten"
-        },
-        {
-          "id": "s04",
-          "text": "Zwiebeln, Karotten, Sellerie und Petersilienwurzel in ca. **2 cm** Würfel schneiden.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Fleisch und Abschnitte abgedeckt kalt stellen, bis die Reduktion kalt ist."
-        },
-        {
           "id": "s05",
           "text": "Die Reduktion ca. **90 Minuten** vollständig abkühlen lassen.",
           "timer": 90,
@@ -176,8 +161,21 @@
           "hinweis": "Erst ganz kalt über das Fleisch gießen. Im kalten Wasserbad geht es schneller."
         },
         {
+          "id": "s03",
+          "text": "**5 kg** Ochsenbäckchen mit dem Honesuki von Silberhaut und dickem Außenfett befreien, Abschnitte aufheben.",
+          "timer": null,
+          "waehrend": "marinade/s05",
+          "hinweis": "Die sehnige Mittelplatte bleibt dran. Fleisch und Abschnitte kalt stellen."
+        },
+        {
+          "id": "s04",
+          "text": "Zwiebeln, Karotten, Knollensellerie und Petersilienwurzel in ca. **2 cm** Würfel schneiden.",
+          "timer": null,
+          "waehrend": "marinade/s05"
+        },
+        {
           "id": "s06",
-          "text": "Fleisch, Abschnitte, Gemüse, Kräuter und Orangenschale in Schüssel oder Beutel geben.",
+          "text": "Ochsenbäckchen, Abschnitte, Gemüse, Thymian, Rosmarin und Orangenschale in Schüssel oder Beutel geben.",
           "timer": null,
           "waehrend": null
         },
@@ -209,14 +207,16 @@
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "über Nacht im Sud kalt stellen"
+        "hinweis": "abkühlen lassen, binnen 2 Std. im Sud kalt stellen"
       },
       "merkmale": [
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 75,
-      "braucht": ["marinade"],
+      "arbeit": 100,
+      "braucht": [
+        "marinade"
+      ],
       "geraete": [
         "Bräter",
         "Ofenthermometer",
@@ -253,7 +253,7 @@
           "menge": 2,
           "einheit": "l",
           "name": "Kalbsfond",
-          "vorbereitung": "am besten selbstgemacht"
+          "vorbereitung": "ungesalzen, am besten selbstgemacht"
         },
         {
           "menge": null,
@@ -266,15 +266,16 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Alles in ein Sieb geben und die Marinade auffangen.",
+          "text": "Fleisch und Gemüse in ein Sieb geben und die Marinade auffangen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Fleisch und Gemüse trennen, die Bäckchen sehr gründlich trockentupfen.",
+          "text": "Bäckchen und Abschnitte sehr gründlich trockentupfen. Kräuter und Orangenschale beiseitelegen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Das Gemüse im Sieb gut abtropfen lassen."
         },
         {
           "id": "s04",
@@ -310,11 +311,11 @@
         },
         {
           "id": "s09",
-          "text": "Bäckchen zu höchstens **{=4–5}** je ca. **7 Minuten** tiefbraun braten, Abschnitte mitbraten, alles herausnehmen.",
+          "text": "Bäckchen zu höchstens **{=4–5}** je ca. **7 Minuten** auf **Stufe 8** tiefbraun braten, Abschnitte mitbraten, alles herausnehmen.",
           "timer": 7,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Rundum anbraten"
+          "hinweis": "Rundum anbraten. Der Timer gilt je Durchgang."
         },
         {
           "id": "s10",
@@ -349,8 +350,8 @@
         },
         {
           "id": "s13",
-          "text": "Geklärte Marinade in drei Portionen auf **Stufe 8** zugießen, je fast ganz einkochen (ca. **20 Minuten**).",
-          "timer": 20,
+          "text": "Geklärte Marinade in drei Portionen auf **Stufe 8** zugießen, je fast ganz einkochen (ca. **30 Minuten**).",
+          "timer": 30,
           "frei": false,
           "waehrend": "schmorfleisch/s03",
           "hinweis": "Erst wenn eine fast eingekocht ist, die nächste. Das gibt der Jus Tiefe.",
@@ -358,7 +359,7 @@
         },
         {
           "id": "s14",
-          "text": "Bäckchen und Abschnitte zurück zum Gemüse geben.",
+          "text": "Bäckchen, Abschnitte, Kräuter und Orangenschale zurück zum Gemüse geben.",
           "timer": null,
           "waehrend": "schmorfleisch/s03"
         },
@@ -376,7 +377,7 @@
         },
         {
           "id": "s17",
-          "text": "Aufkochen, Backpapier direkt auf die Oberfläche legen und den Deckel auflegen.",
+          "text": "Auf **Stufe 8** aufkochen, Backpapier direkt auf die Oberfläche legen und den Deckel auflegen.",
           "timer": null,
           "waehrend": "schmorfleisch/s03"
         },
@@ -401,11 +402,11 @@
         },
         {
           "id": "s20",
-          "text": "Aus dem Ofen nehmen, Deckel abnehmen und **1 Stunde** abkühlen lassen.",
+          "text": "Aus dem Ofen nehmen, Deckel abnehmen und **1 Stunde** im kalten Wasserbad abkühlen lassen.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Lauwarm in den Kühlschrank. Im kalten Wasserbad geht es schneller."
+          "hinweis": "Bräter erst 10 Min. stehen lassen. Lauwarm, binnen 2 Std., in den Kühlschrank."
         },
         {
           "id": "s21",
@@ -434,9 +435,12 @@
       ],
       "zukaufen": null,
       "arbeit": 20,
-      "braucht": ["schmorfleisch"],
+      "braucht": [
+        "schmorfleisch"
+      ],
       "geraete": [
-        "Passiertuch"
+        "Passiertuch",
+        "feines Sieb"
       ],
       "zutaten": [
         {
@@ -455,13 +459,13 @@
         },
         {
           "id": "s02",
-          "text": "Die Bäckchen vorsichtig herausheben.",
+          "text": "Die Bäckchen vorsichtig herausheben und abgedeckt kalt stellen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Sud leicht erwärmen, durch ein feines Sieb gießen, das Gemüse nur leicht andrücken.",
+          "text": "Sud auf **Stufe 3** leicht erwärmen, durch ein feines Sieb gießen, das Gemüse nur leicht andrücken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht durchpressen"
@@ -505,9 +509,14 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 40,
-      "braucht": ["marinade", "schmorfleisch", "jus"],
+      "braucht": [
+        "marinade",
+        "schmorfleisch",
+        "jus"
+      ],
       "geraete": [
-        "Kiritsuke"
+        "Auflaufform",
+        "Kerntemperaturthermometer"
       ],
       "zutaten": [
         {
@@ -572,19 +581,30 @@
           "waehrend": "anrichten/s11"
         },
         {
+          "id": "s12",
+          "text": "Mit Alufolie abdecken und **30 Minuten** bei **160 °C** Ober-/Unterhitze erwärmen.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": null,
+          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" },
+          "fertig": "die Bäckchen in der Mitte warm sind"
+        },
+        {
           "id": "s05",
-          "text": "Ca. **25 Minuten** bei **160 °C** Ober-/Unterhitze erwärmen, alle **5 Minuten** mit Jus übergießen.",
-          "timer": 25,
+          "text": "Folie abnehmen und **10 Minuten** weiter erwärmen, alle **5 Minuten** mit Jus übergießen.",
+          "timer": 10,
           "frei": false,
           "waehrend": null,
-          "fertig": "der Kern 3 Minuten lang 65 °C hat und die Bäckchen tief glänzen",
-          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
+          "fertig": "der Kern 2 Minuten lang 70 °C hat und die Bäckchen tief glänzen",
+          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" },
+          "hinweis": "Teller mit heißem Wasser vorwärmen."
         },
         {
           "id": "s06",
-          "text": "Die restliche Jus kurz aufkochen und vom Herd nehmen.",
+          "text": "Die Jus aus der Form zur restlichen Jus geben, auf **Stufe 7** kurz aufkochen und vom Herd nehmen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Bäckchen im ausgeschalteten Ofen warm halten."
         },
         {
           "id": "s07",
