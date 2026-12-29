@@ -14,17 +14,11 @@
   "bild": "bilder/risotto-alla-parmigiana-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Grundrezept für cremiges Risotto: Tostatura, heißer Fond nach und nach, Mantecatura abseits der Hitze mit kalter Butter und Parmesan, Konsistenz all'onda.",
-    "Menge: 140 g Reis ergeben 2 Portionen als Beilage oder Zwischengang. Als Hauptspeise 180 g Reis, 750 ml Fond, 80 ml Wein, 45 g Butter und 45 g Parmesan nehmen.",
-    "Fond: selbstgemachter heller Hühnerfond aus dem Schnellkochtopf, vegetarisch der Gemüsefond. Der Fond muss ungesalzen und kochend heiß sein. Kalter Fond unterbricht das Garen und der Reis wird außen matschig. Bei gesalzenem Fond die 3 g Salz weglassen.",
-    "Reis: Carnaroli hält den Biss am besten. Vialone Nano geht auch (1–2 Minuten kürzer), Arborio wird schneller weich. Reis nie waschen, die Stärke an der Oberfläche bindet das Risotto.",
-    "Parmesan fein mit der Microplane reiben und erst abseits der Hitze einrühren, sonst zieht er Fäden und wird fettig.",
-    "Variante Steinpilzrisotto: 10 g getrocknete Steinpilze 20 Minuten in 150 ml warmem Wasser einweichen, ausdrücken und fein hacken. Das Einweichwasser durch ein feines Sieb mit Passiertuch gießen und 100 ml davon statt 100 ml Fond verwenden. Die Pilze mit der Schalotte anschwitzen. Nach Wunsch 150 g frische Steinpilze oder Kräuterseitlinge in Scheiben getrennt in einer Edelstahlpfanne auf Stufe 7 goldbraun braten und obenauf anrichten.",
-    "Variante Safranrisotto (alla milanese): 0,1 g Safranfäden (ca. 25 Fäden) in 2 EL heißem Fond 15 Minuten ziehen lassen und samt Flüssigkeit 5 Minuten vor Garende einrühren. Zitronensaft weglassen.",
-    "Fehlerbild pappig und fest: zu lange gegart oder zu lange gestanden. Risotto wartet nicht, die Gäste warten.",
-    "Vorbereiten wie im Restaurant: Reis nach 10 Minuten Garzeit auf ein kaltes Blech streichen und kühlen. Den vorgegarten Reis innerhalb von 1 Stunde in den Kühlschrank stellen und am selben Tag fertig garen. Zum Servieren mit heißem Fond in 5–6 Minuten fertig garen und montieren.",
-    "Anrichten: 2 Kellen in die Mitte eines flachen, vorgewärmten Tellers geben und mit der flachen Hand von unten gegen den Tellerboden klopfen, bis sich das Risotto gleichmäßig flach verteilt.",
-    "Passt zu geschmortem Kalb oder Rind, gebratenen Jakobsmuscheln, gebratenem Lachs und Pilzen.",
+    "Als Hauptspeise: 180 g Reis, 750 ml Fond, 80 ml Wein, je 45 g kalte Butter und Parmesan.",
+    "Fond ungesalzen und heiß, vegetarisch mit Gemüsefond. Reis nie waschen; Vialone Nano gart 1–2 Minuten kürzer.",
+    "Steinpilz: 10 g getrocknete 20 Minuten in 150 ml Wasser einweichen, hacken, mit der Schalotte schwitzen; 100 ml gesiebter Sud statt Fond.",
+    "Safran: 0,1 g in 2 EL heißem Fond 15 Minuten ziehen lassen, 5 Minuten vor Ende zugeben, ohne Zitronensaft.",
+    "Vorgaren: nach 10 Minuten aufs kalte Blech, binnen 1 Stunde kühlen, am selben Tag in 5–6 Minuten fertig garen.",
     "Bild: https://commons.wikimedia.org/wiki/File:Risotto_with_speck_and_goat_cheese_(6101067436).jpg (CC BY 2.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -134,20 +128,20 @@
           "waehrend": null
         },
         {
-          "id": "s02",
-          "text": "Den Fond auf **Stufe 3** heiß halten und eine Kelle bereitlegen.",
+          "id": "s03",
+          "text": "**35 g** Butter würfeln und kalt stellen, Schalotte sehr fein würfeln, Parmigiano reiben.",
           "timer": null,
           "waehrend": null
         },
         {
-          "id": "s03",
-          "text": "**35 g** Butter würfeln und kalt stellen, Parmesan reiben.",
+          "id": "s02",
+          "text": "Sobald der Fond kocht, zugedeckt auf **Stufe 3** heiß halten und eine Kelle bereitlegen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "**15 g** Butter im breiten Topf auf **Stufe 4** aufschäumen lassen.",
+          "text": "**15 g** Butter in der Sauteuse auf **Stufe 4** aufschäumen lassen.",
           "timer": null,
           "waehrend": null
         },
@@ -188,30 +182,26 @@
         },
         {
           "id": "s10",
-          "text": "**3 g** Salz und Fond zugeben, bis der Reis knapp bedeckt ist (ca. **{150} ml**).",
+          "text": "**3 g** Salz und etwas Fond zugeben, bis der Reis knapp bedeckt ist (ca. **{150} ml**).",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ist der Fond gesalzen, das Salz weglassen."
         },
         {
           "id": "s11",
-          "text": "Leise köcheln, alle **30–60 Sekunden** rühren. Bleibt der Boden sichtbar: ca. **80 ml** Fond zugeben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s12",
-          "text": "So insgesamt **15–17 Minuten** ab dem ersten Fond garen, ab **Minute 13** Körner probieren.",
+          "text": "**15–17 Minuten** leise köcheln, alle **30–60 Sekunden** rühren; wird der Boden sichtbar, ca. **80 ml** Fond zugeben.",
           "timer": 15,
-          "frei": false,
           "waehrend": null,
-          "hinweis": "**500–600 ml** Fond gesamt; beim letzten etwas flüssiger lassen"
+          "frei": false,
+          "hinweis": "Ab Minute 13 probieren. **500–600 ml** Fond gesamt, zuletzt etwas flüssiger.",
+          "fertig": "das Korn außen weich ist und der Kern noch Biss hat"
         },
         {
           "id": "s13",
-          "text": "Vom Herd ziehen, wenn das Korn außen weich ist, der Kern noch Biss hat.",
+          "text": "Vom Herd ziehen und die Platte ausschalten.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "gart noch etwa 2 Minuten nach"
+          "hinweis": "Jetzt flache Teller heiß ausspülen. Der Reis gart noch etwa 2 Minuten nach."
         },
         {
           "id": "s14",
@@ -222,13 +212,13 @@
         },
         {
           "id": "s15",
-          "text": "**35 g** eiskalte Butter und Parmesan zugeben.",
+          "text": "**35 g** eiskalte Butter und Parmigiano zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s16",
-          "text": "**1 Minute** kräftig einrühren und den Topf rütteln, bis es cremig glänzt.",
+          "text": "**1 Minute** kräftig einrühren und die Sauteuse rütteln, bis es cremig glänzt.",
           "timer": 1,
           "frei": false,
           "waehrend": null
@@ -248,9 +238,10 @@
         },
         {
           "id": "s19",
-          "text": "Sofort auf vorgewärmten Tellern servieren.",
+          "text": "Auf vorgewärmte flache Teller geben und von unten gegen den Teller klopfen, bis es flach verläuft.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Sofort servieren. Auch die Platte unter dem Fond ausschalten."
         }
       ]
     }
