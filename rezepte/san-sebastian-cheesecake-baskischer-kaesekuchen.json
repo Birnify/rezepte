@@ -12,15 +12,15 @@
   "ansatz": 1,
   "zeiten": {
     "arbeit": 35,
-    "gesamt": 330,
+    "gesamt": 485,
     "amTag": 10
   },
   "bild": "bilder/san-sebastian-cheesecake-baskischer-kaesekuchen.jpg",
   "quelle": "https://emmaduckworthbakes.com/san-sebastian-cheesecake/?utm_source=perplexity",
   "notizen": [
-    "Ergibt 1 Springform (20 cm), 16 Stücke.",
+    "Ergibt 16 Stücke. Die Springform sollte mindestens 7 cm hoch sein.",
     "Statt feinem Zucker geht normaler Haushaltszucker.",
-    "Wird der Kuchen nicht am selben Tag serviert, im Papier und in der Springform im Kühlschrank aufbewahren."
+    "Abgedeckt 3 Tage im Kühlschrank haltbar."
   ],
   "geraete": [
     "Springform 20 cm",
@@ -99,22 +99,30 @@
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "**{2} Bögen** Backpapier leicht versetzt über Boden und Rand in die Form drücken.",
-          "timer": null,
+          "id": "s15",
+          "text": "**800 g** Frischkäse, die Eier und **360 ml** Sahne aus dem Kühlschrank nehmen und **1 Stunde** stehen lassen.",
+          "timer": 60,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "Knittern ist gewollt"
+          "fertig": "der Frischkäse zimmerwarm und weich ist"
+        },
+        {
+          "id": "s01",
+          "text": "**{2} Bögen** Backpapier leicht versetzt über Boden und Rand in die Springform drücken.",
+          "timer": null,
+          "waehrend": "kuchen/s15",
+          "hinweis": "Knittern ist gewollt."
         },
         {
           "id": "s02",
           "text": "Das Papier soll senkrecht stehen und mindestens **5 cm** überstehen.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "sonst läuft die Füllung über"
+          "waehrend": "kuchen/s15",
+          "hinweis": "Sonst läuft die Füllung über."
         },
         {
           "id": "s03",
-          "text": "Ofen auf **200 °C** Ober-/Unterhitze mindestens **20 Minuten** vorheizen.",
+          "text": "Rost in die Mitte schieben, Ofen auf **200 °C** Ober-/Unterhitze mindestens **20 Minuten** vorheizen.",
           "timer": 20,
           "frei": true,
           "waehrend": null,
@@ -123,7 +131,7 @@
         },
         {
           "id": "s04",
-          "text": "Frischkäse und Zucker mit dem Flachrührer auf niedriger bis mittlerer Stufe verrühren.",
+          "text": "**800 g** Frischkäse und **250 g** Zucker mit dem Flachrührer auf niedriger bis mittlerer Stufe verrühren.",
           "timer": null,
           "waehrend": "kuchen/s03",
           "fertig": "die Masse glatt und der Zucker gelöst ist"
@@ -167,16 +175,16 @@
         },
         {
           "id": "s11",
-          "text": "**40 Minuten** (bis 45) backen, die Ofentür nicht öffnen.",
+          "text": "**40–45 Minuten** bei **200 °C** Ober-/Unterhitze backen, die Ofentür nicht öffnen.",
           "timer": 40,
           "frei": true,
           "waehrend": null,
-          "fertig": "die Oberfläche goldbraun und der Rand fest ist, die Mitte aber noch wackelt",
+          "fertig": "die Oberfläche dunkel goldbraun und der Rand fest ist, die Mitte aber noch wackelt",
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s12",
-          "text": "Ist er zu hell, **1–2 Minuten** unter dem Grill bei **250 °C** nachbräunen und gut beobachten.",
+          "text": "Ist der Kuchen zu hell, **1–2 Minuten** unter dem Grill bei **250 °C** nachbräunen und gut beobachten.",
           "timer": 1,
           "frei": false,
           "waehrend": null,
@@ -185,11 +193,20 @@
         },
         {
           "id": "s13",
-          "text": "In der Form auf einem Gitter ca. **4 Stunden** auf Raumtemperatur abkühlen lassen.",
+          "text": "In der Form auf einem Gitter **2 Stunden** abkühlen lassen.",
+          "timer": 120,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Boden und der Rand der Form nicht mehr warm sind",
+          "hinweis": "Den Ofen ausschalten."
+        },
+        {
+          "id": "s14",
+          "text": "In Form und Papier abgedeckt mindestens **4 Stunden** oder über Nacht kalt stellen.",
           "timer": 240,
           "frei": true,
           "waehrend": null,
-          "fertig": "der Boden und der Rand der Form nicht mehr warm sind"
+          "fertig": "der Kuchen auch in der Mitte fest ist"
         }
       ]
     },
@@ -208,7 +225,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
-      "braucht": ["kuchen"],
+      "braucht": [
+        "kuchen"
+      ],
       "geraete": [],
       "zutaten": [],
       "schritte": [
@@ -216,13 +235,15 @@
           "id": "s01",
           "text": "Springform öffnen und das Papier vorsichtig von den Seiten abziehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "30 Minuten vor dem Essen aus dem Kühlschrank nehmen."
         },
         {
           "id": "s02",
           "text": "Den Kuchen auf dem Backpapier in Stücke schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Messer vor jedem Schnitt in heißes Wasser tauchen und abwischen."
         }
       ]
     }
