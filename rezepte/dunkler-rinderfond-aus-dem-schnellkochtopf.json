@@ -11,24 +11,17 @@
   "portionenBis": 1.8,
   "zeiten": {
     "arbeit": 50,
-    "gesamt": 355,
+    "gesamt": 290,
     "amTag": 355
   },
   "bild": "bilder/dunkler-rinderfond-aus-dem-schnellkochtopf.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 1,8 l",
-    "Der klassische Bratenfond: kräftig, dunkel und fleischig durch geröstete Knochen und Ochsenschwanz. Grundlage für Bratensauce, Rouladen, Sauerbraten, Gulasch, Zwiebelsuppe und Rotweinjus. Zum Entfetten ohne Fetttrennkanne über Nacht kalt stellen.",
-    "Füllmenge im 6-l-Topf: 1,8 kg Knochen und Ochsenschwanz (ca. 1,5 l) plus Röstgemüse (ca. 0,3 l) plus 2 l Wasser ergeben etwa 3,8 l und bleiben unter der Zwei-Drittel-Grenze von 4 l.",
-    "Nicht salzen. Der Fond wird für Saucen auf ein Drittel und weniger eingekocht, dabei würde sich das Salz vervielfachen. Gesalzen wird erst die fertige Sauce.",
-    "Einkauf: Knochen beim Metzger walnussgroß sägen lassen. Sand- und Fleischknochen nehmen, höchstens 2–3 Markknochen, denn Mark bringt vor allem Fett. Statt Ochsenschwanz gehen 500 g Beinscheibe.",
-    "Das Fleisch vom Ochsenschwanz ist nach dem Garen weich und essbar, zum Beispiel gezupft in einer Suppe oder als Ravioli-Füllung.",
-    "Schwarze Stellen an Knochen oder Gemüse wegschneiden, sie machen den Fond bitter.",
-    "Doppelter Fond: eine zweite Charge gerösteter Knochen statt mit Wasser mit dem fertigen Fond aufsetzen. Ergibt die Basis für einen Jus ohne Bindung.",
-    "Klären zur Rinderkraftbrühe: 1 l kalten, entfetteten Fond mit 200 g magerem Rinderhack, 2 Eiweiß und 50 g fein gewürfelter Karotte und Sellerie verrühren, unter Rühren auf Stufe 5 langsam erhitzen, bis das Eiweiß aufsteigt. Dann nicht mehr rühren, 30 Minuten auf Stufe 2–3 ziehen lassen und durch ein Passiertuch schöpfen.",
-    "Haltbarkeit: im Kühlschrank 3–4 Tage, im Tiefkühler 6 Monate. Vor dem Kühlen im Eiswasserbad rasch herunterkühlen.",
-    "Portionieren: den gelierten, kalten Fond in Beuteln zu 250 ml oder 500 ml vakuumieren und flach einfrieren. Eingekochten Fond in Silikonformen mit je 60 ml zu Würfeln frieren.",
-    "Füllmenge: Fissler nennt für stark schäumendes Gargut nur die halbe Füllung. Deshalb vor dem Verschließen gründlich abschäumen und den Füllstand prüfen; liegt er über der Zwei-Drittel-Markierung, Wasser abnehmen.",
+    "Ergibt ca. 1,8 l, für Bratensaucen, Rouladen, Gulasch, Zwiebelsuppe und Rotweinjus.",
+    "Knochen walnussgroß sägen lassen, höchstens 3 Markknochen. Statt Ochsenschwanz gehen 500 g Beinscheibe.",
+    "Schwarze Stellen an Knochen und Gemüse wegschneiden, sie machen den Fond bitter.",
+    "Nicht salzen. Für Bratensaucen offen auf Stufe 6 auf ein Drittel einkochen, ca. 50 Min.",
+    "Kalten Fond in Beuteln zu 250 oder 500 ml flach einfrieren, eingekochten in 60-ml-Würfeln.",
     "Bild: https://commons.wikimedia.org/wiki/File:Making_stock_for_pho_bo.jpg (CC BY 2.0)"
   ],
   "geraete": [
@@ -39,7 +32,9 @@
     "Schaumkelle",
     "feines Sieb",
     "Passiertuch",
-    "Fetttrennkanne"
+    "Fetttrennkanne",
+    "zweiter großer Topf",
+    "Schüssel"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -200,7 +195,7 @@
         },
         {
           "id": "s06",
-          "text": "Zwiebeln, Karotten und Sellerie zu den Knochen geben und durchmischen.",
+          "text": "Zwiebeln, Karotten und Knollensellerie zu den Knochen geben und durchmischen.",
           "timer": null,
           "waehrend": null
         },
@@ -217,13 +212,15 @@
           "id": "s08",
           "text": "Knochen und Ochsenschwanz mit einer Zange in den Schnellkochtopf umfüllen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Ofen ausschalten."
         },
         {
           "id": "s09",
           "text": "Das Fett aus dem Bräter bis auf einen dünnen Film abgießen, das Gemüse bleibt im Bräter.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Der Bräter ist heiß. Das Fett in eine Tasse gießen, nicht in den Ausguss."
         },
         {
           "id": "s10",
@@ -276,7 +273,8 @@
           "text": "**5 Minuten** Schaum und Fett abschöpfen.",
           "timer": 5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Gründlich abschäumen: Bei starkem Schäumen nennt Fissler nur die halbe Füllung."
         },
         {
           "id": "s18",
@@ -299,20 +297,11 @@
         },
         {
           "id": "s21",
-          "text": "Auf **Stufe 5** zurückschalten und **2 Stunden** auf **Ring 2** halten.",
-          "timer": 120,
+          "text": "Auf **Stufe 5** zurückschalten und **150 Minuten** auf **Ring 2** halten.",
+          "timer": 150,
           "frei": true,
           "dabei": "Ring 2 im Blick behalten",
           "waehrend": null
-        },
-        {
-          "id": "s22",
-          "text": "Weitere **30 Minuten** auf **Ring 2** halten.",
-          "timer": 30,
-          "frei": true,
-          "dabei": "Ring 2 im Blick behalten",
-          "waehrend": null,
-          "hinweis": "Insgesamt 2 Stunden 30 Minuten"
         },
         {
           "id": "s23",
@@ -325,15 +314,17 @@
         },
         {
           "id": "s24",
-          "text": "Ein feines Sieb mit einem feuchten Passiertuch auslegen.",
+          "text": "Ein feines Sieb mit feuchtem Passiertuch auslegen und auf einen zweiten großen Topf setzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "fond/s23",
+          "hinweis": "Eiswürfel bereithalten: Der Fond wird danach rasch gekühlt."
         },
         {
           "id": "s25",
-          "text": "Die groben Knochen mit einer Schaumkelle herausheben.",
+          "text": "Knochen mit einer Schaumkelle herausheben und wegwerfen, den Ochsenschwanz beiseitelegen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Sein Fleisch ist essbar, etwa als Suppeneinlage. Bald kalt stellen."
         },
         {
           "id": "s26",
@@ -347,31 +338,23 @@
           "id": "s27",
           "text": "Den Fond in Portionen in die Fetttrennkanne füllen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ohne Kanne: im Eiswasserbad kühlen, über Nacht kalt stellen, Fett abheben."
         },
         {
           "id": "s28",
-          "text": "**5–10 Minuten** absetzen lassen und fettfrei abgießen.",
+          "text": "**5–10 Minuten** absetzen lassen und fettfrei in eine saubere Schüssel abgießen.",
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Oder kalt: Fettschicht abheben",
           "fertig": "das Fett als klare Schicht oben schwimmt"
         },
         {
-          "id": "s29",
-          "text": "Alternativ im Eiswasserbad abkühlen, über Nacht kalt stellen und die feste Fettschicht abheben.",
+          "id": "s32",
+          "text": "Den Fond im Eiswasserbad rasch abkühlen, dann abgedeckt kalt stellen oder flach einfrieren.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s30",
-          "text": "Für Bratensaucen auf **Stufe 6** offen auf **{600} ml** einkochen (ca. **50 Minuten**), abschäumen.",
-          "timer": 50,
-          "frei": true,
-          "dabei": "dabei abschäumen",
           "waehrend": null,
-          "hinweis": "Nur nach Wunsch. Nicht salzen"
+          "hinweis": "Kühlschrank 3–4 Tage, Tiefkühler 6 Monate."
         }
       ]
     }
