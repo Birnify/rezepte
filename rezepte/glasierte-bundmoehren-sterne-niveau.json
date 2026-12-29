@@ -14,12 +14,9 @@
   "bild": "bilder/glasierte-bundmoehren-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Junge Möhren, unterm Backpapierdeckel gegart und glänzend glasiert. Beilage zum Hühnerfrikassee.",
-    "Möhrensaft statt Wasser konzentriert beim Einkochen den Geschmack, anders als bei normalen Möhren.",
-    "Im Frikassee-Ablauf passt das gut in die 20 Minuten, in denen die Velouté köchelt.",
-    "Fertig glasiert kurz warten lassen, vor dem Servieren mit 1 Löffel Wasser erwärmen, bis es glänzt.",
-    "Statt Bundmöhren gehen normale Möhren, schräg in 1 cm dicke Stücke geschnitten.",
-    "Bild: https://commons.wikimedia.org/wiki/File:Ginger_glazed_carrots_2010.jpg (CC BY 2.0)"
+    "Möhrensaft statt Wasser gibt beim Einkochen mehr Geschmack; das Backpapier hält die Möhren saftig.",
+    "Müssen die Möhren warten: vor dem Servieren mit 1 EL Wasser erwärmen, bis sie glänzen.",
+    "Statt Bundmöhren gehen normale Möhren, schräg in 1 cm dicke Stücke geschnitten."
   ],
   "geraete": [
     "Edelstahlpfanne",
@@ -65,7 +62,7 @@
           "menge": 30,
           "einheit": "ml",
           "name": "Geflügelfond",
-          "vorbereitung": "optional, vom Frikassee"
+          "vorbereitung": "optional"
         },
         {
           "menge": 20,
@@ -114,9 +111,10 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Bundmöhren dünn schälen, das Grün bis auf ca. **1 cm** abschneiden.",
+          "text": "Grün bis auf ca. **1 cm** abschneiden und aufheben. Bundmöhren dünn schälen und gründlich waschen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Am Grünansatz sitzt oft Sand."
         },
         {
           "id": "s02",
@@ -127,7 +125,7 @@
         },
         {
           "id": "s03",
-          "text": "Ein paar zarte Blättchen vom Möhrengrün zupfen.",
+          "text": "Zarte Blättchen vom Möhrengrün zupfen und waschen, Estragon fein schneiden.",
           "timer": null,
           "waehrend": null
         },
@@ -158,15 +156,16 @@
         },
         {
           "id": "s08",
-          "text": "Deckel direkt auflegen und etwa **11 Minuten** garen.",
+          "text": "Backpapier direkt auf die Möhren legen und etwa **11 Minuten** auf **Stufe 4** garen.",
           "timer": 11,
           "frei": true,
           "waehrend": null,
-          "fertig": "ein Messer leicht eindringt, die Möhren aber noch Biss haben"
+          "fertig": "ein Messer leicht eindringt, die Möhren aber noch Biss haben",
+          "dabei": "Teller vorwärmen"
         },
         {
           "id": "s09",
-          "text": "Deckel abnehmen, auf **Stufe 6** in etwa **4 Minuten** unter Schwenken sirupartig einkochen.",
+          "text": "Backpapier abnehmen, auf **Stufe 6** in etwa **4 Minuten** unter Schwenken sirupartig einkochen.",
           "timer": 4,
           "frei": false,
           "waehrend": null,
@@ -174,9 +173,10 @@
         },
         {
           "id": "s10",
-          "text": "Herd aus und **10 g** kalte Butter einschwenken, bis es seidig glänzt.",
+          "text": "Herd aus und **10 g** kalte Butter einschwenken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Glasur seidig glänzt"
         },
         {
           "id": "s11",
