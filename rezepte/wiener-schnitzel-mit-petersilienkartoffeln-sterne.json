@@ -14,16 +14,11 @@
   "bild": "bilder/wiener-schnitzel-mit-petersilienkartoffeln-sterne.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Wiener Schnitzel aus Kalb mit lockerer, wellig aufgegangener Panade, schwimmend in Butterschmalz gebacken.",
-    "Soufflieren gelingt durch vier Dinge: dünn plattieren, Brösel nicht andrücken, jedes Schnitzel erst unmittelbar vor dem Backen panieren und das Schnitzel im Fett schwimmen lassen und mit heißem Fett überspülen.",
-    "Fleisch: Oberschale oder Kaiserteil vom Kalb. Beim Metzger gegen die Faser geschnittene Schnitzel verlangen, gern im Schmetterlingsschnitt. Plattiert misst jedes Schnitzel ca. 18 × 16 cm und schwimmt so frei in der 28-cm-Pfanne; einzeln backen.",
+    "Fleisch: Oberschale oder Kaiserteil vom Kalb, beim Metzger gegen die Faser schneiden lassen.",
     "Brösel: feine, ungewürzte Semmelbrösel vom Bäcker, kein Panko.",
-    "Fetttemperatur: 165–175 °C. Darunter saugt sich die Panade voll, darüber wird sie dunkel, bevor sie aufgeht. Ohne Thermometer: Ein Holzlöffelstiel im Fett wirft sofort lebhaft feine Blasen. Das Kerntemperaturthermometer nur verwenden, wenn es bis 200 °C misst.",
-    "Sicherheit: heißes Fett nie unbeaufsichtigt lassen, Deckel bereitlegen, kein Wasser in die Nähe. Auf Induktion nach dem Einlegen bei Bedarf auf Stufe 7 nachregeln, dann zurück auf Stufe 6.",
-    "Bis zwei Schnitzel wartet das erste ca. 5 Minuten auf dem Gitter. Ab drei bei 80 °C im Ofen warm halten, nie abdecken.",
-    "Das Butterschmalz nach dem Abkühlen durch ein feines Sieb mit Küchenpapier gießen. Es lässt sich im Kühlschrank aufbewahren und noch 1–2 Mal zum Braten verwenden.",
-    "Statt Petersilienkartoffeln: Kartoffelsalat mit Speck und Brühe, lauwarm serviert. Klassisch dazu 2 EL Preiselbeeren.",
-    "Anrichten: Schnitzel flach auf den Teller, Zitronenspalte daneben, Kartoffeln getrennt. Nichts auf die Panade legen oder gießen, sonst weicht sie auf.",
+    "Einzeln backen: Jedes Schnitzel muss frei im Fett schwimmen, sonst geht die Panade nicht auf.",
+    "Butterschmalz abgekühlt durch ein feines Sieb gießen; im Kühlschrank noch 1–2 Mal zum Braten verwendbar.",
+    "Statt Petersilienkartoffeln: lauwarmer Kartoffelsalat mit Speck und Brühe. Dazu 2 EL Preiselbeeren.",
     "Bild: https://commons.wikimedia.org/wiki/File:Wiener-Schnitzel02.jpg (CC BY-SA 2.5, Wikimedia Commons)"
   ],
   "geraete": [
@@ -101,7 +96,8 @@
           "text": "Abgießen und **2 Minuten** ausdampfen lassen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Jetzt den Ofen auf 80 °C stellen und die Teller zum Wärmen hineinstellen."
         },
         {
           "id": "s05",
@@ -177,7 +173,7 @@
           "text": "Mit Plattiereisen oder Topfboden von innen nach außen auf **5 mm** klopfen.",
           "timer": null,
           "waehrend": "kartoffeln/s03",
-          "hinweis": "Ziehend drücken statt schlagen, gegen Löcher. Ca. 18 × 16 cm groß"
+          "hinweis": "Ziehend drücken statt schlagen, sonst reißt es. Ziel: ca. 18 × 16 cm."
         },
         {
           "id": "s03",
@@ -272,14 +268,20 @@
       ],
       "schritte": [
         {
+          "id": "s17",
+          "text": "Petersilie fein schneiden und die Zitrone in Spalten schneiden.",
+          "timer": null,
+          "waehrend": "kartoffeln/s03"
+        },
+        {
           "id": "s04",
-          "text": "Butterschmalz in der Pfanne auf **Stufe 6** schmelzen, **1 cm** hoch, und auf **170 °C** erhitzen, ca. **8 Minuten**. Pfanne höchstens halb voll.",
+          "text": "Butterschmalz in der Pfanne **1 cm** hoch auf **Stufe 6** schmelzen und auf **170 °C** erhitzen, ca. **8 Minuten**.",
           "timer": 8,
           "frei": true,
           "dabei": "Fett im Blick behalten",
           "waehrend": null,
-          "hinweis": "Fett nie allein lassen. Ab {=3} Schnitzeln: Ofen auf 80 °C.",
-          "fertig": "das Thermometer 170 °C zeigt"
+          "hinweis": "Fett nie allein lassen. Deckel bereitlegen, kein Wasser in die Nähe.",
+          "fertig": "das Thermometer 170 °C zeigt oder am Holzstiel feine Blasen aufsteigen"
         },
         {
           "id": "s01",
@@ -296,48 +298,50 @@
         },
         {
           "id": "s03",
-          "text": "Petersilie unterheben, salzen und zugedeckt auf **Stufe 2** warm halten.",
+          "text": "Petersilie unterheben, mit Salz würzen und zugedeckt auf **Stufe 1** warm halten.",
           "timer": null,
           "waehrend": "anrichten/s04"
         },
         {
           "id": "s05",
-          "text": "Schnitzel nacheinander: je eines beidseitig leicht salzen, in Mehl wenden, abklopfen, durch das Ei ziehen und in den Bröseln wenden.",
+          "text": "Das erste Schnitzel beidseitig mit feinem Salz würzen, in Mehl wenden, abklopfen, durch das Ei ziehen und in den Bröseln wenden.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Brösel nicht andrücken. Das nächste erst panieren, wenn das vorige aus der Pfanne ist."
+          "hinweis": "Das Salz reicht für alle. Brösel nicht andrücken. Das nächste erst später panieren."
         },
         {
           "id": "s10",
-          "text": "Das Schnitzel sofort vom Körper weg ins Fett gleiten lassen und **1,5–2 Minuten** unter Rütteln goldbraun backen.",
+          "text": "Das Schnitzel vom Körper weg ins Fett gleiten lassen, **1,5–2 Minuten** goldbraun backen, dabei rütteln und Fett darüberlöffeln.",
           "timer": 1.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Fett bei 165–175 °C halten: zu heiß Stufe 4, zu kalt Stufe 7."
         },
         {
           "id": "s11",
-          "text": "Wenden und weitere **1,5–2 Minuten** unter Rütteln backen, dann auf Küchenpapier legen.",
+          "text": "Wenden und weitere **1,5–2 Minuten** backen, dabei rütteln und Fett darüberlöffeln. Dann auf Küchenpapier legen.",
           "timer": 1.5,
           "frei": false,
           "waehrend": null
         },
         {
           "id": "s13",
-          "text": "Wieder **170 °C** abwarten, dann das zweite Schnitzel genauso salzen und panieren.",
+          "text": "Wieder **170 °C** abwarten, dann das zweite Schnitzel genauso würzen und panieren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nur ein Schnitzel? Weiter bis zum Servieren. Ab {=3}: Fertige bei 80 °C warm halten."
         },
         {
           "id": "s14",
-          "text": "Das zweite Schnitzel vom Körper weg ins Fett gleiten lassen und **1,5–2 Minuten** unter Rütteln goldbraun backen.",
+          "text": "Das zweite Schnitzel vom Körper weg ins Fett gleiten lassen, **1,5–2 Minuten** goldbraun backen, dabei rütteln und Fett darüberlöffeln.",
           "timer": 1.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Fett bei 165–175 °C halten: zu heiß Stufe 4, zu kalt Stufe 7."
         },
         {
           "id": "s16",
-          "text": "Wenden und weitere **1,5–2 Minuten** unter Rütteln backen, dann auf Küchenpapier legen.",
+          "text": "Wenden und weitere **1,5–2 Minuten** backen, dabei rütteln und Fett darüberlöffeln. Dann auf Küchenpapier legen.",
           "timer": 1.5,
           "frei": false,
           "waehrend": null,
@@ -345,9 +349,10 @@
         },
         {
           "id": "s15",
-          "text": "Mit der Zitrone in Spalten und den Kartoffeln sofort auf warmen Tellern servieren.",
+          "text": "Schnitzel mit Zitronenspalten und Kartoffeln sofort auf den warmen Tellern servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Herd und Ofen aus. Nichts auf die Panade legen, sonst weicht sie auf."
         }
       ]
     }
