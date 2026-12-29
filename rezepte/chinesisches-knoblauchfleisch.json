@@ -90,13 +90,13 @@
         },
         {
           "id": "s03",
-          "text": "Mit Zucker, Sojasauce, Brühe und Sherry mischen.",
+          "text": "Knoblauch in einer Schüssel mit Zucker, Sojasauce, Brühe und Sherry zur Marinade verrühren.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "Fleisch hineingeben und **60 Minuten** ziehen lassen.",
+          "text": "Fleisch in die Marinade geben und **60 Minuten** ziehen lassen.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
@@ -104,32 +104,36 @@
         },
         {
           "id": "s05",
-          "text": "Fleisch ca. **5 Minuten** abtropfen lassen, die Marinade aufbewahren.",
+          "text": "Fleisch in einem Sieb über einer Schüssel ca. **5 Minuten** abtropfen lassen, die Marinade auffangen.",
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "fertig": "keine Marinade mehr abtropft"
+          "fertig": "keine Marinade mehr abtropft",
+          "hinweis": "Danach das Fleisch trocken tupfen, so bräunt es besser."
         },
         {
           "id": "s06",
           "text": "**4 EL** Olivenöl in einer Pfanne auf **Stufe 8** erhitzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Öl leicht schimmert"
         },
         {
           "id": "s07",
-          "text": "Fleisch **3–4 Minuten** unter ständigem Rühren braten.",
-          "timer": 3,
+          "text": "Fleisch in kleinen Portionen je **2–3 Minuten** unter ständigem Rühren braten und auf einen Teller geben.",
+          "timer": 2,
           "frei": false,
           "waehrend": null,
-          "fertig": "das Fleisch außen gebräunt und innen noch rosa ist"
+          "fertig": "das Fleisch außen gebräunt und innen noch rosa ist",
+          "hinweis": "Höchstens {=250} g auf einmal, sonst zieht es Wasser und wird grau."
         },
         {
           "id": "s08",
-          "text": "Restliche Marinade zugeben und noch **1 Minute** schmoren.",
+          "text": "Marinade in der Pfanne **1 Minute** sprudelnd kochen, dann das Fleisch mit seinem Saft kurz darin schwenken.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Marinade muss richtig kochen. Danach den Herd ausschalten."
         }
       ]
     }
