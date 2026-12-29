@@ -108,24 +108,25 @@
           "name": "Limettensaft"
         },
         {
-          "menge": 0.5,
-          "einheit": "Bund",
+          "menge": 15,
+          "einheit": "g",
           "name": "Koriander",
-          "vorbereitung": "grob gehackt, zum Garnieren"
+          "vorbereitung": "ca. ein halbes Bund, grob gehackt, zum Garnieren"
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Zitronengras und Kaffirlimettenblätter vierteln, Thai-Chilis dritteln.",
+          "text": "Zitronengras andrücken und vierteln, Kaffirlimettenblätter vierteln, Thai-Chilis dritteln.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Galgant und Pilze in Scheiben schneiden.",
+          "text": "Galgant und Shiitake oder Champignons in Scheiben schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Bei Shiitake die Stiele entfernen, sie bleiben zäh."
         },
         {
           "id": "s03",
@@ -135,9 +136,11 @@
         },
         {
           "id": "s04",
-          "text": "Brühe, Zitronengras und Galgant im Topf auf **Stufe 9** aufkochen.",
+          "text": "Brühe, Zitronengras und Galgant im Topf auf **Stufe 7** aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Dabeibleiben, die wenige Brühe verkocht schnell.",
+          "fertig": "die Brühe sprudelnd kocht"
         },
         {
           "id": "s05",
@@ -147,9 +150,16 @@
         },
         {
           "id": "s06",
-          "text": "Pilze, Thai-Chilis und Tofu dazugeben.",
+          "text": "Shiitake oder Champignons, Thai-Chilis und Tofu dazugeben.",
           "timer": null,
           "waehrend": null
+        },
+        {
+          "id": "s10",
+          "text": "Die Suppe auf **Stufe 6** erhitzen.",
+          "timer": null,
+          "waehrend": null,
+          "fertig": "sie leise köchelt"
         },
         {
           "id": "s07",
@@ -160,17 +170,24 @@
           "fertig": "die Pilze weich sind und die Suppe kräftig duftet"
         },
         {
+          "id": "s11",
+          "text": "Den Koriander grob hacken.",
+          "timer": null,
+          "waehrend": "tom-kha/s07"
+        },
+        {
           "id": "s08",
           "text": "Den Topf vom Herd nehmen und den Limettensaft einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Herd aus. Abschmecken: mehr Limettensaft für Säure, mehr Fischsauce für Salz."
         },
         {
           "id": "s09",
           "text": "Die Suppe auf Teller verteilen und mit Koriander garnieren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Galgant und Blätter nicht mitessen"
+          "hinweis": "Zitronengras, Galgant und Limettenblätter nicht mitessen."
         }
       ]
     }
