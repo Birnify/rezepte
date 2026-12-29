@@ -14,6 +14,7 @@
   "bild": "bilder/philly-cheese-steak-sandwich.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/2220831355433935/Philly-Cheese-Steak-Sandwich.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [
+    "Das Steak vorher 30 Minuten anfrieren, dann lässt es sich leichter schneiden.",
     "Statt Provolone geht auch dünn geschnittener Mozzarella.",
     "Optional etwas Ketchup auf die Fleischmischung geben, bevor der Brötchendeckel daraufkommt."
   ],
@@ -109,6 +110,25 @@
       ],
       "schritte": [
         {
+          "id": "s10",
+          "text": "Zwiebeln, Champignons und Paprika dünn schneiden, Knoblauch in sehr feine Scheiben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s03",
+          "text": "Die Baguettebrötchen längs durchschneiden und etwas aushöhlen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s11",
+          "text": "Das Rindersteak quer zur Faser in sehr dünne Scheiben schneiden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Danach Brett, Messer und Hände heiß waschen."
+        },
+        {
           "id": "s01",
           "text": "Eine große Edelstahlpfanne auf **Stufe 5** erhitzen und das Öl hineingeben.",
           "timer": null,
@@ -120,13 +140,8 @@
           "timer": 8,
           "frei": false,
           "waehrend": null,
-          "hinweis": "gelegentlich umrühren"
-        },
-        {
-          "id": "s03",
-          "text": "Die Baguettebrötchen längs durchschneiden und etwas aushöhlen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Gelegentlich umrühren.",
+          "fertig": "die Zwiebeln weich und leicht gebräunt sind"
         },
         {
           "id": "s04",
@@ -143,7 +158,7 @@
         },
         {
           "id": "s06",
-          "text": "Das Rindersteak in Scheiben auf die freie Fläche geben, höchstens **2 Minuten** braten, dann alles vermischen.",
+          "text": "Auf **Stufe 7** schalten, Rindersteak auf die freie Fläche geben, salzen, höchstens **2 Minuten** braten, dann alles vermischen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
@@ -152,17 +167,13 @@
           "id": "s07",
           "text": "Die Mischung in der Pfanne in Portionen teilen, je Brötchen eine, und mit dem Provolone belegen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Auf Stufe 3 stellen und zudecken: Der Käse schmilzt in 1–2 Minuten.",
+          "fertig": "der Käse geschmolzen ist"
         },
         {
           "id": "s08",
-          "text": "Ist der Käse geschmolzen, je eine Portion auf eine Brötchenunterseite geben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s09",
-          "text": "Mit der Oberseite bedecken.",
+          "text": "Herd ausschalten, je eine Portion auf eine Brötchenunterseite geben und mit der Oberseite bedecken.",
           "timer": null,
           "waehrend": null
         }
