@@ -4,7 +4,9 @@
   "kurztitel": "Semmelknödel",
   "untertitel": "Locker, mit gerösteten Brotwürfeln und glatter Oberfläche",
   "kategorie": "Beilage",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 55,
@@ -14,30 +16,27 @@
   "bild": "bilder/semmelknoedel-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt 4 Knödel",
-    "Lockere Semmelknödel mit sichtbaren Brotwürfeln, Röstaroma aus den in Butter gebräunten Würfeln und einer glatten Oberfläche. Ruhezeit: 30 Minuten, die Brötchen müssen 2–3 Tage alt sein.",
-    "Verhältnis: auf 200 g trockenes Brot kommen 170 ml Milch und 2 Eier. Je trockener das Brot, desto mehr Milch nimmt es auf; frische Brötchen als Würfel 25 Minuten bei 120 °C Umluft im Ofen trocknen.",
-    "Sieden, nicht kochen: Sprudelndes Wasser reißt die Oberfläche auf und laugt die Knödel aus. Der Topf bleibt offen.",
-    "Den Probeknödel nicht auslassen. Brot saugt jedes Mal anders, und nur der Probeknödel zeigt, ob die Bindung stimmt.",
-    "Variante Serviettenknödel: Die Masse auf ein mit Wasser befeuchtetes, mit Butter bestrichenes Stück Frischhaltefolie geben und zu einer Rolle von 6 cm Durchmesser und ca. 20 cm Länge formen. Fest einrollen, die Enden verdrehen und die Rolle zusätzlich in Alufolie oder ein Passiertuch wickeln und abbinden. 40 Minuten im siedenden Wasser auf Stufe 4 garen, 5 Minuten ruhen lassen und in 2 cm dicke Scheiben schneiden. Die Scheiben in 20 g Butter 2 Minuten je Seite auf Stufe 5 goldbraun braten.",
-    "Verfeinern: 40 g fein gewürfelten, ausgelassenen Speck oder 20 g fein geriebenen Bergkäse unter die Masse mischen.",
-    "Vorbereiten: Die Masse hält abgedeckt 4 Stunden im Kühlschrank. Gegarte Knödel am nächsten Tag in Scheiben schneiden und in Butter braten. Roh geformte Knödel bis 2 Monate einfrieren und gefroren 25 Minuten sieden.",
-    "Anrichten: je 2 Knödel neben das Fleisch in die Sauce setzen, mit 1 TL Beurre noisette beträufeln und mit wenig Schnittlauch bestreuen. Dazu passen Rahmpilze, Schmorgerichte, Rotweinjus und Rotkohl.",
+    "Ergibt 4 Knödel. Frische Brötchen als Würfel 25 Minuten bei 120 °C Umluft trocknen.",
+    "Die Masse hält abgedeckt 4 Stunden im Kühlschrank. Roh geformt 2 Monate einfrieren, gefroren 25 Minuten sieden.",
+    "Serviettenknödel: in gebutterter Folie und Tuch zur 6-cm-Rolle, 40 Minuten auf Stufe 4 sieden, 5 Minuten ruhen lassen.",
+    "Reste und Serviettenknödel in Scheiben schneiden und in Butter braten.",
+    "Verfeinern: 20 g geriebener Bergkäse oder 40 g ausgelassener Speck (dann nicht vegetarisch).",
     "Bild: https://commons.wikimedia.org/wiki/File:Semmelkn%C3%B6del.jpg (CC BY-SA 2.5, Wikimedia Commons)"
   ],
   "geraete": [
     "breiter Topf",
-    "Schaumkelle"
+    "Schaumkelle",
+    "Kerntemperaturthermometer"
   ],
   "bewertung": null,
   "gekocht": [],
   "status": "aktiv",
   "bausteine": [
     {
-      "id": "knoedel",
-      "name": "Semmelknödel",
-      "kuerzel": "Se",
-      "farbe": "#111111",
+      "id": "masse",
+      "name": "Knödelmasse",
+      "kuerzel": "Km",
+      "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -47,11 +46,8 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 55,
-      "geraete": [
-        "breiter Topf",
-        "Schaumkelle"
-      ],
+      "arbeit": 25,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 200,
@@ -109,7 +105,116 @@
           "einheit": "g",
           "name": "Petersilie, glatt",
           "vorbereitung": "fein geschnitten"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "Brötchen **1 cm** groß würfeln, Zwiebeln sehr fein würfeln und Petersilie fein schneiden.",
+          "timer": null,
+          "waehrend": null
         },
+        {
+          "id": "s02",
+          "text": "**50 g** der Brötchenwürfel abnehmen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s03",
+          "text": "**15 g** Butter in einer Pfanne auf **Stufe 5** aufschäumen lassen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s04",
+          "text": "Die **50 g** Brötchenwürfel darin **3–4 Minuten** rundum goldbraun rösten.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Würfel rundum goldbraun und knusprig sind"
+        },
+        {
+          "id": "s05",
+          "text": "Die gerösteten Würfel mit den übrigen **150 g** Brötchenwürfeln in eine große Schüssel geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s06",
+          "text": "Restliche **20 g** Butter in derselben Pfanne auf **Stufe 4** schmelzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s07",
+          "text": "Zwiebel darin **4–5 Minuten** glasig und weich dünsten, ohne Farbe.",
+          "timer": 4,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Zwiebeln glasig und weich sind, ohne Farbe"
+        },
+        {
+          "id": "s08",
+          "text": "**170 ml** Milch angießen und auf **Stufe 5** lauwarm werden lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Dann vom Herd ziehen und die Platte ausschalten, sonst stocken die Eier.",
+          "fertig": "die Milch lauwarm ist, etwa handwarm"
+        },
+        {
+          "id": "s09",
+          "text": "**2** Eier mit **4 g** Salz, Muskat und etwas weißem Pfeffer verquirlen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s10",
+          "text": "Zwiebelmilch, Eier und **10 g** Petersilie über die Brotwürfel geben.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s11",
+          "text": "Mit den Händen locker untermischen, bis alles gleichmäßig feucht ist.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht kneten, die Würfel sollen erkennbar bleiben."
+        },
+        {
+          "id": "s12",
+          "text": "Masse leicht andrücken und abgedeckt **30 Minuten** durchziehen lassen.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "die Masse feucht ist, beim Drücken hält und keine Milch am Schüsselboden steht"
+        }
+      ]
+    },
+    {
+      "id": "knoedel",
+      "name": "Knödel garen",
+      "kuerzel": "Se",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "braucht": [
+        "masse"
+      ],
+      "geraete": [
+        "breiter Topf",
+        "Schaumkelle",
+        "Kerntemperaturthermometer"
+      ],
+      "zutaten": [
         {
           "menge": 2,
           "einheit": "EL",
@@ -122,94 +227,27 @@
           "name": "Salz, fein",
           "vorbereitung": "für das Kochwasser, 10 g je Liter",
           "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Milch",
+          "vorbereitung": "nur bei Bedarf"
         }
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "**50 g** der Brötchenwürfel abnehmen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s02",
-          "text": "**15 g** Butter in einer Pfanne auf **Stufe 5** aufschäumen lassen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s03",
-          "text": "Die **50 g** Brötchenwürfel darin **3–4 Minuten** rundum goldbraun rösten.",
-          "timer": 3,
-          "frei": false,
-          "waehrend": null
-        },
-        {
-          "id": "s04",
-          "text": "Mit den übrigen **150 g** Brötchenwürfeln in eine große Schüssel geben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s05",
-          "text": "Restliche **20 g** Butter in derselben Pfanne auf **Stufe 4** schmelzen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s06",
-          "text": "Zwiebel darin **4–5 Minuten** glasig und weich dünsten, ohne Farbe.",
-          "timer": 4,
-          "frei": false,
-          "waehrend": null
-        },
-        {
-          "id": "s07",
-          "text": "**170 ml** Milch angießen und auf **Stufe 5** lauwarm werden lassen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Dann vom Herd ziehen, sonst stocken später die Eier",
-          "fertig": "die Milch ca. 40 °C hat"
-        },
-        {
-          "id": "s08",
-          "text": "Eier mit **4 g** Salz, Muskat und etwas weißem Pfeffer verquirlen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s09",
-          "text": "Zwiebelmilch, Eier und **10 g** Petersilie über die Brotwürfel geben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s10",
-          "text": "Mit den Händen locker untermischen, bis alles gleichmäßig feucht ist.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "nicht kneten, Würfel erkennbar lassen"
-        },
-        {
-          "id": "s11",
-          "text": "Masse leicht andrücken und abgedeckt **30 Minuten** durchziehen lassen.",
-          "timer": 30,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "die Masse feucht ist, beim Drücken hält und keine Milch am Schüsselboden steht"
-        },
-        {
           "id": "s13",
           "text": "**{3} l** Wasser im breiten Topf auf **Stufe 9** aufkochen.",
           "timer": null,
-          "waehrend": "knoedel/s11"
+          "waehrend": "masse/s12"
         },
         {
           "id": "s14",
-          "text": "**30 g** Salz darin lösen, auf **Stufe 4** zurückschalten und nur sieden lassen.",
+          "text": "**30 g** Salz darin lösen, Deckel auflegen und auf **Stufe 3** heiß halten.",
           "timer": null,
-          "waehrend": "knoedel/s11",
-          "hinweis": "Nicht sprudeln: ca. 90–95 °C, einzelne Bläschen"
+          "waehrend": "masse/s12",
+          "hinweis": "Nicht kochen lassen."
         },
         {
           "id": "s15",
@@ -219,24 +257,19 @@
         },
         {
           "id": "s16",
-          "text": "Probeknödel **5 Minuten** im siedenden Wasser garen.",
-          "timer": 5,
-          "frei": false,
-          "waehrend": null
-        },
-        {
-          "id": "s17",
-          "text": "Franst er aus: **1–2 EL** Semmelbrösel untermischen, **5 Minuten** quellen lassen.",
+          "text": "Deckel abnehmen, den Probeknödel ins Wasser geben und auf **Stufe 4** **5 Minuten** garen.",
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Danach noch einen Probeknödel garen."
+          "hinweis": "Nur einzelne Bläschen, ca. 90–95 °C. Danach kosten und bei Bedarf nachwürzen.",
+          "fertig": "er zusammenhält und innen locker ist"
         },
         {
-          "id": "s18",
-          "text": "Ist er hart und kompakt, **1–2 EL** Milch untermischen.",
+          "id": "s17",
+          "text": "Franst er aus, **1–2 EL** Semmelbrösel untermischen; ist er hart, **1–2 EL** Milch.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Dann neuen Probeknödel garen; mit Bröseln vorher 5 Minuten quellen lassen."
         },
         {
           "id": "s19",
@@ -263,20 +296,15 @@
           "timer": 18,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Sinken erst ab, steigen dann auf. Vorsichtig wenden",
+          "hinweis": "Sinken erst ab, steigen dann auf. Vorsichtig wenden.",
           "fertig": "der Kern ca. 85 °C hat und sie innen locker, nicht teigig sind"
         },
         {
           "id": "s24",
-          "text": "Mit der Schaumkelle herausheben und auf einem Tuch kurz abtropfen lassen.",
+          "text": "Mit der Schaumkelle herausheben, kurz auf einem Tuch abtropfen lassen und sofort servieren.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s25",
-          "text": "Sofort servieren.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         }
       ]
     }
