@@ -14,12 +14,10 @@
   "bild": "bilder/entenbrust-rosa-mit-portwein-orangen.jpg",
   "quelle": "Claude",
   "notizen": [
+    "Weibliche Brust (200–250 g) je Person; eine männliche (350–400 g) für zwei: 12–16 Minuten Ofen, 1 Prozent Salz.",
     "Noch knusprigere Haut: gesalzene Brüste am Vortag offen auf einem Gitter 12–24 Stunden im Kühlschrank trocknen.",
     "Statt Kalbsfond: 2 Demi-Glace-Würfel à 60 ml und 60 ml Wasser, dann nur 5–6 Minuten auf ca. 80 ml einkochen.",
-    "Oder Rotweinjus (Sterne-Niveau) vom Vortag statt dieses Jus: nur Bratensatz und Fleischsaft einrühren.",
-    "Weibliche Brust (200–250 g) je Person. Eine männliche (350–400 g) für zwei: 12–16 Minuten Ofen, 1 Prozent Salz.",
-    "Entenfett (ca. 50–60 g) gesiebt 4 Wochen kühl haltbar, ideal für Röstkartoffeln oder Rotkohl.",
-    "Dazu Rotkohl und Kartoffelklöße, oder leichter Kartoffelpüree und glasierte Bundmöhren.",
+    "Dazu Rotkohl und Kartoffelklöße oder Püree mit glasierten Bundmöhren. Das Entenfett für Röstkartoffeln aufheben.",
     "Bild: https://commons.wikimedia.org/wiki/File:Magret_de_pato_-_listo_para_ser_cortado.jpg (CC BY-SA 2.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -27,7 +25,8 @@
     "Kerntemperaturthermometer",
     "Sauteuse",
     "Gitter mit Blech",
-    "feines Sieb"
+    "feines Sieb",
+    "kleiner Topf"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -48,6 +47,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "geraete": [
+        "Edelstahlpfanne",
+        "Gitter mit Blech",
+        "Kerntemperaturthermometer"
+      ],
       "zutaten": [
         {
           "menge": 2,
@@ -70,7 +74,7 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "So gart das Fleisch gleichmäßig."
+          "hinweis": "Von der Orange jetzt 5 cm Schale dünn abschneiden, dann den Saft auspressen."
         },
         {
           "id": "s02",
@@ -182,7 +186,7 @@
           "timer": 8,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Nicht abdecken. Endwert 57–58 °C"
+          "hinweis": "Nicht abdecken. Ofen aus, Teller hineinstellen. Endwert 57–58 °C."
         }
       ]
     },
@@ -201,6 +205,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 25,
+      "geraete": [
+        "Sauteuse"
+      ],
       "zutaten": [
         {
           "menge": 5,
@@ -249,46 +256,46 @@
           "id": "s01",
           "text": "**5 g** Butter in einer Sauteuse auf **Stufe 5** aufschäumen lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ente/s01"
         },
         {
           "id": "s02",
           "text": "Schalotte darin **3 Minuten** weich schwitzen.",
           "timer": 3,
           "frei": false,
-          "waehrend": null
+          "waehrend": "ente/s01"
         },
         {
           "id": "s03",
           "text": "Thymian und Pfefferkörner zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ente/s01"
         },
         {
           "id": "s04",
           "text": "Mit **60 ml** Portwein und **60 ml** Orangensaft ablöschen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ente/s01"
         },
         {
           "id": "s05",
           "text": "In **5–6 Minuten** auf ca. **{2} EL** sirupartig auf **Stufe 7** einkochen.",
           "timer": 5,
           "frei": false,
-          "waehrend": null
+          "waehrend": "ente/s01"
         },
         {
           "id": "s06",
           "text": "**300 ml** Kalbsfond angießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "ente/s01"
         },
         {
           "id": "s07",
-          "text": "In **10–12 Minuten** auf ca. **{80} ml** auf **Stufe 7** einkochen.",
+          "text": "Den Jus in **10–12 Minuten** auf **Stufe 7** auf ca. **{80} ml** einkochen, dann vom Herd ziehen.",
           "timer": 10,
           "frei": false,
-          "waehrend": null,
+          "waehrend": "ente/s01",
           "hinweis": "Dabei Schaum abheben"
         }
       ]
@@ -311,6 +318,12 @@
       "braucht": [
         "ente",
         "jus"
+      ],
+      "geraete": [
+        "Edelstahlpfanne",
+        "Sauteuse",
+        "feines Sieb",
+        "kleiner Topf"
       ],
       "zutaten": [
         {
@@ -365,16 +378,17 @@
         },
         {
           "id": "s02",
-          "text": "Bratensatz mit **2 EL** Wasser auf **Stufe 5** lösen und zum Jus geben.",
+          "text": "Bratensatz mit **2 EL** Wasser auf **Stufe 5** lösen und zum Jus in die Sauteuse geben.",
           "timer": null,
           "waehrend": "ente/s17"
         },
         {
           "id": "s03",
-          "text": "Schale der Bio-Orange zugeben und **2 Minuten** auf **Stufe 3** ziehen lassen.",
+          "text": "Schale der Bio-Orange zum Jus geben und **2 Minuten** auf **Stufe 3** ziehen lassen.",
           "timer": 2,
           "frei": false,
-          "waehrend": "ente/s17"
+          "waehrend": "ente/s17",
+          "hinweis": "Nur der Streifen, ohne Weißes."
         },
         {
           "id": "s04",
@@ -407,7 +421,7 @@
           "text": "Mit **0,5 TL** Sherryessig und Salz abschmecken, nicht mehr kochen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Zu dick: **1–2 EL** Wasser einrühren."
+          "hinweis": "Danach Herd aus. Zu dick: **1–2 EL** Wasser einrühren."
         },
         {
           "id": "s09",
@@ -424,7 +438,7 @@
         },
         {
           "id": "s11",
-          "text": "Beilage, z. B. Püree als Nocke, links auf vorgewärmte Teller setzen.",
+          "text": "Beilage, z. B. Püree als Nocke, links auf die warmen Teller setzen.",
           "timer": null,
           "waehrend": null
         },
