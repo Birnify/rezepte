@@ -4,7 +4,9 @@
   "kurztitel": "Kaiserschmarrn",
   "untertitel": "mit Rosinen und Puderzucker aus der zugedeckten Pfanne",
   "kategorie": "Dessert",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 25,
@@ -13,9 +15,7 @@
   },
   "bild": "bilder/tiroler-kaiserschmarrn.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/1014251206624261/Tiroler-Kaiserschmarrn.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
-  "notizen": [
-    "Ist der Teig zu schwer, um ihn im Ganzen zu wenden, vorher in vier Teile teilen."
-  ],
+  "notizen": [],
   "geraete": [
     "beschichtete Pfanne mit Deckel",
     "Pfannenwender"
@@ -100,7 +100,7 @@
         },
         {
           "id": "s02",
-          "text": "Die Eier hineinschlagen und vorsichtig unterheben.",
+          "text": "Die Eier hineinschlagen und nur kurz unterrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -108,11 +108,20 @@
           "id": "s03",
           "text": "Butter in einer beschichteten Pfanne auf **Stufe 5** erhitzen und den Teig hineingeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Deckel bereitlegen."
         },
         {
           "id": "s04",
-          "text": "Mit Rosinen bestreuen und zugedeckt je Seite ca. **4 Minuten** backen.",
+          "text": "Mit Rosinen bestreuen und zugedeckt ca. **4 Minuten** backen.",
+          "timer": 4,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Unterseite goldgelb und die Oberfläche fast gestockt ist"
+        },
+        {
+          "id": "s08",
+          "text": "Den Schmarrn wenden und zugedeckt weitere **4 Minuten** backen.",
           "timer": 4,
           "frei": false,
           "waehrend": null,
@@ -127,9 +136,12 @@
         },
         {
           "id": "s06",
-          "text": "Den Deckel noch einmal kurz auflegen, dann alles verrühren.",
-          "timer": null,
-          "waehrend": null
+          "text": "Den Deckel noch einmal **1 Minute** auflegen, dann alles verrühren.",
+          "timer": 1,
+          "waehrend": null,
+          "frei": false,
+          "hinweis": "Danach den Herd ausschalten.",
+          "fertig": "der Zucker geschmolzen ist"
         },
         {
           "id": "s07",
