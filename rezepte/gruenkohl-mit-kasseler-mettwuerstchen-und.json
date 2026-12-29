@@ -19,7 +19,8 @@
     "Statt Kartoffelmehl binden auch Haferflocken."
   ],
   "geraete": [
-    "Bräter"
+    "Bräter",
+    "Kerntemperaturthermometer"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -104,6 +105,12 @@
       ],
       "schritte": [
         {
+          "id": "s08",
+          "text": "Die Zwiebel schälen und würfeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s01",
           "text": "Butterschmalz im Bräter auf **Stufe 6** erhitzen.",
           "timer": null,
@@ -111,19 +118,22 @@
         },
         {
           "id": "s02",
-          "text": "Zwiebelwürfel und Speckscheiben darin anbraten.",
+          "text": "Zwiebel und Speck darin anbraten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Zwiebel glasig ist"
         },
         {
           "id": "s03",
-          "text": "Den Grünkohl zufügen und etwas angehen lassen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Den gefrorenen Grünkohl zufügen und unter Rühren ca. **5 Minuten** auftauen lassen.",
+          "timer": 5,
+          "waehrend": null,
+          "frei": false,
+          "fertig": "der Kohl zusammengefallen ist"
         },
         {
           "id": "s04",
-          "text": "Mit **100 ml** Brühe ablöschen, salzen, pfeffern, Muskat und Senf einrühren.",
+          "text": "Mit **100 ml** Brühe ablöschen, mit Salz, Pfeffer, Muskat und Senf würzen.",
           "timer": null,
           "waehrend": null
         },
@@ -133,11 +143,12 @@
           "timer": 45,
           "frei": true,
           "waehrend": null,
-          "fertig": "der Kohl weich und dunkelgrün ist"
+          "fertig": "der Kohl weich und dunkelgrün ist",
+          "dabei": "ab und zu umrühren"
         },
         {
           "id": "s06",
-          "text": "Würste dazugeben, bei Bedarf Brühe nachgießen und **30 Minuten** weitergaren.",
+          "text": "Die Mettenden zugeben, bei Bedarf die übrigen **100 ml** Brühe angießen und zugedeckt **30 Minuten** weitergaren.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
@@ -172,7 +183,8 @@
         "gruenkohl"
       ],
       "geraete": [
-        "Bräter"
+        "Bräter",
+        "Kerntemperaturthermometer"
       ],
       "zutaten": [
         {
@@ -209,24 +221,35 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Grünkohl auf **Stufe 5** wieder erhitzen und erst jetzt das Kasseler zugeben.",
-          "timer": null,
-          "waehrend": null
+          "text": "Grünkohl auf **Stufe 5** unter Rühren ca. **10 Minuten** erhitzen, dann die Kasseler-Koteletts zugeben.",
+          "timer": 10,
+          "waehrend": null,
+          "frei": false,
+          "fertig": "der Kohl und die Würste durch und durch heiß sind"
         },
         {
           "id": "s02",
-          "text": "Kasseler ca. **20 Minuten** auf **Stufe 3** mitgaren, bei Bedarf noch etwas Brühe angießen.",
+          "text": "Kasseler zugedeckt ca. **20 Minuten** auf **Stufe 3** mitgaren, bei Bedarf etwas Wasser angießen.",
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "hinweis": "So bleibt es saftig, und nichts brennt an",
+          "hinweis": "So bleibt es saftig, und nichts brennt an.",
           "fertig": "das Kasseler im Kern 65 °C hat"
         },
         {
           "id": "s03",
-          "text": "Kartoffeln mit Schale in Salzwasser auf **Stufe 9** aufkochen.",
+          "text": "Kartoffeln waschen und mit Schale in Wasser mit Salz auf **Stufe 9** aufkochen.",
+          "timer": 8,
+          "waehrend": "anrichten/s02",
+          "frei": true,
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
+          "id": "s08",
+          "text": "Kartoffelmehl mit wenig kaltem Wasser glatt rühren.",
           "timer": null,
-          "waehrend": "anrichten/s02"
+          "waehrend": "anrichten/s02",
+          "hinweis": "Haferflocken statt Mehl: später trocken in den Kohl rühren, 5 Minuten köcheln."
         },
         {
           "id": "s04",
@@ -238,9 +261,10 @@
         },
         {
           "id": "s05",
-          "text": "Kartoffeln abgießen, in der Butter schwenken und würzen.",
+          "text": "Kartoffeln abgießen, in der Butter schwenken und mit Salz würzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Zugedeckt auf Stufe 1 warm halten, bis der Kohl fertig ist."
         },
         {
           "id": "s06",
@@ -255,14 +279,8 @@
           "waehrend": null
         },
         {
-          "id": "s08",
-          "text": "Kartoffelmehl mit wenig kaltem Wasser glatt rühren.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s09",
-          "text": "Unter den Grünkohl rühren und kurz aufkochen, bis er bindet.",
+          "text": "Angerührtes Kartoffelmehl unter den Grünkohl rühren und auf **Stufe 6** kurz aufkochen, bis er bindet.",
           "timer": null,
           "waehrend": null
         },
@@ -270,7 +288,8 @@
           "id": "s10",
           "text": "Grünkohl mit Kasseler, Mettenden, Speck und Kartoffeln auf Tellern anrichten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Herd ausschalten."
         }
       ]
     }
