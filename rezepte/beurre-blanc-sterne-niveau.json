@@ -4,7 +4,9 @@
   "kurztitel": "Beurre blanc",
   "untertitel": "aufgeschlagene Buttersauce mit Weißwein und Schalotte",
   "kategorie": "Soßen",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 20,
@@ -14,25 +16,19 @@
   "bild": "bilder/beurre-blanc-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Aufgeschlagene Buttersauce ohne Ei: leicht, säuerlich-frisch und cremig. Gebunden wird sie nur durch die Milchbestandteile der Butter, deshalb zählt die Temperatur.",
-    "Verhältnis: 2 EL Reduktion auf 100 g Butter. Für 4 Portionen alles verdoppeln.",
-    "Temperaturfenster: 50–58 °C. Über 60 °C trennt sich das Butterfett, unter 45 °C wird die Sauce fest. Kalte Butter und kleine Portionen sind die Temperaturregelung.",
-    "Warmhalten: höchstens 30 Minuten bei 50–55 °C, am besten in einer mit heißem Wasser vorgewärmten Thermoskanne oder im Wasserbad neben dem Herd, zwischendurch umschwenken. Auf vorgewärmte, aber nicht heiße Teller geben. Nicht aufwärmen.",
-    "Stabiler für Gäste: nach dem Einkochen 1 EL Sahne zur Reduktion geben und einmal aufkochen, dann erst die Butter einmontieren. Die Sauce verträgt so einige °C mehr und hält länger.",
-    "Rettung, wenn sie bricht (klar-ölig, dünn): sofort vom Herd nehmen, 1 EL kaltes Wasser oder 1 Eiswürfel zugeben und kräftig aufschlagen oder mit dem Stabmixer mixen. Hilft das nicht, 1 EL Sahne in einem sauberen Topf aufkochen und die gebrochene Sauce nach und nach einschlagen.",
-    "Fehlerbild zu sauer oder zu scharf: Reduktion zu wenig eingekocht oder zu wenig Butter. 10–20 g Butter mehr einmontieren.",
-    "Fehlerbild zu dick und fest: zu kalt geworden. Auf Stufe 2 unter Rühren auf 50 °C bringen oder 1 TL warmes Wasser einrühren.",
-    "Beurre rouge: statt Weißwein und Weißweinessig 100 ml trockenen Rotwein (z. B. Pinot Noir) und 20 ml Rotweinessig auf 2 EL einkochen, sonst gleich. Zu Lachs, Zander, Kalbsfilet.",
-    "Mit Fischfond (Beurre blanc nantais zu Fisch): 100 ml Fischfond zusammen mit Wein und Essig auf ca. 3 EL einkochen und nur 80 g Butter einmontieren. Schmeckt voller und ist etwas stabiler.",
-    "Weitere Varianten: am Ende 1 TL Schnittlauchröllchen, 1 Prise Safran (in der Reduktion mitkochen) oder 1 TL Forellenkaviar unterziehen.",
-    "Passt zu gebratenem und pochiertem Fisch, Jakobsmuscheln, Garnelen, Hummer, Spargel und Lauch.",
+    "Über 60 °C trennt sich das Fett, unter 45 °C wird sie fest. Höchstens 30 Min. bei 50–55 °C warm halten, nicht aufwärmen.",
+    "Gebrochen: vom Herd, 1 EL kaltes Wasser oder 1 Eiswürfel zugeben und kräftig aufschlagen.",
+    "Stabiler für Gäste: nach dem Einkochen 1 EL Sahne zugeben und aufkochen, dann erst die Butter.",
+    "Beurre rouge: statt Weißwein und Essig 100 ml Rotwein und 20 ml Rotweinessig. Zu Lachs, Zander, Kalb.",
+    "Passt zu Fisch, Jakobsmuscheln, Garnelen, Spargel und Lauch.",
     "Bild: https://commons.wikimedia.org/wiki/File:Purple_asparagus_in_Beurre_blanc_sauce.jpg (CC BY-SA 2.0)"
   ],
   "geraete": [
     "kleine Sauteuse",
     "Schneebesen",
     "feines Sieb",
-    "Thermometer"
+    "Thermometer",
+    "Schüssel"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -101,13 +97,20 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Butterwürfel bis zum Montieren eiskalt in den Kühlschrank stellen.",
+          "text": "**100 g** Butter in 2-cm-Würfel schneiden und bis zum Einrühren kalt stellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Teller und Schüssel jetzt vorwärmen, sie sollen warm sein, nicht heiß."
+        },
+        {
+          "id": "s11",
+          "text": "Schalotten sehr fein würfeln.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Schalotte, Weißwein und Essig in eine kleine Sauteuse geben.",
+          "text": "Schalotten, **80 ml** Weißwein und **30 ml** Weißweinessig in eine kleine Sauteuse geben.",
           "timer": null,
           "waehrend": null
         },
@@ -121,37 +124,37 @@
         },
         {
           "id": "s04",
-          "text": "Auf **Stufe 2** zurückschalten, **1 Minute** abkühlen, bis sie nicht mehr kocht.",
+          "text": "Sauteuse vom Herd ziehen und **1 Minute** abkühlen lassen.",
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "fertig": "die Reduktion nur noch ca. 70 °C hat"
+          "fertig": "nichts mehr blubbert"
         },
         {
           "id": "s05",
-          "text": "**20 g** Butter ({3} Würfel) einrühren oder kreisend einschwenken.",
+          "text": "Auf **Stufe 2** stellen und **20 g** Butter ({3} Würfel) mit dem Schneebesen einrühren, dann vom Herd ziehen.",
           "timer": null,
           "waehrend": null,
           "fertig": "die Würfel fast geschmolzen sind"
         },
         {
           "id": "s06",
-          "text": "Übrige Butter in **4–5** Portionen einmontieren, Sauce bei **50–58 °C**, nie über **60 °C**; stockt es, kurz **Stufe 2**.",
+          "text": "Neben dem Herd übrige **80 g** Butter in **4–5** Portionen einschlagen, bei **50–58 °C**.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Nachlegen, wenn fast aufgenommen. Am Rand glasig: vom Herd, kalte Butter",
-          "fertig": "die Sauce cremig, hellgelb und matt ist und den Löffelrücken dünn überzieht"
+          "hinweis": "Schmilzt sie nicht mehr: kurz auf Stufe 2. Rand ölig: vom Herd, kalte Butter dazu.",
+          "fertig": "die Sauce cremig und matt ist und den Löffelrücken dünn überzieht"
         },
         {
           "id": "s08",
           "text": "Mit Salz, weißem Pfeffer und wenig Zitronensaft abschmecken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Es sollen keine klaren Fettaugen zu sehen sein."
+          "hinweis": "Den Herd ausschalten. Es sollen keine klaren Fettaugen zu sehen sein."
         },
         {
           "id": "s09",
-          "text": "Für eine glatte Sauce passieren und die Schalotten gut ausdrücken.",
+          "text": "Für eine glatte Sauce durch ein feines Sieb in die warme Schüssel gießen, Schalotten gut ausdrücken.",
           "timer": null,
           "waehrend": null
         },
