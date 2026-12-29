@@ -4,7 +4,9 @@
   "kurztitel": "Zupfkuchen",
   "untertitel": "Schokoteig, Vanillequark und gezupfte Teigstücke",
   "kategorie": "Backen",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 1,
   "ansatz": 1,
   "zeiten": {
@@ -15,7 +17,7 @@
   "bild": "bilder/russischer-zupfkuchen.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/2636361414129018/Russischer-Zupfkuchen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [
-    "Ergibt 1 Springform (26 cm)",
+    "Ergibt 1 Springform (26 cm). Abgedeckt 3 Tage im Kühlschrank haltbar.",
     "Für einen dickeren Boden zwei Drittel statt der Hälfte des Teigs für den Boden verwenden."
   ],
   "geraete": [
@@ -24,7 +26,10 @@
     "Schneebesen",
     "Springform 26 cm",
     "Nudelholz",
-    "Kuchengitter"
+    "Kuchengitter",
+    "kleiner Topf",
+    "Schüssel",
+    "Backpapier"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -97,13 +102,15 @@
           "id": "s01",
           "text": "Mehl, Backkakao und Backpulver in einer Rührschüssel mischen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Quark und Eier für die Füllung jetzt aus dem Kühlschrank nehmen."
         },
         {
           "id": "s02",
-          "text": "Zucker, Vanillezucker, Vollei und Butter zugeben und zu einem Teig verarbeiten.",
+          "text": "Zucker, Vanillezucker, Vollei und **150 g** kalte Butter in Stücken mit den Knethaken einarbeiten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Zum Schluss kurz mit den Händen zu einem glatten Teig kneten."
         },
         {
           "id": "s03",
@@ -130,7 +137,9 @@
       "zukaufen": null,
       "arbeit": 15,
       "geraete": [
-        "Schneebesen"
+        "Schneebesen",
+        "kleiner Topf",
+        "Schüssel"
       ],
       "zutaten": [
         {
@@ -179,17 +188,19 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Die Butter auf **Stufe 3** zerlassen und ca. **15 Minuten** abkühlen lassen.",
+          "text": "**250 g** Butter im kleinen Topf auf **Stufe 3** zerlassen, dann ca. **15 Minuten** abkühlen lassen.",
           "timer": 15,
           "frei": true,
           "waehrend": "teig/s03",
-          "fertig": "die Butter noch flüssig, aber nur noch lauwarm ist"
+          "fertig": "die Butter noch flüssig, aber nur noch lauwarm ist",
+          "hinweis": "Herd ausschalten, sobald die Butter flüssig ist."
         },
         {
           "id": "s02",
           "text": "Magerquark, Zucker, Vanillezucker, Mark der Vanilleschote, Eier und Vanillepuddingpulver in eine Schüssel geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Vanilleschote längs aufschneiden und das Mark herauskratzen."
         },
         {
           "id": "s03",
@@ -214,11 +225,15 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
-      "braucht": ["teig", "fuellung"],
+      "braucht": [
+        "teig",
+        "fuellung"
+      ],
       "geraete": [
         "Springform 26 cm",
         "Nudelholz",
-        "Kuchengitter"
+        "Kuchengitter",
+        "Backpapier"
       ],
       "zutaten": [
         {
@@ -237,11 +252,12 @@
           "frei": true,
           "waehrend": null,
           "fertig": "der Ofen die Temperatur erreicht hat",
-          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" },
+          "hinweis": "Vorher den Rost ins untere Ofendrittel schieben."
         },
         {
           "id": "s02",
-          "text": "Den Formboden mit Butter fetten, die **Hälfte** des Teigs ausrollen und die Form mit ca. **2 cm** Rand auskleiden.",
+          "text": "Den Formboden mit Butter fetten, die **Hälfte** des Teigs ausrollen und mit **3–4 cm** Rand in die Form legen.",
           "timer": null,
           "waehrend": "backen/s01"
         },
@@ -259,12 +275,13 @@
         },
         {
           "id": "s05",
-          "text": "Im unteren Ofendrittel auf dem Rost ca. **60 Minuten** bei **180 °C** backen.",
+          "text": "Im unteren Ofendrittel ca. **60 Minuten** bei **180 °C** Ober-/Unterhitze backen.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
           "fertig": "die Füllung am Rand fest ist und die Mitte nur leicht wackelt",
-          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" },
+          "hinweis": "Wird es oben zu dunkel, locker mit Backpapier abdecken."
         },
         {
           "id": "s06",
@@ -272,7 +289,8 @@
           "timer": 120,
           "frei": true,
           "waehrend": null,
-          "fertig": "die Form sich nicht mehr warm anfühlt"
+          "fertig": "die Form sich nicht mehr warm anfühlt",
+          "hinweis": "Ofen ausschalten. Erst kalt den Rand lösen, gekühlt schneidet er sauber."
         }
       ]
     }
