@@ -14,10 +14,13 @@
   "bild": "bilder/spaghetti-carbonara.jpg",
   "quelle": "https://www.foodundco.de/original-italienische-spaghetti-carbonara/",
   "notizen": [
-    "Zusätzliches Salz ist nicht nötig: Nudelwasser, Pecorino und Guanciale sind bereits salzig."
+    "An die Sauce kommt kein Salz: Nudelwasser, Pecorino und Guanciale sind salzig genug.",
+    "Das Ei wird nicht durchgegart: nur sehr frische Eier nehmen, nicht für Schwangere, kleine Kinder, Ältere und Immungeschwächte."
   ],
   "geraete": [
-    "Pastazange"
+    "Pastazange",
+    "Große Pfanne (28 cm)",
+    "Küchenreibe"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -45,8 +48,8 @@
           "name": "Spaghetti al bronzo"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 15,
+          "einheit": "g",
           "name": "Salz",
           "vorrat": true,
           "vorbereitung": "für das Nudelwasser"
@@ -55,7 +58,7 @@
           "menge": 100,
           "einheit": "g",
           "name": "Guanciale",
-          "vorbereitung": "oder Pancetta, 2 mm dick"
+          "vorbereitung": "oder Pancetta, in 2 mm dicken Scheiben"
         },
         {
           "menge": 2,
@@ -75,7 +78,7 @@
           "menge": 140,
           "einheit": "g",
           "name": "Pecorino, mittelalt",
-          "vorbereitung": "frisch gerieben"
+          "vorbereitung": "am Stück"
         },
         {
           "menge": null,
@@ -90,23 +93,42 @@
           "name": "Nudelwasser",
           "vorrat": true,
           "vorbereitung": "aus dem Topf, bei Bedarf bis zur doppelten Menge"
+        },
+        {
+          "menge": 2,
+          "einheit": "l",
+          "name": "Wasser",
+          "vorrat": true,
+          "vorbereitung": "für die Spaghetti"
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Reichlich Wasser auf **Stufe 9** aufkochen und salzen.",
+          "text": "**2 l** Wasser mit **15 g** Salz auf **Stufe 9** aufkochen.",
           "timer": 10,
           "frei": true,
           "waehrend": null,
           "fertig": "das Wasser sprudelnd kocht"
         },
         {
+          "id": "s08",
+          "text": "Schwarte vom Guanciale schneiden. **100 g** Guanciale in **1 cm** breite Streifen schneiden.",
+          "timer": null,
+          "waehrend": "carbonara/s01"
+        },
+        {
+          "id": "s09",
+          "text": "**140 g** Pecorino fein reiben.",
+          "timer": null,
+          "waehrend": "carbonara/s01"
+        },
+        {
           "id": "s04",
           "text": "Eigelb, Eier, Pecorino und etwas Pfeffer in einer Schüssel verrühren.",
           "timer": null,
           "waehrend": "carbonara/s01",
-          "hinweis": "sparsam, wenn am Teller nachgewürzt wird"
+          "hinweis": "Rohes Ei: nicht für Schwangere, Kinder, Ältere, Kranke. Pfeffer sparsam."
         },
         {
           "id": "s02",
@@ -114,32 +136,41 @@
           "timer": 9,
           "frei": true,
           "waehrend": null,
+          "hinweis": "Auf Stufe 7, anfangs umrühren. Nicht abgießen: Nudelwasser wird gebraucht.",
           "fertig": "sie weich sind, innen aber noch leichten Biss haben"
         },
         {
           "id": "s03",
-          "text": "Sobald die Nudeln drin sind, Guanciale auf **Stufe 5** in der Pfanne braten.",
+          "text": "Guanciale in der großen Pfanne auf **Stufe 5** braten, ab und zu wenden.",
           "timer": null,
           "waehrend": "carbonara/s02",
+          "hinweis": "Früher fertig: Pfanne vom Feld ziehen.",
           "fertig": "der Guanciale teils goldbraun, aber nicht ganz knusprig ist"
         },
         {
-          "id": "s05",
-          "text": "Spaghetti mit der Zange sofort zum Guanciale in die Pfanne heben, das Nudelwasser aufbewahren.",
+          "id": "s10",
+          "text": "Tiefe Teller mit heißem Leitungswasser füllen, damit sie warm sind.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "carbonara/s02"
+        },
+        {
+          "id": "s05",
+          "text": "Beide Felder ausschalten. Spaghetti mit der Zange in die Pfanne heben, im Fett schwenken und die Pfanne vom Feld ziehen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nudelwasser im Topf lassen, es kommt gleich in die Sauce."
         },
         {
           "id": "s06",
-          "text": "Herd aus, sofort Ei-Pecorino-Mischung zugeben und zügig mit **100–200 ml** Nudelwasser rühren.",
+          "text": "Pfanne kurz abkühlen lassen. Ei-Pecorino-Mischung und **100 ml** Nudelwasser zugeben und zügig rühren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Nicht mehr erhitzen, sonst stockt das Ei.",
+          "hinweis": "Nicht mehr erhitzen, sonst stockt das Ei. Zu fest: schluckweise mehr Nudelwasser.",
           "fertig": "die Sauce cremig ist und an den Spaghetti haftet"
         },
         {
           "id": "s07",
-          "text": "Auf Tellern anrichten, nach Belieben mit frischem Pfeffer bestreuen.",
+          "text": "Teller ausleeren und abtrocknen, Spaghetti anrichten und nach Belieben mit Pfeffer bestreuen.",
           "timer": null,
           "waehrend": null
         }
