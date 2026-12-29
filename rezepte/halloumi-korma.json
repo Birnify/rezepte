@@ -25,59 +25,6 @@
   "status": "aktiv",
   "bausteine": [
     {
-      "id": "reis",
-      "name": "Basmatireis",
-      "kuerzel": "Ba",
-      "farbe": "#1F4E9C",
-      "bild": null,
-      "vorab": {
-        "tage": 0,
-        "text": "am Tag",
-        "lagerung": null,
-        "hinweis": null
-      },
-      "merkmale": [],
-      "zukaufen": null,
-      "arbeit": 5,
-      "geraete": [],
-      "zutaten": [
-        {
-          "menge": 125,
-          "einheit": "g",
-          "name": "Basmatireis",
-          "vorbereitung": "oder Gewürzreis"
-        },
-        {
-          "menge": null,
-          "einheit": null,
-          "name": "Currypulver",
-          "vorbereitung": "nach Wunsch"
-        },
-        {
-          "menge": null,
-          "einheit": null,
-          "name": "Kurkumapulver",
-          "vorbereitung": "nach Wunsch"
-        }
-      ],
-      "schritte": [
-        {
-          "id": "s02",
-          "text": "Reiswasser aufkochen, nach Wunsch etwas Currypulver und Kurkumapulver hineingeben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s01",
-          "text": "Den Basmatireis darin zugedeckt nach Packungsangabe garen, ca. **12 Minuten**. Danach zugedeckt stehen lassen.",
-          "timer": 12,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "die Körner gar sind und kein Wasser mehr steht"
-        }
-      ]
-    },
-    {
       "id": "korma",
       "name": "Korma",
       "kuerzel": "Ko",
@@ -112,7 +59,7 @@
           "menge": 2,
           "einheit": null,
           "name": "Zwiebeln",
-          "vorbereitung": "klein, klein geschnitten"
+          "vorbereitung": "klein, fein geschnitten"
         },
         {
           "menge": 1,
@@ -138,8 +85,8 @@
           "name": "Kokosmilch"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 0.5,
+          "einheit": "TL",
           "name": "Salz",
           "vorrat": true
         },
@@ -151,57 +98,63 @@
           "vorbereitung": "frisch gemahlen"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "Prise",
           "name": "Cayennepfeffer"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 0.25,
+          "einheit": "TL",
           "name": "Chiliflocken"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 0.5,
+          "einheit": "TL",
           "name": "Ras el Hanout"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "TL",
           "name": "Currypulver"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 0.5,
+          "einheit": "TL",
           "name": "Kurkumapulver"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "TL",
           "name": "Garam Masala"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "EL",
           "name": "Tikka-Masala-Paste"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "TL",
           "name": "Zitronensaft",
-          "vorbereitung": "wenig, nach Geschmack, oder Limettensaft"
+          "vorbereitung": "oder Limettensaft"
         },
         {
           "menge": 50,
           "einheit": "g",
           "name": "Naturjoghurt",
           "vorbereitung": "oder griechischer Joghurt"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Etwa **65 g** Cashewkerne mit kochendem Wasser übergießen.",
+          "text": "Etwa **65 g** Cashewkerne mit kochendem Wasser aus dem Wasserkocher übergießen.",
           "timer": null,
           "waehrend": null
         },
@@ -214,11 +167,17 @@
           "fertig": "sich die Kerne leicht zerdrücken lassen"
         },
         {
+          "id": "s13",
+          "text": "Halloumi **1 cm** groß würfeln, Zwiebeln, Paprika und Zucchini klein schneiden, Ingwer schälen und grob schneiden.",
+          "timer": null,
+          "waehrend": "korma/s02"
+        },
+        {
           "id": "s03",
-          "text": "Halloumi und **35 g** Cashewkerne auf **Stufe 6** rundum goldbraun braten.",
+          "text": "Halloumi in **1 EL** Öl in der beschichteten Pfanne auf **Stufe 6** braten, **35 g** Cashewkerne zuletzt kurz mitrösten.",
           "timer": null,
           "waehrend": "korma/s02",
-          "hinweis": "Beschichtete Pfanne"
+          "fertig": "beides rundum goldbraun ist"
         },
         {
           "id": "s04",
@@ -228,52 +187,134 @@
         },
         {
           "id": "s05",
-          "text": "Die Zwiebeln in der Pfanne auf **Stufe 4–5** glasig dünsten.",
+          "text": "Die Zwiebeln in **1 EL** Öl in der Pfanne auf **Stufe 4** dünsten.",
           "timer": null,
-          "waehrend": "korma/s02"
+          "waehrend": "korma/s02",
+          "fertig": "sie glasig sind"
         },
         {
           "id": "s06",
-          "text": "Paprika und Zucchini auf **Stufe 6** braten, bis das Gemüse gar ist.",
-          "timer": null,
-          "waehrend": "korma/s02"
+          "text": "Paprika und Zucchini zugeben und **6–8 Minuten** auf **Stufe 6** braten.",
+          "timer": 6,
+          "waehrend": "korma/s02",
+          "frei": false,
+          "fertig": "das Gemüse gar ist, aber noch Biss hat"
+        },
+        {
+          "id": "s14",
+          "text": "Currypulver, Kurkumapulver, Garam Masala, Ras el Hanout und Tikka-Masala-Paste **1 Minute** auf **Stufe 4** mitrösten.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": "korma/s02",
+          "hinweis": "Danach die Pfanne vom Herd ziehen."
         },
         {
           "id": "s07",
-          "text": "Eingeweichte Cashewkerne abgießen.",
+          "text": "Die eingeweichten **65 g** Cashewkerne abgießen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s08",
-          "text": "Mit Ingwer in der Kokosmilch mit Stabmixer oder Hochleistungsmixer fein pürieren.",
+          "text": "**65 g** Cashewkerne mit Ingwer, Kokosmilch und {100} ml Wasser mit dem Stabmixer fein pürieren.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s09",
-          "text": "Hitze auf **Stufe 3** senken und die Cashew-Kokosmilch zum Gemüse geben.",
-          "timer": null,
-          "waehrend": null
+          "text": "Die Pfanne wieder aufsetzen, Cashew-Kokosmilch zugeben und **5 Minuten** auf **Stufe 3** unter Rühren köcheln.",
+          "timer": 5,
+          "waehrend": null,
+          "frei": false
         },
         {
           "id": "s10",
-          "text": "Mit Salz, Pfeffer, Cayennepfeffer, Chiliflocken und Ras el Hanout würzen.",
+          "text": "Mit Salz, Pfeffer, Cayennepfeffer, Chiliflocken und Zitronensaft abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Erst wenig Salz: Der Halloumi bringt schon viel mit."
         },
         {
-          "id": "s11",
-          "text": "Mit Currypulver, Kurkumapulver, Garam Masala, Tikka-Masala-Paste und Zitronensaft abschmecken.",
-          "timer": null,
+          "id": "s15",
+          "text": "Halloumi und die gebratenen **35 g** Cashewkerne unterheben und **2 Minuten** auf **Stufe 3** erwärmen.",
+          "timer": 2,
+          "frei": false,
           "waehrend": null
         },
         {
           "id": "s12",
-          "text": "Zum Binden den Naturjoghurt einrühren.",
+          "text": "Die Pfanne vom Herd ziehen und den Naturjoghurt einrühren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Nicht mehr kochen, sonst trennt das Fett"
+          "hinweis": "Nicht mehr kochen, sonst gerinnt der Joghurt."
+        }
+      ]
+    },
+    {
+      "id": "reis",
+      "name": "Basmatireis",
+      "kuerzel": "Ba",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 5,
+      "geraete": [],
+      "zutaten": [
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Basmatireis",
+          "vorbereitung": "oder Gewürzreis"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Currypulver",
+          "vorbereitung": "nach Wunsch"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Kurkumapulver",
+          "vorbereitung": "nach Wunsch"
+        },
+        {
+          "menge": 250,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s02",
+          "text": "**250 ml** Wasser mit Salz im Topf auf **Stufe 9** aufkochen, nach Wunsch mit Currypulver und Kurkumapulver.",
+          "timer": 5,
+          "waehrend": "korma/s02",
+          "frei": true,
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
+          "id": "s01",
+          "text": "Den Basmatireis einrühren und zugedeckt ca. **12 Minuten** auf **Stufe 2** garen.",
+          "timer": 12,
+          "frei": true,
+          "waehrend": "korma/s02",
+          "fertig": "die Körner gar sind und kein Wasser mehr steht",
+          "hinweis": "Danach Herd aus, zugedeckt stehen lassen."
         }
       ]
     },
@@ -307,17 +348,10 @@
         {
           "menge": 1,
           "einheit": "Prise",
-          "name": "Garam Masala",
-          "vorbereitung": "klein"
+          "name": "Garam Masala"
         }
       ],
       "schritte": [
-        {
-          "id": "s01",
-          "text": "Kurz vor dem Servieren Halloumi und gebratene Cashewkerne unterheben.",
-          "timer": null,
-          "waehrend": null
-        },
         {
           "id": "s02",
           "text": "Den Koriander hacken.",
