@@ -4,7 +4,10 @@
   "kurztitel": "Tzatziki (klassisch)",
   "untertitel": "Mit Quark, Joghurt, Gurke und Knoblauch",
   "kategorie": "Soßen",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch",
+    "vorbereitbar"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 15,
@@ -14,11 +17,14 @@
   "bild": "bilder/tzatziki-klassisch.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/426531133566724/Tzatziki-ohne-Schnickschnack.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [
-    "Schmeckt am nächsten Tag durchgezogen noch besser."
+    "Schmeckt am nächsten Tag durchgezogen noch besser. Abgedeckt 2 Tage im Kühlschrank haltbar, nicht einfrieren."
   ],
   "geraete": [
     "Reibe",
-    "Knoblauchpresse"
+    "Knoblauchpresse",
+    "Schüssel",
+    "Küchenpapier",
+    "Schälchen"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -31,17 +37,20 @@
       "farbe": "#111111",
       "bild": null,
       "vorab": {
-        "tage": 0,
-        "text": "am Tag",
-        "lagerung": null,
-        "hinweis": null
+        "tage": 1,
+        "text": "bis 1 Tag vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "abgedeckt"
       },
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
       "geraete": [
         "Reibe",
-        "Knoblauchpresse"
+        "Knoblauchpresse",
+        "Schüssel",
+        "Küchenpapier",
+        "Schälchen"
       ],
       "zutaten": [
         {
@@ -87,35 +96,45 @@
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "Quark und Joghurt verrühren und mit Salz und Pfeffer würzen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s02",
-          "text": "Gurke längs aufschneiden und das Innere mit einem Löffel entfernen.",
+          "text": "**100 g** Salatgurke waschen, längs halbieren und die Kerne mit einem Löffel herausschaben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Das Innere wird nicht gebraucht"
+          "hinweis": "Die Kerne werden nicht gebraucht."
         },
         {
           "id": "s03",
-          "text": "Gurke fein reiben und zum Quark geben.",
+          "text": "Salatgurke in ein Schälchen fein reiben, mit **1 Prise** Salz mischen und **10 Minuten** ziehen lassen.",
+          "timer": 10,
+          "waehrend": null,
+          "frei": true,
+          "fertig": "das Wasser ausgetreten ist"
+        },
+        {
+          "id": "s01",
+          "text": "**125 g** Quark und **125 g** Joghurt in einer Schüssel verrühren, mit Salz und Pfeffer würzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "tzatziki/s03"
         },
         {
           "id": "s04",
-          "text": "Knoblauch pressen, zugeben und alles gut durchrühren.",
+          "text": "Knoblauch pressen und unterrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "tzatziki/s03"
+        },
+        {
+          "id": "s06",
+          "text": "Geriebene Gurke in Küchenpapier kräftig ausdrücken und unterrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "So wird das Tzatziki nicht wässrig."
         },
         {
           "id": "s05",
-          "text": "Nach Belieben wenige Tropfen bis **0,5 EL** Olivenöl unterrühren.",
+          "text": "Olivenöl nach Belieben tropfenweise unterrühren und mit Salz und Pfeffer abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Höchstens **0,5 EL** Öl."
         }
       ]
     }
