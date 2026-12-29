@@ -10,22 +10,17 @@
   "portionen": 1,
   "zeiten": {
     "arbeit": 45,
-    "gesamt": 145,
+    "gesamt": 100,
     "amTag": 145
   },
   "bild": "bilder/fischfond-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 1 l",
-    "Heller, klarer Fischfond ohne Druck und mit kurzer Ziehzeit, Grundlage für Weißweinsauce, Beurre blanc mit Fond, Fischsuppen, Risotto und zum Pochieren.",
-    "Kein Schnellkochtopf: Gräten geben den Geschmack in 20 Minuten ab. Längeres oder heißeres Garen löst Kalk und Leim, der Fond wird trüb, bitter und tranig.",
-    "Nur Gräten von magerem Weißfisch verwenden. Lachs, Makrele, Hering und andere fette Fische machen den Fond tranig. Plattfische wie Steinbutt und Seezunge geben die meiste Gelatine.",
-    "Einkauf: Gräten und Köpfe beim Fischhändler vorbestellen und am selben Tag verarbeiten. Sie müssen nach Meer riechen, nicht nach Fisch. Kiemen immer entfernen lassen, sie machen den Fond bitter und grau.",
-    "Nicht salzen. Der Fond wird für Saucen stark eingekocht, dabei würde sich das Salz vervielfachen. Gesalzen wird erst die fertige Sauce.",
-    "Ohne Noilly Prat die Weißweinmenge auf 200 ml erhöhen.",
-    "Doppelter Fond: frische Gräten statt mit Wasser mit dem fertigen, kalten Fischfond aufsetzen. Ergibt die Basis für eine sehr intensive Weißweinsauce.",
-    "Haltbarkeit: im Kühlschrank höchstens 2 Tage, im Tiefkühler 3 Monate.",
-    "Portionieren: in Gefrierbeuteln zu 250 ml flach einfrieren, zum Vakuumieren erst im offenen Beutel anfrieren und dann verschweißen. Eingekochtes Fumet in Silikonformen mit je 60 ml zu Würfeln frieren.",
+    "Ergibt ca. 1 l, für Weißweinsauce, Fischsuppe, Risotto und zum Pochieren.",
+    "Nur Gräten von magerem Weißfisch, am Kauftag verarbeiten. Kiemen entfernen lassen, sie machen bitter.",
+    "Ohne Noilly Prat 200 ml Weißwein nehmen.",
+    "Nicht salzen. Für Fumet offen auf Stufe 6 auf gut die Hälfte einkochen, ca. 25 Min.",
+    "Den Fond in Beuteln zu 250 ml flach einfrieren, eingekocht in 60-ml-Würfeln.",
     "Bild: https://commons.wikimedia.org/wiki/File:Fumet_(Lubina).jpg (CC BY-SA 2.0)"
   ],
   "geraete": [
@@ -33,7 +28,10 @@
     "feines Sieb",
     "Passiertuch",
     "Schaumkelle",
-    "Fetttrennkanne"
+    "Fetttrennkanne",
+    "Schüssel",
+    "zweiter großer Topf",
+    "Küchenthermometer"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -160,17 +158,17 @@
         },
         {
           "id": "s03",
-          "text": "Die Stücke in einer Schüssel mit kaltem Wasser bedecken.",
+          "text": "Die Stücke in einer Schüssel mit kaltem Leitungswasser bedecken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "**30 Minuten** wässern, das Wasser dabei zweimal wechseln.",
+          "text": "**30 Minuten** wässern, dabei zweimal abgießen und frisch auffüllen.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "fertig": "das Wasser klar bleibt"
+          "fertig": "die Flüssigkeit klar bleibt"
         },
         {
           "id": "s05",
@@ -262,7 +260,8 @@
           "id": "s18",
           "text": "Den Topf vom Herd ziehen und **2 Scheiben** Zitrone einlegen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         },
         {
           "id": "s19",
@@ -273,9 +272,10 @@
         },
         {
           "id": "s20",
-          "text": "Ein feines Sieb mit einem feuchten Passiertuch auslegen.",
+          "text": "Ein feines Sieb mit feuchtem Passiertuch auslegen und auf einen zweiten großen Topf setzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "fond/s19",
+          "hinweis": "Eiswürfel bereithalten: Der Fond wird danach rasch gekühlt."
         },
         {
           "id": "s21",
@@ -292,17 +292,10 @@
         },
         {
           "id": "s23",
-          "text": "Den Fond im Eiswasserbad rasch abkühlen.",
+          "text": "Den Fond im Eiswasserbad rasch abkühlen, dann abgedeckt kalt stellen oder flach einfrieren.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s24",
-          "text": "Für Fumet auf **Stufe 6** offen auf **{600} ml** einkochen (ca. **25 Minuten**), nicht salzen.",
-          "timer": 25,
-          "frei": true,
           "waehrend": null,
-          "hinweis": "Nur nach Wunsch"
+          "hinweis": "Kühlschrank höchstens 2 Tage, Tiefkühler 3 Monate."
         }
       ]
     }
