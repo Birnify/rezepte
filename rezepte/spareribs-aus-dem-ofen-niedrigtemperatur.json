@@ -46,6 +46,7 @@
       "arbeit": 15,
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 750,
@@ -134,6 +135,7 @@
       "arbeit": 10,
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 100,

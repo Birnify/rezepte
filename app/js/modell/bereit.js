@@ -34,11 +34,10 @@ export function bereitZutaten(r, b) {
 /** Schlüssel aller Zutaten, die beim Bereitstellen abzuhaken sind. */
 export const bereitSchluessel = (r, bausteine) => bausteine.flatMap((b) => bereitZutaten(r, b).map((x) => x.key));
 
-/** Geräte nur für die gekochten Bausteine; ohne Angaben an den Bausteinen die des Rezepts. */
+/** Geräte nur für die gekochten Teile. Hat das Rezept nur einen Teil, genügt die Angabe am Rezept. */
 export function geraeteFuer(r, bausteine) {
-  return r.bausteine.some((b) => b.geraete?.length)
-    ? [...new Set(bausteine.flatMap((b) => b.geraete || []))]
-    : r.geraete || [];
+  const amTeil = [...new Set(bausteine.flatMap((b) => b.geraete || []))];
+  return !amTeil.length && bausteine.length && r.bausteine.length === 1 ? r.geraete || [] : amTeil;
 }
 
 export const geraetSchluessel = (name) => `geraet:${name}`;

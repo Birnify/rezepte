@@ -32,7 +32,9 @@
     "Auflaufform 0,8 l",
     "Hobel",
     "breiter Topf",
-    "Schaumkelle"
+    "Schaumkelle",
+    "Dessertring",
+    "Palette"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -56,7 +58,8 @@
       "geraete": [
         "Auflaufform 0,8 l",
         "Hobel",
-        "breiter Topf"
+        "breiter Topf",
+        "Schaumkelle"
       ],
       "zutaten": [
         {

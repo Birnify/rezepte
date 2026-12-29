@@ -21,7 +21,7 @@
   ],
   "geraete": [
     "Auflaufform",
-    "Fleischthermometer",
+    "Kerntemperaturthermometer",
     "Topf mit Deckel",
     "Reibe"
   ],
@@ -44,6 +44,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "geraete": [
+        "Reibe"
+      ],
       "zutaten": [
         {
           "menge": 500,
@@ -146,6 +149,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "geraete": [
+        "Topf mit Deckel",
+        "Reibe"
+      ],
       "zutaten": [
         {
           "menge": 1,
@@ -274,6 +281,10 @@
       "braucht": [
         "marinade"
       ],
+      "geraete": [
+        "Auflaufform",
+        "Kerntemperaturthermometer"
+      ],
       "zutaten": [],
       "schritte": [
         {
@@ -283,11 +294,7 @@
           "frei": true,
           "waehrend": null,
           "fertig": "der Ofen die Temperatur erreicht hat",
-          "geraet": {
-            "name": "ofen",
-            "grad": 200,
-            "art": "Ober-/Unterhitze"
-          }
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s02",
@@ -297,11 +304,7 @@
           "waehrend": null,
           "hinweis": "Mittlere Schiene. Sind 65 °C nicht erreicht, 5 Minuten länger garen.",
           "fertig": "das dickste Stück im Kern 3 Minuten lang 65 °C hat",
-          "geraet": {
-            "name": "ofen",
-            "grad": 200,
-            "art": "Ober-/Unterhitze"
-          }
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         }
       ]
     },
@@ -323,6 +326,9 @@
       "braucht": [
         "sauce",
         "ofen"
+      ],
+      "geraete": [
+        "Topf mit Deckel"
       ],
       "zutaten": [
         {

@@ -54,6 +54,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 400,
@@ -125,6 +126,13 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "geraete": [
+        "Plattiereisen",
+        "Gefrierbeutel oder Folie",
+        "3 flache Teller",
+        "Gitter",
+        "Küchenpapier"
+      ],
       "zutaten": [
         {
           "menge": 320,
@@ -216,6 +224,13 @@
       "braucht": [
         "kartoffeln",
         "vorbereiten"
+      ],
+      "geraete": [
+        "Edelstahlpfanne 28 cm",
+        "Fettthermometer",
+        "3 flache Teller",
+        "Gitter",
+        "Küchenpapier"
       ],
       "zutaten": [
         {

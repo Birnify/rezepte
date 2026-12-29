@@ -29,7 +29,7 @@
     "Schnellkochtopf (6 l)",
     "Sieb mit Tuch",
     "Fetttrennkanne",
-    "Kernthermometer",
+    "Kerntemperaturthermometer",
     "Backpapier",
     "feines Sieb",
     "Stabmixer"
@@ -294,7 +294,7 @@
         "fond"
       ],
       "geraete": [
-        "Kernthermometer"
+        "Kerntemperaturthermometer"
       ],
       "zutaten": [],
       "schritte": [
@@ -434,6 +434,7 @@
       "braucht": [
         "fond"
       ],
+      "geraete": [],
       "zutaten": [
         {
           "menge": 150,
@@ -701,6 +702,7 @@
       "braucht": [
         "sauce"
       ],
+      "geraete": [],
       "zutaten": [
         {
           "menge": 150,
@@ -750,6 +752,7 @@
         "garnitur",
         "sauce"
       ],
+      "geraete": [],
       "zutaten": [
         {
           "menge": 1,

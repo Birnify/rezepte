@@ -21,7 +21,7 @@
     "Nudelmaschine",
     "Dämpfeinsatz",
     "Topf mit Deckel",
-    "Topf, klein",
+    "kleiner Topf",
     "Küchentuch"
   ],
   "bewertung": null,
@@ -43,6 +43,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 12,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 180,
@@ -112,7 +113,7 @@
       "zukaufen": null,
       "arbeit": 12,
       "geraete": [
-        "Topf, klein"
+        "kleiner Topf"
       ],
       "zutaten": [
         {
@@ -222,6 +223,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 12,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 225,
@@ -304,6 +306,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 3,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 250,
@@ -353,7 +356,12 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 55,
-      "braucht": ["teig", "tomatensauce", "fuellung", "joghurtsauce"],
+      "braucht": [
+        "teig",
+        "tomatensauce",
+        "fuellung",
+        "joghurtsauce"
+      ],
       "geraete": [
         "Nudelmaschine",
         "Dämpfeinsatz",

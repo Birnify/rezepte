@@ -47,6 +47,11 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "hoher Becher",
+        "feines Sieb",
+        "Stabmixer"
+      ],
       "zutaten": [
         {
           "menge": 70,
@@ -146,6 +151,9 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "Passiertuch"
+      ],
       "zutaten": [
         {
           "menge": 3,
@@ -226,6 +234,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 40,
@@ -300,6 +309,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 300,
@@ -332,6 +342,9 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "große beschichtete Pfanne"
+      ],
       "zutaten": [
         {
           "menge": 1,

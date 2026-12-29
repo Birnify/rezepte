@@ -36,6 +36,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 330,
@@ -98,6 +99,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "geraete": [
+        "Auflaufform"
+      ],
       "zutaten": [
         {
           "menge": 1,
@@ -189,6 +193,7 @@
       "braucht": [
         "fleisch"
       ],
+      "geraete": [],
       "zutaten": [
         {
           "menge": 1,
@@ -282,6 +287,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 1,
@@ -362,6 +368,9 @@
         "auberginen",
         "pfanne",
         "sauce"
+      ],
+      "geraete": [
+        "Auflaufform"
       ],
       "zutaten": [
         {

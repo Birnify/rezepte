@@ -29,7 +29,8 @@
   "geraete": [
     "Metallschüssel",
     "Dessertringe (8 cm), je Portion einer",
-    "scharfes Messer"
+    "scharfes Messer",
+    "kleines Sieb"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -271,7 +272,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 6,
-      "braucht": ["fleisch", "wuerze"],
+      "braucht": [
+        "fleisch",
+        "wuerze"
+      ],
       "geraete": [],
       "zutaten": [
         {
@@ -330,7 +334,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 8,
-      "braucht": ["fleisch", "wuerze", "roestbrot"],
+      "braucht": [
+        "fleisch",
+        "wuerze",
+        "roestbrot"
+      ],
       "geraete": [],
       "zutaten": [
         {

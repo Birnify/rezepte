@@ -4,7 +4,9 @@
   "kurztitel": "Verlorene Eier",
   "untertitel": "mit Blumenkohl in Senfsauce",
   "kategorie": "Hauptspeise",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 25,
@@ -40,6 +42,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 400,
@@ -102,6 +105,11 @@
       "arbeit": 15,
       "braucht": [
         "blumenkohl"
+      ],
+      "geraete": [
+        "Schneebesen",
+        "weite Pfanne mit Deckel",
+        "Kelle"
       ],
       "zutaten": [
         {

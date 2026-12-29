@@ -41,7 +41,8 @@
     "Gas-Pizzaofen",
     "Infrarot-Thermometer",
     "Pizzaschieber",
-    "Teigkarte"
+    "Teigkarte",
+    "feines Sieb"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -177,7 +178,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
-      "braucht": ["teig"],
+      "braucht": [
+        "teig"
+      ],
       "geraete": [
         "Teigbox"
       ],
@@ -239,6 +242,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "geraete": [
+        "feines Sieb"
+      ],
       "zutaten": [
         {
           "menge": 1,
@@ -312,7 +318,11 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
-      "braucht": ["teig", "teiglinge", "belag"],
+      "braucht": [
+        "teig",
+        "teiglinge",
+        "belag"
+      ],
       "geraete": [
         "Gas-Pizzaofen",
         "Infrarot-Thermometer",

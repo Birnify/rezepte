@@ -50,6 +50,9 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "Auflaufform"
+      ],
       "zutaten": [
         {
           "menge": 300,
@@ -130,6 +133,11 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "Kerntemperaturthermometer",
+        "feines Sieb",
+        "Sahnesiphon 0,5 l"
+      ],
       "zutaten": [
         {
           "menge": 15,
@@ -242,6 +250,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 80,
@@ -310,6 +319,10 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "Hochleistungsmixer",
+        "Passiertuch"
+      ],
       "zutaten": [
         {
           "menge": 25,
@@ -376,6 +389,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 200,
@@ -415,6 +429,9 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "Food Processor"
+      ],
       "zutaten": [
         {
           "menge": 50,
@@ -460,6 +477,10 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "breite Pfanne",
+        "Sahnesiphon 0,5 l"
+      ],
       "zutaten": [
         {
           "menge": 80,
@@ -518,7 +539,14 @@
         }
       ],
       "arbeit": 10,
-      "braucht": ["salzbete", "espuma", "eingelegt", "dilloel", "lack", "crunch"]
+      "braucht": [
+        "salzbete",
+        "espuma",
+        "eingelegt",
+        "dilloel",
+        "lack",
+        "crunch"
+      ]
     }
   ]
 }

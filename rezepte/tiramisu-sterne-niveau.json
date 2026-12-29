@@ -60,6 +60,14 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 35,
+      "geraete": [
+        "Metallschüssel",
+        "Handrührgerät",
+        "Küchenthermometer",
+        "Teigschaber",
+        "Palette",
+        "Form ca. 18 × 12 cm"
+      ],
       "zutaten": [
         {
           "menge": 150,
@@ -246,6 +254,9 @@
       "arbeit": 5,
       "braucht": [
         "creme"
+      ],
+      "geraete": [
+        "feines Sieb"
       ],
       "zutaten": [
         {

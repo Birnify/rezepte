@@ -37,6 +37,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "geraete": [
+        "Edelstahlpfanne",
+        "Auflaufform"
+      ],
       "zutaten": [
         {
           "menge": 0.5,
@@ -174,6 +178,9 @@
       "braucht": [
         "baellchen"
       ],
+      "geraete": [
+        "Edelstahlpfanne"
+      ],
       "zutaten": [
         {
           "menge": 0.5,
@@ -288,6 +295,9 @@
       "braucht": [
         "baellchen",
         "sauce"
+      ],
+      "geraete": [
+        "Auflaufform"
       ],
       "zutaten": [
         {

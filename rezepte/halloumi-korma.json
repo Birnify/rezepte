@@ -4,7 +4,9 @@
   "kurztitel": "Halloumi Korma",
   "untertitel": "mit Cashew-Kokos-Sauce, Gemüse und Basmatireis",
   "kategorie": "Hauptspeise",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 40,
@@ -37,6 +39,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 125,
@@ -89,6 +92,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "geraete": [
+        "beschichtete Pfanne",
+        "Stabmixer"
+      ],
       "zutaten": [
         {
           "menge": 100,
@@ -289,6 +296,7 @@
         "reis",
         "korma"
       ],
+      "geraete": [],
       "zutaten": [
         {
           "menge": null,

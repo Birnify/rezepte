@@ -81,7 +81,7 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 | Zutat `skalierung`: `"fest"` oder `"ganz"` (ohne: proportional) | keine halben Eier oder Schoten | wirkt auf Zutaten und Einkauf |
 | Schritt `hinweis` ≤ 90 Zeichen | Warnung, „dabei …" oder was aufgehoben wird, ohne den Satz zu verlängern | unter dem Kochsatz |
 | Baustein `arbeit` (Minuten) | Arbeitslast je Tag berechenbar (im Konzept §17 gefordert, im Format bisher ohne Feld) | Plan: „ca. 80 Min. Arbeit" |
-| Baustein `geraete` | nur die Geräte der heutigen Sitzung | Bereitstellen |
+| Baustein `geraete` (Pflicht bei mehreren Bausteinen, `[]` = braucht nichts) | nur die Geräte der gewählten Bausteine; jedes steht auch am Rezept (`geraete-teil`) | Bereitstellen |
 | Schritt `id` (Pflicht, vergibt `--ids`) | Kochstand, Timer und `waehrend` bleiben richtig, wenn sich das Rezept ändert | unsichtbar |
 | Schritt `fertig` ≤ 90 Zeichen (8.2) | Fertig-Zeichen auf der Karte und nach der Wartezeit | „Fertig, wenn …" |
 | Schritt `dabei` ≤ 40 Zeichen, nur bei `frei: true`; kurzer Text ohne Punkt, der Satz nennt es ebenfalls | Hände frei heißt nicht: gar nichts tun | Teilseite und ganzes Rezept: „Hände frei · 1 Std. 30 Min. · alle 15 Min. rühren" |

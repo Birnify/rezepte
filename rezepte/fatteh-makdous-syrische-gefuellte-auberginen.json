@@ -43,6 +43,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 12,
+      "geraete": [
+        "Edelstahlpfanne mit Deckel",
+        "Küchenpapier"
+      ],
       "zutaten": [
         {
           "menge": 2,
@@ -112,6 +116,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "geraete": [
+        "zweite Edelstahlpfanne mit Deckel",
+        "Küchenpapier"
+      ],
       "zutaten": [
         {
           "menge": 12,
@@ -215,6 +223,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 13,
+      "geraete": [
+        "Topf mit Deckel"
+      ],
       "zutaten": [
         {
           "menge": 150,
@@ -331,6 +342,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 125,
@@ -412,6 +424,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 8,
+      "geraete": [
+        "dritte Pfanne",
+        "Küchenpapier"
+      ],
       "zutaten": [
         {
           "menge": 1,
@@ -482,6 +498,12 @@
         "tomatensauce",
         "joghurtdip",
         "brotchips"
+      ],
+      "geraete": [
+        "Edelstahlpfanne mit Deckel",
+        "zweite Edelstahlpfanne mit Deckel",
+        "Topf mit Deckel",
+        "Pfännchen"
       ],
       "zutaten": [
         {

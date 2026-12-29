@@ -119,6 +119,7 @@
       ],
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 20,
@@ -434,6 +435,7 @@
       ],
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 100,

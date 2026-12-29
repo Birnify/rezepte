@@ -40,6 +40,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "geraete": [
+        "Bräter"
+      ],
       "zutaten": [
         {
           "menge": 1,
@@ -167,6 +170,9 @@
       "arbeit": 25,
       "braucht": [
         "gruenkohl"
+      ],
+      "geraete": [
+        "Bräter"
       ],
       "zutaten": [
         {

@@ -38,6 +38,7 @@ export const REGELN = {
   'gezaehlt-bruch': 'gezählte Zutaten: ganze oder halbe Stück',
   ansatz: '„ansatz" ist eine ganze Zahl und nicht kleiner als „portionen"',
   'portionen-bis': '„portionenBis" ist eine Zahl und nicht kleiner als „portionen"',
+  'geraete-teil': 'bei mehreren Teilen hat jeder Teil „geraete" ([] = braucht nichts), und beide Listen passen zusammen',
   'topf-liter': 'der Schnellkochtopf unter „geraete" nennt seine Größe („Schnellkochtopf (6 l)"); ohne Angabe gelten 6 l',
   statt: '„statt" nennt die Zutat desselben Teils, die ersetzt wird; „nur statt …" braucht es',
   kuerzel: 'Teil ohne Foto hat ein eigenes Kürzel aus zwei Zeichen',
@@ -373,6 +374,15 @@ export function pruefeRezept7(rezept, umrechnung = {}) {
     melde('portionen-bis', null, null, 'portionenBis', `muss eine Zahl ab ${alsText(rezept.portionen)} (portionen) sein`);
   }
   if (drucktoepfe(rezept).length && !drucktoepfe(rezept).some((name) => /\d/.test(name))) melde('topf-liter', null, null, 'geraete', 'der Schnellkochtopf steht ohne Größe da, gerechnet wird mit 6 l');
+  if (rezept.bausteine.length > 1) {
+    const imRezept = rezept.geraete ?? [];
+    const anTeilen = new Set(rezept.bausteine.flatMap((b) => b.geraete ?? []));
+    for (const b of rezept.bausteine) {
+      if (!Array.isArray(b.geraete)) melde('geraete-teil', b.id, null, 'geraete', 'fehlt; bei mehreren Teilen hat jeder Teil seine Geräte, [] heißt „braucht nichts"');
+      for (const name of b.geraete ?? []) if (!imRezept.includes(name)) melde('geraete-teil', b.id, null, 'geraete', `„${name}" fehlt in der Geräteliste des Rezepts`);
+    }
+    for (const name of imRezept) if (!anTeilen.has(name)) melde('geraete-teil', null, null, 'geraete', `„${name}" steht an keinem Teil und fehlt damit beim Bereitstellen`);
+  }
   const arbeit = rezept.bausteine.map((b) => b.arbeit);
   const summe = arbeit.reduce((a, b) => a + b, 0);
   if (Number.isFinite(summe) && Number.isFinite(rezept.zeiten?.arbeit) && summe !== rezept.zeiten.arbeit) {

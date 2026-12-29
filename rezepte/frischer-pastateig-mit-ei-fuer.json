@@ -37,7 +37,8 @@
     "Nudelmaschine",
     "Teigkarte",
     "Frischhaltefolie",
-    "Küchenwaage"
+    "Küchenwaage",
+    "großer Topf"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -60,7 +61,8 @@
       "arbeit": 15,
       "geraete": [
         "Teigkarte",
-        "Küchenwaage"
+        "Küchenwaage",
+        "Frischhaltefolie"
       ],
       "zutaten": [
         {
@@ -149,7 +151,7 @@
       ],
       "geraete": [
         "Nudelmaschine",
-        "größter Topf"
+        "großer Topf"
       ],
       "zutaten": [
         {

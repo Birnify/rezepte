@@ -24,6 +24,19 @@ test('Zähler: Zutaten und Geräte je für sich', () => {
   assert.deepEqual(b.bereitStand(r, teile), { fertig: 1, gesamt: 2 });
 });
 
+test('Geräte: nur die der gewählten Teile; die Liste des Rezepts gilt nur bei einem einzigen Teil', () => {
+  const r = { ...probeRezept('geraete'), geraete: ['Bräter', 'Nudelmaschine'] };
+  const [jus, teig] = r.bausteine;
+  assert.deepEqual(b.geraeteFuer(r, r.bausteine), [], 'nichts verteilt: keine fremden Geräte');
+  jus.geraete = ['Bräter'];
+  teig.geraete = [];
+  assert.deepEqual(b.geraeteFuer(r, [jus]), ['Bräter']);
+  assert.deepEqual(b.geraeteFuer(r, [teig]), []);
+  const einTeil = { ...r, bausteine: [teig] };
+  assert.deepEqual(b.geraeteFuer(einTeil, [teig]), ['Bräter', 'Nudelmaschine']);
+  assert.deepEqual(b.geraeteFuer(einTeil, []), [], 'im Menü nichts gewählt: keine Geräte');
+});
+
 /** Essen in `inTagen` Tagen; der Teller braucht Jus und Teig. */
 function geplant(id, inTagen) {
   const r = probeRezept(id);

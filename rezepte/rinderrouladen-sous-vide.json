@@ -180,9 +180,14 @@
         "hinweis": null
       },
       "arbeit": 20,
-      "braucht": ["rouladen"],
+      "braucht": [
+        "rouladen"
+      ],
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "Edelstahlpfanne"
+      ],
       "zutaten": [
         {
           "menge": 125,

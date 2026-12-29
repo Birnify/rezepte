@@ -44,6 +44,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "geraete": [
+        "feines Sieb"
+      ],
       "zutaten": [
         {
           "menge": 500,
@@ -147,6 +150,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "geraete": [
+        "Auflaufform"
+      ],
       "zutaten": [
         {
           "menge": 400,
@@ -235,6 +241,7 @@
       "braucht": [
         "fond"
       ],
+      "geraete": [],
       "zutaten": [
         {
           "menge": 1,
@@ -303,6 +310,9 @@
         "fond",
         "tomaten",
         "weinbasis"
+      ],
+      "geraete": [
+        "Edelstahlpfanne"
       ],
       "zutaten": [
         {

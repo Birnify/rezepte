@@ -40,6 +40,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "geraete": [
+        "hoher Topf"
+      ],
       "zutaten": [
         {
           "menge": 0.5,
@@ -140,6 +143,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 300,
@@ -219,6 +223,9 @@
       "braucht": [
         "sauce",
         "fuellung"
+      ],
+      "geraete": [
+        "Auflaufform"
       ],
       "zutaten": [
         {

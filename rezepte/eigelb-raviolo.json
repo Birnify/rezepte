@@ -32,7 +32,7 @@
     "Hochleistungsmixer",
     "Nudelmaschine",
     "breite Pfanne",
-    "größter Topf",
+    "großer Topf",
     "Schaumlöffel",
     "Ausstecher (10–11 cm)",
     "feines Sieb"
@@ -56,6 +56,12 @@
         "einfrierbar"
       ],
       "zukaufen": null,
+      "geraete": [
+        "Bräter",
+        "Schnellkochtopf (6 l)",
+        "feines Sieb",
+        "Passiertuch"
+      ],
       "zutaten": [
         {
           "menge": 400,
@@ -232,6 +238,7 @@
         "menge": 200,
         "einheit": "g"
       },
+      "geraete": [],
       "zutaten": [
         {
           "menge": 120,
@@ -287,6 +294,10 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "Passiertuch",
+        "Spritzbeutel"
+      ],
       "zutaten": [
         {
           "menge": 160,
@@ -367,6 +378,9 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "Hochleistungsmixer"
+      ],
       "zutaten": [
         {
           "menge": 50,
@@ -453,6 +467,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 50,
@@ -502,6 +517,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 250,
@@ -532,6 +548,16 @@
       },
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "Gewürzmühle",
+        "feines Sieb",
+        "Nudelmaschine",
+        "Spritzbeutel",
+        "Ausstecher (10–11 cm)",
+        "großer Topf",
+        "breite Pfanne",
+        "Schaumlöffel"
+      ],
       "zutaten": [
         {
           "menge": 4,

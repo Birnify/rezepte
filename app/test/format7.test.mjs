@@ -17,13 +17,23 @@ const { maskiere } = await import('../js/modell/klammern.js');
 const { beugeName } = await import('../js/modell/beugung.js');
 
 const zutat = ([menge, einheit, name]) => ({ menge, einheit, name });
-const teil = (mehr = {}) => ({ id: 'a', name: 'Jus', farbe: '#1F4E9C', bild: null, kuerzel: 'Ju', vorab: { tage: 0, text: 'am Tag', lagerung: null, hinweis: null }, zutaten: [], ...mehr,
+const teil = (mehr = {}) => ({ id: 'a', name: 'Jus', farbe: '#1F4E9C', bild: null, kuerzel: 'Ju', vorab: { tage: 0, text: 'am Tag', lagerung: null, hinweis: null }, zutaten: [], geraete: [], ...mehr,
   schritte: (mehr.schritte || [{ text: 'Alles mischen.' }]).map((s, i) => ({ id: `s0${i + 1}`, timer: null, waehrend: null, ...s })) });
 const rezept = (teile, mehr = {}) => ({ id: 'probe', portionen: 2, geraete: [], ...mehr, bausteine: [].concat(teile) });
 const regeln = (r, umrechnung) => pruefeRezept7(r, umrechnung).map((m) => m.regel);
 const schritte = (...s) => regeln(rezept(teil({ schritte: s })));
 const OFEN = { name: 'ofen', grad: 200, art: 'Umluft' };
 const VORHEIZEN = { text: 'Ofen auf **200 °C** Umluft vorheizen.', timer: 15, frei: true, fertig: 'der Ofen heiß ist', geraet: OFEN };
+
+test('geraete-teil: Bei mehreren Teilen hat jeder seine Geräte, und beide Listen passen zusammen', () => {
+  const faelle = (a, b, imRezept) => pruefeRezept7(rezept([teil({ geraete: a }), teil({ id: 'b', geraete: b })], { geraete: imRezept })).filter((m) => m.regel === 'geraete-teil');
+  assert.deepEqual(faelle(['Sieb'], [], ['Sieb']), []);
+  assert.equal(faelle(['Sieb'], undefined, ['Sieb']).length, 1, 'Feld fehlt');
+  assert.equal(faelle(['Sieb'], [], ['Sieb', 'Wok']).length, 1, 'steht an keinem Teil');
+  assert.equal(faelle(['Sieb'], ['Wok'], ['Sieb']).length, 1, 'fehlt am Rezept');
+  assert.ok(!istHinweis({ regel: 'geraete-teil' }), 'ein Fehler, kein Hinweis');
+  assert.ok(!regeln(rezept(teil({ geraete: undefined }), { geraete: ['Wok'] })).includes('geraete-teil'), 'ein einziger Teil braucht die Angabe nicht');
+});
 
 /** Die Zahlen eines Textes als „roh:art". */
 const arten = (text, ...zutaten) => mengenzahlen(text, { zutaten: zutaten.map(zutat) }).map((z) => `${z.roh}:${z.art}`);

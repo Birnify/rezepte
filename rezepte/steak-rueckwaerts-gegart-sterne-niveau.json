@@ -51,6 +51,9 @@
       "arbeit": 5,
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "Gitter und Blech"
+      ],
       "zutaten": [
         {
           "menge": 600,
@@ -260,6 +263,9 @@
       ],
       "merkmale": [],
       "zukaufen": null,
+      "geraete": [
+        "Gitter und Blech"
+      ],
       "zutaten": [
         {
           "menge": null,

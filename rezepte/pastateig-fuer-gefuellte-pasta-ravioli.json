@@ -40,7 +40,8 @@
     "Teigrad",
     "Pinsel",
     "breiter Topf",
-    "Schaumkelle"
+    "Schaumkelle",
+    "Teigkarte"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -240,7 +241,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 60,
-      "braucht": ["fuellung", "teig"],
+      "braucht": [
+        "fuellung",
+        "teig"
+      ],
       "geraete": [
         "Nudelmaschine",
         "Teigrad",
