@@ -17,17 +17,10 @@
   "bild": "bilder/beurre-noisette-nussbutter-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 155 g",
-    "Gebräunte Butter mit dem Duft gerösteter Nüsse. Das Aroma kommt allein aus dem gebräunten Milcheiweiß der Butter; der Name beschreibt Farbe und Geruch, das Rezept enthält keine Nüsse.",
-    "Ausbeute: 200 g Butter mit 82 % Fett enthalten 164 g Butterfett. Passiert bleiben nach den Verlusten an Schaum, Tuch und Topf ca. 155 g, mit Milcheiweiß sind es ca. 160 g.",
-    "Temperaturen: bis 105 °C verdampft das Wasser, ab 130 °C beginnt das Bräunen, bei 145–150 °C ist die Nussbutter fertig. Ab 160 °C wird der Bodensatz dunkelbraun bis schwarz und bitter, dann ist sie nicht mehr zu retten.",
-    "Ohne Thermometer nach Gehör, Farbe und Geruch arbeiten: still, bernsteinfarben, nussig. Im Zweifel einen Löffel auf einen weißen Teller geben und die Farbe prüfen. Lieber 10 Sekunden zu früh umgießen, die Restwärme bräunt nach.",
-    "Passieren oder nicht: Passiert ist die Nussbutter klar, hält länger und eignet sich zum Braten bis Stufe 6 und für Emulsionen. Mit Milcheiweiß schmeckt sie kräftiger und passt zu Pasta, Püree und Gebäck.",
-    "Kleine Mengen direkt in der Pfanne: 60 g Butter brauchen auf Stufe 5 nur 4–5 Minuten. Die Pfanne dann vom Herd ziehen und die Butter 1–2 Minuten abkühlen lassen, bevor der Zitronensaft dazukommt.",
-    "Verwendung: über Ravioli, Spätzle, Semmelknödel und Kartoffelklöße, zu gebratenem Fisch nach Müllerinart mit Kapern, Zitrone und Petersilie, zu Spargel, Blumenkohl und Bundmöhren, ins Kartoffelpüree (20 g je Portion statt eines Teils der Butter), in die Vinaigrette und in Rührteige wie Financiers und Madeleines.",
-    "Hollandaise mit Nussbutter: in der Hollandaise aus der Sammlung die geklärte Butter durch 100 g passierte, 50–55 °C warme Nussbutter ersetzen. Zu Spargel, Steinbutt und Kalb.",
-    "Haltbarkeit: passiert 4 Wochen im Kühlschrank und 6 Monate im Tiefkühler, mit Milcheiweiß 2 Wochen im Kühlschrank. Praktisch sind Würfel à 20 g, in einer Silikonform gefroren.",
-    "Anrichten: als Sauce erst am Tisch oder unmittelbar vor dem Servieren schäumend über das Gericht löffeln, 1 EL je Teller genügt.",
+    "Ergibt ca. 155 g. Der Name meint Farbe und Duft, Nüsse sind keine drin.",
+    "Ab 160 °C wird sie bitter. Ohne Thermometer: still, bernsteinfarben, nussig. Lieber 10 Sekunden zu früh umgießen.",
+    "Passt zu Pasta, Knödeln, Fisch, Spargel und Püree. 1 EL je Teller genügt.",
+    "Passiert 4 Wochen im Kühlschrank, mit Bodensatz 2 Wochen. Eingefroren 6 Monate, am besten in Würfeln à 20 g.",
     "Bild: https://commons.wikimedia.org/wiki/File:Beurre_noisette_sauced_halibut_with_vegetables.jpg (CC BY 2.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -37,7 +30,8 @@
     "Passiertuch",
     "Schneebesen",
     "Thermometer",
-    "Schraubglas"
+    "Schraubglas",
+    "Schälchen"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -87,24 +81,25 @@
           "id": "s01",
           "text": "Metallschüssel, feines Sieb und Passiertuch neben dem Herd bereitstellen.",
           "timer": null,
+          "waehrend": null,
+          "hinweis": "Alles ganz trocken, sonst spritzt das heiße Fett."
+        },
+        {
+          "id": "s13",
+          "text": "**200 g** Butter in 2-cm-Würfel schneiden.",
+          "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
           "text": "Topf mit hellem Edelstahlboden wählen, damit der Bodensatz sichtbar ist.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s03",
-          "text": "Der Topf muss dreimal so hoch sein wie die flüssige Butter.",
-          "timer": null,
           "waehrend": null,
-          "hinweis": "Achtung: schäumt stark auf"
+          "hinweis": "Er muss dreimal so hoch sein wie die flüssige Butter: Sie schäumt stark auf."
         },
         {
           "id": "s04",
-          "text": "**200 g** Butterwürfel **2–3 Minuten** auf **Stufe 5** schmelzen.",
+          "text": "Butter im Topf **2–3 Minuten** auf **Stufe 5** schmelzen.",
           "timer": 2,
           "frei": false,
           "waehrend": null
@@ -128,31 +123,25 @@
         },
         {
           "id": "s07",
-          "text": "Sofort vom Herd nehmen und in die kalte Metallschüssel umgießen.",
+          "text": "Sofort vom Herd nehmen und durch das Sieb mit Passiertuch in die Metallschüssel gießen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Die Restwärme bräunt sonst weiter"
-        },
-        {
-          "id": "s08",
-          "text": "Klar und haltbar: durch Sieb mit Passiertuch gießen. Mehr Aroma: Bodensatz mit dem Schneebesen lösen und mit umfüllen.",
-          "timer": null,
-          "waehrend": null
+          "hinweis": "Herd aus. Kräftiger: ohne Sieb, Bodensatz mit dem Schneebesen lösen und mitgießen."
         },
         {
           "id": "s09",
-          "text": "Zum Servieren in der Schüssel **5 Minuten** auf ca. **80 °C** abkühlen.",
+          "text": "In der Schüssel **5 Minuten** auf ca. **80 °C** abkühlen lassen.",
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Achtung: heißer spritzt sie heftig"
+          "hinweis": "Heißer spritzt sie heftig, sobald Zitronensaft dazukommt."
         },
         {
           "id": "s10",
-          "text": "Je **40 g** Nussbutter **1 TL** Zitronensaft und **1 Prise** Salz einrühren.",
+          "text": "Zum Servieren je Schälchen **40 g** Nussbutter mit **1 TL** Zitronensaft und **1 Prise** Salz verrühren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "schäumt kurz auf"
+          "hinweis": "Schäumt kurz auf. {=40} g sind ca. {=3} EL."
         },
         {
           "id": "s11",
@@ -164,7 +153,7 @@
         },
         {
           "id": "s12",
-          "text": "In ein sauberes Schraubglas füllen und kalt stellen.",
+          "text": "Die übrige Nussbutter in ein sauberes Schraubglas füllen und kalt stellen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Unpassierte beim Festwerden 2× umrühren, Bodensatz verteilt sich"
