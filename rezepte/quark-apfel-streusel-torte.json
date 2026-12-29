@@ -4,25 +4,29 @@
   "kurztitel": "Quark-Apfel-Torte",
   "untertitel": "Omas Torte mit Streuselboden, Quarkcreme und Äpfeln",
   "kategorie": "Backen",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 1,
   "ansatz": 1,
   "zeiten": {
     "arbeit": 45,
-    "gesamt": 125,
+    "gesamt": 215,
     "amTag": 125
   },
   "bild": "bilder/quark-apfel-streusel-torte.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/1961291319015581/Omas-Quark-Apfel-Streusel-Torte.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [
-    "Ergibt 1 Springform; die Mengen passen rechnerisch zu 26 cm Durchmesser.",
+    "Ergibt 1 Springform (26 cm). Reste im Kühlschrank aufbewahren.",
     "20-cm-Form (Faktor 0,59), Streusel: 178 g Mehl, 89 g Zucker, 118 g Butter, 5 g Vanillezucker, 1 Prise Salz.",
-    "20-cm-Form, Füllung: 148 ml Sahne, 296 g Magerquark, 59 g Zucker, 1 großes Ei (rechnerisch 1,2), 24 g Speisestärke,",
+    "20-cm-Form, Füllung: 148 ml Sahne, 296 g Magerquark, 59 g Zucker, 1 großes Ei, 24 g Speisestärke,",
     "außerdem 5 g Vanillezucker, 2 TL Zitronensaft und 590 g Äpfel."
   ],
   "geraete": [
-    "Springform",
-    "Handrührgerät"
+    "Springform 26 cm",
+    "Handrührgerät",
+    "Schüssel",
+    "Backpapier"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -44,7 +48,7 @@
       "zukaufen": null,
       "arbeit": 15,
       "geraete": [
-        "Springform",
+        "Springform 26 cm",
         "Handrührgerät"
       ],
       "zutaten": [
@@ -88,22 +92,23 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Die Springform mit Butter fetten.",
+          "text": "Die Springform (**26 cm**) mit Butter fetten.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Mehl, Zucker, Butter, Vanillezucker und Salz mit den Knethaken verarbeiten.",
+          "text": "**300 g** Mehl, **150 g** Zucker, **200 g** kalte Butter in Stücken, Vanillezucker und Salz mit den Knethaken zu Streuseln kneten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "bei Bedarf mit der Hand nachkneten"
         },
         {
           "id": "s03",
-          "text": "Etwa **zwei Drittel** der Streusel in die Form geben und leicht andrücken.",
+          "text": "Etwa **zwei Drittel** der Streusel in die Form drücken und ringsum ca. **3 cm** Rand hochziehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Rest für oben kalt stellen."
         }
       ]
     },
@@ -122,9 +127,12 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
-      "braucht": ["streusel"],
+      "braucht": [
+        "streusel"
+      ],
       "geraete": [
-        "Handrührgerät"
+        "Handrührgerät",
+        "Schüssel"
       ],
       "zutaten": [
         {
@@ -197,16 +205,20 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
-      "braucht": ["streusel", "fuellung"],
+      "braucht": [
+        "streusel",
+        "fuellung"
+      ],
       "geraete": [
-        "Springform"
+        "Springform 26 cm",
+        "Backpapier"
       ],
       "zutaten": [
         {
           "menge": 1000,
           "einheit": "g",
           "name": "Apfel",
-          "vorbereitung": "geschält, in Spalten"
+          "vorbereitung": "geschält, entkernt, in Spalten"
         }
       ],
       "schritte": [
@@ -217,11 +229,12 @@
           "frei": true,
           "waehrend": null,
           "fertig": "der Ofen die Temperatur erreicht hat",
-          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" },
+          "hinweis": "Rost auf die zweite Schiene von unten schieben."
         },
         {
           "id": "s01",
-          "text": "Äpfel schälen und in Spalten schneiden.",
+          "text": "**1000 g** Äpfel schälen, vierteln, entkernen und in ca. **1 cm** dicke Spalten schneiden.",
           "timer": null,
           "waehrend": "backen/s05"
         },
@@ -233,20 +246,22 @@
         },
         {
           "id": "s03",
-          "text": "Im vorgeheizten Ofen **50 Minuten** (bis 60) bei **180 °C** backen.",
+          "text": "**50–60 Minuten** bei **180 °C** Ober-/Unterhitze backen.",
           "timer": 50,
           "frei": true,
           "waehrend": null,
           "fertig": "die Streusel goldbraun sind und die Mitte kaum wackelt",
-          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" },
+          "hinweis": "Werden die Streusel zu dunkel, locker mit Backpapier abdecken."
         },
         {
           "id": "s04",
-          "text": "Den Kuchen mindestens **30 Minuten** in der Form auskühlen lassen.",
-          "timer": 30,
+          "text": "Den Kuchen in der Form mindestens **2 Stunden** auskühlen lassen, erst dann den Rand öffnen.",
+          "timer": 120,
           "frei": true,
           "waehrend": null,
-          "fertig": "die Form nur noch lauwarm ist"
+          "fertig": "die Form nicht mehr warm ist",
+          "hinweis": "Ofen ausschalten. Gut gekühlt schneidet er am saubersten."
         }
       ]
     }
