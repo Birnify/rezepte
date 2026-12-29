@@ -45,7 +45,7 @@ for (const [ids, minuten] of [[['jus', 'keulen'], 291], [['poekeln', 'jus', 'keu
     const { namen, minuten: dauer } = folge(GANS, ids);
     assert.ok(dauer <= minuten, `${dauer} Minuten, vor Stufe 8 ${minuten}`);
     assert.equal(teil(GANS, 'keulen').braucht.join(), 'poekeln');
-    const heraus = namen.indexOf(`jus/${schritt(GANS, 'jus', 'Knochen und 1 l').id}`);
+    const heraus = namen.indexOf(`jus/${schritt(GANS, 'jus', 'Knochen, Herz, Magen und 1 l').id}`);
     const passieren = namen.indexOf(`jus/${schritt(GANS, 'jus', 'passieren').id}`);
     for (const s of teil(GANS, 'keulen').schritte.filter((x) => x.geraet)) {
       const stelle = namen.indexOf(`keulen/${s.id}`);
