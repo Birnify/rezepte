@@ -94,6 +94,12 @@
       ],
       "schritte": [
         {
+          "id": "s06",
+          "text": "Zwiebel und Knoblauch fein würfeln, die Chilischote raspeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s01",
           "text": "Olivenöl in einem hohen Topf auf **Stufe 5** erhitzen.",
           "timer": null,
@@ -122,9 +128,10 @@
         },
         {
           "id": "s05",
-          "text": "Mit Salz, Pfeffer und Chili oder Cayennepfeffer abschmecken.",
+          "text": "Mit Salz, Pfeffer und der geraspelten Chilischote abschmecken, dann den Herd ausschalten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ersatzweise Cayennepfeffer nehmen."
         }
       ]
     },
@@ -181,19 +188,22 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Blattspinat mit wenig Wasser im Topf auf **Stufe 7** aufkochen.",
+          "text": "Blattspinat mit wenig Wasser im Topf auf **Stufe 5** auftauen und aufkochen.",
           "timer": null,
-          "waehrend": "sauce/s04"
+          "waehrend": "sauce/s04",
+          "hinweis": "Zugedeckt, ab und zu wenden.",
+          "fertig": "der Spinat ganz aufgetaut und heiß ist"
         },
         {
           "id": "s02",
-          "text": "Das überschüssige Wasser abgießen.",
+          "text": "Den Topf vom Herd nehmen, den Spinat in einem Sieb kräftig ausdrücken und grob hacken.",
           "timer": null,
-          "waehrend": "sauce/s04"
+          "waehrend": "sauce/s04",
+          "hinweis": "Platte ausschalten. Nasser Spinat macht die Füllung wässrig."
         },
         {
           "id": "s03",
-          "text": "Den geriebenen Mozzarella unterrühren und schmelzen lassen.",
+          "text": "Mozzarella reiben, mit dem Spinat in den heißen Topf geben und rühren, bis er schmilzt.",
           "timer": null,
           "waehrend": "sauce/s04"
         },
@@ -256,11 +266,11 @@
           "text": "Die Sauce auf **Stufe 3** unter Rühren erwärmen, bis sie dampft.",
           "timer": null,
           "waehrend": "anrichten/s01",
-          "hinweis": "Nur, wenn sie aus dem Kühlschrank kommt."
+          "hinweis": "Nur, wenn sie aus dem Kühlschrank kommt. Danach den Herd ausschalten."
         },
         {
           "id": "s02",
-          "text": "Den abgetropften Mozzarella würfeln.",
+          "text": "Den Mozzarella gut abtropfen lassen und würfeln.",
           "timer": null,
           "waehrend": "anrichten/s01"
         },
@@ -272,15 +282,16 @@
         },
         {
           "id": "s04",
-          "text": "Die Cannelloni nebeneinander in eine Auflaufform legen.",
+          "text": "Etwas Sauce in die Auflaufform geben und die Cannelloni nebeneinander darauflegen.",
           "timer": null,
           "waehrend": "anrichten/s01"
         },
         {
           "id": "s05",
-          "text": "Sauce gleichmäßig darüber verteilen, Mozzarellawürfel darüberstreuen.",
+          "text": "Die übrige Sauce gleichmäßig darüber verteilen, Mozzarellawürfel darüberstreuen.",
           "timer": null,
-          "waehrend": "anrichten/s01"
+          "waehrend": "anrichten/s01",
+          "hinweis": "Alle Nudeln ganz mit Sauce bedecken, sonst bleiben sie hart."
         },
         {
           "id": "s06",
@@ -297,7 +308,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Dabeibleiben, das geht schnell.",
+          "hinweis": "Dabeibleiben, das geht schnell. Danach den Ofen ausschalten.",
           "fertig": "der Käse goldbraun ist",
           "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         }
