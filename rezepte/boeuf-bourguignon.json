@@ -11,7 +11,7 @@
   "portionen": 4,
   "portionenBis": 6,
   "zeiten": {
-    "arbeit": 125,
+    "arbeit": 145,
     "gesamt": 270,
     "amTag": 45
   },
@@ -22,7 +22,6 @@
     "Ersatz: Rinderschulter oder Hohe Rippe, dann nur 35 Minuten auf Ring 2. Würfel groß lassen, kleine werden trocken.",
     "Perlzwiebeln ersetzen: 200 g kleine Schalotten, längs halbiert, oder TK-Perlzwiebeln ohne Blanchieren.",
     "Einfrieren ohne Champignons, vakuumiert zu 2 Portionen, 3 Monate. Gekühlt auftauen, 15 Min. Stufe 3, Garnitur frisch.",
-    "Bis 1,5 kg Fleisch: alle Mengen mal 1,5, Garzeit gleich. 1 kg ergibt ca. 2,2 l, weit unter zwei Drittel von 4 l.",
     "Fond selbstgemacht, ersatzweise dunkler Kalbsfond. Dazu Püree, Spätzle, Semmelknödel, Eiteig-Nudeln oder Baguette.",
     "Bild: https://commons.wikimedia.org/wiki/File:Beef_bourguignon_NYT.jpg (CC BY-SA 4.0, Wikimedia Commons)"
   ],
@@ -31,7 +30,9 @@
     "Schnellkochtopf (6 l)",
     "Fetttrennkanne",
     "feines Sieb",
-    "Edelstahlpfanne"
+    "Edelstahlpfanne",
+    "breiter Topf",
+    "kleiner Topf"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -53,12 +54,13 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 90,
+      "arbeit": 105,
       "geraete": [
         "Bräter",
         "Schnellkochtopf (6 l)",
         "Fetttrennkanne",
-        "feines Sieb"
+        "feines Sieb",
+        "breiter Topf"
       ],
       "zutaten": [
         {
@@ -187,9 +189,22 @@
           "name": "Pfeffer",
           "vorbereitung": "schwarz, frisch gemahlen",
           "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "vorrat": true
         }
       ],
       "schritte": [
+        {
+          "id": "s31",
+          "text": "**1 kg** Rinderwade von grobem Fett und dicken Häuten befreien und in 4-cm-Würfel schneiden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Feine Sehnen dranlassen, sie binden die Sauce. Kleine Würfel werden trocken."
+        },
         {
           "id": "s01",
           "text": "Fleisch trocken tupfen und rundum mit **10 g** Salz würzen.",
@@ -199,7 +214,7 @@
         },
         {
           "id": "s02",
-          "text": "Mindestens **1 Stunde** bei Raumtemperatur liegen lassen.",
+          "text": "**1–2 Stunden** bei Raumtemperatur liegen lassen.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
@@ -210,22 +225,28 @@
           "text": "**750 ml** Rotwein auf **Stufe 8** aufkochen, in **15–18 Minuten** auf **{350} ml** einkochen, abmessen.",
           "timer": 15,
           "frei": false,
-          "waehrend": null,
+          "waehrend": "schmorfleisch/s02",
           "hinweis": "Breiter Topf. Unreduziert schmeckt die Sauce spitz"
         },
         {
+          "id": "s32",
+          "text": "**150 g** Räucherspeck in 5-mm-Stifte schneiden.",
+          "timer": null,
+          "waehrend": "schmorfleisch/s02"
+        },
+        {
           "id": "s04",
-          "text": "Speck in **6–8 Minuten** im kalten Bräter auf **Stufe 5** goldbraun auslassen, herausheben.",
+          "text": "Räucherspeck in **6–8 Minuten** im kalten Bräter auf **Stufe 5** goldbraun auslassen, herausheben.",
           "timer": 6,
           "frei": false,
-          "waehrend": null,
+          "waehrend": "schmorfleisch/s02",
           "hinweis": "Mit der Schaumkelle auf Küchenpapier, Fett im Bräter lassen"
         },
         {
           "id": "s05",
-          "text": "Gemüse grob schneiden.",
+          "text": "Zwiebeln, Karotten und Knollensellerie grob würfeln, Knoblauch andrücken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schmorfleisch/s02"
         },
         {
           "id": "s06",
@@ -239,7 +260,7 @@
           "timer": 6,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Mit Abstand, sonst kocht es. Bräter trocken? **1 EL** Öl zugeben"
+          "hinweis": "Timer je Portion. Mit Abstand braten. Bräter trocken: **1 EL** Öl zugeben."
         },
         {
           "id": "s08",
@@ -249,7 +270,7 @@
         },
         {
           "id": "s09",
-          "text": "Zwiebeln, Karotten und Sellerie **5 Minuten** auf **Stufe 6** anrösten.",
+          "text": "Zwiebeln, Karotten und Knollensellerie **5 Minuten** auf **Stufe 6** anrösten.",
           "timer": 5,
           "frei": false,
           "waehrend": null,
@@ -265,13 +286,13 @@
         },
         {
           "id": "s11",
-          "text": "Mit **40 ml** Cognac ablöschen und fast vollständig einkochen.",
+          "text": "Mit **40 ml** Cognac ablöschen und auf **Stufe 7** fast vollständig einkochen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s12",
-          "text": "Reduzierten Wein und **400 ml** Rinderfond angießen, aufkochen, Bratensatz vollständig lösen.",
+          "text": "Reduktion und **400 ml** Rinderfond angießen, auf **Stufe 7** aufkochen, Bratensatz vollständig lösen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Mit dem Holzspatel"
@@ -284,19 +305,25 @@
         },
         {
           "id": "s14",
-          "text": "Fleisch samt Saft, Thymian, Lorbeer, Petersilienstiele und Pfeffer zugeben.",
+          "text": "Fleisch mit Saft, Thymian, Lorbeer, **8** Pfefferkörnern und **6 Zweige** Petersilie (nur Stiele) zugeben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Topf höchstens zu zwei Dritteln füllen"
+          "hinweis": "Petersilienblätter aufheben. Topf höchstens zu zwei Dritteln füllen."
+        },
+        {
+          "id": "s33",
+          "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
+          "timer": null,
+          "waehrend": null
         },
         {
           "id": "s15",
-          "text": "Deckel schließen, auf **Stufe 9** bis **Ring 2** ankochen, dann **45 Minuten** auf **Stufe 5** halten.",
+          "text": "**45 Minuten** auf **Ring 2** halten, dafür auf **Stufe 5** zurückschalten.",
           "timer": 45,
           "frei": true,
           "dabei": "Ring 2 im Blick behalten",
           "waehrend": null,
-          "hinweis": "Dabei auf Ring 2 halten"
+          "hinweis": "Steigt der Ring höher: Stufe senken. Sinkt er: Stufe erhöhen."
         },
         {
           "id": "s16",
@@ -312,7 +339,7 @@
           "text": "Ein Fleischstück mit der Gabel prüfen: weich, aber noch ganz.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Noch fest? 8–10 Min. auf Ring 2"
+          "hinweis": "Noch fest? 8–10 Min. auf Ring 2, Druck wieder von selbst abbauen lassen."
         },
         {
           "id": "s18",
@@ -323,7 +350,7 @@
         },
         {
           "id": "s19",
-          "text": "Fond durch ein feines Sieb gießen und das Gemüse kräftig ausdrücken.",
+          "text": "Schmorflüssigkeit durch ein feines Sieb in eine Schüssel gießen, das Gemüse kräftig ausdrücken.",
           "timer": null,
           "waehrend": null
         },
@@ -345,13 +372,13 @@
           "id": "s22",
           "text": "**15 g** weiche Butter und **12 g** Mehl mit der Gabel glatt verkneten.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "schmorfleisch/s21",
           "hinweis": "Das ist die Beurre manié"
         },
         {
           "id": "s23",
-          "text": "Sauce in **12–15 Minuten** auf ca. **{500} ml** auf **Stufe 8** einkochen.",
-          "timer": 12,
+          "text": "Sauce auf **Stufe 8** in **18–25 Minuten** auf ca. **{500} ml** einkochen.",
+          "timer": 18,
           "frei": false,
           "waehrend": null,
           "hinweis": "Dabei den Schaum abheben"
@@ -364,18 +391,25 @@
         },
         {
           "id": "s25",
-          "text": "**3 Minuten** leise köcheln, bis die Sauce einen Löffelrücken überzieht.",
+          "text": "**3 Minuten** auf **Stufe 4** leise köcheln, bis die Sauce einen Löffelrücken überzieht.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Dünn: einkochen. Dick: **3–4 EL** Fond"
+          "hinweis": "Dünn: einkochen. Dick: {3–4} EL Wasser einrühren."
         },
         {
           "id": "s26",
           "text": "Mit **1 TL** Essig, Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Zu sauer? {1} Prise Zucker"
+          "hinweis": "Zu sauer? **1 Prise** Zucker"
+        },
+        {
+          "id": "s34",
+          "text": "Fleisch samt Saft in die Sauce legen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Für morgen: abkühlen, binnen 2 Std. kalt stellen. Speck abgedeckt extra."
         }
       ]
     },
@@ -428,10 +462,11 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Perlzwiebeln **1 Minute** in kochendes Wasser geben.",
+          "text": "Perlzwiebeln **1 Minute** blanchieren.",
           "timer": 1,
           "frei": false,
-          "waehrend": "schmorfleisch/s15"
+          "waehrend": "schmorfleisch/s15",
+          "hinweis": "Vorher Wasser auf Stufe 9 sprudelnd aufkochen."
         },
         {
           "id": "s02",
@@ -461,6 +496,9 @@
           "waehrend": "schmorfleisch/s15",
           "fertig": "die Zwiebeln goldbraun glasiert sind"
         }
+      ],
+      "geraete": [
+        "kleiner Topf"
       ]
     },
     {
@@ -509,7 +547,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 10,
+      "arbeit": 15,
       "braucht": [
         "schmorfleisch",
         "perlzwiebeln",
@@ -544,19 +582,33 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Fleisch, Speck und Perlzwiebeln in die Sauce legen.",
+          "text": "Perlzwiebeln zum Fleisch in die Sauce legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Jetzt die Beilage nach Wahl aufsetzen, siehe Notizen."
         },
         {
           "id": "s02",
-          "text": "**8–10 Minuten** auf **Stufe 3** erwärmen, nicht mehr kochen.",
-          "timer": 8,
+          "text": "Zugedeckt **15–20 Minuten** auf **Stufe 3** erwärmen, nicht kochen.",
+          "timer": 15,
           "frei": true,
           "dabei": "vorsichtig umrühren",
           "waehrend": null,
-          "hinweis": "Vom Vortag kalt: noch ca. 7 Minuten länger. Zwischendurch vorsichtig umrühren.",
+          "hinweis": "Frisch gekocht reichen 8 Minuten.",
           "fertig": "das Fleisch bis in die Mitte heiß ist"
+        },
+        {
+          "id": "s11",
+          "text": "Tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen.",
+          "timer": null,
+          "waehrend": "anrichten/s02",
+          "geraet": { "name": "ofen", "grad": 60, "art": "Ober-/Unterhitze" }
+        },
+        {
+          "id": "s12",
+          "text": "**2 EL** Petersilie fein schneiden.",
+          "timer": null,
+          "waehrend": "anrichten/s02"
         },
         {
           "id": "s05",
@@ -581,22 +633,27 @@
         },
         {
           "id": "s08",
-          "text": "**15 g** Butter durchschwenken und erst jetzt salzen.",
+          "text": "**15 g** Butter und den Speck kurz durchschwenken, erst jetzt salzen.",
           "timer": null,
           "waehrend": "anrichten/s02"
         },
         {
           "id": "s03",
-          "text": "Je Portion **3–4** Stücke Fleisch in vorgewärmte tiefe Teller neben das Püree setzen.",
+          "text": "Je Portion **3–4** Stücke Fleisch mit der Beilage in die warmen Teller setzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ofen ausschalten."
         },
         {
           "id": "s04",
-          "text": "Mit Sauce überziehen, Speck, Perlzwiebeln und Champignons obenauf, Petersilie zuletzt.",
+          "text": "Sauce darübergeben, Speck, Perlzwiebeln und Champignons verteilen, mit Petersilie bestreuen.",
           "timer": null,
           "waehrend": null
         }
+      ],
+      "geraete": [
+        "Edelstahlpfanne",
+        "breiter Topf"
       ]
     }
   ]
