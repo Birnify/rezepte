@@ -18,9 +18,9 @@
   "quelle": "Claude",
   "notizen": [
     "Ergibt ca. 300 g.",
-    "Die Schnittfläche karamellisiert auf dem Blech, der eingekochte Saft bringt Apfelaroma zurück, Nussbutter und kalte Butter geben Tiefe und Glanz.",
+    "Die geröstete Schnittfläche, der eingekochte Saft, Nussbutter und kalte Butter geben Tiefe und Glanz.",
     "Herzhaft zu Ente, Schweinebauch oder Jakobsmuscheln: Vanille weglassen und nur 5 g Zucker nehmen.",
-    "Haltbarkeit: 3 Tage im Kühlschrank mit Folie direkt auf dem Püree, 3 Monate im Tiefkühler. Zum Servieren auf Stufe 2 unter Rühren erwärmen."
+    "Hält 3 Tage im Kühlschrank, Folie direkt auf dem Püree, oder 3 Monate gefroren. Auf Stufe 2 unter Rühren erwärmen."
   ],
   "geraete": [
     "Thermomix oder Hochleistungsmixer",
@@ -118,7 +118,8 @@
           "timer": 3,
           "frei": false,
           "waehrend": "pueree/s01",
-          "fertig": "sie still wird, bernsteinfarben ist und nussig duftet"
+          "fertig": "sie still wird, bernsteinfarben ist und nussig duftet",
+          "hinweis": "Sofort in eine große Schüssel gießen, sonst bräunt sie nach."
         },
         {
           "id": "s03",
@@ -143,20 +144,27 @@
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
+          "id": "s12",
+          "text": "Nach Wunsch die Vanilleschote längs aufschneiden und das Mark auskratzen.",
+          "timer": null,
+          "waehrend": "pueree/s05"
+        },
+        {
           "id": "s06",
-          "text": "**100 ml** Apfelsaft **8–10 Minuten** auf **Stufe 7** zu Sirup einkochen.",
-          "timer": 8,
+          "text": "**100 ml** Apfelsaft **5–7 Minuten** auf **Stufe 6** zu Sirup einkochen.",
+          "timer": 5,
           "frei": false,
           "waehrend": "pueree/s05",
-          "fertig": "ca. {2} EL übrig sind, die den Löffel überziehen"
+          "fertig": "ca. {2} EL übrig sind, die den Löffel überziehen",
+          "hinweis": "Dabeibleiben, er verbrennt schnell. Danach Platte aus, Topf vom Herd."
         },
         {
           "id": "s07",
-          "text": "Heiße Äpfel mit Bratensatz, Sirup und nach Wunsch dem Mark der Vanilleschote **2 Minuten** auf höchster Stufe glatt mixen.",
+          "text": "Heiße Äpfel, Bratensatz, Sirup und nach Wunsch das Mark der Vanilleschote **2 Minuten** auf höchster Stufe glatt mixen.",
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Thermomix: Stufe 10"
+          "hinweis": "Ofen aus. Thermomix: Messbecher aufsetzen, langsam auf Stufe 10 steigern."
         },
         {
           "id": "s08",
@@ -168,14 +176,14 @@
         },
         {
           "id": "s09",
-          "text": "Mit **2 TL** Zitronensaft und Salz abschmecken und durch das feine Sieb streichen.",
+          "text": "Mit Salz und bis zu **2 TL** Zitronensaft abschmecken, dann durch das feine Sieb streichen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Erst die Hälfte Zitronensaft zugeben, dann probieren"
         },
         {
           "id": "s10",
-          "text": "Ist das Püree zu weich für eine Nocke, **3–5 Minuten** auf **Stufe 4** unter Rühren einkochen.",
+          "text": "Ist das Püree zu weich für eine Nocke, im Topf **3–5 Minuten** auf **Stufe 4** unter Rühren einkochen.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
