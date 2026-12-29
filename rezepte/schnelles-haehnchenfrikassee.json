@@ -74,22 +74,22 @@
           "name": "Weißwein, trocken"
         },
         {
-          "menge": 0.5,
-          "einheit": "Dose",
+          "menge": 60,
+          "einheit": "g",
           "name": "Champignons, Dose",
-          "vorbereitung": "1 kleine Dose hat ca. 120 g Abtropfgewicht, abgetropft"
+          "vorbereitung": "Abtropfgewicht; 1 kleine Dose hat ca. 120 g"
         },
         {
-          "menge": 0.5,
-          "einheit": "Dose",
+          "menge": 65,
+          "einheit": "g",
           "name": "Erbsen mit Möhren",
-          "vorbereitung": "1 kleine Dose hat ca. 130 g Abtropfgewicht, abgetropft"
+          "vorbereitung": "Abtropfgewicht; 1 kleine Dose hat ca. 130 g"
         },
         {
-          "menge": 0.5,
-          "einheit": "Glas",
+          "menge": 100,
+          "einheit": "g",
           "name": "Spargel in Stücken",
-          "vorbereitung": "1 Glas hat ca. 200 g Abtropfgewicht, abgetropft"
+          "vorbereitung": "Abtropfgewicht; 1 Glas hat ca. 200 g"
         },
         {
           "menge": 200,
@@ -112,15 +112,18 @@
         },
         {
           "id": "s02",
-          "text": "Das Hähnchenbrustfilet würfeln und mit Salz und Pfeffer würzen.",
+          "text": "Das Hähnchenbrustfilet **2 cm** groß würfeln und mit Salz und Pfeffer würzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach Brett, Messer und Hände heiß abwaschen."
         },
         {
           "id": "s03",
-          "text": "Das Fleisch im Topf kurz auf **Stufe 5** anbraten.",
-          "timer": null,
-          "waehrend": null
+          "text": "Das Fleisch im Topf **2–3 Minuten** auf **Stufe 5** rundum anbraten.",
+          "timer": 2,
+          "waehrend": null,
+          "frei": false,
+          "fertig": "das Fleisch außen überall hell ist"
         },
         {
           "id": "s04",
@@ -130,11 +133,12 @@
         },
         {
           "id": "s05",
-          "text": "Zugedeckt ca. **8–10 Minuten** auf **Stufe 3** fertig garen.",
-          "timer": 8,
+          "text": "Zugedeckt ca. **6–8 Minuten** auf **Stufe 3** fertig garen.",
+          "timer": 6,
           "frei": true,
           "waehrend": null,
-          "fertig": "das Fleisch im Kern 3 Minuten lang 65 °C hat"
+          "fertig": "das Fleisch im Kern 3 Minuten lang 65 °C hat",
+          "hinweis": "Ohne Thermometer: größtes Stück anschneiden, innen weiß, nicht rosa."
         },
         {
           "id": "s06",
@@ -149,23 +153,27 @@
           "waehrend": "frikassee/s05"
         },
         {
-          "id": "s08",
-          "text": "Champignons, Erbsen mit Möhren und Spargel nacheinander zum Fleisch geben.",
-          "timer": null,
-          "waehrend": null
+          "id": "s09",
+          "text": "Die Stärkemilch noch einmal umrühren, zugießen, unter Rühren auf **Stufe 5** aufkochen und **1 Minute** köcheln.",
+          "timer": 1,
+          "waehrend": null,
+          "fertig": "die Sauce sämig ist",
+          "frei": false
         },
         {
-          "id": "s09",
-          "text": "Die Stärkemilch zugeben und unter Rühren auf **Stufe 5** aufkochen.",
-          "timer": null,
+          "id": "s08",
+          "text": "Champignons, Erbsen mit Möhren und Spargel vorsichtig unterheben und **2 Minuten** auf **Stufe 3** erhitzen.",
+          "timer": 2,
           "waehrend": null,
-          "fertig": "die Sauce sämig ist"
+          "frei": false,
+          "hinweis": "Behutsam rühren, der Spargel zerfällt leicht."
         },
         {
           "id": "s10",
           "text": "Mit Salz und Pfeffer abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Herd ausschalten."
         }
       ]
     }
