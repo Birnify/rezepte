@@ -87,7 +87,8 @@
           "id": "s01",
           "text": "Schweinebraten in ca. **4 mm** dünne Scheiben schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Rohes Fleisch verwenden. 30 Min. angefroren lässt es sich dünner schneiden."
         },
         {
           "id": "s02",
@@ -99,7 +100,8 @@
           "id": "s03",
           "text": "Fleisch hineingeben und alles einmal aufkochen lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Wasser wieder kocht und das Fleisch außen nicht mehr rosa ist"
         },
         {
           "id": "s04",
@@ -107,27 +109,28 @@
           "timer": 20,
           "frei": true,
           "waehrend": null,
-          "fertig": "nichts mehr tropft und das Fleisch abgekühlt ist"
+          "fertig": "nichts mehr tropft und das Fleisch abgekühlt ist",
+          "hinweis": "Den Herd ausschalten."
         },
         {
           "id": "s05",
           "text": "Thai-Chilischote in Scheiben schneiden, Ingwer und Knoblauch fein würfeln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "fleisch/s04"
         },
         {
           "id": "s06",
-          "text": "Mit Sherry, heller und dunkler Sojasauce in eine Schüssel geben.",
+          "text": "Fleisch, Thai-Chilischote, Ingwer, Knoblauch, **1 EL** Sherry, **1,5 EL** Sojasauce, hell, und **1 EL** Sojasauce, dunkel, in einer Schüssel mischen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s07",
-          "text": "Fleisch mindestens **2 Stunden** im Kühlschrank marinieren, wenden.",
+          "text": "Das Fleisch mindestens **2 Stunden** im Kühlschrank marinieren.",
           "timer": 120,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Am besten über Nacht"
+          "hinweis": "Abgedeckt, zwischendurch wenden. Am besten über Nacht."
         }
       ]
     },
@@ -163,20 +166,30 @@
       ],
       "schritte": [
         {
+          "id": "s03",
+          "text": "Reichlich Wasser mit Salz auf **Stufe 9** aufkochen.",
+          "timer": 8,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
           "id": "s01",
-          "text": "Bohnen in Wasser mit Salz ca. **10 Minuten** kochen.",
+          "text": "Bohnen im kochenden Wasser ca. **10 Minuten** auf **Stufe 7** kochen, dann abgießen und kalt abschrecken.",
           "timer": 10,
           "frei": false,
           "waehrend": null,
-          "fertig": "die Bohnen fast gar, aber noch bissfest sind"
+          "fertig": "die Bohnen fast gar, aber noch bissfest sind",
+          "hinweis": "Danach den Herd ausschalten."
         },
         {
           "id": "s02",
-          "text": "Kalt abschrecken und ca. **5 Minuten** in einem Sieb abtropfen lassen.",
+          "text": "Die Bohnen ca. **5 Minuten** in einem Sieb abtropfen lassen.",
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "fertig": "keine Tropfen mehr fallen"
+          "fertig": "keine Tropfen mehr fallen",
+          "hinweis": "Bis zum Braten kalt stellen."
         }
       ]
     },
@@ -234,6 +247,12 @@
           "name": "Pfeffer",
           "vorbereitung": "schwarz, frisch gemahlen",
           "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Sojasauce, hell",
+          "vorbereitung": "nach Bedarf"
         }
       ],
       "schritte": [
@@ -243,7 +262,14 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "fertig": "keine Marinade mehr vom Fleisch tropft"
+          "fertig": "keine Marinade mehr vom Fleisch tropft",
+          "hinweis": "Sieb samt Schüssel kalt stellen. An den Reis denken, falls es welchen dazu gibt."
+        },
+        {
+          "id": "s08",
+          "text": "Die Stärke mit {2} EL kaltem Wasser glatt rühren.",
+          "timer": null,
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s02",
@@ -260,15 +286,17 @@
         },
         {
           "id": "s04",
-          "text": "Bohnen, Sojabohnen und Marinade zugeben, einmal aufkochen.",
+          "text": "Bohnen, Sojabohnen und Marinade zugeben und unter Rühren sprudelnd aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Bohnen ganz heiß sind"
         },
         {
           "id": "s05",
-          "text": "Stärke mit etwas kaltem Wasser verrühren, zugeben, kurz aufkochen.",
+          "text": "Die angerührte Stärke noch einmal umrühren, zugeben und kurz aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Sauce glänzt und leicht bindet"
         },
         {
           "id": "s06",
@@ -280,7 +308,8 @@
           "id": "s07",
           "text": "Mit schwarzem Pfeffer und bei Bedarf Sojasauce abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach den Herd ausschalten."
         }
       ]
     }
