@@ -18,17 +18,11 @@
   "bild": "bilder/kuerbissuppe-aus-geroestetem-hokkaido-sterne.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Tiefe durch Röstaromen statt durch viel Sahne: Der Hokkaido wird im Ofen karamellisiert, die Suppe im Hochleistungsmixer seidig gemixt, passiert und am Ende mit Säure ausbalanciert.",
-    "Hokkaido wird mit Schale verwendet; sie gibt Farbe und wird im Mixer vollständig fein. Dunkle, verholzte Stellen und den Stielansatz wegschneiden.",
-    "Gemüsefond: 300 ml ungesalzener Gemüsefond aus dem Schnellkochtopf. Für mehr Tiefe geht auch Heller Hühnerfond. Bei gesalzenem, gekauftem Fond vorsichtig nachsalzen.",
-    "Salz: Die fertige Suppe (ca. 600 ml) braucht insgesamt etwa 5 g Salz (0,8 %). 2 g stecken schon im Kürbis, also zum Schluss mit ca. 3 g beginnen.",
-    "Säure zum Schluss: Essig verliert beim Kochen seine Frische, deshalb erst vor dem Anrichten zugeben. Statt Apfelessig gehen Limettensaft oder weißer Balsamico.",
-    "Beurre noisette: ausführlich im gleichnamigen Rezept. Die braune Molke bleibt im Sieb, sonst wird die Suppe gesprenkelt.",
-    "Fehlerbild stumpf und mehlig: zu wenig Flüssigkeit oder zu kurz gemixt. Fehlerbild flach: Es fehlen Salz und Säure, nicht Sahne.",
-    "Ohne Hochleistungsmixer mit dem Stabmixer 3 Minuten mixen und unbedingt passieren.",
-    "Vorbereiten: Die passierte Suppe hält sich 3 Tage im Kühlschrank und lässt sich 3 Monate einfrieren. Nach dem Aufwärmen kurz mit dem Stabmixer aufschäumen und erneut mit Essig abschmecken. Beurre noisette, Kürbiskernöl und Kerne immer frisch daraufgeben.",
-    "Anrichten: tiefe, vorgewärmte Teller. Das dunkelgrüne Kernöl und die goldene Beurre noisette in getrennten Tropfen setzen und mit einem Holzspieß einmal durchziehen, Kerne als kleiner Haufen in die Mitte. Kürbiskernöl nie erhitzen.",
-    "Als Hauptspeise die Mengen verdoppeln und geröstetes Baguette dazu reichen.",
+    "Hokkaido mit Schale verwenden; sie gibt Farbe und wird im Mixer fein.",
+    "Bei gesalzenem Fond vorsichtig nachsalzen; heller Hühnerfond geht auch.",
+    "Statt Apfelessig gehen Limettensaft oder weißer Balsamico.",
+    "Ohne Hochleistungsmixer 3 Minuten mit dem Stabmixer mixen und passieren.",
+    "Aufgewärmt kurz aufschäumen. 3 Monate einfrierbar. Als Hauptspeise doppelte Menge mit Baguette.",
     "Bild: https://commons.wikimedia.org/wiki/File:K%C3%BCrbissuppe_mit_Kern%C3%B6l.JPG (CC BY-SA 4.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -128,6 +122,13 @@
           "geraet": { "name": "ofen", "grad": 200, "art": "Umluft" }
         },
         {
+          "id": "s18",
+          "text": "Hokkaido-Kürbis entkernen und mit Schale in {=2} cm dicke Spalten schneiden.",
+          "timer": null,
+          "waehrend": "suppe/s01",
+          "hinweis": "Stielansatz und holzige Stellen wegschneiden."
+        },
+        {
           "id": "s02",
           "text": "Kürbisspalten mit Olivenöl und **2 g** Salz mischen.",
           "timer": null,
@@ -136,6 +137,12 @@
         {
           "id": "s03",
           "text": "Mit einer Schnittfläche nach unten auf Backpapier auf dem Blech verteilen.",
+          "timer": null,
+          "waehrend": "suppe/s01"
+        },
+        {
+          "id": "s19",
+          "text": "Schalotten in feine Scheiben schneiden, Ingwer schälen und fein würfeln.",
           "timer": null,
           "waehrend": "suppe/s01"
         },
@@ -150,7 +157,7 @@
         },
         {
           "id": "s05",
-          "text": "**10 g** der Butter auf **Stufe 4** aufschäumen lassen.",
+          "text": "**10 g** der Butter im Suppentopf auf **Stufe 4** aufschäumen lassen.",
           "timer": null,
           "waehrend": "suppe/s04"
         },
@@ -174,7 +181,8 @@
           "timer": 2,
           "frei": false,
           "waehrend": "suppe/s04",
-          "hinweis": "Danach den Topf vom Herd ziehen"
+          "hinweis": "Danach den Topf vom Herd ziehen",
+          "fertig": "der Wein fast verdampft ist"
         },
         {
           "id": "s09",
@@ -182,7 +190,7 @@
           "timer": 4,
           "frei": false,
           "waehrend": "suppe/s04",
-          "hinweis": "In ein Schälchen sieben",
+          "hinweis": "In ein Schälchen sieben, dann die Platte ausschalten.",
           "fertig": "der Schaum fällt und die Molke nussbraun riecht"
         },
         {
@@ -196,9 +204,10 @@
         },
         {
           "id": "s10",
-          "text": "Kürbis und Gemüsefond zu den Schalotten geben, auf **Stufe 7** aufkochen.",
+          "text": "Kürbis und Gemüsefond in den Suppentopf geben, auf **Stufe 7** aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Ofen ausschalten."
         },
         {
           "id": "s11",
@@ -210,7 +219,7 @@
         },
         {
           "id": "s12",
-          "text": "Sahne einrühren.",
+          "text": "Den Herd ausschalten und die Sahne einrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -219,7 +228,7 @@
           "text": "In den Hochleistungsmixer füllen, Deckeleinsatz leicht öffnen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Achtung: Dampf muss entweichen"
+          "hinweis": "Höchstens halb voll, ein Tuch über den Deckel halten: heißer Dampf."
         },
         {
           "id": "s14",
@@ -227,7 +236,7 @@
           "timer": 1.5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Die restliche Beurre noisette fürs Anrichten aufheben"
+          "hinweis": "Die restliche Beurre noisette abgedeckt fürs Anrichten kalt stellen."
         },
         {
           "id": "s15",
@@ -240,7 +249,7 @@
           "text": "Die Suppe soll dickflüssig vom Löffel laufen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Zu dick: **2–4 EL** Gemüsefond oder Wasser"
+          "hinweis": "Zu dick: {2–4} EL Wasser unterrühren."
         }
       ]
     },
@@ -287,8 +296,8 @@
           "vorrat": true
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 3,
+          "einheit": "g",
           "name": "Salz",
           "vorrat": true
         },
@@ -309,38 +318,43 @@
         },
         {
           "id": "s02",
-          "text": "Die Kerne leicht salzen und beiseitestellen.",
+          "text": "Die Kerne sofort auf einen Teller geben und leicht salzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Pfanne vom Herd nehmen."
         },
         {
           "id": "s03",
           "text": "Suppe auf **Stufe 4** erhitzen, ohne zu kochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Jetzt die tiefen Teller mit heißem Wasser füllen, zum Vorwärmen.",
+          "fertig": "die Suppe dampft, aber nicht blubbert"
         },
         {
           "id": "s04",
-          "text": "Mit **1 Prise** Cayennepfeffer, **1 Prise** Muskat und Salz würzen.",
+          "text": "Mit **1 Prise** Cayennepfeffer, **1 Prise** Muskat und **3 g** Salz würzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Bei gesalzenem Fond mit weniger beginnen."
         },
         {
           "id": "s05",
           "text": "**1 TL** Apfelessig einrühren und probieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Beurre noisette jetzt im kleinen Topf auf Stufe 2 schmelzen, falls sie fest ist."
         },
         {
           "id": "s06",
-          "text": "Restlichen **0,5 TL** Apfelessig tropfenweise zugeben.",
+          "text": "Nach Geschmack bis zu **0,5 TL** Apfelessig tropfenweise zugeben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Süße soll frisch, nicht flach wirken"
+          "hinweis": "Die Süße soll frisch wirken, nicht flach."
         },
         {
           "id": "s07",
-          "text": "In vorgewärmte tiefe Teller füllen.",
+          "text": "Herd ausschalten, die Teller ausgießen und abtrocknen, dann die Suppe einfüllen.",
           "timer": null,
           "waehrend": null
         },
@@ -348,8 +362,7 @@
           "id": "s08",
           "text": "Restliche Beurre noisette (ca. **{10} g**) in Tropfen aufsetzen.",
           "timer": null,
-          "waehrend": null,
-          "hinweis": "Fest geworden: kurz auf Stufe 2 schmelzen"
+          "waehrend": null
         },
         {
           "id": "s09",
