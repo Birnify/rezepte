@@ -17,21 +17,11 @@
   "bild": "bilder/pastateig-fuer-gefuellte-pasta-ravioli.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 26 Ravioli",
-    "Eigelbreich, sehr dehnbar: hauchdünn walzbar und am doppelten Rand trotzdem zart.",
-    "110 g Ei auf 150 g Mehl (73 %). Eigelb hat weniger Wasser: Wassergehalt wie beim Ganzei-Teig, ca. 43 %.",
-    "Drei Viertel reichen; das vierte ist Reserve. Reste als Maltagliati antrocknen, für Suppe oder TK.",
-    "Ricotta muss trocken sein: aus 250 g werden ca. 220 g. Zu weiche Füllung mit 10 g Parmesan binden.",
-    "Tortellini: 5-cm-Quadrate, je 3 g Füllung, zum Dreieck falten, Ränder andrücken.",
-    "Dann die spitzen Ecken um die Fingerkuppe legen und zusammendrücken. Garzeit 2–3 Minuten.",
-    "Die ganze Füllung (ca. 260 g) gäbe ca. 85 Tortellini; für 40 Stück nur 130 g nehmen.",
-    "Ohne Spritzbeutel die Füllung mit zwei Teelöffeln aufsetzen.",
-    "Statt frisch: 45 g Beurre noisette aus der Sammlung auf Stufe 4 wärmen und genauso emulgieren.",
-    "Auch: Spinat-Ricotta, Kürbis-Amaretti, Kartoffel-Bergkäse, Ochsenschwanz aus dem Rinderfond.",
-    "Geformt höchstens 2 Stunden auf Semola im Kühlschrank, sonst weicht der Boden durch.",
-    "Auf dem Blech anfrieren, bis 2 Monate. Gefroren ins Wasser geben, Garzeit 4–5 Minuten.",
-    "Die 3 Eiweiß halten 3 Tage im Kühlschrank oder lassen sich einfrieren, z. B. zum Fondklären.",
-    "Je 6–7 Ravioli leicht überlappend im Kreis in warme tiefe Teller legen, die übrigen nachreichen.",
+    "Ergibt ca. 26 Ravioli. Eigelbreicher Teig, hauchdünn walzbar; das vierte Teigviertel ist Reserve.",
+    "Die 3 Eiweiß halten 3 Tage im Kühlschrank. Ohne Spritzbeutel die Füllung mit zwei Teelöffeln setzen.",
+    "Geformt höchstens 2 Stunden auf Semola kühlen. Oder anfrieren, bis 2 Monate; gefroren 4–5 Minuten garen.",
+    "Tortellini: 5-cm-Quadrate, je 3 g Füllung, zum Dreieck falten, Spitzen um den Finger drücken, 2–3 Minuten garen.",
+    "Statt frischer Butter: 45 g Beurre noisette. Andere Füllungen: Spinat-Ricotta, Kürbis-Amaretti, Kartoffel-Bergkäse.",
     "Bild: https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Ravioli_med_skinke_og_asparges_i_mascarponecreme.jpg (CC BY-SA 2.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -41,7 +31,9 @@
     "Pinsel",
     "breiter Topf",
     "Schaumkelle",
-    "Teigkarte"
+    "Teigkarte",
+    "feines Sieb",
+    "breite Pfanne"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -63,7 +55,8 @@
       "zukaufen": null,
       "arbeit": 10,
       "geraete": [
-        "Spritzbeutel"
+        "Spritzbeutel",
+        "feines Sieb"
       ],
       "zutaten": [
         {
@@ -116,11 +109,17 @@
         },
         {
           "id": "s02",
-          "text": "Mit Parmesan, Zitronenschale, Salz, Muskat, Pfeffer glatt rühren.",
+          "text": "Ricotta mit Parmigiano und abgeriebener Schale der Bio-Zitrone glatt rühren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Kräftig würzen.",
+          "hinweis": "Zu weich: noch etwas Parmigiano unterrühren.",
           "fertig": "die Masse so fest ist, dass ein Löffel darin steht"
+        },
+        {
+          "id": "s04",
+          "text": "Mit Salz, Muskat und Pfeffer kräftig würzen.",
+          "timer": null,
+          "waehrend": null
         },
         {
           "id": "s03",
@@ -222,7 +221,7 @@
           "timer": 60,
           "frei": true,
           "waehrend": "fuellung/s01",
-          "hinweis": "Weicher als Ganzei-Teig"
+          "hinweis": "Weicher als Ganzei-Teig. Er darf liegen, bis die Füllung fertig ist."
         }
       ]
     },
@@ -250,7 +249,8 @@
         "Teigrad",
         "Pinsel",
         "breiter Topf",
-        "Schaumkelle"
+        "Schaumkelle",
+        "breite Pfanne"
       ],
       "zutaten": [
         {
@@ -319,21 +319,10 @@
         },
         {
           "id": "s02",
-          "text": "Ein Viertel flach drücken und durch die dickste Stufe drehen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s03",
-          "text": "Dreifach falten, um ein Viertel drehen, wieder durchdrehen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s04",
-          "text": "**4–5 Mal** wiederholen.",
+          "text": "Ein Viertel flach drücken, durch die dickste Stufe drehen, dreifach falten; **4–5 Mal** wiederholen.",
           "timer": null,
           "waehrend": null,
+          "hinweis": "Vor jedem Durchgang um ein Viertel drehen.",
           "fertig": "der Teig glatt und fast walzenbreit ist"
         },
         {
@@ -341,32 +330,28 @@
           "text": "Ohne Falten bis zur letzten Stufe walzen (ca. **0,6–0,7 mm**), eine Bahn, sofort füllen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Nicht antrocknen lassen. Hand scheint durch. Reißt: vorletzte"
+          "hinweis": "Nicht antrocknen lassen. Reißt der Teig: nur bis zur vorletzten Stufe walzen.",
+          "fertig": "die Hand durch den Teig scheint"
         },
         {
           "id": "s06",
-          "text": "Bahn auf die leicht mit Semola bestäubte Fläche legen.",
+          "text": "Bahn auf die leicht mit Semola rimacinata bestäubte Fläche legen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s07",
-          "text": "Auf die vordere Hälfte je **10 g** Füllung im Abstand von **6,5 cm**.",
+          "text": "Auf die vordere Hälfte je **10 g** Füllung mit **6,5 cm** Abstand setzen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Mitte zu Mitte, etwa walnussgroß"
+          "hinweis": "Von Mitte zu Mitte, etwa walnussgroß."
         },
         {
           "id": "s08",
-          "text": "Die freie Hälfte mit Pinsel oder Sprühstoß hauchdünn anfeuchten.",
+          "text": "Die freie Hälfte hauchdünn anfeuchten und locker über die Füllung klappen.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s09",
-          "text": "Freie Hälfte locker über die Füllung klappen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Mit Pinsel oder Sprühstoß."
         },
         {
           "id": "s10",
@@ -377,22 +362,17 @@
         },
         {
           "id": "s11",
-          "text": "Mit dem Teigrad ca. **6 cm** große Ravioli schneiden.",
+          "text": "Ca. **6 cm** große Ravioli schneiden, Ränder nachdrücken, getrennt auf ein mit Semola rimacinata bestreutes Tuch legen.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s12",
-          "text": "Ränder nochmals andrücken, getrennt auf bestreutes Tuch legen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Mit dem Teigrad."
         },
         {
           "id": "s13",
           "text": "{=Zwei} weitere Viertel genauso verarbeiten.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Ergibt ca. {26} Stück, bis die Füllung aufgebraucht ist."
+          "hinweis": "Ergibt ca. {26} Ravioli, bis die Füllung aufgebraucht ist."
         },
         {
           "id": "s14",
@@ -400,7 +380,8 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "fertig": "das Wasser sprudelnd kocht"
+          "fertig": "das Wasser sprudelnd kocht",
+          "hinweis": "Tiefe Teller vorwärmen, zum Beispiel mit heißem Wasser."
         },
         {
           "id": "s16",
@@ -412,7 +393,7 @@
         },
         {
           "id": "s17",
-          "text": "Salbei **20 Sekunden** knusprig werden lassen, Pfanne wegziehen.",
+          "text": "Salbei in die Butter geben, **20 Sekunden** knusprig werden lassen, Pfanne wegziehen.",
           "timer": null,
           "waehrend": "ravioli/s14"
         },
@@ -422,6 +403,12 @@
           "timer": null,
           "waehrend": null,
           "hinweis": "Sprudelt es, eine Stufe herunter"
+        },
+        {
+          "id": "s21",
+          "text": "**{3} EL** Nudelwasser und **{1} TL** Saft der Bio-Zitrone in die Butter schwenken, Pfanne auf **Stufe 2** stellen.",
+          "timer": null,
+          "waehrend": null
         },
         {
           "id": "s18",
@@ -438,39 +425,29 @@
           "fertig": "sie oben schwimmen und der Rand noch leichten Biss hat"
         },
         {
-          "id": "s20",
-          "text": "Pfanne auf **Stufe 4** stellen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s21",
-          "text": "**{3} EL** Nudelwasser und **{1} TL** Zitronensaft sämig einschwenken.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s22",
           "text": "Ravioli mit der Schaumkelle in die Pfanne heben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach die Platte unter dem Wasser ausschalten."
         },
         {
           "id": "s23",
-          "text": "**30 Sekunden** vorsichtig schwenken, bis sie glänzen.",
+          "text": "Auf **Stufe 4** **30 Sekunden** vorsichtig schwenken, bis die Ravioli glänzen.",
           "timer": 0.5,
           "frei": false,
           "waehrend": null
         },
         {
           "id": "s24",
-          "text": "Mit Salz abschmecken und sofort anrichten, Salbeibutter darüber.",
+          "text": "Mit Salz abschmecken, auf warme Teller legen, übrige Butter und Salbei darüber.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         },
         {
           "id": "s25",
-          "text": "Mit Parmesan, Zitronenschale und weißem Pfeffer vollenden.",
+          "text": "Mit Parmigiano, abgeriebener Schale der Bio-Zitrone und weißem Pfeffer vollenden, sofort servieren.",
           "timer": null,
           "waehrend": null
         }
