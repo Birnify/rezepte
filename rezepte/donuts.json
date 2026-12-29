@@ -4,7 +4,9 @@
   "kurztitel": "Donuts",
   "untertitel": "Frittierte Hefekringel mit Zuckerglasur und Perlen",
   "kategorie": "Backen",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 12,
   "zeiten": {
     "arbeit": 60,
@@ -14,10 +16,9 @@
   "bild": "bilder/donuts.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/3108401463733459/Donuts.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [
-    "Ergibt 12 Stück",
-    "Ofenvariante: Donuts mit Butter bestreichen und bei 200 °C Ober-/Unterhitze 15 Minuten backen.",
-    "Ohne Donut-Ausstecher: zwei unterschiedlich große Gläser oder Plätzchen-Ausstecher verwenden.",
-    "Zusätzlich rund 60 Minuten Gehzeit einplanen."
+    "Ergibt 12 Stück. Am besten am selben Tag essen.",
+    "Aus dem Ofen: Donuts mit Butter bestreichen und bei 200 °C Ober-/Unterhitze ca. 12 Minuten backen.",
+    "Ohne Donut-Ausstecher: zwei unterschiedlich große Gläser oder Plätzchen-Ausstecher nehmen."
   ],
   "geraete": [
     "Küchenmaschine",
@@ -27,7 +28,14 @@
     "Schaumkelle",
     "Küchenpapier",
     "Holzstiel",
-    "Sieb"
+    "Sieb",
+    "kleiner Topf",
+    "Backpapier",
+    "Geschirrtuch",
+    "Küchenthermometer",
+    "Deckel",
+    "Teller",
+    "Schüssel"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -51,7 +59,10 @@
       "geraete": [
         "Küchenmaschine",
         "Nudelholz",
-        "Donut-Ausstecher"
+        "Donut-Ausstecher",
+        "kleiner Topf",
+        "Backpapier",
+        "Geschirrtuch"
       ],
       "zutaten": [
         {
@@ -106,13 +117,14 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**150 ml** Milch auf **Stufe 3** erwärmen und die Butter darin schmelzen.",
+          "text": "**150 ml** Milch in einem kleinen Topf auf **Stufe 3** nur lauwarm erwärmen und **60 g** Butter darin schmelzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Herd aus. Höchstens 37 °C, sonst vor dem Teig abkühlen lassen: Hitze schadet der Hefe."
         },
         {
           "id": "s02",
-          "text": "Mehl und Trockenhefe in einer Schüssel vermengen.",
+          "text": "**375 g** Mehl und **7 g** Trockenhefe in der Rührschüssel vermengen.",
           "timer": null,
           "waehrend": null
         },
@@ -131,7 +143,7 @@
         },
         {
           "id": "s05",
-          "text": "Mindestens **30 Minuten** an einem warmen Ort gehen lassen.",
+          "text": "Abgedeckt mindestens **30 Minuten** an einem warmen Ort gehen lassen.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
@@ -139,19 +151,20 @@
         },
         {
           "id": "s06",
-          "text": "Teig auf bemehlter Fläche mit den Händen durchkneten und gut **1 cm** dick ausrollen.",
+          "text": "Teig auf der mit Mehl bestäubten Fläche durchkneten und gut **1 cm** dick ausrollen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s07",
-          "text": "Mit dem Donut-Ausstecher (**8–9 cm**) Teigstücke ausstechen.",
+          "text": "Ringe (**8–9 cm**) ausstechen und einzeln auf bemehlte Stücke Backpapier setzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Reste kurz verkneten und erneut ausrollen."
         },
         {
           "id": "s08",
-          "text": "Die Teigstücke erneut ca. **30 Minuten** gehen lassen.",
+          "text": "Die Ringe abgedeckt ca. **30 Minuten** gehen lassen.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
@@ -182,7 +195,11 @@
         "Schaumkelle",
         "Küchenpapier",
         "Holzstiel",
-        "Sieb"
+        "Sieb",
+        "Küchenthermometer",
+        "Deckel",
+        "Teller",
+        "Schüssel"
       ],
       "zutaten": [
         {
@@ -190,7 +207,7 @@
           "einheit": null,
           "name": "Pflanzenöl",
           "vorrat": true,
-          "vorbereitung": "zum Ausbacken"
+          "vorbereitung": "ca. 1,5 l, zum Ausbacken"
         },
         {
           "menge": 150,
@@ -211,30 +228,39 @@
       ],
       "schritte": [
         {
+          "id": "s05",
+          "text": "Puderzucker sieben. Eine Hälfte mit **15 ml** Milch glatt rühren, die andere auf einen Teller geben.",
+          "timer": null,
+          "waehrend": "teig/s08",
+          "hinweis": "Glasur abdecken. Ist sie zu fest: wenige Tropfen Milch zugeben."
+        },
+        {
           "id": "s01",
-          "text": "Pflanzenöl in einem Topf auf **180 °C** erhitzen.",
+          "text": "Pflanzenöl ca. **4 cm** hoch in den Topf füllen und auf **Stufe 7** auf **180 °C** erhitzen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Fett nie allein lassen, Topf höchstens halb voll.",
+          "hinweis": "Nie allein lassen, Topf höchstens halb voll. Brennt es: Deckel drauf, nie Wasser.",
           "fertig": "am Holzstiel Bläschen aufsteigen"
         },
         {
           "id": "s02",
-          "text": "Die Donuts im heißen Öl je Seite **2 Minuten** ausbacken.",
+          "text": "Je **2–3** Donuts vom Papier ins Öl gleiten lassen und je Seite **2 Minuten** ausbacken.",
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "fertig": "beide Seiten goldbraun sind"
+          "fertig": "beide Seiten goldbraun sind",
+          "hinweis": "Zwischen den Runden wieder auf 180 °C bringen, sonst saugen sie Fett."
         },
         {
           "id": "s03",
           "text": "Mit der Schaumkelle herausnehmen und auf Küchenpapier abtropfen lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nach der letzten Runde den Herd ausschalten und den Topf vom Feld ziehen."
         },
         {
           "id": "s04",
-          "text": "Entweder in gesiebtem Puderzucker wälzen oder in eine Glasur aus **15 ml** Milch und Puderzucker tauchen und Zuckerperlen aufstreuen.",
+          "text": "Donuts lauwarm in die Glasur tauchen und mit Zuckerperlen bestreuen oder im Puderzucker wälzen.",
           "timer": null,
           "waehrend": null
         }
