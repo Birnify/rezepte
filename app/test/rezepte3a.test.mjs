@@ -113,7 +113,7 @@ test('Jede Karte hält 160 Zeichen im Satz und 90 im Hinweis', () => {
 });
 
 // Fette Mengen, die zu keiner Zutat gehören: was herauskommen soll, Zusätze und Angaben je Liter oder Förmchen.
-const KEINE_ZUTAT = ['250 ml', '120 ml', '40 ml', '110 ml', '0,5 g', '2 EL', '10 g', '150–180 ml', '160 g'];
+const KEINE_ZUTAT = ['250 ml', '120 ml', '40 ml', '110 ml', '0,5 g', '2 EL', '10 g', '180–200 ml', '160 g'];
 
 test('Jede fette Menge einer Zutat wächst mit den Portionen und steht bei den Zutaten des Schritts', () => {
   let geprueft = 0;
@@ -134,5 +134,5 @@ test('Jede fette Menge einer Zutat wächst mit den Portionen und steht bei den Z
 test('Panna cotta: Bei 6 Portionen stimmt die Gelatine, das Förmchen bleibt eines je Portion', () => {
   const b = teil(PANNA, 'panna-cotta');
   assert.match(satzUmgerechnet(b.schritte[0].text, b, 3, 2), /^\*\*9,5 g\*\* Blattgelatine/);
-  assert.match(satzUmgerechnet(schritt(PANNA, 'panna-cotta', 'Förmchen (150').text, b, 3, 2), /^Je Portion \*\*1\*\* Förmchen \(\*\*150–180 ml\*\*\)/);
+  assert.match(satzUmgerechnet(schritt(PANNA, 'panna-cotta', 'Förmchen (180').text, b, 3, 2), /^Je Portion \*\*1\*\* Förmchen \(\*\*180–200 ml\*\*\)/);
 });

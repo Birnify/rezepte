@@ -16,20 +16,15 @@
   "bild": "bilder/panna-cotta-mit-himbeersauce-sterne.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Gekochte Sahne, nur so weit gebunden, dass sie gestürzt gerade steht und beim Antippen deutlich wackelt. Kühlzeit mindestens 6 Stunden, am besten über Nacht; die volle Festigkeit ist nach etwa 12 Stunden erreicht.",
-    "Bindung: 3,2 g Gelatine auf 330 g Masse (Sahne, Milch und Zucker) sind rund 0,97 %. Gelatine wiegen, nicht zählen; Blätter wiegen je nach Marke 1,7–2 g.",
-    "Im Glas serviert, ohne Stürzen, genügen 2 g Gelatine; die Panna cotta wird dann noch zarter.",
-    "Nicht kochen: 80 °C reichen, um Zucker zu lösen und Vanille auszuziehen. Gekochte Sahne schmeckt nach Kochmilch, und Gelatine verliert bei langem Kochen an Bindekraft.",
-    "Fehlerbild gummiartig und schnittfest: zu viel Gelatine. Fehlerbild läuft auf dem Teller auseinander: zu kurz gekühlt oder Gelatine nicht nachgewogen. Fehlerbild Vanille am Boden: zu warm eingefüllt.",
-    "Die Milch macht die Panna cotta leichter. Mit 300 g Sahne ohne Milch wird sie üppiger, die Gelatinemenge bleibt gleich.",
-    "Statt der Himbeersauce passt ein Kompott aus 150 g entsteinten Zwetschgen oder Sauerkirschen, mit 25 g Zucker, 30 ml Rotwein und 1 Stück Zimtstange 8 Minuten auf Stufe 4 weich gekocht.",
-    "Haltbarkeit: abgedeckt im Kühlschrank 3 Tage, die Sauce 4 Tage. Nicht einfrieren.",
-    "Anrichten: auf einem tiefen, kalten Teller, die Panna cotta in der Mitte, die Sauce als Spiegel ringsum, Himbeeren mit der Öffnung nach unten angelegt. Einige Tropfen gutes Olivenöl oder etwas Zitronenabrieb darüber heben die Sahne.",
-    "Bild: https://commons.wikimedia.org/wiki/File:Panna_Cotta_with_cream_and_garnish.jpg (CC BY-SA 2.0, Wikimedia Commons)"
+    "Ganz fest ist sie nach etwa 12 Stunden. Abgedeckt 3 Tage im Kühlschrank, die Sauce 4 Tage; nicht einfrieren.",
+    "Gelatine wiegen, nicht zählen. Im Glas serviert, ohne Stürzen, genügen 2 g.",
+    "Gummiartig: zu viel Gelatine. Läuft auseinander: zu kurz gekühlt. Vanille am Boden: zu warm eingefüllt.",
+    "Üppiger mit 300 g Sahne ohne Milch, die Gelatinemenge bleibt gleich.",
+    "Statt der Sauce: 150 g Zwetschgen oder Kirschen mit 25 g Zucker, 30 ml Rotwein und Zimt 8 Minuten weich kochen."
   ],
   "geraete": [
     "Feinwaage",
-    "Förmchen (150–180 ml), je Portion eines",
+    "Förmchen (180–200 ml), je Portion eines",
     "feines Sieb",
     "Stabmixer",
     "Küchenthermometer"
@@ -55,7 +50,7 @@
       "arbeit": 20,
       "geraete": [
         "Feinwaage",
-        "Förmchen (150–180 ml), je Portion eines",
+        "Förmchen (180–200 ml), je Portion eines",
         "feines Sieb",
         "Küchenthermometer"
       ],
@@ -101,6 +96,12 @@
           "name": "Öl, neutral",
           "vorbereitung": "für die Förmchen",
           "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": null,
+          "name": "Eiswürfel",
+          "vorbereitung": "ca., für das Eisbad"
         }
       ],
       "schritte": [
@@ -121,7 +122,7 @@
         },
         {
           "id": "s03",
-          "text": "Je Portion **1** Förmchen (**150–180 ml**) hauchdünn mit Öl auspinseln.",
+          "text": "Je Portion **1** Förmchen (**180–200 ml**) hauchdünn mit Öl auspinseln.",
           "timer": null,
           "waehrend": "panna-cotta/s02"
         },
@@ -149,7 +150,14 @@
           "text": "Vom Herd nehmen und zugedeckt **10 Minuten** ziehen lassen.",
           "timer": 10,
           "frei": true,
-          "waehrend": "panna-cotta/s02"
+          "waehrend": "panna-cotta/s02",
+          "hinweis": "Die Platte ausschalten."
+        },
+        {
+          "id": "s14",
+          "text": "Eiswürfel mit kaltem Wasser in eine große Schüssel geben, für das Eiswasserbad.",
+          "timer": null,
+          "waehrend": "panna-cotta/s07"
         },
         {
           "id": "s08",
@@ -165,13 +173,13 @@
         },
         {
           "id": "s10",
-          "text": "Durch ein feines Sieb in eine Metallschüssel passieren.",
+          "text": "Durch ein feines Sieb in eine Metallschüssel passieren und in das Eiswasserbad stellen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s11",
-          "text": "Im Eiswasserbad langsam rühren, in **5–8 Minuten** auf **25–30 °C** kühlen.",
+          "text": "Langsam rühren und in **5–8 Minuten** auf **25–30 °C** kühlen.",
           "timer": 5,
           "frei": false,
           "waehrend": null,
@@ -234,7 +242,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**150 g** Himbeeren mit **20 g** Zucker und Zitronensaft in kleinen Topf geben.",
+          "text": "**150 g** Himbeeren mit **20 g** Zucker und Zitronensaft in einen kleinen Topf geben.",
           "timer": null,
           "waehrend": null
         },
@@ -248,9 +256,10 @@
         },
         {
           "id": "s03",
-          "text": "Mit dem Stabmixer pürieren.",
+          "text": "Vom Herd nehmen und mit dem Stabmixer pürieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Platte ausschalten."
         },
         {
           "id": "s04",
@@ -260,7 +269,7 @@
         },
         {
           "id": "s05",
-          "text": "Ca. **1 Stunde** kalt stellen.",
+          "text": "Die Himbeersauce ca. **1 Stunde** kalt stellen.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
@@ -283,7 +292,10 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
-      "braucht": ["panna-cotta", "sauce"],
+      "braucht": [
+        "panna-cotta",
+        "sauce"
+      ],
       "geraete": [],
       "zutaten": [
         {
@@ -296,9 +308,10 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Jedes Förmchen **5 Sekunden** bis knapp unter den Rand in heißes Wasser.",
+          "text": "Jedes Förmchen **5 Sekunden** bis knapp unter den Rand in heißes Wasser tauchen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Zuerst die Teller kalt stellen."
         },
         {
           "id": "s02",
