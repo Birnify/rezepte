@@ -17,20 +17,16 @@
   "quelle": "Claude",
   "notizen": [
     "Entrecôte ist marmorierter und saftiger, Rumpsteak magerer. Dicke 3–4 cm ist wichtiger als Gewicht.",
-    "Beim Rumpsteak den Fettrand alle 2 cm bis aufs Fleisch einschneiden, damit es sich nicht wölbt.",
     "Salzen mindestens 1 Stunde vorher oder erst direkt vor dem Braten, sonst bräunt es schlecht.",
-    "Grill: eine kleine Flamme, 110–120 °C, Steaks indirekt 35–45 Minuten bis 44/48/53 °C Kern, Deckel zu.",
-    "Dann alle Brenner voll, Rost 10 Minuten aufheizen, je Seite 60–90 Sekunden direkt, 5–6 Minuten ruhen.",
-    "Am Grill statt Arrosieren: 30 g Butter mit Knoblauch und Thymian 3 Min. auf Stufe 4 aufschäumen, drüberlöffeln.",
-    "Sauce (Sterne-Niveau): Pfeffersauce-Basis vorab kochen, in der Ruhezeit in der Steakpfanne fertigstellen. Oder Rotweinjus.",
-    "Anrichten: aufgefächert, Sauce daneben. Dazu Röstkartoffeln, Kartoffelgratin oder Glasierte Bundmöhren.",
+    "Grill: indirekt bei 110–120 °C bis 44/48/53 °C Kern, dann bei voller Hitze je Seite 60–90 Sekunden direkt.",
+    "Pfeffersauce: Basis vorab kochen, in der Ruhezeit in der Steakpfanne fertigstellen. Oder Rotweinjus.",
+    "Dazu Röstkartoffeln, Kartoffelgratin oder Glasierte Bundmöhren.",
     "Bild: https://commons.wikimedia.org/wiki/File:Steak_with_shitaki_mushrooms.jpg (Public domain, Wikimedia Commons)"
   ],
   "geraete": [
     "Kerntemperaturthermometer",
     "Gitter und Blech",
-    "Edelstahlpfanne",
-    "Küchenzange"
+    "Edelstahlpfanne"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -71,9 +67,10 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Die Steaks mit Küchenpapier trocken tupfen.",
+          "text": "**600 g** Entrecôte oder Rumpsteak mit Küchenpapier trocken tupfen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Rumpsteak: Fettrand alle 2 cm bis aufs Fleisch einschneiden."
         },
         {
           "id": "s02",
@@ -119,8 +116,7 @@
       "geraete": [
         "Kerntemperaturthermometer",
         "Gitter und Blech",
-        "Edelstahlpfanne",
-        "Küchenzange"
+        "Edelstahlpfanne"
       ],
       "zutaten": [
         {
@@ -171,8 +167,8 @@
         },
         {
           "id": "s04",
-          "text": "Steaks auf der mittleren Schiene **40–50 Minuten** bis zur gewünschten Kerntemperatur garen, ab **35 Minuten** kontrollieren.",
-          "timer": 35,
+          "text": "Steaks auf der mittleren Schiene **40–50 Minuten** bis zur gewünschten Kerntemperatur garen, ab **30 Minuten** kontrollieren.",
+          "timer": 30,
           "frei": true,
           "waehrend": null,
           "fertig": "der Kern 44 °C (rare), 48 °C (medium rare) oder 53 °C (medium) hat",
@@ -180,17 +176,18 @@
         },
         {
           "id": "s05",
-          "text": "Steaks herausnehmen und **10 Minuten** offen auf dem Gitter liegen lassen.",
+          "text": "Steaks herausnehmen, Thermometer ziehen und **10 Minuten** offen auf dem Gitter liegen lassen.",
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Oberfläche dampft ab, bräunt schneller"
+          "hinweis": "Ofen ausschalten. Die Oberfläche dampft ab und bräunt dann schneller."
         },
         {
           "id": "s06",
-          "text": "Knoblauch, Thymian und Butter bereitlegen und die Teller vorwärmen.",
+          "text": "Knoblauch ungeschält andrücken, Thymian und Butter bereitlegen, Teller in den ausgeschalteten Ofen stellen.",
           "timer": null,
-          "waehrend": "ofen/s05"
+          "waehrend": "ofen/s05",
+          "geraet": null
         },
         {
           "id": "s07",
@@ -222,14 +219,14 @@
         },
         {
           "id": "s11",
-          "text": "Beim Entrecôte den Fettrand **30 Sekunden** hochkant in die Pfanne drücken.",
+          "text": "Beim Rumpsteak den Fettrand **30 Sekunden** hochkant in die Pfanne drücken.",
           "timer": 0.5,
           "frei": false,
           "waehrend": null
         },
         {
           "id": "s12",
-          "text": "Auf **Stufe 6** zurückschalten. Butter, Knoblauch und Thymian zugeben.",
+          "text": "Auf **Stufe 4** schalten, Pfanne kurz vom Herd ziehen, Butter, Knoblauch und Thymian zugeben, wieder aufsetzen.",
           "timer": null,
           "waehrend": null
         },
@@ -264,7 +261,8 @@
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
-        "Gitter und Blech"
+        "Gitter und Blech",
+        "Kerntemperaturthermometer"
       ],
       "zutaten": [
         {
@@ -287,14 +285,8 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "fertig": "der Kern 50–52 °C (rare), 54–56 °C (medium rare) oder 59–61 °C (medium) hat"
-        },
-        {
-          "id": "s02",
-          "text": "Falls es Pfeffersauce gibt: in der Steakpfanne fertigstellen.",
-          "timer": null,
-          "waehrend": "anrichten/s01",
-          "hinweis": "Die Basis muss dafür vorab gekocht sein."
+          "fertig": "der Kern 50–52 °C (rare), 54–56 °C (medium rare) oder 59–61 °C (medium) hat",
+          "hinweis": "Herd aus. Thermometer zum Prüfen wieder einstecken."
         },
         {
           "id": "s03",
