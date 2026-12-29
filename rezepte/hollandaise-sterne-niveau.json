@@ -4,7 +4,9 @@
   "kurztitel": "Hollandaise",
   "untertitel": "Luftige Buttersauce mit geklärter Butter und Weißweinreduktion",
   "kategorie": "Soßen",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 30,
@@ -14,28 +16,20 @@
   "bild": "bilder/hollandaise-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Luftig, stabil gebunden, mit klarer Säure. Geklärte Butter gibt eine dichtere, stabilere Sauce als ganze Butter.",
-    "Verhältnis: 2 Eigelb, 2 EL Reduktion, ca. 100 g geklärte Butter. Bei 4 Portionen dauert das Aufschlagen 1–2 Min. länger.",
-    "Temperaturen: Eigelbmasse 65–70 °C, niemals über 75 °C. Butter 50–55 °C. Fertige Sauce 50–60 °C.",
-    "Warmhalten: höchstens 45 Min. bei 55–60 °C, im Wasserbad neben dem Herd oder in vorgewärmter Thermoskanne.",
-    "Unter 45 °C wird die Sauce dick und fest, über 65 °C bricht sie. Reste nicht aufbewahren und nicht aufwärmen (rohes Eigelb).",
-    "Gebrochen (ölig, grießig): 1 EL kaltes Wasser in saubere Schüssel, Sauce esslöffelweise kräftig einschlagen.",
-    "Hilft das nicht: 1 Eigelb mit 1 EL Wasser im Wasserbad auf 65 °C aufschlagen, gebrochene Sauce wie Butter langsam einarbeiten.",
-    "Zu kalt, dick oder fest: Schüssel kurz zurück aufs Wasserbad und 1 TL warmes Wasser einschlagen.",
-    "Gestocktes Eigelb (Flöckchen wie Rührei): über 75 °C erhitzt. Nicht zu retten, neu beginnen.",
-    "Dünn, bindet nicht: Eigelbmasse zu kurz oder zu kalt aufgeschlagen oder Butter zu schnell zugegeben.",
-    "Béarnaise: Estragonessig statt Weißweinessig und Stiele von 3 Zweigen Estragon mitkochen.",
-    "Béarnaise: am Ende 1 EL Estragon und 1 TL Kerbel, fein geschnitten, einrühren, Zitronensaft weglassen. Zu Steak, Entrecôte, Lamm.",
-    "Mousseline: 50 ml Sahne halbsteif schlagen und kurz vor dem Servieren unterheben. Zu Spargel und pochiertem Fisch.",
-    "Maltaise: 50 ml Blutorangensaft auf 1 EL einkochen, mit 0,5 TL Blutorangenschale statt Zitronensaft einrühren. Zu Spargel.",
-    "Passt zu Spargel, Eiern Benedict, pochiertem Fisch, Artischocken und Brokkoli.",
+    "Gebrochen: 1 EL kaltes Wasser in saubere Schüssel, Sauce esslöffelweise kräftig einschlagen.",
+    "Hilft das nicht: 1 Eigelb mit 1 EL Wasser bei 65 °C aufschlagen, die Sauce langsam einarbeiten.",
+    "Unter 45 °C wird sie fest, über 65 °C bricht sie. Reste nicht aufbewahren (rohes Eigelb).",
+    "Nicht geeignet für Schwangere, Kleinkinder, Ältere und Menschen mit geschwächtem Immunsystem.",
+    "Béarnaise: Estragonessig, Estragonstiele mitkochen, am Ende Estragon und Kerbel statt Zitronensaft.",
     "Bild: https://commons.wikimedia.org/wiki/File:21_05_01_Daniela_Kloth_Spargel_MG_0720.jpg (GFDL 1.2)"
   ],
   "geraete": [
     "Metallschüssel",
     "Schneebesen",
     "feines Sieb",
-    "Küchenthermometer"
+    "Küchenthermometer",
+    "kleine Töpfe",
+    "Kännchen"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -60,7 +54,9 @@
         "Metallschüssel",
         "Schneebesen",
         "feines Sieb",
-        "Küchenthermometer"
+        "Küchenthermometer",
+        "kleine Töpfe",
+        "Kännchen"
       ],
       "zutaten": [
         {
@@ -126,7 +122,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**125 g** Butter auf **Stufe 3** schmelzen.",
+          "text": "**125 g** Butter in einem kleinen Topf auf **Stufe 3** schmelzen.",
           "timer": null,
           "waehrend": null
         },
@@ -136,11 +132,26 @@
           "timer": 6,
           "frei": true,
           "waehrend": null,
-          "fertig": "die Molke unten liegt und das Fett goldklar ist"
+          "fertig": "die Molke unten liegt und das Fett goldklar ist",
+          "hinweis": "Bei Bedarf auf Stufe 2: Der Satz darf nicht braun werden."
+        },
+        {
+          "id": "s05",
+          "text": "Im zweiten Topf Schalotten, Pfefferkörner, Weißwein, Weißweinessig und Wasser auf **Stufe 6** in **4–5 Minuten** auf ca. **{2} EL** einkochen.",
+          "timer": 4,
+          "frei": false,
+          "waehrend": "hollandaise/s02",
+          "hinweis": "Das sind ca. {30} ml."
+        },
+        {
+          "id": "s06",
+          "text": "Durch ein feines Sieb in eine Metallschüssel gießen, Schalotten gut ausdrücken.",
+          "timer": null,
+          "waehrend": "hollandaise/s02"
         },
         {
           "id": "s03",
-          "text": "Schaum abschöpfen und das klare Fett vom Satz abgießen.",
+          "text": "Schaum abschöpfen und das klare Fett in ein Kännchen gießen, der Satz bleibt im Topf.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Ergibt ca. {100} g."
@@ -152,29 +163,16 @@
           "waehrend": null
         },
         {
-          "id": "s05",
-          "text": "Schalotte, Pfeffer, Wein, Essig und Wasser in **4–5 Minuten** auf **Stufe 6** auf ca. **{2} EL** einkochen.",
-          "timer": 4,
-          "frei": false,
-          "waehrend": "hollandaise/s02",
-          "hinweis": "Das sind ca. {30} ml."
-        },
-        {
-          "id": "s06",
-          "text": "Durch ein feines Sieb in eine Metallschüssel gießen, Schalotten gut ausdrücken.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s07",
           "text": "Reduktion **2 Minuten** abkühlen lassen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Dabei die Eier trennen und ein Tuch befeuchten."
         },
         {
           "id": "s08",
-          "text": "Topf **3 cm** hoch mit Wasser füllen, auf **Stufe 9** aufkochen, dann auf **Stufe 3** zurückschalten.",
+          "text": "Für das Wasserbad einen Topf **3 cm** hoch füllen, auf **Stufe 9** aufkochen, dann auf **Stufe 3** stellen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nur dampfen. Die Schüssel muss sicher sitzen, ohne Wasserkontakt"
@@ -198,26 +196,27 @@
           "id": "s11",
           "text": "Schüssel vom Wasserbad nehmen und auf ein feuchtes Tuch stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         },
         {
           "id": "s12",
           "text": "**50–55 °C** warme Butter unter Schlagen erst tropfenweise, dann im dünnen Strahl einarbeiten.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Erst nachgießen, wenn aufgenommen"
-        },
-        {
-          "id": "s13",
-          "text": "Mit Zitronensaft, Cayennepfeffer und Salz abschmecken.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Zu fest: **1 TL** warmes Wasser einrühren.",
+          "hinweis": "Unter 50 °C Kännchen kurz ins heiße Wasserbad stellen. Erst nachgießen, wenn aufgenommen.",
           "fertig": "die Sauce dick und glatt wie flüssige Mayonnaise ist"
         },
         {
+          "id": "s13",
+          "text": "Mit Zitronensaft und Cayennepfeffer abschmecken, bei Bedarf nachsalzen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Zu fest: **1 TL** warmes Wasser einrühren."
+        },
+        {
           "id": "s14",
-          "text": "Sofort servieren oder warm halten.",
+          "text": "Sofort servieren oder im Wasserbad neben dem Herd warm halten.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Höchstens 45 Minuten bei 55–60 °C. Reste nicht aufheben (Eigelb)."
