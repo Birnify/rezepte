@@ -17,26 +17,18 @@
   "bild": "bilder/b-chamel-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 500 ml",
-    "Mild und milchig, ohne Mehlgeschmack. Mittlere Bindung (60 g Mehl je l fertige Sauce) für Lasagne, Gratins und Ableitungen.",
-    "Dünner für Suppen und Gemüse in Rahm: 20 g Butter und 20 g Mehl. Dicker für Kroketten und Soufflé-Basis: 45 g Butter und 45 g Mehl.",
-    "Mornay (250 ml Béchamel): vom Herd nehmen, 40 g Gruyère und 20 g Parmesan, beide gerieben, einrühren, bis sie geschmolzen sind.",
-    "Mornay danach nicht mehr kochen, sonst zieht der Käse Fäden und wird körnig. Zum Gratinieren zusätzlich 1 Eigelb unterrühren.",
-    "Soubise (250 ml Béchamel): 250 g Zwiebeln, feine Streifen, mit 30 g Butter und 1 Prise Salz zugedeckt 20 Min. auf Stufe 3 weich dünsten.",
-    "Soubise: ohne Farbe dünsten, mit der Béchamel 10 Min. auf Stufe 3 simmern, mixen, passieren, 50 ml Sahne dazu. Zu Lamm, Kalb, Eiern.",
-    "Klümpchen (Milch zu schnell angegossen): aufkochen, mit dem Stabmixer glatt mixen und passieren.",
-    "Angesetzt: nicht am Boden kratzen, sofort in einen sauberen Topf umgießen. Schmeckt sie danach brenzlig, neu ansetzen.",
-    "Zu dick: heiße Milch esslöffelweise einrühren. Zu dünn: weiter einkochen.",
-    "Haltbar mit direkt aufliegender Folie 3 Tage im Kühlschrank, eingefroren 3 Monate.",
-    "Nach dem Auftauen leicht grießig: auf Stufe 4 erhitzen und mit Schneebesen oder Stabmixer glatt rühren.",
-    "Warmhalten: bis 1 Stunde auf Stufe 1–2, gelegentlich rühren.",
-    "Passt zu Lasagne, Cannelloni, Blumenkohl, Croque Monsieur, Gratins und als Basis für Soufflés.",
+    "Ergibt ca. 500 ml. Dünner (Suppen, Gemüse): je 20 g Butter und Mehl. Dicker (Kroketten, Soufflé): je 45 g.",
+    "Mornay (250 ml): vom Herd 40 g Gruyère und 20 g Parmesan, gerieben, einrühren, nicht mehr kochen.",
+    "Klümpchen: mixen, passieren. Angesetzt: nicht kratzen, sofort umgießen. Zu dick: heiße Milch einrühren.",
+    "3 Tage gekühlt (Folie direkt auflegen), 3 Monate eingefroren. Aufgetaut auf Stufe 4 glatt rühren.",
     "Bild: https://commons.wikimedia.org/wiki/File:2021_Sos_beszamelowy.jpg (CC BY-SA 4.0)"
   ],
   "geraete": [
     "Topf mit schwerem Boden",
     "feines Sieb",
-    "Teigschaber"
+    "Teigschaber",
+    "zweiter Topf",
+    "Schneebesen"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -62,7 +54,9 @@
       "geraete": [
         "Topf mit schwerem Boden",
         "feines Sieb",
-        "Teigschaber"
+        "Teigschaber",
+        "zweiter Topf",
+        "Schneebesen"
       ],
       "zutaten": [
         {
@@ -134,13 +128,13 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Lorbeerblatt mit **2** Gewürznelken an der Zwiebel feststecken.",
+          "text": "Lorbeerblatt mit den Gewürznelken an der Zwiebel feststecken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Milch und Zwiebel unter Rühren auf **Stufe 5** auf ca. **90 °C** erhitzen.",
+          "text": "Milch mit der gespickten Zwiebel in einem Topf unter Rühren auf **Stufe 5** auf ca. **90 °C** erhitzen.",
           "timer": null,
           "waehrend": null,
           "fertig": "am Rand Bläschen aufsteigen"
@@ -154,7 +148,7 @@
         },
         {
           "id": "s04",
-          "text": "**30 g** Butter in einem Topf mit schwerem Boden auf **Stufe 4** schmelzen.",
+          "text": "**30 g** Butter in einem zweiten Topf mit schwerem Boden auf **Stufe 4** schmelzen.",
           "timer": null,
           "waehrend": "bechamel/s03"
         },
@@ -182,7 +176,7 @@
         },
         {
           "id": "s08",
-          "text": "Ein Drittel der heißen Milch zur Mehlschwitze gießen und sofort zu einer glatten, dicken Paste rühren.",
+          "text": "Ein Drittel der heißen Milch zur Mehlschwitze gießen und mit dem Schneebesen sofort zu einer glatten Paste rühren.",
           "timer": null,
           "waehrend": null
         },
@@ -216,13 +210,14 @@
         },
         {
           "id": "s13",
-          "text": "Zwiebel entfernen und die Sauce durch ein feines Sieb passieren.",
+          "text": "Zwiebel entfernen und die Sauce durch ein feines Sieb in einen sauberen Topf passieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         },
         {
           "id": "s14",
-          "text": "Mit Muskat, weißem Pfeffer und bei Bedarf Salz abschmecken.",
+          "text": "Mit Muskat und weißem Pfeffer abschmecken, bei Bedarf nachsalzen.",
           "timer": null,
           "waehrend": null
         },
