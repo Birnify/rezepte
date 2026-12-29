@@ -11,23 +11,17 @@
   "portionenBis": 1.9,
   "zeiten": {
     "arbeit": 60,
-    "gesamt": 190,
+    "gesamt": 155,
     "amTag": 190
   },
   "bild": "bilder/heller-huehnerfond-aus-dem-schnellkochtopf.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 1,9 l",
-    "Klarer, heller Geflügelfond mit viel Gelatine aus Flügeln und Karkassen, Grundlage für Velouté, Frikassee, Risotto, Suppen und helle Saucen. Zum Entfetten ohne Fetttrennkanne über Nacht kalt stellen.",
-    "Füllmenge im 6-l-Topf: 1,5 kg Knochen (ca. 1,4 l) plus Gemüse (ca. 0,4 l) plus 2 l Wasser ergeben etwa 3,8 l und bleiben unter der Zwei-Drittel-Grenze von 4 l.",
-    "Nicht salzen. Der Fond wird später oft auf ein Drittel oder weniger eingekocht, dabei würde sich das Salz vervielfachen. Gesalzen wird erst das fertige Gericht.",
-    "Keine Karotte, damit der Fond hell und neutral bleibt. Sellerie nicht über die angegebene Menge erhöhen.",
-    "Einkauf: Karkassen beim Geflügelhändler oder Metzger vorbestellen. Flügel bringen die Gelatine. Mit 200 g Hühnerfüßen statt 200 g der Flügel wird der Fond noch gelatinereicher. Keine Leber in den Fond geben, sie macht ihn trüb und bitter.",
-    "Doppelter Fond: eine zweite Charge blanchierter Knochen statt mit Wasser mit dem fertigen, kalten Fond aufsetzen und genauso garen. Ergibt einen sehr kräftigen Fond für Saucen und Consommé.",
-    "Klären zur Consommé: 1 l kalten, entfetteten Fond mit 150 g magerem Hähnchenhack, 2 Eiweiß und 50 g fein gewürfeltem Lauch und Sellerie verrühren, unter Rühren auf Stufe 5 langsam erhitzen, bis das Eiweiß stockt und aufsteigt. Dann nicht mehr rühren, 30 Minuten auf Stufe 2–3 ziehen lassen und durch ein Passiertuch schöpfen.",
-    "Haltbarkeit: im Kühlschrank 3–4 Tage, im Tiefkühler 6 Monate. Vor dem Kühlen im Eiswasserbad rasch herunterkühlen.",
-    "Portionieren: in Gefrierbeuteln zu 250 ml oder 500 ml flach einfrieren. Zum Vakuumieren den Fond erst im Kühlschrank gelieren lassen oder im offenen Beutel anfrieren, dann verschweißen. Eingekochten Fond in Silikonformen mit je 60 ml zu Würfeln frieren.",
-    "Füllmenge: Fissler nennt für stark schäumendes Gargut nur die halbe Füllung. Deshalb vor dem Verschließen gründlich abschäumen und den Füllstand prüfen; liegt er über der Zwei-Drittel-Markierung, Wasser abnehmen.",
+    "Ergibt ca. 1,9 l, für Velouté, Frikassee, Risotto und Suppen. Ohne Karotte bleibt er hell und neutral.",
+    "Karkassen vorbestellen. Keine Leber mitkochen, sie macht den Fond trüb und bitter.",
+    "200 g Hühnerfüße statt 200 g der Flügel machen ihn noch gelatinereicher.",
+    "Nicht salzen. Für Saucen offen auf Stufe 6 auf etwa die Hälfte einkochen, ca. 40 Min.",
+    "Kalten Fond in Beuteln zu 250 oder 500 ml flach einfrieren, eingekochten in 60-ml-Würfeln.",
     "Bild: https://commons.wikimedia.org/wiki/File:13-08-31-wien-redaktionstreffen-EuT-by-Bi-frie-166.jpg (CC BY 3.0)"
   ],
   "geraete": [
@@ -35,7 +29,10 @@
     "Schaumkelle",
     "feines Sieb",
     "Passiertuch",
-    "Fetttrennkanne"
+    "Fetttrennkanne",
+    "zweiter großer Topf",
+    "Schüssel",
+    "Sieb"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -130,19 +127,19 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Von **1 kg** Hühnerkarkassen Bürzel, Innereienreste und grobes Fett wegschneiden.",
+          "text": "**1 kg** Hühnerkarkassen von Bürzel, Innereien und grobem Fett befreien und grob zerhacken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Hühnerkarkassen und **500 g** Hähnchenflügel in den offenen Schnellkochtopf geben.",
+          "text": "**500 g** Hähnchenflügel an den Gelenken teilen und mit den Hühnerkarkassen in den offenen Schnellkochtopf geben.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Mit kaltem Wasser knapp bedecken.",
+          "text": "Knapp mit Leitungswasser bedecken.",
           "timer": null,
           "waehrend": null
         },
@@ -161,7 +158,7 @@
         },
         {
           "id": "s06",
-          "text": "Die Knochen unter kaltem Wasser abspülen, bis kein grauer Schaum mehr haftet.",
+          "text": "Die Knochen kalt abbrausen, bis kein grauer Schaum mehr haftet.",
           "timer": null,
           "waehrend": null
         },
@@ -181,33 +178,35 @@
           "id": "s09",
           "text": "Offen auf **Stufe 6** in **20–25 Minuten** langsam zum Simmern bringen, Schaum abschöpfen.",
           "timer": 20,
-          "frei": false,
-          "waehrend": null
+          "frei": true,
+          "waehrend": null,
+          "dabei": "Schaum abschöpfen",
+          "fertig": "die Oberfläche leise simmert"
         },
         {
           "id": "s10",
-          "text": "Zwiebel und **100 g** Lauch vorbereiten.",
+          "text": "**120 g** Zwiebeln schälen und halbieren, **100 g** Lauch waschen und in grobe Stücke schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "fond/s09"
         },
         {
           "id": "s11",
-          "text": "**80 g** Knollensellerie und **80 g** Champignons vorbereiten.",
+          "text": "**80 g** Knollensellerie schälen und grob würfeln, **80 g** Champignons halbieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "fond/s09"
         },
         {
           "id": "s12",
-          "text": "Gemüse, Lorbeerblatt, **6** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
+          "text": "Zwiebeln, Lauch, Knollensellerie, Champignons, Lorbeerblatt, **6** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s13",
-          "text": "Füllstand prüfen, sonst etwas Wasser abnehmen.",
+          "text": "Füllstand prüfen: Liegt er über der Zwei-Drittel-Marke (4 l), etwas Flüssigkeit abnehmen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Höchstens Zwei-Drittel-Marke (4 l)"
+          "hinweis": "Bei starkem Schäumen nennt Fissler nur die halbe Füllung."
         },
         {
           "id": "s14",
@@ -235,13 +234,14 @@
         },
         {
           "id": "s17",
-          "text": "Ein feines Sieb mit einem feuchten Passiertuch auslegen.",
+          "text": "Ein feines Sieb mit feuchtem Passiertuch auslegen und auf einen zweiten großen Topf setzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "fond/s16",
+          "hinweis": "Eiswürfel bereithalten: Der Fond wird danach rasch gekühlt."
         },
         {
           "id": "s18",
-          "text": "Die groben Knochen mit einer Schaumkelle herausheben.",
+          "text": "Die groben Knochen mit einer Schaumkelle herausheben und wegwerfen.",
           "timer": null,
           "waehrend": null
         },
@@ -250,37 +250,29 @@
           "text": "Den Fond mit einer Kelle durch das Tuch schöpfen und ablaufen lassen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Nicht drücken und nicht ausdrücken"
+          "hinweis": "Nicht ausdrücken, sonst wird er trüb."
         },
         {
           "id": "s20",
           "text": "Den Fond in Portionen in die Fetttrennkanne füllen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ohne Kanne: im Eiswasserbad kühlen, über Nacht kalt stellen, Fett abheben."
         },
         {
           "id": "s21",
-          "text": "**5–10 Minuten** absetzen lassen und fettfrei abgießen.",
+          "text": "**5–10 Minuten** absetzen lassen und fettfrei in eine saubere Schüssel abgießen.",
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Oder kalt: Fettschicht abheben",
           "fertig": "das Fett als klare Schicht oben schwimmt"
         },
         {
-          "id": "s22",
-          "text": "Alternativ im Eiswasserbad abkühlen, über Nacht kalt stellen und die feste Fettschicht abheben.",
+          "id": "s24",
+          "text": "Den Fond im Eiswasserbad rasch abkühlen, dann abgedeckt kalt stellen oder flach einfrieren.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s23",
-          "text": "Für Saucen entfetteten Fond auf **Stufe 6** offen auf **{1} l** einkochen (ca. **40 Minuten**), abschäumen.",
-          "timer": 40,
-          "frei": true,
-          "dabei": "dabei abschäumen",
           "waehrend": null,
-          "hinweis": "Nur nach Wunsch, im breiten Topf. Nicht salzen"
+          "hinweis": "Kühlschrank 3–4 Tage, Tiefkühler 6 Monate."
         }
       ]
     }
