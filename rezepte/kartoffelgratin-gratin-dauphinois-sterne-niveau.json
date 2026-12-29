@@ -5,27 +5,22 @@
   "untertitel": "Gratin dauphinois mit Sahne, Knoblauch und Thymian, ohne Käse und Ei",
   "kategorie": "Beilage",
   "merkmale": [
-    "vorbereitbar",
     "vegetarisch"
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 35,
-    "gesamt": 135,
-    "amTag": 50
+    "arbeit": 33,
+    "gesamt": 90,
+    "amTag": 90
   },
   "bild": "bilder/kartoffelgratin-gratin-dauphinois-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Klassisch ohne Käse und Ei: Die Bindung kommt allein aus Kartoffelstärke und eingekochter Sahne.",
-    "400 g Kartoffeln auf 250 ml Flüssigkeit (60 % Sahne, 40 % Milch), 4 g Salz sind gut 0,6 %.",
-    "Das Vorgaren macht gelingsicher: Stärke bindet vor dem Ofen, Garzeit kalkulierbar, Schichten gewürzt.",
-    "Niedrige Temperatur ist Absicht: über 170 °C flockt die Sahne aus, das Gratin wird fettig und körnig.",
-    "Sorten: Agria, Marabel oder Laura. Sehr mehlige zerfallen, festkochende binden zu wenig.",
-    "Sahne geronnen: Ofen zu heiß oder Sahne zu mager. Zu flüssig: Kartoffeln gewaschen oder zu kurz geruht.",
-    "Exakte Stücke: kalt mit Ring oder Messer ausstechen und auf Backpapier erwärmen.",
+    "Ohne Käse und Ei: Kartoffelstärke und Sahne binden. Kartoffeln nach dem Hobeln nie waschen.",
+    "Nicht über 170 °C backen und Sahne ab 30 % Fett nehmen, sonst gerinnt sie.",
+    "Sorten: Marabel oder Laura. Sehr mehlige zerfallen, festkochende binden zu wenig.",
+    "Vorbereiten: am Vortag backen, binnen 2 Stunden abgedeckt kalt stellen, vor dem Essen wärmen. Kalt lässt es sich exakt ausstechen.",
     "Gratin savoyard: 250 ml heller Hühnerfond statt Milch und Sahne, 40 g Gruyère darüber.",
-    "Passt zu Lammkarree, Rinderfilet, Kalbsrücken und Geschmortem mit Rotweinjus.",
     "Bild: https://commons.wikimedia.org/wiki/File:Gratin_dauphinois.jpg (CC BY-SA 3.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -47,10 +42,10 @@
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
-        "tage": 1,
-        "text": "am Vortag",
-        "lagerung": "Kühlschrank",
-        "hinweis": "abkühlen lassen, binnen 2 Std. abgedeckt kalt stellen"
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
       },
       "merkmale": [],
       "zukaufen": null,
@@ -134,16 +129,10 @@
         },
         {
           "id": "s02",
-          "text": "Auflaufform mit der Schnittfläche einer Knoblauchhälfte ausreiben.",
+          "text": "Knoblauch halbieren, die Auflaufform damit ausreiben und mit **5 g** Butter ausstreichen.",
           "timer": null,
           "waehrend": "gratin/s01",
-          "hinweis": "Form mit ca. {0,8} l (für {=2} Portionen ca. 18 × 12 cm), später 3 cm hoch gefüllt"
-        },
-        {
-          "id": "s03",
-          "text": "Die Form mit **5 g** Butter ausstreichen.",
-          "timer": null,
-          "waehrend": "gratin/s01"
+          "hinweis": "Form mit ca. {0,8} l, später 3 cm hoch gefüllt."
         },
         {
           "id": "s04",
@@ -160,15 +149,10 @@
         },
         {
           "id": "s06",
-          "text": "Sahne, Milch, Salz, Muskat, Pfeffer in einen breiten Topf geben.",
+          "text": "**150 ml** Sahne, **100 ml** Milch, **4 g** Salz, Muskat, Pfeffer, Thymian und Knoblauch unter Rühren auf **Stufe 5** zum Simmern bringen.",
           "timer": null,
-          "waehrend": "gratin/s01"
-        },
-        {
-          "id": "s07",
-          "text": "Thymian und Knoblauch zugeben, unter Rühren auf **Stufe 5** simmern.",
-          "timer": null,
-          "waehrend": "gratin/s01"
+          "waehrend": "gratin/s01",
+          "hinweis": "Im breiten Topf."
         },
         {
           "id": "s08",
@@ -184,7 +168,7 @@
           "text": "Knoblauch und Thymian herausnehmen und abschmecken.",
           "timer": null,
           "waehrend": "gratin/s01",
-          "hinweis": "Deutlich gesalzen ist richtig"
+          "hinweis": "Topf vom Herd ziehen, Platte aus. Deutlich gesalzen ist richtig."
         },
         {
           "id": "s10",
@@ -217,11 +201,11 @@
         },
         {
           "id": "s14",
-          "text": "Ist es noch blass, **2–3 Minuten** unter dem Grill (**250 °C**) bräunen.",
+          "text": "Ist das Gratin noch blass, **2–3 Minuten** unter dem Grill (**250 °C**) bräunen.",
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Dabei stehen bleiben",
+          "hinweis": "Obere Schiene, dabei stehen bleiben. Auch ohne Grillen: danach Ofen aus.",
           "fertig": "die Kruste goldbraun ist",
           "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         }
@@ -229,7 +213,7 @@
     },
     {
       "id": "anrichten",
-      "name": "Erwärmen und Anrichten",
+      "name": "Anrichten",
       "kuerzel": "Ea",
       "farbe": "#111111",
       "bild": null,
@@ -241,7 +225,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 5,
+      "arbeit": 3,
       "braucht": [
         "gratin"
       ],
@@ -252,38 +236,19 @@
       "zutaten": [],
       "schritte": [
         {
-          "id": "s05",
-          "text": "Ofen auf **150 °C** Ober-/Unterhitze vorheizen.",
-          "timer": 15,
-          "frei": true,
-          "waehrend": null,
-          "hinweis": "Frisch gebacken: Schritt entfällt",
-          "fertig": "der Ofen die Temperatur erreicht hat",
-          "geraet": { "name": "ofen", "grad": 150, "art": "Ober-/Unterhitze" }
-        },
-        {
-          "id": "s01",
-          "text": "Gratin vom Vortag bei **150 °C** Ober-/Unterhitze **20–30 Minuten** wärmen.",
-          "timer": 20,
-          "frei": true,
-          "waehrend": null,
-          "hinweis": "Frisch gebacken: Schritt entfällt",
-          "fertig": "es am Rand leise blubbert und die Mitte mindestens 70 °C hat",
-          "geraet": { "name": "ofen", "grad": 150, "art": "Ober-/Unterhitze" }
-        },
-        {
           "id": "s02",
           "text": "Gratin **10 Minuten** ruhen lassen.",
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Sahne zieht an, gut portionierbar"
+          "hinweis": "Vom Vortag: erst 20–30 Min. bei 150 °C Ober-/Unterhitze auf 70 °C wärmen, Ofen aus."
         },
         {
           "id": "s03",
           "text": "Je Portion ein Stück mit Dessertring oder scharfem Messer ausstechen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Vorher die Teller heiß ausspülen und abtrocknen."
         },
         {
           "id": "s04",
