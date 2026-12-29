@@ -17,25 +17,17 @@
   "bild": "bilder/lasagne-alla-bolognese-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt 1 Auflaufform (ca. 20 × 15 cm), 2–3 Portionen.",
-    "Bologneser Art: dünne Eierpasta, wenig, aber kräftiges Ragù, Béchamel, Parmesan; kein Mozzarella, keine dicke Sauce.",
-    "Ragù: aus dem Schnellkochtopf (Ragù alla Bolognese), aufgetaut; dick und saftig, nicht suppig.",
-    "Béchamel: Teilmenge von Béchamel (Sterne-Niveau). Aus Vorrat 400 ml mit 2–3 EL Milch auf Stufe 4 erwärmen.",
-    "Pastateig: 130 g Mehl und 75 g Ei ergeben ca. 200 g Teig. Spinatteig ist klassisch. Platten so dünn, dass die Hand durchscheint.",
-    "Form ca. 20 × 15 cm, mind. 5 cm hoch (ca. 1,5 l). Größere Form: nur 3–4 Schichten, Mengen je Schicht anpassen.",
-    "Notfalls 120 g getrocknete Platten: vorkochen, oder Ragù mit 100 ml Wasser verdünnen und 10 Min. länger backen,",
-    "dabei die ersten 20 Minuten mit Alufolie abdecken.",
-    "Fertig geschichtet bis 24 Std. abgedeckt im Kühlschrank, dann 40–45 Min. backen.",
-    "Roh geschichtet einfrieren geht, dann über Nacht im Kühlschrank auftauen.",
-    "Reste abgedeckt 20 Min. bei 160 °C Ober-/Unterhitze erwärmen; am 2. Tag schneiden sie sich am saubersten.",
-    "Dazu ein grüner Salat mit Vinaigrette.",
+    "Ergibt 1 Form (ca. 20 × 15 cm, mind. 5 cm hoch), 2–3 Portionen. Ragù am Vortag im Kühlschrank auftauen.",
+    "Béchamel aus Vorrat: 400 ml mit 2–3 EL Milch auf Stufe 4 erwärmen.",
+    "Statt Eigenteig 120 g getrocknete Platten, vorgekocht. Dazu passt grüner Salat mit Vinaigrette.",
+    "Geschichtet 24 Std. gekühlt (dann 40–45 Min. backen) oder roh einfrieren. Reste 20 Min. bei 160 °C abgedeckt erwärmen.",
     "Bild: https://commons.wikimedia.org/wiki/File:Lasagne_-_stonesoup.jpg (CC BY 2.0, Wikimedia Commons)"
   ],
   "geraete": [
     "Nudelmaschine",
     "Auflaufform",
     "Palette",
-    "Kernthermometer",
+    "Kerntemperaturthermometer",
     "Frischhaltefolie"
   ],
   "bewertung": null,
@@ -57,6 +49,9 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "geraete": [
+        "Frischhaltefolie"
+      ],
       "zutaten": [
         {
           "menge": 480,
@@ -107,7 +102,7 @@
         },
         {
           "id": "s02",
-          "text": "Vom Kochfeld ziehen und **10 Minuten** ziehen lassen.",
+          "text": "Die Milch vom Kochfeld ziehen und **10 Minuten** ziehen lassen.",
           "timer": 10,
           "frei": true,
           "waehrend": null,
@@ -161,10 +156,10 @@
         },
         {
           "id": "s10",
-          "text": "Mit Muskat abschmecken.",
+          "text": "Die Béchamel vom Herd ziehen und mit Muskat abschmecken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Es sollen ca. {400} ml sein."
+          "hinweis": "Ca. {400} ml. Folie direkt auf die Oberfläche legen, sonst bildet sich Haut."
         }
       ]
     },
@@ -183,6 +178,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "geraete": [],
       "zutaten": [
         {
           "menge": 500,
@@ -201,7 +197,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Das Ragù **5 Minuten** auf **Stufe 4** erwärmen, bis es streichfähig ist.",
+          "text": "**500 g** Ragù alla Bolognese **5 Minuten** auf **Stufe 4** streichfähig erwärmen, dann zugedeckt vom Herd ziehen.",
           "timer": 5,
           "frei": false,
           "waehrend": null,
@@ -309,11 +305,12 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "fertig": "das Wasser sprudelnd kocht"
+          "fertig": "das Wasser sprudelnd kocht",
+          "hinweis": "Daneben eine Schüssel mit kaltem Leitungswasser bereitstellen."
         },
         {
           "id": "s01",
-          "text": "Den Pastateig mit der Nudelmaschine bis zur vorletzten Stufe ausrollen (ca. **1 mm**).",
+          "text": "Den Pastateig mit wenig Mehl und der Nudelmaschine bis zur vorletzten Stufe ausrollen (ca. **1 mm**).",
           "timer": null,
           "waehrend": "pasta/s04"
         },
@@ -325,16 +322,17 @@
         },
         {
           "id": "s03",
-          "text": "Reste zu einer weiteren Lage zusammensetzen.",
+          "text": "Fehlt eine Platte, sie aus den Resten zusammensetzen.",
           "timer": null,
           "waehrend": "pasta/s04"
         },
         {
           "id": "s05",
-          "text": "Die Platten einzeln **30 Sekunden** kochen und in kaltes Wasser heben.",
+          "text": "Die Platten einzeln **30 Sekunden** kochen und kalt abschrecken.",
           "timer": 0.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nach der letzten Platte den Herd ausschalten."
         },
         {
           "id": "s06",
@@ -367,7 +365,7 @@
       "geraete": [
         "Auflaufform",
         "Palette",
-        "Kernthermometer"
+        "Kerntemperaturthermometer"
       ],
       "zutaten": [
         {
@@ -398,8 +396,7 @@
           "id": "s02",
           "text": "Die Auflaufform mit **10 g** Butter ausstreichen.",
           "timer": null,
-          "waehrend": "anrichten/s01",
-          "hinweis": "gekaufte Platten nur zuschneiden"
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s03",
@@ -409,16 +406,10 @@
         },
         {
           "id": "s04",
-          "text": "Je Form {=vier} Schichten bauen: je Schicht zuerst 1 Pastaplatte, darauf **110 g** Ragù, dünn verstrichen.",
+          "text": "Je Form {=vier} Schichten bauen: je Schicht 1 Pastaplatte, darauf **110 g** Ragù, **60 ml** Béchamel (4 EL) und **8 g** Parmesan (1 gehäufter EL).",
           "timer": null,
           "waehrend": "anrichten/s01",
-          "hinweis": "Platten nicht andrücken"
-        },
-        {
-          "id": "s05",
-          "text": "Darauf je Schicht **60 ml** Béchamel (4 EL) in Klecksen und **8 g** Parmesan (1 gehäufter EL).",
-          "timer": null,
-          "waehrend": "anrichten/s01"
+          "hinweis": "Ragù dünn, Béchamel in Klecksen. Nicht andrücken; gekaufte Platten zuschneiden."
         },
         {
           "id": "s06",
@@ -469,7 +460,7 @@
           "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "damit die Schichten stehen bleiben"
+          "hinweis": "So bleiben die Schichten stehen. Ofen aus, Teller hineinstellen."
         },
         {
           "id": "s13",
@@ -479,7 +470,7 @@
         },
         {
           "id": "s14",
-          "text": "Auf vorgewärmte Teller setzen, etwas frisch geriebenen Parmesan darüber.",
+          "text": "Auf die warmen Teller setzen.",
           "timer": null,
           "waehrend": null
         }
