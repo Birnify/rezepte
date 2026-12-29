@@ -40,7 +40,7 @@ function folge(r, ids = r.bausteine.map((b) => b.id)) {
   return { namen, minuten: Math.round(ende / 60000) };
 }
 
-for (const [ids, minuten] of [[['jus', 'keulen'], 291], [['poekeln', 'jus', 'keulen', 'anrichten'], 1904]]) {
+for (const [ids, minuten] of [[['jus', 'keulen'], 291], [['poekeln', 'jus', 'keulen', 'anrichten'], 1954]]) {
   test(`Gans (${ids.join(', ')}): Die Keulen kommen erst in den Ofen, wenn die Knochen heraus sind, garen neben der Jus und kosten keine Zeit`, () => {
     const { namen, minuten: dauer } = folge(GANS, ids);
     assert.ok(dauer <= minuten, `${dauer} Minuten, vor Stufe 8 ${minuten}`);

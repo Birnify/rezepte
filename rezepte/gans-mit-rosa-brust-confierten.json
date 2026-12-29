@@ -10,18 +10,17 @@
   "portionen": 4,
   "ansatz": 6,
   "zeiten": {
-    "arbeit": 110,
+    "arbeit": 135,
     "gesamt": 1900,
     "amTag": 140
   },
   "bild": "bilder/gans-mit-rosa-brust-confierten.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 4–6 Portionen. Zubereitung am besten über 2–3 Tage.",
-    "Rosa Gänsebrust ist in der gehobenen Küche Standard, genau wie bei der Ente.",
-    "Für durchgegarte Brust bis 68–70 °C Kerntemperatur garen; das Fleisch wird dann merklich trockener.",
-    "Dazu: Rotkohl mit Apfel und Zimt, Kartoffelknödel oder Schupfnudeln, glasierte Maronen, karamellisierte Äpfel.",
-    "Das übrige Gänsefett aufheben: Darin werden Bratkartoffeln hervorragend. Confierte Keulen halten im Fett gekühlt mehrere Tage.",
+    "Ergibt ca. 4–6 Portionen, am besten über 2–3 Tage. Die Brust bleibt rosa wie bei der Ente.",
+    "Durchgegart: Brust bis 68–70 °C Kerntemperatur, dann deutlich trockener.",
+    "Gänsefett für Bratkartoffeln aufheben; confierte Keulen halten darin gekühlt mehrere Tage.",
+    "Dazu Rotkohl, Kartoffelknödel oder Schupfnudeln, glasierte Maronen, karamellisierte Äpfel.",
     "Bild: https://commons.wikimedia.org/wiki/File:Christmas-goose-(Weihnachtsgans)_1.jpg (CC BY-SA 2.0 de)"
   ],
   "geraete": [
@@ -29,7 +28,11 @@
     "Bräter",
     "Gitter",
     "feines Tuch",
-    "Kernthermometer"
+    "Kerntemperaturthermometer",
+    "feines Sieb",
+    "Edelstahlpfanne",
+    "tiefes Blech",
+    "großer Topf"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -50,6 +53,12 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 35,
+      "geraete": [
+        "Geflügelschere",
+        "Gitter",
+        "tiefes Blech",
+        "großer Topf"
+      ],
       "zutaten": [
         {
           "menge": 1,
@@ -141,10 +150,10 @@
         },
         {
           "id": "s06",
-          "text": "Krone und Keulen auf ein Gitter legen und mit kochendem Wasser übergießen.",
+          "text": "Krone und Keulen auf ein Gitter in der Spüle legen und mit reichlich kochendem Wasser übergießen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Haut zieht sich zusammen, wird knusprig"
+          "hinweis": "Wasser vorher auf Stufe 9 aufkochen. Die Haut wird so knuspriger."
         },
         {
           "id": "s07",
@@ -178,7 +187,7 @@
         },
         {
           "id": "s11",
-          "text": "Offen auf einem Gitter **24–48 Stunden** in den Kühlschrank stellen.",
+          "text": "Offen auf einem Gitter über einem Blech **24–48 Stunden** in den Kühlschrank stellen.",
           "timer": 1440,
           "frei": true,
           "waehrend": null,
@@ -200,9 +209,15 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 35,
+      "arbeit": 60,
       "braucht": [
         "poekeln"
+      ],
+      "geraete": [
+        "tiefes Blech",
+        "großer Topf",
+        "feines Sieb",
+        "feines Tuch"
       ],
       "zutaten": [
         {
@@ -257,7 +272,7 @@
         },
         {
           "id": "s01",
-          "text": "Rückgrat, Flügel, Hals, Herz und Magen **45 Minuten** bei **220 °C** rösten.",
+          "text": "Rückgrat, Flügel, Hals, Herz und Magen auf einem tiefen Blech **45 Minuten** bei **220 °C** rösten.",
           "timer": 45,
           "frei": true,
           "waehrend": null,
@@ -266,38 +281,39 @@
         },
         {
           "id": "s02",
-          "text": "Das Bauchfett langsam auslassen und durch ein Sieb gießen.",
+          "text": "Das Bauchfett in einem kleinen Topf auf **Stufe 3** langsam auslassen und durch ein Sieb gießen.",
           "timer": null,
           "waehrend": "jus/s01",
           "hinweis": "Fett aufheben, es kommt zu den Keulen."
         },
         {
           "id": "s03",
-          "text": "Zwiebeln, Karotten und Knollensellerie in etwas Gänsefett kräftig anrösten.",
+          "text": "Zwiebeln, Karotten und Knollensellerie in etwas Gänsefett im großen Topf auf **Stufe 7** kräftig anrösten.",
           "timer": null,
           "waehrend": "jus/s01"
         },
         {
           "id": "s04",
-          "text": "Tomatenmark kurz mitrösten.",
+          "text": "Tomatenmark kurz auf **Stufe 5** mitrösten.",
           "timer": null,
           "waehrend": "jus/s01"
         },
         {
           "id": "s05",
-          "text": "Mit Rotwein und Portwein in mehreren Schritten ablöschen und sirupartig einkochen.",
+          "text": "Mit Rotwein und Portwein in mehreren Schritten ablöschen und auf **Stufe 7** sirupartig einkochen.",
           "timer": null,
           "waehrend": "jus/s01"
         },
         {
           "id": "s06",
-          "text": "Knochen und **1 l** ungesalzenen Geflügelfond dazugeben.",
+          "text": "Knochen, Herz, Magen und **1 l** ungesalzenen Geflügelfond zum Gemüse geben und auf **Stufe 7** aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Bratensatz vom Blech mitnehmen. Knochen nicht bedeckt? Wasser zugeben."
         },
         {
           "id": "s07",
-          "text": "Etwa **3 Stunden** knapp unter dem Siedepunkt ziehen lassen.",
+          "text": "Die Jus etwa **3 Stunden** auf **Stufe 2** knapp unter dem Siedepunkt ziehen lassen.",
           "timer": 180,
           "frei": true,
           "waehrend": null,
@@ -305,17 +321,18 @@
         },
         {
           "id": "s08",
-          "text": "Fett abschöpfen und alles durch ein feines Tuch passieren.",
+          "text": "Die Jus abfetten und durch ein feines Tuch passieren.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s09",
-          "text": "Jus auf ca. **{250} ml** einkochen, ca. **30 Minuten**.",
+          "text": "Jus auf **Stufe 7** auf ca. **{250} ml** einkochen, ca. **30 Minuten**.",
           "timer": 30,
           "frei": false,
           "waehrend": null,
-          "fertig": "die Jus den Löffelrücken überzieht"
+          "fertig": "die Jus den Löffelrücken überzieht",
+          "hinweis": "Vom Herd nehmen, binnen 2 Std. abgedeckt kalt stellen."
         }
       ]
     },
@@ -336,6 +353,9 @@
       "arbeit": 10,
       "braucht": [
         "poekeln"
+      ],
+      "geraete": [
+        "Bräter"
       ],
       "zutaten": [
         {
@@ -362,7 +382,8 @@
           "id": "s01",
           "text": "Salz von den Keulen abwischen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Krone bleibt offen im Kühlschrank."
         },
         {
           "id": "s02",
@@ -378,12 +399,12 @@
         },
         {
           "id": "s06",
-          "text": "Ofen auf **90 °C** Ober-/Unterhitze vorheizen.",
+          "text": "Ofen auf **110 °C** Ober-/Unterhitze vorheizen.",
           "timer": 15,
           "frei": true,
           "waehrend": null,
           "fertig": "der Ofen die Temperatur erreicht hat",
-          "geraet": { "name": "ofen", "grad": 90, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 110, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s05",
@@ -393,13 +414,13 @@
         },
         {
           "id": "s04",
-          "text": "Den Bräter in den Ofen stellen und die Keulen bei **90 °C** **3–4 Stunden** garen.",
+          "text": "Den Bräter in den Ofen stellen und die Keulen bei **110 °C** **3–4 Stunden** garen.",
           "timer": 180,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Danach im Fett abkühlen lassen, binnen 2 Std. kalt stellen.",
+          "hinweis": "Danach Ofen aus, im Fett abkühlen lassen, binnen 2 Std. kalt stellen.",
           "fertig": "sich das Fleisch leicht vom Knochen löst",
-          "geraet": { "name": "ofen", "grad": 90, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 110, "art": "Ober-/Unterhitze" }
         }
       ]
     },
@@ -423,11 +444,29 @@
         "jus",
         "keulen"
       ],
+      "geraete": [
+        "Bräter",
+        "Edelstahlpfanne",
+        "tiefes Blech",
+        "Kerntemperaturthermometer"
+      ],
       "zutaten": [
         {
           "menge": 40,
           "einheit": "g",
           "name": "Butter, kalt, gewürfelt",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
           "vorrat": true
         }
       ],
@@ -458,7 +497,8 @@
           "text": "Etwa **10 Minuten** auf **Stufe 5** Fett auslassen, bis die Haut goldbraun ist.",
           "timer": 10,
           "frei": false,
-          "waehrend": "anrichten/s11"
+          "waehrend": "anrichten/s11",
+          "hinweis": "Dann Herd aus und die Krone mit der Haut nach oben aus der Pfanne nehmen."
         },
         {
           "id": "s12",
@@ -468,8 +508,8 @@
         },
         {
           "id": "s04",
-          "text": "Krone und Keulen bei **80 °C** garen, bis die Brust **56 °C** im Kern hat, ca. **60–90 Minuten**.",
-          "timer": 60,
+          "text": "Krone und Keulen bei **80 °C** garen, bis die Brust **56 °C** im Kern hat, ca. **2–2,5 Stunden**.",
+          "timer": 120,
           "frei": true,
           "waehrend": null,
           "hinweis": "Fühler in die dickste Stelle der Brust, nicht an den Knochen.",
@@ -492,6 +532,13 @@
           "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         },
         {
+          "id": "s08",
+          "text": "Die Jus auf **Stufe 5** aufkochen, dann auf **Stufe 2** warm halten.",
+          "timer": null,
+          "waehrend": "anrichten/s05",
+          "hinweis": "Jetzt die Teller mit heißem Wasser vorwärmen."
+        },
+        {
           "id": "s07",
           "text": "Krone und Keulen (Haut oben) **6–10 Minuten** unter dem Grill knusprig grillen.",
           "timer": 6,
@@ -502,22 +549,18 @@
           "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
         },
         {
-          "id": "s08",
-          "text": "Die Jus aufkochen und vom Herd nehmen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s09",
-          "text": "**40 g** kalte Butterwürfel einschwenken, nicht mehr kochen lassen.",
+          "text": "Die Jus vom Herd ziehen, **40 g** kalte Butterwürfel einschwenken, mit Salz und Pfeffer abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nicht mehr kochen lassen."
         },
         {
           "id": "s10",
           "text": "Brust vom Knochen lösen, schräg tranchieren, mit Keulen und Jus servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ofen ausschalten."
         }
       ]
     }

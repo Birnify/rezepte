@@ -176,7 +176,7 @@ test('Die Pause vor dem Anrichten: „Jetzt schon weiter" beginnt es', () => {
   const id = starte(menue, uhr(14));
   const { r, bausteine } = v.vorgang(id);
   f.beginneFolge(r, bausteine, uhr(14));
-  assert.match(f.kochBild(r, bausteine, uhr(14)).pause.satz, /^Alles vorbereitet\. Anrichten ab \*\*16:\d\d\*\*\.$/);
+  assert.match(f.kochBild(r, bausteine, uhr(14)).pause.satz, /^Alles vorbereitet\. Anrichten ab \*\*15:\d\d\*\*\.$/);
   assert.ok(f.schonWeiter(r, bausteine, uhr(14)));
   assert.equal(f.kochBild(r, bausteine, uhr(14)).karte.key.split('/')[0], GANS);
 });
