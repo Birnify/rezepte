@@ -4,7 +4,9 @@
   "kurztitel": "Spätzle",
   "untertitel": "Handgeschabt vom Brett, in Butter geschwenkt",
   "kategorie": "Beilage",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 40,
@@ -14,22 +16,19 @@
   "bild": "bilder/spaetzle-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Handgeschabte Spätzle mit unregelmäßiger Form und festem Biss. Geschabt wird vom Brett, einen Hobel oder eine Spätzlepresse braucht es nicht. Ruhezeit: 15 Minuten.",
-    "Verhältnis: auf 200 g Mehl kommen ca. 185 g Flüssigkeit aus Ei, Eigelb und Wasser, dazu 2 % Salz auf das Mehl. Der Teig zum Schaben ist fester als ein Teig für den Hobel.",
-    "Alternative Kartoffelpresse: Den Teig in 3 Portionen in die Presse füllen, über dem leise wallenden Wasser langsam durchdrücken und die Stränge mit einem nassen Messer an der Presse abschneiden, sobald sie 6–8 cm lang sind. Das ergibt lange, runde Spätzle. Die Presse nach jeder Portion kurz ins Kochwasser tauchen.",
-    "Das Schaben braucht zwei, drei Portionen Übung. Dicke Stücke sind kein Fehler, sie garen 30 Sekunden länger. Je dünner der Teig auf dem Brett ausgestrichen ist, desto feiner werden die Spätzle.",
-    "Das kurze Abschrecken stoppt das Garen und spült die Stärke ab, damit die Spätzle nicht zusammenkleben. Für sofortiges Servieren ohne Pfanne können sie auch direkt aus dem Kochwasser in eine vorgewärmte Schüssel mit der Butter gehoben werden.",
-    "Mit Nussbutter: statt der frischen Butter 20 g Beurre noisette aus der Sammlung verwenden.",
-    "Käsespätzle als Hauptspeise für 2: die Spätzle in einer Auflaufform mit 120 g geriebenem Bergkäse schichten, 8 Minuten bei 180 °C Umluft in den Ofen stellen und mit in Butter goldbraun geschmorten Zwiebeln belegen.",
-    "Vorbereiten: geschabte, abgeschreckte Spätzle mit 1 TL Öl vermischt bis 2 Tage abgedeckt im Kühlschrank lagern und in Butter erwärmen. Einfrieren bis 3 Monate.",
-    "Anrichten: als lockeres Häufchen neben Fleisch und Sauce setzen, nicht in die Sauce. Dazu passen Rotweinjus, Schmorgerichte, Rahmsaucen und der Rotkohl aus der Sammlung.",
+    "Handgeschabt vom Brett. Dicke Stücke garen 30 Sekunden länger, das ist kein Fehler.",
+    "Kartoffelpresse statt Brett: in 3 Portionen ins leise wallende Wasser drücken, bei 6–8 cm abschneiden.",
+    "Vorbereiten: abgeschreckt mit 1 TL Öl 2 Tage kühlen oder 3 Monate einfrieren, dann in Butter erwärmen.",
+    "Käsespätzle für 2: mit 120 g Bergkäse schichten, 8 Minuten bei 180 °C Umluft, Schmorzwiebeln darauf.",
+    "Passt zu Rotweinjus, Schmorgerichten und Rahmsaucen. Statt Butter auch 20 g Beurre noisette.",
     "Bild: https://commons.wikimedia.org/wiki/File:Sp%C3%A4tzle-02.jpg (CC BY-SA 2.5, Wikimedia Commons)"
   ],
   "geraete": [
     "Holzbrett",
     "Teigkarte oder Palette",
     "breiter Topf",
-    "Schaumkelle"
+    "Schaumkelle",
+    "breite Pfanne"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -54,7 +53,8 @@
         "Holzbrett",
         "Teigkarte oder Palette",
         "breiter Topf",
-        "Schaumkelle"
+        "Schaumkelle",
+        "breite Pfanne"
       ],
       "zutaten": [
         {
@@ -116,6 +116,13 @@
           "name": "Salz",
           "vorbereitung": "zum Abschmecken",
           "vorrat": true
+        },
+        {
+          "menge": 3,
+          "einheit": "l",
+          "name": "Wasser",
+          "vorbereitung": "fürs Kochwasser",
+          "vorrat": true
         }
       ],
       "schritte": [
@@ -147,9 +154,10 @@
         },
         {
           "id": "s05",
-          "text": "Fließt er, **1 EL** Mehl einschlagen; reißt er nicht, **1 EL** Wasser.",
+          "text": "Fließt er vom Löffel, **1 EL** Mehl einschlagen; ist er zu fest zum Streichen, **1 EL** Wasser.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Glänzt er und reißt zäh ab, nichts ändern."
         },
         {
           "id": "s06",
@@ -165,15 +173,8 @@
           "waehrend": "spaetzle/s06"
         },
         {
-          "id": "s08",
-          "text": "**30 g** Salz darin lösen, auf **Stufe 5** zurückschalten; das Wasser soll nur leise wallen.",
-          "timer": null,
-          "waehrend": "spaetzle/s06",
-          "hinweis": "Sprudelt es, eine Stufe herunter"
-        },
-        {
           "id": "s09",
-          "text": "Schüssel mit kaltem Wasser, Sieb und Schaumkelle bereitstellen.",
+          "text": "Schüssel mit Eiswasser, Sieb und Schaumkelle bereitstellen.",
           "timer": null,
           "waehrend": "spaetzle/s06"
         },
@@ -183,6 +184,13 @@
           "timer": null,
           "waehrend": "spaetzle/s06",
           "hinweis": "Teigkarte, Palette oder langes Messer"
+        },
+        {
+          "id": "s08",
+          "text": "Kocht es sprudelnd, **30 g** Salz lösen und auf **Stufe 5** zurückschalten; es soll nur leise wallen.",
+          "timer": null,
+          "waehrend": "spaetzle/s06",
+          "hinweis": "Sprudelt es, eine Stufe herunter"
         },
         {
           "id": "s11",
@@ -198,13 +206,13 @@
         },
         {
           "id": "s13",
-          "text": "Brett schräg über den Topf halten, Kante knapp über dem Wasser.",
+          "text": "Brett schräg über den Topf halten, die Kante knapp über dem Kochwasser.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s14",
-          "text": "**3–4 mm** schmale Streifen ins Wasser schaben, nach jedem dritten Zug die Klinge eintauchen.",
+          "text": "**3–4 mm** schmale Streifen in den Topf schaben, nach jedem dritten Zug die Klinge eintauchen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Kurze, schnelle Züge; Klinge flach führen"
@@ -219,7 +227,7 @@
         },
         {
           "id": "s16",
-          "text": "Mit der Schaumkelle herausheben und **5 Sekunden** in kaltes Wasser tauchen.",
+          "text": "Mit der Schaumkelle herausheben und **5 Sekunden** in Eiswasser tauchen.",
           "timer": null,
           "waehrend": null
         },
@@ -233,7 +241,8 @@
           "id": "s18",
           "text": "Den übrigen Teig in weiteren Portionen von je **4 EL** genauso schaben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach die Platte unter dem Kochtopf ausschalten."
         },
         {
           "id": "s19",
@@ -252,7 +261,8 @@
           "id": "s21",
           "text": "Mit Salz und nach Wunsch Muskat abschmecken, sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         }
       ]
     }
