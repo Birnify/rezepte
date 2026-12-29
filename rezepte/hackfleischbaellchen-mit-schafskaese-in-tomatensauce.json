@@ -115,6 +115,18 @@
           "fertig": "das Brötchen durch und durch weich ist"
         },
         {
+          "id": "s10",
+          "text": "**0,5** Zwiebel fein würfeln und **0,5 Zehe** Knoblauch zerdrücken.",
+          "timer": null,
+          "waehrend": "baellchen/s02"
+        },
+        {
+          "id": "s11",
+          "text": "**75 g** Schafskäse in **{5}** Würfel schneiden.",
+          "timer": null,
+          "waehrend": "baellchen/s02"
+        },
+        {
           "id": "s03",
           "text": "Das Brötchen gut ausdrücken und mit Hackfleisch, Ei, Zwiebel und Knoblauch vermischen.",
           "timer": null,
@@ -134,13 +146,7 @@
         },
         {
           "id": "s06",
-          "text": "Kugeln flach drücken und je einen Würfel Schafskäse in die Mitte setzen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s07",
-          "text": "Mit Fleischteig umschließen und zu Klößchen formen.",
+          "text": "Kugeln flach drücken, je einen Würfel Schafskäse hineinsetzen und mit dem Fleischteig gut umschließen.",
           "timer": null,
           "waehrend": null
         },
@@ -148,15 +154,17 @@
           "id": "s08",
           "text": "Öl in einer Edelstahlpfanne auf **Stufe 6–7** erhitzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Öl leicht schimmert"
         },
         {
           "id": "s09",
-          "text": "Klößchen rundherum anbraten und in eine Auflaufform setzen.",
-          "timer": null,
+          "text": "Klößchen **6–8 Minuten** rundherum anbraten und in eine Auflaufform setzen.",
+          "timer": 6,
           "waehrend": null,
           "hinweis": "Das Bratfett in der Pfanne lassen, darin entsteht die Sauce.",
-          "fertig": "die Klößchen rundherum braun sind"
+          "fertig": "die Klößchen rundherum braun sind",
+          "frei": false
         }
       ]
     },
@@ -238,22 +246,30 @@
       ],
       "schritte": [
         {
+          "id": "s07",
+          "text": "**0,5** Zwiebel fein würfeln und **0,5 Zehe** Knoblauch für die Sauce zerdrücken.",
+          "timer": null,
+          "waehrend": "baellchen/s02"
+        },
+        {
           "id": "s01",
           "text": "Zwiebel und Knoblauch im Bratfett auf **Stufe 5** anbraten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Zwiebel glasig ist"
         },
         {
           "id": "s02",
-          "text": "Das Mehl darüberstäuben.",
+          "text": "Das Mehl darüberstäuben und unter Rühren kurz anschwitzen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Unter ständigem Rühren Fleischbrühe und passierte Tomaten zugeben, nach Bedarf auch Wasser. Die Sauce soll nicht zu dünn werden.",
+          "text": "Unter ständigem Rühren Fleischbrühe und passierte Tomaten zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Wasser nur nach Bedarf, die Sauce soll nicht zu dünn werden."
         },
         {
           "id": "s04",
@@ -267,11 +283,12 @@
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "fertig": "die Sauce sämig ist und nicht mehr mehlig schmeckt"
+          "fertig": "die Sauce sämig ist und nicht mehr mehlig schmeckt",
+          "dabei": "ab und zu rühren"
         },
         {
           "id": "s06",
-          "text": "Zum Schluss das Basilikum unterrühren.",
+          "text": "Das Basilikum unterrühren und den Herd ausschalten.",
           "timer": null,
           "waehrend": null
         }
@@ -318,7 +335,7 @@
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": 15,
           "frei": true,
-          "waehrend": null,
+          "waehrend": "sauce/s05",
           "fertig": "der Ofen die Temperatur erreicht hat",
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
@@ -326,7 +343,7 @@
           "id": "s01",
           "text": "Die Sauce über die Hackbällchen gießen und **25 g** Schafskäse darüberbröckeln.",
           "timer": null,
-          "waehrend": "anrichten/s05"
+          "waehrend": null
         },
         {
           "id": "s02",
@@ -351,7 +368,8 @@
           "frei": true,
           "waehrend": null,
           "fertig": "die Bällchen im Kern 70 °C haben und nicht mehr rosa sind",
-          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" },
+          "hinweis": "Danach den Ofen ausschalten."
         }
       ]
     }
