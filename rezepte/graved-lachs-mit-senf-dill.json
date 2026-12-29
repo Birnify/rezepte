@@ -16,18 +16,11 @@
   "bild": "bilder/graved-lachs-mit-senf-dill.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 280 g Scheiben: 2 Vorspeisen à 80 g, Rest ca. 120 g.",
-    "Trocken gebeizter Lachs nach Gewicht: 3,5 % Salz und 2,5 % Zucker ziehen im Vakuumbeutel vollständig ein, der Fisch kann nicht versalzen. Beizzeit 36 Stunden plus 6–12 Stunden Trocknen im Kühlschrank, also zwei Tage vorher beginnen.",
-    "Fischqualität und Parasiten: Die Beize tötet weder Parasiten noch Keime. Sicher ist Zuchtlachs aus Aquakultur (Norwegen, Schottland, Färöer) in Sushi-Qualität vom Fischhändler, am Kauftag verarbeitet. Wildlachs oder Fisch unklarer Herkunft vor dem Beizen vakuumiert mindestens 7 Tage bei −18 °C oder kälter durchfrieren und im Kühlschrank auftauen.",
-    "Roher gebeizter Fisch ist nichts für Schwangere, kleine Kinder, alte oder immungeschwächte Menschen (Listerien).",
-    "Beizdauer: 24 Stunden ergeben einen weicheren, milderen Lachs, 48 Stunden einen festeren, würzigeren. Unter 24 Stunden ist das Salz in einem 3 cm dicken Stück noch nicht bis in die Mitte gezogen.",
-    "Abspülen nur kurz, sonst wäscht man Geschmack aus. Wichtiger ist das gründliche Trocknen danach.",
-    "Ertrag: Aus 400 g Filet bleiben nach Parieren, Lakeverlust und Haut ca. 280 g Scheiben. 160 g für 2 Vorspeisen, der Rest (ca. 120 g) reicht für ein Frühstück oder als Einlage zu Rührei oder Kartoffelrösti.",
-    "Haltbarkeit: am Stück in Frischhaltefolie gewickelt 5 Tage im Kühlschrank, aufgeschnitten 2 Tage. Am Stück vakuumiert 2 Monate einfrierbar; leicht angefroren lässt er sich besonders dünn schneiden.",
-    "Senf-Dill-Sauce: ergibt ca. 110 g, das reicht für 4 Portionen und hält sich 5 Tage im Kühlschrank. Milder und klassisch schwedisch mit 12 g süßem Senf und 13 g Dijonsenf; statt Zucker geht 15 g Honig.",
-    "Varianten der Beize: 10 ml Gin oder Aquavit auf die Fleischseite träufeln; für einen roten Rand 60 g roh geriebene Rote Bete mit in den Beutel geben; statt Zitrone Orangenschale.",
-    "Ohne Vakuumierer: Lachs mit der Beize straff in Frischhaltefolie wickeln, in eine Schale legen und mit einem Brett und 500 g Gewicht beschweren. Beizzeit und Wenden bleiben gleich.",
-    "Anrichten: kalte flache Teller, Scheiben fächerförmig, Sauce sparsam, obenauf Dillspitzen und einige Tropfen Zitronensaft. Dazu passen Rösti, Pellkartoffeln oder ein Gurkensalat mit Vinaigrette.",
+    "Zuchtlachs in Sushi-Qualität kaufen, am selben Tag beizen; die Beize tötet weder Parasiten noch Keime.",
+    "Wildlachs vorher 7 Tage bei −18 °C durchfrieren. Gebeizter Lachs ist nichts für Schwangere, kleine Kinder, Alte und Kranke.",
+    "Ohne Vakuumierer straff in Folie wickeln und mit 500 g beschweren.",
+    "Ergibt ca. 280 g; der Rest hält am Stück 5 Tage im Kühlschrank oder 2 Monate eingefroren.",
+    "Sauce milder: 12 g süßer Senf und 13 g Dijonsenf.",
     "Bild: https://commons.wikimedia.org/wiki/File:Laxr%C3%A4tter.jpg (CC BY-SA 3.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -120,7 +113,7 @@
           "text": "Lachsfilet kalt abspülen und sehr gründlich trocken tupfen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Achtung: wird roh gegessen"
+          "hinweis": "Wird roh gegessen: Zuchtlachs, oder Wildlachs nach 7 Tagen bei −18 °C."
         },
         {
           "id": "s02",
@@ -138,9 +131,10 @@
         },
         {
           "id": "s04",
-          "text": "Lachs wiegen, Salz (**3,5 %**) und Zucker (**2,5 %**) anpassen.",
+          "text": "Lachs wiegen, dafür **3,5 %** Meersalz und **2,5 %** Zucker abwiegen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Je {=100} g Lachs also {=3,5} g Salz und {=2,5} g Zucker."
         },
         {
           "id": "s05",
@@ -150,9 +144,10 @@
         },
         {
           "id": "s06",
-          "text": "Mit Meersalz, Zucker und Zitronenschale mischen.",
+          "text": "Die Schale der Bio-Zitrone abreiben und mit Meersalz, Zucker und den Gewürzen mischen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Zitrone vorher heiß abwaschen, den Rest abgedeckt kühlen."
         },
         {
           "id": "s07",
@@ -163,7 +158,7 @@
         },
         {
           "id": "s08",
-          "text": "Gehackten Dill auf die Fleischseite legen.",
+          "text": "**20 g** Dill samt Stielen grob hacken und auf die Fleischseite legen.",
           "timer": null,
           "waehrend": null
         },
@@ -215,6 +210,13 @@
           "waehrend": null,
           "hinweis": "So verteilt sich das Salz, und er lässt sich hauchdünn schneiden",
           "fertig": "die Oberfläche matt und leicht klebrig ist"
+        },
+        {
+          "id": "s16",
+          "text": "Den Lachs am Stück in Frischhaltefolie wickeln und bis zum Aufschneiden kalt stellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "So hält er 5 Tage."
         }
       ]
     },
@@ -288,7 +290,7 @@
         },
         {
           "id": "s03",
-          "text": "Dill unterrühren und **30 Minuten** kalt stellen.",
+          "text": "**8 g** Dill (nur Spitzen) fein schneiden, unterrühren und **30 Minuten** kalt stellen.",
           "timer": 30,
           "frei": true,
           "waehrend": null
@@ -345,6 +347,22 @@
       ],
       "schritte": [
         {
+          "id": "s04",
+          "text": "Roggenbrot mit der Butter dünn bestreichen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Zuerst die flachen Teller in den Kühlschrank stellen."
+        },
+        {
+          "id": "s05",
+          "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 5** knusprig rösten.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Danach den Herd ausschalten.",
+          "fertig": "das Brot goldbraun und knusprig ist"
+        },
+        {
           "id": "s01",
           "text": "Lachs mit der Haut nach unten auf ein Brett legen.",
           "timer": null,
@@ -362,20 +380,7 @@
           "text": "**2–3 mm** dünne Scheiben bis auf die Haut schneiden und ablösen, Klinge öfter feucht abwischen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Graue Fettschicht bleibt an der Haut"
-        },
-        {
-          "id": "s04",
-          "text": "Roggenbrot mit der Butter dünn bestreichen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s05",
-          "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 5** knusprig rösten.",
-          "timer": 2,
-          "frei": false,
-          "waehrend": null
+          "hinweis": "Nur ca. {160} g schneiden, Rest in Folie kühlen. Graues Fett bleibt an der Haut."
         },
         {
           "id": "s06",
@@ -385,7 +390,7 @@
         },
         {
           "id": "s07",
-          "text": "Mit dem Dill bestreuen.",
+          "text": "**5 g** Dill (nur Spitzen) fein schneiden und über den Lachs streuen.",
           "timer": null,
           "waehrend": null
         },
@@ -397,7 +402,7 @@
         },
         {
           "id": "s09",
-          "text": "Röstbrot und Zitronenspalten dazu reichen.",
+          "text": "Die Bio-Zitrone in Spalten schneiden und mit dem Röstbrot dazu reichen.",
           "timer": null,
           "waehrend": null
         }
