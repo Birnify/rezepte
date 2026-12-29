@@ -17,12 +17,9 @@
   "bild": "bilder/demi-glace.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 600 ml = 10 Würfel à 60 ml, ein Würfel je Portion.",
-    "Haltbar im Gefrierfach 3–6 Monate.",
+    "Ergibt ca. 600 ml = 10 Würfel à 60 ml, ein Würfel je Portion. Im Gefrierfach 3–6 Monate.",
     "Madeira (100 ml), Sherryessig (1 TL) und Butter (50 g) gelten für alle 10 Würfel und kommen erst beim Servieren dazu.",
-    "Nie sprudelnd kochen, sonst wird die Sauce trüb.",
-    "Schnellkochtopf (6 l): höchstens halb füllen, erst nur ca. 1,2 l Fond mit den Knochen 60–90 Min. garen.",
-    "Schnellkochtopf: danach passieren und den restlichen Fond zugeben.",
+    "Schnellkochtopf (6 l, höchstens halb voll): ca. 1,2 l Fond mit Knochen 60–90 Min. garen, passieren, Rest zugeben.",
     "Bild: https://commons.wikimedia.org/wiki/File:Demiglace.jpg (CC BY-SA 4.0)"
   ],
   "geraete": [
@@ -30,7 +27,9 @@
     "Topf ab 6 l",
     "Passiertuch",
     "feines Sieb",
-    "Silikonformen"
+    "Silikonformen",
+    "breiter Topf",
+    "Küchenthermometer"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -58,7 +57,9 @@
         "Topf ab 6 l",
         "Passiertuch",
         "feines Sieb",
-        "Silikonformen"
+        "Silikonformen",
+        "breiter Topf",
+        "Küchenthermometer"
       ],
       "zutaten": [
         {
@@ -152,29 +153,37 @@
           "geraet": { "name": "ofen", "grad": 220, "art": "Ober-/Unterhitze" }
         },
         {
+          "id": "s18",
+          "text": "Zwiebel, Karotten und Knollensellerie grob würfeln.",
+          "timer": null,
+          "waehrend": "demi/s02"
+        },
+        {
           "id": "s03",
-          "text": "Zwiebel, Karotten und Sellerie zugeben, weitere **30 Minuten** rösten.",
+          "text": "Zwiebel, Karotten und Knollensellerie zugeben, alles wenden und weitere **30 Minuten** rösten.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
           "fertig": "alles tiefbraun, aber nichts verbrannt ist",
-          "geraet": { "name": "ofen", "grad": 220, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 220, "art": "Ober-/Unterhitze" },
+          "dabei": "zwischendurch wenden"
         },
         {
           "id": "s04",
           "text": "Knochen, Flügel und Gemüse in einen Topf mit mindestens **{6} l** geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Ofen ausschalten."
         },
         {
           "id": "s05",
-          "text": "Das Fett vom Blech abgießen.",
+          "text": "Fett vom Blech abgießen, Röstreste mit etwas heißem Wasser lösen und in den Topf geben.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s06",
-          "text": "Tomatenmark unterrühren und **3–5 Minuten** rösten.",
+          "text": "Tomatenmark im Topf unterrühren und auf **Stufe 6** **3–5 Minuten** rösten.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
@@ -182,26 +191,20 @@
         },
         {
           "id": "s07",
-          "text": "Mit **300 ml** Rotwein ablöschen, in ca. **10 Minuten** fast ganz einkochen.",
+          "text": "Mit **300 ml** Rotwein ablöschen und auf **Stufe 7** in ca. **10 Minuten** fast ganz einkochen.",
           "timer": 10,
           "frei": false,
           "waehrend": null
         },
         {
-          "id": "s08",
-          "text": "Röstreste vom Blech mit einem Schuss Wein lösen und dazugeben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s09",
-          "text": "Kalbsfond, Thymian, Lorbeer und Pfefferkörner zugeben. Nicht salzen.",
+          "text": "Kalbsfond, Thymian, Lorbeerblatt und Pfefferkörner zugeben. Nicht salzen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s10",
-          "text": "Aufkochen und **10–15 Minuten** gründlich abschäumen.",
+          "text": "Auf **Stufe 9** aufkochen, auf **Stufe 3** schalten und **10–15 Minuten** gründlich abschäumen.",
           "timer": 10,
           "frei": false,
           "waehrend": null,
@@ -209,7 +212,7 @@
         },
         {
           "id": "s11",
-          "text": "Bei ca. **90 °C** **2–3 Stunden** ziehen lassen, regelmäßig abschäumen und entfetten.",
+          "text": "Auf **Stufe 2–3** bei ca. **90 °C** **2–3 Stunden** ziehen lassen, regelmäßig abschäumen und entfetten.",
           "timer": 120,
           "frei": true,
           "dabei": "regelmäßig abschäumen und entfetten",
@@ -218,7 +221,7 @@
         },
         {
           "id": "s12",
-          "text": "Durch ein feines Sieb mit Passiertuch gießen.",
+          "text": "Durch ein feines Sieb mit Passiertuch in einen breiten Topf gießen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Knochen nicht auspressen, sonst trüb"
@@ -229,19 +232,22 @@
           "timer": 80,
           "frei": true,
           "waehrend": null,
-          "fertig": "die Sauce den Löffel überzieht (nappiert)"
+          "fertig": "die Sauce den Löffel überzieht (nappiert)",
+          "dabei": "gegen Ende öfter rühren",
+          "hinweis": "Gegen Ende dabeibleiben, sonst setzt die Sauce an."
         },
         {
           "id": "s14",
-          "text": "Abkühlen lassen und über Nacht kalt stellen.",
+          "text": "Im kalten Wasserbad rasch abkühlen, dann zugedeckt über Nacht kalt stellen.",
           "timer": 480,
           "frei": true,
           "waehrend": null,
-          "fertig": "die Sauce geliert ist und obenauf festes Fett liegt"
+          "fertig": "die Sauce geliert ist und obenauf festes Fett liegt",
+          "hinweis": "Den Herd ausschalten. Binnen 2 Stunden in den Kühlschrank."
         },
         {
           "id": "s15",
-          "text": "Das feste Fett abheben.",
+          "text": "Das feste Fett abheben und die Sauce auf **Stufe 2** erwärmen, bis sie wieder flüssig ist.",
           "timer": null,
           "waehrend": null
         },
@@ -251,7 +257,7 @@
           "timer": 240,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Ergibt ca. {10} Würfel."
+          "hinweis": "Vorher den Herd ausschalten. Ergibt ca. {10} Würfel."
         },
         {
           "id": "s17",
@@ -309,28 +315,30 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Pro Portion **1 Würfel** (60 ml) sanft erhitzen.",
+          "text": "Pro Portion **1 Würfel** (60 ml) in einem kleinen Topf auf **Stufe 3** sanft erhitzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht sprudelnd kochen"
         },
         {
           "id": "s02",
-          "text": "Pro Portion **10 ml** Madeira oder Portwein separat auf die Hälfte einkochen.",
+          "text": "Pro Portion **10 ml** Madeira oder Portwein in einem zweiten Topf auf **Stufe 5** auf die Hälfte einkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Das geht sehr schnell, dabeibleiben."
         },
         {
           "id": "s03",
-          "text": "Zur Sauce geben und mit wenigen Tropfen Sherryessig abschmecken.",
+          "text": "Die Reduktion zur Sauce geben und mit wenigen Tropfen Sherryessig abschmecken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "Pro Portion **5 g** kalte Butter einrühren, erst jetzt salzen.",
+          "text": "Pro Portion **5 g** kalte Butter einrühren und erst jetzt mit Salz abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         }
       ]
     }
