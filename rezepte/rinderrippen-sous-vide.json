@@ -17,9 +17,9 @@
   "quelle": "https://twokooksinthekitchen.com/sous-vide-beef-ribs-mouthwatering/",
   "notizen": [
     "Statt Ahornsirup geht brauner Zucker. Wer es weniger süß mag, nimmt weniger.",
-    "Backofengrill: Blech mit Alufolie, beidseitig glasieren, Fleischseite oben ca. 15 cm unter den Grill, 2–3 Minuten bräunen.",
-    "Beim Backofengrill muss die Knochenseite nicht gegrillt werden; danach die restliche Glasur darauf verteilen.",
-    "Backofen: beidseitig glasieren, auf Alufolienblech bei 260 °C Ober-/Unterhitze 6–10 Minuten backen, bis gebräunt."
+    "Passt nicht alles in den Mixtopf: weniger Rippen garen oder einen Sous-vide-Stab im großen Topf nehmen.",
+    "Ohne Gasgrill: beidseitig glasiert auf Alufolie bei 260 °C Ober-/Unterhitze 6–10 Minuten bräunen.",
+    "Oder unter dem Backofengrill: Fleischseite oben, 15 cm Abstand, 2–3 Minuten, dann die restliche Glasur darauf."
   ],
   "geraete": [
     "Thermomix",
@@ -69,36 +69,40 @@
         {
           "id": "s01",
           "text": "Das Wasserbad im Thermomix auf **68 °C** erhitzen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 10,
+          "waehrend": null,
+          "frei": true,
+          "hinweis": "Nur so viel Wasser, dass der Topf mit den Beuteln nicht überläuft.",
+          "fertig": "das Wasser 68 °C hat"
         },
         {
           "id": "s02",
-          "text": "Bei Rippen am Stück die weiße Silberhaut auf der Knochenseite abziehen.",
+          "text": "Bei Rinderrippen am Stück die weiße Silberhaut auf der Knochenseite abziehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "rippen/s01"
         },
         {
           "id": "s03",
           "text": "Die Rippen rundum mit dem Steakgewürz bestreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "rippen/s01"
         },
         {
           "id": "s04",
           "text": "Ein ganzes Stück in **{2–3}** Abschnitte schneiden, damit es in die Beutel passt.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "rippen/s01"
         },
         {
           "id": "s05",
           "text": "Die Rippen mit dem Vakuumierer vakuumieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "rippen/s01",
+          "hinweis": "Spitze Knochenenden mit Backpapier abdecken, sonst reißt der Beutel."
         },
         {
           "id": "s06",
-          "text": "Bei **68 °C** die Beutel vollständig untertauchen.",
+          "text": "Die Beutel ins **68 °C** warme Wasserbad legen und vollständig untertauchen.",
           "timer": null,
           "waehrend": null
         },
@@ -108,7 +112,7 @@
           "timer": 1080,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Höchstens 36 Stunden. Zwischendurch den Wasserstand prüfen.",
+          "hinweis": "Höchstens 36 Stunden. Wasserstand prüfen, den Thermomix bei Bedarf neu starten.",
           "fertig": "sich das Fleisch durch den Beutel weich eindrücken lässt"
         }
       ]
@@ -126,11 +130,14 @@
         "hinweis": null
       },
       "arbeit": 15,
-      "braucht": ["rippen"],
+      "braucht": [
+        "rippen"
+      ],
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
-        "feines Sieb"
+        "feines Sieb",
+        "Thermomix"
       ],
       "zutaten": [
         {
@@ -174,11 +181,11 @@
           "text": "**120 ml** Fleischsaft durch ein feines Sieb in einen kleinen Topf gießen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Die Rippen abgedeckt beiseitestellen."
+          "hinweis": "Rippen im offenen Beutel, Öffnung oben, zurück ins Bad. Thermomix bleibt auf 68 °C."
         },
         {
           "id": "s03",
-          "text": "**30 Minuten** in Kühlschrank oder Gefrierfach stellen.",
+          "text": "Den Fleischsaft **30 Minuten** in Kühlschrank oder Gefrierfach stellen.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
@@ -186,13 +193,13 @@
         },
         {
           "id": "s04",
-          "text": "Das Fett mit einem Löffel abnehmen und wegwerfen.",
+          "text": "Das feste Fett mit einem Löffel vom Fleischsaft abnehmen und wegwerfen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s05",
-          "text": "Senf, Ahornsirup, Balsamico (falls verwendet) und Stärke gut einrühren.",
+          "text": "Senf, Ahornsirup, Balsamico (falls verwendet) und Stärke in den Fleischsaft rühren.",
           "timer": null,
           "waehrend": null
         },
@@ -200,18 +207,20 @@
           "id": "s06",
           "text": "Unter Rühren auf **Stufe 7** aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Glasur sprudelnd kocht"
         },
         {
           "id": "s07",
-          "text": "**5 Minuten** auf **Stufe 5** köcheln, bis die Glasur einen Löffelrücken überzieht.",
+          "text": "**5 Minuten** auf **Stufe 5** unter Rühren köcheln lassen.",
           "timer": 5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Glasur einen Löffelrücken überzieht"
         },
         {
           "id": "s08",
-          "text": "Die Glasur abschmecken.",
+          "text": "Den Herd ausschalten und die Glasur abschmecken.",
           "timer": null,
           "waehrend": null
         }
@@ -230,12 +239,16 @@
         "hinweis": null
       },
       "arbeit": 15,
-      "braucht": ["rippen", "glasur"],
+      "braucht": [
+        "rippen",
+        "glasur"
+      ],
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
         "Gasgrill",
-        "Grillpinsel"
+        "Grillpinsel",
+        "Thermomix"
       ],
       "zutaten": [
         {
@@ -249,7 +262,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Den Rost reinigen und ölen, den Gasgrill **10–15 Minuten** auf hohe Hitze vorheizen.",
+          "text": "Den Gasgrill **10–15 Minuten** auf hohe Hitze vorheizen.",
           "timer": 10,
           "frei": true,
           "waehrend": null,
@@ -257,21 +270,29 @@
         },
         {
           "id": "s02",
-          "text": "Die Rippen beidseitig mit Glasur bestreichen und leicht ölen.",
+          "text": "Die Rippen aus den Beuteln nehmen, beidseitig mit Glasur bestreichen und leicht mit Öl beträufeln.",
           "timer": null,
           "waehrend": "grillen/s01",
-          "hinweis": "damit sie nicht kleben"
+          "hinweis": "Thermomix ausschalten. Etwas Glasur zum Wenden aufheben."
+        },
+        {
+          "id": "s05",
+          "text": "Den heißen Rost reinigen und mit Öl einreiben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Mit der Grillzange und etwas geöltem Küchenpapier."
         },
         {
           "id": "s03",
-          "text": "Die Rippen **2–3 Minuten** je Seite grillen, bis sie leicht verkohlen; beim Wenden weitere Glasur auftragen.",
+          "text": "Die Rippen **2–3 Minuten** je Seite grillen, beim Wenden weitere Glasur auftragen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Rippen leicht verkohlt sind"
         },
         {
           "id": "s04",
-          "text": "In Portionsstücke schneiden und servieren.",
+          "text": "Den Grill ausschalten, die Rippen in Portionsstücke schneiden und servieren.",
           "timer": null,
           "waehrend": null
         }
