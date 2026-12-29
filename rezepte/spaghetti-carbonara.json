@@ -68,14 +68,14 @@
           "skalierung": "ganz"
         },
         {
-          "menge": 2,
+          "menge": 1,
           "einheit": null,
           "name": "Ei",
           "vorrat": true,
           "skalierung": "ganz"
         },
         {
-          "menge": 140,
+          "menge": 70,
           "einheit": "g",
           "name": "Pecorino, mittelalt",
           "vorbereitung": "am Stück"
@@ -88,7 +88,7 @@
           "vorbereitung": "schwarz, frisch gemahlen"
         },
         {
-          "menge": 100,
+          "menge": 50,
           "einheit": "ml",
           "name": "Nudelwasser",
           "vorrat": true,
@@ -119,13 +119,13 @@
         },
         {
           "id": "s09",
-          "text": "**140 g** Pecorino fein reiben.",
+          "text": "**70 g** Pecorino fein reiben.",
           "timer": null,
           "waehrend": "carbonara/s01"
         },
         {
           "id": "s04",
-          "text": "Eigelb, Eier, Pecorino und etwas Pfeffer in einer Schüssel verrühren.",
+          "text": "Eigelb, Ei, Pecorino und etwas Pfeffer in einer Schüssel verrühren.",
           "timer": null,
           "waehrend": "carbonara/s01",
           "hinweis": "Rohes Ei: nicht für Schwangere, Kinder, Ältere, Kranke. Pfeffer sparsam."
@@ -162,7 +162,7 @@
         },
         {
           "id": "s06",
-          "text": "Pfanne kurz abkühlen lassen. Ei-Pecorino-Mischung und **100 ml** Nudelwasser zugeben und zügig rühren.",
+          "text": "Pfanne kurz abkühlen lassen. Ei-Pecorino-Mischung und **50 ml** Nudelwasser zugeben und zügig rühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Nicht mehr erhitzen, sonst stockt das Ei. Zu fest: schluckweise mehr Nudelwasser.",
