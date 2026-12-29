@@ -18,18 +18,11 @@
   "bild": "bilder/kartoffelkloesse-aus-gekochten-kartoffeln-sterne.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt 2 Klöße je Portion",
-    "Gelingsicherer als halb und halb. Kalte Masse: 20 % Stärke und 1 Eigelb auf ca. 430 g.",
-    "Weniger Stärke: zarter, aber empfindlicher. Mehr Stärke: gummiartig.",
-    "Nur mehligkochende (Agria, Adretta, Bintje), am besten gelagerte. Neue sind zu nass, zu wenig Stärke.",
-    "Warme Masse klebt und braucht mehr Stärke. Fertigen Teig sofort formen und garen, sonst wird er weich.",
-    "Sprudelndes Wasser reißt die Oberfläche auf. Topf so breit, dass alle Klöße nebeneinander schwimmen.",
-    "Salzwasser 1 %. Die Klöße nehmen dabei kaum Salz auf, deshalb ist der Teig mit ca. 1 % gewürzt.",
-    "Gegarte Klöße kalt abschrecken, kühlen, am Folgetag 10 Minuten in siedendem Salzwasser erwärmen.",
-    "Reste in 1 cm dicke Scheiben schneiden und in Butter auf Stufe 6 goldbraun braten.",
-    "Einfrieren: roh geformt auf bemehltem Brett anfrieren. Gefroren 25–28 Minuten ziehen lassen.",
-    "Je 2 Klöße neben das Fleisch, Brösel erst am Teller, Sauce an den Kloß, nicht darüber.",
-    "Passt zu Rinderroulade, Sauerbraten, Gans, Ente, Schweinebraten mit Apfelrotkohl und viel Jus.",
+    "Ergibt 2 Klöße je Portion. Nur mehligkochende, gelagerte Kartoffeln; neue sind zu nass.",
+    "Teig sofort formen und garen, sonst wird er weich. Der Topf muss so breit sein, dass alle Klöße schwimmen.",
+    "Vorkochen: gegart kalt abschrecken, kühlen, am Folgetag 10 Minuten in siedendem Salzwasser erwärmen.",
+    "Einfrieren: roh geformt anfrieren, gefroren 25–28 Minuten ziehen lassen. Reste in Scheiben in Butter braten.",
+    "Passt zu Rinderroulade, Sauerbraten, Gans, Ente oder Schweinebraten mit Rotkohl und viel Jus.",
     "Bild: https://commons.wikimedia.org/wiki/File:Rindergulasch_Rotkohl_Kloesse_011.JPG (CC BY 3.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -107,7 +100,8 @@
           "text": "Abgießen und **2 Minuten** ausdampfen lassen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         },
         {
           "id": "s05",
@@ -117,11 +111,11 @@
         },
         {
           "id": "s06",
-          "text": "Ausbreiten, mindestens **1 Stunde** offen kalt und trocken werden.",
+          "text": "Ausbreiten, kurz ausdampfen lassen und offen mindestens **1 Stunde** kalt stellen.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Besser über Nacht im Kühlschrank",
+          "hinweis": "Besser über Nacht im Kühlschrank.",
           "fertig": "die Masse ganz kalt und außen trocken ist"
         }
       ]
@@ -158,6 +152,12 @@
       ],
       "schritte": [
         {
+          "id": "s04",
+          "text": "Weißbrot ohne Rinde in **1 cm** große Würfel schneiden.",
+          "timer": null,
+          "waehrend": "masse/s06"
+        },
+        {
           "id": "s01",
           "text": "**10 g** Butter auf **Stufe 5** aufschäumen lassen.",
           "timer": null,
@@ -165,7 +165,7 @@
         },
         {
           "id": "s02",
-          "text": "Weißbrot ohne Rinde in Würfeln **4–5 Minuten** wendend rösten.",
+          "text": "Die Brotwürfel **4–5 Minuten** wendend rösten.",
           "timer": 4,
           "frei": false,
           "waehrend": "masse/s06",
@@ -177,7 +177,8 @@
           "timer": 5,
           "frei": true,
           "waehrend": "masse/s06",
-          "fertig": "die Würfel nicht mehr warm sind"
+          "fertig": "die Würfel nicht mehr warm sind",
+          "hinweis": "Die Pfannenplatte ausschalten."
         }
       ]
     },
@@ -282,7 +283,7 @@
         },
         {
           "id": "s02",
-          "text": "Mit ca. **85 g** Stärke, Eigelb, **5 g** Salz und Muskat mischen.",
+          "text": "Die Masse mit ca. **85 g** Stärke, Eigelb, **5 g** Salz und Muskat mischen.",
           "timer": null,
           "waehrend": null
         },
@@ -316,20 +317,14 @@
         },
         {
           "id": "s09",
-          "text": "Mit bestärkten Händen flach drücken, je **8–10** Brotwürfel in die Mitte geben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s10",
-          "text": "Teig darüber schließen und glatt und rund rollen.",
+          "text": "Jedes Stück mit bestärkten Händen flach drücken, **8–10** Brotwürfel hineinlegen, Teig schließen und glatt rund rollen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Ohne Risse"
+          "hinweis": "Ohne Risse."
         },
         {
           "id": "s11",
-          "text": "Mit der Schaumkelle ins siedende Wasser geben, vom Boden lösen, offen **18–20 Minuten** auf **Stufe 4** ziehen.",
+          "text": "Klöße ins siedende Wasser geben, vom Boden lösen, offen **18–20 Minuten** auf **Stufe 4** ziehen lassen.",
           "timer": 18,
           "frei": true,
           "waehrend": null,
@@ -348,19 +343,15 @@
           "timer": 2,
           "frei": false,
           "waehrend": "kloesse/s11",
-          "fertig": "sie goldbraun sind und die Butter nussig riecht"
+          "fertig": "sie goldbraun sind und die Butter nussig riecht",
+          "hinweis": "Sofort in eine Schale füllen, die Platte ausschalten."
         },
         {
           "id": "s14",
-          "text": "Klöße herausheben und kurz auf einem Tuch abtropfen lassen.",
+          "text": "Klöße herausheben, kurz auf einem Tuch abtropfen, mit den Butterbröseln überziehen und sofort servieren.",
           "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s15",
-          "text": "Mit den Butterbröseln überziehen und sofort servieren.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         }
       ]
     }
