@@ -4,7 +4,9 @@
   "kurztitel": "Tzatziki (leicht)",
   "untertitel": "Mit Magerquark, fettarmem Joghurt und Gurkenraspeln",
   "kategorie": "Soßen",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 15,
@@ -13,10 +15,13 @@
   },
   "bild": "bilder/tzatziki-leicht.jpg",
   "quelle": "https://www.kochwiki.org/wiki/Tsatsiki_Light?utm_source=perplexity",
-  "notizen": [],
+  "notizen": [
+    "Abgedeckt 2 Tage im Kühlschrank haltbar, nicht einfrieren."
+  ],
   "geraete": [
     "Reibe",
-    "Küchenpapier"
+    "Küchenpapier",
+    "Schüssel"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -39,7 +44,8 @@
       "arbeit": 15,
       "geraete": [
         "Reibe",
-        "Küchenpapier"
+        "Küchenpapier",
+        "Schüssel"
       ],
       "zutaten": [
         {
@@ -86,13 +92,13 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Gurke unter lauwarmem Wasser gut waschen und trocken tupfen.",
+          "text": "**75 g** Salatgurke unter lauwarmem Wasser waschen und trocken tupfen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Mit Schale auf dreilagig gefaltetes Küchenpapier raspeln.",
+          "text": "Salatgurke mit Schale auf dreilagig gefaltetes Küchenpapier fein raspeln.",
           "timer": null,
           "waehrend": null
         },
@@ -106,7 +112,7 @@
         },
         {
           "id": "s04",
-          "text": "Joghurt und Quark in einer Schüssel cremig rühren.",
+          "text": "**100 g** Joghurt und **100 g** Magerquark in einer Schüssel cremig rühren.",
           "timer": null,
           "waehrend": "tzatziki/s03"
         },
@@ -124,13 +130,14 @@
         },
         {
           "id": "s07",
-          "text": "Die möglichst trockenen Gurkenraspel gut unterrühren.",
+          "text": "Gurkenraspel im Küchenpapier kräftig ausdrücken und unterrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "So wird das Tzatziki nicht wässrig."
         },
         {
           "id": "s08",
-          "text": "Noch einmal mit Zitronensaft, Salz und Pfeffer abschmecken.",
+          "text": "Noch einmal mit Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null
         },
@@ -139,7 +146,8 @@
           "text": "Abgedeckt mindestens **30 Minuten** im Kühlschrank ziehen lassen.",
           "timer": 30,
           "frei": true,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Vor dem Servieren umrühren und abschmecken."
         }
       ]
     }
