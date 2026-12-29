@@ -10,7 +10,7 @@
   "portionen": 2,
   "portionenBis": 6,
   "zeiten": {
-    "arbeit": 110,
+    "arbeit": 115,
     "gesamt": 165,
     "amTag": 45
   },
@@ -18,7 +18,7 @@
   "quelle": "Claude",
   "notizen": [
     "Vorsalzen über Nacht macht saftiger. Wer mag, legt die Keulen zusätzlich 12–24 Stunden in den Wein und kocht ihn danach ein.",
-    "Dunklere Sauce: 100 ml des Fonds durch dunklen Kalbsfond ersetzen. Nur ungesalzen, idealerweise selbstgemachter Hühnerfond.",
+    "Hühnerfond ungesalzen, am besten selbst gemacht. Dunklere Sauce: 100 ml davon durch dunklen Kalbsfond ersetzen.",
     "Perlzwiebeln ersetzen: 120 g kleine Schalotten, längs halbiert, oder TK-Perlzwiebeln ohne Blanchieren.",
     "Die Haut wird beim Schmoren weich, das gehört so. Die Garnitur getrennt braten, mitgeschmort wird sie grau und weich.",
     "Dazu Kartoffelpüree, Spätzle, frisches Baguette oder breite Nudeln aus dem Eiteig.",
@@ -30,7 +30,10 @@
     "Fetttrennkanne",
     "feines Sieb",
     "Sauteuse",
-    "Edelstahlpfanne"
+    "Edelstahlpfanne",
+    "breiter Topf",
+    "kleiner Topf",
+    "Kerntemperaturthermometer"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -56,7 +59,9 @@
         "Schnellkochtopf (6 l)",
         "Fetttrennkanne",
         "feines Sieb",
-        "Sauteuse"
+        "Sauteuse",
+        "breiter Topf",
+        "Kerntemperaturthermometer"
       ],
       "zutaten": [
         {
@@ -168,66 +173,78 @@
           "name": "Pfeffer",
           "vorbereitung": "schwarz, frisch gemahlen",
           "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "vorrat": true
         }
       ],
       "schritte": [
         {
+          "id": "s33",
+          "text": "Hähnchenkeulen im Gelenk in Ober- und Unterschenkel teilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s01",
-          "text": "Hähnchenteile trocken tupfen und rundum mit **6 g** Salz würzen.",
+          "text": "Keulen trocken tupfen und rundum mit **6 g** Salz würzen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "1 Prozent des Fleischgewichts"
         },
         {
           "id": "s02",
-          "text": "Mindestens **30 Minuten** bei Raumtemperatur liegen lassen.",
+          "text": "**30–60 Minuten** bei Raumtemperatur liegen lassen.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Besser über Nacht offen im Kühlschrank"
+          "hinweis": "Länger nur im Kühlschrank: am besten über Nacht offen, ganz unten."
         },
         {
           "id": "s03",
           "text": "**375 ml** Rotwein in einem breiten Topf auf **Stufe 8** aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schmorhuhn/s02"
         },
         {
           "id": "s04",
           "text": "In **10–12 Minuten** auf **{200} ml** einkochen und abmessen.",
           "timer": 10,
           "frei": false,
-          "waehrend": null,
+          "waehrend": "schmorhuhn/s02",
           "hinweis": "Alkohol muss vorher heraus"
         },
         {
           "id": "s05",
-          "text": "Gemüse und Speck schneiden.",
+          "text": "**80 g** Zwiebeln und **60 g** Karotten grob würfeln, **80 g** Räucherspeck in 5-mm-Stifte schneiden, Knoblauch andrücken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schmorhuhn/s02"
         },
         {
           "id": "s06",
-          "text": "Speck in **6–8 Minuten** im kalten Bräter auf **Stufe 5** goldbraun auslassen.",
+          "text": "Räucherspeck in **6–8 Minuten** im kalten Bräter auf **Stufe 5** goldbraun auslassen.",
           "timer": 6,
           "frei": false,
-          "waehrend": null
+          "waehrend": "schmorhuhn/s02"
         },
         {
           "id": "s07",
           "text": "Speck mit der Schaumkelle auf Küchenpapier heben, Fett im Bräter lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "schmorhuhn/s02"
         },
         {
           "id": "s08",
-          "text": "Hähnchenteile nochmals trocken tupfen.",
+          "text": "Keulen nochmals trocken tupfen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s09",
-          "text": "Hautseite unten **5–6 Minuten** auf **Stufe 7** tief goldbraun braten.",
+          "text": "Keulen mit der Hautseite nach unten **5–6 Minuten** auf **Stufe 7** tief goldbraun braten.",
           "timer": 5,
           "frei": false,
           "waehrend": null,
@@ -264,19 +281,13 @@
         },
         {
           "id": "s14",
-          "text": "Mit **30 ml** Cognac ablöschen und fast vollständig einkochen.",
+          "text": "Mit **30 ml** Cognac ablöschen und auf **Stufe 7** fast vollständig einkochen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s15",
-          "text": "Reduzierten Wein und **250 ml** Hühnerfond angießen und aufkochen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s16",
-          "text": "Bratensatz mit dem Holzspatel vollständig lösen.",
+          "text": "Reduktion und **250 ml** Hühnerfond angießen, auf **Stufe 7** aufkochen und den Bratensatz mit dem Holzspatel lösen.",
           "timer": null,
           "waehrend": null
         },
@@ -288,9 +299,10 @@
         },
         {
           "id": "s18",
-          "text": "Hähnchen mit der Haut nach oben einlegen, Kräuter zugeben.",
+          "text": "Keulen mit der Haut nach oben einlegen, Thymian, Lorbeer und Petersilie zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Von der Petersilie nur die Stiele. Blätter für die Garnitur aufheben."
         },
         {
           "id": "s19",
@@ -305,7 +317,7 @@
           "frei": true,
           "dabei": "Ring 2 im Blick behalten",
           "waehrend": null,
-          "hinweis": "Einzelne Keulen über {=350} g: 14 Minuten"
+          "hinweis": "Ganze Keulen (vor dem Teilen) über {=350} g: 14 Minuten"
         },
         {
           "id": "s21",
@@ -318,13 +330,14 @@
         },
         {
           "id": "s22",
-          "text": "Hähnchenteile vorsichtig herausheben und abgedeckt ruhen lassen.",
+          "text": "Keulen vorsichtig herausheben und abgedeckt ruhen lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Am Knochen mindestens 80 °C, sonst 3 Min. auf Ring 2 nachgaren."
         },
         {
           "id": "s23",
-          "text": "Fond durch ein feines Sieb in die Fetttrennkanne gießen.",
+          "text": "Schmorflüssigkeit durch ein feines Sieb in die Fetttrennkanne gießen.",
           "timer": null,
           "waehrend": null
         },
@@ -346,12 +359,12 @@
           "id": "s26",
           "text": "**8 g** weiche Butter und **6 g** Mehl mit der Gabel glatt verkneten.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "schmorhuhn/s25",
           "hinweis": "Das ist die Beurre manié"
         },
         {
           "id": "s27",
-          "text": "Sauce in **8–10 Minuten** auf ca. **{250} ml** auf **Stufe 8** einkochen.",
+          "text": "Sauce auf **Stufe 8** in **8–10 Minuten** auf ca. **{250} ml** einkochen.",
           "timer": 8,
           "frei": false,
           "waehrend": null
@@ -364,7 +377,7 @@
         },
         {
           "id": "s29",
-          "text": "**3 Minuten** leise köcheln.",
+          "text": "**3 Minuten** auf **Stufe 4** leise köcheln.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
@@ -375,7 +388,14 @@
           "text": "Mit **1 TL** Essig, Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Zu sauer? {1} Prise Zucker"
+          "hinweis": "Zu sauer? **1 Prise** Zucker"
+        },
+        {
+          "id": "s34",
+          "text": "Keulen in die Sauce legen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Für morgen: abkühlen, binnen 2 Std. kalt stellen. Speck abgedeckt extra."
         }
       ]
     },
@@ -428,16 +448,17 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Perlzwiebeln **1 Minute** in kochendes Wasser geben.",
+          "text": "Perlzwiebeln **1 Minute** blanchieren.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": "schmorhuhn/s20",
+          "hinweis": "Vorher Wasser auf Stufe 9 sprudelnd aufkochen."
         },
         {
           "id": "s02",
           "text": "Kalt abschrecken und die Schale abziehen.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "schmorhuhn/s20",
           "hinweis": "Wurzelansatz nur knapp abschneiden"
         },
         {
@@ -462,6 +483,9 @@
           "waehrend": "schmorhuhn/s20",
           "fertig": "die Zwiebeln goldbraun glasiert sind"
         }
+      ],
+      "geraete": [
+        "kleiner Topf"
       ]
     },
     {
@@ -510,7 +534,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 10,
+      "arbeit": 15,
       "braucht": [
         "schmorhuhn",
         "perlzwiebeln",
@@ -545,19 +569,33 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Hähnchen, Speck und Perlzwiebeln in die Sauce legen.",
+          "text": "Perlzwiebeln zu den Keulen in die Sauce legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Jetzt die Beilage nach Wahl aufsetzen, siehe Notizen."
         },
         {
           "id": "s02",
-          "text": "Zugedeckt **5 Minuten** auf **Stufe 3** erwärmen, dabei mehrmals übergießen.",
-          "timer": 5,
+          "text": "Zugedeckt **20 Minuten** auf **Stufe 3** erwärmen, dabei mehrmals übergießen.",
+          "timer": 20,
           "frei": true,
           "dabei": "mehrmals übergießen",
           "waehrend": null,
-          "hinweis": "Vom Vortag kalt: noch ca. 5 Minuten länger.",
+          "hinweis": "Frisch gekocht reichen 5–10 Minuten.",
           "fertig": "das Fleisch am Knochen heiß ist (mind. 70 °C)"
+        },
+        {
+          "id": "s11",
+          "text": "Tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen.",
+          "timer": null,
+          "waehrend": "anrichten/s02",
+          "geraet": { "name": "ofen", "grad": 60, "art": "Ober-/Unterhitze" }
+        },
+        {
+          "id": "s12",
+          "text": "**1 EL** Petersilie fein schneiden.",
+          "timer": null,
+          "waehrend": "anrichten/s02"
         },
         {
           "id": "s05",
@@ -582,22 +620,27 @@
         },
         {
           "id": "s08",
-          "text": "**10 g** Butter durchschwenken und erst jetzt salzen.",
+          "text": "**10 g** Butter und den Speck kurz durchschwenken, erst jetzt salzen.",
           "timer": null,
           "waehrend": "anrichten/s02"
         },
         {
           "id": "s03",
-          "text": "Je Ober- und Unterschenkel aufs Püree in vorgewärmte tiefe Teller.",
+          "text": "Je einen Ober- und Unterschenkel mit der Beilage in die warmen Teller legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ofen ausschalten."
         },
         {
           "id": "s04",
-          "text": "Mit Sauce überziehen, Garnitur und Champignons darum, Petersilie zuletzt.",
+          "text": "Sauce darübergeben, Speck, Perlzwiebeln und Champignons verteilen, mit Petersilie bestreuen.",
           "timer": null,
           "waehrend": null
         }
+      ],
+      "geraete": [
+        "Edelstahlpfanne",
+        "Sauteuse"
       ]
     }
   ]
