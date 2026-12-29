@@ -134,11 +134,11 @@ export function tagKnopf(iso, an, aktion, inhalt = '', dazu = '') {
 const warnFlaeche = ({ text, grund }) => `<div class="planwarnung">${warnung}<div><b>${esc(text)}</b>${grund ? `<span>${esc(grund)}</span>` : ''}</div></div>`;
 
 /** Zwei Warnungen, darunter „und 2 weitere Warnungen"; ein Tipp darauf (`aktion`) klappt sie darunter auf. */
-export function warnFlaechen(warnungen, { offen, aktion }) {
+export function warnFlaechen(warnungen, { offen, aktion, key }) {
   const mehr = warnungen.length - 2;
   const flaechen = warnungen.map(warnFlaeche);
   if (mehr <= 0) return flaechen.join('');
-  return `${flaechen.slice(0, 2).join('')}<button type="button" class="mehrwarnungen" data-aktion="${aktion}" aria-expanded="${offen}">`
+  return `${flaechen.slice(0, 2).join('')}<button type="button" class="mehrwarnungen" data-aktion="${aktion}"${key ? ` data-key="${key}"` : ''} aria-expanded="${offen}">`
     + `<span>und ${mehr} weitere ${mehr > 1 ? 'Warnungen' : 'Warnung'}</span>${pfeil}</button>${offen ? flaechen.slice(2).join('') : ''}`;
 }
 

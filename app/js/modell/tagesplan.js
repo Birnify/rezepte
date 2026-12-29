@@ -55,15 +55,27 @@ export const nachGericht = (liste) => [...new Set(liste.map((p) => p.e))].sort(n
   return { e, r: eigene[0].r, posten: [...eigene.filter((p) => !p.fertig), ...eigene.filter((p) => p.fertig)] };
 });
 
-/** Der Plan gegliedert: Gerichte mit Termin je Tag (mit erster Uhrzeit) und die ohne Termin. */
+/**
+ * Die Planseite als Liste von Tagen: [{ tag, essen, vorab }], je Gericht { e, r, posten } mit den Teilen dieses Tages. Heute steht immer da
+ * und nimmt Überfälliges auf, auch Gerichte, deren Termin vorbei ist. `dazu`: ein angetippter Tag, der sonst fehlte.
+ */
+export function tagesListe(alle, datiert, dazu = null) {
+  const h = heute();
+  const tage = new Set([h, dazu, ...alle.map((p) => p.tag), ...datiert.map((e) => e.datum)].filter((t) => t >= h));
+  return [...tage].sort().map((tag) => {
+    const gruppen = nachGericht(postenAmTag(alle, tag));
+    const isst = (e) => e.datum === tag || (tag === h && e.datum < h);
+    // Ist alles vorgekocht oder gekauft, hat der Esstag keine Teile; gegessen wird trotzdem.
+    const ohneTeile = datiert.filter((e) => isst(e) && !gruppen.some((x) => x.e === e)).map((e) => ({ e, r: rezept(e.rezept), posten: [] }));
+    return { tag, essen: [...gruppen.filter((x) => isst(x.e)), ...ohneTeile].sort((a, b) => nachDatum(a.e, b.e)), vorab: gruppen.filter((x) => !isst(x.e)) };
+  });
+}
+
+/** Der Plan gegliedert: Gerichte mit Termin, das nächste Essen zuerst, und die ohne Termin. */
 export function planGliederung() {
   const liste = planListe();
   const datiert = liste.filter((e) => e.datum).sort(nachDatum);
-  const tage = [...new Set(datiert.map((e) => e.datum))].map((datum) => {
-    const gerichte = datiert.filter((e) => e.datum === datum);
-    return { datum, zeit: gerichte[0].zeit, gerichte };
-  });
-  return { liste, datiert, tage, offen: liste.filter((e) => !e.datum) };
+  return { liste, datiert, offen: liste.filter((e) => !e.datum) };
 }
 
 /** Wie viele geplante Teile eines Gerichts erledigt sind. */

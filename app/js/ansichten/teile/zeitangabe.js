@@ -34,4 +34,4 @@ const wann = (um) => weckzeit(um).replace(/^heute /, '');
 export const fertigText = ({ gegen, um, spaetestens }) => (spaetestens ? `fertig frühestens ${wann(um)}, spätestens ${wann(spaetestens)}` : `fertig ${gegen}`);
 
 /** Die Fläche „Anfangen um 16:20 / Vorschlag, mit 15 Min. Puffer." auf der Tageskarte; `name`: wovon die Rede ist, wenn an dem Tag mehrmals gegessen wird. */
-export const anfangFlaeche = ({ text, unter }, name = '') => `<div class="anfangflaeche"><b>${esc(text)}</b><small>${esc(name ? `${name}: ${unter[0].toLowerCase()}${unter.slice(1)}` : unter)}</small></div>`;
+export const anfangFlaeche = ({ text, unter }, name = '') => `<div class="anfangflaeche"><b>${esc(text)}</b><small>${esc(name ? `${name}: ${unter}` : unter)}</small></div>`;

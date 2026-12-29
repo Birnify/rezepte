@@ -1,12 +1,12 @@
 // Plan-Seite: Wochenleiste, gewählter Tag, Gerichte nach Termin.
 import { neuZeichnen } from '../kern/buehne.js';
 import { adresse } from '../adressen.js';
-import { esc, tagKurz, tagDatum, heute, tageAbHeute, gerichte, kurz, portionenText } from '../helfer.js';
+import { esc, dauer, grossAnfang, tagKurz, tagDatum, heute, tageAbHeute, gerichte, kurz, portionenText } from '../helfer.js';
 import { rezept, baustein, portionen } from '../modell/rezepte.js';
 import { hakeTeilAb } from './teile/teilstand.js';
 import { planTeil } from './teile/planteil.js';
-import { arbeitText, fertigText, anfangFlaeche } from './teile/zeitangabe.js';
-import { posten, postenAmTag, nachGericht, tagOderHeute, tagArt, tagArtText, planGliederung, fortschritt, istUeberfaellig } from '../modell/tagesplan.js';
+import { umbruch, fertigText, anfangFlaeche } from './teile/zeitangabe.js';
+import { posten, tagesListe, zuTun, arbeitDer, tagOderHeute, tagArt, tagArtText, planGliederung, fortschritt, istUeberfaellig } from '../modell/tagesplan.js';
 import { tagesRechnung, esstage, servierZeit } from '../modell/tagesrechnung.js';
 import { foto, punkt, pfeil, tagKnopf, tagZeichen, warnFlaechen, LEERER_PLAN } from '../ui/bausteine.js';
 import { breit } from '../ui/lage.js';
@@ -15,7 +15,7 @@ import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/roll
 import { wischbar } from '../ui/wischen.js';
 import { ziehbar } from '../ui/ziehen.js';
 import { mitRueckgaengig } from '../ui/hinweis.js';
-import { planEintrag } from '../modell/plan.js';
+import { planEintrag, geplant } from '../modell/plan.js';
 import { ziehTage, zieheAufTag, ziehTeilTage, zieheTeilAufTag } from '../modell/verteilen.js';
 import { bitteUmDauerspeicher } from '../dienste/dauerspeicher.js';
 import { ladeGeplanteFotos } from '../dienste/fotos.js';
@@ -26,9 +26,11 @@ import { sicherungsZeile, uebernehmenZeile, sicherungsBlatt, sicherungsAktionen,
 import { haltLinksFrisch, uebergabeAktionen, uebergabeEingaben } from './teile/uebergabe.js';
 
 let gewaehlterTag = null;
-let warnungenOffen = false;
+let springZu = null;
+let warnungenOffen = null; // der Tag, dessen übrige Warnungen offen stehen
+const aufgeklappt = new Map(); // „Tag|Rezept" → offen; ohne Eintrag gilt die Vorgabe
 
-/** Punkt: hier wird gegessen. Ring: hier ist Vorbereitung offen. */
+/** Punkt: hier wird gegessen. Ring: hier ist Vorbereitung offen. Ein Tipp springt zum Tag. */
 function wochenLeiste(alle, datiert) {
   const tage = tageAbHeute(14).map((iso) => {
     const { essen, vorab } = tagArt(iso, alle, datiert);
@@ -39,52 +41,119 @@ function wochenLeiste(alle, datiert) {
   return `<div class="karte"><div class="woche">${tage.join('')}</div></div>`;
 }
 
-/** Zwischenzeile je Gericht; darunter seine Teile. */
-function gerichtTeile({ e, r, posten: liste }, tag) {
-  const wann = e.datum < heute() ? `überfällig, war für ${tagDatum(e.datum)}` : e.datum !== tag ? `für ${tagDatum(e.datum)}` : `Essen ${tag === heute() ? 'heute ' : ''}${servierZeit(e)}`;
-  return `<a class="zeile gross-zeile gerichtkopf" href="${esc(adresse.gericht(r.id))}">${foto(r, 'zeilenbild', 'width="48" height="48"')}
-      <span class="zeile-text"><b>${esc(kurz(r))}</b><small>${wann} · <span class="ganz">${portionenText(portionen(r))}</span></small></span>${pfeil}</a>`
-    + liste.map(({ b, alt, tag: seit, fertig, wartet }) => planTeil(r, b, {
-      fertig, wartet, ueberfaelligSeit: alt ? seit : null, aktion: 'teilAbhaken', key: `${r.id}/${b.id}`
-    })).join('');
-}
+const nochOffen = (liste) => liste.filter(zuTun);
 
-/** Was der Tag verlangt: Arbeit und Dauer, wann die Gänge kommen und wann man anfängt (oder das Ende), was danach noch wartet, und die Warnungen. */
-function tagesKopf(rechnung, essen) {
-  if (!rechnung) return '';
-  const { fertig, danach, warnungen } = rechnung;
-  const zeiten = essen.filter((x) => x.zeiten);
-  const beginn = essen.filter((x) => x.anfang);
-  // Mit dem Vorschlag, wann man anfängt, sagt „Jetzt begonnen fertig gegen …“ nichts mehr, außer es gibt noch anderes zu tun.
-  const ende = fertig && !(beginn.length && !fertig.begonnen) && fertigText(fertig);
-  return `${rechnung.arbeit ? `<p class="tagesarbeit">${arbeitText({ ...rechnung, danach: null }, true)}</p>` : ''}
-      ${ende ? `<p class="neben">${fertig.begonnen ? ende[0].toUpperCase() + ende.slice(1) : `Jetzt begonnen ${ende}`}.</p>` : ''}
-      ${zeiten.map((x) => `<p class="neben">${esc(x.zeiten)}</p>`).join('')}
-      ${beginn.map((x) => anfangFlaeche(x.anfang, essen.length > 1 ? x.name : '')).join('')}
-      ${danach ? `<p class="neben">${esc(danach)}</p>` : ''}
-      <div role="status">${warnFlaechen(warnungen, { offen: warnungenOffen, aktion: 'planWarnungen' })}</div>`;
-}
-
-function tagesKarte(alle, tag, rechnung, essen) {
-  const liste = postenAmTag(alle, tag);
-  const nichts = `<p>${tag === heute() ? 'Heute' : 'An diesem Tag'} ist nichts zu tun.</p>`;
-  return `<div class="karte tageskarte"><div class="tageskopf"><h2>${tag === heute() ? 'Heute' : tagKurz(tag)}</h2>${liste.length ? tagesKopf(rechnung, essen) : nichts}</div>
-    ${nachGericht(liste).map((x) => gerichtTeile(x, tag)).join('')}
-  </div>`;
-}
-
-/** `zeit`: die Uhrzeit aus der Überschrift; isst man dieses Gericht zu einer anderen, steht sie in der Zeile. */
-function gerichtZeile(e, zeit) {
-  const r = rezept(e.rezept);
+/** Was am Esstag steht, wenn an ihm selbst kein Teil zu kochen ist. */
+function ohneArbeit(r) {
   const { fertig, von } = fortschritt(r);
-  const unter = [e.datum ? e.zeit !== zeit && esc(e.zeit) : 'ohne Termin', portionenText(portionen(r))].filter(Boolean);
-  const stand = e.datum ? `<small>${fertig} von ${von}</small>` : '';
-  const angaben = unter.map((x, i) => `<span class="ganz">${x}${i < unter.length - 1 ? ' ·' : ''}</span>`).join(' ');
+  if (!von) return 'alles gekauft';
+  return fertig === von ? 'alles vorbereitet' : 'Vorbereitung noch offen';
+}
+
+/** Was unter dem Namen steht: wofür oder wann, wie lange die offenen Teile dieses Tages dauern, beim Essen die Portionen. */
+function gerichtUnter({ e, r, posten: liste }, tag, isst, zeit) {
+  const offen = nochOffen(liste);
+  const vorbei = e.datum < tag;
+  const stand = offen.length ? dauer(arbeitDer(offen)) : liste.some((p) => p.wartet) ? 'wartet noch' : liste.length ? 'erledigt' : ohneArbeit(r);
+  const wann = vorbei ? `war für ${tagKurz(e.datum)}` : !isst ? `für ${tagKurz(e.datum)}` : servierZeit(e) !== zeit && `um ${servierZeit(e)}`;
+  return umbruch([(offen.some((p) => p.alt) || istUeberfaellig(e)) && '<b class="ueberfaellig">überfällig</b>', wann, stand, isst && portionenText(portionen(r))]);
+}
+
+/** Zugeklappt nennt die Zeile die Teile, die an diesem Tag noch dran sind: „2 von 6 Teilen: Füllung, Selleriepüree“; ist es das ganze Gericht, nur „alle 5 Teile“. */
+function teileNamen({ r, posten: liste }) {
+  const namen = nochOffen(liste).map((p) => p.b.name);
+  const von = geplant(r).length;
+  if (!namen.length || von < 2) return '';
+  return `<small>${namen.length === von ? `alle ${von} Teile` : `${namen.length} von ${von} Teilen: ${esc(namen.join(', '))}`}</small>`;
+}
+
+/** Ein Gericht an einem Tag: zugeklappt eine Zeile, aufgeklappt die Teile dieses Tages. Nur unter „Essen" lässt es sich wischen und ziehen. */
+function gerichtGruppe(x, { tag, isst, zeit, vorgabe }) {
+  const { r, posten: liste } = x;
+  const key = `${tag}|${r.id}`;
+  const offen = aufgeklappt.get(key) ?? vorgabe;
+  const getan = liste.length > 0 && liste.every((p) => p.fertig);
+  const zeile = `<button type="button" class="zeile gross-zeile aufklappen${isst ? ' wisch-zeile' : ''}${getan ? ' erledigt' : ''}" data-aktion="gerichtAuf" data-key="${esc(key)}" aria-expanded="${offen}">
+      ${foto(r, 'zeilenbild', 'width="48" height="48" draggable="false"')}<span class="zeile-text"><b class="mitpunkten">${esc(kurz(r))}</b><small>${gerichtUnter(x, tag, isst, zeit)}</small>${offen ? '' : teileNamen(x)}</span>${pfeil}</button>`;
+  const kopf = isst ? `<div class="wisch" data-wisch="${esc(r.id)}"><span class="wisch-flaeche" aria-hidden="true">Aus dem Plan</span>${zeile}</div>` : zeile;
+  const { fertig, von } = fortschritt(r);
+  const angaben = [!isst && portionenText(portionen(r)), von > 1 && `${fertig} von ${von} Teilen erledigt`];
+  const teile = offen ? `<div class="gruppenteile">${liste.map(({ b, alt, tag: seit, fertig: an, wartet }) => planTeil(r, b, {
+    fertig: an, wartet, ueberfaelligSeit: alt ? seit : null, aktion: 'teilAbhaken', key: `${r.id}/${b.id}`
+  })).join('')}<a class="zeile gross-zeile" href="${esc(adresse.gericht(r.id))}"><span class="zeile-text">Ganzes Gericht${angaben.some(Boolean) ? `<small>${umbruch(angaben)}</small>` : ''}</span>${pfeil}</a></div>` : '';
+  return `<div class="gerichtgruppe">${kopf}${teile}</div>`;
+}
+
+/** `dazu`: HTML zwischen Überschrift und Gerichten, beim Essen der Beginn. */
+const gruppe = (titel, vorab, liste, angaben, dazu = '') => (liste.length
+  ? `<section class="tagesgruppe${vorab ? ' vorab' : ''}"><h3><i class="esstag${vorab ? ' vorab' : ''}"></i>${titel}</h3>${dazu}${liste.map((x) => gerichtGruppe(x, { ...angaben, isst: !vorab })).join('')}</section>` : '');
+
+/** Wann man für das Essen anfängt; es steht beim Essen, weil die Vorbereitungen für später nicht eingerechnet sind. Heute als Fläche, sonst als Zeile. */
+const beginn = (termine, heutig) => termine.filter((x) => x.anfang).map(({ anfang, name }) => {
+  const wovon = termine.length > 1 ? name : '';
+  return heutig ? anfangFlaeche(anfang, wovon) : `<p class="neben gruppenzeile">${wovon ? `${esc(wovon)}: ` : ''}${esc(anfang.text)}</p>`;
+}).join('');
+
+/** Arbeit und Dauer des Tages; stehen Essen und Vorbereitung an, wie viel davon Vorbereitung ist. */
+function tagesArbeit(rechnung, essen, vorab) {
+  if (!rechnung?.arbeit) return '';
+  const spaeter = essen.length ? arbeitDer(vorab.flatMap((x) => nochOffen(x.posten))) : 0;
+  const { insgesamt, laeuftBis, arbeit } = rechnung;
+  return umbruch([`${dauer(arbeit)} Arbeit`, spaeter > 0 && spaeter < arbeit && `davon ${dauer(spaeter)} Vorbereiten`,
+    laeuftBis ? `läuft bis ${laeuftBis}` : insgesamt != null && `${dauer(insgesamt)} insgesamt`]);
+}
+
+/** Rechts neben dem Datum: Essenszeit oder dass nur vorbereitet wird. */
+function tagesStand(tag, essen, vorab, zeit) {
+  if (zeit) return `Essen um ${zeit}`;
+  if (essen.length) return '';
+  const liste = vorab.flatMap((x) => x.posten);
+  if (nochOffen(liste).length) return 'nur Vorbereitung';
+  return liste.length && liste.every((p) => p.fertig) ? 'alles erledigt' : '';
+}
+
+/** „Danach kühlt noch: Schokoladencreme 4 Std."; Zahl und Einheit bleiben in einer Zeile. */
+const danachText = (danach) => esc(danach.replace(/(\d) (?=Std|Min)/g, '$1\u00a0'));
+
+/** Was über den Gerichten steht: das Ende (nur heute) und die Warnungen. */
+function tagesHinweise(tag, rechnung, mitBeginn) {
+  if (!rechnung) return '';
+  const { fertig, warnungen } = rechnung;
+  // Mit dem Vorschlag, wann man anfängt, sagt „Jetzt begonnen fertig gegen …“ nichts mehr, außer es wird schon gekocht.
+  const ende = fertig && !(mitBeginn && !fertig.begonnen) && fertigText(fertig);
+  const inhalt = [
+    ende && `<p class="neben">${fertig.begonnen ? grossAnfang(ende) : `Jetzt begonnen ${ende}`}.</p>`,
+    warnungen.length && `<div role="status">${warnFlaechen(warnungen, { offen: warnungenOffen === tag, aktion: 'planWarnungen', key: tag })}</div>`
+  ].filter(Boolean).join('');
+  return inhalt && `<div class="tageskopf">${inhalt}</div>`;
+}
+
+/** Ein Tag: Überschrift mit Essenszeit und Arbeit, darunter Essen und Vorbereiten. */
+function tagesAbschnitt({ tag, essen, vorab }, alle) {
+  const heutig = tag === heute();
+  const rechnung = tagesRechnung(alle, tag);
+  const termine = esstage(alle, tag, rechnung?.warnungen ?? []);
+  const zeit = essen.filter((x) => x.e.datum === tag).map((x) => x.e.zeit).sort()[0];
+  const nachGang = [...essen].sort((a, b) => servierZeit(a.e).localeCompare(servierZeit(b.e)));
+  const alles = [...essen, ...vorab];
+  const anfang = beginn(termine, heutig);
+  const danach = rechnung?.danach ? `<p class="neben gruppenzeile">${danachText(rechnung.danach)}</p>` : '';
+  const arbeit = tagesArbeit(rechnung, essen, vorab);
+  const leer = alles.length ? '' : `<p class="leer">${heutig ? 'Heute ist nichts zu tun.' : 'Nichts geplant.'}</p>`;
+  // Ein einziges Gericht heute steht offen da, solange etwas zu tun ist.
+  const angaben = { tag, zeit, vorgabe: heutig && alles.length === 1 && nochOffen(alles[0].posten).length > 0 };
+  return `<section class="plantag" id="tag-${tag}"><div class="tagestitel"><h2 tabindex="-1">${heutig ? 'Heute' : tagKurz(tag)}</h2><span class="neben">${esc(tagesStand(tag, essen, vorab, zeit))}</span>${arbeit ? `<p class="neben">${arbeit}</p>` : ''}</div>
+      <div class="karte tageskarte">${tagesHinweise(tag, rechnung, !!anfang)}${leer}
+      ${gruppe('Essen', false, nachGang, angaben, anfang + (vorab.length ? '' : danach))}${gruppe(essen.length ? 'Vorbereiten für später' : 'Vorbereiten', true, vorab, angaben, danach)}</div></section>`;
+}
+
+/** Ein Gericht ohne Termin; der Tipp führt zur Gerichtseite. */
+function gerichtZeile(e) {
+  const r = rezept(e.rezept);
   return `<div class="wisch" data-wisch="${esc(r.id)}"><span class="wisch-flaeche" aria-hidden="true">Aus dem Plan</span>
     <a class="zeile gross-zeile wisch-zeile" href="${esc(adresse.gericht(r.id))}" draggable="false">
       ${foto(r, 'zeilenbild', 'width="48" height="48" draggable="false"')}
-      <span class="zeile-text"><b class="mitpunkten">${esc(kurz(r))}</b><small>${angaben}</small></span>
-      ${stand}
+      <span class="zeile-text"><b class="mitpunkten">${esc(kurz(r))}</b><small>${portionenText(portionen(r))}</small></span>
       ${pfeil}</a></div>`;
 }
 
@@ -92,10 +161,6 @@ const leererPlan = () => `<div class="karte">`
   + `<p class="leer">${LEERER_PLAN}</p>`
   + `<a class="zeile" href="${esc(adresse.rezepte())}">${zeilenSymbol('rezepte')}<span class="zeile-text">Zu den Rezepten</span>${pfeil}</a>`
   + `${uebernehmenZeile('auf dem anderen Gerät „Kopieren“, dann hier tippen')}</div>`;
-
-const terminAbschnitt = ({ datum, zeit, gerichte: amTag }) =>
-  `<div class="abschnitt"><h2>${tagKurz(datum)}</h2><span class="neben">${amTag.some(istUeberfaellig) ? 'überfällig' : `Essen um ${esc(zeit)}`}</span></div>
-          <div class="karte">${amTag.map((e) => gerichtZeile(e, zeit)).join('')}</div>`;
 
 const knopf = (aktion, text, klasse = '') =>
   `<button type="button" class="${klasse}zeile knopfzeile" data-aktion="${aktion}">${zeilenSymbol('plan')}<b class="zeile-text">${text}</b>${pfeil}</button>`;
@@ -110,22 +175,22 @@ function ohneTermin(offen, hatDatierte) {
           ${hatDatierte ? '' : erklaerung}`;
 }
 
-function seitenInhalt({ liste, datiert, tage, offen }, alle, ...heutiges) {
+function seitenInhalt({ liste, datiert, offen }, alle) {
   if (!liste.length) return leererPlan() + sicherungsZeile();
-  const karte = tagesKarte(alle, ...heutiges);
-  const gerichteListe = `<div class="planliste">${ohneTermin(offen, !!datiert.length)}
-        ${tage.map(terminAbschnitt).join('')}
-        ${sicherungsZeile()}</div>`;
-  // Am Tablet steht die Tageskarte rechts neben beidem: erst links zu Ende, dann rechts.
-  return wochenLeiste(alle, datiert) + (breit() ? gerichteListe + karte : karte + gerichteListe);
+  const [erster, ...weitere] = tagesListe(alle, datiert, gewaehlterTag).map((x) => tagesAbschnitt(x, alle));
+  const ohne = ohneTermin(offen, !!datiert.length);
+  // Am Tablet stehen die Tage rechts; links zu Ende, dann rechts.
+  return wochenLeiste(alle, datiert) + (breit()
+    ? `<div class="planliste">${ohne}${sicherungsZeile()}</div><div class="tagesliste">${erster}${weitere.join('')}</div>`
+    : `${erster}${ohne}${weitere.join('')}${sicherungsZeile()}`);
 }
 
 /**
  * „Kochen" gilt dem nächsten Essen von heute, beim Menü allen Gerichten. Wird schon daran gekocht, steht „Weiterkochen" in der Zeile
  * darüber; was erst danach zum Termin kam, lässt sich hier dazunehmen: Das Bereitstellen legt es in den laufenden Vorgang.
  */
-function kochAktion(tag, essen) {
-  const naechstes = tag === heute() && essen.find((x) => x.ziel);
+function kochAktion(essen) {
+  const naechstes = essen.find((x) => x.ziel);
   if (!naechstes) return [];
   const { ziel, kocht, dazu } = naechstes;
   if (!kocht) return [{ text: 'Kochen', symbol: 'kochen', href: adresse.bereit(ziel), haupt: true }];
@@ -177,6 +242,15 @@ function macheTeilZiehbar(zeile) {
   });
 }
 
+/** Nach einem Tipp in der Wochenleiste rollt die Seite zum Tag; der Bildschirmleser liest dort ab der Überschrift weiter. */
+function springe() {
+  const abschnitt = springZu && document.getElementById(`tag-${springZu}`);
+  springZu = null;
+  if (!abschnitt) return null;
+  abschnitt.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  return abschnitt.querySelector('h2');
+}
+
 function nachZeichnen() {
   stelleRollstandHer();
   haltLinksFrisch();
@@ -200,23 +274,22 @@ export const plan = {
     merkeRollstand();
     const gliederung = planGliederung();
     const alle = posten();
-    const tag = tagOderHeute(gewaehlterTag);
-    const rechnung = tagesRechnung(alle, tag);
-    const essen = esstage(alle, tag, rechnung?.warnungen ?? []);
+    const essen = esstage(alle, heute(), tagesRechnung(alle, heute())?.warnungen ?? []);
     return {
       html: `<div class="seite planseite${gliederung.liste.length ? '' : ' leerseite'}" data-lage>
         <div class="planskopf"><h1>Plan</h1></div>
-        ${seitenInhalt(gliederung, alle, tag, rechnung, essen)}
+        ${seitenInhalt(gliederung, alle)}
       </div>`,
-      leiste: { reiter: true, aktionen: kochAktion(tag, essen) },
+      leiste: { reiter: true, aktionen: kochAktion(essen) },
       blatt: terminBlatt() || verteilBlatt() || sicherungsBlatt(),
       aktionen: {
         ...blattAktionen(),
         ...verteilAktionen,
         ...sicherungsAktionen,
         ...uebergabeAktionen,
-        tagAnsehen: (el) => { gewaehlterTag = el.dataset.key; warnungenOffen = false; return true; },
-        planWarnungen: () => { warnungenOffen = !warnungenOffen; return true; },
+        tagAnsehen: (el) => { gewaehlterTag = el.dataset.key; springZu = gewaehlterTag; return true; },
+        gerichtAuf: (el) => { aufgeklappt.set(el.dataset.key, el.getAttribute('aria-expanded') !== 'true'); return true; },
+        planWarnungen: (el) => { warnungenOffen = warnungenOffen === el.dataset.key ? null : el.dataset.key; return true; },
         terminAlle: () => { oeffneTermin(gliederung.offen.map((e) => e.rezept), true, tagOderHeute(gewaehlterTag)); return true; },
         verteilen: () => { oeffneVerteilen(gliederung.offen.map((e) => e.rezept)); return true; },
         teilAbhaken: (el) => {
@@ -225,13 +298,15 @@ export const plan = {
           return true;
         }
       },
-      danach: nachZeichnen
+      danach: nachZeichnen,
+      fokus: springe
     };
   },
   eingaben: { ...blattEingaben, ...verteilEingaben, ...uebergabeEingaben },
   zuruecksetzen() {
     gewaehlterTag = null;
-    warnungenOffen = false;
+    warnungenOffen = null;
+    aufgeklappt.clear();
     const woche = document.querySelector('.woche');
     if (woche) woche.scrollLeft = 0;
     vergissRollstand('woche');

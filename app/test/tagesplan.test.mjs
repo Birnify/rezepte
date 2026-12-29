@@ -50,9 +50,9 @@ test('Tagesliste, Markierung, Gliederung und Tageswahl', () => {
   plan.setzeTermin(['a'], am(3), '19:00');
   plan.inDenPlan('b');
   const alle = m.posten();
-  const { datiert, offen, tage } = m.planGliederung();
+  const { datiert, offen } = m.planGliederung();
   assert.deepEqual(offen.map((e) => e.rezept), ['b']);
-  assert.deepEqual(tage.map((t) => [t.datum, t.zeit, t.gerichte.length]), [[am(3), '19:00', 1]]);
+  assert.deepEqual(datiert.map((e) => [e.rezept, e.datum, e.zeit]), [['a', am(3), '19:00']]);
   assert.deepEqual(m.tagArt(am(3), alle, datiert), { essen: true, vorab: false });
   assert.deepEqual(m.tagArt(heute(), alle, datiert), { essen: false, vorab: true });
   assert.deepEqual(m.tagArt(am(1), alle, datiert), { essen: false, vorab: false });
@@ -109,4 +109,34 @@ test('Zeichen im Termin-Blatt: wie im Plan, aber ohne die Gerichte, die gerade i
     assert.equal(tagArtText(alle(btag)), 'Essen geplant, Vorbereitung offen');
     assert.equal(tagArtText(ohneA(esstag)), '');
   } finally { z.plan = vorher; daten.rezepte = rezepte; }
+});
+
+test('tagesListe: jeder Tag einmal, Essen und Vorbereitung getrennt', () => {
+  for (const id of ['a', 'b']) plan.ausDemPlan(id);
+  const kurz = (dazu) => m.tagesListe(m.posten(), m.planGliederung().datiert, dazu)
+    .map((x) => [x.tag, x.essen.map((g) => g.r.id), x.vorab.map((g) => [g.r.id, g.posten.map((p) => p.b.id)])]);
+  assert.deepEqual(kurz(), [[heute(), [], []]], 'heute steht immer da');
+  plan.setzeTermin(['a'], am(3), '19:00');
+  plan.setzeTag(a, jus, am(1));
+  plan.setzeTag(a, teig, am(1));
+  plan.setzeTermin(['b'], am(1), '19:00');
+  assert.deepEqual(kurz(), [[heute(), [], [['b', ['jus', 'teig']]]], [am(1), ['b'], [['a', ['jus', 'teig']]]], [am(3), ['a'], []]]);
+  assert.deepEqual(kurz(am(2)).map((x) => x[0]), [heute(), am(1), am(2), am(3)], 'der angetippte leere Tag kommt dazu');
+  plan.setzeTag(a, teller, am(1));
+  assert.deepEqual(kurz()[2], [am(3), ['a'], []], 'der Esstag bleibt stehen, auch wenn an ihm nichts zu kochen ist');
+  plan.ausDemPlan('a');
+  plan.ausDemPlan('b');
+});
+
+test('tagesListe: Überfälliges steht heute, das Essen von gestern unter Essen', () => {
+  plan.setzeTermin(['a'], am(1), '19:00');
+  const e = plan.planEintrag(a);
+  e.tage = { jus: am(-1), teig: am(1), teller: am(1) };
+  let [h] = m.tagesListe(m.posten(), m.planGliederung().datiert);
+  assert.deepEqual([h.tag, h.essen, h.vorab.map((g) => g.posten.map((p) => [p.b.id, p.alt]))], [heute(), [], [[['jus', true]]]]);
+  e.datum = am(-1);
+  e.tage = {};
+  [h] = m.tagesListe(m.posten(), m.planGliederung().datiert);
+  assert.deepEqual([h.essen.map((g) => g.r.id), h.vorab], [['a'], []]);
+  plan.ausDemPlan('a');
 });
