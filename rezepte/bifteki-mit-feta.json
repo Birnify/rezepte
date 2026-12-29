@@ -14,7 +14,10 @@
   "bild": "bilder/bifteki-mit-feta.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/3695611557864693/Bifteki-mit-Feta.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [],
-  "geraete": [],
+  "geraete": [
+    "Edelstahlpfanne",
+    "Kerntemperaturthermometer"
+  ],
   "bewertung": null,
   "gekocht": [],
   "status": "aktiv",
@@ -109,27 +112,21 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Zwiebel schälen und klein schneiden.",
+          "text": "Zwiebel schälen und fein würfeln.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Zwiebel in etwas Öl auf **Stufe 5** anschwitzen.",
+          "text": "Zwiebel in etwas Öl in der Pfanne auf **Stufe 5** anschwitzen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Kurz abkühlen lassen, bevor sie zum Fleisch kommt.",
+          "hinweis": "Danach auf einen Teller geben und den Herd ausschalten.",
           "fertig": "die Zwiebel glasig ist"
         },
         {
           "id": "s03",
           "text": "Petersilie fein hacken.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s04",
-          "text": "Feta in kleine Würfel schneiden.",
           "timer": null,
           "waehrend": null
         },
@@ -143,17 +140,31 @@
           "id": "s06",
           "text": "Semmelbrösel, Ei und Zitronensaft zugeben und alles gut vermengen.",
           "timer": null,
+          "waehrend": null,
+          "hinweis": "Danach Hände waschen."
+        },
+        {
+          "id": "s11",
+          "text": "Die Masse **10 Minuten** ruhen lassen, damit die Brösel quellen.",
+          "timer": 10,
+          "frei": true,
           "waehrend": null
         },
         {
+          "id": "s04",
+          "text": "Feta in kleine Würfel schneiden.",
+          "timer": null,
+          "waehrend": "bifteki/s11"
+        },
+        {
           "id": "s07",
-          "text": "Die Masse zu gleich großen, flachen Fladen formen.",
+          "text": "Die Masse mit feuchten Händen in {4} gleich große, flache Fladen teilen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s08",
-          "text": "Mittig etwas Feta verteilen und mit dem Fleisch verschließen.",
+          "text": "Feta mittig auf die Fladen verteilen und jeden mit dem Fleisch verschließen.",
           "timer": null,
           "waehrend": null
         },
@@ -161,15 +172,17 @@
           "id": "s09",
           "text": "Mit angefeuchteten Händen zu Rollen formen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach Hände und Arbeitsfläche heiß waschen."
         },
         {
           "id": "s10",
-          "text": "In Öl rundherum **10–12 Minuten** auf **Stufe 6** durchbraten.",
+          "text": "Öl in der Pfanne auf **Stufe 6** erhitzen und die Rollen **10–12 Minuten** durchbraten, dabei öfter wenden.",
           "timer": 10,
           "frei": false,
           "waehrend": null,
-          "fertig": "der Kern 70 °C hat und die Rollen rundum braun sind"
+          "fertig": "der Kern 70 °C hat und die Rollen rundum braun sind",
+          "hinweis": "Zu dunkel, bevor der Kern 70 °C hat? Auf Stufe 5 schalten."
         }
       ]
     }
