@@ -14,7 +14,9 @@
   "bild": "bilder/kartoffelsalat-mit-speck-und-bruehe.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/2358901374765893/Kartoffelsalat-wie-vom-Sternekoch.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [
-    "Sind die Kartoffeln etwas mehlig, entsprechend mehr Marinade ansetzen."
+    "Sind die Kartoffeln etwas mehlig, entsprechend mehr Marinade ansetzen.",
+    "Statt Melfor-Essig: milder Weißweinessig mit 1 Prise Zucker.",
+    "Reste gekühlt am nächsten Tag essen, vorher auf Zimmertemperatur kommen lassen."
   ],
   "geraete": [
     "Schneebesen"
@@ -100,7 +102,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Kartoffeln in der Schale auf **Stufe 9** aufkochen.",
+          "text": "Kartoffeln in der Schale knapp mit Wasser bedeckt auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
@@ -114,41 +116,43 @@
         },
         {
           "id": "s03",
-          "text": "Abgießen und mindestens zweimal kalt abschrecken.",
+          "text": "Abgießen und einmal kurz kalt abschrecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         },
         {
           "id": "s04",
-          "text": "Ca. **1 Stunde** beiseitestellen.",
-          "timer": 60,
+          "text": "Ca. **30 Minuten** abkühlen lassen.",
+          "timer": 30,
           "frei": true,
           "waehrend": null,
           "fertig": "die Kartoffeln nur noch lauwarm sind"
         },
         {
-          "id": "s05",
-          "text": "Lauwarm pellen und in dünne Scheiben schneiden.",
+          "id": "s15",
+          "text": "Speck klein und Schalotte fein würfeln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "salat/s04"
         },
         {
-          "id": "s06",
-          "text": "Leicht mit Salz und Pfeffer würzen.",
+          "id": "s05",
+          "text": "Lauwarm pellen, in dünne Scheiben schneiden, in eine große Schüssel geben und leicht mit Salz und Pfeffer würzen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s07",
-          "text": "Fleischbrühe auf **Stufe 9** aufkochen.",
+          "text": "Fleischbrühe in einem kleinen Topf auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s08",
-          "text": "Senf, **2 TL** Öl und Essig mit dem Schneebesen unterrühren.",
+          "text": "Topf vom Herd ziehen. Senf, **2 TL** Öl und Essig mit dem Schneebesen in die Fleischbrühe rühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Platte ausschalten."
         },
         {
           "id": "s09",
@@ -158,7 +162,7 @@
         },
         {
           "id": "s10",
-          "text": "Speck mit **2 TL** Öl auf **Stufe 5** auslassen.",
+          "text": "Speck mit **2 TL** Öl in einer Pfanne auf **Stufe 5** auslassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "nicht dunkel werden lassen",
@@ -175,9 +179,10 @@
         },
         {
           "id": "s11",
-          "text": "Speck und Schalotte zu den Kartoffeln geben und gut mischen.",
+          "text": "Speck und Schalotte samt Fett zu den Kartoffeln geben und vorsichtig mischen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         },
         {
           "id": "s12",
@@ -187,12 +192,13 @@
         },
         {
           "id": "s13",
-          "text": "Ca. **2 Stunden** ziehen lassen, gelegentlich durchmischen.",
+          "text": "Ca. **2 Stunden** bei Zimmertemperatur ziehen lassen.",
           "timer": 120,
           "frei": true,
           "dabei": "gelegentlich durchmischen",
           "waehrend": null,
-          "fertig": "die Marinade ganz eingezogen ist"
+          "fertig": "die Marinade ganz eingezogen ist",
+          "hinweis": "Danach nochmals abschmecken. Zu trocken: etwas heißes Wasser zugeben."
         }
       ]
     }
