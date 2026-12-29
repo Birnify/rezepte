@@ -242,6 +242,12 @@
           "einheit": "EL",
           "name": "Wasser",
           "vorrat": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Ingwer",
+          "vorbereitung": "fein gehackt"
         }
       ],
       "schritte": [
@@ -253,7 +259,7 @@
         },
         {
           "id": "s02",
-          "text": "Knoblauch schälen und fein hacken.",
+          "text": "Knoblauch und Ingwer schälen und fein hacken.",
           "timer": null,
           "waehrend": "marinade/s04"
         },
@@ -301,7 +307,7 @@
         },
         {
           "id": "s09",
-          "text": "Auf **Stufe 6** zurückschalten. Knoblauch und weiße Zwiebelteile unter Rühren **30 Sekunden** braten.",
+          "text": "Auf **Stufe 6** zurückschalten. Knoblauch, Ingwer und weiße Zwiebelteile unter Rühren **30 Sekunden** braten.",
           "timer": 0.5,
           "waehrend": null,
           "fertig": "der Knoblauch duftet",

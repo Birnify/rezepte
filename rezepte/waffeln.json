@@ -80,7 +80,7 @@
           "vorrat": true
         },
         {
-          "menge": 1.5,
+          "menge": 3,
           "einheit": "g",
           "name": "Backpulver",
           "vorbereitung": "1 TL wiegt ca. 4 g"
@@ -96,6 +96,12 @@
           "name": "Fett",
           "vorrat": true,
           "vorbereitung": "für das Waffeleisen, nach Bedarf"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Salz",
+          "vorrat": true
         }
       ],
       "schritte": [
@@ -119,7 +125,7 @@
         },
         {
           "id": "s03",
-          "text": "Mehl und Backpulver dazugeben und verrühren.",
+          "text": "Mehl, Backpulver und **1 Prise** Salz dazugeben und verrühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Der Teig wird etwas klebrig"

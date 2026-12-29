@@ -88,12 +88,19 @@
           "einheit": null,
           "name": "Rosmarin",
           "vorbereitung": "frisch, nach Belieben"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorbereitung": "für das Kochwasser",
+          "vorrat": true
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Kartoffeln mit Schale knapp mit Wasser bedeckt auf **Stufe 9** aufkochen.",
+          "text": "Kartoffeln mit Schale knapp mit Wasser bedecken, kräftig mit Salz würzen und auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
@@ -108,10 +115,10 @@
         },
         {
           "id": "s03",
-          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "text": "Backofen auf **220 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
           "waehrend": "kartoffeln/s02",
-          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 220, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s04",
@@ -148,12 +155,12 @@
         },
         {
           "id": "s09",
-          "text": "Auf der zweiten Schiene von oben **20–25 Minuten** bei **200 °C** backen.",
+          "text": "Auf der zweiten Schiene von oben **20–25 Minuten** bei **220 °C** backen.",
           "timer": 20,
           "frei": true,
           "waehrend": null,
           "fertig": "die Kartoffeln goldbraun und an den Rändern knusprig sind",
-          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" },
+          "geraet": { "name": "ofen", "grad": 220, "art": "Ober-/Unterhitze" },
           "hinweis": "Noch blass? In 5-Minuten-Schritten weiterbacken.",
           "dabei": "Teller heiß ausspülen"
         },

@@ -81,6 +81,12 @@
           "menge": 1,
           "einheit": "TL",
           "name": "Honig"
+        },
+        {
+          "menge": 8,
+          "einheit": "Scheiben",
+          "name": "Baguette",
+          "vorbereitung": "zum Dippen"
         }
       ],
       "schritte": [
@@ -143,8 +149,14 @@
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
+          "id": "s10",
+          "text": "Baguette in Scheiben schneiden.",
+          "timer": null,
+          "waehrend": "ofenkaese/s08"
+        },
+        {
           "id": "s09",
-          "text": "Ofenkäse mit Feigen und Nüssen garnieren.",
+          "text": "Ofenkäse mit Feigen und Nüssen garnieren und mit dem Baguette servieren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Den Ofen ausschalten. Sofort servieren, der Käse wird schnell fest."

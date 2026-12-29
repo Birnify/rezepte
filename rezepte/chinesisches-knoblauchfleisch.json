@@ -14,7 +14,7 @@
   "bild": "bilder/chinesisches-knoblauchfleisch.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/252431100378791/Chinesisches-Knoblauchfleisch.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [
-    "Beilage laut Original: Risotto."
+    "Dazu passt Reis."
   ],
   "geraete": [],
   "bewertung": null,
@@ -71,7 +71,7 @@
         {
           "menge": 4,
           "einheit": "EL",
-          "name": "Olivenöl",
+          "name": "Öl, neutral",
           "vorrat": true
         }
       ],
@@ -113,7 +113,7 @@
         },
         {
           "id": "s06",
-          "text": "**4 EL** Olivenöl in einer Pfanne auf **Stufe 8** erhitzen.",
+          "text": "**4 EL** Öl in einer Pfanne auf **Stufe 8** erhitzen.",
           "timer": null,
           "waehrend": null,
           "fertig": "das Öl leicht schimmert"

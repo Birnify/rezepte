@@ -13,7 +13,9 @@
   },
   "bild": "bilder/hackfleischbaellchen-mit-schafskaese-in-tomatensauce.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/1263571231659978/Hackfleischbaellchen-mit-Schafskaese-in-Tomatensauce.html?utm_source=com.apple.UIKit.activity.CopyToPasteboard&utm_medium=Social%2520Sharing%2520CTA&utm_campaign=Sharing-iOS",
-  "notizen": [],
+  "notizen": [
+    "Dazu passen Reis oder Fladenbrot."
+  ],
   "geraete": [
     "Edelstahlpfanne",
     "Auflaufform"
@@ -242,6 +244,13 @@
           "menge": 1.5,
           "einheit": "TL",
           "name": "Basilikum, getrocknet"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
         }
       ],
       "schritte": [
@@ -273,7 +282,7 @@
         },
         {
           "id": "s04",
-          "text": "Mit Zucker und bei Bedarf Salz abschmecken.",
+          "text": "Mit Zucker, Pfeffer und bei Bedarf Salz abschmecken.",
           "timer": null,
           "waehrend": null
         },

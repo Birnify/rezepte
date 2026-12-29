@@ -501,6 +501,12 @@
           "menge": 5,
           "einheit": "g",
           "name": "Meerrettich, frisch"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Fleur de Sel",
+          "vorrat": true
         }
       ],
       "schritte": [
@@ -545,7 +551,7 @@
         },
         {
           "id": "s06",
-          "text": "Dillspitzen auflegen und **5 g** Meerrettich frisch darüberreiben.",
+          "text": "Dillspitzen auflegen, **5 g** Meerrettich frisch darüberreiben und **1 Prise** Fleur de Sel auf die Bete streuen.",
           "timer": null,
           "waehrend": null
         }

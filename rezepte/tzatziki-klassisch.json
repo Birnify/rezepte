@@ -92,6 +92,11 @@
           "name": "Olivenöl",
           "vorbereitung": "nach Belieben",
           "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Weißweinessig"
         }
       ],
       "schritte": [
@@ -118,7 +123,7 @@
         },
         {
           "id": "s04",
-          "text": "Knoblauch pressen und unterrühren.",
+          "text": "Knoblauch pressen und mit **1 TL** Weißweinessig unterrühren.",
           "timer": null,
           "waehrend": "tzatziki/s03"
         },

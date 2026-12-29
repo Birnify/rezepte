@@ -21,7 +21,7 @@
     "Gefroren backen ist am sichersten. In Förmchen (150–180 ml): 1 Min. länger, 1 Min. ruhen, Rand lösen, stürzen.",
     "Läuft er aus: zu kurz oder nicht geruht. Kein Kern: 1–2 Min. zu lang. Klebt er: Ringe kalt stellen, zweimal buttern.",
     "Sicherer Kern: je Fondant eine gefrorene Ganache-Kugel (9 g Kuvertüre, 6 g Sahne) hineindrücken, 1 Min. länger backen.",
-    "Dazu: Vanilleeis oder ungesüßte Sahne, Himbeeren und eine Prise Fleur de Sel."
+    "Dazu passt eine Prise Fleur de Sel; statt Vanilleeis geht ungesüßte Sahne."
   ],
   "geraete": [
     "Dessertringe (7–7,5 cm), je Portion einer",
@@ -231,7 +231,18 @@
       "geraete": [
         "Palette"
       ],
-      "zutaten": [],
+      "zutaten": [
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Vanilleeis"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Himbeeren"
+        }
+      ],
       "schritte": [
         {
           "id": "s01",
@@ -289,7 +300,7 @@
         },
         {
           "id": "s08",
-          "text": "Sofort servieren.",
+          "text": "Mit Vanilleeis und Himbeeren sofort servieren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Achtung: Das Ei im flüssigen Kern ist nicht durchgegart"

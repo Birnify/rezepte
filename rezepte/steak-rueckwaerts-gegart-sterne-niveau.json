@@ -19,7 +19,7 @@
     "Entrecôte ist marmorierter und saftiger, Rumpsteak magerer. Dicke 3–4 cm ist wichtiger als Gewicht.",
     "Salzen mindestens 1 Stunde vorher oder erst direkt vor dem Braten, sonst bräunt es schlecht.",
     "Grill: indirekt bei 110–120 °C bis 44/48/53 °C Kern, dann bei voller Hitze je Seite 60–90 Sekunden direkt.",
-    "Pfeffersauce: Basis vorab kochen, in der Ruhezeit in der Steakpfanne fertigstellen. Oder Rotweinjus.",
+    "Pfeffersauce: vorab fertig kochen und warm halten. Oder Rotweinjus.",
     "Dazu Röstkartoffeln, Kartoffelgratin oder Glasierte Bundmöhren.",
     "Bild: https://commons.wikimedia.org/wiki/File:Steak_with_shitaki_mushrooms.jpg (Public domain, Wikimedia Commons)"
   ],
@@ -281,8 +281,8 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Die Steaks auf einem Gitter **5–6 Minuten** ruhen lassen.",
-          "timer": 5,
+          "text": "Die Steaks auf einem Gitter **2–3 Minuten** ruhen lassen.",
+          "timer": 2,
           "frei": true,
           "waehrend": null,
           "fertig": "der Kern 50–52 °C (rare), 54–56 °C (medium rare) oder 59–61 °C (medium) hat",

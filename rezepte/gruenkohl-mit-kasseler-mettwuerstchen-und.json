@@ -101,6 +101,12 @@
           "einheit": null,
           "name": "Mettenden",
           "vorbereitung": "oder/und Pinkelwürste"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "vorrat": true
         }
       ],
       "schritte": [
@@ -133,7 +139,7 @@
         },
         {
           "id": "s04",
-          "text": "Mit **100 ml** Brühe ablöschen, mit Salz, Pfeffer, Muskat und Senf würzen.",
+          "text": "Mit **100 ml** Brühe ablöschen, mit Salz, Pfeffer, Muskat, Senf und **1 Prise** Zucker würzen.",
           "timer": null,
           "waehrend": null
         },
@@ -193,7 +199,7 @@
           "name": "Kasseler-Kotelett"
         },
         {
-          "menge": 200,
+          "menge": 400,
           "einheit": "g",
           "name": "Kartoffeln, klein",
           "vorbereitung": "ungeschält"

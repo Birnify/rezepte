@@ -35,7 +35,6 @@
     "Ingwer",
     "Kaffirlimettenblätter",
     "Karotten",
-    "Kartoffeln",
     "Kartoffeln, festkochend",
     "Kartoffeln, klein",
     "Kartoffeln, mehligkochend",
@@ -79,7 +78,7 @@
   ],
   "Brot": [
     "Baguette",
-    "Baguettebrötchen, groß",
+    "Hotdog-Brötchen, groß",
     "Brötchen",
     "Brötchen, altbacken",
     "Fladenbrot, arabisch",
@@ -90,7 +89,7 @@
     "Weißbrot ohne Rinde"
   ],
   "Fleisch und Fisch": [
-    "Bacon",
+    "Pancetta",
     "Entenbrust, Barbarie, je ca. 220 g",
     "Entrecôte oder Rumpsteak",
     "Fleischsaft aus dem Beutel",
@@ -127,7 +126,6 @@
     "Rinderwade, ohne Knochen",
     "Rindfleisch",
     "Schweinebauch",
-    "Schweinebraten",
     "Schweinefuß",
     "Schweinenacken ohne Knochen",
     "Spareribs",
@@ -193,6 +191,7 @@
   "Tiefkühl": [
     "Blattspinat, TK",
     "Bohnen, grün, TK",
+    "Vanilleeis",
     "Eiswürfel",
     "Garnelen, roh, mit Kopf",
     "Grünkohl, TK",
@@ -224,7 +223,7 @@
     "Nudeln",
     "Nüsse",
     "Palmzucker",
-    "Pasta",
+    "Tagliatelle",
     "Pinienkerne",
     "Walnusskerne",
     "Pizzamehl Tipo 00",
@@ -284,6 +283,7 @@
     "Rinderfond, dunkel",
     "Senf, mittelscharf",
     "Senf, scharf",
+    "Bohnenpaste, scharf",
     "Sojabohnen, fermentiert",
     "Sojasauce",
     "Sojasauce, dunkel",

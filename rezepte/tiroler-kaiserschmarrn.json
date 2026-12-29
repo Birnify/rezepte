@@ -66,8 +66,8 @@
           "skalierung": "ganz"
         },
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 15,
+          "einheit": "g",
           "name": "Butter",
           "vorrat": true,
           "vorbereitung": "zum Backen"
@@ -106,7 +106,7 @@
         },
         {
           "id": "s03",
-          "text": "Butter in einer beschichteten Pfanne auf **Stufe 5** erhitzen und den Teig hineingeben.",
+          "text": "**15 g** Butter in einer beschichteten Pfanne auf **Stufe 5** erhitzen und den Teig hineingeben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Den Deckel bereitlegen."

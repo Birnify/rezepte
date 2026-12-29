@@ -54,9 +54,9 @@ test('Je Rezept, für alle: gesamt ist nie kürzer als Arbeit oder der letzte Ta
   }
 });
 
-test('Dabeibleiben steckt in der Arbeit und zählt nicht noch einmal: Velouté rund 60 Minuten', () => {
+test('Dabeibleiben steckt in der Arbeit und zählt nicht noch einmal: Velouté rund 50 Minuten', () => {
   const veloute = mit('velout-sterne-niveau');
-  assert.deepEqual(t.rezeptZeiten(veloute), { arbeit: 60, gesamt: 60, amTag: 60 });
+  assert.deepEqual(t.rezeptZeiten(veloute), { arbeit: 50, gesamt: 50, amTag: 50 });
   assert.equal(t.teilZeit(neu(veloute), veloute.bausteine[0]).insgesamt, null, 'nicht mehr als die Arbeit');
 });
 
@@ -247,7 +247,7 @@ test('W4 Nur noch ein wartender Teil, der erst nach dem Essen fertig ist: Der Ta
 
 test('W5 Je Teil: Garen am Ende zählt zur Dauer, Kühlen und Ruhen steht dahinter', () => {
   const zeit = (id, bid) => { const r = neu(mit(id)); return t.teilZeit(r, r.bausteine.find((b) => b.id === bid)); };
-  assert.equal(zeit('rinderrouladen-sous-vide', 'rouladen').insgesamt, 660);
+  assert.equal(zeit('rinderrouladen-sous-vide', 'rouladen').insgesamt, 780);
   assert.equal(zeit('rinderrouladen-sous-vide', 'rouladen').danach, null);
   assert.equal(zeit('rinderrippen-sous-vide', 'rippen').insgesamt, 18 * 60);
   assert.ok(zeit(SCHWEIN, 'grillen').insgesamt >= 460, 'der Grill läuft bis zum Ende');

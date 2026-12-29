@@ -8,16 +8,16 @@
     "einfrierbar",
     "vegetarisch"
   ],
-  "portionen": 1,
+  "portionen": 2,
   "zeiten": {
-    "arbeit": 40,
-    "gesamt": 60,
-    "amTag": 60
+    "arbeit": 35,
+    "gesamt": 50,
+    "amTag": 50
   },
   "bild": "bilder/b-chamel-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 500 ml. Dünner (Suppen, Gemüse): je 20 g Butter und Mehl. Dicker (Kroketten, Soufflé): je 45 g.",
+    "Ergibt ca. 250 ml. Dünner (Suppen, Gemüse): je 10 g Butter und Mehl. Dicker (Kroketten, Soufflé): je 23 g.",
     "Mornay (250 ml): vom Herd 40 g Gruyère und 20 g Parmesan, gerieben, einrühren, nicht mehr kochen.",
     "Klümpchen: mixen, passieren. Angesetzt: nicht kratzen, sofort umgießen. Zu dick: heiße Milch einrühren.",
     "3 Tage gekühlt (Folie direkt auflegen), 3 Monate eingefroren. Aufgetaut auf Stufe 4 glatt rühren.",
@@ -50,7 +50,7 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 40,
+      "arbeit": 35,
       "geraete": [
         "Topf mit schwerem Boden",
         "feines Sieb",
@@ -60,11 +60,10 @@
       ],
       "zutaten": [
         {
-          "menge": 1,
+          "menge": 0.5,
           "einheit": null,
           "name": "Zwiebel",
-          "vorbereitung": "klein, geschält",
-          "skalierung": "ganz"
+          "vorbereitung": "klein, geschält"
         },
         {
           "menge": 1,
@@ -74,31 +73,31 @@
           "vorrat": true
         },
         {
-          "menge": 2,
+          "menge": 1,
           "einheit": null,
           "name": "Gewürznelken",
           "skalierung": "ganz"
         },
         {
-          "menge": 600,
+          "menge": 300,
           "einheit": "ml",
           "name": "Milch",
           "vorbereitung": "Vollmilch, 3,5 % Fett"
         },
         {
-          "menge": 30,
+          "menge": 15,
           "einheit": "g",
           "name": "Butter",
           "vorrat": true
         },
         {
-          "menge": 30,
+          "menge": 15,
           "einheit": "g",
           "name": "Mehl Type 405",
           "vorrat": true
         },
         {
-          "menge": 3,
+          "menge": 1.5,
           "einheit": "g",
           "name": "Salz, fein",
           "vorrat": true
@@ -118,7 +117,7 @@
           "vorrat": true
         },
         {
-          "menge": 10,
+          "menge": 5,
           "einheit": "g",
           "name": "Butter, kalt",
           "vorbereitung": "in Flöckchen",
@@ -128,7 +127,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Lorbeerblatt mit den Gewürznelken an der Zwiebel feststecken.",
+          "text": "Lorbeerblatt mit der Gewürznelke an der halben Zwiebel feststecken.",
           "timer": null,
           "waehrend": null
         },
@@ -148,14 +147,14 @@
         },
         {
           "id": "s04",
-          "text": "**30 g** Butter in einem zweiten Topf mit schwerem Boden auf **Stufe 4** schmelzen.",
+          "text": "**15 g** Butter in einem zweiten Topf mit schwerem Boden auf **Stufe 4** schmelzen.",
           "timer": null,
           "waehrend": "bechamel/s03"
         },
         {
           "id": "s05",
-          "text": "**30 g** Mehl einrühren und unter Rühren **3 Minuten** anschwitzen.",
-          "timer": 3,
+          "text": "**15 g** Mehl einrühren und unter Rühren **2 Minuten** anschwitzen.",
+          "timer": 2,
           "frei": false,
           "waehrend": "bechamel/s03",
           "hinweis": "Sie soll weiß bleiben.",
@@ -195,14 +194,14 @@
         },
         {
           "id": "s11",
-          "text": "Gespickte Zwiebel wieder einlegen und **3 g** Salz zugeben.",
+          "text": "Gespickte Zwiebel wieder einlegen und **1,5 g** Salz zugeben.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s12",
-          "text": "**25 Minuten** auf **Stufe 2–3** leise simmern, alle 2–3 Minuten Boden und Ecken rühren.",
-          "timer": 25,
+          "text": "**20 Minuten** auf **Stufe 2–3** leise simmern, alle 2–3 Minuten Boden und Ecken rühren.",
+          "timer": 20,
           "frei": false,
           "waehrend": null,
           "hinweis": "Setzt schnell an: mit dem Teigschaber rühren.",
@@ -223,7 +222,7 @@
         },
         {
           "id": "s15",
-          "text": "**10 g** Butterflöckchen auf der heißen Oberfläche schmelzen lassen.",
+          "text": "**5 g** Butterflöckchen auf der heißen Oberfläche schmelzen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "So bildet sich keine Haut"

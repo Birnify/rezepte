@@ -258,6 +258,23 @@
           "menge": 1,
           "einheit": "l",
           "name": "Geflügelfond, ungesalzen"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "vorrat": true,
+          "skalierung": "fest"
+        },
+        {
+          "menge": 5,
+          "einheit": null,
+          "name": "Pfefferkörner, schwarz"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Beifuß, getrocknet"
         }
       ],
       "schritte": [
@@ -310,6 +327,12 @@
           "timer": null,
           "waehrend": null,
           "hinweis": "Bratensatz vom Blech mitnehmen. Knochen nicht bedeckt? Wasser zugeben."
+        },
+        {
+          "id": "s11",
+          "text": "Lorbeerblatt, Pfefferkörner und Beifuß zugeben.",
+          "timer": null,
+          "waehrend": null
         },
         {
           "id": "s07",

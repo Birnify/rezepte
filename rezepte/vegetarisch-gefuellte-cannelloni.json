@@ -63,7 +63,7 @@
           "vorrat": true
         },
         {
-          "menge": 250,
+          "menge": 400,
           "einheit": "g",
           "name": "Tomaten, püriert"
         },
@@ -90,6 +90,12 @@
           "einheit": null,
           "name": "Chilischote",
           "vorbereitung": "geraspelt, oder Cayennepfeffer"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Oregano",
+          "vorbereitung": "getrocknet"
         }
       ],
       "schritte": [
@@ -114,7 +120,7 @@
         },
         {
           "id": "s03",
-          "text": "Mit den pürierten Tomaten ablöschen und die Sahne zugeben.",
+          "text": "Mit den pürierten Tomaten ablöschen, Sahne und Oregano zugeben.",
           "timer": null,
           "waehrend": null
         },
@@ -161,8 +167,7 @@
         {
           "menge": 150,
           "einheit": "g",
-          "name": "Mozzarella",
-          "vorbereitung": "gerieben"
+          "name": "Ricotta"
         },
         {
           "menge": null,
@@ -183,6 +188,12 @@
           "name": "Muskat",
           "vorrat": true,
           "vorbereitung": "frisch gerieben"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Parmigiano Reggiano",
+          "vorbereitung": "gerieben"
         }
       ],
       "schritte": [
@@ -203,7 +214,7 @@
         },
         {
           "id": "s03",
-          "text": "Mozzarella reiben, mit dem Spinat in den heißen Topf geben und rühren, bis er schmilzt.",
+          "text": "Den Topf ausgießen, Spinat zurückgeben und Ricotta und geriebenen Parmigiano Reggiano unterrühren.",
           "timer": null,
           "waehrend": "sauce/s04"
         },

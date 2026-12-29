@@ -58,8 +58,8 @@
           "vorrat": true
         },
         {
-          "menge": 0.75,
-          "einheit": "TL",
+          "menge": 2,
+          "einheit": "Zehen",
           "name": "Knoblauch",
           "vorbereitung": "fein gehackt"
         },
@@ -84,6 +84,18 @@
           "menge": 1.5,
           "einheit": "TL",
           "name": "Sherry, trocken"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Ingwer",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Chilischote",
+          "vorbereitung": "in feinen Ringen"
         }
       ],
       "schritte": [
@@ -95,7 +107,7 @@
         },
         {
           "id": "s09",
-          "text": "Den Knoblauch fein hacken.",
+          "text": "Knoblauch und Ingwer fein hacken, die Chilischote in feine Ringe schneiden.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Zucker, Sojasauce, Essig und Sherry bereitstellen, später geht es schnell."
@@ -122,7 +134,7 @@
         },
         {
           "id": "s06",
-          "text": "Auf **Stufe 4** zurückschalten, **0,5 EL** Öl in den Wok geben und den Knoblauch kurz anbraten.",
+          "text": "Auf **Stufe 4** zurückschalten, **0,5 EL** Öl in den Wok geben und Knoblauch, Ingwer und Chilischote kurz anbraten.",
           "timer": null,
           "waehrend": null,
           "fertig": "der Knoblauch duftet, aber noch nicht braun ist"

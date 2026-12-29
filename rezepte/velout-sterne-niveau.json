@@ -7,16 +7,16 @@
   "merkmale": [
     "einfrierbar"
   ],
-  "portionen": 4,
+  "portionen": 2,
   "zeiten": {
-    "arbeit": 60,
-    "gesamt": 60,
-    "amTag": 60
+    "arbeit": 50,
+    "gesamt": 50,
+    "amTag": 50
   },
   "bild": "bilder/velout-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 500 ml. Eigenen hellen Fond nehmen; der dunkle Kalbsfond der Sammlung ist ungeeignet.",
+    "Ergibt ca. 250 ml. Eigenen hellen Fond nehmen; der dunkle Kalbsfond der Sammlung ist ungeeignet.",
     "Sauce suprême: 250 ml mit 100 ml Sahne auf Stufe 5 auf 250 ml einkochen, 20 g kalte Butter, Zitronensaft, Salz.",
     "Klümpchen: aufkochen, mixen, passieren. Mehlgeschmack: 10–15 Min. länger simmern. Zu dick: heißen Fond zugeben.",
     "3 Tage gekühlt, 3 Monate eingefroren. Warmhalten: bis 1 Stunde auf Stufe 1–2 mit Butterflöckchen.",
@@ -49,7 +49,7 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 60,
+      "arbeit": 50,
       "geraete": [
         "Topf mit schwerem Boden",
         "Schneebesen",
@@ -59,25 +59,25 @@
       ],
       "zutaten": [
         {
-          "menge": 800,
+          "menge": 400,
           "einheit": "ml",
           "name": "Hühnerfond, hell",
           "vorbereitung": "ungesalzen, zimmerwarm und flüssig"
         },
         {
-          "menge": 24,
+          "menge": 12,
           "einheit": "g",
           "name": "Butter",
           "vorrat": true
         },
         {
-          "menge": 24,
+          "menge": 12,
           "einheit": "g",
           "name": "Mehl Type 405",
           "vorrat": true
         },
         {
-          "menge": 10,
+          "menge": 5,
           "einheit": "g",
           "name": "Butter, kalt",
           "vorbereitung": "in Flöckchen, für die Oberfläche",
@@ -106,27 +106,27 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**800 ml** Hühnerfond abmessen und zimmerwarm, also flüssig, bereitstellen.",
+          "text": "**400 ml** Hühnerfond abmessen und zimmerwarm, also flüssig, bereitstellen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "So klumpt die Sauce später nicht."
         },
         {
           "id": "s02",
-          "text": "**24 g** Butter in einem Topf mit schwerem Boden auf **Stufe 4** aufschäumen lassen.",
+          "text": "**12 g** Butter in einem kleinen Topf mit schwerem Boden auf **Stufe 4** aufschäumen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "**24 g** Mehl auf einmal einrühren.",
+          "text": "**12 g** Mehl auf einmal einrühren.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "**3 Minuten** unter ständigem Rühren mit dem Schneebesen anschwitzen.",
-          "timer": 3,
+          "text": "**2 Minuten** unter ständigem Rühren mit dem Schneebesen anschwitzen.",
+          "timer": 2,
           "frei": false,
           "waehrend": null,
           "hinweis": "Keine Farbe nehmen lassen.",
@@ -166,11 +166,11 @@
         },
         {
           "id": "s10",
-          "text": "**40 Minuten** offen auf **Stufe 3** leise simmern, alle **5 Minuten** am Boden rühren, Schaum und Haut vom Rand abheben.",
-          "timer": 40,
+          "text": "**30 Minuten** offen auf **Stufe 3** leise simmern, alle **5 Minuten** am Boden rühren, Schaum und Haut vom Rand abheben.",
+          "timer": 30,
           "frei": false,
           "waehrend": null,
-          "fertig": "ca. {500} ml übrig sind und nichts mehr nach Mehl schmeckt"
+          "fertig": "ca. {250} ml übrig sind und nichts mehr nach Mehl schmeckt"
         },
         {
           "id": "s11",
@@ -196,7 +196,7 @@
         },
         {
           "id": "s14",
-          "text": "**10 g** Butterflöckchen auf der heißen Oberfläche schmelzen lassen.",
+          "text": "**5 g** Butterflöckchen auf der heißen Oberfläche schmelzen lassen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "So bildet sich keine Haut"

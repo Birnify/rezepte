@@ -151,6 +151,16 @@
           "einheit": "g",
           "name": "Reis",
           "vorbereitung": "als Beilage"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Kreuzkümmel, gemahlen"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Garam Masala"
         }
       ],
       "schritte": [
@@ -176,7 +186,7 @@
         },
         {
           "id": "s04",
-          "text": "Currypaste und **100 g** Belugalinsen **1 Minute** mit anschwitzen.",
+          "text": "Currypaste, Kreuzkümmel und **100 g** Belugalinsen **1 Minute** mit anschwitzen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
@@ -221,7 +231,7 @@
         },
         {
           "id": "s10",
-          "text": "Mit Salz, Pfeffer und **2 TL** Zitronensaft abschmecken.",
+          "text": "Garam Masala und **2 TL** Zitronensaft einrühren, mit Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null
         },

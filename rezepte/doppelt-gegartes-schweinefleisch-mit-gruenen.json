@@ -2,21 +2,22 @@
   "id": "doppelt-gegartes-schweinefleisch-mit-gruenen",
   "titel": "Doppelt gegartes Schweinefleisch mit grünen Bohnen und Erdnüssen",
   "kurztitel": "Schwein mit Bohnen",
-  "untertitel": "doppelt gegart, mit grünen Bohnen und Erdnüssen",
+  "untertitel": "doppelt gegart, mit scharfer Bohnenpaste, grünen Bohnen und Erdnüssen",
   "kategorie": "Hauptspeise",
   "merkmale": [
     "vorbereitbar"
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 45,
-    "gesamt": 240,
-    "amTag": 90
+    "arbeit": 40,
+    "gesamt": 210,
+    "amTag": 35
   },
   "bild": "bilder/doppelt-gegartes-schweinefleisch-mit-gruenen.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/3371241501420065/Doppelt-gegartes-Schweinefleisch-mit-gruenen-Bohnen-und-Erdnuessen.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [
-    "Dazu gekochten Reis servieren."
+    "Dazu gekochten Reis servieren.",
+    "Klassische Art: Schweinebauch erst kochen, dann in Scheiben braten. Ohne Bohnenpaste geht 1 EL Miso mit Chiliflocken."
   ],
   "geraete": [
     "Wok oder große Pfanne"
@@ -27,7 +28,7 @@
   "bausteine": [
     {
       "id": "fleisch",
-      "name": "Mariniertes Fleisch",
+      "name": "Gekochter Schweinebauch",
       "kuerzel": "Mf",
       "farbe": "#1F4E9C",
       "bild": null,
@@ -35,102 +36,62 @@
         "tage": 1,
         "text": "am Vortag",
         "lagerung": "Kühlschrank",
-        "hinweis": "zwischendurch wenden"
+        "hinweis": "abgedeckt im Ganzen kalt stellen"
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 20,
+      "arbeit": 10,
       "geraete": [],
       "zutaten": [
         {
           "menge": 375,
           "einheit": "g",
-          "name": "Schweinebraten"
-        },
-        {
-          "menge": 1,
-          "einheit": null,
-          "name": "Thai-Chilischote",
-          "vorbereitung": "in dünnen Scheiben",
-          "skalierung": "ganz"
+          "name": "Schweinebauch",
+          "vorbereitung": "am Stück, ohne Knochen und Schwarte"
         },
         {
           "menge": 10,
           "einheit": "g",
           "name": "Ingwer",
-          "vorbereitung": "fein gewürfelt"
+          "vorbereitung": "in Scheiben"
         },
         {
           "menge": 1,
-          "einheit": "Zehe",
-          "name": "Knoblauch",
-          "vorbereitung": "groß, fein gewürfelt"
-        },
-        {
-          "menge": 1,
-          "einheit": "EL",
-          "name": "Sherry, trocken"
-        },
-        {
-          "menge": 1.5,
-          "einheit": "EL",
-          "name": "Sojasauce, hell"
-        },
-        {
-          "menge": 1,
-          "einheit": "EL",
-          "name": "Sojasauce, dunkel"
+          "einheit": "TL",
+          "name": "Salz",
+          "vorrat": true
         }
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "Schweinebraten in ca. **4 mm** dünne Scheiben schneiden.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Rohes Fleisch verwenden. 30 Min. angefroren lässt es sich dünner schneiden."
-        },
-        {
-          "id": "s02",
-          "text": "Wasser in einem Topf auf **Stufe 9** aufkochen.",
+          "id": "s08",
+          "text": "Ingwer in Scheiben schneiden, mit Schweinebauch und **1 TL** Salz in einen Topf geben, mit kaltem Wasser bedecken und auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
         {
-          "id": "s03",
-          "text": "Fleisch hineingeben und alles einmal aufkochen lassen.",
-          "timer": null,
-          "waehrend": null,
-          "fertig": "das Wasser wieder kocht und das Fleisch außen nicht mehr rosa ist"
-        },
-        {
-          "id": "s04",
-          "text": "In ein Sieb gießen, ca. **20 Minuten** gut abtropfen und auskühlen lassen.",
-          "timer": 20,
+          "id": "s09",
+          "text": "Schaum abschöpfen und den Schweinebauch halb zugedeckt **35 Minuten** auf **Stufe 3** sanft kochen.",
+          "timer": 35,
           "frei": true,
           "waehrend": null,
-          "fertig": "nichts mehr tropft und das Fleisch abgekühlt ist",
+          "fertig": "ein Messer leicht hineingleitet und klarer Saft austritt"
+        },
+        {
+          "id": "s10",
+          "text": "Den Schweinebauch aus dem Sud heben und abtropfen lassen.",
+          "timer": null,
+          "waehrend": null,
           "hinweis": "Den Herd ausschalten."
         },
         {
-          "id": "s05",
-          "text": "Thai-Chilischote in Scheiben schneiden, Ingwer und Knoblauch fein würfeln.",
-          "timer": null,
-          "waehrend": "fleisch/s04"
-        },
-        {
-          "id": "s06",
-          "text": "Fleisch, Thai-Chilischote, Ingwer, Knoblauch, **1 EL** Sherry, **1,5 EL** Sojasauce, hell, und **1 EL** Sojasauce, dunkel, in einer Schüssel mischen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s07",
-          "text": "Das Fleisch mindestens **2 Stunden** im Kühlschrank marinieren.",
+          "id": "s11",
+          "text": "Abgedeckt mindestens **2 Stunden** im Kühlschrank durchkühlen lassen.",
           "timer": 120,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Abgedeckt, zwischendurch wenden. Am besten über Nacht."
+          "hinweis": "Kalt lässt er sich dünn schneiden. Am besten über Nacht.",
+          "fertig": "das Fleisch fest und durch und durch kalt ist"
         }
       ]
     },
@@ -203,11 +164,11 @@
         "tage": 0,
         "text": "am Tag",
         "lagerung": null,
-        "hinweis": "1 Std. vorher abtropfen lassen"
+        "hinweis": null
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 15,
+      "arbeit": 20,
       "braucht": [
         "fleisch",
         "bohnen"
@@ -217,24 +178,16 @@
       ],
       "zutaten": [
         {
-          "menge": null,
-          "einheit": null,
+          "menge": 1,
+          "einheit": "EL",
           "name": "Öl, neutral",
-          "vorbereitung": "Sonnenblumenöl zum Braten",
           "vorrat": true
         },
         {
           "menge": 1.5,
           "einheit": "TL",
           "name": "Sojabohnen, fermentiert",
-          "vorbereitung": "schwarz"
-        },
-        {
-          "menge": 1,
-          "einheit": "TL",
-          "name": "Speisestärke",
-          "vorbereitung": "gehäuft",
-          "vorrat": true
+          "vorbereitung": "schwarz, grob gehackt"
         },
         {
           "menge": 15,
@@ -249,67 +202,110 @@
           "vorrat": true
         },
         {
-          "menge": null,
-          "einheit": null,
-          "name": "Sojasauce, hell",
-          "vorbereitung": "nach Bedarf"
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sojasauce, hell"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Bohnenpaste, scharf",
+          "vorbereitung": "Doubanjiang, aus dem Asialaden"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Ingwer",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sherry, trocken"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Sojasauce, dunkel"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zucker",
+          "vorrat": true
         }
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "Ca. **1 Stunde** vorher das Fleisch im Sieb abtropfen lassen, die Marinade in einer Schüssel auffangen.",
-          "timer": 60,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "keine Marinade mehr vom Fleisch tropft",
-          "hinweis": "Sieb samt Schüssel kalt stellen. An den Reis denken, falls es welchen dazu gibt."
-        },
-        {
-          "id": "s08",
-          "text": "Die Stärke mit {2} EL kaltem Wasser glatt rühren.",
+          "id": "s09",
+          "text": "Den kalten Schweinebauch in ca. **3 mm** dünne Scheiben schneiden.",
           "timer": null,
-          "waehrend": "anrichten/s01"
+          "waehrend": null
         },
         {
-          "id": "s02",
+          "id": "s10",
+          "text": "Knoblauch und Ingwer fein, Sojabohnen grob hacken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s11",
+          "text": "Sherry, Sojasauce, hell, Sojasauce, dunkel, und Zucker in einer Schale verrühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Alles griffbereit stellen, im Wok geht es schnell."
+        },
+        {
+          "id": "s12",
           "text": "Öl im Wok oder in einer großen Pfanne auf **Stufe 8** erhitzen.",
           "timer": null,
+          "waehrend": null,
+          "fertig": "das Öl leicht schimmert"
+        },
+        {
+          "id": "s13",
+          "text": "Schweinebauch zugeben und **3–4 Minuten** unter Rühren braten.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Es kann spritzen. Zu viel Fett: bis auf etwa {2} EL abgießen.",
+          "fertig": "das Fett austritt und sich die Ränder bräunen und wellen"
+        },
+        {
+          "id": "s14",
+          "text": "Auf **Stufe 5** schalten, Fleisch an den Rand schieben und die Bohnenpaste **30 Sekunden** im Fett rösten.",
+          "timer": 0.5,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "das Fett rot ist und die Paste duftet"
+        },
+        {
+          "id": "s15",
+          "text": "Knoblauch, Ingwer und Sojabohnen **30 Sekunden** mitbraten.",
+          "timer": 0.5,
+          "frei": false,
           "waehrend": null
         },
         {
-          "id": "s03",
-          "text": "Das Fleisch darin pfannenrühren.",
-          "timer": null,
+          "id": "s16",
+          "text": "Bohnen und die angerührte Sauce zugeben und auf **Stufe 8** ca. **2 Minuten** unter Rühren braten.",
+          "timer": 2,
+          "frei": false,
           "waehrend": null,
-          "fertig": "das Fleisch heiß und am Rand gebräunt ist"
+          "fertig": "die Bohnen ganz heiß sind und die Sauce alles glänzend überzieht"
         },
         {
-          "id": "s04",
-          "text": "Bohnen, Sojabohnen und Marinade zugeben und unter Rühren sprudelnd aufkochen.",
+          "id": "s17",
+          "text": "Mit Pfeffer abschmecken und die Erdnüsse darüberstreuen.",
           "timer": null,
           "waehrend": null,
-          "fertig": "die Bohnen ganz heiß sind"
-        },
-        {
-          "id": "s05",
-          "text": "Die angerührte Stärke noch einmal umrühren, zugeben und kurz aufkochen.",
-          "timer": null,
-          "waehrend": null,
-          "fertig": "die Sauce glänzt und leicht bindet"
-        },
-        {
-          "id": "s06",
-          "text": "Zum Schluss die Erdnüsse zugeben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s07",
-          "text": "Mit schwarzem Pfeffer und bei Bedarf Sojasauce abschmecken.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Danach den Herd ausschalten."
+          "hinweis": "Erst kosten: Bohnenpaste und Sojabohnen sind salzig. Danach den Herd ausschalten."
         }
       ]
     }

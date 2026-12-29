@@ -8,7 +8,7 @@
     "vorbereitbar",
     "vegetarisch"
   ],
-  "portionen": 4,
+  "portionen": 2,
   "zeiten": {
     "arbeit": 40,
     "gesamt": 400,
@@ -19,8 +19,8 @@
   "notizen": [
     "Ohne rohes Ei: Das Eigelb wird bei 78 °C erhitzt. Abgedeckt 3 Tage im Kühlschrank, am zweiten Tag am besten.",
     "Körnig: Schokolade zu kalt oder Sahne zu steif. Flach und schwer: zu lange gerührt oder Masse zu warm.",
-    "Kuvertüre mit 55–60 % Kakao: 125 g nehmen und nur 15 g Zucker. Milchkuvertüre bindet zu schwach.",
-    "Varianten: 15 ml Rum, Cognac oder Espresso statt 15 ml Wasser; Abrieb von einer halben Bio-Orange in die Kuvertüre.",
+    "Kuvertüre mit 55–60 % Kakao: 63 g nehmen und nur 8 g Zucker. Milchkuvertüre bindet zu schwach.",
+    "Varianten: 8 ml Rum, Cognac oder Espresso statt 8 ml Wasser; Abrieb von einer halben Bio-Orange in die Kuvertüre.",
     "Dazu: Fleur de Sel und ein paar Tropfen Olivenöl, Orangenfilets oder Himbeeren.",
     "Bild: https://commons.wikimedia.org/wiki/File:Chocolate_coffee_mousse.jpg (CC BY 2.0, Wikimedia Commons)"
   ],
@@ -55,32 +55,32 @@
       ],
       "zutaten": [
         {
-          "menge": 180,
+          "menge": 90,
           "einheit": "g",
           "name": "Sahne, mind. 30 %",
           "vorbereitung": "kalt"
         },
         {
-          "menge": 110,
+          "menge": 55,
           "einheit": "g",
           "name": "Kuvertüre, dunkel",
           "vorbereitung": "65–70 % Kakao, fein gehackt"
         },
         {
-          "menge": 36,
+          "menge": 18,
           "einheit": "g",
           "name": "Eigelb",
           "vorbereitung": "1 Eigelb Größe M wiegt ca. 18 g",
           "vorrat": true
         },
         {
-          "menge": 25,
+          "menge": 12,
           "einheit": "g",
           "name": "Zucker",
           "vorrat": true
         },
         {
-          "menge": 20,
+          "menge": 10,
           "einheit": "ml",
           "name": "Wasser",
           "vorrat": true
@@ -95,20 +95,20 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**180 g** kalte Sahne halbsteif schlagen.",
+          "text": "**90 g** kalte Sahne halbsteif schlagen.",
           "timer": null,
           "waehrend": null,
           "fertig": "die Spitzen weich umkippen und glänzen"
         },
         {
           "id": "s02",
-          "text": "**45 g** Sahne abnehmen und bei Raumtemperatur lassen, Rest kalt stellen.",
+          "text": "**25 g** Sahne abnehmen und bei Raumtemperatur lassen, Rest kalt stellen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s18",
-          "text": "**110 g** Kuvertüre fein hacken und in eine Metallschüssel geben.",
+          "text": "**55 g** Kuvertüre fein hacken und in eine Metallschüssel geben.",
           "timer": null,
           "waehrend": null
         },
@@ -127,26 +127,27 @@
         },
         {
           "id": "s06",
-          "text": "Eigelb, **25 g** Zucker, **20 ml** Wasser und Salz in einer zweiten Metallschüssel verrühren.",
+          "text": "Eigelb, **12 g** Zucker, **10 ml** Wasser und Salz in einer zweiten Metallschüssel verrühren.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Ca. {2} Eigelb. Das wird die Pâte à bombe."
+          "hinweis": "Ca. {1} Eigelb, daher eine kleine Schüssel nehmen. Das wird die Pâte à bombe."
         },
         {
           "id": "s08",
-          "text": "Eigelbmasse über dem Wasserbad auf **Stufe 4** mit dem Schneebesen **3–4 Minuten** aufschlagen.",
-          "timer": 3,
+          "text": "Eigelbmasse über dem Wasserbad auf **Stufe 4** mit dem Schneebesen **2–3 Minuten** aufschlagen.",
+          "timer": 2,
           "frei": false,
           "waehrend": null,
-          "fertig": "sie 78 °C hat und dickschaumig ist"
+          "fertig": "sie 78 °C hat und dickschaumig ist",
+          "hinweis": "Kleine, tiefe Schüssel; zum Messen schräg halten, damit der Fühler eintaucht."
         },
         {
           "id": "s09",
-          "text": "Vom Wasserbad nehmen und **3–4 Minuten** mit dem Handrührer kalt schlagen.",
-          "timer": 3,
+          "text": "Vom Wasserbad nehmen und **2–3 Minuten** mit dem Handrührer kalt schlagen.",
+          "timer": 2,
           "frei": false,
           "waehrend": null,
-          "hinweis": "höchste Geschwindigkeit",
+          "hinweis": "Höchste Geschwindigkeit; bei so wenig Masse nur einen Quirl einsetzen.",
           "fertig": "die Masse hell und dick ist, im Band fällt und ca. 28–30 °C hat"
         },
         {
@@ -158,7 +159,7 @@
         },
         {
           "id": "s11",
-          "text": "Die **45 g** Sahne zügig in die Kuvertüre rühren, bis sie elastisch glänzt.",
+          "text": "Die **25 g** Sahne zügig in die Kuvertüre rühren, bis sie elastisch glänzt.",
           "timer": null,
           "waehrend": null
         },
@@ -171,7 +172,7 @@
         },
         {
           "id": "s13",
-          "text": "Die übrigen **135 g** kalte Sahne einmal kurz durchrühren.",
+          "text": "Die übrigen **65 g** kalte Sahne einmal kurz durchrühren.",
           "timer": null,
           "waehrend": null
         },

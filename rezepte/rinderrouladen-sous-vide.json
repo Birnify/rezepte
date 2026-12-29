@@ -7,9 +7,9 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 55,
-    "gesamt": 660,
-    "amTag": 660
+    "arbeit": 65,
+    "gesamt": 790,
+    "amTag": 790
   },
   "bild": "bilder/rinderrouladen-sous-vide.jpg",
   "quelle": "https://sous-vide-profi.de/rezepte/rinderrouladen-sous-vide/",
@@ -34,7 +34,7 @@
         "tage": 0,
         "text": "am Tag",
         "lagerung": null,
-        "hinweis": "10 Std. Garzeit, früh anfangen"
+        "hinweis": "12 Std. Garzeit, früh anfangen"
       },
       "arbeit": 30,
       "merkmale": [],
@@ -179,8 +179,8 @@
         },
         {
           "id": "s09",
-          "text": "Die Rouladen im Beutel **10 Stunden** im Wasserbad sous-vide garen.",
-          "timer": 600,
+          "text": "Die Rouladen im Beutel **12 Stunden** im Wasserbad sous-vide garen.",
+          "timer": 720,
           "frei": true,
           "waehrend": null,
           "fertig": "das Fleisch im Beutel auf Druck mürbe nachgibt"
@@ -199,7 +199,7 @@
         "lagerung": null,
         "hinweis": null
       },
-      "arbeit": 25,
+      "arbeit": 35,
       "braucht": [
         "rouladen"
       ],
@@ -218,9 +218,54 @@
           "menge": 250,
           "einheit": "ml",
           "name": "Rinderbrühe"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Karotten",
+          "vorbereitung": "sehr fein gewürfelt"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "vorbereitung": "sehr fein gewürfelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true
         }
       ],
       "schritte": [
+        {
+          "id": "s09",
+          "text": "Karotten und Knollensellerie schälen und **0,5 cm** klein würfeln.",
+          "timer": null,
+          "waehrend": "rouladen/s09"
+        },
+        {
+          "id": "s10",
+          "text": "Karotten und Knollensellerie in **1 EL** Öl in der Edelstahlpfanne auf **Stufe 6** ca. **6 Minuten** rösten.",
+          "timer": 6,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "das Gemüse gebräunt ist",
+          "hinweis": "Die Rouladen bleiben solange im heißen Wasserbad."
+        },
+        {
+          "id": "s11",
+          "text": "Tomatenmark zugeben und **1 Minute** mitrösten.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": null
+        },
         {
           "id": "s01",
           "text": "Die Rouladen aus dem Beutel nehmen und den Saft auffangen.",
@@ -229,7 +274,7 @@
         },
         {
           "id": "s02",
-          "text": "Die Rouladen abgedeckt ruhen lassen.",
+          "text": "Die Rouladen abgedeckt warm halten.",
           "timer": null,
           "waehrend": null
         },
@@ -258,8 +303,8 @@
         },
         {
           "id": "s06",
-          "text": "Die Rouladen **5 Minuten** auf **Stufe 2** in der Sauce erwärmen, einmal wenden.",
-          "timer": 5,
+          "text": "Die Rouladen zugedeckt **8 Minuten** auf **Stufe 2** in der Sauce erwärmen, einmal wenden.",
+          "timer": 8,
           "waehrend": null,
           "frei": false,
           "fertig": "die Rouladen auch innen heiß sind"

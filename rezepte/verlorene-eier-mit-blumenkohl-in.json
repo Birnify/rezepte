@@ -131,7 +131,7 @@
           "name": "Milch"
         },
         {
-          "menge": 1,
+          "menge": 2,
           "einheit": "EL",
           "name": "Senf"
         },
@@ -142,7 +142,7 @@
           "vorrat": true
         },
         {
-          "menge": 2,
+          "menge": 1,
           "einheit": "EL",
           "name": "Weinessig"
         },

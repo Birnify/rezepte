@@ -97,10 +97,15 @@
           "name": "Milch, 0,3 % Fett"
         },
         {
-          "menge": 2,
+          "menge": 3,
           "einheit": "TL",
           "name": "Speisestärke",
           "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zitronensaft"
         }
       ],
       "schritte": [
@@ -170,7 +175,7 @@
         },
         {
           "id": "s10",
-          "text": "Mit Salz und Pfeffer abschmecken.",
+          "text": "Mit **1 TL** Zitronensaft, Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Herd ausschalten."

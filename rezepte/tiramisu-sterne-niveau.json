@@ -8,8 +8,8 @@
     "vorbereitbar",
     "vegetarisch"
   ],
-  "portionen": 3,
-  "ansatz": 4,
+  "portionen": 2,
+  "ansatz": 3,
   "zeiten": {
     "arbeit": 40,
     "gesamt": 420,
@@ -18,9 +18,9 @@
   "bild": "bilder/tiramisu-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt 3–4 Portionen (1 Form ca. 18 × 12 cm, 6 cm hoch); doppelte Menge in zwei Formen. Hält 2–3 Tage.",
-    "Ohne Alkohol: 30 ml Wasser statt Marsala ins Sabayon, im Espresso weglassen. Mit Amaretto nur 50 g Zucker.",
-    "Klassisch: statt Sahne 2 Eiweiß mit 10 g Zucker steif schlagen, unterheben. Rohes Ei: binnen 24 Stunden essen.",
+    "Ergibt 2–3 Portionen (1 Form ca. 12 × 12 cm, 6 cm hoch); doppelte Menge in zwei Formen. Hält 2–3 Tage.",
+    "Ohne Alkohol: 20 ml Wasser statt Marsala ins Sabayon, im Espresso weglassen. Mit Amaretto nur 33 g Zucker.",
+    "Klassisch: statt Sahne 1 Eiweiß mit 7 g Zucker steif schlagen, unterheben. Rohes Ei: binnen 24 Stunden essen.",
     "Echte Savoiardi nehmen. Statt Espresso geht Moka- oder starker Filterkaffee; etwas bleibt übrig.",
     "Pfütze am Boden: zu lange getaucht. Flüssige Creme: Sabayon zu warm oder Mascarpone zu lange gerührt.",
     "Bild: https://commons.wikimedia.org/wiki/File:Tiramisu_-_Raffaele_Diomede.jpg (CC BY 2.0, Wikimedia Commons)"
@@ -32,7 +32,7 @@
     "Teigschaber",
     "Palette",
     "feines Sieb",
-    "Form ca. 18 × 12 cm"
+    "Form ca. 12 × 12 cm"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -59,58 +59,58 @@
         "Küchenthermometer",
         "Teigschaber",
         "Palette",
-        "Form ca. 18 × 12 cm"
+        "Form ca. 12 × 12 cm"
       ],
       "zutaten": [
         {
-          "menge": 150,
+          "menge": 100,
           "einheit": "ml",
           "name": "Espresso",
           "vorbereitung": "frisch gebrüht, 1 einfacher Espresso hat ca. 30 ml"
         },
         {
-          "menge": 50,
+          "menge": 35,
           "einheit": "ml",
           "name": "Marsala secco",
           "vorbereitung": "für Espresso und Sabayon"
         },
         {
-          "menge": 55,
+          "menge": 36,
           "einheit": "g",
           "name": "Eigelb",
           "vorrat": true,
           "vorbereitung": "1 Eigelb Größe M wiegt ca. 18 g"
         },
         {
-          "menge": 55,
+          "menge": 36,
           "einheit": "g",
           "name": "Zucker",
           "vorrat": true
         },
         {
-          "menge": 250,
+          "menge": 165,
           "einheit": "g",
           "name": "Mascarpone",
           "vorbereitung": "kalt"
         },
         {
-          "menge": 100,
+          "menge": 65,
           "einheit": "ml",
           "name": "Sahne, mind. 30 %",
           "vorbereitung": "kalt"
         },
         {
-          "menge": 14,
+          "menge": 10,
           "einheit": null,
           "name": "Löffelbiskuits",
-          "vorbereitung": "Savoiardi, ca. 120 g",
+          "vorbereitung": "Savoiardi, ca. 85 g",
           "skalierung": "ganz"
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "**150 ml** Espresso brühen, mit **20 ml** Marsala in eine flache Schale gießen und ca. **30 Minuten** kalt stellen.",
+          "text": "**100 ml** Espresso brühen, mit **15 ml** Marsala in eine flache Schale gießen und ca. **30 Minuten** kalt stellen.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
@@ -125,15 +125,15 @@
         },
         {
           "id": "s03",
-          "text": "**55 g** Eigelb, **55 g** Zucker und **30 ml** Marsala in einer Metallschüssel verrühren und auf den Topf setzen.",
+          "text": "**36 g** Eigelb, **36 g** Zucker und **20 ml** Marsala in einer Metallschüssel verrühren und auf den Topf setzen.",
           "timer": null,
           "waehrend": "creme/s01",
           "hinweis": "Die Schüssel darf das Wasser nicht berühren."
         },
         {
           "id": "s05",
-          "text": "Mit Handrührer oder Schneebesen **4–6 Minuten** auf **78 °C** schlagen.",
-          "timer": 4,
+          "text": "Mit Handrührer oder Schneebesen **3–5 Minuten** auf **78 °C** schlagen.",
+          "timer": 3,
           "frei": false,
           "waehrend": "creme/s01",
           "hinweis": "Das Volumen verdreifacht sich",
@@ -148,15 +148,15 @@
         },
         {
           "id": "s07",
-          "text": "Das Sabayon **3–4 Minuten** weiterschlagen, bis es unter **25 °C** hat.",
-          "timer": 3,
+          "text": "Das Sabayon **2–3 Minuten** weiterschlagen, bis es unter **25 °C** hat.",
+          "timer": 2,
           "frei": false,
           "waehrend": "creme/s01",
           "hinweis": "Warm verflüssigt es die Mascarpone"
         },
         {
           "id": "s08",
-          "text": "**250 g** Mascarpone in großer Schüssel mit dem Teigschaber **10–15 Sekunden** glatt rühren.",
+          "text": "**165 g** Mascarpone in großer Schüssel mit dem Teigschaber **10–15 Sekunden** glatt rühren.",
           "timer": null,
           "waehrend": "creme/s01",
           "hinweis": "Nicht schlagen, sonst wird sie körnig"
@@ -169,7 +169,7 @@
         },
         {
           "id": "s11",
-          "text": "**100 ml** kalte Sahne halbsteif schlagen.",
+          "text": "**65 ml** kalte Sahne halbsteif schlagen.",
           "timer": null,
           "waehrend": "creme/s01",
           "fertig": "sie weiche Spitzen bildet"
@@ -189,7 +189,7 @@
         },
         {
           "id": "s15",
-          "text": "Die Hälfte der Creme (ca. **{240} g**) darauf verstreichen.",
+          "text": "Die Hälfte der Creme (ca. **{160} g**) darauf verstreichen.",
           "timer": null,
           "waehrend": null
         },
@@ -239,7 +239,7 @@
       ],
       "zutaten": [
         {
-          "menge": 10,
+          "menge": 7,
           "einheit": "g",
           "name": "Backkakao",
           "vorbereitung": "ungesüßt"
@@ -248,7 +248,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**10 g** Backkakao durch ein feines Sieb gleichmäßig über die Oberfläche stäuben.",
+          "text": "**7 g** Backkakao durch ein feines Sieb gleichmäßig über die Oberfläche stäuben.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Erst direkt vor dem Servieren, sonst wird der Kakao fleckig."

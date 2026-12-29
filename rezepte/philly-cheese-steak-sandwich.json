@@ -93,7 +93,7 @@
           "menge": 250,
           "einheit": "g",
           "name": "Rindersteak",
-          "vorbereitung": "in sehr dünne Scheiben"
+          "vorbereitung": "Ribeye (Entrecôte), in sehr dünne Scheiben"
         },
         {
           "menge": 220,
@@ -104,8 +104,9 @@
         {
           "menge": 2,
           "einheit": null,
-          "name": "Baguettebrötchen, groß",
-          "skalierung": "ganz"
+          "name": "Hotdog-Brötchen, groß",
+          "skalierung": "ganz",
+          "vorbereitung": "weich, ca. 20 cm lang"
         }
       ],
       "schritte": [
@@ -117,7 +118,7 @@
         },
         {
           "id": "s03",
-          "text": "Die Baguettebrötchen längs durchschneiden und etwas aushöhlen.",
+          "text": "Die Hotdog-Brötchen längs durchschneiden.",
           "timer": null,
           "waehrend": null
         },

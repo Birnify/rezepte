@@ -2,7 +2,7 @@
   "id": "iskender-auflauf-mit-schafskaesesauce",
   "titel": "Iskender-Auflauf mit Schafskäsesauce",
   "kurztitel": "Iskender-Auflauf",
-  "untertitel": "geschnetzeltes Fleisch auf Fladenbrot mit kalter Tomatensauce",
+  "untertitel": "geschnetzeltes Fleisch auf Fladenbrot mit Joghurt und brauner Butter",
   "kategorie": "Hauptspeise",
   "merkmale": [],
   "portionen": 2,
@@ -18,7 +18,8 @@
   ],
   "geraete": [
     "Edelstahlpfanne",
-    "Auflaufform"
+    "Auflaufform",
+    "kleiner Topf"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -331,7 +332,8 @@
       ],
       "geraete": [
         "Edelstahlpfanne",
-        "Auflaufform"
+        "Auflaufform",
+        "kleiner Topf"
       ],
       "zutaten": [
         {
@@ -357,6 +359,24 @@
           "einheit": null,
           "name": "Petersilie, glatt",
           "vorbereitung": "gehackt"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Naturjoghurt",
+          "vorbereitung": "zimmerwarm"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
         }
       ],
       "schritte": [
@@ -367,7 +387,8 @@
           "frei": true,
           "waehrend": null,
           "fertig": "der Ofen die Temperatur erreicht hat",
-          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" },
+          "hinweis": "Den Joghurt jetzt aus dem Kühlschrank nehmen."
         },
         {
           "id": "s02",
@@ -422,11 +443,31 @@
           "waehrend": "anrichten/s07"
         },
         {
+          "id": "s10",
+          "text": "Joghurt mit etwas Salz glatt rühren.",
+          "timer": null,
+          "waehrend": "anrichten/s07"
+        },
+        {
+          "id": "s11",
+          "text": "**30 g** Butter in einem kleinen Topf auf **Stufe 5** aufschäumen und bräunen.",
+          "timer": null,
+          "waehrend": "anrichten/s07",
+          "hinweis": "Dabeibleiben, sie verbrennt schnell. Danach vom Herd ziehen, Herd ausschalten.",
+          "fertig": "die Butter hellbraun ist und nussig riecht"
+        },
+        {
           "id": "s08",
-          "text": "Den Ofen ausschalten, den Auflauf mit schwarzen Oliven und Petersilie bestreuen und sofort servieren.",
+          "text": "Den Ofen ausschalten, den Auflauf mit schwarzen Oliven und Petersilie bestreuen.",
           "timer": null,
           "waehrend": null,
           "geraet": null
+        },
+        {
+          "id": "s12",
+          "text": "Auflauf mit dem Joghurt anrichten, die braune Butter darüberträufeln und sofort servieren.",
+          "timer": null,
+          "waehrend": null
         }
       ]
     }

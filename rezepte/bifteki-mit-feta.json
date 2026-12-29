@@ -107,6 +107,12 @@
           "einheit": "g",
           "name": "Feta",
           "vorbereitung": "in kleinen Würfeln"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "fein gehackt"
         }
       ],
       "schritte": [
@@ -126,13 +132,13 @@
         },
         {
           "id": "s03",
-          "text": "Petersilie fein hacken.",
+          "text": "Petersilie und Knoblauch fein hacken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s05",
-          "text": "Rinderhackfleisch, Zwiebel, Petersilie, Oregano, Salz, Pfeffer und Kreuzkümmel in eine Schüssel geben.",
+          "text": "Rinderhackfleisch, Zwiebel, Petersilie, Knoblauch, Oregano, Salz, Pfeffer und Kreuzkümmel in eine Schüssel geben.",
           "timer": null,
           "waehrend": null
         },

@@ -108,9 +108,9 @@
       ],
       "zutaten": [
         {
-          "menge": 1,
+          "menge": 2,
           "einheit": null,
-          "name": "Aubergine",
+          "name": "Auberginen",
           "vorbereitung": "klein"
         },
         {
@@ -120,7 +120,7 @@
           "vorrat": true
         },
         {
-          "menge": 1,
+          "menge": 2,
           "einheit": "EL",
           "name": "Öl, neutral",
           "vorrat": true
@@ -129,19 +129,19 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Aubergine streifenweise schälen, einen Teil der Schale stehen lassen.",
+          "text": "Auberginen streifenweise schälen, einen Teil der Schale stehen lassen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Die Aubergine in ca. {=2} cm große Stücke schneiden.",
+          "text": "Die Auberginen in ca. {=2} cm große Stücke schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
-          "text": "Die Aubergine in einer Schüssel **10 Minuten** in Salzwasser legen, damit die Bitterstoffe austreten.",
+          "text": "Die Auberginen in einer Schüssel **10 Minuten** in Salzwasser legen, damit die Bitterstoffe austreten.",
           "timer": 10,
           "frei": true,
           "waehrend": null,
@@ -158,13 +158,13 @@
         },
         {
           "id": "s05",
-          "text": "Aubergine abgießen, gut trocken tupfen und in eine Auflaufform geben.",
+          "text": "Auberginen abgießen, gut trocken tupfen und in eine Auflaufform geben.",
           "timer": null,
           "waehrend": "auberginen/s04"
         },
         {
           "id": "s06",
-          "text": "Salzen und mit **1 EL** Öl beträufeln.",
+          "text": "Salzen und mit **2 EL** Öl beträufeln.",
           "timer": null,
           "waehrend": "auberginen/s04",
           "hinweis": "Nur sparsam salzen, die Stücke lagen schon in Salzwasser."

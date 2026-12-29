@@ -2,23 +2,24 @@
   "id": "mayonnaise-sterne-niveau",
   "titel": "Mayonnaise (Sterne-Niveau)",
   "kurztitel": "Mayonnaise",
-  "untertitel": "Mit dem Stabmixer oder von Hand, mit Dijon-Senf",
+  "untertitel": "Mit dem Stabmixer in einer Minute, mit Dijon-Senf",
   "kategorie": "Soßen",
   "merkmale": [
     "vegetarisch"
   ],
-  "portionen": 1,
+  "portionen": 2,
   "zeiten": {
-    "arbeit": 15,
-    "gesamt": 110,
-    "amTag": 110
+    "arbeit": 10,
+    "gesamt": 100,
+    "amTag": 100
   },
   "bild": "bilder/mayonnaise-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 250 g. Mit dem Stabmixer (1 Ei) leichter und heller, von Hand (2 Eigelb) dichter. Zutaten nur für eine Variante nehmen.",
-    "Rohes Ei: höchstens 10 Tage nach Legedatum verwenden; Mayonnaise max. 24 Std. bei 4 °C, nicht einfrieren.",
-    "Nicht für Schwangere, Kleinkinder, Ältere und Immungeschwächte. Höchstens 1 Std. ungekühlt.",
+    "Ergibt ca. 250 g: weniger geht nicht, ein ganzes Ei ist das Minimum.",
+    "Von Hand: 2 Eigelb statt Ei, 1 TL Wasser, Senf, Salz und Säure verrühren, Öl erst tropfenweise, dann im Strahl einschlagen.",
+    "Rohes Ei: höchstens 10 Tage nach Legedatum. Max. 24 Std. bei 4 °C, nicht einfrieren, höchstens 1 Std. ungekühlt.",
+    "Nicht für Schwangere, Kleinkinder, Ältere und Immungeschwächte.",
     "Gerinnt: 1 Eigelb mit 1 TL Senf verrühren, die Masse erst tropfenweise, dann im Strahl einschlagen.",
     "Aioli: 1 kleine Knoblauchzehe mit dem Salz im Mörser zu Paste reiben, mit dem Senf zugeben.",
     "Bild: https://commons.wikimedia.org/wiki/File:Mayonnaise_(1).jpg (CC BY 2.0, Wikimedia Commons)"
@@ -26,9 +27,7 @@
   "geraete": [
     "Stabmixer",
     "hoher schmaler Becher",
-    "Schneebesen",
-    "Schraubglas",
-    "runde Schüssel"
+    "Schraubglas"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -48,36 +47,19 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 15,
+      "arbeit": 10,
       "geraete": [
         "Stabmixer",
         "hoher schmaler Becher",
-        "Schneebesen",
-        "Schraubglas",
-        "runde Schüssel"
+        "Schraubglas"
       ],
       "zutaten": [
         {
           "menge": 1,
           "einheit": null,
           "name": "Ei, Größe M",
-          "vorbereitung": "nur Stabmixer; sehr frisch, zimmerwarm",
+          "vorbereitung": "sehr frisch, zimmerwarm",
           "skalierung": "ganz",
-          "vorrat": true
-        },
-        {
-          "menge": 2,
-          "einheit": null,
-          "name": "Eigelb",
-          "vorbereitung": "nur von Hand; Größe M, sehr frisch",
-          "skalierung": "ganz",
-          "vorrat": true
-        },
-        {
-          "menge": 1,
-          "einheit": "TL",
-          "name": "Wasser",
-          "vorbereitung": "nur von Hand",
           "vorrat": true
         },
         {
@@ -125,66 +107,33 @@
         },
         {
           "id": "s02",
-          "text": "Stabmixer: **3 g** Salz in **8 g** Zitronensaft und Essig im Becher lösen.",
+          "text": "**3 g** Salz in **8 g** Zitronensaft und Essig im Becher lösen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Becher kaum breiter als der Mixfuß. Von Hand: gleich zur ersten „Von Hand“-Karte."
+          "hinweis": "Der Becher soll kaum breiter sein als der Mixfuß."
         },
         {
           "id": "s03",
-          "text": "Stabmixer: **1 Ei** aufschlagen und mit dem Senf zugeben, den Dotter nicht verletzen.",
+          "text": "**1 Ei** aufschlagen und mit dem Senf zugeben, den Dotter nicht verletzen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "Stabmixer: **180 g** Öl darübergießen und **30 Sekunden** stehen lassen.",
+          "text": "**180 g** Öl darübergießen und **30 Sekunden** stehen lassen.",
           "timer": null,
           "waehrend": null,
           "fertig": "sich das Öl oben abgesetzt hat"
         },
         {
           "id": "s05",
-          "text": "Stabmixer: Bis zum Boden über den Dotter setzen, höchste Stufe, **10–15 Sekunden** nicht bewegen.",
+          "text": "Stabmixer bis zum Boden über den Dotter setzen und auf höchster Stufe **10–15 Sekunden** nicht bewegen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s06",
-          "text": "Stabmixer: In ca. **15 Sekunden** hochziehen und kippen, bis alles Öl eingearbeitet ist.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s07",
-          "text": "Von Hand: feuchtes Tuch unter eine runde Schüssel legen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Mit dem Stabmixer gemacht? Dann die „Von Hand“-Karten überspringen."
-        },
-        {
-          "id": "s08",
-          "text": "Von Hand: **2** Eigelb, **1 TL** Wasser, **10 g** Dijonsenf, **3 g** Salz, **4 g** Zitronensaft, **5 g** Weißweinessig verrühren.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "30 Sekunden mit dem Schneebesen"
-        },
-        {
-          "id": "s09",
-          "text": "Von Hand: **30 g** Öl tropfenweise einschlagen, bis die Masse andickt.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s10",
-          "text": "Von Hand: **150 g** Öl in bleistiftdünnem Strahl einschlagen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Dauert 5–6 Minuten"
-        },
-        {
-          "id": "s11",
-          "text": "Von Hand: restliche **4 g** Zitronensaft unterrühren.",
+          "text": "Den Stabmixer in ca. **15 Sekunden** hochziehen und kippen, bis alles Öl eingearbeitet ist.",
           "timer": null,
           "waehrend": null
         },

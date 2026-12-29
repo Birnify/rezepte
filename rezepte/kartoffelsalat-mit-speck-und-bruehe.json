@@ -81,7 +81,7 @@
           "vorbereitung": "Rapsöl"
         },
         {
-          "menge": 10,
+          "menge": 20,
           "einheit": "ml",
           "name": "Melfor-Essig"
         },
@@ -97,6 +97,12 @@
           "name": "Schalotten",
           "vorbereitung": "klein, fein gewürfelt",
           "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Petersilie, glatt",
+          "vorbereitung": "fein gehackt"
         }
       ],
       "schritte": [
@@ -199,6 +205,12 @@
           "waehrend": null,
           "fertig": "die Marinade ganz eingezogen ist",
           "hinweis": "Danach nochmals abschmecken. Zu trocken: etwas heißes Wasser zugeben."
+        },
+        {
+          "id": "s16",
+          "text": "Petersilie fein hacken und unterheben.",
+          "timer": null,
+          "waehrend": null
         }
       ]
     }

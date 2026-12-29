@@ -101,8 +101,8 @@
           "vorbereitung": "1 Ei Größe M wiegt ca. 50 g"
         },
         {
-          "menge": 1,
-          "einheit": "Prise",
+          "menge": 5,
+          "einheit": "g",
           "name": "Salz",
           "vorrat": true
         },
@@ -130,7 +130,7 @@
         },
         {
           "id": "s03",
-          "text": "Zucker, Vollei, Salz und die warme Milch-Butter-Mischung zugeben.",
+          "text": "Zucker, Vollei, **5 g** Salz und die warme Milch-Butter-Mischung zugeben.",
           "timer": null,
           "waehrend": null
         },

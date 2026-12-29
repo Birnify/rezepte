@@ -173,12 +173,17 @@
           "menge": 1,
           "einheit": "EL",
           "name": "Sojasauce"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Tomatenmark"
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Knoblauch fein hacken und mit Weißwein, Weißweinessig, Tabasco, Honig, Worcestershiresauce und Sojasauce verrühren.",
+          "text": "Knoblauch fein hacken und mit Weißwein, Weißweinessig, Tabasco, Honig, Tomatenmark, Worcestershiresauce und Sojasauce verrühren.",
           "timer": null,
           "waehrend": null
         },
