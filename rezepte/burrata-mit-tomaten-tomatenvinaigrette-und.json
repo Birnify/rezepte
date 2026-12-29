@@ -17,16 +17,11 @@
   "bild": "bilder/burrata-mit-tomaten-tomatenvinaigrette-und.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ein Gericht, das allein von der Produktqualität lebt: reife Tomaten, vorab gesalzen und temperiert, der eigene Saft als Vinaigrette, dazu leuchtend grünes Basilikumöl und cremige Burrata. Nur in der Tomatensaison (Juli bis September) in dieser Form machen.",
-    "Tomaten nie im Kühlschrank lagern, sie verlieren dort Aroma. Mindestens drei Sorten mischen: eine fleischige (Ochsenherz), eine süße (Kirsch- oder Datteltomate) und eine säuerliche (grüne oder gelbe Sorte).",
-    "Das Salzen nach Gewicht (1 %) würzt die Tomaten durch und zieht den Saft, der die Vinaigrette trägt. Deshalb zum Schluss nur noch wenig Fleur de Sel auf die Burrata geben.",
-    "Basilikumöl: ergibt ca. 80 ml, gebraucht werden 4 TL. Der Rest hält sich im Kühlschrank 4 Tage; länger in Eiswürfelformen einfrieren (3 Monate). Passt zu Pasta, Risotto, Fisch und Tomatensuppe.",
-    "Neutrales Öl statt Olivenöl für das Basilikumöl: Olivenöl wird im Hochleistungsmixer leicht bitter und überdeckt die Farbe. Das Blanchieren hält das Öl grün; ohne Blanchieren wird es nach einem Tag braun.",
-    "Ist die Menge für den großen Mixbehälter zu klein und die Messer greifen nicht, die doppelte Menge ansetzen oder im hohen, schmalen Becher 3 Minuten mit dem Stabmixer mixen.",
-    "Wintertauglich mit confierten Kirschtomaten: 300 g Kirschtomaten mit 30 g Olivenöl, 3 g Salz, 3 g Zucker, 2 Zweigen Thymian und 1 angedrückten Knoblauchzehe in einer Auflaufform mischen und 60–75 Minuten bei 120 °C Umluft garen, bis sie geschrumpft und süß, aber noch ganz sind. Lauwarm mit dem Sud statt der rohen Tomaten und der Vinaigrette anrichten, dazu 1 TL Sherryessig in den Sud rühren.",
-    "Burrata frisch kaufen und innerhalb von 2 Tagen essen; das Haltbarkeitsdatum sollte möglichst weit entfernt sein. Statt 2 kleiner geht 1 große Burrata (200–250 g), am Tisch geteilt. Ersatz: Büffelmozzarella, in Stücke gerissen.",
-    "Anrichten: flache, zimmerwarme Teller, Tomaten als lockerer Kranz mit Schnittflächen nach oben, Burrata in die Mitte, Öl in klaren grünen Tropfen in die Vinaigrette setzen und nicht verrühren.",
-    "Als Brot passen geröstete Scheiben vom selbst gebackenen Baguette.",
+    "Lebt von reifen Tomaten: mindestens 3 Sorten (fleischig, süß, säuerlich), Juli bis September. Nie im Kühlschrank lagern.",
+    "Burrata binnen 2 Tagen essen; statt 2 kleiner geht 1 große (200–250 g). Ersatz: Büffelmozzarella.",
+    "Das Basilikumöl ergibt ca. 80 ml; der Rest hält 4 Tage im Kühlschrank oder 3 Monate als Eiswürfel.",
+    "Winter statt roher Tomaten: 300 g Kirschtomaten, 30 g Öl, je 3 g Salz und Zucker, Thymian, Knoblauch 60–75 Minuten bei 120 °C Umluft.",
+    "Wintertomaten lauwarm anrichten; ihr Sud, mit 1 TL Sherryessig verrührt, ersetzt die Vinaigrette.",
     "Bild: https://commons.wikimedia.org/wiki/File:Burrata2.jpg (CC0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -92,7 +87,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**1 l** Wasser auf **Stufe 9** aufkochen, Eiswasser bereitstellen.",
+          "text": "**1 l** Wasser auf **Stufe 9** aufkochen, eine Schüssel mit kaltem Wasser und Eiswürfeln bereitstellen.",
           "timer": null,
           "waehrend": null
         },
@@ -100,7 +95,8 @@
           "id": "s02",
           "text": "Basilikum **10 Sekunden** blanchieren und sofort ins Eiswasser geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach den Herd ausschalten."
         },
         {
           "id": "s03",
@@ -110,15 +106,16 @@
         },
         {
           "id": "s04",
-          "text": "Mit Öl und Salz im Hochleistungsmixer **2 Minuten** auf höchster Stufe mixen.",
+          "text": "Basilikum mit Öl und Salz im Hochleistungsmixer **2 Minuten** auf höchster Stufe mixen.",
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "fertig": "das Öl tiefgrün und handwarm ist"
+          "fertig": "das Öl tiefgrün und handwarm ist",
+          "hinweis": "Greifen die Messer nicht: im hohen Becher 3 Minuten mit dem Stabmixer mixen."
         },
         {
           "id": "s05",
-          "text": "Öl in ein Sieb mit Passiertuch gießen und **15 Minuten** von selbst durchlaufen lassen.",
+          "text": "Öl in ein Sieb mit Passiertuch über einer Schüssel gießen und **15 Minuten** von selbst durchlaufen lassen.",
           "timer": 15,
           "frei": true,
           "waehrend": null,
@@ -189,13 +186,13 @@
         },
         {
           "id": "s02",
-          "text": "Große Tomaten in **1 cm** dicke Scheiben oder Spalten schneiden.",
+          "text": "Tomaten waschen, Stielansatz entfernen und große in **1 cm** dicke Scheiben oder Spalten schneiden.",
           "timer": null,
           "waehrend": "tomaten/s01"
         },
         {
           "id": "s03",
-          "text": "Mittlere Tomaten vierteln, Kirschtomaten halbieren, Stielansatz entfernen.",
+          "text": "Mittlere Tomaten vierteln, Kirschtomaten halbieren.",
           "timer": null,
           "waehrend": "tomaten/s01"
         },
@@ -221,13 +218,13 @@
         },
         {
           "id": "s07",
-          "text": "Ausgetretenen Saft in eine Schüssel gießen, es sollen ca. **{2} EL** sein.",
+          "text": "Die Platte schräg halten, die Tomaten zurückhalten und den Saft in eine Schüssel gießen, ca. **{2} EL**.",
           "timer": null,
           "waehrend": "tomaten/s01"
         },
         {
           "id": "s08",
-          "text": "Mit Sherryessig verrühren, Olivenöl mit einer Gabel unterschlagen und abschmecken.",
+          "text": "Den Saft mit Sherryessig verrühren, Olivenöl mit einer Gabel unterschlagen und abschmecken.",
           "timer": null,
           "waehrend": "tomaten/s01",
           "hinweis": "Deutlich nach Tomate, frisch und leicht salzig"
@@ -277,7 +274,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Brotscheiben beidseitig mit **10 g** Olivenöl bestreichen.",
+          "text": "**2 Scheiben** Sauerteigbrot beidseitig mit **10 g** Olivenöl bestreichen.",
           "timer": null,
           "waehrend": null
         },
@@ -286,7 +283,9 @@
           "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 6** goldbraun rösten.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach den Herd ausschalten.",
+          "fertig": "die Scheiben goldbraun und knusprig sind"
         },
         {
           "id": "s03",
@@ -348,7 +347,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Tomaten locker, nach Farben gemischt, auf **{2}** flache Teller legen.",
+          "text": "Tomaten mit den Schnittflächen nach oben locker, nach Farben gemischt, auf **{2}** flache Teller legen.",
           "timer": null,
           "waehrend": null
         },
@@ -378,7 +377,7 @@
         },
         {
           "id": "s06",
-          "text": "Je **2 TL** Basilikumöl in Tropfen um die Tomaten und über die Burrata geben.",
+          "text": "Je Teller **2 TL** Basilikumöl in Tropfen um die Tomaten und über die Burrata geben.",
           "timer": null,
           "waehrend": null
         },
@@ -386,7 +385,8 @@
           "id": "s07",
           "text": "Mit Fleur de Sel, Pfeffer und Basilikum vollenden, Röstbrot dazu reichen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nur wenig Fleur de Sel, die Tomaten sind schon gesalzen."
         }
       ]
     }
