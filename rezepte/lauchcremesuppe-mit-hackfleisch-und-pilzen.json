@@ -104,48 +104,55 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Rahmporree in einem Topf auf **Stufe 2** auftauen, falls er noch gefroren ist.",
-          "timer": null,
-          "waehrend": null
+          "text": "Rahmporree in einem Topf zugedeckt ca. **10 Minuten** auf **Stufe 2** auftauen.",
+          "timer": 10,
+          "waehrend": null,
+          "frei": true,
+          "dabei": "ab und zu rühren",
+          "fertig": "keine gefrorenen Stücke mehr da sind"
         },
         {
           "id": "s02",
           "text": "Hackfleisch in einem zweiten Topf auf **Stufe 7** gut anbraten.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "suppe/s01",
           "fertig": "das Fleisch krümelig und gebräunt ist"
         },
         {
           "id": "s03",
-          "text": "Mit Salz und Pfeffer würzen.",
+          "text": "Das Hackfleisch mit Salz und Pfeffer würzen, dann die Platte ausschalten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "suppe/s01"
         },
         {
           "id": "s04",
-          "text": "Nacheinander Gemüsebrühe, Rahmporree und Kräuterschmelzkäse zum Hackfleisch geben.",
+          "text": "Topf mit dem Hackfleisch auf **Stufe 3** stellen, dann Gemüsebrühe, Rahmporree und Kräuterschmelzkäse einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Platte unter dem leeren Topf ausschalten."
         },
         {
           "id": "s05",
-          "text": "Dann Sahneschmelzkäse, Crème fraîche und Champignons zugeben.",
+          "text": "Sahneschmelzkäse, Crème fraîche und Champignons unterrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Champignons vorher abgießen."
         },
         {
           "id": "s06",
-          "text": "**5–10 Minuten** auf **Stufe 3–4** köcheln lassen.",
+          "text": "Die Suppe **5–10 Minuten** auf **Stufe 3** köcheln lassen.",
           "timer": 5,
           "frei": true,
           "waehrend": null,
-          "fertig": "der Käse ganz geschmolzen und die Suppe sämig ist"
+          "fertig": "der Käse ganz geschmolzen und die Suppe sämig ist",
+          "dabei": "ab und zu am Boden rühren"
         },
         {
           "id": "s07",
           "text": "Mit Muskat, Salz, Pfeffer und nach Geschmack etwas Zucker abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach den Herd ausschalten."
         }
       ]
     }
