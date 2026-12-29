@@ -9,7 +9,7 @@
   ],
   "portionen": 10,
   "zeiten": {
-    "arbeit": 145,
+    "arbeit": 160,
     "gesamt": 330,
     "amTag": 330
   },
@@ -20,16 +20,18 @@
     "Aus 3,9 kg unpariert bleiben gegart etwa 2 kg, das sind rund 10 großzügige oder 12 feine Portionen.",
     "Ohne Demi-Glace die Jus etwas länger einkochen.",
     "Reste vakuumiert mit Jus einfrieren.",
+    "Dazu passt Sellerie- oder Kartoffelpüree.",
     "Bild: https://commons.wikimedia.org/wiki/File:Joues_de_veau_brais%C3%A9es.jpg (CC BY-SA 4.0)"
   ],
   "geraete": [
     "Bräter",
-    "Honesuki",
     "Ofenthermometer",
     "Rouladennadel",
     "Passiertuch",
     "Fetttrennkanne",
-    "Kiritsuke"
+    "feines Sieb",
+    "Auflaufform",
+    "Kerntemperaturthermometer"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -49,7 +51,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 25,
+      "arbeit": 10,
       "zutaten": [
         {
           "menge": 1.5,
@@ -96,7 +98,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Rotwein und Port mit allen Gewürzen und Orangenschale auf **Stufe 8** aufkochen.",
+          "text": "Rotwein und Port mit Lorbeerblättern, Pfefferkörnern, Wacholderbeeren, Pimentkörnern und Orangenschale auf **Stufe 8** aufkochen.",
           "timer": null,
           "waehrend": null
         },
@@ -104,9 +106,10 @@
           "id": "s02",
           "text": "In etwa **20 Minuten** auf **Stufe 6** um etwa die Hälfte einkochen.",
           "timer": 20,
-          "frei": false,
+          "frei": true,
           "waehrend": null,
-          "hinweis": "Der scharfe Alkohol verkocht."
+          "hinweis": "Der scharfe Alkohol verkocht.",
+          "dabei": "ab und zu nachsehen"
         }
       ]
     },
@@ -126,15 +129,15 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 70,
+      "arbeit": 100,
       "braucht": [
         "reduktion"
       ],
       "geraete": [
         "Bräter",
-        "Honesuki",
         "Ofenthermometer",
-        "Rouladennadel"
+        "Rouladennadel",
+        "Auflaufform"
       ],
       "zutaten": [
         {
@@ -203,7 +206,7 @@
           "menge": 1.75,
           "einheit": "l",
           "name": "Kalbsfond",
-          "vorbereitung": "am besten selbstgemacht"
+          "vorbereitung": "ungesalzen, am besten selbstgemacht"
         },
         {
           "menge": null,
@@ -216,16 +219,16 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Bäckchen mit dem Honesuki parieren: außen Fett und Silberhaut, unten die zähe Haut (relativ viel) entfernen.",
+          "text": "**3,9 kg** Kalbsbäckchen mit dem Honesuki parieren: außen Fett und Silberhaut, unten die zähe Haut entfernen.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "reduktion/s02",
           "hinweis": "Abschnitte aufheben, sie werden angebraten. Mit 15–20 % Verlust rechnen"
         },
         {
           "id": "s02",
-          "text": "Zwiebeln, Karotten, Sellerie und Petersilienwurzel in ca. **2 cm** Würfel schneiden.",
+          "text": "Zwiebeln, Karotten, Knollensellerie und Petersilienwurzel in ca. **2 cm** Würfel schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "reduktion/s02"
         },
         {
           "id": "s04",
@@ -241,11 +244,11 @@
         },
         {
           "id": "s06",
-          "text": "Bäckchen portionsweise je ca. **5 Minuten** rundum kräftig braun anbraten.",
+          "text": "Bäckchen portionsweise je ca. **5 Minuten** rundum kräftig braun auf **Stufe 8** anbraten.",
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Die Pfanne nur locker belegen."
+          "hinweis": "Locker belegen. Der Timer gilt je Durchgang."
         },
         {
           "id": "s07",
@@ -306,7 +309,7 @@
         },
         {
           "id": "s14",
-          "text": "Aufkochen, Backpapier direkt auf die Oberfläche legen und den Deckel auflegen.",
+          "text": "Auf **Stufe 8** aufkochen, Backpapier direkt auf die Oberfläche legen und den Deckel auflegen.",
           "timer": null,
           "waehrend": "schmorfleisch/s03"
         },
@@ -325,7 +328,7 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Kalb zerfällt schneller als Ochse.",
+          "hinweis": "Noch fest: je 15 Min. weiter schmoren. Kalb zerfällt schneller als Ochse.",
           "fertig": "eine Rouladennadel widerstandslos hineingleitet, das Fleisch aber nicht zerfällt",
           "geraet": { "name": "ofen", "grad": 150, "art": "Ober-/Unterhitze" }
         },
@@ -372,7 +375,8 @@
       ],
       "geraete": [
         "Passiertuch",
-        "Fetttrennkanne"
+        "Fetttrennkanne",
+        "feines Sieb"
       ],
       "zutaten": [
         {
@@ -402,12 +406,6 @@
           "waehrend": null
         },
         {
-          "id": "s04",
-          "text": "Auf **Stufe 6** einkochen und laufend abschöpfen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s05",
           "text": "Die Demi-Glace zugeben, falls du sie verwendest.",
           "timer": null,
@@ -415,7 +413,7 @@
         },
         {
           "id": "s06",
-          "text": "Ca. **40 Minuten** einkochen und weiter abschöpfen.",
+          "text": "Auf **Stufe 6** ca. **40 Minuten** einkochen und laufend abschöpfen.",
           "timer": 40,
           "frei": true,
           "dabei": "dabei abschöpfen",
@@ -446,7 +444,8 @@
         "jus"
       ],
       "geraete": [
-        "Kiritsuke"
+        "Auflaufform",
+        "Kerntemperaturthermometer"
       ],
       "zutaten": [
         {
@@ -489,8 +488,7 @@
           "id": "s01",
           "text": "Lose Fasern mit dem Kiritsuke entfernen.",
           "timer": null,
-          "waehrend": "anrichten/s03",
-          "hinweis": "Große ganz lassen, kleine zu zweit."
+          "waehrend": "anrichten/s03"
         },
         {
           "id": "s02",
@@ -510,14 +508,16 @@
           "timer": 15,
           "frei": false,
           "waehrend": null,
-          "fertig": "der Kern 3 Minuten lang 65 °C hat und die Bäckchen tief glänzen",
-          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
+          "fertig": "der Kern 2 Minuten lang 70 °C hat und die Bäckchen tief glänzen",
+          "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" },
+          "hinweis": "Zu kühl: je 5 Min. weiter. Jetzt Teller mit heißem Wasser vorwärmen."
         },
         {
           "id": "s06",
-          "text": "Die restliche Jus kurz aufkochen und vom Herd nehmen.",
+          "text": "Die Jus aus der Form zur restlichen Jus geben, auf **Stufe 7** kurz aufkochen und vom Herd nehmen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Bäckchen im ausgeschalteten Ofen warm halten."
         },
         {
           "id": "s07",
@@ -536,7 +536,8 @@
           "id": "s09",
           "text": "Bäckchen auf vorgewärmte Teller legen und mit Jus überziehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Große ganz lassen, kleine zu zweit."
         },
         {
           "id": "s10",
