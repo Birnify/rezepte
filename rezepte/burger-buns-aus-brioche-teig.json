@@ -4,7 +4,9 @@
   "kurztitel": "Brioche-Buns",
   "untertitel": "Weiche Burger-Brötchen mit Tangzhong und Sesam",
   "kategorie": "Backen",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 6,
   "zeiten": {
     "arbeit": 55,
@@ -14,20 +16,11 @@
   "bild": "bilder/burger-buns-aus-brioche-teig.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt 6 Stück (je ca. 87 g Teig, ca. 10 cm nach dem Backen), passend für Patties von 150–180 g. Teiggewicht ca. 525 g.",
-    "Weiche, feinporige Brioche-Buns mit glänzender Kruste, die den Burger tragen, ohne durchzuweichen. Gehzeiten zusammen etwa 2–2,5 Stunden.",
-    "Mit kalter Stockgare über Nacht (8–12 Stunden Kühlschrank statt 60–75 Minuten warm) werden Aroma und Formbarkeit noch besser.",
-    "Auf 270 g Mehl: Milch und Ei zusammen 68 %, Butter 15 %, Zucker 9 %, Salz 2 %, Frischhefe 3 %.",
-    "Das Kochstück bindet 5,5 % des Mehls vor und hält die Buns 2–3 Tage weich.",
-    "Spiralkneter: 4 Min. langsam mischen, 5 Min. schnell kneten, Butter stückweise zugeben, weitere 4–5 Min. kneten.",
-    "Bei dieser kleinen Menge greift der Spiralkneter oft schlecht; dann die doppelte Menge ansetzen und 12 Buns backen.",
-    "Kalte Milch und kaltes Ei: Langes Kneten erwärmt den Teig um 8–10 °C. Über 28 °C wird die Butter ölig und der Teig schmiert.",
-    "Statt Frischhefe 3 g Trockenhefe nehmen und direkt mit dem Mehl mischen.",
-    "Flache, breite Buns: Stückgare zu lang oder nicht straff geschliffen. Dichte Krume mit Rissen an der Seite: Stückgare zu kurz.",
-    "Einfrieren: ausgekühlt am Backtag, 3 Monate. 1 Std. bei Raumtemperatur auftauen oder 8 Min. bei 150 °C Umluft aufbacken.",
-    "Vor dem Belegen Schnittflächen 1–2 Min. auf Stufe 6 trocken oder leicht gebuttert goldbraun rösten; hält Saucen und Fleischsaft ab.",
-    "Varianten: ohne Sesam für glänzende Buns. Kartoffel-Buns: siehe nächste Zeile.",
-    "Kartoffel-Buns: 60 g Teigmehl durch 80 g fein gepresste, kalte mehligkochende Kartoffel ersetzen, Teigmilch auf 40 g senken.",
+    "Ergibt 6 Stück mit ca. 10 cm, passend für Patties von 150–180 g. Statt Frischhefe gehen 3 g Trockenhefe.",
+    "Über Nacht: Stockgare 8–12 Std. im Kühlschrank, die Stückgare dauert dann 60–90 Min.",
+    "Flach und breit: Stückgare zu lang. Dichte Krume mit Rissen an der Seite: zu kurz.",
+    "Am Backtag einfrieren, 3 Monate. 1 Std. auftauen oder 8 Min. bei 150 °C Umluft aufbacken.",
+    "Schnittflächen vor dem Belegen 1–2 Min. auf Stufe 6 rösten, dann weichen sie nicht durch.",
     "Bild: https://commons.wikimedia.org/wiki/File:Sesame_seed_hamburger_buns.jpg (CC BY 2.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -37,7 +30,11 @@
     "Backblech",
     "Backpapier",
     "Backpinsel",
-    "Gitter"
+    "Gitter",
+    "kleiner Topf",
+    "Schälchen",
+    "Frischhaltefolie",
+    "Geschirrtuch"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -55,15 +52,16 @@
         "lagerung": null,
         "hinweis": null
       },
-      "merkmale": [
-        "einfrierbar"
-      ],
+      "merkmale": [],
       "zukaufen": null,
       "arbeit": 35,
       "geraete": [
         "Küchenmaschine",
         "Thermometer",
-        "Schneebesen"
+        "Schneebesen",
+        "kleiner Topf",
+        "Schälchen",
+        "Frischhaltefolie"
       ],
       "zutaten": [
         {
@@ -135,7 +133,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Für das Kochstück **15 g** Mehl und **75 ml** Milch klümpchenfrei verrühren.",
+          "text": "Für das Kochstück **15 g** Mehl und **75 ml** Milch in einem kleinen Topf klümpchenfrei verrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -145,13 +143,14 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
-          "fertig": "es wie Pudding bindet und der Schneebesen Spuren zieht"
+          "fertig": "die Masse wie Pudding bindet und der Schneebesen Spuren zieht"
         },
         {
           "id": "s03",
-          "text": "In ein Schälchen füllen und direkt auf der Oberfläche abdecken.",
+          "text": "In ein Schälchen füllen und Folie direkt auf die Oberfläche legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         },
         {
           "id": "s04",
@@ -159,11 +158,17 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "fertig": "es sich höchstens handwarm anfühlt"
+          "fertig": "das Kochstück sich höchstens handwarm anfühlt"
+        },
+        {
+          "id": "s14",
+          "text": "**40 g** Butter in {=4} Stücke schneiden und bei Raumtemperatur weich werden lassen.",
+          "timer": null,
+          "waehrend": "teig/s04"
         },
         {
           "id": "s05",
-          "text": "Kochstück, **255 g** Mehl, **60 ml** kalte Milch, Vollei, Hefe, Zucker und Salz in die Schüssel geben.",
+          "text": "Kochstück, **255 g** Mehl, **60 ml** kalte Milch, Vollei, Hefe, Zucker und Salz in die Rührschüssel geben.",
           "timer": null,
           "waehrend": null
         },
@@ -190,7 +195,7 @@
         },
         {
           "id": "s09",
-          "text": "Weitere **6 Minuten** (bis 8) auf zweiter Stufe kneten.",
+          "text": "Weitere **6–8 Minuten** auf zweiter Stufe kneten.",
           "timer": 6,
           "frei": false,
           "waehrend": null,
@@ -201,7 +206,7 @@
           "text": "Fenstertest: ein walnussgroßes Stück mit bemehlten Fingern langsam dünn ziehen.",
           "timer": null,
           "waehrend": null,
-          "fertig": "er eine durchscheinende Haut bildet, ohne zu reißen"
+          "fertig": "der Teig eine durchscheinende Haut bildet, ohne zu reißen"
         },
         {
           "id": "s11",
@@ -218,11 +223,10 @@
         },
         {
           "id": "s13",
-          "text": "**60 Minuten** (bis 75) bei **24–26 °C** gehen lassen.",
+          "text": "**60–75 Minuten** bei **24–26 °C** gehen lassen.",
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Stockgare",
           "fertig": "der Teig knapp verdoppelt ist"
         }
       ]
@@ -239,7 +243,9 @@
         "lagerung": null,
         "hinweis": null
       },
-      "merkmale": [],
+      "merkmale": [
+        "einfrierbar"
+      ],
       "zukaufen": null,
       "arbeit": 20,
       "braucht": [
@@ -250,7 +256,8 @@
         "Backpapier",
         "Backpinsel",
         "Thermometer",
-        "Gitter"
+        "Gitter",
+        "Geschirrtuch"
       ],
       "zutaten": [
         {
@@ -297,19 +304,19 @@
         },
         {
           "id": "s03",
-          "text": "Mit Schluss unten und **6 cm** Abstand auf das Blech mit Backpapier setzen.",
+          "text": "Kugeln mit Schluss unten und **6 cm** Abstand auf das Blech mit Backpapier setzen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "Mit der flachen Hand auf ca. **8 cm** Durchmesser drücken und locker abdecken.",
+          "text": "Jede Kugel mit der flachen Hand auf ca. **8 cm** Durchmesser drücken und alle locker mit einem Tuch abdecken.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s05",
-          "text": "**45 Minuten** (bis 60) bei Raumtemperatur gehen lassen.",
+          "text": "**45–60 Minuten** bei Raumtemperatur gehen lassen.",
           "timer": 45,
           "frei": true,
           "waehrend": null,
@@ -317,7 +324,7 @@
         },
         {
           "id": "s06",
-          "text": "Ofen auf **190 °C** Ober-/Unterhitze vorheizen, Rost mittig.",
+          "text": "Ofen auf **190 °C** Ober-/Unterhitze vorheizen, das Blech kommt später auf die mittlere Schiene.",
           "timer": null,
           "waehrend": "backen/s05",
           "geraet": { "name": "ofen", "grad": 190, "art": "Ober-/Unterhitze" }
@@ -330,7 +337,7 @@
         },
         {
           "id": "s08",
-          "text": "Teiglinge dünn mit der Eistreiche bepinseln und **5 Minuten** antrocknen lassen.",
+          "text": "Teiglinge sanft und dünn mit der Eistreiche bepinseln und **5 Minuten** antrocknen lassen.",
           "timer": 5,
           "frei": true,
           "waehrend": null,
@@ -344,7 +351,7 @@
         },
         {
           "id": "s10",
-          "text": "**14 Minuten** (bis 16) bei **190 °C** backen.",
+          "text": "**14–16 Minuten** bei **190 °C** Ober-/Unterhitze backen.",
           "timer": 14,
           "frei": true,
           "waehrend": null,
@@ -357,7 +364,8 @@
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "fertig": "die Buns auch unten nicht mehr warm sind"
+          "fertig": "die Buns auch unten nicht mehr warm sind",
+          "hinweis": "Den Ofen ausschalten."
         }
       ]
     }
