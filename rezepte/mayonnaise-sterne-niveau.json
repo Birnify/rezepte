@@ -4,7 +4,9 @@
   "kurztitel": "Mayonnaise",
   "untertitel": "Mit dem Stabmixer oder von Hand, mit Dijon-Senf",
   "kategorie": "Soßen",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 1,
   "zeiten": {
     "arbeit": 15,
@@ -14,29 +16,19 @@
   "bild": "bilder/mayonnaise-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 250 g",
-    "Zwei Varianten: Stabmixer (1 ganzes Ei) oder von Hand (2 Eigelb, 1 TL Wasser). Zutaten nur für die gewählte Variante nehmen.",
-    "Stabmixer: in 1 Minute, etwas leichter und heller. Von Hand: gelber, dichter und reicher.",
-    "Verhältnis: 180 g Öl auf 1 Ei oder 2 Eigelb, 13 g Säure, 10 g Senf, 3 g Salz (ca. 1,2 %). Salz in der Säure lösen, nicht im Öl.",
-    "Rohes Ei: nur sehr frische Eier (Legedatum höchstens 10 Tage alt) und saubere Geräte, durchgehend bei höchstens 4 °C lagern.",
-    "Am selben Tag verbrauchen, höchstens 24 Stunden bei höchstens 4 °C. Nicht einfrieren, höchstens 1 Stunde bei Raumtemperatur.",
-    "Nicht geeignet für Schwangere, Kleinkinder, Ältere und Menschen mit geschwächtem Immunsystem.",
-    "Gerinnt (dünn, ölig, grießig): 1 Eigelb mit 1 TL Senf verrühren, geronnene Masse wie Öl erst tropfenweise, dann im Strahl einschlagen.",
-    "Zu fest: 1–2 TL kaltes Wasser einrühren. Zu dünn (Stabmixer): Becher zu breit oder Mixer zu früh angehoben.",
-    "Olivenöl nicht mit dem Stabmixer, es wird bitter. Höchstens 40 g neutrales Öl ersetzen, am Ende von Hand einrühren.",
-    "Aioli: 1 kleine Knoblauchzehe mit dem Salz im Mörser zu Paste reiben und mit dem Senf zugeben.",
-    "Remoulade: 125 g Mayonnaise, je 20 g Cornichons und Kapern gehackt, 1 hartes Ei, 1 TL Dijon-Senf.",
-    "Remoulade: dazu je 1 EL Petersilie, Schnittlauch und Estragon, fein geschnitten.",
-    "Leichter für Salate: 125 g Mayonnaise mit 60 g Joghurt oder Crème fraîche und 1 TL Zitronensaft verrühren.",
-    "Anrichten: kalt im Spritzbeutel als Tupfen oder als Nocke mit heißem Löffel.",
-    "Passt zu Pommes frites, kaltem Braten, Eiern, Krustentieren, Spargel und Burgern.",
+    "Ergibt ca. 250 g. Mit dem Stabmixer (1 Ei) leichter und heller, von Hand (2 Eigelb) dichter. Zutaten nur für eine Variante nehmen.",
+    "Rohes Ei: höchstens 10 Tage nach Legedatum verwenden; Mayonnaise max. 24 Std. bei 4 °C, nicht einfrieren.",
+    "Nicht für Schwangere, Kleinkinder, Ältere und Immungeschwächte. Höchstens 1 Std. ungekühlt.",
+    "Gerinnt: 1 Eigelb mit 1 TL Senf verrühren, die Masse erst tropfenweise, dann im Strahl einschlagen.",
+    "Aioli: 1 kleine Knoblauchzehe mit dem Salz im Mörser zu Paste reiben, mit dem Senf zugeben.",
     "Bild: https://commons.wikimedia.org/wiki/File:Mayonnaise_(1).jpg (CC BY 2.0, Wikimedia Commons)"
   ],
   "geraete": [
     "Stabmixer",
     "hoher schmaler Becher",
     "Schneebesen",
-    "Schraubglas"
+    "Schraubglas",
+    "runde Schüssel"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -61,7 +53,8 @@
         "Stabmixer",
         "hoher schmaler Becher",
         "Schneebesen",
-        "Schraubglas"
+        "Schraubglas",
+        "runde Schüssel"
       ],
       "zutaten": [
         {
@@ -135,7 +128,7 @@
           "text": "Stabmixer: **3 g** Salz in **8 g** Zitronensaft und Essig im Becher lösen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Becher kaum breiter als der Mixfuß"
+          "hinweis": "Becher kaum breiter als der Mixfuß. Von Hand: gleich zur ersten „Von Hand“-Karte."
         },
         {
           "id": "s03",
@@ -152,13 +145,13 @@
         },
         {
           "id": "s05",
-          "text": "Stabmixer bis zum Boden über den Dotter setzen, höchste Stufe, **10–15 Sekunden** nicht bewegen.",
+          "text": "Stabmixer: Bis zum Boden über den Dotter setzen, höchste Stufe, **10–15 Sekunden** nicht bewegen.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s06",
-          "text": "Dann in ca. **15 Sekunden** hochziehen und kippen, bis alles Öl drin ist.",
+          "text": "Stabmixer: In ca. **15 Sekunden** hochziehen und kippen, bis alles Öl eingearbeitet ist.",
           "timer": null,
           "waehrend": null
         },
@@ -166,11 +159,12 @@
           "id": "s07",
           "text": "Von Hand: feuchtes Tuch unter eine runde Schüssel legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Mit dem Stabmixer gemacht? Dann die „Von Hand“-Karten überspringen."
         },
         {
           "id": "s08",
-          "text": "Von Hand: **2** Eigelb, Wasser, Senf, Salz, **4 g** Zitronensaft, Essig verrühren.",
+          "text": "Von Hand: **2** Eigelb, **1 TL** Wasser, **10 g** Dijonsenf, **3 g** Salz, **4 g** Zitronensaft, **5 g** Weißweinessig verrühren.",
           "timer": null,
           "waehrend": null,
           "hinweis": "30 Sekunden mit dem Schneebesen"
@@ -196,7 +190,7 @@
         },
         {
           "id": "s12",
-          "text": "Mit **1 Prise** Cayennepfeffer und bei Bedarf Zitronensaft und Salz abschmecken.",
+          "text": "Mit **1 Prise** Cayennepfeffer abschmecken, bei Bedarf nachsäuern und nachsalzen.",
           "timer": null,
           "waehrend": null,
           "fertig": "die Mayonnaise dick glänzt und am Löffel stehen bleibt"
@@ -206,7 +200,7 @@
           "text": "In ein sauberes Schraubglas füllen und sofort kalt stellen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Achtung: rohes Ei, max. 4 °C"
+          "hinweis": "Rohes Ei: höchstens 4 °C, binnen 24 Stunden verbrauchen."
         },
         {
           "id": "s14",
