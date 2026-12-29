@@ -51,13 +51,15 @@
       "merkmale": [],
       "zukaufen": null,
       "geraete": [
-        "Auflaufform"
+        "Auflaufform",
+        "Kerntemperaturthermometer"
       ],
       "zutaten": [
         {
           "menge": 300,
           "einheit": "g",
-          "name": "Rote Bete, klein, mit Schale (2 Stück à ca. 150 g)"
+          "name": "Rote Bete, klein",
+          "vorbereitung": "mit Schale, ca. 150 g je Stück"
         },
         {
           "menge": 800,
@@ -108,11 +110,12 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "fertig": "man die Bete gut anfassen kann und sich die Schale löst"
+          "fertig": "man die Bete gut anfassen kann und sich die Schale löst",
+          "hinweis": "Zuerst den Ofen ausschalten. Vorsicht, Kruste und Form sind sehr heiß."
         },
         {
           "id": "s06",
-          "text": "Kruste abbürsten, Bete schälen und in dicke Segmente schneiden.",
+          "text": "Kruste abbürsten, Bete schälen und jede Knolle in **{=4–5}** dicke Spalten schneiden.",
           "timer": null,
           "waehrend": null
         }
@@ -194,7 +197,9 @@
           "id": "s02",
           "text": "Sahne und Milch auf **Stufe 3** auf ca. **60 °C** erwärmen, vom Herd nehmen und den Meerrettich einrühren.",
           "timer": null,
-          "waehrend": "salzbete/s04"
+          "waehrend": "salzbete/s04",
+          "fertig": "die Sahne ca. 60 °C hat",
+          "hinweis": "Danach die Platte ausschalten."
         },
         {
           "id": "s03",
@@ -205,7 +210,7 @@
         },
         {
           "id": "s04",
-          "text": "Danach durch ein feines Sieb geben, gut ausdrücken und ca. **30 Minuten** kalt stellen.",
+          "text": "Durch ein feines Sieb drücken und die Schüssel im Eiswasserbad ca. **30 Minuten** kalt stellen.",
           "timer": 30,
           "frei": true,
           "waehrend": "salzbete/s04",
@@ -213,7 +218,7 @@
         },
         {
           "id": "s05",
-          "text": "Die kalte Meerrettichsahne mit Doppelrahm-Frischkäse, Crème fraîche, Zitronensaft und **1 g** Salz glatt rühren.",
+          "text": "Meerrettichsahne mit Doppelrahm-Frischkäse, Crème fraîche, Zitronensaft und **1 g** Salz glatt rühren, abschmecken.",
           "timer": null,
           "waehrend": null
         },
@@ -230,7 +235,7 @@
           "timer": 120,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Ein zweiter Durchgang kühlt wieder 2 Stunden.",
+          "hinweis": "Auch eine zweite Füllung muss 2 Stunden kühlen.",
           "fertig": "der Siphon überall eiskalt ist"
         }
       ],
@@ -290,9 +295,10 @@
         },
         {
           "id": "s02",
-          "text": "Apfelessig, **60 ml** Wasser, Zucker und **2 g** Salz auf **Stufe 6** aufkochen und heiß darübergießen.",
+          "text": "Apfelessig, **60 ml** Wasser, Zucker und **2 g** Salz auf **Stufe 6** aufkochen, heiß über die Bete gießen.",
           "timer": null,
-          "waehrend": "salzbete/s04"
+          "waehrend": "salzbete/s04",
+          "hinweis": "Danach die Platte ausschalten."
         },
         {
           "id": "s03",
@@ -339,7 +345,7 @@
       "schritte": [
         {
           "id": "s05",
-          "text": "Topf mit Wasser auf **Stufe 9** aufkochen, Schüssel mit Eiswasser richten.",
+          "text": "**{=1} l** Wasser im Topf auf **Stufe 9** aufkochen und eine Schüssel mit Eiswasser richten.",
           "timer": 5,
           "frei": true,
           "waehrend": "salzbete/s04",
@@ -349,24 +355,27 @@
           "id": "s01",
           "text": "Ein paar schöne Dillspitzen beiseitelegen.",
           "timer": null,
-          "waehrend": "dilloel/s05"
+          "waehrend": "dilloel/s05",
+          "hinweis": "In feuchtes Küchenpapier wickeln und bis zum Anrichten kalt legen."
         },
         {
           "id": "s02",
           "text": "Den restlichen Dill **10 Sekunden** blanchieren, in Eiswasser abschrecken und sehr gut ausdrücken.",
           "timer": null,
-          "waehrend": "salzbete/s04"
+          "waehrend": "salzbete/s04",
+          "hinweis": "Danach die Platte ausschalten."
         },
         {
           "id": "s03",
-          "text": "Mit dem Öl **2 Minuten** im Hochleistungsmixer mixen.",
+          "text": "Den Dill mit dem Öl **2 Minuten** im Hochleistungsmixer mixen.",
           "timer": 2,
           "frei": false,
-          "waehrend": "salzbete/s04"
+          "waehrend": "salzbete/s04",
+          "hinweis": "Greifen die Messer nicht: im hohen Becher 3 Minuten mit dem Stabmixer mixen."
         },
         {
           "id": "s04",
-          "text": "**30 Minuten** durch das Passiertuch ablaufen lassen, nicht drücken.",
+          "text": "Öl in ein Sieb mit Passiertuch über eine Schüssel gießen und **30 Minuten** ablaufen lassen, nicht drücken.",
           "timer": 30,
           "frei": true,
           "waehrend": "salzbete/s04",
@@ -405,11 +414,11 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Rote-Bete-Saft und Balsamico auf **Stufe 6** in ca. **15 Minuten** auf ca. **{40} ml** sirupartig einkochen.",
+          "text": "Rote-Bete-Saft und Balsamico auf **Stufe 6** in ca. **15 Minuten** auf ca. **{40} ml** einkochen.",
           "timer": 15,
           "frei": false,
           "waehrend": "salzbete/s04",
-          "hinweis": "Gegen Ende auf Stufe 3 gehen, der Lack brennt schnell an",
+          "hinweis": "Gegen Ende auf Stufe 3, brennt schnell an. Danach Platte aus.",
           "fertig": "der Lack den Löffelrücken glänzend überzieht"
         }
       ],
@@ -458,7 +467,8 @@
           "timer": 8,
           "frei": false,
           "waehrend": "salzbete/s04",
-          "fertig": "die Brösel knusprig sind und nussig duften"
+          "fertig": "die Brösel knusprig sind und nussig duften",
+          "hinweis": "Danach die Platte ausschalten."
         }
       ],
       "arbeit": 10
@@ -502,10 +512,12 @@
         },
         {
           "id": "s01",
-          "text": "Bete in einer breiten Pfanne im Lack **4 Minuten** auf **Stufe 3** glasieren, bis sie lauwarm ist.",
-          "timer": 4,
+          "text": "Bete mit dem Lack in einer breiten Pfanne zugedeckt **6 Minuten** auf **Stufe 3** glasieren, einmal wenden.",
+          "timer": 6,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Danach den Herd ausschalten.",
+          "fertig": "die Bete lauwarm ist und glänzt"
         },
         {
           "id": "s03",
@@ -515,7 +527,7 @@
         },
         {
           "id": "s04",
-          "text": "Eingelegte Scheiben und Apfel dazwischen verteilen.",
+          "text": "Eingelegte Scheiben abtropfen lassen und mit dem Apfel dazwischen verteilen.",
           "timer": null,
           "waehrend": null
         },
@@ -527,7 +539,7 @@
         },
         {
           "id": "s05",
-          "text": "Espuma mit **1 cm** Abstand innen neben den Bogen setzen und einige Tropfen Dillöl dazugeben.",
+          "text": "Espuma mit **1 cm** Abstand an die Innenseite des Bogens setzen und einige Tropfen Dillöl dazugeben.",
           "timer": null,
           "waehrend": null
         },
