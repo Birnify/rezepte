@@ -15,7 +15,8 @@
   "quelle": "https://www.chefkoch.de/rezepte/3379261502718800/Suesskartoffel-Hackfleisch-Auflauf-mit-Feta.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [],
   "geraete": [
-    "Auflaufform"
+    "Auflaufform",
+    "Edelstahlpfanne"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -73,7 +74,8 @@
         {
           "menge": 1,
           "einheit": "EL",
-          "name": "Oregano"
+          "name": "Oregano",
+          "vorbereitung": "getrocknet"
         },
         {
           "menge": null,
@@ -98,60 +100,77 @@
           "einheit": "g",
           "name": "Mozzarella",
           "vorbereitung": "gerieben"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true
         }
       ],
       "schritte": [
         {
           "id": "s01",
-          "text": "Süßkartoffeln schälen.",
+          "text": "**300 g** Süßkartoffeln schälen und in **1 cm** dicke Scheiben schneiden.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s02",
-          "text": "Salzwasser in einem Topf auf **Stufe 9** aufkochen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Salzwasser in einem Topf auf **Stufe 9** aufkochen, ca. **10 Minuten**.",
+          "timer": 10,
+          "waehrend": null,
+          "frei": true,
+          "fertig": "das Wasser sprudelnd kocht"
         },
         {
-          "id": "s03",
-          "text": "Süßkartoffeln darin **20 Minuten** auf **Stufe 5** gar kochen.",
-          "timer": 20,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "ein Messer leicht in die Süßkartoffeln gleitet"
+          "id": "s14",
+          "text": "Zwiebel fein würfeln, Knoblauch fein hacken, Feta zerbröckeln.",
+          "timer": null,
+          "waehrend": "auflauf/s02"
         },
         {
           "id": "s04",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": null,
-          "waehrend": "auflauf/s03",
+          "waehrend": "auflauf/s02",
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
           "id": "s05",
-          "text": "Hackfleisch in einer Pfanne auf **Stufe 7** braten.",
+          "text": "Hackfleisch in **1 EL** Öl in der Edelstahlpfanne auf **Stufe 7** braten.",
           "timer": null,
-          "waehrend": "auflauf/s03",
+          "waehrend": "auflauf/s02",
           "fertig": "es krümelig und gebräunt ist"
         },
         {
+          "id": "s03",
+          "text": "Süßkartoffeln ins kochende Salzwasser geben und **8 Minuten** auf **Stufe 5** knapp gar kochen.",
+          "timer": 8,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "ein Messer mit leichtem Widerstand hineingleitet"
+        },
+        {
           "id": "s06",
-          "text": "Zwiebel und Knoblauch dazugeben und kurz mitbraten.",
+          "text": "Zwiebel und Knoblauch zum Hackfleisch geben und kurz mitbraten.",
           "timer": null,
-          "waehrend": "auflauf/s03"
+          "waehrend": "auflauf/s03",
+          "fertig": "die Zwiebel glasig ist"
         },
         {
           "id": "s07",
-          "text": "Tomatenmark und Oregano unterrühren, mit Salz und Pfeffer würzen.",
+          "text": "Tomatenmark und Oregano unterrühren, mit Salz und Pfeffer würzen und die Pfanne vom Herd ziehen.",
           "timer": null,
-          "waehrend": "auflauf/s03"
+          "waehrend": "auflauf/s03",
+          "hinweis": "Nur die Platte unter der Pfanne ausschalten, der Topf kocht weiter."
         },
         {
           "id": "s08",
-          "text": "Süßkartoffeln abgießen und in Scheiben schneiden.",
+          "text": "Süßkartoffeln abgießen und kurz ausdampfen lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Topfplatte ausschalten."
         },
         {
           "id": "s09",
@@ -167,13 +186,13 @@
         },
         {
           "id": "s11",
-          "text": "Den Rest in derselben Reihenfolge darüberschichten.",
+          "text": "Restliche Süßkartoffeln, restliches Hackfleisch und restlichen Feta darüberschichten.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s12",
-          "text": "Sahne darübergießen und Mozzarella darüberstreuen.",
+          "text": "Sahne mit Salz und Pfeffer würzen, darübergießen und Mozzarella darüberstreuen.",
           "timer": null,
           "waehrend": null
         },
@@ -185,6 +204,14 @@
           "waehrend": null,
           "fertig": "der Käse goldbraun ist",
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
+        },
+        {
+          "id": "s15",
+          "text": "Den Auflauf **5 Minuten** ruhen lassen.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Ofen ausschalten. So lässt er sich besser portionieren."
         }
       ]
     }
