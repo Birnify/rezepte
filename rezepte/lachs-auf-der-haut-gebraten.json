@@ -15,16 +15,10 @@
   "quelle": "Claude",
   "notizen": [
     "Glasig gebratener Lachs mit krosser Haut, säuerlich-frischer Buttersauce und mildem Lauch.",
-    "Die Beurre blanc ist hier eine kleinere Menge des Grundrezepts Beurre blanc (Sterne-Niveau).",
-    "Dort stehen Temperaturfenster, Rettung bei gebrochener Sauce und Varianten ausführlich.",
-    "Krosse Haut: trocken, in den ersten 20 Sekunden andrücken, Geduld. Fertig löst sie sich von selbst.",
-    "Die beschichtete Pfanne nicht über Stufe 5–6 erhitzen; Stufe 5 reicht, der Lachs liegt meist auf der Haut.",
-    "Kerntemperatur: 46–48 °C glasig und saftig, 52 °C durchgegart, über 55 °C tritt Eiweiß aus, er wird trocken.",
-    "Sehr frische Ware kaufen, am selben Tag verarbeiten. Mittelstücke sind gleich dick, Schwanzstücke 2 Min. kürzer.",
-    "Beurre blanc höchstens 30 Min. bei 50–55 °C warm halten, z. B. in vorgewärmter Thermoskanne. Nicht aufkochen.",
-    "Voller im Geschmack: 80 ml Fischfond mit Wein und Essig einkochen (siehe Fischfond).",
-    "Statt Lauch: 250 g jungen Blattspinat mit 10 g Butter, 1 Prise Salz 1–2 Min. auf Stufe 6 zusammenfallen lassen.",
-    "Den Spinat gut abtropfen. Dazu passen Kartoffelpüree oder kleine Pellkartoffeln.",
+    "Sehr frische Ware am selben Tag verarbeiten. Schwanzstücke brauchen 2 Min. weniger.",
+    "Kern: 46–48 °C glasig, 52 °C durchgegart, über 55 °C wird der Lachs trocken.",
+    "Statt Lauch: 250 g Blattspinat mit 10 g Butter und 1 Prise Salz 1–2 Min. auf Stufe 6 zusammenfallen lassen.",
+    "Voller im Geschmack: 80 ml Fischfond mit Wein und Essig einkochen. Dazu passt Kartoffelpüree.",
     "Bild: https://commons.wikimedia.org/wiki/File:2021-02-23_20_32_58_Herb-grilled_salmon,_asparagus_and_broccoli_at_the_Olive_Garden_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg (CC BY-SA 4.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -32,7 +26,9 @@
     "kleine Sauteuse",
     "feines Sieb",
     "beschichtete Pfanne",
-    "Palette"
+    "Palette",
+    "Kerntemperaturthermometer",
+    "Schneebesen"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -91,7 +87,7 @@
         },
         {
           "id": "s04",
-          "text": "**20 Minuten** mit der Haut nach oben offen in den Kühlschrank legen.",
+          "text": "Den Lachs **20 Minuten** mit der Haut nach oben offen in den Kühlschrank legen.",
           "timer": 20,
           "frei": true,
           "waehrend": null,
@@ -156,7 +152,7 @@
         },
         {
           "id": "s03",
-          "text": "Ringe im Sieb gründlich waschen und abtropfen lassen.",
+          "text": "Die Lauchringe im Sieb gründlich waschen und abtropfen lassen.",
           "timer": null,
           "waehrend": "lachs/s04"
         },
@@ -207,7 +203,9 @@
       "arbeit": 20,
       "geraete": [
         "kleine Sauteuse",
-        "feines Sieb"
+        "feines Sieb",
+        "Kerntemperaturthermometer",
+        "Schneebesen"
       ],
       "zutaten": [
         {
@@ -284,16 +282,18 @@
         },
         {
           "id": "s05",
-          "text": "Die Reduktion auf **Stufe 2** warm, aber nicht kochend erwärmen (ca. **60 °C**).",
+          "text": "Die Sauteuse auf **Stufe 2** zurückstellen und die Reduktion nur auf ca. **60 °C** erwärmen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Reduktion warm ist, ohne zu kochen"
         },
         {
           "id": "s06",
-          "text": "Kalte Butter in 4–5 Portionen mit dem Schneebesen einmontieren; die Sauce bei **50–58 °C** halten, nie über **60 °C**.",
+          "text": "Kalte Butter in 4–5 Portionen mit dem Schneebesen einrühren, die Sauce bei **50–58 °C** halten.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "nächste, wenn die vorige fast weg ist"
+          "hinweis": "Nächste, wenn die vorige fast weg ist. Zu heiß? Vom Kochfeld ziehen.",
+          "fertig": "die Butter eingerührt und die Sauce cremig ist"
         },
         {
           "id": "s07",
@@ -303,10 +303,10 @@
         },
         {
           "id": "s08",
-          "text": "Durch ein feines Sieb passieren und neben dem Kochfeld warm stellen.",
+          "text": "Die Sauce durch ein feines Sieb in eine Schüssel passieren und in ein warmes Wasserbad stellen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Höchstens 30 Min. bei 50–55 °C."
+          "hinweis": "Wasser ca. 55 °C. Sauce höchstens 30 Min. warm halten."
         }
       ]
     },
@@ -332,7 +332,8 @@
       ],
       "geraete": [
         "beschichtete Pfanne",
-        "Palette"
+        "Palette",
+        "Kerntemperaturthermometer"
       ],
       "zutaten": [
         {
@@ -352,7 +353,21 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Die Haut der Lachsfilets noch einmal gründlich trocken tupfen.",
+          "text": "Die Lachsfilets aus dem Kühlschrank nehmen und die Haut noch einmal gründlich trocken tupfen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Jetzt die Teller bei 60 °C im Ofen vorwärmen."
+        },
+        {
+          "id": "s07",
+          "text": "Den Lauch zugedeckt auf **Stufe 2** warm werden lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Zwischendurch umrühren, bei Bedarf einen Schuss Wasser zugeben."
+        },
+        {
+          "id": "s08",
+          "text": "Den Schnittlauch in feine Röllchen schneiden und in die Beurre blanc rühren.",
           "timer": null,
           "waehrend": null
         },
@@ -361,29 +376,31 @@
           "text": "Das Öl in der beschichteten Pfanne **2 Minuten** auf **Stufe 5** erhitzen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Öl leicht schimmert"
         },
         {
           "id": "s03",
           "text": "Filets mit der Haut nach unten einlegen, **20 Sekunden** mit der Palette andrücken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "damit sich die Haut nicht wölbt"
+          "hinweis": "Damit sich die Haut nicht wölbt."
         },
         {
           "id": "s04",
-          "text": "**6–7 Minuten** auf **Stufe 5** nur auf der Haut braten, nicht bewegen, bis sie von unten zu etwa zwei Dritteln hell und undurchsichtig sind.",
+          "text": "Die Filets **6–7 Minuten** auf **Stufe 5** nur auf der Haut braten, nicht bewegen.",
           "timer": 6,
           "frei": false,
           "waehrend": null,
-          "fertig": "die Haut goldbraun und hart ist"
+          "fertig": "die Haut goldbraun und hart ist und die Filets zu zwei Dritteln hell sind"
         },
         {
           "id": "s05",
           "text": "Filets wenden, Pfanne vom Kochfeld ziehen, **30–60 Sekunden** nachziehen lassen.",
-          "timer": null,
+          "timer": 0.5,
           "waehrend": null,
-          "fertig": "der Lachs im Kern 46–48 °C hat"
+          "fertig": "der Lachs im Kern 46–48 °C hat",
+          "frei": false
         },
         {
           "id": "s06",
@@ -392,21 +409,8 @@
           "waehrend": null
         },
         {
-          "id": "s07",
-          "text": "Den Lauch bei Bedarf **1 Minute** auf **Stufe 4** erwärmen.",
-          "timer": 1,
-          "frei": false,
-          "waehrend": null
-        },
-        {
-          "id": "s08",
-          "text": "Den Schnittlauch in die Beurre blanc rühren.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s09",
-          "text": "Lauch mittig auf vorgewärmte Teller setzen, Lachs mit der Haut nach oben darauf.",
+          "text": "Lauch mittig auf die warmen Teller setzen, Lachs mit der Haut nach oben darauf.",
           "timer": null,
           "waehrend": null
         },
@@ -414,7 +418,8 @@
           "id": "s10",
           "text": "Die Sauce um den Lauch gießen, nicht über die Haut.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Herd und Ofen ausschalten."
         }
       ]
     }
