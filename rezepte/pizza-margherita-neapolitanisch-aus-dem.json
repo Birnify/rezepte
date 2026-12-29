@@ -18,20 +18,11 @@
   "bild": "bilder/pizza-margherita-neapolitanisch-aus-dem.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Neapolitanische Pizza mit luftigem, gefleckt gebackenem Rand, weicher Mitte und roher Tomatensauce.",
-    "Teigrechnung: 325 g Mehl, 205 g Wasser (63 %), 9 g Salz (2,8 %), 0,5 g Hefe (0,15 %): ca. 540 g, 10 g Reserve.",
-    "Mehl: Tipo 00 mit 12–13 % Eiweiß, W-Wert 260–320. Type 405 hält die lange Gare nicht aus, der Teig wird schlaff.",
-    "Spiralkneter: greift 325 g Mehl nicht, doppelt kneten und 2 Teiglinge nach der Stückgare kalt stellen/einfrieren.",
-    "Alternativ in der Küchenmaschine mit Knethaken 10–12 Minuten kneten.",
-    "Stein mit Infrarot-Thermometer messen. Ohne: 30 Min. höchste Flamme, Prise Semola: in 2–3 s dunkelbraun passt.",
-    "Wird die Semola sofort schwarz, die Flamme klein stellen und 2 Minuten warten.",
-    "Boden verbrannt, Belag roh: über 470 °C. Boden blass, trocken: zu kalt. Rand einseitig schwarz: spät gedreht.",
-    "Klebt am Schieber: zu lange belegt, Loch oder nasse Sauce. Rand anheben, Semola darunterblasen, rütteln.",
-    "Tomaten nur von Hand zerdrückt: gekocht oder gemixt wird die Sauce stumpf und wässert. Rest für Tomatensauce.",
-    "Fior di latte ist trockener. Büffelmozzarella mind. 4 Std. abtropfen, erst nach 30 s Backzeit auflegen.",
-    "Teiglinge nach dem Rundschleifen in geölten Dosen bis 4 Wochen einfrierbar.",
-    "Auftauen über Nacht im Kühlschrank, dann 4–5 Stunden bei Raumtemperatur reifen lassen.",
-    "Unzerteilt auf vorgewärmtem Teller oder Brett, nach Wunsch Olivenöl und 10 g Parmesan. Erst am Tisch schneiden.",
+    "Mehl: Tipo 00 mit 12–13 % Eiweiß (W 260–320). Type 405 hält die lange Gare nicht aus.",
+    "Ohne Infrarot-Thermometer: 30 Min. höchste Flamme; eine Prise Semola auf dem Stein soll in 2–3 s dunkelbraun werden.",
+    "Boden verbrannt, Belag roh: Stein zu heiß (über 470 °C). Boden blass: zu kalt. Rand einseitig schwarz: zu spät gedreht.",
+    "Büffelmozzarella: mind. 4 Std. abtropfen lassen und erst nach 30 s Backzeit auflegen.",
+    "Teiglinge geölt bis 4 Wochen einfrieren; über Nacht im Kühlschrank auftauen, dann 4–5 Std. reifen lassen.",
     "Bild: https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg (CC BY 2.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -42,7 +33,9 @@
     "Infrarot-Thermometer",
     "Pizzaschieber",
     "Teigkarte",
-    "feines Sieb"
+    "feines Sieb",
+    "Küchenwaage",
+    "Kelle"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -66,7 +59,8 @@
       "geraete": [
         "Feinwaage",
         "Spiralkneter",
-        "Teigbox"
+        "Teigbox",
+        "Küchenwaage"
       ],
       "zutaten": [
         {
@@ -107,11 +101,12 @@
           "id": "s01",
           "text": "**0,5 g** Hefe auf der Feinwaage abwiegen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Greift der Spiralkneter so wenig nicht: Küchenmaschine nehmen, 10–12 Min. kneten."
         },
         {
           "id": "s02",
-          "text": "Im Kessel des Spiralkneters in **205 g** kaltem Wasser vollständig auflösen.",
+          "text": "Die Hefe im Kessel des Spiralkneters in **205 g** kaltem Wasser vollständig auflösen.",
           "timer": null,
           "waehrend": null
         },
@@ -134,14 +129,14 @@
         },
         {
           "id": "s05",
-          "text": "Auf unbemehlter Fläche **15 Minuten** unter einer Schüssel entspannen lassen.",
+          "text": "Den Teig auf unbemehlter Fläche **15 Minuten** unter einer Schüssel entspannen lassen.",
           "timer": 15,
           "frei": true,
           "waehrend": null
         },
         {
           "id": "s06",
-          "text": "Straff rund wirken und in eine mit **1 TL** Olivenöl ausgestrichene Box legen.",
+          "text": "Den Teig straff rund wirken und in eine mit **1 TL** Olivenöl ausgestrichene Box legen.",
           "timer": null,
           "waehrend": null
         },
@@ -182,7 +177,9 @@
         "teig"
       ],
       "geraete": [
-        "Teigbox"
+        "Teigbox",
+        "Teigkarte",
+        "Küchenwaage"
       ],
       "zutaten": [
         {
@@ -213,13 +210,14 @@
         },
         {
           "id": "s04",
-          "text": "Mit **10 cm** Abstand in eine leicht mit Semola rimacinata bestreute Box mit Deckel setzen.",
+          "text": "Die Teiglinge mit **10 cm** Abstand in eine leicht mit Semola rimacinata bestreute Box mit Deckel setzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Die Teigbox vorher säubern oder eine zweite nehmen."
         },
         {
           "id": "s05",
-          "text": "**4–5 Stunden** bei Raumtemperatur reifen lassen.",
+          "text": "Die Teiglinge **4–5 Stunden** bei Raumtemperatur reifen lassen.",
           "timer": 240,
           "frei": true,
           "waehrend": null,
@@ -243,7 +241,8 @@
       "zukaufen": null,
       "arbeit": 10,
       "geraete": [
-        "feines Sieb"
+        "feines Sieb",
+        "Küchenwaage"
       ],
       "zutaten": [
         {
@@ -272,35 +271,39 @@
           "text": "Die Tomaten in ein Sieb gießen und ca. **10 Minuten** abtropfen lassen.",
           "timer": 10,
           "frei": true,
-          "waehrend": null,
+          "waehrend": "teiglinge/s05",
           "fertig": "kaum noch Saft abläuft"
         },
         {
           "id": "s02",
           "text": "**{180} g** Tomatenfleisch abwiegen und harte Stielansätze entfernen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "teiglinge/s05"
         },
         {
           "id": "s03",
-          "text": "Mit der Hand fein zerdrücken, nicht mixen, und mit **2 g** Salz würzen.",
+          "text": "Die Tomaten mit der Hand fein zerdrücken, nicht mixen, und mit **2 g** Salz würzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "teiglinge/s05",
+          "hinweis": "Abgedeckt bis zum Backen kalt stellen."
         },
         {
           "id": "s04",
           "text": "Fior di latte in **1 cm** dicke Streifen schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "teiglinge/s05"
         },
         {
           "id": "s05",
-          "text": "Mindestens **1 Stunde** im Sieb im Kühlschrank abtropfen lassen.",
+          "text": "Fior di latte mindestens **1 Stunde** im Sieb im Kühlschrank abtropfen lassen.",
           "timer": 60,
           "frei": true,
-          "waehrend": null,
+          "waehrend": "teiglinge/s05",
           "fertig": "kaum noch Molke abläuft und die Streifen trocken sind"
         }
+      ],
+      "braucht": [
+        "teig"
       ]
     },
     {
@@ -327,7 +330,8 @@
         "Gas-Pizzaofen",
         "Infrarot-Thermometer",
         "Pizzaschieber",
-        "Teigkarte"
+        "Teigkarte",
+        "Kelle"
       ],
       "zutaten": [
         {
@@ -381,14 +385,14 @@
           "text": "Auf der Arbeitsfläche mit beiden Händen drehend auf **28–30 cm** ausziehen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "kein Nudelholz, sonst Rand ohne Luft"
+          "hinweis": "Kein Nudelholz, sonst bleibt der Rand ohne Luft."
         },
         {
           "id": "s06",
-          "text": "Mit der Kelle je **80 g** Tomatensauce spiralförmig bis an den Rand verstreichen.",
+          "text": "Mit der Kelle je **80 g** Tomatensauce spiralförmig verstreichen, **2 cm** Rand frei lassen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Ab jetzt höchstens 1 Minute bis in den Ofen, sonst klebt der Teig"
+          "hinweis": "Ab jetzt höchstens 1 Minute bis in den Ofen, sonst klebt der Teig."
         },
         {
           "id": "s07",
@@ -404,10 +408,10 @@
         },
         {
           "id": "s09",
-          "text": "Auf den leicht bestreuten Schieber ziehen, rund ziehen, kurz rütteln.",
+          "text": "Die Pizza auf den mit Semola rimacinata bestreuten Schieber ziehen, rund formen, kurz rütteln.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "höchstens 1 Minute seit dem Belegen",
+          "hinweis": "Klebt sie: Rand anheben und Semola darunterblasen.",
           "fertig": "die Pizza frei gleitet"
         },
         {
@@ -428,7 +432,8 @@
           "id": "s12",
           "text": "Mit je **1** frischen Basilikumblatt belegen und sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Auf Brett oder Teller im Ganzen servieren, erst am Tisch schneiden."
         },
         {
           "id": "s13",
