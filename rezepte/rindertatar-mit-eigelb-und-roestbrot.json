@@ -14,16 +14,11 @@
   "bild": "bilder/rindertatar-mit-eigelb-und-roestbrot.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Von Hand geschnittenes Tatar: klare 4-mm-Würfel mit Biss statt Hackmasse, nach Gewicht gewürzt und erst im letzten Moment angemacht. Keine Wartezeiten außer 20 Minuten Anfrieren.",
-    "Fleischwahl: Filet-Mittelstück ist am zartesten und fast sehnenfrei. Mehr Geschmack bei etwas mehr Biss haben Hüfte oder Oberschale, dann besonders gründlich parieren. Beim Metzger ein Stück am Stück „für Tatar“ kaufen, am Tag des Einkaufs verarbeiten. Kein fertiges Hackfleisch verwenden.",
-    "Hygiene und Kühlkette: Fleisch mit Kühlakku heimtragen und bei höchstens 4 °C lagern. Nur die Oberfläche eines Stücks trägt Keime, deshalb erst kurz vor dem Essen schneiden. Geschnittenes Fleisch höchstens 2 Stunden abgedeckt im Kühlschrank halten, angemachtes Tatar sofort essen. Reste nicht aufheben.",
-    "Rohes Fleisch und rohes Eigelb sind nichts für Schwangere, kleine Kinder, alte oder immungeschwächte Menschen.",
-    "Würzen nach Gewicht: 1 g Salz auf 180 g Fleisch sind ca. 0,6 % als Grundwürze. Kapern, Senf und Worcestershiresauce bringen weiteres Salz mit, deshalb erst nach dem Mischen abschmecken und in Prisen nachsalzen.",
-    "Salz und Säure erst zum Schluss: Salz zieht Saft, Zitronensaft färbt das Fleisch grau. Angemacht verliert Tatar nach 10 Minuten sichtbar Farbe und Biss.",
-    "Variante mit confiertem Eigelb: 2 Eigelb in einer kleinen ofenfesten Form vollständig mit 150 ml neutralem Öl bedecken und 50–60 Minuten bei 65 °C Ober-/Unterhitze im Ofen garen (Öltemperatur mit dem Thermometer prüfen). Das Eigelb wird wachsweich und cremig wie eine Sauce. Mit einem Löffel herausheben und kurz auf Küchenpapier abtropfen.",
-    "Anrichten: gekühlte flache Teller, Tatar im 8-cm-Ring leicht aus der Mitte gesetzt (ca. 2,5 cm hoch), Eigelb obenauf, Röstbrot angelehnt. Dazu passen einige Tupfen Mayonnaise, Schnittlauchspitzen oder ein paar Blätter Frisée mit Vinaigrette.",
-    "Als Hauptspeise die Mengen verdoppeln (180 g Fleisch pro Person) und Röstkartoffeln aus dem Ofen dazu reichen.",
-    "Die 3 übrigen Eiweiß halten sich 3 Tage im Kühlschrank oder eingefroren 3 Monate; 2 davon klären die Rinderkraftbrühe.",
+    "Filet-Mittelstück am Stück „für Tatar“ kaufen und am selben Tag verarbeiten, kein fertiges Hackfleisch.",
+    "Rohes Fleisch und rohes Eigelb sind nichts für Schwangere, kleine Kinder, Alte und Kranke.",
+    "Eigelb confiert: mit 150 ml Öl bedeckt 50–60 Minuten bei 65 °C Ober-/Unterhitze garen, abtropfen lassen.",
+    "Als Hauptspeise doppelte Menge mit Röstkartoffeln aus dem Ofen.",
+    "Die 3 übrigen Eiweiß halten 3 Tage im Kühlschrank oder 3 Monate eingefroren.",
     "Bild: https://commons.wikimedia.org/wiki/File:Classic_steak_tartare.jpg (CC BY 2.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -66,13 +61,6 @@
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "Das Filet bis zuletzt im Kühlschrank lassen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Achtung: wird roh gegessen"
-        },
-        {
           "id": "s02",
           "text": "Metallschüssel, **{2}** Teller und **{2}** Dessertringe (**8 cm**) kalt stellen.",
           "timer": null,
@@ -88,11 +76,12 @@
           "id": "s04",
           "text": "Sehnen, Silberhaut und Fett vom Rinderfilet entfernen, es bleiben ca. **{180} g**.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Wird roh gegessen. Das Filet erst jetzt aus dem Kühlschrank holen."
         },
         {
           "id": "s05",
-          "text": "Auf einem Teller **20 Minuten** in den Tiefkühler legen.",
+          "text": "Abgedeckt auf einem Teller **20 Minuten** in den Tiefkühler legen.",
           "timer": 20,
           "frei": true,
           "waehrend": null,
@@ -235,11 +224,11 @@
           "text": "**{3}** Eier trennen. Je Portion **1** Eigelb unbeschädigt einzeln kalt stellen.",
           "timer": null,
           "waehrend": "fleisch/s05",
-          "hinweis": "Achtung: Eigelb bleibt roh"
+          "hinweis": "**1** weiteres Eigelb ist für die Sauce. Achtung: Eigelb bleibt roh."
         },
         {
           "id": "s06",
-          "text": "**1** Eigelb mit Dijonsenf, Worcestershiresauce, Zitronensaft und Tabasco glatt rühren.",
+          "text": "**1** Eigelb mit Dijonsenf, Worcestershiresauce, Zitronensaft und **{4}** Tropfen Tabasco glatt rühren.",
           "timer": null,
           "waehrend": "fleisch/s05"
         },
@@ -306,16 +295,18 @@
         },
         {
           "id": "s02",
-          "text": "Brot je Seite **2 Minuten** goldbraun und knusprig rösten.",
+          "text": "Baguette je Seite **2 Minuten** goldbraun und knusprig rösten.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "das Brot goldbraun und knusprig ist"
         },
         {
           "id": "s03",
           "text": "Auf Küchenpapier legen und leicht salzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         }
       ]
     },
@@ -339,7 +330,9 @@
         "wuerze",
         "roestbrot"
       ],
-      "geraete": [],
+      "geraete": [
+        "Dessertringe (8 cm), je Portion einer"
+      ],
       "zutaten": [
         {
           "menge": 1,
