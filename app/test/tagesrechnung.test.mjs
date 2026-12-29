@@ -247,7 +247,7 @@ test('W4 Nur noch ein wartender Teil, der erst nach dem Essen fertig ist: Der Ta
 
 test('W5 Je Teil: Garen am Ende zählt zur Dauer, Kühlen und Ruhen steht dahinter', () => {
   const zeit = (id, bid) => { const r = neu(mit(id)); return t.teilZeit(r, r.bausteine.find((b) => b.id === bid)); };
-  assert.equal(zeit('rinderrouladen-sous-vide', 'rouladen').insgesamt, 600);
+  assert.equal(zeit('rinderrouladen-sous-vide', 'rouladen').insgesamt, 660);
   assert.equal(zeit('rinderrouladen-sous-vide', 'rouladen').danach, null);
   assert.equal(zeit('rinderrippen-sous-vide', 'rippen').insgesamt, 18 * 60);
   assert.ok(zeit(SCHWEIN, 'grillen').insgesamt >= 460, 'der Grill läuft bis zum Ende');
