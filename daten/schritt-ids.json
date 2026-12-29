@@ -1,6 +1,6 @@
 {
   "allgaeuer-kaesspatzen": {"spatzen":13},
-  "alpenschmaus": {"alpenschmaus":9},
+  "alpenschmaus": {"alpenschmaus":10},
   "apfelrotkohl-sterne-niveau": {"marinade":7,"schmoren":11},
   "auberginenkebab-mit-rindfleisch": {"fleisch":3,"auberginen":7,"pfanne":5,"sauce":3,"anrichten":6},
   "b-chamel-sterne-niveau": {"bechamel":15},
@@ -102,7 +102,7 @@
   "tzatziki-leicht": {"tzatziki":9},
   "vegetarisch-gefuellte-cannelloni": {"sauce":5,"fuellung":4,"anrichten":8},
   "velout-sterne-niveau": {"veloute":15},
-  "verlorene-eier-mit-blumenkohl-in": {"blumenkohl":3,"anrichten":10},
+  "verlorene-eier-mit-blumenkohl-in": {"blumenkohl":3,"anrichten":11},
   "vinaigrette-sterne-niveau": {"vinaigrette":8},
   "waffeln": {"waffeln":6},
   "weizenbaguette-mit-kalter-uebernachtgare-sterne": {"teig":13,"backen":22},
