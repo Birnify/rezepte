@@ -9,27 +9,18 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 68,
+    "arbeit": 73,
     "gesamt": 100,
     "amTag": 25
   },
   "bild": "bilder/klare-rinderkraftbruehe-mit-flaedle-und.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 750 ml Brühe: 2 Portionen à 200 ml, Rest zum Einfrieren.",
-    "Consommé: dunkler Rinderfond, mit Klärfleisch und Eiweiß geklärt und dabei ein zweites Mal mit Fleisch und Gemüse verstärkt. Glasklar, bernsteinfarben und kräftig. Den Fond am Vortag kochen oder auftauen, er muss kalt und fettfrei sein.",
-    "Grundlage ist der Dunkle Rinderfond aus dem Schnellkochtopf (1 l, nicht eingekocht). Er muss vollständig entfettet sein, am sichersten über Nacht kalt gestellt und die Fettschicht abgehoben. Fett behindert die Klärung.",
-    "Hellere, klassische Fassung: statt des dunklen Fonds eine frische Rinderbrühe ansetzen. 800 g Beinscheibe und 500 g Rinderknochen 3 Minuten blanchieren und abspülen, mit 1 halbierten, in der trockenen Pfanne dunkel gerösteten Zwiebel, 100 g Karotte, 80 g Sellerie, 80 g Lauch und 1,8 l kaltem Wasser im Schnellkochtopf 60 Minuten auf Ring 2 garen (ankochen auf Stufe 9, halten auf Stufe 5), natürlich abdampfen, passieren und entfetten. Füllmenge ca. 3,3 l und damit unter der Zwei-Drittel-Grenze.",
-    "Warum es funktioniert: Das Eiweiß aus Eiklar und Fleisch gerinnt beim langsamen Erhitzen zu einem Netz, das Trübstoffe einfängt und als Kuchen aufsteigt. Die Brühe filtert sich beim Ziehen durch diesen Kuchen. Die Eiswürfel verlängern die Aufheizphase.",
-    "Fehlerbild trüb: zu schnell erhitzt, nach dem Flocken weitergerührt oder sprudelnd gekocht. Rettung: Brühe vollständig abkühlen, mit 2 frischen Eiweiß verrühren und noch einmal langsam klären.",
-    "Hoher, schmaler Topf: Der Fleischkuchen muss die Oberfläche geschlossen bedecken. In einem breiten Topf reißt er auf.",
-    "Salz: 6 g auf 750 ml sind 0,8 %. Die Brühe wird sehr heiß gegessen und wirkt dann milder gesalzen als lauwarm beim Abschmecken.",
-    "Flädle: Der Teig ergibt 3 dünne Pfannkuchen, für 2 Portionen braucht es etwa die Hälfte. Die übrigen Streifen locker einfrieren und gefroren in die heiße Brühe geben.",
-    "Einlage immer getrennt garen und erst im Teller mit der Brühe zusammenbringen, sonst trübt sie die Consommé.",
-    "Aufbewahren: Die restlichen ca. 350 ml Brühe halten sich 3 Tage im Kühlschrank oder 6 Monate im Tiefkühler. Beim Aufwärmen nur bis kurz vor den Siedepunkt erhitzen.",
-    "Anrichten: vorgewärmte tiefe Teller, Einlage in die Mitte, Brühe am Tisch aus einem Kännchen angießen. Gemüsewürfel und Flädle exakt gleich fein schneiden.",
-    "Alternative Einlage: Markklößchen oder kleine Semmelknödel; als Schuss statt Sherry passt auch 1 TL Portwein.",
-    "Die 2 übrigen Eigelb für Mayonnaise, Hollandaise oder Pastateig verwenden.",
+    "Ergibt ca. 750 ml: 2 Portionen à 200 ml, der Rest hält 3 Tage im Kühlschrank oder 6 Monate eingefroren.",
+    "Grundlage ist dunkler Rinderfond, kalt und völlig entfettet; Fett stört die Klärung.",
+    "Trüb geworden: abkühlen lassen, 2 frische Eiweiß einrühren und erneut langsam klären.",
+    "Übrige Flädle einfrieren. Auch andere Einlagen immer getrennt garen, zum Beispiel Markklößchen.",
+    "Die 2 übrigen Eigelb passen in Mayonnaise oder Pastateig.",
     "Bild: https://commons.wikimedia.org/wiki/File:Consomme_de_volaille.jpg (CC BY-SA 4.0, Wikimedia Commons)"
   ],
   "geraete": [
@@ -60,7 +51,7 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 30,
+      "arbeit": 35,
       "geraete": [
         "hoher schmaler Topf",
         "Holzspatel",
@@ -142,8 +133,14 @@
       ],
       "schritte": [
         {
+          "id": "s12",
+          "text": "Karotten, Lauch und Knollensellerie fein würfeln, Tomaten grob würfeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s01",
-          "text": "Hackfleisch, Karotten, Lauch, Sellerie und Tomaten im Topf mischen.",
+          "text": "Rinderhackfleisch, Karotten, Lauch, Knollensellerie und Tomaten im Topf mischen.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Hoch und schmal, ca. {3} l"
@@ -156,7 +153,7 @@
         },
         {
           "id": "s03",
-          "text": "Mit Eiswürfeln, Gewürzen und Petersilie gründlich unters Fleisch rühren.",
+          "text": "Eiweiß, Eiswürfel, angedrückte Pfefferkörner, Lorbeerblatt und Petersilienstiele gründlich unters Fleisch rühren.",
           "timer": null,
           "waehrend": null
         },
@@ -169,7 +166,7 @@
         },
         {
           "id": "s05",
-          "text": "**15–20 Minuten** auf **Stufe 5** erhitzen, langsam rühren; ab ca. **65 °C** nicht mehr rühren.",
+          "text": "**15–20 Minuten** auf **Stufe 5** erhitzen und langsam rühren, bis es leicht dampft (ca. **65 °C**), dann nicht mehr rühren.",
           "timer": 15,
           "frei": false,
           "waehrend": null,
@@ -199,7 +196,7 @@
         },
         {
           "id": "s09",
-          "text": "Feines Sieb mit feuchtem Passiertuch auf einen sauberen Topf setzen.",
+          "text": "Den Herd ausschalten und ein feines Sieb mit feuchtem Passiertuch auf einen sauberen Topf setzen.",
           "timer": null,
           "waehrend": null
         },
@@ -214,7 +211,8 @@
           "id": "s11",
           "text": "Fettaugen mit einem flach gezogenen Blatt Küchenpapier entfernen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nur beim Vorkochen: im Wasserbad abkühlen und binnen 2 Std. kalt stellen."
         }
       ]
     },
@@ -290,7 +288,7 @@
         },
         {
           "id": "s02",
-          "text": "**3 g** Schnittlauch unterrühren.",
+          "text": "**3 g** Schnittlauch in feine Röllchen schneiden und unterrühren.",
           "timer": null,
           "waehrend": "bruehe/s08"
         },
@@ -319,13 +317,15 @@
           "text": "Je Seite **60–90 Sekunden** hellgolden backen.",
           "timer": 1,
           "frei": false,
-          "waehrend": "bruehe/s08"
+          "waehrend": "bruehe/s08",
+          "fertig": "beide Seiten hellgolden sind"
         },
         {
           "id": "s07",
           "text": "Den übrigen Teig in der Pfanne ebenso backen, zusammen **{3}** Pfannkuchen.",
           "timer": null,
-          "waehrend": "bruehe/s08"
+          "waehrend": "bruehe/s08",
+          "hinweis": "Einzeln auf Teller legen. Danach die Platte ausschalten."
         },
         {
           "id": "s08",
@@ -390,7 +390,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Karotte, Sellerie und Lauch in **2 mm** große Würfel schneiden.",
+          "text": "Karotten, Knollensellerie und Lauch in **2 mm** große Würfel schneiden.",
           "timer": null,
           "waehrend": "bruehe/s08"
         },
@@ -402,16 +402,18 @@
         },
         {
           "id": "s03",
-          "text": "Karotte und Sellerie **2 Minuten** garen, Lauch für die letzten **30 Sekunden** zugeben.",
+          "text": "Karotten und Knollensellerie **2 Minuten** garen, Lauch für die letzten **30 Sekunden** zugeben.",
           "timer": 2,
           "frei": false,
-          "waehrend": "bruehe/s08"
+          "waehrend": "bruehe/s08",
+          "fertig": "das Gemüse noch leichten Biss hat"
         },
         {
           "id": "s04",
           "text": "In ein Sieb gießen, eiskalt abschrecken und abtropfen lassen.",
           "timer": null,
-          "waehrend": "bruehe/s08"
+          "waehrend": "bruehe/s08",
+          "hinweis": "Die Platte ausschalten."
         }
       ]
     },
@@ -459,10 +461,18 @@
       ],
       "schritte": [
         {
+          "id": "s07",
+          "text": "Den Schnittlauch in feine Röllchen schneiden.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s01",
           "text": "Die Brühe auf **Stufe 6** bis kurz vor den Siedepunkt erhitzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Dann auf Stufe 2 warm halten, nicht kochen lassen.",
+          "fertig": "die Brühe dampft, aber nicht blubbert"
         },
         {
           "id": "s02",
@@ -478,7 +488,7 @@
         },
         {
           "id": "s04",
-          "text": "Die Gemüsewürfel gleichmäßig auf die Teller verteilen.",
+          "text": "Die Gemüsewürfel im Sieb kurz heiß überbrausen und gleichmäßig auf die Teller verteilen.",
           "timer": null,
           "waehrend": null
         },
@@ -493,7 +503,8 @@
           "id": "s06",
           "text": "Je **200 ml** sehr heiße Brühe angießen und mit Schnittlauch bestreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Herd ausschalten. Restliche Brühe binnen 2 Std. kalt stellen."
         }
       ]
     }
