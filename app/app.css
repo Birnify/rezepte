@@ -692,13 +692,16 @@ body:has(.kochmodus) .unterzone { display: none; }
 .tonaus:focus-visible { outline: 0; }
 .tonaus:focus-visible > span { outline: 2px solid var(--abgelaufen); outline-offset: -6px; }
 .fusstimer .quittiert { flex: 1; min-width: 0; padding: 0 16px 0 24px; box-shadow: inset 0 0 0 2px var(--abgelaufen); display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: baseline; gap: 2px 6px; }
+/* Abgelaufenen Timer wegwischen: die Hülle hat die Form der Zeile */
+.fusstimer .timerwisch { flex: 1; min-width: 0; border-radius: 32px; }
+.timerwisch .quittiert { width: 100%; height: 100%; }
 .quittiertname { grid-column: 1 / -1; line-height: 1.2; }
 .quittiert :is(.fusswort, .fusszeit) { color: var(--abgelaufen); }
 .quittiert > .fussunten { grid-column: 1 / -1; }
 /* Neben der zweiten Kapsel ist für „abgelaufen +12:49" kein Platz: „abgelaufen" rückt hinter den Namen */
-.quittiert:not(.mehrere):not(:only-child):has([data-lang]) { grid-template-columns: minmax(0, auto) minmax(max-content, 1fr); }
-.quittiert:not(.mehrere):not(:only-child):has([data-lang]) .quittiertname { grid-column: 1; }
-.quittiert:not(.mehrere):not(:only-child):has([data-lang]) .fusszeit { grid-column: 1 / -1; }
+.quittiert:not(.mehrere).daneben:has([data-lang]) { grid-template-columns: minmax(0, auto) minmax(max-content, 1fr); }
+.quittiert:not(.mehrere).daneben:has([data-lang]) .quittiertname { grid-column: 1; }
+.quittiert:not(.mehrere).daneben:has([data-lang]) .fusszeit { grid-column: 1 / -1; }
 .nebenkapsel { flex: none; width: 132px; padding: 0 10px 0 14px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
 .nebenkapsel .fussoben { align-items: center; gap: 9px; }
 .nebenkapsel .punkt { margin-left: 3px; }
@@ -714,11 +717,11 @@ body:has(.kochmodus) .unterzone { display: none; }
   .restzeit .weglassbar { display: none; }
   .laufkapsel:not(:only-child) .punkt { display: none; }
   .laufkapsel:not(:only-child, .mehr) { padding-left: 20px; }
-  .fusstimer .quittiert:not(:only-child) { padding: 0 8px 0 18px; }
-  .fusstimer .quittiert.mehrere:not(:only-child) { padding-right: 16px; }
-  .quittiert:not(.mehrere):not(:only-child) { grid-template-columns: minmax(0, auto) minmax(max-content, 1fr); }
-  .quittiert:not(.mehrere):not(:only-child) .quittiertname { grid-column: 1; }
-  .quittiert:not(.mehrere):not(:only-child) .fusszeit { grid-column: 1 / -1; }
+  .fusstimer .quittiert.daneben { padding: 0 8px 0 18px; }
+  .fusstimer .quittiert.mehrere.daneben { padding-right: 16px; }
+  .quittiert:not(.mehrere).daneben { grid-template-columns: minmax(0, auto) minmax(max-content, 1fr); }
+  .quittiert:not(.mehrere).daneben .quittiertname { grid-column: 1; }
+  .quittiert:not(.mehrere).daneben .fusszeit { grid-column: 1 / -1; }
   .nebenkapsel { width: 118px; }
   .schrittpaar { gap: 16px; }
   .schrittknopf { gap: 4px; }
@@ -730,11 +733,11 @@ body:has(.kochmodus) .unterzone { display: none; }
   .restzeit { flex-wrap: wrap; }
   .restzeit span { white-space: normal; }
   .fusstimer { flex-wrap: wrap; }
-  .fusstimer > button { flex: 1 0 100%; }
+  .fusstimer > :is(button, .wisch) { flex: 1 0 100%; }
   .laufkapsel:not(.mehr) { padding: 8px 18px; flex-direction: column; align-items: flex-start; gap: 2px; }
   .laufkapselname { flex: none; max-width: 100%; }
   .laufkapsel .punkt { display: none; }
-  .fusstimer .quittiert, .fusstimer .quittiert:not(.mehrere):not(:only-child) { padding: 8px 18px; grid-template-columns: minmax(0, 1fr); }
+  .fusstimer .quittiert, .fusstimer .quittiert:not(.mehrere).daneben { padding: 8px 18px; grid-template-columns: minmax(0, 1fr); }
   .quittiert .quittiertname { white-space: normal; }
   .kochmodus :is(#kochname, #satz, .farbblock, .hinweisblock, .mengenfluss) { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
   .kochkarte-innen { padding: 0 16px 2px; }
@@ -921,6 +924,7 @@ body:has(.kochtafel) .ofenflaeche svg { width: 28px; height: 28px; }
 .hoch .abgelaufenfuss { gap: 0 14px; }
 .hoch .abgelaufen .timersatz { display: none; }
 .abgelaufen.still { min-height: 88px; padding: 10px 16px; align-items: center; background: #FFFFFF; box-shadow: inset 0 0 0 2px var(--abgelaufen); color: var(--schrift); gap: 12px; line-height: 1.15; }
+.abgelaufene .timerwisch { border: 0; border-radius: var(--radius); }
 .abgelaufen.still .spalte { flex: 1; min-width: 0; gap: 2px; overflow-wrap: break-word; }
 .kochtafel .std, .ablageblatt .std { font-size: 28px; }
 

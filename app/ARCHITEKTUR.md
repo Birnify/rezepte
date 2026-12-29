@@ -345,6 +345,8 @@ Lesen und Ändern als Funktionen im passenden Modell.
 
 ## Kochkarte am Telefon
 
+- Abgelaufener, stummer Timer: Hülle `wegwischbar` (`teile/fusstimer.js`, auch in der Ablage am Tablet), Geste `ui/wischen.js`, Handlung `nimmTimerWeg` (`modell/abschluss.js`). Anders als
+  „Timer beenden" öffnet sie keinen Warteschritt wieder: Die Wartezeit gilt als vorbei, die Karte bleibt. Laufende und läutende Timer lassen sich nicht wegwischen.
 - `teile/kochtelefon.js` baut Kopf, Balken, Restzeit, Karte (`#kochkarte`) und Fuß einmal, mit Mengen als Zeilen **und** als Fließzeile. Was zu sehen ist,
   entscheidet `app.css` nach `data-stufe` an `.kochmodus`: 1 Wechselblock einzeilig, 2 Kopf in einer Zeile, 3 Fließzeile, 4 Satz 30 px, 5 engere Abstände.
   Die Reihenfolge steht in `waehleTelefon` (`modell/rangfolge.js`), gemessen wird in `teile/kochanzeige.js`.

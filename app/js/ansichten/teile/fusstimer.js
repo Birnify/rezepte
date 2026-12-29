@@ -37,6 +37,9 @@ export function laeutzeile(zeile, links = ziel(zeile), aus = 'tonAus') {
       <button type="button" class="tonaus" data-aktion="${aus}" aria-label="${zeile.tonName}"><span>Ton aus</span></button></div>`;
 }
 
+/** Hülle um einen abgelaufenen, stummen Timer: Er lässt sich nach links wegwischen (`wischbar` hängt die Ansicht an). */
+export const wegwischbar = (id, zeile) => `<div class="wisch timerwisch" data-timerweg="${esc(id)}"><span class="wisch-flaeche" aria-hidden="true">Entfernen</span>${zeile}</div>`;
+
 /** Nach „Ton aus": roter Rand, bis der Teil dran war; daneben der nächste laufende Timer mit Zeit. */
 function quittiert(zeile) {
   const { zahl, kopf, zusatz, timer, daneben: t, weitere } = zeile;
@@ -45,8 +48,9 @@ function quittiert(zeile) {
   const alle = `${weitere ? `${weitereTimer(weitere)}, ` : ''}Läuft gerade öffnen`;
   const kapsel = t ? `<button type="button" class="nebenkapsel" data-aktion="timerBlatt" ${name(t, alle)}>
       <span class="fussoben">${punkt(t.b, 18)}<span class="kuerzbar" lang="de">${esc(t.name)}</span></span><span class="fussunten">${zeit(t)}${weitere ? wort(`+${weitere}`) : ''}</span></button>` : '';
-  return `<div class="fusstimer"><button type="button" class="quittiert${zahl > 1 ? ' mehrere' : ''}" ${ziel(zeile)} aria-label="${esc(zeile.name)}">
-      <span class="${zahl > 1 ? '' : 'kuerzbar '}quittiertname" lang="de">${esc(kopf)}</span>${unten}</button>${kapsel}</div>`;
+  const knopf = `<button type="button" class="quittiert${zahl > 1 ? ' mehrere' : ' wisch-zeile'}${t ? ' daneben' : ''}" ${ziel(zeile)} aria-label="${esc(zeile.name)}">
+      <span class="${zahl > 1 ? '' : 'kuerzbar '}quittiertname" lang="de">${esc(kopf)}</span>${unten}</button>`;
+  return `<div class="fusstimer">${zahl > 1 ? knopf : wegwischbar(timer.id, knopf)}${kapsel}</div>`;
 }
 
 /** Der Ton ist gesperrt: Die ganze Zeile ist ein Knopf (V-A52, V-A53, V-B03); `aktion` gibt ihn frei. */

@@ -115,6 +115,17 @@ export function beendeEinzeln(id, jetzt = Date.now()) {
   return { text: `Timer ${timerTeil(timer).name} beendet`, rueckgaengig };
 }
 
+/**
+ * Einen abgelaufenen Timer wegwischen, der schon stumm ist. Anders als bei „Timer beenden" gilt seine Wartezeit als vorbei:
+ * Kein Schritt geht wieder auf, und die gezeigte Karte bleibt. null, wenn er noch läuft oder läutet.
+ */
+export function nimmTimerWeg(id, jetzt = Date.now()) {
+  const timer = findeTimer(id);
+  if (!timer?.still || !abgelaufen(timer, jetzt)) return null;
+  const { rueckgaengig } = mitRuecknahme(() => mitOfen(() => { beendeTimer(id); raeumePortionen(); speichern(); }, jetzt));
+  return { text: `Timer ${timerTeil(timer).name} entfernt`, rueckgaengig };
+}
+
 /** Der Haken an einem Teil im Plan. Ein erledigter Teil hat keinen Timer mehr; nur dann gibt es etwas zu sagen. */
 export function setzeHaken(r, bid, an, jetzt = Date.now()) {
   const { ergebnis: beendet, rueckgaengig } = mitRuecknahme(() => mitOfen(() => {

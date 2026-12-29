@@ -11,12 +11,13 @@ import { vorgang } from '../modell/vorgang.js';
 import * as folge from '../modell/kochfolge.js';
 import { erstLesen } from '../modell/gesehen.js';
 import { stelleStill, stelleAlleStill, raeumeQuittierte } from '../modell/timer.js';
-import { fertigGekocht } from '../modell/abschluss.js';
+import { fertigGekocht, nimmTimerWeg } from '../modell/abschluss.js';
 import { tonZeile } from '../modell/unterezeile.js';
 import { tonFreigeben, tonGesperrt } from '../dienste/ton.js';
 import { herkunftName } from '../ui/leisten.js';
 import { lage, beiLagewechsel } from '../ui/lage.js';
 import { mitRueckgaengig } from '../ui/hinweis.js';
+import { wischbar } from '../ui/wischen.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import * as timer from './teile/timer.js';
 import { schliessen, zumStart, elternSeite } from './teile/schliessen.js';
@@ -119,6 +120,11 @@ function nachZeichnen(r, bausteine, bild) {
   beobachteKarte();
   zeigeTippsperre();
   document.fonts?.ready.then(passeSchriftAn);
+  document.querySelectorAll('[data-timerweg]').forEach((huelle) => wischbar(huelle, () => {
+    const getan = nimmTimerWeg(huelle.dataset.timerweg);
+    if (getan) mitRueckgaengig(getan.text, getan.rueckgaengig);
+    neuZeichnen();
+  }));
   balkenZiehen(bild.folge, {
     aktuell: () => stelle(bild),
     text: ({ schritt }) => schrittText(r, schritt),

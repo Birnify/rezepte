@@ -6,15 +6,15 @@ import { zutatAngabe } from '../../modell/beugung.js';
 import { punkt, zutatZeile, pfeil } from '../../ui/bausteine.js';
 import { kreuz, uhr } from '../../ui/icons.js';
 import { zeit, ofenFlaeche, schrittTitel, pausenDann } from './kochteile.js';
-import { tonzeile } from './fusstimer.js';
+import { tonzeile, wegwischbar } from './fusstimer.js';
 
 /** Läutend rot mit eigenem „Ton aus", danach weiß mit rotem Rand, bis der Teil dran war (entwurf-vorschau/V-A35, V-A43). */
 function abgelaufenKarte(t) {
   const name = esc(t.name);
   const sprung = `data-aktion="timerSprung" data-key="${esc(t.id)}" aria-label="${name} abgelaufen, Teil vorholen"`;
   if (!t.tonAus) {
-    return `<button type="button" class="abgelaufen still" ${sprung}>${punkt(t.b, 40)}<span class="spalte"><b lang="de">${name}</b><span class="abgelaufenwort">abgelaufen</span></span>`
-      + `${zeit(t, 'ablagezeit abgelaufenwort')}</button>`;
+    return wegwischbar(t.id, `<button type="button" class="abgelaufen still wisch-zeile" ${sprung}>${punkt(t.b, 40)}<span class="spalte"><b lang="de">${name}</b><span class="abgelaufenwort">abgelaufen</span></span>`
+      + `${zeit(t, 'ablagezeit abgelaufenwort')}</button>`);
   }
   return `<div class="abgelaufen" role="group" aria-label="Timer abgelaufen"><button type="button" class="sprungflaeche" ${sprung}></button>
       <span class="abgelaufenkopf">${punkt(t.b, 40)}<span class="abgelaufentext"><b lang="de">${name}</b><span>abgelaufen</span></span></span>

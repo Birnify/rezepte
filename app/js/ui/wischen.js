@@ -48,9 +48,9 @@ export function wischbar(huelle, beiEntfernen) {
   huelle.addEventListener('pointermove', ziehe);
   huelle.addEventListener('pointerup', beende);
   huelle.addEventListener('pointercancel', zurueck);
-  // Nach einem Wisch darf der Klick nicht zur Seite des Gerichts führen.
+  // Nach einem Wisch darf der Klick weder zur Seite des Gerichts führen noch die Aktion der Zeile auslösen.
   huelle.addEventListener('click', (e) => {
-    if (gewischt) e.preventDefault();
+    if (gewischt) { e.preventDefault(); e.stopPropagation(); }
     gewischt = false;
   });
 }
