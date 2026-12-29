@@ -43,8 +43,8 @@
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
-        "tage": 2,
-        "text": "bis 2 Tage vorher",
+        "tage": 1,
+        "text": "bis 1 Tag vorher",
         "lagerung": "Kühlschrank",
         "hinweis": "in den Ringen kalt stellen"
       },
@@ -207,7 +207,7 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Mit Folie abdecken. Der Timer gilt für den Kühlschrank. Gefroren 4 Wochen haltbar."
+          "hinweis": "Abdecken. Der Timer gilt für den Kühlschrank: höchstens 1 Tag. Gefroren 4 Wochen."
         }
       ]
     },
