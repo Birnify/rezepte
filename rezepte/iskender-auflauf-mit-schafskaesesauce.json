@@ -14,7 +14,6 @@
   "bild": "bilder/iskender-auflauf-mit-schafskaesesauce.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/1682401276434700/Iskender-Auflauf-mit-Schafskaesesauce.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [
-    "Je länger das Fleisch mariniert, desto intensiver der Geschmack, z. B. morgens für das Abendessen ansetzen.",
     "Alle Komponenten lassen sich bis zum Schichten gut vorbereiten."
   ],
   "geraete": [
@@ -107,7 +106,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Paprika vierteln und in Streifen schneiden, **0,5** Zwiebel in Ringe schneiden.",
+          "text": "Paprika entkernen, vierteln und in Streifen, **0,5** Zwiebel in Viertelringe schneiden.",
           "timer": null,
           "waehrend": null
         },
@@ -154,7 +153,7 @@
           "menge": 200,
           "einheit": "g",
           "name": "Tomaten, Dose",
-          "vorbereitung": "gute Qualität, halbe Dose"
+          "vorbereitung": "gute Qualität"
         },
         {
           "menge": 0.5,
@@ -193,7 +192,7 @@
           "text": "Honig, Salz, Pfeffer und Pul Biber unterrühren und pikant abschmecken.",
           "timer": null,
           "waehrend": "fleisch/s04",
-          "hinweis": "Die Sauce bleibt kalt."
+          "hinweis": "Bis zum Schichten kalt stellen. Die Sauce wird nicht vorgekocht."
         }
       ]
     },
@@ -259,8 +258,14 @@
       ],
       "schritte": [
         {
+          "id": "s07",
+          "text": "**1 Zehe** Knoblauch mit etwas Salz zu Mus verreiben und die Petersilie für die Sauce hacken.",
+          "timer": null,
+          "waehrend": "fleisch/s04"
+        },
+        {
           "id": "s01",
-          "text": "Etwas Milch abnehmen und mit der Speisestärke glatt rühren.",
+          "text": "**2 EL** von der Milch abnehmen und mit der Speisestärke glatt rühren.",
           "timer": null,
           "waehrend": null
         },
@@ -268,33 +273,40 @@
           "id": "s02",
           "text": "Schafskäse in der restlichen Milch auf **Stufe 3** schmelzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "der Käse weitgehend geschmolzen ist"
         },
         {
           "id": "s03",
-          "text": "Mit **1 Zehe** Knoblauch, Salz und Pfeffer würzen.",
+          "text": "Knoblauchmus und Pfeffer unterrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Kosten und nur bei Bedarf salzen, der Käse ist schon salzig."
         },
         {
           "id": "s04",
           "text": "Unter Rühren auf **Stufe 5** einmal ganz kurz aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "fertig": "die Sauce einmal aufwallt"
         },
         {
           "id": "s05",
           "text": "Angerührte Stärke einrühren und auf **Stufe 3** kurz köcheln lassen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Kleine Käsebröckchen dürfen bleiben."
+          "hinweis": "Kleine Käsebröckchen dürfen bleiben.",
+          "fertig": "die Sauce leicht andickt"
         },
         {
           "id": "s06",
-          "text": "Zum Schluss die gehackte Petersilie unterrühren.",
+          "text": "Den Herd ausschalten und die gehackte Petersilie unterrühren.",
           "timer": null,
           "waehrend": null
         }
+      ],
+      "braucht": [
+        "fleisch"
       ]
     },
     {
@@ -374,22 +386,25 @@
         },
         {
           "id": "s04",
-          "text": "Fleisch mit Gemüse in der Edelstahlpfanne auf **Stufe 7–8** kurz anbraten.",
-          "timer": null,
-          "waehrend": null,
-          "fertig": "das Fleisch leicht gebräunt ist"
+          "text": "Edelstahlpfanne auf **Stufe 7–8** heiß werden lassen, dann Fleisch mit Gemüse darin **3–5 Minuten** anbraten.",
+          "timer": 3,
+          "waehrend": "anrichten/s03",
+          "fertig": "das Fleisch gebräunt ist, Pute auch innen weiß",
+          "frei": false
         },
         {
           "id": "s05",
           "text": "Das geröstete Brot in eine Auflaufform legen, Fleisch und Gemüse darauf verteilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         },
         {
           "id": "s06",
           "text": "Erst die kalte Tomatensauce, zum Schluss die Schafskäsesauce darübergeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ist die Käsesauce fest geworden, mit etwas Milch glatt rühren."
         },
         {
           "id": "s07",
@@ -401,10 +416,17 @@
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
         {
-          "id": "s08",
-          "text": "Sofort servieren, mit schwarzen Oliven und Petersilie garniert.",
+          "id": "s09",
+          "text": "Petersilie zum Bestreuen hacken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s07"
+        },
+        {
+          "id": "s08",
+          "text": "Den Ofen ausschalten, den Auflauf mit schwarzen Oliven und Petersilie bestreuen und sofort servieren.",
+          "timer": null,
+          "waehrend": null,
+          "geraet": null
         }
       ]
     }
