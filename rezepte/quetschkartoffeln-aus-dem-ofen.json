@@ -4,7 +4,9 @@
   "kurztitel": "Quetschkartoffeln",
   "untertitel": "vom Blech mit Olivenöl, Thymian oder Rosmarin und Fleur de Sel",
   "kategorie": "Beilage",
-  "merkmale": ["vegetarisch"],
+  "merkmale": [
+    "vegetarisch"
+  ],
   "portionen": 2,
   "zeiten": {
     "arbeit": 15,
@@ -14,9 +16,9 @@
   "bild": "bilder/quetschkartoffeln-aus-dem-ofen.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/2304051367676997/Quetschkartoffeln-vom-Backblech-Crushed-Potatoes.html?utm_source=com.tudorspan.recipekeeper.shareextension&utm_medium=Social Sharing CTA&utm_campaign=Sharing-iOS",
   "notizen": [
-    "Statt frischer Kräuter gehen auch getrocknete.",
-    "Lässt sich gut vorbereiten.",
-    "Zu Kurzgebratenem mit Sour Cream. Vegetarisch mit Joghurtdip und Pfannengemüse, dann mehr Menge."
+    "Zu Kurzgebratenem mit Sour Cream. Als vegetarisches Essen mit Joghurtdip und Pfannengemüse, dann mehr Kartoffeln.",
+    "Vorbereiten: Kartoffeln am Vortag kochen und kühlen; vor dem Backen stampfen, etwas länger backen.",
+    "Statt frischer Kräuter gehen auch getrocknete."
   ],
   "geraete": [
     "Backblech",
@@ -91,7 +93,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Kartoffeln mit Schale in Wasser auf **Stufe 9** aufkochen.",
+          "text": "Kartoffeln mit Schale knapp mit Wasser bedeckt auf **Stufe 9** aufkochen.",
           "timer": null,
           "waehrend": null
         },
@@ -119,20 +121,22 @@
         },
         {
           "id": "s05",
-          "text": "Kartoffeln abgießen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Kartoffeln abgießen und **2 Minuten** ausdampfen lassen.",
+          "timer": 2,
+          "waehrend": null,
+          "frei": false,
+          "hinweis": "Trocken werden sie knuspriger. Den Herd ausschalten."
         },
         {
           "id": "s06",
           "text": "Aufs Blech legen und stampfen, bis die Schale breit aufplatzt, aber nicht zu flach.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Mindestens so hoch wie Rösti"
+          "hinweis": "Mindestens so dick wie ein Rösti."
         },
         {
           "id": "s07",
-          "text": "Mit etwas Olivenöl bepinseln, pfeffern, Fleur de Sel aufstreuen.",
+          "text": "Mit etwas Olivenöl bepinseln, Pfeffer und Fleur de Sel darüberstreuen.",
           "timer": null,
           "waehrend": null
         },
@@ -149,7 +153,16 @@
           "frei": true,
           "waehrend": null,
           "fertig": "die Kartoffeln goldbraun und an den Rändern knusprig sind",
-          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" },
+          "hinweis": "Noch blass? In 5-Minuten-Schritten weiterbacken.",
+          "dabei": "Teller heiß ausspülen"
+        },
+        {
+          "id": "s10",
+          "text": "Ofen ausschalten, Kartoffeln heiß auf die Teller legen und sofort servieren.",
+          "timer": null,
+          "waehrend": null,
+          "geraet": null
         }
       ]
     }
