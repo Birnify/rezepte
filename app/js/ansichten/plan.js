@@ -165,7 +165,7 @@ const leererPlan = () => `<div class="karte">`
 const knopf = (aktion, text, klasse = '') =>
   `<button type="button" class="${klasse}zeile knopfzeile" data-aktion="${aktion}">${zeilenSymbol('plan')}<b class="zeile-text">${text}</b>${pfeil}</button>`;
 
-/** Steht vor den datierten Abschnitten: Von hier aus bekommen die Gerichte ihren Termin. */
+/** Steht ganz oben, vor „Heute“: Von hier aus bekommen die Gerichte ihren Termin. */
 function ohneTermin(offen, hatDatierte) {
   if (!offen.length) return '';
   const erklaerung = '<p class="neben">Ohne Termin bleiben die Gerichte hier liegen, bis du einen Termin setzt oder sie aus dem Plan nimmst.</p>';
@@ -177,12 +177,12 @@ function ohneTermin(offen, hatDatierte) {
 
 function seitenInhalt({ liste, datiert, offen }, alle) {
   if (!liste.length) return leererPlan() + sicherungsZeile();
-  const [erster, ...weitere] = tagesListe(alle, datiert, gewaehlterTag).map((x) => tagesAbschnitt(x, alle));
+  const tage = tagesListe(alle, datiert, gewaehlterTag).map((x) => tagesAbschnitt(x, alle)).join('');
   const ohne = ohneTermin(offen, !!datiert.length);
   // Am Tablet stehen die Tage rechts; links zu Ende, dann rechts.
   return wochenLeiste(alle, datiert) + (breit()
-    ? `<div class="planliste">${ohne}${sicherungsZeile()}</div><div class="tagesliste">${erster}${weitere.join('')}</div>`
-    : `${erster}${ohne}${weitere.join('')}${sicherungsZeile()}`);
+    ? `<div class="planliste">${ohne}${sicherungsZeile()}</div><div class="tagesliste">${tage}</div>`
+    : `${ohne}${tage}${sicherungsZeile()}`);
 }
 
 /**

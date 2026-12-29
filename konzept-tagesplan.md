@@ -18,7 +18,7 @@ Ein Tag steht heute an zwei Stellen: oben die Tageskarte des gewählten Tages (m
 
 ## Lösung: jeder Tag genau einmal, mit allem, was zu tun ist
 
-- Die Seite ist eine Liste von Tagen: Heute, dann „Noch ohne Termin", dann jeder Tag, an dem etwas zu tun ist oder gegessen wird. Auch reine Vorbereitungstage bekommen einen Abschnitt.
+- Oben „Noch ohne Termin" (Sören, 29.12.2026), darunter eine Liste von Tagen: Heute, dann jeder Tag, an dem etwas zu tun ist oder gegessen wird. Auch reine Vorbereitungstage bekommen einen Abschnitt.
 - Überschrift je Tag: Datum, rechts „Essen um 19:00", „nur Vorbereitung" oder „alles erledigt"; darunter über die ganze Breite „3 Std. 42 Min. Arbeit · davon 2 Std. 8 Min. Vorbereiten · 4 Std. 5 Min. insgesamt".
 - „Anfangen um" steht in der Gruppe Essen, weil es nur für das Essen gilt: heute als Fläche, sonst als kleine Zeile.
 - Im Tag zwei Gruppen mit denselben Zeichen wie in der Wochenleiste: ● **Essen** und ○ **Vorbereiten**. Leere Gruppen fehlen.
