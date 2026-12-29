@@ -16,28 +16,19 @@
   "bild": "bilder/pfeffersauce-sterne-niveau.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 150 ml.",
-    "Ohne Mehl, gebunden durch reduzierte Demi-Glace, Sahne und kalte Butter. Schwarzer Pfeffer: Schärfe, grüner: Frische.",
-    "Basis: Demi-Glace (2 Würfel à 60 ml, Rezept Demi-Glace) oder 300 ml dunklen Kalbsfond einkochen. Demi-Glace wird dichter.",
-    "Mit Steak rückwärts gegart: Basis kochen, während die Steaks garen. Fertigstellen (4–5 Min.) passt in die Ruhezeit (5–6 Min.).",
-    "Ohne Steakpfanne: alles in der Sauteuse. Nach dem Pfeffer vom Feld ziehen, 40 ml Cognac 1 Min. auf Stufe 7 fast ganz einkochen.",
-    "Ohne Steakpfanne weiter: Demi-Glace oder Fond und Sahne 4–5 Min. auf Stufe 5 einkochen, grünen Pfeffer und Lake dazu.",
-    "Ohne Steakpfanne: auf Stufe 2 kalte Butter einschwenken. Bratensatz und Fleischsaft entfallen.",
-    "Flambieren ist auf Induktion nicht nötig. Wer will: Dunstabzug aus, Pfanne vom Feld, Cognac zugießen, mit Stabfeuerzeug zünden.",
-    "Flambieren: Flamme erlischt nach 15–20 Sek. von selbst. Nichts Brennbares über dem Herd, Deckel bereitlegen.",
-    "Den Pfefferstaub nicht wegwerfen: er würzt das Steak nach dem Braten.",
-    "Zu dünn: vor der kalten Butter 1–2 Min. weiter einkochen. Zu dick oder Fett tritt aus: 1–2 EL Wasser oder Fond einschwenken.",
-    "Zu scharf: 1–2 EL Sahne mehr und 1 Prise Zucker. Beim nächsten Mal 4 g schwarzen Pfeffer nehmen.",
-    "Varianten: 1 TL Dijon-Senf mit der Sahne einrühren, oder statt Cognac Armagnac oder trockenen Madeira.",
-    "Anrichten: 2–3 EL als Spiegel neben das Steak, nicht über die Kruste. Rest in vorgewärmter Sauciere.",
-    "Passt zu Steak rückwärts gegart (Sterne-Niveau), Rinderfilet, Schweinefilet und Entenbrust.",
+    "Ergibt ca. 150 ml. Mit Demi-Glace wird sie dichter als mit Fond.",
+    "Mit Steak rückwärts gegart: Basis kochen, während die Steaks garen. Fertigstellen passt in die Ruhezeit.",
+    "Ohne Steakpfanne: Cognac und alles Weitere in der Sauteuse. Bratensatz und Fleischsaft entfallen.",
+    "Zu scharf: 1–2 EL Sahne und 1 Prise Zucker. Zu dick: 1–2 EL Wasser.",
     "Bild: https://commons.wikimedia.org/wiki/File:Steak_au_poivre_2025.jpg (CC BY-SA 4.0, Wikimedia Commons)"
   ],
   "geraete": [
     "Mörser",
     "feines Sieb",
     "kleine Sauteuse",
-    "Steakpfanne"
+    "Steakpfanne",
+    "kleiner Topf",
+    "kleiner Teller"
   ],
   "bewertung": null,
   "gekocht": [],
@@ -61,7 +52,9 @@
       "geraete": [
         "Mörser",
         "feines Sieb",
-        "kleine Sauteuse"
+        "kleine Sauteuse",
+        "kleiner Topf",
+        "kleiner Teller"
       ],
       "zutaten": [
         {
@@ -112,25 +105,31 @@
           "text": "Im feinen Sieb den Pfefferstaub abschütteln.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Staub macht nur scharf und bitter"
+          "hinweis": "Staub aufheben: Er würzt das gebratene Steak. In der Sauce macht er bitter."
         },
         {
           "id": "s03",
-          "text": "Pfeffer in trockener Pfanne **1 Minute** auf **Stufe 5** rösten.",
+          "text": "Pfefferkörner in der trockenen Sauteuse **1 Minute** auf **Stufe 5** rösten.",
           "timer": 1,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Danach beiseitestellen.",
+          "hinweis": "Danach auf einen kleinen Teller geben.",
           "fertig": "der Pfeffer duftet"
         },
         {
           "id": "s04",
-          "text": "Fond-Weg: **300 ml** Fond **12–15 Minuten** auf **Stufe 7** auf **{100} ml** einkochen.",
+          "text": "Fond-Weg: **300 ml** Kalbsfond im kleinen Topf in **12–15 Minuten** auf **Stufe 7** auf **{100} ml** einkochen.",
           "timer": 12,
           "frei": false,
           "waehrend": null,
           "hinweis": "Demi-Glace-Weg: entfällt, die Würfel auftauen oder gefroren verwenden.",
           "fertig": "der Fond leicht sirupartig ist"
+        },
+        {
+          "id": "s11",
+          "text": "**40 g** Schalotten sehr fein würfeln.",
+          "timer": null,
+          "waehrend": null
         },
         {
           "id": "s05",
@@ -140,7 +139,7 @@
         },
         {
           "id": "s06",
-          "text": "Schalotte darin **2 Minuten** glasig anschwitzen, ohne Farbe.",
+          "text": "Schalotten darin **2 Minuten** glasig anschwitzen, ohne Farbe.",
           "timer": 2,
           "frei": false,
           "waehrend": null
@@ -153,7 +152,7 @@
         },
         {
           "id": "s08",
-          "text": "Demi-Glace oder eingekochten Fond zugeben und aufkochen.",
+          "text": "Demi-Glace oder den eingekochten Ansatz zugeben und aufkochen.",
           "timer": null,
           "waehrend": null
         },
@@ -169,7 +168,8 @@
           "id": "s10",
           "text": "Vom Kochfeld ziehen und beiseitestellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         }
       ]
     },
@@ -188,9 +188,12 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
-      "braucht": ["basis"],
+      "braucht": [
+        "basis"
+      ],
       "geraete": [
-        "Steakpfanne"
+        "Steakpfanne",
+        "kleine Sauteuse"
       ],
       "zutaten": [
         {
@@ -231,8 +234,14 @@
       ],
       "schritte": [
         {
+          "id": "s11",
+          "text": "**20 g** Butter würfeln und bis zum Einrühren kalt stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s01",
-          "text": "Gekühlte Basis **3 Minuten** auf **Stufe 4** erwärmen.",
+          "text": "Gekühlte Basis in der Sauteuse **3 Minuten** auf **Stufe 4** erwärmen.",
           "timer": 3,
           "frei": false,
           "waehrend": null,
@@ -254,7 +263,7 @@
         },
         {
           "id": "s04",
-          "text": "Auf **Stufe 7** ca. **1 Minute** fast ganz einkochen.",
+          "text": "Pfanne wieder aufsetzen und auf **Stufe 7** ca. **1 Minute** fast ganz einkochen.",
           "timer": 1,
           "frei": false,
           "waehrend": null,
@@ -275,7 +284,7 @@
         },
         {
           "id": "s07",
-          "text": "Ein Drittel der grünen Körner am Pfannenrand zerdrücken.",
+          "text": "Ein Drittel der grünen Körner mit einer Gabel am Pfannenrand zerdrücken.",
           "timer": null,
           "waehrend": null
         },
@@ -295,9 +304,10 @@
         },
         {
           "id": "s10",
-          "text": "Mit Salz und Sherryessig abschmecken und sofort servieren.",
+          "text": "Vom Herd nehmen, mit Salz und Sherryessig abschmecken und sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Herd ausschalten."
         }
       ]
     }
