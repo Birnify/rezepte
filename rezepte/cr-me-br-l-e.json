@@ -17,19 +17,15 @@
   "bild": "bilder/cr-me-br-l-e.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Reine Eigelb-Sahne-Creme, gerade eben gestockt, unter einer hauchdünnen, knackenden Karamellschicht. Kühlzeit mindestens 6 Stunden, am besten über Nacht; die Creme am Vortag garen und erst kurz vor dem Servieren karamellisieren.",
-    "Verhältnis: 55 g Eigelb auf 250 g Sahne (22 %) und 35 g Zucker (10 % der Masse). Mehr Eigelb macht die Creme fester und eiiger, weniger lässt sie nicht mehr stocken.",
-    "Ein Küchenbrenner (Gasbrenner) ist die bessere Lösung: Die Creme bleibt kalt und der Zucker bräunt in 30–40 Sekunden je Förmchen. Dafür braunen Rohrzucker verwenden, den Brenner in 8–10 cm Abstand kreisend führen. Eisbad und Tiefkühler entfallen dann.",
-    "Kniff für den Grill: 40 g Zucker ohne Wasser in einer Edelstahlpfanne auf Stufe 6 zu hellem Karamell schmelzen, dünn auf Backpapier gießen, erkalten lassen und im Food Processor oder Mörser zu Pulver mahlen. Je 8 g Pulver aufstreuen; es schmilzt unter dem Grill in 1–2 Minuten, bevor die Creme warm wird.",
-    "Flache Förmchen sind wichtig: Bei 2,5–3 cm Füllhöhe gart die Creme gleichmäßig und das Verhältnis von Karamell zu Creme stimmt. In hohen Förmchen verlängert sich die Garzeit auf 45–55 Minuten.",
-    "Fehlerbild Löcher und körnige Struktur: über 85 °C gegart oder Wasserbad hat gekocht. Fehlerbild flüssig nach dem Kühlen: unter 78 °C aus dem Ofen genommen.",
-    "Die Karamellschicht zieht nach 20–30 Minuten Wasser und wird weich. Immer erst unmittelbar vor dem Servieren karamellisieren.",
-    "Ableitungen: 1 Streifen Orangenschale oder 1 Tonkabohne (ein Viertel, gerieben) statt Vanille in der Sahne ziehen lassen; für Espresso-Crème 5 g gemahlenen Kaffee mitziehen lassen und passieren.",
-    "Anrichten: im Förmchen auf einem Teller mit gefalteter Serviette servieren, ohne Garnitur. Dazu passen ein paar frische Himbeeren separat.",
+    "Mindestens 6 Stunden kühlen: am Vortag garen, erst kurz vor dem Servieren karamellisieren. Die Kruste hält 20–30 Minuten.",
+    "Mit Küchenbrenner: 8–10 cm Abstand, 30–40 Sekunden je Förmchen. Eisbad und Tiefkühler entfallen.",
+    "Flache Förmchen garen gleichmäßig. In hohen dauert es 45–55 Minuten.",
+    "Löcher oder körnig: über 85 °C gegart. Nach dem Kühlen flüssig: unter 78 °C herausgenommen.",
+    "Statt Vanille: Orangenschale, ein Viertel Tonkabohne oder 5 g gemahlener Kaffee, in der Sahne ziehen lassen.",
     "Bild: https://commons.wikimedia.org/wiki/File:2014_0531_Cr%C3%A8me_br%C3%BBl%C3%A9e_Doi_Mae_Salong_(cropped).jpg (CC BY-SA 3.0, Wikimedia Commons)"
   ],
   "geraete": [
-    "flache Förmchen (150–180 ml), je Portion eines",
+    "flache Förmchen (180–200 ml), je Portion eines",
     "Auflaufform",
     "feines Sieb",
     "Küchenthermometer"
@@ -54,7 +50,7 @@
       "zukaufen": null,
       "arbeit": 20,
       "geraete": [
-        "flache Förmchen (150–180 ml), je Portion eines",
+        "flache Förmchen (180–200 ml), je Portion eines",
         "Auflaufform",
         "feines Sieb",
         "Küchenthermometer"
@@ -121,13 +117,7 @@
         },
         {
           "id": "s05",
-          "text": "Je Portion **1** flaches Förmchen (**150–180 ml**, 2,5–3 cm hoch) in eine Auflaufform stellen.",
-          "timer": null,
-          "waehrend": "creme/s03"
-        },
-        {
-          "id": "s06",
-          "text": "Etwa **{1} l** Wasser auf **Stufe 9** aufkochen und vom Herd nehmen.",
+          "text": "Je Portion **1** flaches Förmchen (**180–200 ml**, 2,5–3 cm hoch) in eine Auflaufform stellen.",
           "timer": null,
           "waehrend": "creme/s03"
         },
@@ -135,18 +125,12 @@
           "id": "s07",
           "text": "**55 g** Eigelb mit **35 g** Zucker nur glatt verrühren.",
           "timer": null,
-          "waehrend": "creme/s03",
-          "hinweis": "nicht schaumig schlagen"
-        },
-        {
-          "id": "s08",
-          "text": "Die Schote aus der Sahne nehmen.",
-          "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Ca. {3} Eigelb. Nicht schaumig schlagen."
         },
         {
           "id": "s09",
-          "text": "Warme Sahne (**60–65 °C**) in dünnem Strahl unter Rühren zum Eigelb gießen.",
+          "text": "Schote entfernen, warme Sahne (**60–65 °C**) in dünnem Strahl unter Rühren zum Eigelb gießen.",
           "timer": null,
           "waehrend": null
         },
@@ -165,6 +149,13 @@
           "hinweis": "Bläschen hinterlassen sonst Löcher in der Oberfläche"
         },
         {
+          "id": "s06",
+          "text": "Etwa **{1} l** Wasser auf **Stufe 9** aufkochen und vom Herd nehmen.",
+          "timer": null,
+          "waehrend": "creme/s11",
+          "hinweis": "Danach die Platte ausschalten."
+        },
+        {
           "id": "s12",
           "text": "Masse gleichmäßig in die Förmchen gießen (je ca. **165 g**).",
           "timer": null,
@@ -179,27 +170,21 @@
         },
         {
           "id": "s14",
-          "text": "Im Wasserbad **30–40 Minuten** bei **130 °C** garen.",
-          "timer": 30,
+          "text": "Im Wasserbad **25–40 Minuten** bei **130 °C** garen.",
+          "timer": 25,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Ab 25 Minuten alle 5 Minuten prüfen",
+          "hinweis": "Nach dem Klingeln alle 5 Minuten prüfen.",
           "fertig": "der Kern 80 °C hat und die Creme wie Pudding wackelt, ohne flüssige Wellen",
           "geraet": { "name": "ofen", "grad": 130, "art": "Ober-/Unterhitze" }
         },
         {
-          "id": "s15",
-          "text": "Förmchen sofort aus dem Wasserbad heben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s16",
-          "text": "**30 Minuten** bei Raumtemperatur abkühlen lassen.",
+          "text": "Förmchen sofort aus dem Wasserbad heben und **30 Minuten** bei Raumtemperatur abkühlen lassen.",
           "timer": 30,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Erst abdecken, wenn sie lauwarm ist, sonst tropft Kondenswasser auf die Creme"
+          "hinweis": "Ofen ausschalten. Erst lauwarm abdecken, sonst tropft Kondenswasser auf die Creme."
         },
         {
           "id": "s17",
@@ -270,11 +255,12 @@
           "frei": true,
           "waehrend": "karamell/s01",
           "fertig": "die Heizstäbe glühen",
-          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
+          "geraet": { "name": "ofen", "grad": 250, "art": "Grill" },
+          "hinweis": "Der Grill bleibt an, bis das Karamell fertig ist."
         },
         {
           "id": "s04",
-          "text": "Kondenswasser auf der Creme mit Küchenpapier vorsichtig abtupfen.",
+          "text": "Folie abnehmen und Kondenswasser auf der Creme mit Küchenpapier vorsichtig abtupfen.",
           "timer": null,
           "waehrend": null
         },
@@ -286,9 +272,10 @@
         },
         {
           "id": "s06",
-          "text": "Förmchen in die Auflaufform, mit Eiswürfeln und wenig Wasser umgeben.",
+          "text": "Förmchen in die Auflaufform stellen und mit Eiswürfeln und wenig Wasser umgeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Form aus Metall oder ofenfester Keramik, kein Glas: Es kann springen."
         },
         {
           "id": "s07",
@@ -302,10 +289,11 @@
         },
         {
           "id": "s08",
-          "text": "**2–3 Minuten** stehen lassen, bis das Karamell hart und glasig ist.",
+          "text": "Grill aus, Form herausnehmen. **2–3 Minuten** stehen lassen, bis das Karamell hart und glasig ist.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "geraet": null
         },
         {
           "id": "s09",
