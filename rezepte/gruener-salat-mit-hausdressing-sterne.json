@@ -16,17 +16,11 @@
   "bild": "bilder/gruener-salat-mit-hausdressing-sterne.jpg",
   "quelle": "Claude",
   "notizen": [
-    "Ergibt ca. 280 ml Dressing auf Vorrat, reicht für 6–7 Salate für 2. Dosis: 40 ml auf 150 g Blätter.",
-    "Öl zu Essig 4:1, gestreckt mit Fond und Joghurt: leichter als Vinaigrette, haftet trotzdem. Salz ca. 1,8 %.",
-    "Lieber zu wenig Dressing und nachgeben: richtig, wenn nach dem Essen keine Flüssigkeit im Teller steht.",
-    "Trockene Blätter sind das Wichtigste: an nassem Salat haftet nichts, es verwässert und läuft ab.",
-    "Dressing hält 5 Tage (Schalotte, Joghurt). Vor Gebrauch kräftig schütteln, bei Bedarf kurz aufmixen.",
-    "Fond: heller Hühnerfond aus dem Schnellkochtopf oder Gemüsefond. Sonst 50 ml kaltes Wasser, flacher.",
-    "Ohne Joghurt: 50 g durch 30 ml Fond und 10 g Senf ersetzen, hält dann 7–10 Tage.",
-    "Kopfsalat, Romana, Eichblatt, Batavia, Feldsalat (2–3-mal waschen), für Bitterkeit Frisée, Radicchio.",
-    "Gewaschene, trockene Blätter halten in einer Dose zwischen Küchenpapier 2 Tage im Kühlschrank.",
-    "Varianten: je mit 1 EL Kerbel, Estragon, Petersilie als Kräutersalat; zu Fisch plus 1 TL Zitronensaft.",
-    "Variante: mit 20 g gehobeltem Parmesan und Croûtons.",
+    "Ergibt ca. 280 ml Dressing auf Vorrat, reicht für 6–7 Salate für 2: 40 ml auf 150 g Blätter.",
+    "Dressing hält 5 Tage. Statt Hühnerfond geht Gemüsefond; statt 50 g Joghurt 30 ml Fond und 10 g Senf.",
+    "An nassen Blättern haftet nichts. Gewaschen und trocken halten sie 2 Tage in einer Dose mit Küchenpapier.",
+    "Passend: Kopfsalat, Romana, Eichblatt, Batavia, Feldsalat (2–3-mal waschen); für Bitterkeit Frisée oder Radicchio.",
+    "Varianten: 1 EL Kerbel, Estragon oder Petersilie; zu Fisch 1 TL Zitronensaft; oder 20 g Parmesan und Croûtons.",
     "Bild: https://commons.wikimedia.org/wiki/File:Salad_(4).jpg (Public domain, Wikimedia Commons)"
   ],
   "geraete": [
@@ -123,7 +117,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Schalotte, Essig und Salz im hohen Mixbecher verrühren.",
+          "text": "Schalotte schälen, sehr fein würfeln und mit Essig und Salz im hohen Mixbecher verrühren.",
           "timer": null,
           "waehrend": null
         },
@@ -137,13 +131,13 @@
         },
         {
           "id": "s03",
-          "text": "Senf, Honig, Fond und Joghurt zur Schalotte geben.",
+          "text": "Senf, Honig, Fond und Naturjoghurt zur Schalotte geben.",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s04",
-          "text": "Stabmixer auf den Becherboden setzen und beide Öle angießen.",
+          "text": "Stabmixer auf den Becherboden setzen, neutrales Öl und Olivenöl angießen.",
           "timer": null,
           "waehrend": null
         },
@@ -198,7 +192,7 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Äußere und welke Blätter entfernen, Strunk herausschneiden.",
+          "text": "Vom Blattsalat äußere und welke Blätter entfernen, den Strunk herausschneiden.",
           "timer": null,
           "waehrend": "dressing/s02"
         },
@@ -211,7 +205,7 @@
         },
         {
           "id": "s03",
-          "text": "Blätter **1 Minute** in kaltem Wasser vorsichtig bewegen.",
+          "text": "Eine große Schüssel mit kaltem Wasser füllen und die Blätter **1 Minute** darin vorsichtig bewegen.",
           "timer": 1,
           "frei": false,
           "waehrend": null
@@ -283,15 +277,17 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Blätter in eine große, weite Schüssel geben.",
+          "text": "Schnittlauch in feine Röllchen schneiden, die Blätter in eine große, weite Schüssel geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Zuerst die Teller zum Kühlen ins Gefrierfach stellen."
         },
         {
           "id": "s02",
           "text": "**{40} ml** Dressing am Schüsselrand angießen, nicht auf die Blätter.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Das Dressing vorher kräftig schütteln."
         },
         {
           "id": "s03",
