@@ -50,6 +50,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "haelt": 20,
       "geraete": [
         "Auflaufform 0,8 l",
         "Hobel",
@@ -230,6 +231,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 3,
+      "haelt": 10,
       "braucht": [
         "gratin"
       ],

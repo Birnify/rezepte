@@ -418,6 +418,7 @@
         }
       ],
       "arbeit": 20,
+      "haelt": 5,
       "braucht": [
         "creme",
         "sirup",

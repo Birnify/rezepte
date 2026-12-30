@@ -47,6 +47,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "haelt": 20,
       "geraete": [
         "Küchenmaschine",
         "kleiner Topf"
@@ -138,6 +139,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "haelt": 15,
       "braucht": [
         "teig"
       ],

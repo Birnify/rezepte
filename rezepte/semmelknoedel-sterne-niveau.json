@@ -212,7 +212,8 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 30,
+      "arbeit": 15,
+      "haelt": 5,
       "braucht": [
         "masse"
       ],
@@ -303,7 +304,8 @@
           "id": "s22",
           "text": "Knödel ins Wasser geben, offen **18–20 Minuten** auf **Stufe 4** ziehen, nach halber Zeit wenden.",
           "timer": 18,
-          "frei": false,
+          "frei": true,
+          "dabei": "nach halber Zeit wenden",
           "waehrend": null,
           "hinweis": "Sinken erst ab, steigen dann auf. Vorsichtig wenden.",
           "fertig": "der Kern ca. 85 °C hat und sie innen locker, nicht teigig sind"
@@ -313,7 +315,6 @@
           "text": "Mit der Schaumkelle herausheben, kurz auf einem Tuch abtropfen lassen und sofort servieren.",
           "timer": null,
           "waehrend": null,
-          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         }
       ]

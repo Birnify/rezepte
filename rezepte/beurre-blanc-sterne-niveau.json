@@ -49,6 +49,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "haelt": 15,
       "zutaten": [
         {
           "menge": 100,

@@ -313,6 +313,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "haelt": 10,
       "braucht": [
         "beizlachs",
         "sauce"

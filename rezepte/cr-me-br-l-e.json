@@ -213,6 +213,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "haelt": 10,
       "braucht": [
         "creme"
       ],

@@ -169,6 +169,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "haelt": 3,
       "braucht": [
         "fleisch",
         "bohnen"

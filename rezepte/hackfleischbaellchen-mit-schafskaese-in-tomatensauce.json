@@ -39,6 +39,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "haelt": 30,
       "geraete": [
         "Edelstahlpfanne",
         "Auflaufform"
@@ -186,6 +187,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "haelt": 30,
       "braucht": [
         "baellchen"
       ],

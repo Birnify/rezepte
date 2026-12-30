@@ -47,6 +47,7 @@
       ],
       "zukaufen": null,
       "arbeit": 20,
+      "haelt": 60,
       "geraete": [
         "Thermomix oder Hochleistungsmixer",
         "feines Sieb"

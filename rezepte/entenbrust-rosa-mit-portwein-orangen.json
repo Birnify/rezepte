@@ -47,6 +47,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "haelt": 10,
       "geraete": [
         "Edelstahlpfanne",
         "Gitter mit Blech",
@@ -326,6 +327,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "haelt": 3,
       "braucht": [
         "ente",
         "jus"

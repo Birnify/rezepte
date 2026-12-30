@@ -39,6 +39,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 35,
+      "haelt": 20,
       "geraete": [
         "beschichtete Pfanne",
         "Stabmixer"
@@ -313,6 +314,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "haelt": 10,
       "braucht": [
         "korma"
       ],

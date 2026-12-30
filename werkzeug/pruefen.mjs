@@ -7,6 +7,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import './app-module.mjs';
 import { vergibIds, nummer, TABELLE, ZAEHLER } from './schritt-ids.mjs';
 import { ohneKlammern } from './klammern.mjs';
 import { setzeKuerzel, setzeFarben } from './teilangaben.mjs';
@@ -20,6 +21,9 @@ const { dabeiVon } = await import('../app/js/modell/rezepte.js');
 export const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const KATEGORIEN = ['Vorspeise', 'Hauptspeise', 'Dessert', 'Backen', 'Beilage', 'Soßen', 'Fonds'];
+const { anrichtenVon } = await import('../app/js/modell/menue.js');
+/** Was dort entsteht, wird nicht zu einer Uhrzeit angerichtet. */
+const OHNE_HAELT = ['Backen', 'Fonds'];
 const ID_MUSTER = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SCHRITT_ID = /^s\d{2,}$/;
 
@@ -84,6 +88,13 @@ function pruefeDirekt(s, davor, teil, wo, fehler, warnungen) {
   else if (s.direkt && !davor) fehler.push(`${wo}: „direkt" am ersten Schritt, davor steht nichts.`);
   else if (s.direkt && s.frei === true) fehler.push(`${wo}: „direkt" an einem Schritt mit freien Händen; er kommt ohnehin sofort.`);
   else if (s.direkt && nachWartezeit) fehler.push(`${wo}: „direkt" nach einer Wartezeit; dazwischen kann Zeit liegen.`);
+}
+
+/** `wartet`: so viele Minuten darf der Teil vor diesem Schritt stehen, etwa warm im Topf vor dem Teller; nicht mitten in einer Kette. */
+function pruefeWartet(s, davor, wo, fehler) {
+  if (s.wartet === undefined) return;
+  if (!(Number.isInteger(s.wartet) && s.wartet >= 2 && s.wartet <= 60)) fehler.push(`${wo}: „wartet" muss eine ganze Zahl von 2 bis 60 sein (Minuten, die der Teil davor stehen darf).`);
+  else if (!davor || s.direkt || s.waehrend) fehler.push(`${wo}: „wartet" geht nicht am ersten Schritt, nicht mit „direkt" und nicht in einer Wartezeit.`);
 }
 
 function pruefeName(name, wo, fehler) {
@@ -218,6 +229,7 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
         else if (!ziel.timer || ziel.frei !== true) fehler.push(`${swo}: „waehrend" nennt ${s.waehrend}, einen Schritt ohne Hände-frei-Timer.`);
       }
       pruefeDirekt(s, b.schritte[j - 1], b.id, swo, fehler, warnungen);
+      pruefeWartet(s, b.schritte[j - 1], swo, fehler);
       fruehere.set(`${b.id}/${s.id}`, s);
     });
     // `arbeit` ist die ganze Zeit, in der man am Teil steht: Weniger als das Dabeibleiben kann es nicht sein.
@@ -225,7 +237,18 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
     if (istZahl(b.arbeit) && b.arbeit < dabei) warnungen.push(`${wo}: „arbeit" ${b.arbeit} Min., allein die Timer mit Dabeibleiben ergeben ${dabei}.`);
   });
   pruefeBraucht(r.bausteine, datei, fehler);
+  pruefeHaelt(r, datei, fehler, warnungen);
   if (istTextliste(r.merkmale)) pruefeMerkmale(r, datei, fehler, warnungen);
+}
+
+/** `haelt`: so viele Minuten darf der fertige Teil stehen. Gebraucht wird es vor allem am letzten Teil, der serviert wird; Gebäck, Fonds und was Tage vorher fertig sein darf, dürfen ohne. */
+function pruefeHaelt(r, datei, fehler, warnungen) {
+  for (const b of r.bausteine) {
+    if (b.haelt !== undefined && !(Number.isInteger(b.haelt) && b.haelt >= 2 && b.haelt <= 60)) fehler.push(`${datei}, Baustein „${b.name || b.id}": „haelt" muss eine ganze Zahl von 2 bis 60 sein (Minuten, die der fertige Teil stehen darf).`);
+  }
+  if (OHNE_HAELT.includes(r.kategorie) || !r.bausteine.every((b) => Array.isArray(b.schritte))) return;
+  const letzter = anrichtenVon(r);
+  if (letzter && !letzter.vorab?.tage && letzter.haelt === undefined) warnungen.push(`${datei}, Baustein „${letzter.name || letzter.id}": „haelt" fehlt am letzten Teil: Wie viele Minuten darf er fertig stehen?`);
 }
 
 /** Der Zähler gegen Rezepte und Tabelle: Liegt er unter einer ID, käme sie beim nächsten Vergeben ein zweites Mal. */

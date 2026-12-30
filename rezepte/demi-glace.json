@@ -285,6 +285,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "haelt": 15,
       "braucht": [
         "demi"
       ],

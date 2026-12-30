@@ -240,6 +240,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 60,
+      "haelt": 2,
       "braucht": [
         "fuellung",
         "teig"

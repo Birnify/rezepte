@@ -231,6 +231,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "haelt": 60,
       "braucht": [
         "mousse"
       ],

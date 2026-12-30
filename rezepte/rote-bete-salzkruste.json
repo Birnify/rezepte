@@ -562,6 +562,7 @@
         }
       ],
       "arbeit": 10,
+      "haelt": 3,
       "braucht": [
         "salzbete",
         "espuma",

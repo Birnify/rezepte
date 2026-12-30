@@ -431,6 +431,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 8,
+      "haelt": 3,
       "braucht": [
         "bruehe",
         "flaedle",

@@ -125,3 +125,15 @@ Sören, 26.12.2026: Einen Weg „ohne Timer“ oder „ohne Ton“ gibt es nicht
 - **Begonnene Teilwahl.** Solange ein Kochen des Gerichts begonnen ist, zeigt Bereitstellen dessen Teile vorausgewählt.
 - **Platznot am Tablet.** Erst wird der Satz kleiner (bis 40 px), dann rücken Abstände zusammen und Knöpfe werden 60 px hoch, dann entfällt die Restzeit, zuletzt der Wechselblock. Satz und Hinweis bleiben immer ganz lesbar.
 - **Offen:** Teilfotos gibt es bisher nur beim Eigelb-Raviolo, alle anderen Teile zeigen Buchstaben im Farbring. Ton bei gesperrtem Gerät und Wachhalten sind am echten iPhone und iPad nicht geprüft.
+
+## Endspurt bei mehreren Gerichten (30.12.2026)
+
+Früher plante die App jedes Anrichten für sich. Beim Durchspielen von 31 Menüs lagen Steaks und Püree dadurch bis zu einer Stunde fertig herum. Jetzt plant sie am Esstag alles gemeinsam, was nur kurz hält:
+
+- `haelt` am Teil sagt, wie viele Minuten er fertig stehen darf. Fehlt es, hält er sich.
+- Diese Teile und die Anrichten werden rückwärts von der Servierzeit verteilt, ohne Hände oder Ofen doppelt zu belegen; Empfindliches kommt zuletzt. Die Kochfolge rechnet die besten Verteilungen nach, es gilt die mit den wenigsten Mängeln.
+- Ein Teil darf an bestimmten Stellen warten: bevor er warm wird, vor dem Ofen, nach einer Ruhezeit und vor einem Schritt mit `wartet`. Die Pause nennt dann die Uhrzeit („Weiter ab 18:44“); „Jetzt schon weiter“ geht immer.
+- Wer schon kocht, bekommt für bis zu 3 Minuten keine Pause, nur weil die Uhr noch nicht so weit ist.
+- Vortage und Kochen ohne Termin bleiben unverändert.
+
+Grenzen: ein Paar Hände, ein Ofen; Herdplatten werden nicht gezählt.

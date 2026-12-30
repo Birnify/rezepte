@@ -244,6 +244,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "haelt": 20,
       "braucht": [
         "sauce",
         "fuellung"

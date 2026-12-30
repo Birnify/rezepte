@@ -324,6 +324,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "haelt": 2,
       "braucht": [
         "fond",
         "tomaten",

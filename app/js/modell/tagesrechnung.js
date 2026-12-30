@@ -10,7 +10,7 @@ import { gegenText, rundeUhr, richtwert } from './kochen.js';
 import { neueTeile, teileJetzt, ofenJetzt, kochstelle, schrittMinuten, folgeDauer, vorausberechnung, gartNoch, ruhewort, gaengePlan, mitMenue, MINDESTPUFFER } from './kochfolge.js';
 import { aktiverVorgang, gleicherTermin } from './lebenslauf.js';
 import { vorgang } from './vorgang.js';
-import { servierzeiten, istGangKey, fuerSich } from './menue.js';
+import { servierzeiten, istGangKey, fuerSich, mitGaengen } from './menue.js';
 import { AUS } from './ofen.js';
 import { offener } from './kochteil.js';
 import { planListe, probeEintrag, menues, terminFuer, tagVon, vorschlagTag, moeglicheTage } from './plan.js';
@@ -127,9 +127,32 @@ function servierUm({ datum, zeit, rezept: rid }, menue) {
 /** Der Puffer vor „Anfangen um", in Minuten: 10 % der Vorbereitung, mindestens 10. */
 const pufferFuer = (minuten) => Math.max(MINDESTPUFFER, runde5(minuten / 10));
 
+/** So viel früher oder später darf ein geplanter Teil fertig werden, wenn dafür später begonnen wird. */
+const GLEICH = 2 * MINUTE;
+/** Plan des Menüs → { zu, um }: Die Ansichten fragen beim Zeichnen mehrmals nach demselben Beginn. */
+const beginne = new WeakMap();
+/**
+ * Die Vorbereitung passt oft in die Wartezeiten der geplanten Teile: der späteste Beginn zwischen `frueh` (alles Übrige davor) und `spaet` (das
+ * erste Geplante), bei dem jeder geplante Teil trotzdem so fertig wird, als wäre alles Übrige schon getan, und das Übrige bis `essen`. Das muss auch
+ * gelten, wenn man um `puffer` ms früher anfängt, wie es der Vorschlag sagt.
+ */
+function spaetesterBeginn(teile, frueh, spaet, essen, puffer) {
+  if (spaet - frueh < 5 * MINUTE || !teile.some((t) => t.ab)) return frueh;
+  const enden = (start) => { const { je } = lauf(teile, start, KEIN_OFEN, true); return teile.map((t) => je.get(t.id).fertig); };
+  const soll = enden(frueh);
+  const gleich = (um, i) => (teile[i].ab ? Math.abs(um - soll[i]) <= GLEICH : um <= Math.max(soll[i], essen));
+  const passt = (start) => [start, rundeUhr(start - puffer)].every((ab) => enden(ab).every(gleich));
+  let [gut, zuSpaet] = [frueh, spaet];
+  while (zuSpaet - gut > 5 * MINUTE) {
+    const mitte = (gut + zuSpaet) / 2;
+    if (passt(mitte)) gut = mitte; else zuSpaet = mitte;
+  }
+  return gut;
+}
+
 /**
  * „Anfangen um" für das Gericht oder, wenn es zu einem Menü gehört, für das ganze Menü (konzept-verbesserung.md 6.1):
- * { um, puffer, gaenge }. Dieselbe Zeit nennt die Warnung („Du müsstest um …“). Beginn des ersten Anrichtens minus Vorbereitung im Wechsel minus `puffer` (Minuten), gerechnet mit den oberen
+ * { um, puffer, gaenge }. Dieselbe Zeit nennt die Warnung („Du müsstest um …“). So spät, wie die geplanten Teile es erlauben (`spaetesterBeginn`), minus `puffer` (Minuten), gerechnet mit den oberen
  * Werten und nur mit dem, was am Esstag offen ist. `um` ist wie jede geschätzte Uhrzeit gerundet und kann vorbei sein; `gaenge`:
  * die Servierzeiten, dazu `wird` und `belegt` aus `menuePlan`. null ohne Termin, wenn am Esstag nichts offen ist oder schon gekocht wird.
  */
@@ -141,12 +164,15 @@ export function anfangenUm(r, alle = posten()) {
   if (!liste.length || imGang(liste).length) return null;
   const essen = um(e.datum, minutenVon(e.zeit));
   const teile = teileAusPosten(liste, neueTeile);
-  const { teile: anrichten, gaenge } = gaengePlan({ datum: e.datum, zeit: e.zeit, gerichte: [...new Set(amTermin.map((p) => p.r))] }, teile, essen);
+  const plan = gaengePlan({ datum: e.datum, zeit: e.zeit, gerichte: [...new Set(amTermin.map((p) => p.r))] }, teile, essen);
+  const { teile: anrichten, gaenge } = plan;
   const beginn = Math.min(essen, ...[...anrichten.values()].map((x) => x.ab));
   const vorher = teile.filter((t) => !anrichten.has(t.id));
   const minuten = vorher.length ? fertigVon(lauf(vorher, 0, KEIN_OFEN, true), vorher.map((t) => t.id)) / MINUTE : 0;
   const puffer = pufferFuer(minuten);
-  return { um: rundeUhr(beginn - (minuten + puffer) * MINUTE), puffer, gaenge: gaenge.map(({ name, art, gerichte, um: wann, wird, belegt }) => ({ name, art, gerichte, um: wann, wird, belegt })) };
+  const zu = teile.map((t) => t.id).join();
+  if (beginne.get(plan)?.zu !== zu) beginne.set(plan, { zu, um: spaetesterBeginn(mitGaengen(teile, plan), beginn - minuten * MINUTE, beginn, essen, puffer * MINUTE) });
+  return { um: rundeUhr(beginne.get(plan).um - puffer * MINUTE), puffer, gaenge: gaenge.map(({ name, art, gerichte, um: wann, wird, belegt }) => ({ name, art, gerichte, um: wann, wird, belegt })) };
 }
 
 /**

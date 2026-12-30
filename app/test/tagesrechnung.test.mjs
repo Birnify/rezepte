@@ -283,8 +283,8 @@ test('K1 Eine Rundung: Plan, Bereitstellen und Kochkarte nennen dieselbe Minute'
       const imPlan = t.tagesRechnung(posten(), heute(), jetzt).fertig;
       const dort = folgeDauer(r, r.bausteine, jetzt);
       assert.equal(imPlan.gegen, dort.gegen, id);
-      // Die Kochkarte wartet mit dem Anrichten auf den Termin (der Beginn ist auf 5 Minuten abgerundet); das Baguette hat keinen Gang, die Schenkel sind nur ein Teil.
-      assert.equal(id.startsWith('kalbs') ? 'gegen 22:55' : imPlan.gegen, kochBild(r, r.bausteine, jetzt).rest.gegen, id);
+      // Die Kochkarte wartet mit dem Anrichten auf den Termin und ist dann zur Servierzeit fertig; das Baguette hat keinen Gang, die Schenkel sind nur ein Teil.
+      assert.equal(id.startsWith('kalbs') ? 'gegen 23:00' : imPlan.gegen, kochBild(r, r.bausteine, jetzt).rest.gegen, id);
       assert.equal(imPlan.spaetestens, dort.spaetestens, id);
       assert.match(imPlan.gegen, /[05]$/);
     }

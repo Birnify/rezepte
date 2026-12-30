@@ -378,6 +378,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "haelt": 30,
       "braucht": [
         "fleisch",
         "auberginen",

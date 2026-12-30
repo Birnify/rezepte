@@ -253,6 +253,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "haelt": 60,
       "braucht": [
         "sauce"
       ],

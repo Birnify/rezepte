@@ -172,7 +172,7 @@ test('„Schon fertig" reißt nichts auseinander: Der Start der Wartezeit bleibt
   assert.equal(k.weiter(1), 'b2');
   assert.ok(k.tu('schonFertig', 2, k.key('a1')));
   assert.equal(k.karte(2), 'b2');
-  assert.match(JSON.stringify(k.bild(2).karte.wechsel), /Kommt gleich dran/);
+  assert.match(JSON.stringify(k.bild(2).karte.wechsel), /Kommt noch dran/);
   assert.equal(k.weiter(2), 'a2');
 });
 
@@ -508,7 +508,7 @@ test('Schon fertig: Was in die Wartezeit gelegt ist, bleibt dran; Gesperrtes wir
   assert.equal(g.karte(1), 'b1');
   g.tu('schonFertig', 1, g.key('a1'));
   assert.equal(g.karte(1), 'b1', 'a2 braucht b');
-  assert.deepEqual([g.bild(1).karte.wechsel.titel, g.bild(1).karte.wechsel.grund], ['A', 'Schon fertig. Kommt gleich dran. Der Timer lief noch 29:00.']);
+  assert.deepEqual([g.bild(1).karte.wechsel.titel, g.bild(1).karte.wechsel.grund], ['A', 'Schon fertig. Kommt noch dran. Der Timer lief noch 29:00.']);
   assert.deepEqual([g.bild(1).ablauf.wartet, t.timerListe(), t.abgelaufeneIds(um(2))], [[], [], []], 'nirgends „abgelaufen"');
   assert.equal(g.weiter(2), 'b2');
   assert.equal(g.weiter(3), 'a2');

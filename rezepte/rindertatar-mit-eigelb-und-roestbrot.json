@@ -46,6 +46,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "haelt": 30,
       "geraete": [
         "Metallschüssel",
         "Dessertringe (8 cm), je Portion einer",
@@ -262,6 +263,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 6,
+      "haelt": 15,
       "braucht": [
         "fleisch",
         "wuerze"
@@ -328,6 +330,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 8,
+      "haelt": 3,
       "braucht": [
         "fleisch",
         "wuerze",

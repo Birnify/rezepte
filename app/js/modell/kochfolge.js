@@ -91,16 +91,19 @@ function wartetAufGang(t, schritt, teile) {
 }
 
 /**
- * Menü: Ist der Gang davor serviert, beginnt das Schlussstück des nächsten erst zu seiner geplanten Zeit (`t.schlussUm`), nicht gleich nach
- * der Gang-Karte. 0, wenn es nicht (mehr) zu warten hat: Es ist begonnen, oder etwas muss dafür aus dem Ofen.
+ * Menü: Vor manchen Schritten wartet ein geplanter Teil auf die Uhr (`t.halte`), damit er nicht lange fertig herumsteht oder nicht gleich nach
+ * der Gang-Karte kommt. 0, wenn es nicht (mehr) zu warten hat: Der Schritt läuft schon, oder etwas muss dafür aus dem Ofen. Was gart,
+ * bleibt nie länger dort, als sein Timer läuft.
  */
-function schlussBeginnt(t, schritt, teile) {
-  if (!t.schlussUm || !schritt || t.offenBis != null || !imSchlussstueck(t, schritt, teile)) return 0;
-  if (t.schritte.some((s) => t.erledigt.has(s.key) && imSchlussstueck(t, s, teile))) return 0;
-  return wartetAuf(t, schritt, teile).some(({ key }) => mitKey(t.schritte, key).geraet) ? 0 : t.schlussUm;
+function haeltAn(t, schritt, teile) {
+  const um = schritt && t.offenBis == null && t.halte?.get(schritt.key);
+  if (!um || schritt.direkt) return 0;
+  if (schritt.wartet) return um;
+  return Math.min(um, ...wartetAuf(t, schritt, teile).map(({ key, ende }) => ({ w: mitKey(t.schritte, key), ende })).filter(({ w }) => verkocht(w))
+    .map(({ w, ende }) => (w.geraet ? 0 : ende)));
 }
 /** Menü: Vor diesem Zeitpunkt geht das Anrichten nicht los oder nicht weiter; 0 ohne. */
-const wartetBis = (t, teile) => Math.max(beginntAb(t), schlussBeginnt(t, offener(t), teile));
+const wartetBis = (t, teile) => Math.max(beginntAb(t), haeltAn(t, offener(t), teile));
 
 /**
  * Regel 9: Legt das Rezept das Vorheizen in eine Wartezeit, nach der gleich in den Ofen kommt, was gewartet hat, beginnt es erst so spät,
@@ -190,6 +193,8 @@ const gartWeiter = (t, jetzt, seit = 0) => [...t.warten].some(([key, ende]) => {
 });
 const brennt = ({ t, schritt }, jetzt) => gartWeiter(t, jetzt, istGebunden(schritt) ? NACHGAREN : 0);
 
+/** So kurz ist eine Pause keine. */
+const KURZE_PAUSE = 3 * MINUTE;
 /** So lange darf Abgelaufenes, das nur ruht, zieht oder kühlt, höchstens auf einen angefangenen Teil warten. */
 const AUFSCHUB = 10 * MINUTE;
 /**
@@ -275,7 +280,7 @@ function jetztDran(teile, { letzter, unterbrochen, reihe = [], ofen }, jetzt) {
   const vorn = Math.min(...machbar.map(({ t }) => t.rang ?? Infinity));
   const engere = vorn < Infinity ? machbar.filter(({ t }) => t.rang === vorn) : machbar;
   const wahl = engere.find(({ t }) => t.id === letzter)
-    || engere.sort((a, b) => zuletzt(b) - zuletzt(a) || gelegt(b) - gelegt(a) || angefangen(b) - angefangen(a) || restWarten(b.t) - restWarten(a.t))[0];
+    || engere.sort((a, b) => zuletzt(b) - zuletzt(a) || gelegt(b) - gelegt(a) || angefangen(b) - angefangen(a) || (a.t.ab ?? 0) - (b.t.ab ?? 0) || restWarten(b.t) - restWarten(a.t))[0];
   if (wahl) {
     // Regel 9: Ist der Ofen frei, kommt das Vorheizen vor allen Schritten ohne Timer.
     const heizen = wahl.schritt.timer || belegt.length ? [] : machbar.filter(({ schritt }) => schritt.timer && istVorheizen(schritt));
@@ -300,10 +305,15 @@ export function naechsterSchritt(teile, { letzter = null, unterbrochen = null, r
   const merk = { letzter, unterbrochen, reihe, ofen };
   const dran = jetztDran(teile, merk, jetzt);
   if (dran.schritt) return { ...dran, dann: null, weiterUm: null };
-  const enden = [...laufende(teile, jetzt).map((w) => w.ende), ...(ofen?.fremd ?? []).flatMap((x) => [x.inArbeit, x.frei]), ...teile.map((t) => nichtVor(t, teile))].filter((ende) => ende > jetzt);
+  const sonst = [...laufende(teile, jetzt).map((w) => w.ende), ...(ofen?.fremd ?? []).flatMap((x) => [x.inArbeit, x.frei])].filter((ende) => ende > jetzt);
+  const enden = [...sonst, ...teile.map((t) => nichtVor(t, teile))].filter((ende) => ende > jetzt);
   for (const ende of enden.sort((a, b) => a - b)) {
     const { schritt } = jetztDran(teile, merk, ende);
-    if (schritt) return { ...dran, dann: schritt, weiterUm: ende };
+    if (!schritt) continue;
+    // Wer schon kocht, macht für wenige Minuten keine Pause, wenn nur die Uhr noch nicht so weit ist.
+    const nurDieUhr = ende - jetzt <= KURZE_PAUSE && sonst.every((x) => x > ende) && wartetBis(teilVon(teile, schritt), teile) === ende;
+    if (nurDieUhr && teile.some((t) => t.erledigt.size)) return { schritt, dann: null, weiterUm: null, zurueckgestellt: [] };
+    return { ...dran, dann: schritt, weiterUm: ende };
   }
   return { ...dran, dann: null, weiterUm: null };
 }
@@ -448,7 +458,7 @@ function teileAus(id, r, bausteine, schritte, fertig, jetzt, menue = null) {
 export function gaengePlan({ datum, zeit, gerichte }, teile, jetzt = Date.now()) {
   const heutig = !!datum && isoTag(new Date(jetzt)) >= datum;
   const frisch = gerichte.flatMap((r) => neueTeile(r, r.bausteine)).filter((t) => teile.some((x) => x.id === t.id));
-  return menuePlan({ datum: heutig ? datum : null, zeit, gerichte }, frisch, (x, start) => vorausberechnung(x, null, {}, start, true));
+  return menuePlan({ datum: heutig ? datum : null, zeit, gerichte }, frisch, (x, start, oben = true) => vorausberechnung(x, null, {}, start, oben), { ruht: ruhtNur, gart: verkocht });
 }
 /** Diese Teile mit den Regeln ihres Menüs und den Gang-Karten, wie sie beim Kochen ab `jetzt` gelten; schon Serviertes bleibt es. */
 export function mitMenue(menue, teile, jetzt = Date.now()) {
@@ -1100,6 +1110,11 @@ export function gartNoch(schritt) {
   return !!schritt.geraet || GART.has(zustand) || (!RUHT.has(zustand) && /\bstufe \d|\bgrill|garraum/i.test(schritt.text.replaceAll('**', '')));
 }
 
+/** Ruht, zieht oder kühlt es nur? Dann darf es auch länger dauern; was gart oder erst heiß wird, nicht. */
+const ruhtNur = (schritt) => !gartNoch(schritt) && !/heiz|koch/i.test(schritt.text);
+/** Gart es, sodass es nicht beliebig länger dauern darf? Ein heißer Ofen und kochendes Wasser dürfen warten. */
+const verkocht = (schritt) => gartNoch(schritt) && !istVorheizen(schritt) && fertigWort(schritt) !== 'Wasser kocht';
+
 // Was ein Teil in einer Wartezeit tut, die ihm nur noch Zeit gibt: „dann 12 Std. kühlen", „Danach kühlt noch: …".
 const RUHEWORTE = [
   [/marinier/, 'marinieren', 'mariniert'],
@@ -1174,15 +1189,16 @@ function wechselBlock({ schritte, teile, s }, rueck) {
 }
 
 /** Der Block mit „Rückgängig", null ohne: { b, titel, grund, rueckgaengig }. Nach „5 Min. länger" und „Schon fertig" gehört er zur neuen Karte. */
-function ruecknahmeBlock({ schritte, s }, wechsel) {
+function ruecknahmeBlock({ schritte, teile, s, jetzt }, wechsel) {
   const { art, key, timer, anzahl } = s.ruecknahme || {};
   const schritt = mitKey(schritte, key);
   if (!schritt) return null;
   const gezeigte = mitKey(schritte, gezeigt(s));
-  const spaeter = art === 'frueh' && gezeigte?.teil !== schritt.teil; // Er braucht erst noch etwas anderes; die Karte ist die eines anderen Teils.
+  const spaeter = art === 'frueh' && gezeigte?.teil !== schritt.teil; // Er braucht erst noch etwas anderes oder wartet im Menü auf seine Zeit; die Karte ist die eines anderen Teils.
+  const ab = spaeter ? wartetBis(teilVon(teile, schritt), teile) : 0;
   const text = ruecknahmeText({
     art, anzahl, name: schritt.b.name, zustand: zustandText(schritt), minuten: LAENGER,
-    rest: timer && timer.ende > s.um ? ablageZeit(timer, s.um) : null, wort: fertigWort(schritt), frei: istFrei(schritt), spaeter
+    rest: timer && timer.ende > s.um ? ablageZeit(timer, s.um) : null, wort: fertigWort(schritt), frei: istFrei(schritt), spaeter, ab: ab > jetzt ? uhrzeit(ab) : null
   });
   const karte = ['laenger', 'sprung'].includes(art) || (art === 'frueh' && !spaeter) ? gezeigte : null;
   return { art: 'ruecknahme', b: (karte || schritt).b, ...text, ...(karte && { titel: wechsel?.titel ?? `Weiter mit ${karte.b.name}` }) };
@@ -1326,8 +1342,8 @@ function pausenBild(k, voraus) {
   const nichts = tuNebenbei ?? 'Gerade ist nichts zu tun.';
   let satz = `${amOfen.length ? ['Der Ofen ist noch belegt.', tuNebenbei].filter(Boolean).join(' ') : nichts} Weiter ${weiterText}.`;
   const anrichten = anrichtenPause(k, n);
-  if (n.schritt) satz = anrichten ? 'Jetzt anrichten.' : heizen ? 'Jetzt den Ofen vorheizen.' : 'Der Timer ist abgelaufen.';
-  else if (anrichten) satz = `${anrichten.vorbereitet && !nebenbei ? 'Alles vorbereitet.' : nichts} Anrichten ab **${uhrzeit(anrichten.ab)}**.`;
+  if (n.schritt) satz = anrichten ? (anrichten.selbst ? 'Jetzt anrichten.' : `Jetzt weiter mit ${dann.b.name}.`) : heizen ? 'Jetzt den Ofen vorheizen.' : 'Der Timer ist abgelaufen.';
+  else if (anrichten) satz = `${anrichten.vorbereitet && !nebenbei ? 'Alles vorbereitet.' : nichts} ${anrichten.selbst ? 'Anrichten' : 'Weiter'} ab **${uhrzeit(anrichten.ab)}**.`;
   else if (nurNochWarten) satz = [tuNebenbei, wartezeiten.length > 1 ? 'Jetzt laufen nur noch Wartezeiten.' : nurNoch(wartezeiten[0])].filter(Boolean).join(' ');
   const imSatz = !n.schritt && !anrichten && !nurNochWarten && !geschaetzt && !heizen && wartezeiten.length === 1;
   const laeuft = timerListe().filter((t) => gehoertZu(t, k.id) && !abgelaufen(t, jetzt)).sort((a, b) => a.ende - b.ende);
@@ -1355,8 +1371,8 @@ function heizPause({ teile }, n) {
   return n.schritt || n.weiterUm === ab ? ab : 0;
 }
 /**
- * Die Pause wartet auf den Beginn eines Anrichtens oder, nach der Gang-Karte, auf den seines Schlussstücks: { ab, vorbereitet, gang, um,
- * hinweis }; `vorbereitet`: Sonst ist nichts mehr offen, `um`: wann der Gang serviert wird. null, wenn sie auf etwas anderes wartet.
+ * Die Pause wartet darauf, dass ein geplanter Teil beginnt oder weitergeht (`ab`, `halte`): { ab, selbst, vorbereitet, gang, um, hinweis };
+ * `selbst`: Es ist das Anrichten, `vorbereitet`: Sonst ist nichts mehr offen, `um`: wann der Gang serviert wird. null, wenn sie auf etwas anderes wartet.
  */
 function anrichtenPause({ teile, menue, jetzt }, n) {
   const schritt = n.schritt || n.dann;
@@ -1367,7 +1383,7 @@ function anrichtenPause({ teile, menue, jetzt }, n) {
   if (n.schritt && [...t.warten.values()].some((ende) => ende <= jetzt && ende > ab)) return null;
   const gang = menue.gaenge.find((g) => g.rang === t.rang);
   return {
-    ab, vorbereitet: teile.every((x) => x.rang != null || !offener(x)), gang: gang.name, um: gang.um,
+    ab, selbst: gang.anrichten.some((x) => x.id === t.id), vorbereitet: teile.every((x) => x.rang != null || !offener(x)), gang: gang.name, um: gang.um,
     hinweis: `Dann geht es mit ${t.b.name} weiter, damit ${derGang(menue, gang)} um ${uhrzeit(gang.um)} steht.`
   };
 }

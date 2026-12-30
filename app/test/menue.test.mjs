@@ -750,3 +750,75 @@ test('„Läuft gerade" nennt das Menü einmal; das Bereitstellen jedes Gerichts
   assert.match(vorgaenge[0].titel, /^Menü .* 19:00$/);
   for (const x of menue.gerichte) assert.equal(laufAngabe(x).id, id);
 });
+
+/** Am Esstag ab „Anfangen um": je Teil mit `haelt`, wie lange er fertig steht (serviert: bis zur Servierzeit), und wann die Gänge fertig sind. */
+function gestanden(...ids) {
+  const rezepte = ids.map(mit);
+  const da = menueHeute(...rezepte) ?? m.fuerSich(plan.planListe()[0], rezepte[0]);
+  const menue = { ...da, gaenge: da.gaenge ?? m.servierzeiten(da) };
+  const { eintraege, teile } = voraus(menue, anfangenUm(rezepte[0]).um);
+  const von = (id) => eintraege.filter((e) => e.schritt.teil === id && !e.uebersprungen);
+  const ende = (id) => Math.max(...von(id).filter((e) => !e.nachsehen).flatMap((e) => [e.bis ?? 0, e.wartetBis ?? 0]));
+  const steht = Object.fromEntries(teile.filter((t) => t.b.haelt).map((t) => {
+    const fuer = teile.filter((x) => x.braucht.includes(t.id));
+    return [t.id, Math.round(((fuer.length ? Math.max(...fuer.map((x) => von(x.id)[0].um)) : uhr(19)) - ende(t.id)) / MIN)];
+  }));
+  return { eintraege, steht, spaet: abstaende(menue, eintraege) };
+}
+const STEAK = 'steak-rueckwaerts-gegart-sterne-niveau';
+
+test('Endspurt: Steak allein mit Termin heute: gebraten, gleich geruht und angerichtet, pünktlich', () => {
+  const { steht, spaet } = gestanden(STEAK);
+  assert.ok(steht[`${STEAK}/ofen`] <= 5 && steht[`${STEAK}/anrichten`] <= 5, JSON.stringify(steht));
+  assert.ok(Math.abs(spaet[0]) <= 5, `${spaet}`);
+});
+
+test('Endspurt: Risotto, Steak und Hollandaise: Nur eines kann zuletzt kommen, das andere wartet höchstens eine Zubereitung lang', () => {
+  const { steht, spaet } = gestanden('risotto-alla-parmigiana-sterne-niveau', STEAK, 'hollandaise-sterne-niveau');
+  assert.ok(steht[`${STEAK}/ofen`] <= 5, JSON.stringify(steht));
+  const zuletzt = [steht['risotto-alla-parmigiana-sterne-niveau/risotto'], steht[`${STEAK}/anrichten`]].sort((a, b) => a - b);
+  assert.ok(zuletzt[0] <= 5 && zuletzt[1] <= 40, JSON.stringify(steht));
+  assert.ok(Math.max(...spaet) <= 5, `${spaet}`);
+});
+
+test('Endspurt: Bäckchen, Püree und Möhren: nur eine Beilage wartet, nichts verkocht', () => {
+  const { steht, spaet, eintraege } = gestanden('kalbsbaeckchen-in-rotwein-portwein-jus', 'kartoffelpueree-nach-robuchon-sterne-niveau', 'glasierte-bundmoehren-sterne-niveau');
+  // Rund 40 Minuten Handarbeit am Ende, ein Paar Hände: Etwas wartet immer, aber zusammen nicht mehr als das.
+  const [moehren, pueree] = [steht['glasierte-bundmoehren-sterne-niveau/moehren'], steht['kartoffelpueree-nach-robuchon-sterne-niveau/pueree']];
+  assert.ok(Math.min(moehren, pueree) <= 15 && moehren + pueree <= 55, JSON.stringify(steht));
+  assert.ok(Math.max(...spaet) <= 5, `${spaet}`);
+  for (const e of eintraege.filter((x) => x.wartetBis && /kochen|garen|köcheln/.test(x.schritt.text) && f.gartNoch(x.schritt))) {
+    const danach = eintraege.find((x) => x.schritt.teil === e.schritt.teil && x.um >= e.wartetBis);
+    assert.ok(!danach || danach.um - e.wartetBis <= 5 * MIN, e.schritt.key);
+  }
+});
+
+test('Endspurt: Bifteki und Quetschkartoffeln teilen sich den Ofen und kommen zusammen heraus', () => {
+  const { steht, spaet } = gestanden('bifteki-mit-feta', 'quetschkartoffeln-aus-dem-ofen');
+  assert.ok(steht['bifteki-mit-feta/bifteki'] <= 10 && steht['quetschkartoffeln-aus-dem-ofen/kartoffeln'] <= 12, JSON.stringify(steht));
+  assert.ok(Math.max(...spaet) <= 5, `${spaet}`);
+});
+
+test('Endspurt: Ohne Termin heute wartet nichts auf die Uhr', () => {
+  neu(mit(STEAK));
+  const teile = f.neueTeile(mit(STEAK), mit(STEAK).bausteine);
+  const { teile: angaben } = f.gaengePlan({ datum: null, zeit: null, gerichte: [mit(STEAK)] }, teile);
+  assert.ok([...angaben.values()].every((x) => !x.ab && !x.halte));
+});
+
+test('Endspurt: Wer schon kocht, bekommt keine Pause von wenigen Minuten, nur weil die Uhr noch nicht so weit ist', () => {
+  const { eintraege } = gestanden('kalbsbaeckchen-in-rotwein-portwein-jus', 'kartoffelpueree-nach-robuchon-sterne-niveau', 'glasierte-bundmoehren-sterne-niveau');
+  for (const [i, e] of eintraege.entries()) {
+    if (!i || !e.nachPause) continue;
+    const pause = e.um - eintraege[i - 1].bis;
+    assert.ok(pause > 3 * MIN || eintraege.some((x) => x.wartetBis && Math.abs(x.wartetBis - e.um) < 1000), `${e.schritt.key}: ${pause / MIN} Min.`);
+  }
+});
+
+test('Endspurt: `wartet` am Schritt: Der Coq bleibt im Topf, bis das Püree fertig ist', () => {
+  const { eintraege, spaet } = gestanden('coq-au-vin-aus-dem', 'kartoffelpueree-nach-robuchon-sterne-niveau');
+  const um = (teil, id) => eintraege.find((e) => e.schritt.teil.endsWith(teil) && e.schritt.id === id).um;
+  const pueree = eintraege.filter((e) => e.schritt.teil.endsWith('/pueree')).at(-1);
+  assert.ok(um('coq-au-vin-aus-dem/anrichten', 's03') >= pueree.um, 'erst das Püree, dann die Teller');
+  assert.ok(Math.max(...spaet) <= 5, `${spaet}`);
+});

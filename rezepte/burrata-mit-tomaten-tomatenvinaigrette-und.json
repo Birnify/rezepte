@@ -139,6 +139,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "haelt": 30,
       "geraete": [
         "große Platte"
       ],
@@ -247,6 +248,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 6,
+      "haelt": 15,
       "braucht": [
         "tomaten"
       ],
@@ -312,6 +314,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 8,
+      "haelt": 5,
       "braucht": [
         "basilikumoel",
         "tomaten",

@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, zukaufwahl, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, verteilen, einkaufsauftrag, menue, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, topf, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, scannen, pruefung, fotos
+js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, zukaufwahl, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, verteilen, einkaufsauftrag, menue, endspurt, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, topf, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, scannen, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, kamera, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -268,6 +268,12 @@ Lesen und Ändern als Funktionen im passenden Modell.
   übernommen und behält Kennung, Karte und Timer (`menueVorgang`, `lebenslauf.js`); deshalb gilt immer `anlass`, nie die Kennung. `vorgang(id).r` ist
   dann ein zusammengesetztes Gericht (`alsGericht`): Schlüssel, Mengen, Haken und Portionen holt man über `gerichtVon(r, b)` (`rezepte.js`), die Gerichte
   eines Vorgangs über `gerichteIn(s)`, nie über `anlass.rezept`. Wer mit einem Vorgang rechnet, nimmt `vorgang(id)` ganz.
+- **Endspurt** (`modell/endspurt.js`, rein): Am Esstag sind das Anrichten, jeder Teil mit `haelt` (so viele Minuten darf er fertig stehen) und alles, was darauf
+  aufbaut, geplant. `schnitteVon` sagt, wo ein Teil warten darf (vor dem Warmwerden, vor dem Ofen, nach langem Ruhen), `verteilungen` schiebt die Stücke
+  rückwärts von der Servierzeit ineinander: Hände und Ofen nur einmal, das Empfindlichste zuletzt. `plane` (`menue.js`) rechnet die besten mit der Kochfolge nach
+  und nimmt die mit den wenigsten Mängeln (zu spät, zu lange gestanden, verkocht, Zusammengehöriges getrennt). Heraus kommen `ab` und `halte` je Teil. Beides
+  sind Uhrzeiten: Wer in Verzug ist, wird nie aufgehalten.
+  Wo ein Teil vor einem Schritt warten darf, sagt `wartet` am Schritt (Minuten, etwa das Fleisch warm in der Sauce vor dem Teller).
 - **Gänge**: Jedes Anrichten beginnt frühestens zu seiner rückwärts geplanten Zeit (`ab`), das Schlussstück eines späteren Gangs erst nach der Gang-Karte
   davor (`nach`), und der Ofen-Plan des früheren Gangs geht vor (`ofenplan`). Diese Angaben hängt `mitGaengen` an die Teile; ohne sie rechnet die
   Kochfolge wie bei einem einzelnen Gericht. Die Gang-Karte ist ein Teil mit einem Schritt (`gang/<rezept>/s01`, `art: 'gang'` im Bild) und zählt nicht mit.

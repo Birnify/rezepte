@@ -201,3 +201,33 @@ test('„frei" ohne Fertig-Zeichen: nur wo es etwas zu prüfen gibt', () => {
     assert.ok(!warnt(text, { fertig: 'es weich ist' }), text);
   }
 });
+
+test('„haelt" ist eine ganze Zahl von 2 bis 60; am letzten Teil darf es nur bei Backen und Fonds fehlen', () => {
+  const lauf = (haelt, kategorie) => {
+    const r = echt();
+    if (kategorie) r.kategorie = kategorie;
+    const letzter = r.bausteine.findLast((b) => !b.vorab?.tage && b.braucht?.length) ?? r.bausteine.at(-1);
+    letzter.haelt = haelt;
+    if (haelt === undefined) delete letzter.haelt;
+    const [fehler, warnungen] = [[], []];
+    pruefeRezept(r, NAME, fehler, warnungen);
+    return [fehler, warnungen].map((x) => x.filter((y) => y.includes('„haelt"')).length);
+  };
+  for (const gut of [2, 15, 60]) assert.deepEqual(lauf(gut), [0, 0]);
+  for (const falsch of [1, 61, 2.5, '5', null]) assert.deepEqual(lauf(falsch), [1, 0], String(falsch));
+  assert.deepEqual([lauf(undefined), lauf(undefined, 'Backen'), lauf(undefined, 'Fonds')], [[0, 1], [0, 0], [0, 0]]);
+});
+
+test('„wartet" am Schritt ist eine ganze Zahl von 2 bis 60 und steht weder am ersten Schritt noch bei „direkt"', () => {
+  const lauf = (aendere) => {
+    const r = JSON.parse(readFileSync(join(WURZEL, 'rezepte', 'coq-au-vin-aus-dem.json'), 'utf8'));
+    aendere(r.bausteine.at(-1).schritte);
+    const fehler = [];
+    pruefeRezept(r, 'coq-au-vin-aus-dem.json', fehler, []);
+    return fehler.filter((y) => y.includes('„wartet"')).length;
+  };
+  assert.equal(lauf(() => {}), 0);
+  assert.equal(lauf((s) => { s[0].wartet = 10; }), 1);
+  assert.equal(lauf((s) => { s.at(-1).wartet = 10; }), 1);
+  assert.equal(lauf((s) => { s.find((x) => x.wartet).wartet = 2.5; }), 1);
+});

@@ -199,6 +199,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "haelt": 5,
       "braucht": [
         "masse",
         "kern"

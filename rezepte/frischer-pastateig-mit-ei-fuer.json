@@ -139,6 +139,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 40,
+      "haelt": 2,
       "braucht": [
         "teig"
       ],

@@ -296,6 +296,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "haelt": 30,
       "braucht": [
         "panna-cotta",
         "sauce"

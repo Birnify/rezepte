@@ -173,6 +173,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 10,
+      "haelt": 30,
       "braucht": [
         "teig"
       ],
@@ -321,6 +322,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "haelt": 2,
       "braucht": [
         "teig",
         "teiglinge",

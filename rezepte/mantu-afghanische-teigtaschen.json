@@ -361,6 +361,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 55,
+      "haelt": 5,
       "braucht": [
         "teig",
         "tomatensauce",

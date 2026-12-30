@@ -139,6 +139,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "haelt": 20,
       "geraete": [],
       "zutaten": [
         {
@@ -194,6 +195,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "haelt": 2,
       "braucht": [
         "marinade"
       ],

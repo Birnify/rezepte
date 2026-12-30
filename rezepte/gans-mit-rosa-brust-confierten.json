@@ -476,6 +476,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "haelt": 10,
       "braucht": [
         "poekeln",
         "jus",

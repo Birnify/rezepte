@@ -202,6 +202,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "haelt": 30,
       "geraete": [
         "kleine Sauteuse",
         "feines Sieb",
@@ -330,6 +331,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "haelt": 2,
       "braucht": [
         "lachs",
         "lauch",

@@ -7,9 +7,10 @@
 //   Schlussstück  was am Anrichten nach seiner letzten langen Wartezeit kommt: à la minute
 import { alsDatum, wochentag } from '../helfer.js';
 import { gelegtIn, istFrei } from './kochteil.js';
+import { schnitteVon, stueckeVon, verteilungen, standKosten, zuFrueh, FRUEH } from './endspurt.js';
+export { ZU_FRUEH } from './endspurt.js';
 
 const MINUTE = 60000;
-const FUENF = 5 * MINUTE;
 /** Ab so vielen Minuten trennt eine Wartezeit das Schlussstück ab. */
 const LANGE = 10;
 /** Minuten nach dem Gang davor. */
@@ -126,76 +127,105 @@ function servierTeil(gang, anrichten, i) {
 }
 
 const endeVon = (eintraege) => Math.max(0, ...eintraege.flatMap((e) => [e.bis ?? e.um, e.wartetBis ?? 0]));
-const abgerundet = (um) => Math.floor(um / FUENF) * FUENF;
+/** Wann ein Teil den Ofen brauchen wird; `im`: die Uhrzeit zu einer Zeit seit seinem Beginn. */
+const ofenzeiten = (eintraege, im) => eintraege.filter((e) => e.schritt.geraet)
+  .map((e) => ({ key: e.schritt.key, grad: e.schritt.geraet.grad, art: e.schritt.geraet.art, von: im(e.um), bis: im(e.um) + Math.max(e.bis, e.wartetBis ?? 0) - e.um }));
 
-/** Wann jeder Teil den Ofen brauchen wird, wenn er um `ab` beginnt. */
-const ofenzeiten = (eintraege, ab) => eintraege.filter((e) => e.schritt.geraet)
-  .map((e) => ({ key: e.schritt.key, grad: e.schritt.geraet.grad, art: e.schritt.geraet.art, von: ab + e.um, bis: ab + Math.max(e.bis, e.wartetBis ?? 0) }));
-
-/** So viel zu früh darf ein Gang fertig sein. */
-export const ZU_FRUEH = 20;
-/**
- * Wie schlecht ein Versuch ist, aus den Abweichungen der Gänge von ihrer Servierzeit. Zu spät zählt beim ersten Gang am meisten, zu früh
- * erst über `ZU_FRUEH` richtig: Ein Gang, der eine Stunde steht, ist schlimmer als einer, auf den man eine Viertelstunde wartet.
- */
-const maengel = (abweichungen) => abweichungen.reduce((summe, x, i) => {
-  const min = x / MINUTE;
-  return summe + (min > 0 ? min * (i ? 1 : 4) : Math.max(0, -min - ZU_FRUEH) * 4 - min / 20);
+/** Zu spät zählt beim ersten Gang am meisten. `min`: Abweichung in Minuten, `i`: der wievielte Gang. */
+const gangMangel = (min, i) => (min > 0 ? min * (i ? 4 : 10) : zuFrueh(-min) - min / 20);
+/** Eine Minute, die etwas länger gart, als das Rezept erlaubt. */
+const ZU_LANGE = 8;
+/** Etwas anderes kommt zwischen zwei Schritte, die ohne Pause zusammengehören (`direkt`). */
+const GETRENNT = 5;
+/** So viele Minuten gart in dieser Vorausberechnung eines Teils etwas über seine Zeit, weil niemand kommt. */
+const zuLange = (liste, gart, oben) => liste.filter((e) => e.wartetBis && gart(e.schritt)).reduce((summe, { schritt, wartetBis }) => {
+  const danach = liste.find((e) => e.um >= wartetBis);
+  const spanne = oben ? 0 : (schritt.timerBis ?? schritt.timer) - schritt.timer;
+  return summe + (danach ? Math.max(0, (danach.um - wartetBis) / MINUTE - spanne - (danach.schritt.wartet ?? 2)) : 0);
 }, 0);
-/** Die Suche ist fertig, wenn jeder Gang so gut liegt. */
-const passt = (abweichungen) => abweichungen.every((x) => x <= MINUTE && x >= -FUENF);
-const VERSCHIEBEN = [5, -5, 15, -15, 30, -30, 60, -60, 90];
+/** So viele Vorausberechnungen darf die Suche kosten. */
+const VERSUCHE = 24;
 
 /**
- * Der Beginn jedes Anrichtens: Servierzeit minus Dauer, Spannen mit dem oberen Wert. Kommen sich die Anrichten in die Quere (Ofen,
- * Hände), beginnt der Gang, der zu spät fertig würde, entsprechend früher und der zu frühe später; danach wird jeder für sich
- * verschoben, solange es besser wird (`maengel`). Liefert { zeiten, ab, belegt }, `ab`: was an Abweichung bleibt, `belegt`: je Gang
- * das Anrichten, das ihm den Ofen nimmt.
+ * Der Beginn jedes geplanten Teils (`aufgaben`, siehe endspurt.js). `verteilungen` schiebt die Teile ineinander, die Kochfolge rechnet nach,
+ * was daraus wird: Kommt ein Gang zu spät, wird er auf früher gelegt und neu verteilt. Es gilt der Versuch mit den wenigsten Mängeln.
+ * Liefert { zeiten: Teil → [Beginn je Stück], ab, belegt }; `ab`: wie weit jeder Gang von seiner Servierzeit liegt, `belegt`: welcher
+ * Teil ihm den Ofen nimmt.
  */
-function plane(gaenge, allein, baue, rechne) {
-  const gesehen = new Map();
-  /** `beginn`: je Gang die Verschiebung seines Beginns gegenüber dem, was er allein bräuchte. */
-  const versuche = (beginn) => {
-    const zeiten = new Map(gaenge.flatMap((g, n) => g.anrichten.map((t) => {
-      const ab = abgerundet(g.um - allein.get(t.id).dauer + beginn[n]);
-      return [t.id, { ab, frueher: Math.min(0, beginn[n]), ofenplan: ofenzeiten(allein.get(t.id).eintraege, ab) }];
-    })));
-    const schluessel = [...zeiten.values()].map((x) => x.ab).join();
-    if (!gesehen.has(schluessel)) {
-      const { eintraege, sperren } = rechne(baue(zeiten), Math.min(...[...zeiten.values()].map((x) => x.ab)));
-      const ab = gaenge.map((g) => endeVon(eintraege.filter((e) => g.anrichten.some((t) => t.id === e.schritt.teil))) - g.um);
-      const belegt = gaenge.map((g) => sperren.find((x) => g.anrichten.some((t) => t.id === x.schritt.teil))?.belegt.teil ?? null);
-      gesehen.set(schluessel, { zeiten, ab, belegt, beginn, maengel: maengel(ab) });
+function plane(gaenge, aufgaben, rechne, gart) {
+  const soll = gaenge.map((g) => g.um);
+  const gesehen = new Set();
+  let bester = null;
+  const pruefe = ({ zeiten }) => {
+    const schluessel = [...zeiten].sort(([a], [b]) => (a < b ? -1 : 1)).join();
+    if (gesehen.has(schluessel) || gesehen.size >= VERSUCHE) return null;
+    gesehen.add(schluessel);
+    const versuch = { zeiten, maengel: 0, spaet: soll.map(() => 0) };
+    // Mit oberen Werten kommt der Gang spätestens dann, mit den Werten der Timer steht am meisten herum: Beides muss gut sein.
+    for (const oben of [false, true]) {
+      const { eintraege, sperren } = rechne(zeiten, oben);
+      const je = new Map(aufgaben.map((t) => [t.id, eintraege.filter((e) => e.schritt.teil === t.id)]));
+      const enden = gaenge.map((g) => endeVon(g.anrichten.flatMap((t) => je.get(t.id))));
+      const beginn = (id) => je.get(id).find((e) => !e.uebersprungen).um;
+      versuch.maengel += aufgaben.reduce((summe, t) => {
+        const bis = t.fuer.length ? Math.max(...t.fuer.map(beginn)) : Math.max(enden[t.gang], soll[t.gang]);
+        return summe + standKosten((bis - endeVon(je.get(t.id))) / MINUTE, t.haelt);
+      }, 0);
+      versuch.maengel += [...je.values()].reduce((summe, liste) => summe + zuLange(liste, gart, oben), 0) * ZU_LANGE
+        + eintraege.filter((e, i) => i && e.schritt.direkt && eintraege[i - 1].schritt.teil !== e.schritt.teil).length * GETRENNT;
+      versuch.ab = enden.map((um, i) => um - soll[i]);
+      versuch.spaet = versuch.spaet.map((um, i) => Math.max(um, versuch.ab[i]));
+      versuch.maengel += versuch.ab.reduce((summe, um, i) => summe + gangMangel(um / MINUTE, i), 0);
+      versuch.belegt = gaenge.map((g) => sperren.find((y) => g.anrichten.some((t) => t.id === y.schritt.teil))?.belegt.teil ?? null);
     }
-    return gesehen.get(schluessel);
+    if (!bester || versuch.maengel < bester.maengel - 0.5) bester = versuch;
+    return versuch;
   };
-  let bester = versuche(gaenge.map(() => 0));
-  for (let i = 0, x = bester; i < 6 && !passt(x.ab); i++) {
-    x = versuche(x.beginn.map((um, n) => um - x.ab[n]));
-    if (x.maengel < bester.maengel) bester = x;
+  const rechtzeitig = (x) => x.spaet.every((um) => um <= MINUTE);
+  const verlegt = (x, um) => ({ zeiten: new Map(aufgaben.map((t) => [t.id, x.zeiten.get(t.id).map((ab) => ab - um[t.gang])])) });
+  let fristen = soll;
+  for (let runde = 0; runde < 6; runde++) {
+    const versuche = verteilungen(aufgaben, fristen).map(pruefe).filter(Boolean);
+    // Was nur etwas zu spät kommt, ist vielleicht trotzdem die beste Folge: dieselbe noch einmal, so viel früher.
+    for (const x of versuche.filter((y) => !rechtzeitig(y))) pruefe(verlegt(x, x.spaet));
+    const [x] = versuche.sort((a, b) => a.maengel - b.maengel);
+    if (!x || rechtzeitig(bester)) break;
+    fristen = fristen.map((um, i) => um - x.spaet[i]);
   }
-  for (let runde = 0; runde < 4 && !passt(bester.ab); runde++) {
-    const { beginn } = bester;
-    for (const n of gaenge.keys()) {
-      for (const min of VERSCHIEBEN) {
-        const x = versuche(beginn.map((um, i) => (i === n ? um + min * MINUTE : um)));
-        if (x.maengel < bester.maengel - 0.5) bester = x;
-      }
-    }
-    if (bester.beginn === beginn) break;
+  // Bleibt ein Gang zu spät (sein Vorgänger nimmt ihm den Ofen), wird der davor so viel früher fertig, wie er darf.
+  if (!rechtzeitig(bester)) {
+    const { spaet } = bester;
+    const vor = spaet.map((_, i) => Math.min(FRUEH * MINUTE, Math.max(0, ...spaet.slice(i + 1))));
+    verteilungen(aufgaben, soll.map((um, i) => (spaet[i] > MINUTE ? um + Math.max(0, spaet[i] - FRUEH * MINUTE) : um - vor[i]))).forEach(pruefe);
   }
   return bester;
 }
 
+/**
+ * Die Teile eines Gangs, deren Beginn zählt: seine Anrichten, dazu alles, was nur begrenzt hält (`haelt` im Rezept), und was darauf aufbaut.
+ */
+function geplanteTeile(gang, frisch) {
+  const teile = frisch.filter((t) => gang.gerichte.some((r) => r.bausteine.includes(t.b)));
+  const dabei = new Set(teile.filter((t) => t.b.haelt || gang.anrichten.includes(t)).map((t) => t.id));
+  for (let vorher = 0; vorher !== dabei.size;) {
+    vorher = dabei.size;
+    for (const t of teile) if (t.braucht.some((id) => dabei.has(id))) dabei.add(t.id);
+  }
+  return teile.filter((t) => dabei.has(t.id));
+}
+
+/** Um so viele Minuten höchstens dehnt sich eine Ruhezeit, damit das davor nicht steht. */
+const HOECHSTENS_FRUEHER = 120;
+
 const gemerkt = [];
 /**
  * Was die Regeln der Kochfolge vom Menü wissen müssen, für die Teile, die gekocht werden: { teile: Teil → Angaben, servieren, gaenge }.
- * `angaben` je Anrichten (siehe kochteil.js): `rang`, `ab`, `ofenplan`, `nach` und `schlussUm`. `servieren`: die Gang-Karten als Teile. `gaenge`: die
- * Servierzeiten, dazu `wird`: wann der Gang nach diesem Plan fertig ist (null ohne Termin oder wenn er nicht gekocht wird), und `belegt`:
- * welcher Teil ihm dabei den Ofen nimmt. `frisch`: die
- * unberührten Teile, `rechne(teile, start)`: die Vorausberechnung mit oberen Werten.
+ * `angaben` je geplantem Teil (siehe kochteil.js): `rang`, `ab`, `ofenplan` und `halte`, je Anrichten auch `nach`. Ohne Termin sind nur die
+ * Anrichten dabei. `servieren`: die Gang-Karten als Teile. `gaenge`: die Servierzeiten, dazu `wird`: wann der Gang nach diesem Plan fertig ist
+ * (null ohne Termin oder wenn er nicht gekocht wird), und `belegt`: welcher Teil ihm dabei den Ofen nimmt. `frisch`: die unberührten Teile,
+ * `rechne(teile, start, oben)`: die Vorausberechnung, von sich aus mit oberen Werten, `ruht(schritt)`: Schadet es nicht, wenn diese Wartezeit länger dauert? `gart(schritt)`: Verkocht es dann?
  */
-export function menuePlan(menue, frisch, rechne) {
+export function menuePlan(menue, frisch, rechne, { ruht, gart }) {
   const schluessel = [menue.datum, menue.zeit, ...frisch.map((t) => t.id), '', ...menue.gerichte.map((r) => r.id)].join('|');
   const da = gemerkt.find((x) => x.schluessel === schluessel && x.gerichte.every((r, i) => r === menue.gerichte[i]));
   if (da) return da.plan;
@@ -204,32 +234,48 @@ export function menuePlan(menue, frisch, rechne) {
   }));
   const gekocht = gaenge.filter((g) => g.anrichten.length);
   const servieren = gekocht.slice(0, -1).map((g, i) => servierTeil(g, g.anrichten, i));
-  const allein = new Map(gekocht.flatMap((g) => g.anrichten).map((t) => {
+  const heutig = gekocht.length > 0 && gekocht[0].um != null;
+  const geplant = gekocht.flatMap((g, i) => (heutig ? geplanteTeile(g, frisch) : g.anrichten).map((t) => {
     const { eintraege } = rechne([t], 0);
-    return [t.id, { eintraege, dauer: endeVon(eintraege) }];
+    const dauer = endeVon(eintraege);
+    const nach = i && g.anrichten.includes(t) ? { nach: servieren[i - 1].id, schlussAb: schlussAb(eintraege, ABSTAND[g.art]) } : {};
+    // Womit das Schlussstück beginnt: Auch davor wird auf die Uhr gewartet, nach einer langen Wartezeit und ab dem zweiten Gang.
+    const erster = nach.nach || letzteLange(t) ? eintraege.find((e) => !e.uebersprungen && !e.nachsehen && imSchlussstueck({ ...t, ...nach }, e.schritt)) : null;
+    const lange = letzteLange(t);
+    const stuecke = stueckeVon(eintraege, dauer, schnitteVon(t, lange && ruht(lange) ? lange : null), { schluss: nach.nach && erster ? erster.um : null, ruht });
+    return { t, gang: i, rang: g.rang, eintraege, nach, erster, stuecke };
   }));
-  /** Worauf das Schlussstück ab dem zweiten Gang wartet, und bei allen, die vorher lange garen, wann es laut Servierzeit
-   *  beginnt (`frueher`: so viel früher, wenn der ganze Gang früher beginnen muss). */
-  const schluss = (g, i, t, frueher = 0) => {
-    const { eintraege, dauer } = allein.get(t.id);
-    const ab = i ? { nach: servieren[i - 1].id, schlussAb: schlussAb(eintraege, ABSTAND[g.art]) } : {};
-    const erster = eintraege.find((e) => !e.uebersprungen && !e.nachsehen && imSchlussstueck({ ...t, ...ab }, e.schritt));
-    return g.um == null || !erster || !(i || letzteLange(t)) ? ab : { ...ab, schlussUm: abgerundet(g.um - dauer + erster.um + frueher) };
+  const aufgabe = ({ t, gang, stuecke }) => {
+    const fuer = gekocht[gang].anrichten.includes(t) ? [] : geplant.filter((x) => x.t.braucht.includes(t.id)).map((x) => x.t.id);
+    return { id: t.id, gang, haelt: t.b.haelt ?? null, fuer, stuecke };
   };
-  const angaben = (zeiten) => new Map(gekocht.flatMap((g, i) => g.anrichten.map((t) => {
-    const { frueher, ...zeit } = zeiten?.get(t.id) ?? {};
-    return [t.id, { rang: g.rang, ...zeit, ...schluss(g, i, t, frueher) }];
-  })));
-  const nurAnrichten = (versuch) => {
-    const je = angaben(versuch);
-    return [...gekocht.flatMap((g) => g.anrichten).map((t) => ({ ...t, ...je.get(t.id) })), ...servieren];
+  /**
+   * Wird etwas, das nicht lange hält, vor der Zeit fertig, weil seine Spannen („3–4 Stunden") nicht ausgeschöpft sind, geht es gleich weiter, wenn
+   * der Teil danach noch ruht (das Fleisch vor dem Zupfen): Dort schadet die Zeit nicht.
+   */
+  const frueher = (t, stuecke) => {
+    const lange = letzteLange(t);
+    if (stuecke.length < 2 || !lange || gart(lange)) return 0;
+    const vorher = geplant.filter((x) => x.t.b.haelt && t.braucht.includes(x.t.id)).map((x) => x.t.schritte.reduce((summe, s) => summe + (istFrei(s) && s.timerBis ? s.timerBis - s.timer : 0), 0));
+    return Math.min(HOECHSTENS_FRUEHER, Math.max(0, ...vorher)) * MINUTE;
   };
-  const geplant = gekocht.length && gekocht[0].um != null ? plane(gekocht, allein, nurAnrichten, rechne) : null;
+  const angaben = (zeiten) => new Map(geplant.map(({ t, rang, nach, eintraege, erster, stuecke }) => {
+    if (!zeiten) return [t.id, { rang, ...nach }];
+    const beginne = zeiten.get(t.id);
+    const im = (um) => { const i = stuecke.findLastIndex((s) => s.von <= um); return beginne[i] + um - stuecke[i].von; };
+    const halte = new Map([...(erster ? [[erster.schritt.key, im(erster.um)]] : []), ...stuecke.slice(1).map((s, i) => [s.key, beginne[i + 1]])]);
+    return [t.id, { rang, ab: beginne[0] - frueher(t, stuecke), ofenplan: ofenzeiten(eintraege, im), ...nach, halte }];
+  }));
+  const nurGeplantes = (zeiten, oben) => {
+    const je = angaben(zeiten);
+    return rechne([...geplant.map(({ t }) => ({ ...t, ...je.get(t.id) })), ...servieren], Math.min(...[...zeiten.values()].map(([ab]) => ab)), oben);
+  };
+  const beste = heutig ? plane(gekocht, geplant.map(aufgabe), nurGeplantes, gart) : null;
   const wird = (g) => {
-    const i = geplant ? gekocht.indexOf(g) : -1;
-    return i < 0 ? { wird: null, belegt: null } : { wird: g.um + geplant.ab[i], belegt: geplant.belegt[i] };
+    const i = beste ? gekocht.indexOf(g) : -1;
+    return i < 0 ? { wird: null, belegt: null } : { wird: g.um + beste.ab[i], belegt: beste.belegt[i] };
   };
-  const plan = { teile: angaben(geplant?.zeiten), servieren, gaenge: gaenge.map((g) => ({ ...g, ...wird(g) })) };
+  const plan = { teile: angaben(beste?.zeiten), servieren, gaenge: gaenge.map((g) => ({ ...g, ...wird(g) })) };
   gemerkt.unshift({ schluessel, gerichte: menue.gerichte, plan });
   gemerkt.length = Math.min(gemerkt.length, 30);
   return plan;

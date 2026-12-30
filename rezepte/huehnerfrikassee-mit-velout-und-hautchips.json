@@ -368,6 +368,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "haelt": 45,
       "braucht": [
         "fond"
       ],
@@ -519,6 +520,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 53,
+      "haelt": 15,
       "braucht": [
         "fond",
         "huhn",
@@ -735,6 +737,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 8,
+      "haelt": 5,
       "braucht": [
         "fond",
         "huhn",

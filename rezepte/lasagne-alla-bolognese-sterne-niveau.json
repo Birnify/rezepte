@@ -228,6 +228,7 @@
         "einheit": "g"
       },
       "arbeit": 40,
+      "haelt": 30,
       "geraete": [
         "Nudelmaschine",
         "Frischhaltefolie"
@@ -363,6 +364,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 20,
+      "haelt": 20,
       "braucht": [
         "bechamel",
         "ragu",

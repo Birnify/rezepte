@@ -210,6 +210,7 @@
         "hinweis": "3,5 Std. im Ofen"
       },
       "arbeit": 15,
+      "haelt": 30,
       "braucht": [
         "rippchen",
         "sauce"
@@ -302,6 +303,7 @@
         "hinweis": null
       },
       "arbeit": 20,
+      "haelt": 15,
       "braucht": [
         "rippchen",
         "sauce",

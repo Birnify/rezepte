@@ -159,6 +159,7 @@
       ],
       "zukaufen": null,
       "arbeit": 35,
+      "haelt": 60,
       "braucht": [
         "marinade"
       ],

@@ -459,6 +459,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 30,
+      "haelt": 5,
       "braucht": [
         "gulasch",
         "garnitur"
@@ -608,6 +609,7 @@
           "id": "s03",
           "text": "Die Sauce mit **1 TL** Rotweinessig und Salz abschmecken.",
           "timer": null,
+          "wartet": 20,
           "waehrend": null
         },
         {

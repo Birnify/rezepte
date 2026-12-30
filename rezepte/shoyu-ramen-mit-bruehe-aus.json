@@ -557,6 +557,7 @@
         "hinweis": null
       },
       "arbeit": 40,
+      "haelt": 2,
       "braucht": [
         "bruehe",
         "tare",

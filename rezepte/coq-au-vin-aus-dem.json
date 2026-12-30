@@ -551,6 +551,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "haelt": 5,
       "braucht": [
         "schmorhuhn",
         "perlzwiebeln",
@@ -647,6 +648,7 @@
           "id": "s03",
           "text": "Je einen Ober- und Unterschenkel mit der Beilage in die warmen Teller legen.",
           "timer": null,
+          "wartet": 30,
           "waehrend": null,
           "hinweis": "Ofen ausschalten."
         },

@@ -255,6 +255,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 5,
+      "haelt": 3,
       "braucht": [
         "dressing",
         "salat"

@@ -449,7 +449,8 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 30,
+      "arbeit": 20,
+      "haelt": 5,
       "braucht": [
         "reduktion",
         "schmorfleisch",
@@ -518,7 +519,8 @@
           "id": "s05",
           "text": "Ca. **15 Minuten** bei **160 °C** Ober-/Unterhitze erwärmen, alle **5 Minuten** mit Jus übergießen.",
           "timer": 15,
-          "frei": false,
+          "frei": true,
+          "dabei": "alle 5 Min. mit Jus übergießen",
           "waehrend": null,
           "fertig": "der Kern 2 Minuten lang 70 °C hat und die Bäckchen tief glänzen",
           "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" },
@@ -528,8 +530,8 @@
           "id": "s06",
           "text": "Die Jus aus der Form zur restlichen Jus geben, auf **Stufe 7** kurz aufkochen und vom Herd nehmen.",
           "timer": null,
+          "wartet": 30,
           "waehrend": null,
-          "direkt": true,
           "hinweis": "Bäckchen im ausgeschalteten Ofen warm halten."
         },
         {

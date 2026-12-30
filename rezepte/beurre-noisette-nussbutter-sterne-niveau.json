@@ -54,6 +54,7 @@
       ],
       "zukaufen": null,
       "arbeit": 15,
+      "haelt": 60,
       "zutaten": [
         {
           "menge": 200,

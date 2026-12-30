@@ -83,11 +83,13 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 | Zutat `skalierung`: `"fest"` oder `"ganz"` (ohne: proportional) | keine halben Eier oder Schoten | wirkt auf Zutaten und Einkauf |
 | Schritt `hinweis` ≤ 90 Zeichen | Warnung, „dabei …" oder was aufgehoben wird, ohne den Satz zu verlängern | unter dem Kochsatz |
 | Baustein `arbeit` (Minuten) | Arbeitslast je Tag berechenbar (im Konzept §17 gefordert, im Format bisher ohne Feld) | Plan: „ca. 80 Min. Arbeit" |
+| Baustein `haelt` (ganze Zahl 2–60, Minuten; Pflicht am letzten Baustein, außer bei Backen und Fonds und wenn er Tage vorher gemacht wird) | So lange darf der fertige Baustein stehen, bis er serviert oder weiterverarbeitet wird; fehlt es, gilt keine Grenze | Kochfolge am Esstag, „Anfangen um" |
 | Baustein `geraete` (Pflicht bei mehreren Bausteinen, `[]` = braucht nichts) | nur die Geräte der gewählten Bausteine; jedes steht auch am Rezept (`geraete-teil`) | Bereitstellen |
 | Schritt `id` (Pflicht, vergibt `--ids`) | Kochstand, Timer und `waehrend` bleiben richtig, wenn sich das Rezept ändert | unsichtbar |
 | Schritt `fertig` ≤ 90 Zeichen (8.2) | Fertig-Zeichen auf der Karte und nach der Wartezeit | „Fertig, wenn …" |
 | Schritt `dabei` ≤ 40 Zeichen, nur bei `frei: true`; kurzer Text ohne Punkt, der Satz nennt es ebenfalls | Hände frei heißt nicht: gar nichts tun | Teilseite und ganzes Rezept: „Hände frei · 1 Std. 30 Min. · alle 15 Min. rühren" |
 | Schritt `direkt` (nur wo nötig) | Zusammengehöriges bleibt zusammen, auch wenn mehrere Teile nebeneinander laufen | Kochfolge |
+| Schritt `wartet` (ganze Zahl 2–60, Minuten; nur wo nötig, meist am ersten Schritt auf dem Teller) | Vor diesem Schritt darf der Teil so lange stehen, etwa warm im Topf, bis die Beilage fertig ist; dann hat der Teil ein kurzes `haelt` ab dem Teller | Kochfolge am Esstag |
 | Schritt `geraet` (8.3) | Ofen wird nicht doppelt belegt | Kochfolge, Ablauf-Blatt |
 | Rezept `ansatz` (8.4) | Unteilbares rechnet in ganzen Ansätzen | Portionsregler |
 | Rezept `portionenBis` (8.4) | Bis hierhin reicht der genannte Schnellkochtopf | darüber nennen Portionsregler, Geräteliste und Bereitstellen die nötige Topfgröße |

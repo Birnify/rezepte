@@ -4,7 +4,7 @@
   "kurztitel": "Rinderrouladen",
   "untertitel": "mit Speck, Gewürzgurke und Rotweinsauce",
   "kategorie": "Hauptspeise",
-  "merkmale": [],
+  "merkmale": ["vorbereitbar"],
   "portionen": 2,
   "zeiten": {
     "arbeit": 65,
@@ -31,13 +31,13 @@
       "farbe": "#1F4E9C",
       "bild": null,
       "vorab": {
-        "tage": 0,
-        "text": "am Tag",
+        "tage": 1,
+        "text": "am Vortag",
         "lagerung": null,
-        "hinweis": "12 Std. Garzeit, früh anfangen"
+        "hinweis": "12 Std. Garzeit, am besten über Nacht"
       },
       "arbeit": 30,
-      "merkmale": [],
+      "merkmale": ["vorbereitbar"],
       "zukaufen": null,
       "geraete": [
         "Zahnstocher",
@@ -182,6 +182,7 @@
         {
           "id": "s09",
           "text": "Die Rouladen im Beutel **12 Stunden** im Wasserbad sous-vide garen.",
+          "hinweis": "Bis 24 Std. schadet nicht: im Bad lassen, bis die Sauce beginnt.",
           "timer": 720,
           "frei": true,
           "waehrend": null,
@@ -201,11 +202,12 @@
         "lagerung": null,
         "hinweis": null
       },
-      "arbeit": 35,
+      "arbeit": 27,
+      "haelt": 5,
       "braucht": [
         "rouladen"
       ],
-      "merkmale": [],
+      "merkmale": ["vorbereitbar"],
       "zukaufen": null,
       "geraete": [
         "Edelstahlpfanne"
@@ -314,16 +316,16 @@
           "text": "Die Rouladen zugedeckt **8 Minuten** auf **Stufe 2** in der Sauce erwärmen, einmal wenden.",
           "timer": 8,
           "waehrend": null,
-          "direkt": true,
-          "frei": false,
+          "frei": true,
+          "dabei": "einmal wenden",
           "fertig": "die Rouladen auch innen heiß sind"
         },
         {
           "id": "s07",
           "text": "Herd ausschalten, Zahnstocher entfernen und die Rouladen in Scheiben schneiden.",
           "timer": null,
-          "waehrend": null,
-          "direkt": true
+          "wartet": 20,
+          "waehrend": null
         },
         {
           "id": "s08",

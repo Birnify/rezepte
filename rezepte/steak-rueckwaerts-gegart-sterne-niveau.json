@@ -108,6 +108,7 @@
         "hinweis": null
       },
       "arbeit": 20,
+      "haelt": 5,
       "braucht": [
         "salzen"
       ],
@@ -260,6 +261,7 @@
         "hinweis": null
       },
       "arbeit": 10,
+      "haelt": 2,
       "braucht": [
         "salzen",
         "ofen"

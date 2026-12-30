@@ -562,6 +562,7 @@
       "merkmale": [],
       "zukaufen": null,
       "arbeit": 15,
+      "haelt": 5,
       "braucht": [
         "schmorfleisch",
         "perlzwiebeln",
@@ -659,6 +660,7 @@
           "id": "s03",
           "text": "Je Portion **3–4** Stücke Fleisch mit der Beilage in die warmen Teller setzen.",
           "timer": null,
+          "wartet": 30,
           "waehrend": null,
           "hinweis": "Ofen und Platte ausschalten."
         },

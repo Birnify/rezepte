@@ -227,6 +227,7 @@
         "hinweis": "ca. 9 Std. am Grill"
       },
       "arbeit": 40,
+      "haelt": 15,
       "braucht": [
         "salzen",
         "rub"
@@ -517,6 +518,7 @@
         "hinweis": null
       },
       "arbeit": 20,
+      "haelt": 30,
       "braucht": [
         "salzen",
         "rub",
