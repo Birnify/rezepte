@@ -8,6 +8,8 @@ const globaleAktionen = new Map();
 const nachlaeufer = [];
 const globaleBlaetter = new Map();
 const rollstaende = new Map(); // Stelle im Verlauf → { hash, y }
+const lesestellen = new Map(); // Adresse → { y, um }, nur für Ansichten mit `merktStelle`
+const LESEPAUSE = 30 * 60000;
 let gezeigt = null; // der gezeichnete Verlaufseintrag: { i, hash }
 let ansicht = null;
 let bild = null;
@@ -47,9 +49,13 @@ function pruefeNamen(eigene = {}, gezeichnete = {}) {
  */
 export const nachDemZeichnen = (tun) => { nachlaeufer.push(tun); };
 
-/** Neue Seite oben; eine Seite, zu der man zurückkehrt, an der alten Stelle. */
-function rollziel(ort, gewechselt) {
+/**
+ * Neue Seite oben; eine Seite, zu der man zurückkehrt, an der alten Stelle. Eine lange Leseseite (`merktStelle`) geht auch dann dort
+ * weiter, wenn man sie binnen einer halben Stunde neu öffnet: Ein Fehltipp auf „Zurück“ kostet so nicht die Lesestelle.
+ */
+function rollziel(ort, gewechselt, neu) {
   if (!gewechselt) return window.scrollY;
+  if (gezeigt && ansicht?.merktStelle) lesestellen.set(gezeigt.hash, { y: window.scrollY, um: Date.now() });
   if (gezeigt) rollstaende.set(gezeigt.i, { hash: gezeigt.hash, y: window.scrollY });
   if (ort.neu) rollstaende.delete(ort.i);
   // Nach einem Neuladen, das die App selbst ausgelöst hat (`merkeRolle`).
@@ -59,7 +65,9 @@ function rollziel(ort, gewechselt) {
     return rolle;
   }
   const alt = rollstaende.get(ort.i);
-  return alt?.hash === ort.hash ? alt.y : 0;
+  if (alt?.hash === ort.hash) return alt.y;
+  const stelle = neu.merktStelle && lesestellen.get(ort.hash);
+  return stelle && Date.now() - stelle.um < LESEPAUSE ? stelle.y : 0;
 }
 
 /** Damit der Tastaturfokus das Neuzeichnen derselben Seite übersteht. */
@@ -137,7 +145,7 @@ function male() {
   if (statt) berichtige(statt);
   const ort = erfasse();
   const gewechselt = gezeigt?.i !== ort.i || gezeigt.hash !== ort.hash;
-  const rolle = rollziel(ort, gewechselt);
+  const rolle = rollziel(ort, gewechselt, neu);
   if (gewechselt && gezeigt) verwerfeBlatt();
   const aktiv = !gewechselt && document.activeElement;
   const fokus = aktiv && fokusVon(aktiv);

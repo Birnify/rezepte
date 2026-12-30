@@ -1293,11 +1293,31 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
 /* Teilen: über dem Rezeptfoto rechts, auf der Seite eines Teils rechts in der Kopfzeile */
 .schwebt.rechts { left: auto; right: 16px; }
 /* Zurück wandert beim Rollen mit. Ohne `left` steht es waagerecht dort, wo es im Dokument stünde, auch in der zentrierten Tabletseite.
-   Nicht auf „Ganzes Rezept": Dort haften oben die Teilköpfe. */
+   Auf „Ganzes Rezept" teilt es sich den Platz mit den haftenden Teilköpfen, siehe unten. */
 .schwebt:not(.rechts) { position: fixed; z-index: 2; left: auto; margin-left: 16px; }
-.kopfzeile:not(:has(+ .ganzseite)) { min-height: calc(60px + var(--oben)); }
-.kopfzeile:not(:has(+ .ganzseite)) > .zurueck { position: fixed; z-index: 2; top: calc(16px + var(--oben)); max-width: min(100vw - 92px, 388px); background: #ECECE9; box-shadow: 0 2px 12px rgba(17,17,17,.12); }
+.kopfzeile { min-height: calc(60px + var(--oben)); }
+.kopfzeile > .zurueck { position: fixed; z-index: 2; top: calc(16px + var(--oben)); max-width: min(100vw - 92px, 388px); background: #ECECE9; box-shadow: 0 2px 12px rgba(17,17,17,.12); }
 .kopfzeile .teilenknopf { margin-left: auto; }
+/* „Ganzes Rezept" am Telefon (Klasse `gerollt` aus ui/haftend.js): Der Pfeil steht links im haftenden Teilkopf, Foto und Name rücken
+   daneben. ::before ist der Streifen, der zwischen zwei Teilen den Text unter dem Pfeil abdeckt, ::after ein Streifen ohne Wirkung neben
+   dem Pfeil: Ein Tipp knapp daneben öffnet nicht den Teil. */
+.kopfzeile.gerollt:has(+ .ganzseite:not(.mitspalten)) > .zurueck { z-index: 3; top: calc(10px + var(--oben)); width: 44px; padding: 0; justify-content: center; }
+.kopfzeile.gerollt:has(+ .ganzseite:not(.mitspalten)) > .zurueck span { display: none; }
+@media (max-width: 639px) {
+  .kopfzeile.gerollt:has(+ .ganzseite)::before { content: ""; position: fixed; z-index: 1; left: 0; right: 0; top: 0; height: calc(64px + var(--oben)); background: var(--grund); box-shadow: 0 1px 0 var(--linie); }
+  .kopfzeile.gerollt:has(+ .ganzseite)::after { content: ""; position: fixed; z-index: 2; left: auto; margin-left: -16px; top: 0; width: 72px; height: calc(64px + var(--oben)); }
+}
+@media (min-width: 300px) and (max-width: 639px) {
+  .teilkopf .zeile-text { margin-right: 36px; }
+  .teilkopf .punkt { transform-origin: left center; }
+  .teilkopf.haftet .punkt { transform: translateX(52px) scale(.78); }
+  .teilkopf.haftet .zeile-text { transform: translateX(36px); }
+}
+@media (min-width: 300px) and (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .teilkopf.bewegt :is(.punkt, .zeile-text) { transition: transform .15s; }
+}
+/* Quer ist neben der Spalte Platz: Dort steht der Pfeil im Rand */
+@media (min-width: 640px) { .kopfzeile.gerollt:has(+ .ganzseite:not(.mitspalten)) > .zurueck { left: calc(16px + env(safe-area-inset-left)); } }
 
 /* Sichern und übertragen (Maße aus entwurf-vorschau/V-B21, B22, B24, B36, B45) */
 .knopfzeile { width: 100%; text-align: left; }
@@ -1459,8 +1479,9 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
   .spaltenteil .kopf { height: 300px; border-radius: var(--radius); }
   .spaltenteil .schwebt { top: 16px; }
   .spaltenteil .schwebt:not(.rechts) { top: calc(48px + var(--oben)); }
-  .kopfzeile:has(+ :is(.teilseite, .einkaufseite)) > .zurueck { top: calc(32px + var(--oben)); }
-  .kopfzeile:has(+ :is(.teilseite, .einkaufseite)) { min-height: calc(76px + var(--oben)); }
+  .kopfzeile:has(+ :is(.teilseite, .einkaufseite, .ganzseite)) > .zurueck { top: calc(32px + var(--oben)); }
+  .kopfzeile:has(+ .ganzseite) > .zurueck { max-width: 340px; }
+  .kopfzeile:has(+ :is(.teilseite, .einkaufseite, .ganzseite)) { min-height: calc(76px + var(--oben)); }
   .spaltenteil .zeiten { gap: 8px 24px; }
   .spaltenteil .zeiten > div:not(.markenzeile) { flex: none; }
   .ganzseite .teilkopf { margin: 0; padding: 8px 4px; }

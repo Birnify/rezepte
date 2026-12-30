@@ -102,6 +102,7 @@ function zumTeil({ dataset }) {
 
 export const ganzesRezept = {
   titel: () => 'Ganzes Rezept',
+  merktStelle: true,
   betreten(id) {
     if (offenFuer !== id) { offenFuer = id; offen.clear(); }
   },
@@ -112,7 +113,7 @@ export const ganzesRezept = {
     const hinten = `${teile(r, tage)}${notizen(r)}`;
     return {
       html: `${zurueckZeile(adresse.rezept(r.id), teilenKnopf('Rezept'))}
-      <div class="seite eng ganzseite" data-lage>${breit()
+      <div class="seite eng ganzseite${breit() ? ' mitspalten' : ''}" data-lage>${breit()
         ? `<div class="zweispalter"><div class="spaltenteil">${vorn}${zutatenKarte(r)}</div><div class="spaltenteil">${hinten}</div></div>`
         : `${vorn}${hinten}`}</div>`,
       leiste: { reiter: true, aktionen: rezeptAktionsreihe(r) },
