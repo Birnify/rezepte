@@ -2,7 +2,7 @@
 // Eine Auswahl ist { suche, kategorie, filter }: höchstens eine Kategorie (null: alle), höchstens eine Zeit, dazu die Merkmale.
 import { anzahl, kurz } from '../helfer.js';
 import { daten } from './rezepte.js';
-import { trefferRang, unbekannteWorte } from './suche.js';
+import { trefferRang, trefferImNamen, unbekannteWorte } from './suche.js';
 
 export const KATEGORIEN = ['Vorspeise', 'Hauptspeise', 'Dessert', 'Backen', 'Beilage', 'Soßen', 'Fonds'];
 /**
@@ -49,7 +49,7 @@ const passt = (r, f, kategorie) => (f.minuten
   ? (r.zeiten?.gesamt ?? Infinity) <= f.minuten && (!!kategorie || ZEIT_KATEGORIEN.includes(r.kategorie))
   : !!r.merkmale?.includes(f.id));
 
-/** Mit Zeitfilter das Kürzeste zuerst, sonst Wortanfänge vor Treffern im Wortinneren; bei Gleichstand nach Namen. */
+/** Mit Zeitfilter das Kürzeste zuerst, sonst was im Namen steht, dann Wortanfänge vor Treffern im Wortinneren; bei Gleichstand nach Namen. */
 export function trefferListe(auswahl) {
   const { suche, kategorie } = auswahl;
   const filter = gewaehlt(auswahl);
@@ -57,8 +57,8 @@ export function trefferListe(auswahl) {
   const nachZeit = zeitVon(auswahl) ? (a, b) => a.r.zeiten.gesamt - b.r.zeiten.gesamt : () => 0;
   return daten.rezepte
     .filter((r) => (!kategorie || r.kategorie === kategorie) && filter.every((f) => passt(r, f, kategorie)))
-    .map((r) => ({ r, rang: trefferRang(r, suche, vertippt) })).filter((x) => x.rang != null)
-    .sort((a, b) => nachZeit(a, b) || a.rang - b.rang || kurz(a.r).localeCompare(kurz(b.r), 'de')).map((x) => x.r);
+    .map((r) => ({ r, rang: trefferRang(r, suche, vertippt), name: trefferImNamen(r, suche) })).filter((x) => x.rang != null)
+    .sort((a, b) => nachZeit(a, b) || b.name - a.name || a.rang - b.rang || kurz(a.r).localeCompare(kurz(b.r), 'de')).map((x) => x.r);
 }
 
 /**

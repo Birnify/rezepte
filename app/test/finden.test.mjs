@@ -88,6 +88,8 @@ test('Die Sammlung: Suche nach 9.1, Filter treffen, Kategorien bekannt', () => {
   daten.rezepte = echte.map((r) => ({ ...r, zeiten: rezeptZeiten(r) }));
   const ids = (auswahl) => f.trefferListe({ ...f.ALLES, ...auswahl }).map((r) => r.id);
   assert.ok(ids({ suche: 'Suppe' }).includes('kuerbissuppe-aus-geroestetem-hokkaido-sterne'), 'im Wortinneren');
+  assert.equal(ids({ suche: 'Zitro' })[0], 'spaghettini-in-zitronenwasser', 'was im Namen steht, vor den Zutaten');
+  assert.equal(ids({ suche: 'Suppe' })[0], 'kuerbissuppe-aus-geroestetem-hokkaido-sterne', 'im Namen, auch im Wortinneren');
   for (const wort of ['Hahnchen', 'Haehnchen']) assert.deepEqual(ids({ suche: wort }), ids({ suche: 'Hähnchen' }));
   assert.ok(ids({ suche: 'Fisch' }).includes('graved-lachs-mit-senf-dill'));
   assert.ok(ids({ suche: 'Fisch' }).includes('garnelen-pasta-mit-cocktailtomaten-und'));

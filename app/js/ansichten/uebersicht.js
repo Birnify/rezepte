@@ -8,10 +8,13 @@ import { heuteDran } from '../modell/kochen.js';
 import { lupe, kreuz } from '../ui/icons.js';
 import { foto, pfeil } from '../ui/bausteine.js';
 import { zeigeObMehr } from '../ui/kapselreihe.js';
+import { bindeSuchfeld } from '../ui/suchfeld.js';
 import { passeKartenAn, beobachteKarten } from '../ui/kartenhoehe.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 
 let auswahl = ALLES;
+/** Vom Antippen des Suchfelds bis „Abbrechen": Das Feld steht oben fest, Titel und Karussell weichen den Treffern. */
+let sucht = false;
 
 /** Zweite Zeile im Karussell: beim geplanten Rezept, was heute dran ist. */
 function heroZeile(r) {
@@ -58,12 +61,12 @@ function dia(r, i, geplantFuer) {
     </a>`;
 }
 
-/** Geplantes Rezept zuerst, dann zufällige (nicht während der Suche). Filter wollen die Liste sehen: Dann steht hier nichts. */
+/** Geplantes Rezept zuerst, dann zufällige. Suche und Filter wollen die Liste sehen: Dann steht hier nichts. */
 function karussell(liste) {
-  if (auswahl.filter.length) return '';
+  if (sucht || auswahl.filter.length) return '';
   const t = termin();
   const gross = liste.find((r) => r.id === t?.rezept);
-  const dias = karussellWahl(liste, gross, !auswahl.suche.trim());
+  const dias = karussellWahl(liste, gross, true);
   if (!dias.length) return '';
   return `<div class="karussell" id="karussell" aria-label="Rezepte zum Durchblättern">${
     dias.map((r, i) => dia(r, i, r === gross ? t.datum : null)).join('')}</div>`;
@@ -104,9 +107,10 @@ const kapselReihe = () => `<div class="chips" role="group" aria-label="Rezepte e
 }<span class="trennstrich" aria-hidden="true"></span>${
   FILTER.map((f) => kapsel('filter', f.id, f.name, auswahl.filter.includes(f.id))).join('')}</div>`;
 
-const suchfeld = () => `<label class="suchfeld">${lupe}<input type="search" id="suche" data-eingabe="suche" enterkeyhint="search" `
+const suchfeld = () => `<div class="suchkopf"><label class="suchfeld">${lupe}<input type="search" id="suche" data-eingabe="suche" enterkeyhint="search" `
   + `aria-label="Rezepte durchsuchen" placeholder="Titel oder Zutat" value="${esc(auswahl.suche)}">`
-  + `<button type="button" class="suche-leeren" data-aktion="sucheLeeren" aria-label="Suche löschen"${auswahl.suche ? '' : ' hidden'}>${kreuz}</button></label>`;
+  + `<button type="button" class="suche-leeren" data-aktion="sucheLeeren" aria-label="Suche löschen"${auswahl.suche ? '' : ' hidden'}>${kreuz}</button></label>`
+  + `<button type="button" class="suche-ende" data-aktion="sucheEnde"${sucht ? '' : ' hidden'}>Abbrechen</button></div>`;
 
 /**
  * Eine neue Auswahl zeigen, ohne die Seite neu zu zeichnen: Suchfeld und Fokus, die Rollstelle der Kapseln und die Zeile mit
@@ -130,6 +134,33 @@ function zeige(neu) {
   return false;
 }
 
+/** Suchen beginnen oder beenden, ohne das Feld neu zu bauen; danach stehen die Treffer am Anfang. */
+function stelleSuche(an) {
+  sucht = an;
+  document.querySelector('.uebersicht').classList.toggle('sucht', an);
+  document.querySelector('.suche-ende').hidden = !an;
+  zeige(an ? auswahl : { ...auswahl, suche: '' });
+  nachOben();
+}
+
+const nachOben = () => { if (window.scrollY > 0) window.scrollTo(0, 0); };
+
+function leereFeld() {
+  document.getElementById('suche').value = '';
+  zeige({ ...auswahl, suche: '' });
+  nachOben();
+}
+
+function beendeSuche() {
+  const feld = document.getElementById('suche');
+  feld.value = '';
+  feld.blur();
+  stelleSuche(false);
+  const titel = document.querySelector('.uebersicht h1');
+  titel.tabIndex = -1;
+  titel.focus({ preventScroll: true });
+}
+
 export const uebersicht = {
   bereich: 'rezepte',
   titel: () => 'Rezepte',
@@ -138,7 +169,7 @@ export const uebersicht = {
     const liste = trefferListe(auswahl);
     const { klasse, status, knopf } = kopfInhalt(liste.length);
     return {
-      html: `<div class="seite uebersicht">
+      html: `<div class="seite uebersicht${sucht ? ' sucht' : ''}">
       <h1>Rezepte</h1>
       ${suchfeld()}
       ${kapselReihe()}
@@ -146,11 +177,15 @@ export const uebersicht = {
       <div id="treffer" class="stapel">${treffer(liste)}</div>
     </div>`,
       leiste: { reiter: true },
-      danach: () => { stelleRollstandHer(); ladeScharfe(); zeigeObMehr(); beobachteKarten(); }
+      danach: () => {
+        stelleRollstandHer(); ladeScharfe(); zeigeObMehr(); beobachteKarten();
+        bindeSuchfeld({ beginne: () => { if (!sucht) stelleSuche(true); }, escape: () => (auswahl.suche ? leereFeld() : beendeSuche()) });
+      }
     };
   },
   zuruecksetzen() {
     auswahl = ALLES;
+    sucht = false;
     const reihe = document.querySelector('.chips');
     if (reihe) reihe.scrollLeft = 0;
     vergissRollstand('kapseln');
@@ -166,11 +201,11 @@ export const uebersicht = {
       return false;
     },
     sucheLeeren() {
-      const feld = document.getElementById('suche');
-      feld.value = '';
-      feld.focus();
-      return zeige({ ...auswahl, suche: '' });
-    }
+      document.getElementById('suche').focus();
+      leereFeld();
+      return false;
+    },
+    sucheEnde() { beendeSuche(); return false; }
   },
-  eingaben: { suche: (el) => { zeige({ ...auswahl, suche: el.value }); } }
+  eingaben: { suche: (el) => { zeige({ ...auswahl, suche: el.value }); nachOben(); } }
 };

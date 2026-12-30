@@ -163,6 +163,9 @@ und `speichern()` der einzige Weg hinein. Jeder Stand trägt `format` und die la
 `modell/finden.js` kennt die Auswahl { suche, kategorie, filter } und liefert Treffer, Reihenfolge und Trefferzeile; `modell/suche.js` nur, ob und wie gut ein
 Rezept zum Suchwort passt. Die Übersicht hält die Auswahl flüchtig, der Reiter setzt sie zurück. Sie zeichnet bei Suche und Kapseln nicht neu, sondern
 tauscht nur den Inhalt (`zeige`): Die Zeile mit `role="status"` muss dasselbe Element bleiben, sonst wird sie nicht vorgelesen.
+**Suchzustand** (`sucht` in `ansichten/uebersicht.js`): vom Antippen des Felds bis „Abbrechen". Titel und Karussell weichen, das Feld haftet oben (`.suchkopf`), jede Eingabe rollt an den Anfang. `ui/suchfeld.js` setzt
+`body.tippt`, solange geschrieben wird: Die untere Zone ist dann unsichtbar (nicht `display: none`, sonst springt die Seite), Läutendes steht unter dem Feld. Senkrechtes Ziehen und Enter schließen die Tastatur.
+Reihenfolge der Treffer: zuerst, was im Namen steht (`trefferImNamen`), dann nach Rang, dann nach Namen.
 Tippfehler: Nur Wörter, die in keinem Rezept so stehen (`unbekannteWorte`), dürfen um einen Buchstaben abweichen, ab 4 Zeichen und mit gleichem Anfang; die Trefferzeile sagt dann „ähnlich wie".
 Die Zeit ist `zeiten.gesamt` (von jetzt bis zum Servieren); Zeitfilter zeigen ohne gewählte Kategorie nur Vorspeise, Hauptspeise, Dessert und Beilage (`ZEIT_KATEGORIEN`). Merkmale filtern über `r.merkmale`; Regeln und Wortliste für „vegetarisch" stehen in `werkzeug/merkmale.mjs`.
 

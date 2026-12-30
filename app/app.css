@@ -114,6 +114,23 @@ img:is(.punkt, .hero-bild, .vorschau, .kopf, .zeilenbild) { background-color: va
 .suchfeld input::-webkit-search-cancel-button { display: none; }
 .suche-leeren { flex: none; width: 44px; height: 44px; margin-right: -14px; display: flex; align-items: center; justify-content: center; }
 .suchfeld:has(input:focus) { outline: 2px solid var(--schrift); }
+.suchkopf { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+.suchkopf > .suchfeld { flex: 1 1 180px; min-width: 0; }
+.suche-ende { flex: none; min-height: 48px; margin-right: -8px; padding: 0 8px; }
+/* Beim Suchen steht nur das Feld fest: So passen am meisten Treffer über die Tastatur */
+.uebersicht.sucht { --rand: 16px; padding-top: 0; }
+.sucht > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sucht > .suchkopf { position: sticky; z-index: 2; top: 0; margin: 0 calc(-1 * var(--rand)) -8px; padding: calc(8px + var(--oben)) var(--rand) 8px; background: var(--grund); }
+.sucht > .suchkopf::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: linear-gradient(to bottom, var(--grund), rgba(250,250,247,0)); pointer-events: none; }
+html:has(.uebersicht.sucht) { scroll-padding-top: calc(var(--suchkopf-h, 72px) + var(--oben)); }
+@media (pointer: coarse) {
+  /* `visibility`, nicht `display`: Die gemessene Höhe der Zone und die Seite bleiben, wie sie sind */
+  body.tippt:has(.uebersicht) .unterzone { visibility: hidden; }
+  body.tippt:has(.uebersicht) #zeile:has(.laeutzeile, .tonzeile.um) { visibility: visible; position: fixed; z-index: 3; left: 0; right: 0; top: calc(var(--suchkopf-h, 72px) + var(--oben)); bottom: auto; margin: 0 auto; width: calc(min(100%, 480px) - 24px); }
+  body.tippt:has(#zeile :is(.laeutzeile, .tonzeile.um)) .sucht > .suchkopf { margin-bottom: var(--laeutzeile-h, 72px); }
+}
+/* „Abbrechen" steht dort unter dem Feld */
+@media (max-width: 312px) { :root { --suchkopf-h: 116px; } }
 .chips { display: flex; gap: 8px; overflow-x: auto; margin-right: -16px; padding-right: 16px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
 /* Rechts kommt noch etwas (ui/kapselreihe.js): Die Reihe läuft dort aus */
@@ -1415,8 +1432,11 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
 
   /* Rezepte: Suche neben dem Titel, das Karussell in voller Breite, die Karten im Raster */
   .uebersicht { --ueber: 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 16px 24px; align-items: center; }
-  .uebersicht > :not(h1, .suchfeld) { grid-column: 1 / -1; min-width: 0; }
+  .uebersicht > :not(h1, .suchkopf) { grid-column: 1 / -1; min-width: 0; }
   .uebersicht .chips { margin-right: calc(-1 * var(--ueber)); padding-right: var(--ueber); }
+  :root { --laeutzeile-h: 96px; }
+  /* Beim Suchen über die ganze Breite: Im Raster haftete das Feld nur in seiner Zeile */
+  .seite.uebersicht.sucht:not(.eng) { --rand: 32px; display: flex; align-items: stretch; padding-top: 0; }
   #treffer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
   #treffer > .karussell { grid-column: 1 / -1; margin-right: calc(-1 * var(--ueber)); padding-right: var(--ueber); border-radius: var(--radius) 0 0 var(--radius); }
   .karussell .hero { flex-basis: calc(100% - 64px); }

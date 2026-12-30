@@ -60,6 +60,7 @@ test('nach dem nächsten Kartenwechsel ist „Rückgängig" vorbei', () => {
 test('die veröffentlichte Fassung liest den Stand und schreibt ihn weiter', async (pruefung) => {
   let dateien;
   try { dateien = git('ls-tree', '-r', '--name-only', FASSUNG, 'app/js').trim().split('\n'); } catch { return pruefung.skip('kein Git-Verlauf'); }
+  let vorher;
   const ordner = mkdtempSync(join(tmpdir(), 'rezepte-'));
   try {
     for (const datei of dateien.filter((x) => x.endsWith('.js'))) {
@@ -69,6 +70,7 @@ test('die veröffentlichte Fassung liest den Stand und schreibt ihn weiter', asy
     writeFileSync(join(ordner, 'package.json'), '{"type":"module"}');
     bisLaenger();
     speichern();
+    vorher = speicher['rezepte.zustand'];
     const id = vorgangFuer(r, bs);
     assert.equal(JSON.parse(speicher['rezepte.zustand']).kochen[id].ruecknahme.art, 'laenger');
     const alt = (p) => import(pathToFileURL(join(ordner, 'app/js/modell', p)).href);
@@ -84,7 +86,11 @@ test('die veröffentlichte Fassung liest den Stand und schreibt ihn weiter', asy
     const danach = JSON.parse(speicher['rezepte.zustand']);
     assert.equal(danach.format, 2);
     assert.ok(danach.kochen[id].fertig.includes('rueck/b/s02'));
-  } finally { rmSync(ordner, { recursive: true, force: true }); }
+  } finally {
+    rmSync(ordner, { recursive: true, force: true });
+    // Was die alte Fassung geschrieben hat, wäre für die nächsten Tests ein anderes Fenster.
+    if (vorher) speicher['rezepte.zustand'] = vorher;
+  }
 });
 
 test('Wurde in einem Vorgang, den die Handlung geändert hat, an derselben Stelle weitergekocht, geht es nicht mehr, und nichts ändert sich', async () => {

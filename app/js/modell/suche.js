@@ -28,7 +28,7 @@ function wortliste(r) {
     ...r.bausteine.flatMap((b) => [b.name, ...b.zutaten.map((x) => x.name)])].flatMap(worte);
   const stuecke = [r.untertitel, ...r.bausteine.map((b) => b.name)].flatMap(worte).filter(istStueck);
   for (const b of r.bausteine) for (const x of b.zutaten) stuecke.push(...stueckWorte(x.name));
-  return { worte: alle.filter((w) => !geraete.has(w)), geraete: alle.filter((w) => geraete.has(w)), titel: [r.titel, r.kurztitel].flatMap(worte), stuecke, merkmale: (r.merkmale || []).flatMap(worte) };
+  return { worte: alle.filter((w) => !geraete.has(w)), geraete: alle.filter((w) => geraete.has(w)), titel: [r.titel, r.kurztitel].flatMap(worte), name: worte(r.kurztitel || r.titel), stuecke, merkmale: (r.merkmale || []).flatMap(worte) };
 }
 const gemerkt = new WeakMap();
 function wortlisteVon(r) {
@@ -70,6 +70,13 @@ const aehnlich = (wort, { worte: alle, geraete }) => wort.length >= TIPPFEHLER_A
 const rangVon = (wort, liste, vertippt) => genauerRang(wort, liste) ?? (vertippt.includes(wort) && aehnlich(wort, liste) ? 2 : null);
 /** Die Suchwörter, die in keinem dieser Rezepte so stehen: Nur bei ihnen kann es ein Tippfehler sein. */
 export const unbekannteWorte = (rezepte, suche) => worte(suche).filter((wort) => !BEGRIFFE.has(wort) && !rezepte.some((r) => genauerRang(wort, wortlisteVon(r)) != null));
+
+/** Wie gut die Suchwörter zum Namen des Rezepts passen; was in der Liste zu lesen ist (der Kurztitel), zählt doppelt. Wer „Zitro" tippt, meint eher die Zitronen-Spaghettini als eine Sauce mit Zitronensaft. */
+export function trefferImNamen(r, suche) {
+  const { titel, name } = wortlisteVon(r);
+  const zahl = (alle) => worte(suche).filter((wort) => alle.some((w) => (wort.length < INNEN_AB ? w.startsWith(wort) : w.includes(wort)))).length;
+  return zahl(name) + zahl(titel);
+}
 
 /** Jedes Suchwort muss vorkommen. Liefert null oder den Rang des Treffers: je kleiner, desto weiter oben. `vertippt`: Bei diesen Wörtern geht ein Tippfehler durch. */
 export function trefferRang(r, suche, vertippt = []) {

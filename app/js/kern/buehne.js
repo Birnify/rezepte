@@ -113,7 +113,7 @@ const fokusVon = (aktiv) => ({ aktion: aktiv.dataset.aktion, key: aktiv.dataset.
  */
 function setzeInhalt(ziel, html) {
   const feld = document.activeElement;
-  if (!feld?.matches('textarea[id]') || !ziel.contains(feld)) { ziel.innerHTML = html; return; }
+  if (!feld?.matches('textarea[id], #suche') || !ziel.contains(feld)) { ziel.innerHTML = html; return; }
   const neu = ziel.cloneNode(false);
   neu.innerHTML = html;
   const nachfolger = neu.querySelector(`#${CSS.escape(feld.id)}`);
