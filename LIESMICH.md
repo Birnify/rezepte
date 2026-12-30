@@ -6,7 +6,7 @@ Statische Rezeptsammlung. Gebraucht wird nur Node 20, keine Pakete.
 
 1. Datei `rezepte/<id>.json` anlegen (id: Kleinbuchstaben, Ziffern, Bindestriche; Dateiname = id). Am einfachsten ein vorhandenes Rezept als Vorlage nehmen.
 2. Foto als `bilder/<id>.jpg` ablegen (JPEG, höchstens 1200 px breit). Fotos der Bausteine (384×384) nach `bilder/bausteine/<id>/<baustein>.jpg`; ohne Foto steht `"bild": null`. Danach `python grafik/vorschaubilder.py` laufen lassen (Vorschaubilder und `farben.json` unter `bilder/klein/`).
-3. Prüfen: `node werkzeug/pruefen.mjs`
+3. Prüfen: `node werkzeug/pruefen.mjs`. Den Ablauf mit Uhrzeiten lesen, so wie die App ihn beim Kochen führt: `node werkzeug/ablauf.mjs <id>`
 4. Committen und auf `main` pushen. Die GitHub Action baut und veröffentlicht die Seite.
 
 Wichtig in der Rezeptdatei:
