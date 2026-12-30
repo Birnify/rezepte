@@ -70,14 +70,15 @@ function teileNamen({ r, posten: liste }) {
   return `<small>${namen.length === von ? `alle ${von} Teile` : `${namen.length} von ${von} Teilen: ${esc(namen.join(', '))}`}</small>`;
 }
 
-/** Ein Gericht an einem Tag: zugeklappt eine Zeile, aufgeklappt die Teile dieses Tages. Nur unter „Essen" lässt es sich wischen und ziehen. */
+/** Ein Gericht an einem Tag: Foto und Name führen ins Rezept, der Pfeil klappt die Teile dieses Tages auf. Nur unter „Essen" lässt es sich wischen und ziehen. */
 function gerichtGruppe(x, { tag, isst, zeit, vorgabe }) {
   const { r, posten: liste } = x;
   const key = `${tag}|${r.id}`;
   const offen = aufgeklappt.get(key) ?? vorgabe;
   const getan = liste.length > 0 && liste.every((p) => p.fertig);
-  const zeile = `<button type="button" class="zeile gross-zeile aufklappen${isst ? ' wisch-zeile' : ''}${getan ? ' erledigt' : ''}" data-aktion="gerichtAuf" data-key="${esc(key)}" aria-expanded="${offen}">
-      ${foto(r, 'zeilenbild', 'width="48" height="48" draggable="false"')}<span class="zeile-text"><b class="mitpunkten">${esc(kurz(r))}</b><small>${gerichtUnter(x, tag, isst, zeit)}</small>${offen ? '' : teileNamen(x)}</span>${pfeil}</button>`;
+  const zeile = `<div class="zeile gross-zeile gerichtzeile${isst ? ' wisch-zeile' : ''}${getan ? ' erledigt' : ''}"><a class="zeile-ziel" draggable="false" href="${esc(adresse.rezept(r.id))}">
+      ${foto(r, 'zeilenbild', 'width="48" height="48" draggable="false"')}<span class="zeile-text"><b class="mitpunkten">${esc(kurz(r))}</b><small>${gerichtUnter(x, tag, isst, zeit)}</small>${offen ? '' : teileNamen(x)}</span></a>
+      <button type="button" class="klappknopf" data-aktion="gerichtAuf" data-key="${esc(key)}" aria-expanded="${offen}" aria-label="${esc(kurz(r))}: Teile">${pfeil}</button></div>`;
   const kopf = isst ? `<div class="wisch" data-wisch="${esc(r.id)}"><span class="wisch-flaeche" aria-hidden="true">Aus dem Plan</span>${zeile}</div>` : zeile;
   const { fertig, von } = fortschritt(r);
   const angaben = [!isst && portionenText(portionen(r)), von > 1 && `${fertig} von ${von} Teilen erledigt`];

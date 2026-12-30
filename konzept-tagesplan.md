@@ -25,7 +25,7 @@ Ein Tag steht heute an zwei Stellen: oben die Tageskarte des gewählten Tages (m
 - Kein Umschalter zwischen Essen und Vorbereiten: Beides steht unter dem Tag untereinander.
 - Vorbereiten sieht anders aus als Essen: grauer Grund, kleines Foto (36 statt 48 px), Name nicht halbfett. Ein graues Foto ist verworfen: Es wirkt gesperrt, und man erkennt das Gericht schlechter.
 - Je Gericht eine Zeile. Essen: Uhrzeit (wenn sie abweicht), Arbeit, Portionen. Vorbereiten: „für Do., 31.12. · 25 Min.". Darunter die Teile dieses Tages beim Namen, „2 von 6 Teilen: Füllung, Selleriepüree"; ist es das ganze Gericht, „alle 5 Teile". Erledigt ohne Namen. „überfällig" steht vorn, auch zugeklappt und auch beim Essen.
-- Tipp auf die Zeile klappt auf: nur die Teile **dieses Tages**, mit Haken wie bisher, darunter „Ganzes Gericht" (führt zur Gerichtseite mit Termin und allen Teilen).
+- Foto und Name führen ins Rezept, der Pfeil rechts klappt auf (Sören, 30.12.2026): nur die Teile **dieses Tages**, mit Haken wie bisher, darunter „Ganzes Gericht" (führt zur Gerichtseite mit Termin und allen Teilen).
 - Vorgabe: Heute ist aufgeklappt, wenn dort nur ein Gericht steht und noch etwas zu tun ist; sonst ist alles zugeklappt. Was man auf- oder zuklappt, bleibt so, bis man den Reiter „Plan" erneut antippt oder die App neu startet.
 - Die Wochenleiste springt zum angetippten Tag. An einem Tag ohne Eintrag erscheint „Nichts geplant".
 - Wischen („Aus dem Plan") und Ziehen des Gerichts nur an der Zeile unter „Essen": Dort steht das Gericht. Unter „Vorbereiten" lassen sich aufgeklappte Teile einzeln ziehen (wie bisher auf der Tageskarte).

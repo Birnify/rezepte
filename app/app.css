@@ -307,18 +307,21 @@ body:has(.meldungskarte) .teil { scroll-margin-top: calc(80px + var(--oben)); }
 .gruppenzeile { padding: 0 16px 4px; }
 .tageskarte .planwarnung:first-child { margin-top: 0; }
 .tagesgruppe .anfangflaeche { margin: 4px 16px 8px; }
-.tagesgruppe .aufklappen { padding-top: 10px; padding-bottom: 10px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.tagesgruppe .aufklappen img { pointer-events: none; }
-.tagesgruppe .aufklappen:focus-visible { outline-offset: -4px; }
-.tagesgruppe .aufklappen .pfeil { transform: rotate(90deg); }
-.tagesgruppe .aufklappen[aria-expanded="true"] .pfeil { transform: rotate(-90deg); }
+.gerichtzeile { padding-top: 0; padding-bottom: 0; padding-right: 0; gap: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.gerichtzeile .zeile-ziel { padding: 10px 0; min-height: 64px; -webkit-touch-callout: none; }
+.gerichtzeile img { pointer-events: none; -webkit-user-drag: none; }
+.gerichtzeile :is(.zeile-ziel, .klappknopf):focus-visible { outline-offset: -4px; }
+/* Der Pfeil hat die ganze Zeilenhöhe als Tippfläche; das Zeichen steht am gewohnten Platz. */
+.klappknopf { flex: none; width: 64px; min-height: 64px; align-self: stretch; padding-right: 16px; display: flex; align-items: center; justify-content: flex-end; }
+.klappknopf .pfeil { transform: rotate(90deg); }
+.klappknopf[aria-expanded="true"] .pfeil { transform: rotate(-90deg); }
 .tagesgruppe .ueberfaellig { color: var(--schrift); }
 /* Die Teile stehen eine Ebene unter dem Gericht: Kreis kleiner als dessen Foto, der Text in derselben Flucht */
 .gruppenteile .punkt { width: 36px; height: 36px; margin: 0 6px; }
 /* Nur vorbereitet, nicht gegessen: grauer Grund, kleines Foto, Name nicht halbfett */
 .tagesgruppe.vorab { background: rgba(17,17,17,.04); }
 .tagesgruppe.vorab .zeilenbild { width: 36px; height: 36px; margin: 0 6px; border-radius: 11px; }
-.tagesgruppe.vorab .aufklappen b.mitpunkten { font-weight: 400; }
+.tagesgruppe.vorab .gerichtzeile b.mitpunkten { font-weight: 400; }
 /* Ein Teil mit Haken rechts; 24 px trennen die Trefferfläche vom Rest */
 .planteil { padding: 0 0 0 16px; gap: 0; min-height: 64px; }
 .planteil-mitte { flex: 1; min-width: 0; align-self: stretch; padding-right: 12px; display: flex; flex-direction: column; justify-content: center; }
