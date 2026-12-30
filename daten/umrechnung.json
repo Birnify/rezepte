@@ -104,5 +104,6 @@
   "Zucker": { "gramm": { "ml": 0.85 }, "einheit": "g" },
   "Zucker, braun": { "gramm": { "ml": 0.85 }, "einheit": "g" },
   "Zwiebeln": { "gramm": { "Stück": 80 }, "einheit": "g" },
+  "Zwiebeln, rot": { "gramm": { "Stück": 100 }, "einheit": "g" },
   "Zwiebeln, groß": { "gramm": { "Stück": 120 }, "kauf": "Zwiebeln" }
 }

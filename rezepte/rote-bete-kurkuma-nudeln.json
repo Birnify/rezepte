@@ -1,0 +1,246 @@
+{
+  "id": "rote-bete-kurkuma-nudeln",
+  "titel": "Rote-Bete-Kurkuma-Nudeln",
+  "kurztitel": "Rote-Bete-Nudeln",
+  "untertitel": "mit cremiger Mandelsauce und gerösteten Sonnenblumenkernen",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vegetarisch",
+    "vegan"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 22
+  },
+  "bild": "bilder/rote-bete-kurkuma-nudeln.jpg",
+  "quelle": "Kochbuch, Kapitel „Besser als Lieferservice“, S. 120",
+  "notizen": [
+    "Milde, cremige Sauce, in der die Rote Bete kaum herauszuschmecken ist.",
+    "Die Sauce färbt stark: Kleidung schützen, Flecken gleich auswaschen.",
+    "Glutenfrei wird es mit glutenfreien Nudeln und Tamari; Dinkel enthält Gluten.",
+    "Ersatz: anderer Pflanzendrink, Sonnenblumenkernmus statt Mandelmus, Honig statt Ahornsirup (dann nicht vegan).",
+    "Wer es frischer mag, gibt am Ende etwas Zitronensaft an die Sauce."
+  ],
+  "geraete": [
+    "Küchenreibe",
+    "Einweghandschuhe",
+    "Pastazange"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "rote-bete-nudeln",
+      "name": "Rote-Bete-Nudeln",
+      "kuerzel": "Rb",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 22,
+      "haelt": 5,
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 2.5,
+          "einheit": "l",
+          "name": "Wasser",
+          "vorrat": true,
+          "vorbereitung": "für die Nudeln"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "für das Nudelwasser"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Zwiebeln, rot",
+          "vorbereitung": "fein gewürfelt"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Rote Bete, klein",
+          "vorbereitung": "frisch, geschält und fein gerieben"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Sonnenblumenkerne"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Mandeldrink, ungesüßt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sojasauce, japanisch",
+          "vorbereitung": "oder Tamari"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Gemüsebrühepulver",
+          "vorbereitung": "oder Gemüsebrühepaste"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Kurkumapulver"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Dinkelspaghetti",
+          "vorbereitung": "ohne Ei"
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Mandelmus, weiß"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "EL",
+          "name": "Ahornsirup"
+        },
+        {
+          "menge": 60,
+          "einheit": "ml",
+          "name": "Nudelwasser",
+          "vorrat": true,
+          "vorbereitung": "aus dem Topf, bei Bedarf mehr"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "zum Abschmecken"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**2,5 l** Wasser mit **20 g** Salz zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 12,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Kocht es, bevor die Sauce köchelt: zugedeckt auf Stufe 5 zurückschalten.",
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
+          "id": "s02",
+          "text": "**50 g** rote Zwiebeln schälen und fein würfeln.",
+          "timer": null,
+          "waehrend": "rote-bete-nudeln/s01"
+        },
+        {
+          "id": "s03",
+          "text": "**100 g** Rote Bete schälen und fein reiben.",
+          "timer": null,
+          "waehrend": "rote-bete-nudeln/s01",
+          "hinweis": "Färbt stark: Handschuhe tragen, kein Holzbrett nehmen."
+        },
+        {
+          "id": "s04",
+          "text": "**15 g** Sonnenblumenkerne in einem Topf ohne Fett **3 Minuten** auf **Stufe 5** rösten, herausnehmen.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": "rote-bete-nudeln/s01",
+          "hinweis": "Oft rühren. Den Topf gleich für die Sauce weiterbenutzen.",
+          "fertig": "die Kerne goldbraun sind und duften"
+        },
+        {
+          "id": "s05",
+          "text": "**0,5 EL** Olivenöl im Topf erhitzen, die Zwiebeln darin **3 Minuten** auf **Stufe 5** andünsten.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Zwiebeln glasig sind, ohne Farbe"
+        },
+        {
+          "id": "s06",
+          "text": "Die Rote Bete zugeben und **1 Minute** unter Rühren mitbraten.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true
+        },
+        {
+          "id": "s07",
+          "text": "**100 ml** Mandeldrink, **1 EL** Sojasauce, **0,5 TL** Gemüsebrühepulver und **1 TL** Kurkumapulver einrühren und aufkochen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Dabei rühren, der Mandeldrink setzt leicht an. Kurkuma färbt."
+        },
+        {
+          "id": "s08",
+          "text": "Die Sauce zugedeckt **7 Minuten** auf **Stufe 3** köcheln lassen.",
+          "timer": 7,
+          "frei": true,
+          "waehrend": null,
+          "dabei": "ab und zu umrühren",
+          "fertig": "die Rote Bete weich ist"
+        },
+        {
+          "id": "s09",
+          "text": "**250 g** Dinkelspaghetti nach Packungsangabe al dente kochen, ca. **9 Minuten**.",
+          "timer": 9,
+          "frei": true,
+          "waehrend": "rote-bete-nudeln/s08",
+          "hinweis": "Auf Stufe 9 hinein, dann Stufe 7. Anfangs umrühren. Dinkel wird schnell weich.",
+          "fertig": "sie weich sind, innen aber noch leichten Biss haben"
+        },
+        {
+          "id": "s10",
+          "text": "**40 g** Mandelmus mit **0,5 EL** Ahornsirup und **60 ml** heißem Nudelwasser aus dem Topf glatt rühren.",
+          "timer": null,
+          "waehrend": "rote-bete-nudeln/s09",
+          "hinweis": "Das Wasser nach und nach zugeben, dann gibt es keine Klümpchen."
+        },
+        {
+          "id": "s11",
+          "text": "Mandelmus in die Sauce rühren. Spaghetti mit der Pastazange tropfnass hineinheben und auf **Stufe 2** schwenken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Zu fest: schluckweise mehr Nudelwasser zugeben. Danach beide Felder ausschalten.",
+          "fertig": "die Sauce cremig an den Spaghetti haftet"
+        },
+        {
+          "id": "s12",
+          "text": "Mit Salz und Pfeffer abschmecken, auf Tellern anrichten und mit den Sonnenblumenkernen bestreuen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Erst probieren: Sojasauce und Nudelwasser sind schon salzig."
+        }
+      ]
+    }
+  ]
+}
