@@ -1,0 +1,331 @@
+{
+  "id": "spaghettini-in-zitronenwasser",
+  "titel": "Spaghettini in Zitronenwasser mit Provolone del Monaco (Sterne-Niveau)",
+  "kurztitel": "Zitronen-Spaghettini",
+  "untertitel": "nach Peppe Guida, mit Provolone del Monaco und Zitronenblatt",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar",
+    "vegetarisch"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 38
+  },
+  "bild": "bilder/spaghettini-in-zitronenwasser.jpg",
+  "quelle": "Peppe Guida, Nonna Rosa / Villa Rosa, Vico Equense",
+  "notizen": [
+    "Die Nudeln garen im Zitronenwasser wie ein Risotto. Ihre Stärke bindet Käse und Öl, ganz ohne Butter und Sahne.",
+    "Provolone del Monaco gibt es im italienischen Feinkosthandel oder online. Ersatz: milder Provolone oder Caciocavallo, kein piccante.",
+    "Weichen Ersatzkäse vor dem Reiben 15 Minuten anfrieren.",
+    "Keine Zitronenblätter? Das Pulver weglassen, eine Bio-Zitrone mehr kaufen und am Ende etwas Schale fein darüberreiben.",
+    "Ab 4 Portionen in zwei Pfannen garen."
+  ],
+  "geraete": [
+    "Gewürzmühle",
+    "feines Sieb",
+    "Sparschäler",
+    "feine Reibe",
+    "weite Pfanne (28 cm)",
+    "kleiner Topf",
+    "Pastazange",
+    "Schöpfkelle"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "blattpulver",
+      "name": "Zitronenblattpulver",
+      "kuerzel": "Zb",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 14,
+        "text": "bis 14 Tage vorher",
+        "lagerung": "Zimmertemperatur",
+        "hinweis": "luftdicht, dunkel und trocken aufbewahren"
+      },
+      "arbeit": 10,
+      "geraete": [
+        "Gewürzmühle",
+        "feines Sieb"
+      ],
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Zitronenblätter, unbehandelt",
+          "vorbereitung": "frisch, zum Verzehr geeignet, nicht vom Zierbäumchen"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Bio-Zitrone",
+          "vorbereitung": "nur etwas Schale, erst beim Anrichten frisch gerieben",
+          "statt": "Zitronenblätter, unbehandelt"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "Ofen auf **60 °C** Umluft vorheizen.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": {
+            "name": "ofen",
+            "grad": 60,
+            "art": "Umluft"
+          }
+        },
+        {
+          "id": "s02",
+          "text": "**20 g** Zitronenblätter waschen, sehr gut trocken tupfen, die Mittelrippe entfernen und auf ein Blech legen.",
+          "timer": null,
+          "waehrend": "blattpulver/s01",
+          "hinweis": "Nur Speiseware, Zierpflanzen sind oft gespritzt. Blätter nebeneinander legen."
+        },
+        {
+          "id": "s03",
+          "text": "Die Blätter bei **60 °C** Umluft mindestens **4 Stunden** trocknen.",
+          "timer": 240,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Einen Holzlöffel in die Ofentür klemmen, damit Feuchte entweicht.",
+          "fertig": "die Blätter beim Knicken sofort brechen",
+          "geraet": {
+            "name": "ofen",
+            "grad": 60,
+            "art": "Umluft"
+          }
+        },
+        {
+          "id": "s04",
+          "text": "Die Blätter in der Gewürzmühle fein mahlen und durch ein feines Sieb geben.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Biegsame Blätter erst weiter trocknen. Sind alle brüchig: Ofen ausschalten."
+        }
+      ]
+    },
+    {
+      "id": "zitronenwasser",
+      "name": "Zitronenwasser",
+      "kuerzel": "Zw",
+      "farbe": "#A87900",
+      "bild": null,
+      "vorab": {
+        "tage": 2,
+        "text": "bis 2 Tage vorher",
+        "lagerung": "Kühlschrank",
+        "hinweis": "zugedeckt, ohne die Schalen"
+      },
+      "arbeit": 8,
+      "geraete": [
+        "Sparschäler",
+        "feines Sieb"
+      ],
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Bio-Zitrone",
+          "vorbereitung": "unbehandelt, mit duftender Schale"
+        },
+        {
+          "menge": 500,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true,
+          "vorbereitung": "kalt, still"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**2 Bio-Zitronen** heiß waschen, trocknen und die gelbe Schale mit dem Sparschäler dünn abziehen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nur das Gelbe. Weiße Haut mit dem Messer abschaben, sie macht das Wasser bitter."
+        },
+        {
+          "id": "s02",
+          "text": "Die Schalen mit **500 ml** kaltem Wasser bedecken und zugedeckt **12 Stunden** im Kühlschrank ziehen lassen.",
+          "timer": 720,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Höchstens 24 Stunden, länger wird es bitter."
+        },
+        {
+          "id": "s03",
+          "text": "Das Zitronenwasser durch ein feines Sieb gießen, die Schalen wegwerfen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Die Schalen nicht ausdrücken, sonst wird es bitter."
+        }
+      ]
+    },
+    {
+      "id": "spaghettini",
+      "name": "Garen und Anrichten",
+      "kuerzel": "Ga",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "arbeit": 20,
+      "haelt": 2,
+      "geraete": [
+        "feine Reibe",
+        "weite Pfanne (28 cm)",
+        "kleiner Topf",
+        "Pastazange",
+        "Schöpfkelle"
+      ],
+      "braucht": [
+        "zitronenwasser",
+        "blattpulver"
+      ],
+      "merkmale": [],
+      "zukaufen": null,
+      "zutaten": [
+        {
+          "menge": 65,
+          "einheit": "g",
+          "name": "Provolone del Monaco",
+          "vorbereitung": "möglichst jung (ca. 6 Monate gereift), ohne Rinde"
+        },
+        {
+          "menge": 2.5,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "für das Zitronenwasser"
+        },
+        {
+          "menge": 180,
+          "einheit": "g",
+          "name": "Spaghettini",
+          "vorbereitung": "aus Gragnano, bronzegezogen"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Olivenöl",
+          "vorrat": true,
+          "vorbereitung": "zum Garen"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true,
+          "vorbereitung": "mild-fruchtig, zum Binden"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Olivenöl",
+          "vorrat": true,
+          "vorbereitung": "zum Beträufeln"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        },
+        {
+          "menge": 65,
+          "einheit": "g",
+          "name": "Provolone",
+          "vorbereitung": "mild, nicht piccante",
+          "statt": "Provolone del Monaco"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**65 g** Provolone del Monaco kalt fein reiben und locker ausgebreitet Zimmertemperatur annehmen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nicht zusammendrücken. Kalt schmilzt er später ungleich."
+        },
+        {
+          "id": "s02",
+          "text": "**{350} ml** Zitronenwasser mit **2,5 g** Salz in der weiten Pfanne auf **Stufe 9** aufkochen, den Rest im kleinen Topf auf Stufe 3 erhitzen.",
+          "timer": 4,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Nicht mehr Salz, es kocht ein. Kleinen Topf zudecken.",
+          "fertig": "das Wasser in der Pfanne sprudelt"
+        },
+        {
+          "id": "s03",
+          "text": "Tiefe Teller mit heißem Wasser füllen und so vorwärmen.",
+          "timer": null,
+          "waehrend": "spaghettini/s02",
+          "hinweis": "Etwas heißes Wasser im Wasserkocher lassen, falls später Flüssigkeit fehlt."
+        },
+        {
+          "id": "s04",
+          "text": "**180 g** Spaghettini flach einlegen, mit **1 TL** Olivenöl beträufeln und **2 Minuten** auf **Stufe 7** köcheln lassen.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Erst nur die Pfanne kreisen. Sobald sie biegsam sind: eintauchen und mit der Zange lösen.",
+          "fertig": "alle Nudeln biegsam sind und im Wasser liegen"
+        },
+        {
+          "id": "s05",
+          "text": "Auf **Stufe 7** ca. **5 Minuten** sanft wenden, dabei heißes Zitronenwasser nach und nach zugießen.",
+          "timer": 5,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Nur knapp bedecken, {3} EL fürs Binden aufheben. Reicht es nicht: heißes Wasser.",
+          "fertig": "sie noch festen Biss haben und wenig sämige Sauce in der Pfanne ist"
+        },
+        {
+          "id": "s06",
+          "text": "Die Pfanne vom Kochfeld ziehen und **2 Minuten** abkühlen lassen. Inzwischen die Teller ausleeren und trocknen.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Felder ausschalten, Nudeln einmal wenden. Zu heiß zieht der Käse Fäden.",
+          "fertig": "nichts mehr blubbert und es nur noch schwach dampft"
+        },
+        {
+          "id": "s07",
+          "text": "Erst **1,5 EL** Olivenöl, dann den Provolone del Monaco in drei Portionen kräftig unterschwenken.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Zu fest oder klumpig: löffelweise heißes Zitronenwasser zugeben. Nicht zurück aufs Feld.",
+          "fertig": "die Sauce glänzt und die Nudeln cremig umhüllt"
+        },
+        {
+          "id": "s08",
+          "text": "Mit der Zange in der Kelle zu Nestern drehen, in die Teller setzen, mit **1 TL** Olivenöl, Pfeffer und Zitronenblattpulver vollenden.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Je Teller 1 Messerspitze Pulver oder frische Zitronenschale, Rest Sauce drauf, servieren."
+        }
+      ]
+    }
+  ]
+}
