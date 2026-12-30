@@ -6,7 +6,7 @@ import { z, speichern } from './stand.js';
 import { erledigt, gerichtVon } from './rezepte.js';
 import { teilKey, schrittKey, vorgang, vorgaengeVon, vorgangFuer, neueKennung, kennungsName, leererVorgang, setzeTeile } from './vorgang.js';
 import { istGangKey } from './menue.js';
-import { aktiverVorgang, begonneneTeile, gleicherTermin, hatBegonnen, liegtGeblieben, menueVorgang, nimmHeraus, wartet, wartenderTeil } from './lebenslauf.js';
+import { aktiverVorgang, begonneneTeile, gleicherTermin, halteHaupt, hatBegonnen, liegtGeblieben, menueVorgang, nimmHeraus, wartet, wartenderTeil } from './lebenslauf.js';
 import { raeumeVorgaenger, abgelaufen } from './timer.js';
 import { schrittSatz } from './schrittangaben.js';
 import { geplant, terminFuer, tagVon, termin, menueVon } from './plan.js';
@@ -92,6 +92,7 @@ export function oeffneVorgang(r, bausteine, jetzt = Date.now()) {
   for (const { id } of menue ? vorgaengeVon(menue) : []) if (!hatBegonnen(id)) delete z.kochen[id];
   const id = neueKennung(kennungsName(r, menue), jetzt);
   z.kochen[id] = leererVorgang(r, bausteine, jetzt, menue);
+  if (menue) halteHaupt(menue);
   speichern();
   return id;
 }

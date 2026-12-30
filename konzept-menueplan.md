@@ -1,6 +1,6 @@
 # Menüplan: Gänge selbst legen
 
-Stand 30.12.2026. Auftrag Sören: „Eine Funktion für Menüplan wäre doch dann super". Entwurf auf der Zeichenfläche, Seite „Menüplan"; gebaut am 30.12.2026 („Mach mit einem geeigneten Gremium“), geprüft von UX, Koch und Technik.
+Stand 30.12.2026. Auftrag Sören: „Eine Funktion für Menüplan wäre doch dann super". Entwurf auf der Zeichenfläche, Seite „Menüplan"; gebaut wird nach seiner Abnahme.
 
 ## Heute
 
@@ -32,7 +32,7 @@ Fertige Menüs als Vorlage speichern, Menüvorschläge, Weinbegleitung.
 Diese Punkte gelten vor dem Entwurf.
 
 **Ordnung**
-- Ohne eigene Angabe gilt der Vorschlag aus den Kategorien wie bisher. Zwei Hauptspeisen sind darin weiter zwei Gänge.
+- Ohne eigene Angabe gilt der Vorschlag aus den Kategorien. Ob zwei Hauptspeisen darin ein Gang oder zwei sind, sagt der Abschnitt „Gleichzeitig oder nacheinander“.
 - „Alles zusammen" legt alle Gerichte in einen Gang (Brunch, Tisch zum Teilen). „Vorschlag wiederherstellen" nimmt alle eigenen Angaben zurück; beide Knöpfe erscheinen nur, wenn sie etwas ändern.
 - Verlässt die einzige Hauptspeise eines Gangs ihn, gehen seine Beilagen und Soßen mit. Eine Beilage lässt sich einzeln umlegen.
 - Selbst gestellte Abstände bleiben. Sonst 30 Minuten, 45 vor einem Gang nur aus Desserts.
@@ -49,11 +49,16 @@ Diese Punkte gelten vor dem Entwurf.
 - Laufendes Kochen: Gesperrt ist alles bis einschließlich des letzten Gangs, dessen Anrichten begonnen hat oder der serviert ist („Schon begonnen"). Reine Vorbereitung sperrt nicht.
 - Vorlesen: „Abstand vor dem 2. Gang, 5 Minuten weniger", neuer Wert wird angesagt; nach dem Umlegen Fokus auf der Zeile und Ansage „Eigelb-Raviolo, jetzt im 1. Gang".
 
-**Nach der Prüfung des Gebauten**
-- Wiedergeöffnet nach versehentlichem Schließen steht der Entwurf wieder da, mit „Noch nicht übernommen“ und „Verwerfen“.
-- Liegen die Hinweise nicht im Bild, steht über dem Hauptknopf die Zeile „Das geht nicht ganz auf“; ein Tipp rollt dorthin.
-- Gangübersicht und Gang-Karte im Kochmodus nennen alle Gerichte eines Gangs.
-- Teller vorzuwärmen belegt den Ofen nicht: kein `geraet`, im Text steht der Ersatz („ist der Ofen belegt, mit heißem Wasser“).
-- Umlegen in einer Kochpause stellt deren Wecker auf die neue Zeit.
-
 **Daten:** je Planeintrag optional `menue: { gang, abstand, an }` (`an` = Termin „JJJJ-MM-TT HH:MM"; passt er nicht, gilt der Vorschlag). Format bleibt 2; Sicherung und Übergabe nehmen es mit.
+
+## Gleichzeitig oder nacheinander (Sören, 30.12.2026; gebaut)
+
+Stehen an einem Termin (Tag und Uhrzeit) mindestens zwei Hauptspeisen, fragt das Termin-Blatt unter „Essen um“: „Gleichzeitig“ (zusammen oder zur Wahl) oder „Nacheinander“ (Gänge).
+
+- **Vorauswahl:** Gibt es auch eine Vorspeise oder ein Dessert, nacheinander, sonst gleichzeitig. Wer gewählt hat, dessen Wahl bleibt, auch wenn Gerichte dazukommen oder gehen. Als Wahl zählt auch, wer im Blatt einer Hauptspeise ihre eigene Zahl gibt oder im Blatt „Menü“ die Hauptspeisen anders zueinander legt; „Vorschlag wiederherstellen“ nimmt sie zurück.
+- **Gleichzeitig** heißt ein Gang für alle Hauptspeisen mit ihren Beilagen und Soßen; Vorspeise und Dessert behalten ihre Gänge. Selbst gelegte Gänge gehen vor: Das Blatt zeigt, was gilt, und wer umschaltet, rückt nur die Hauptspeisen (mit den Beilagen und Soßen aus deren Gängen).
+- **Portionen:** Gleichzeitig hat jede Hauptspeise ihre Zahl (vorgegeben ist die bisherige), alles andere richtet sich nach der Summe (4 + 2 = 6). Nacheinander gilt eine Zahl für alle; nach dem Umschalten ist es die größte der Hauptspeisen. Das Blatt merkt sich beide Eingaben getrennt, gesetzt wird nur, was gerade gilt. Nach jeder Änderung am Termin stimmen die Zahlen wieder; was schon gekocht wird, bleibt.
+- **Ziehen und „Auf Tage verteilen“** fragen nicht, es gilt die Vorauswahl oder die Wahl am Zieltermin. Umstellen lässt es sich im Blatt „Menü“ mit „Hauptgerichte gleichzeitig“ oder „Hauptgerichte nacheinander“. Haben zwei Knöpfe dort dieselbe Wirkung, steht nur einer da.
+- **Laufendes Kochen:** Ab „Los geht’s“ ist die Folge als Wahl festgehalten. Ein Kochen aus einer früheren Fassung bleibt nacheinander. Hat das Anrichten einer Hauptspeise begonnen, lässt sich nichts mehr umstellen.
+- **Bestehende Termine** ohne laufendes Kochen folgen der Vorauswahl. Ihre Mengen bleiben, bis jemand den Termin oder eine Portionszahl ändert: Vielleicht ist schon eingekauft.
+- **Daten:** `haupt: { gleich, an }` an jedem Planeintrag des Termins, neben `menue`; `an` wie dort. Format bleibt 2.

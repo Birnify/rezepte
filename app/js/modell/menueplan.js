@@ -1,7 +1,8 @@
 // Blatt „Menü": die Gänge eines Termins selbst legen (konzept-menueplan.md). Gerechnet wird auf einem Entwurf; den Plan ändert erst `uebernimm`.
 //
-//   Entwurf { datum, zeit, ids, gaenge, gesperrt, stand }   `ids`: die Gerichte in der Reihenfolge des Plans, ohne Backen und Fonds; `gesperrt`: so viele
-//           Gänge vorn sind schon begonnen; `stand`: die Gänge beim Öffnen, für `geaendert`. Nur Werte; jede Funktion liefert einen neuen.
+//   Entwurf { datum, zeit, ids, gaenge, gesperrt, stand, wahl }   `ids`: die Gerichte in der Reihenfolge des Plans, ohne Backen und Fonds; `gesperrt`: so viele
+//           Gänge vorn sind schon begonnen; `stand`: die Gänge beim Öffnen, für `geaendert`; `wahl`: Hauptspeisen gleichzeitig
+//           (true) oder nacheinander (false), null: nicht gewählt. Nur Werte; jede Funktion liefert einen neuen.
 //   Gang    { name, ids, abstand, selbst, um, zeit, gesperrt }   `abstand`: Minuten nach dem Gang davor (beim ersten ohne Bedeutung), `selbst`: von Hand
 //           gestellt, `um`: Servierzeit in ms, `zeit`: „19:30"
 //   Ziel    { art: 'mit' | 'vor' | 'nach', gang }   „zusammen mit Gang n" oder „eigener Gang vor oder nach Gang n"
@@ -10,16 +11,17 @@
 import { dauer, kurz } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { rezept, erledigt } from './rezepte.js';
-import { planListe, setzeGang } from './plan.js';
-import { gleicherTermin, begonneneTeile } from './lebenslauf.js';
+import { planListe, schreibeGaenge, setzeLegung } from './plan.js';
+import { gleicherTermin, begonneneTeile, halteHaupt } from './lebenslauf.js';
 import { vorgaengeVon, ausKey } from './vorgang.js';
-import { anrichtenVon, gaengeVon, hatGang, istDazu, istGangKey, istHauptspeise, ordnungAus, ordnungFuer, servierzeiten, ueblicherAbstand } from './menue.js';
+import { anrichtenVon, gaengeVon, hatGang, hauptGleich, istDazu, istGangKey, istHauptspeise, legungAus, mitHaupt, ordnungFuer, servierzeiten, ueblicherAbstand } from './menue.js';
 import { istFrei, gelegtIn } from './kochteil.js';
 import { neueTeile, ruhtNur, bestimmeKarteNeu } from './kochfolge.js';
 import { vertraegt, AUS } from './ofen.js';
 import { posten } from './tagesplan.js';
 import { anfangenUm, anfangAngabe, anfangText, esstagPlan } from './tagesrechnung.js';
 import { mitRuecknahme } from './ruecknahme.js';
+import { haltTische, mengenSatz } from './portionen.js';
 import { GRENZEN } from './pruefung.js';
 
 const MINUTE = 60000;
@@ -44,15 +46,19 @@ const roh = ({ ids, abstand, selbst }) => ({ ids, abstand: selbst ? abstand : nu
 const ordnungVon = (gaenge) => Object.fromEntries(gaenge.flatMap(({ ids, abstand }, i) => ids.map((rid) => [rid, { gang: i + 1, abstand }])));
 
 /** Der Entwurf mit diesen Gängen; leere entfallen. */
-function mitGaengen({ datum, zeit, ids, gesperrt, stand }, gaenge) {
+function mitGaengen({ datum, zeit, ids, gesperrt, stand, wahl = null }, gaenge) {
   const ordnung = ordnungVon(gaenge.filter((g) => g.ids.length));
   const fertig = servierzeiten({ datum, zeit, gerichte: ids.map(rezept), ordnung }).map((g, i) => ({
     name: g.name, ids: g.gerichte.map((r) => r.id), abstand: g.abstand, selbst: g.selbst, um: g.um, zeit: uhr(g.um), gesperrt: i < gesperrt
   }));
-  return { datum, zeit, ids, gaenge: fertig, gesperrt, stand: stand ?? bildVon(fertig) };
+  return { datum, zeit, ids, gaenge: fertig, gesperrt, stand: stand ?? bildVon(fertig), wahl };
 }
 /** Woran sich zwei Fassungen unterscheiden: wer in welchem Gang steht und die Abstände dazwischen. */
 const bildVon = (gaenge) => JSON.stringify(gaenge.map((g, i) => [[...g.ids].sort(), i ? g.abstand : 0]));
+/** Kommen die Hauptspeisen in diesem Entwurf gleichzeitig? null bei weniger als zwei. */
+const gleichIn = (e) => hauptGleich(e.gaenge.map((g) => ({ gerichte: g.ids.map(rezept) })));
+/** Von Hand umgelegt: Stehen die Hauptspeisen danach anders zueinander, ist auch das eine Wahl. */
+const mitWahl = (vorher, e) => (gleichIn(e) == null || gleichIn(e) === gleichIn(vorher) ? e : { ...e, wahl: gleichIn(e) });
 const ausGaengen = (gaenge) => gaenge.map((g) => ({ ids: g.gerichte.map((r) => r.id), abstand: g.selbst ? g.abstand : null }));
 
 /**
@@ -79,8 +85,9 @@ export function entwurf({ datum, zeit }) {
   const eintraege = amTermin({ datum, zeit }).filter((e) => hatGang(rezept(e.rezept)));
   if (!datum || eintraege.length < 2) return null;
   const gerichte = eintraege.map((e) => rezept(e.rezept));
-  const gaenge = gaengeVon(gerichte, ordnungAus(eintraege, { datum, zeit }));
-  return mitGaengen({ datum, zeit, ids: gerichte.map((r) => r.id), gesperrt: festeGaenge(gaenge, { datum, zeit }) }, ausGaengen(gaenge));
+  const { ordnung = null, gleich = null } = legungAus(eintraege, { datum, zeit });
+  const gaenge = gaengeVon(gerichte, ordnung, gleich);
+  return mitGaengen({ datum, zeit, ids: gerichte.map((r) => r.id), gesperrt: festeGaenge(gaenge, { datum, zeit }), wahl: gleich }, ausGaengen(gaenge));
 }
 
 /** Ist etwas anders als beim Öffnen? */
@@ -114,7 +121,7 @@ export function lege(e, rid, { art, gang }) {
   if (art === 'mit') gaenge[stelle].ids.push(...gruppe);
   // Zieht der ganze Gang um, behält er seinen Abstand.
   else gaenge.splice(stelle, 0, { ids: gruppe, abstand: gaenge[von].ids.length ? null : gaenge[von].abstand });
-  const neu = mitGaengen(e, gaenge);
+  const neu = mitWahl(e, mitGaengen(e, gaenge));
   return { entwurf: neu, mit, gang: gangMit(neu, rid) + 1 };
 }
 
@@ -155,21 +162,39 @@ const freie = (e) => e.gaenge.slice(e.gesperrt).flatMap((g) => g.ids);
 /** Alle Gerichte in einem Gang; hat das Kochen schon Gänge erreicht, alle übrigen. Ändert es nichts, kommt derselbe Entwurf zurück. */
 export function allesZusammen(e) {
   if (e.gaenge.length - e.gesperrt < 2) return e;
-  return mitGaengen(e, [...feste(e), { ids: freie(e), abstand: roh(e.gaenge[e.gesperrt]).abstand }]);
+  return mitWahl(e, mitGaengen(e, [...feste(e), { ids: freie(e), abstand: roh(e.gaenge[e.gesperrt]).abstand }]));
+}
+
+/** Steht eine Hauptspeise in einem Gang, der schon begonnen ist? Dann bleibt ihre Folge. */
+export const hauptBegonnen = (e) => e.gaenge.some((g) => g.gesperrt && g.ids.some((rid) => istHauptspeise(rezept(rid))));
+/** Die Hauptspeisen gleichzeitig, sind sie es schon, nacheinander; alles andere bleibt, wo es ist. Geht das nicht, kommt derselbe Entwurf zurück. */
+export function hauptAndersherum(e) {
+  const gleich = gleichIn(e);
+  if (gleich == null || hauptBegonnen(e)) return e;
+  const gaenge = mitHaupt(e.gaenge.map((g) => ({ gerichte: g.ids.map(rezept), abstand: roh(g).abstand })), !gleich, e.ids.map(rezept));
+  return { ...mitGaengen(e, gaenge.map((g) => ({ ids: g.gerichte.map((r) => r.id), abstand: g.abstand }))), wahl: !gleich };
 }
 
 /** Zurück zu dem, was die Kategorien sagen; Begonnenes bleibt. Ändert es nichts, kommt derselbe Entwurf zurück. */
 export function vorschlag(e) {
   const frei = freie(e);
-  const neu = mitGaengen(e, [...feste(e), ...ausGaengen(gaengeVon(e.ids.filter((rid) => frei.includes(rid)).map(rezept)))]);
+  const neu = mitGaengen({ ...e, wahl: null }, [...feste(e), ...ausGaengen(gaengeVon(e.ids.filter((rid) => frei.includes(rid)).map(rezept)))]);
   return bildVon(neu.gaenge) === bildVon(e.gaenge) ? e : neu;
 }
 /** Gilt schon der Vorschlag? */
 export const istVorschlag = (e) => vorschlag(e) === e;
 
+/** Die Knöpfe unter den Gängen, die etwas ändern, jede Wirkung einmal: [{ art: 'gleichzeitig' | 'nacheinander' | 'zusammen' | 'vorschlag', entwurf }]. */
+export function umordnungen(e) {
+  const alle = [
+    { art: gleichIn(e) ? 'nacheinander' : 'gleichzeitig', entwurf: hauptAndersherum(e) }, { art: 'zusammen', entwurf: allesZusammen(e) }, { art: 'vorschlag', entwurf: vorschlag(e) }
+  ].filter((x) => x.entwurf !== e);
+  return alle.filter((x, i) => alle.findIndex((y) => bildVon(y.entwurf.gaenge) === bildVon(x.entwurf.gaenge)) === i);
+}
+
 // ---------- Folgen ----------
 
-const menueFelder = (e) => new Map(e.gaenge.flatMap((g, i) => g.ids.map((rid) => [rid, { gang: i + 1, abstand: i && g.selbst ? g.abstand : null, an: ordnungFuer(e.datum, e.zeit) }])));
+const menueFelder = (e) => new Map(e.gaenge.flatMap((g, i) => g.ids.map((rid) => [rid, { menue: { gang: i + 1, abstand: i && g.selbst ? g.abstand : null, an: ordnungFuer(e.datum, e.zeit) } }])));
 
 /** Was in diesem Plan nicht aufgeht: [{ art: 'spaet' | 'steht', teil, minuten, mehr }], das Schwerste zuerst; `mehr`: Minuten über dem, was in Ordnung wäre. */
 function maengel({ plan, teile }) {
@@ -212,7 +237,7 @@ function satzVon({ art, teil, minuten }, r) {
  */
 export function folgen(e, jetzt = Date.now()) {
   const felder = menueFelder(e);
-  const alle = posten(amTermin(e).map((x) => (felder.has(x.rezept) ? setzeGang({ ...x }, felder.get(x.rezept)) : x)));
+  const alle = posten(amTermin(e).map((x) => (felder.has(x.rezept) ? setzeLegung({ ...x }, felder.get(x.rezept)) : x)));
   const offen = alle.find((p) => e.ids.includes(p.r.id));
   const am = offen && esstagPlan(offen.r, alle);
   if (!am) return { anfang: null, hinweise: [] };
@@ -254,7 +279,7 @@ export function nochmal(e) {
  * bleibt, außer sie beginnt ein Anrichten, das jetzt vielleicht später dran ist; dann bestimmt die Kochfolge die nächste. Erst aufrufen, wenn der
  * Plan die neuen Gänge hat.
  */
-function stelleKochenUm(e, jetzt) {
+export function stelleKochenUm(e, jetzt) {
   const fest = feste(e).flatMap((g) => g.ids);
   const wartet = (key) => {
     const { rid, bid } = ausKey(key);
@@ -268,18 +293,17 @@ function stelleKochenUm(e, jetzt) {
 }
 
 /**
- * Die Gänge in den Plan schreiben: { rueckgaengig } (siehe `mitRuecknahme`). Sagen die Kategorien dasselbe, bleibt keine eigene Angabe zurück. null, und
+ * Die Gänge in den Plan schreiben: { mengen (wessen Portionen sich dadurch ändern, siehe `mengenSatz`), rueckgaengig } (siehe `mitRuecknahme`). Sagen die Kategorien dasselbe, bleibt keine eigene Angabe zurück. null, und
  * nichts ist geändert, wenn der Termin inzwischen andere Gerichte hat oder ein Gang begonnen wurde, den der Entwurf verlegt.
  */
 export function uebernimm(e, jetzt = Date.now()) {
   const heute = entwurf(e);
   if (!passt(heute, e)) return null;
-  const { rueckgaengig } = mitRuecknahme(() => {
-    const ueblich = bildVon(mitGaengen(e, ausGaengen(gaengeVon(heute.ids.map(rezept)))).gaenge) === bildVon(e.gaenge);
-    const felder = menueFelder(e);
-    for (const x of amTermin(e)) if (felder.has(x.rezept)) setzeGang(x, ueblich ? undefined : felder.get(x.rezept));
+  const { ergebnis, rueckgaengig } = mitRuecknahme(() => haltTische(() => {
+    schreibeGaenge(amTermin(e).filter((x) => heute.ids.includes(x.rezept)), e, e.gaenge.map((g) => ({ gerichte: g.ids.map(rezept), abstand: roh(g).abstand })), e.wahl);
+    if (Object.values(z.kochen).some((s) => s.anlass.art === 'menue' && gleicherTermin(s.anlass, e))) halteHaupt(e);
     if (bildVon(heute.gaenge) !== bildVon(e.gaenge)) stelleKochenUm(heute, jetzt);
     speichern();
-  });
-  return { rueckgaengig };
+  }));
+  return { mengen: mengenSatz(ergebnis.geaendert), rueckgaengig };
 }

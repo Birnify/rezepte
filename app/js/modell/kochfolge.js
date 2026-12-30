@@ -34,7 +34,7 @@ import { z, speichern } from './stand.js';
 import { arbeitVon, dabeiVon, faktor, erledigt, gerichtVon, rezept } from './rezepte.js';
 import { topfZeile } from './topf.js';
 import { teilKey, vorgang, vorgangFuer, neueKennung, leererVorgang } from './vorgang.js';
-import { menuePlan, mitGaengen, naechsterGang, imSchlussstueck, istGangKey, fuerSich, ordnungAus } from './menue.js';
+import { menuePlan, mitGaengen, naechsterGang, imSchlussstueck, istGangKey, fuerSich, legungAus } from './menue.js';
 import { kochSchritte, schrittText, gerundeteRestzeit, gegenText, rundeUhr } from './kochen.js';
 import { zutatenImSchritt, bereitzulegen } from './schrittzutaten.js';
 import { hinweisZeile, fertigZeile, vorherZeile, lagerZeile, nachsehZeilen } from './schrittangaben.js';
@@ -453,13 +453,13 @@ function teileAus(id, r, bausteine, schritte, fertig, jetzt, menue = null) {
 
 /**
  * Menü: die Gänge für diese Teile (`menuePlan`). `gerichte`: Rezepte. Den Beginn der Anrichten gibt es erst am Esstag; wer eines
- * früher kocht, wartet nicht darauf. `ordnung`: siehe `ordnungAus` (menue.js). `ohneOfen`: als bräuchte kein Teil den Ofen, für die Frage, ob er der Grund ist.
+ * früher kocht, wartet nicht darauf. `ordnung`, `gleich`: siehe `legungAus` (menue.js). `ohneOfen`: als bräuchte kein Teil den Ofen, für die Frage, ob er der Grund ist.
  */
-export function gaengePlan({ datum, zeit, gerichte, ordnung = null, ohneOfen = false }, teile, jetzt = Date.now()) {
+export function gaengePlan({ datum, zeit, gerichte, ordnung = null, gleich = null, ohneOfen = false }, teile, jetzt = Date.now()) {
   const heutig = !!datum && isoTag(new Date(jetzt)) >= datum;
   const frisch = gerichte.flatMap((r) => neueTeile(r, r.bausteine)).filter((t) => teile.some((x) => x.id === t.id))
     .map((t) => (ohneOfen ? { ...t, schritte: t.schritte.map((s) => ({ ...s, geraet: undefined })) } : t));
-  return menuePlan({ datum: heutig ? datum : null, zeit, gerichte, ordnung, ohneOfen }, frisch, (x, start, oben = true) => vorausberechnung(x, null, {}, start, oben), { ruht: ruhtNur, gart: verkocht });
+  return menuePlan({ datum: heutig ? datum : null, zeit, gerichte, ordnung, gleich, ohneOfen }, frisch, (x, start, oben = true) => vorausberechnung(x, null, {}, start, oben), { ruht: ruhtNur, gart: verkocht });
 }
 /** Diese Teile mit den Regeln ihres Menüs und den Gang-Karten, wie sie beim Kochen ab `jetzt` gelten; schon Serviertes bleibt es. */
 export function mitMenue(menue, teile, jetzt = Date.now()) {
@@ -481,7 +481,7 @@ function menueVon({ anlass, gerichte }, r, bausteine, jetzt) {
   }
   const alle = (gerichte ?? []).map(rezept).filter(Boolean);
   const teile = bausteine.filter((b) => b.schritte.length).map((b) => ({ id: teilKey(r, b) }));
-  return alle.length ? gaengePlan({ ...anlass, gerichte: alle, ordnung: ordnungAus(z.plan, anlass) }, teile, jetzt) : null;
+  return alle.length ? gaengePlan({ ...anlass, gerichte: alle, ...legungAus(z.plan, anlass) }, teile, jetzt) : null;
 }
 
 // Für die Tagesrechnung (tagesrechnung.js): Teile auch ohne Vorgang und aus mehreren Gerichten.

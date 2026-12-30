@@ -18,7 +18,7 @@ const beende = (timer) => { z.timer = z.timer.filter((t) => !timer.includes(t));
 function schliesseAb(r, fertige, jetzt) {
   const ganz = verlaesstPlan(r);
   merkeGekocht(r, fertige, ganz, jetzt); // braucht den Termin
-  if (ganz) ausDemPlan(r.id);
+  if (ganz) ausDemPlan(r.id, { gekocht: true });
   return ganz;
 }
 function verlaesstPlan(r) {

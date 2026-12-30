@@ -122,6 +122,10 @@ export const NOTIZ_HOECHSTENS = 280;
 /** Eine Portionszahl, auf halbe gerundet: Ein Fond ergibt 1,9 l, das sind „2 Portionen". Gerechnet wird mit der genauen. */
 export const portionenZahl = (n) => zahl(Math.max(0.5, Math.round(n * 2) / 2));
 export const portionenText = (n) => `${portionenZahl(n)} ${portionenZahl(n) === '1' ? 'Portion' : 'Portionen'}`;
+/** „4 + 2 Portionen": je Hauptspeise eine Zahl, wenn sie gleichzeitig auf den Tisch kommen. */
+export const summeText = (zahlen) => `${zahlen.map(portionenZahl).join(' + ')} Portionen`;
+/** „Bifteki, Curry und Steak" */
+export const aufzaehlung = (namen) => (namen.length < 2 ? namen.join('') : `${namen.slice(0, -1).join(', ')} und ${namen.at(-1)}`);
 
 export const grossAnfang = (s) => s.charAt(0).toLocaleUpperCase('de') + s.slice(1);
 

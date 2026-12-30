@@ -4,7 +4,7 @@ import { adresse } from '../adressen.js';
 import { esc, fett, kurz, dauer, tagDatum, anzahl, grossAnfang, portionenText, heute } from '../helfer.js';
 import { rezept, baustein, portionen } from '../modell/rezepte.js';
 import { terminFuer, menues } from '../modell/plan.js';
-import { menuePortionen } from '../modell/portionen.js';
+import { menueZahlText } from '../modell/portionen.js';
 import { posten } from '../modell/tagesplan.js';
 import { tagesRechnung, anfangenUm, anfangAngabe, gaengeText } from '../modell/tagesrechnung.js';
 import { kocheTeile, merkeStartort, wartetAufAngabe } from '../modell/kochen.js';
@@ -192,9 +192,9 @@ function kopfDauer(r, bausteine, lauf, zuSpaet) {
 
 /** „Menü heute 19:00 · für 6 Portionen"; sind sich die Gerichte nicht einig, ohne Zahl. */
 function unterTitel(r) {
-  const zahl = r.gerichte ? menuePortionen(r).zahl : portionen(r);
+  const zahl = r.gerichte ? menueZahlText(r) : portionenText(portionen(r));
   const name = r.gerichte && r.datum === heute() ? `Menü heute ${r.zeit}` : kurz(r);
-  return `${esc(name)}${zahl == null ? '' : ` · <span class="ganz">für ${portionenText(zahl)}</span>`}`;
+  return `${esc(name)}${zahl && ` · <span class="ganz">für ${zahl}</span>`}`;
 }
 
 const kopf = (r, eltern, dauerZeile) => `<div class="titelzeile oben bereitkopf">${schliessen(eltern)}

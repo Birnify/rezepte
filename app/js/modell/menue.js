@@ -4,6 +4,8 @@
 //   Menü      { datum, zeit, gerichte }   mehrere Rezepte mit demselben Termin, in der Reihenfolge des Plans
 //   Gang      { name, gerichte, um }      `um`: die Servierzeit, null ohne Termin; `name`: „2. Gang", leer, wenn es nur einen gibt
 //   Ordnung   { Rezept: { gang, abstand } }   selbst gelegte Gänge (`menue` am Plan-Eintrag, siehe `ordnungAus`); ohne sie sagt die Kategorie den Gang
+//   gleich    true: alle Hauptspeisen in einem Gang, false: jede in ihrem; so hat es ein Mensch gewählt (`haupt` am Plan-Eintrag, siehe `wahlAus`).
+//             Fehlt es, gilt die `vorauswahl`. Selbst gelegte Gänge (Ordnung) gehen vor
 //   Anrichten der letzte Teil eines Gerichts; alles andere ist Vorbereitung
 //   Schlussstück  was am Anrichten nach seiner letzten langen Wartezeit kommt: à la minute
 import { alsDatum, wochentag } from '../helfer.js';
@@ -37,6 +39,44 @@ export function ordnungAus(eintraege, { datum, zeit }) {
   return gelegt.length ? Object.fromEntries(gelegt.map((e) => [e.rezept, { gang: e.menue.gang, abstand: e.menue.abstand ?? null }])) : null;
 }
 
+/** Ob die Hauptspeisen dieses Termins gleichzeitig (true) oder nacheinander (false) gewählt sind; null, wenn niemand gewählt hat. */
+export function wahlAus(eintraege, { datum, zeit }) {
+  const an = ordnungFuer(datum, zeit);
+  return eintraege.find((e) => e.datum === datum && e.zeit === zeit && e.haupt?.an === an)?.haupt.gleich ?? null;
+}
+/** Beides zusammen, so weit es da ist: { ordnung?, gleich? }, wie es `alsGericht`, `servierzeiten` und `gaengePlan` nehmen. */
+export function legungAus(eintraege, termin) {
+  const [ordnung, gleich] = [ordnungAus(eintraege, termin), wahlAus(eintraege, termin)];
+  return { ...(ordnung && { ordnung }), ...(gleich != null && { gleich }) };
+}
+/** Ohne eigene Wahl: Stehen nur Hauptspeisen (mit Beilagen und Soßen) da, gleichzeitig; gibt es eine Vorspeise oder ein Dessert, nacheinander. */
+export const vorauswahl = (gerichte) => !gerichte.some((r) => ['Vorspeise', 'Dessert'].includes(r.kategorie));
+/** Was in diesen Gängen wirklich gilt: true, wenn alle Hauptspeisen in einem stehen; null bei weniger als zwei. */
+export function hauptGleich(gaenge) {
+  const mit = gaenge.map((g) => g.gerichte.filter(istHauptspeise).length).filter(Boolean);
+  return mit.reduce((n, x) => n + x, 0) < 2 ? null : mit.length === 1;
+}
+/** Zu welcher Hauptspeise eine Beilage oder Soße gehört: zu der, die in der Reihenfolge `gerichte` vor ihr steht, sonst zur ersten. */
+const hauptZu = (r, haupt, gerichte) => haupt.findLast((x) => gerichte.indexOf(x) < gerichte.indexOf(r)) ?? haupt[0];
+/**
+ * Gänge ([{ gerichte, abstand }]) so umlegen, dass die Hauptspeisen gleichzeitig oder nacheinander kommen; alles andere bleibt, wo es ist. Beilagen
+ * und Soßen gehen mit der Hauptspeise, bei der sie stehen. `gerichte`: alle in der Reihenfolge des Plans.
+ */
+export function mitHaupt(gaenge, gleich, gerichte) {
+  const vorn = gaenge.findIndex((g) => g.gerichte.some(istHauptspeise));
+  if (hauptGleich(gaenge) == null) return gaenge;
+  if (gleich) {
+    const gehen = gaenge.flatMap((g, i) => (i > vorn && g.gerichte.some(istHauptspeise) ? g.gerichte.filter((r) => istHauptspeise(r) || istDazu(r)) : []));
+    return gaenge.map((g, i) => ({ ...g, gerichte: i === vorn ? [...g.gerichte, ...gehen] : g.gerichte.filter((r) => !gehen.includes(r)) })).filter((g) => g.gerichte.length);
+  }
+  return gaenge.flatMap((g) => {
+    const haupt = gerichte.filter((r) => istHauptspeise(r) && g.gerichte.includes(r));
+    if (haupt.length < 2) return [g];
+    const bei = (r) => (istHauptspeise(r) ? r : istDazu(r) ? hauptZu(r, haupt, gerichte) : haupt[0]);
+    return haupt.map((h, i) => ({ ...g, abstand: i ? null : g.abstand, gerichte: g.gerichte.filter((r) => bei(r) === h) }));
+  });
+}
+
 /** An welche Stelle der üblichen Folge ein Gang mit diesen Gerichten gehört. */
 function rangVon(gerichte) {
   if (gerichte.some(istHauptspeise) || gerichte.every(istDazu)) return HAUPT;
@@ -45,9 +85,10 @@ function rangVon(gerichte) {
 
 /**
  * Gänge nach einer selbst gelegten Ordnung. Wer keine Angabe hat (dazugekommen), geht dorthin, wo ihn seine Kategorie vorschlägt; die
- * anderen bleiben. Im Gang steht die Hauptspeise vorn, Beilagen und Soßen hinten.
+ * anderen bleiben. Eine weitere Hauptspeise kommt zu den anderen, wenn sie gleichzeitig sein sollen (`gleich`; ohne Wahl gilt, wie die anderen stehen).
+ * Im Gang steht die Hauptspeise vorn, Beilagen und Soßen hinten.
  */
-function nachOrdnung(gerichte, ordnung) {
+function nachOrdnung(gerichte, ordnung, gleich) {
   const gelegt = gerichte.filter((r) => ordnung[r.id]);
   const gaenge = [...new Set(gelegt.map((r) => ordnung[r.id].gang))].sort((a, b) => a - b).map((n) => {
     const seine = gelegt.filter((r) => ordnung[r.id].gang === n);
@@ -59,10 +100,14 @@ function nachOrdnung(gerichte, ordnung) {
     gaenge.splice(vor < 0 ? gaenge.length : vor, 0, { gerichte: [r], abstand: null });
   };
   const neu = gerichte.filter((r) => !ordnung[r.id]);
-  neu.filter((r) => !istDazu(r)).forEach(eigenerGang);
+  const zusammen = gleich ?? hauptGleich(gaenge) ?? vorauswahl(gerichte);
+  for (const r of neu.filter((x) => !istDazu(x))) {
+    const bei = zusammen && istHauptspeise(r) && gaenge.find((g) => g.gerichte.some(istHauptspeise));
+    if (bei) bei.gerichte.push(r); else eigenerGang(r);
+  }
   const haupt = gerichte.filter(istHauptspeise);
   for (const r of neu.filter(istDazu)) {
-    const zu = haupt.findLast((x) => gerichte.indexOf(x) < gerichte.indexOf(r)) ?? haupt[0];
+    const zu = hauptZu(r, haupt, gerichte);
     const gang = gaenge.find((g) => (zu ? g.gerichte.includes(zu) : g.gerichte.some(istDazu)));
     if (gang) gang.gerichte.push(r); else eigenerGang(r);
   }
@@ -76,19 +121,22 @@ function nachOrdnung(gerichte, ordnung) {
 /**
  * Die Gänge dieser Gerichte: [{ name, art, gerichte, abstand, selbst }]; `abstand`: Minuten nach dem Gang davor, `selbst`: Er ist von Hand gestellt.
  * Ohne `ordnung` sagt sie die Kategorie: Beilagen und Soßen gehören zur Hauptspeise, die vor ihnen steht, sonst zur ersten; ohne Hauptspeise sind sie
- * zusammen ein Gang. Backen und Fonds haben keinen.
+ * zusammen ein Gang. Mehrere Hauptspeisen teilen sich einen Gang oder haben jede ihren (`gleich`, ohne Wahl null). Backen und Fonds haben keinen.
  */
-export function gaengeVon(gerichte, ordnung = null) {
+export function gaengeVon(gerichte, ordnung = null, gleich = null) {
   const seine = gerichte.filter(hatGang);
-  const gaenge = ordnung && seine.some((r) => ordnung[r.id]) ? nachOrdnung(seine, ordnung) : nachKategorie(seine);
+  const gaenge = ordnung && seine.some((r) => ordnung[r.id]) ? nachOrdnung(seine, ordnung, gleich) : nachKategorie(seine, gleich ?? vorauswahl(seine));
   return gaenge.map((g, i) => ({
     ...g, name: gaenge.length > 1 ? `${i + 1}. Gang` : '', abstand: g.abstand ?? ueblicherAbstand(g.gerichte), selbst: g.abstand != null
   }));
 }
 
-function nachKategorie(gerichte) {
+function nachKategorie(gerichte, gleich) {
   const gaenge = [];
-  for (const r of gerichte) if (FOLGE.includes(r.kategorie)) gaenge.push({ art: r.kategorie, gerichte: [r] });
+  for (const r of gerichte.filter((x) => FOLGE.includes(x.kategorie))) {
+    const bei = gleich && istHauptspeise(r) && gaenge.find((g) => g.gerichte.some(istHauptspeise));
+    if (bei) bei.gerichte.push(r); else gaenge.push({ art: r.kategorie, gerichte: [r] });
+  }
   const haupt = gaenge.filter((g) => g.art === 'Hauptspeise');
   const dazu = gerichte.filter(istDazu);
   if (!haupt.length && dazu.length) gaenge.push({ art: 'Hauptspeise', gerichte: dazu });
@@ -112,9 +160,9 @@ export function zeitpunkt(datum, zeit) {
 }
 
 /** Die Gänge mit Servierzeit: Der erste hat die Essenszeit, jeder weitere folgt im Abstand (von sich aus 30, ein Dessert 45 Minuten) nach dem davor. */
-export function servierzeiten({ gerichte, datum, zeit, ordnung = null }) {
+export function servierzeiten({ gerichte, datum, zeit, ordnung = null, gleich = null }) {
   let um = zeitpunkt(datum, zeit);
-  return gaengeVon(gerichte, ordnung).map((g, i) => {
+  return gaengeVon(gerichte, ordnung, gleich).map((g, i) => {
     if (um != null && i) um += g.abstand * MINUTE;
     return { ...g, um };
   });
@@ -161,12 +209,12 @@ export const istMenueName = (name) => /^menue(-\d|$)/.test(name);
 
 /**
  * Was Kochfolge und Seiten statt eines Rezepts bekommen: die Teile aller Gerichte. Welchem Gericht ein Teil gehört, sagt
- * `gerichtVon` (rezepte.js). Mengen, Haken und Sätze gelten immer für das einzelne Gericht. `ordnung` geht nur mit, wenn es eine gibt.
+ * `gerichtVon` (rezepte.js). Mengen, Haken und Sätze gelten immer für das einzelne Gericht. `ordnung` und `gleich` gehen nur mit, wenn es sie gibt.
  */
-export function alsGericht({ datum, zeit, gerichte, ordnung = null }) {
+export function alsGericht({ datum, zeit, gerichte, ordnung = null, gleich = null }) {
   const [{ bild, bildfarbe, portionen }] = gerichte;
   const titel = ['Menü', datum && wochentag(datum), zeit].filter(Boolean).join(' ');
-  return { id: menueName({ datum, zeit }), titel, gerichte, datum, zeit, bild, bildfarbe, portionen, bausteine: gerichte.flatMap((r) => r.bausteine), ...(ordnung && { ordnung }) };
+  return { id: menueName({ datum, zeit }), titel, gerichte, datum, zeit, bild, bildfarbe, portionen, bausteine: gerichte.flatMap((r) => r.bausteine), ...(ordnung && { ordnung }), ...(gleich != null && { gleich }) };
 }
 
 // ---------- Rückwärts planen ----------

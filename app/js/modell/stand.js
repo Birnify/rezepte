@@ -6,6 +6,8 @@
 //           anlass: { art: 'gericht', rezept }; vorgesehen, noch nicht erzeugt: { art: 'menue', datum, zeit }
 //   plan    [{ rezept, datum, zeit, tage, ab?, einkauf?, menue?: { gang, abstand, an } }]   menue: selbst gelegter Gang, abstand (Minuten nach dem Gang
 //           davor) null: der übliche; gilt nur für den Termin `an` („JJJJ-MM-TT HH:MM"). Fehlt es, sagt die Kategorie den Gang (menue.js)
+//           haupt?: { gleich, an }   gewählt, ob mehrere Hauptspeisen gleichzeitig kommen (true) oder nacheinander; steht an jedem Gericht des
+//           Termins `an`, damit die Wahl bleibt, wer auch geht. Fehlt es, gilt die Vorauswahl. Ältere Fassungen lassen es stehen
 //   timer   [{ id: 'rezept/teil/schritt', vorgang, ende, dauer (Minuten), still?, frueh? }]
 //           Gibt es den Vorgang nicht mehr, ist der Timer von einem beendeten Kochen übrig und gehört zu keinem.
 //   ofen    { grad, art, um, gestellt?: { grad, art, teil, um } }   wie heiß der Ofen war, als er zuletzt leer oder umgestellt
@@ -19,7 +21,7 @@
 //           Ältere Fassungen reichen `ofen`, `laeuten`, `sicherung`, `vonMir` und `auslaufend` durch.
 // Format 1 (Schrittnummern, Kochstand je Rezept und Teileliste) wandelt umwandlung.js um, sobald die Rezepte da sind.
 import { oeffneSpeicher } from '../kern/zustand.js';
-import { menueFeld } from './pruefung.js';
+import { menueFeld, hauptFeld } from './pruefung.js';
 
 export const STANDARD_ZEIT = '19:00';
 
@@ -89,8 +91,8 @@ function behalte(stand, feld, passt) {
 /**
  * Ein falsch gebauter Kochstand oder Timer kostet nur sich selbst, nie den Plan. Das kommt vor, wenn ein Fenster mit einer
  * Fassung ohne Format-Sperre noch schreibt. Haken im Bereitstellen, Einkaufslisten, Sterne und Notizen fallen ebenso weg, aber
- * ohne Meldung; ein Plan-Eintrag ohne Tage gilt, als wäre kein Teil verschoben, einer mit falschem `menue`, als hätte niemand
- * den Gang gelegt.
+ * ohne Meldung; ein Plan-Eintrag ohne Tage gilt, als wäre kein Teil verschoben, einer mit falschem `menue` oder `haupt`, als hätte
+ * niemand den Gang gelegt oder gewählt.
  */
 function saeubere(stand) {
   if (!istFormat2(stand)) {
@@ -101,8 +103,10 @@ function saeubere(stand) {
   }
   for (const e of stand.plan.filter(istObjekt)) {
     if (!istObjekt(e.tage)) e.tage = {};
-    const menue = menueFeld(e.menue);
-    if (menue) e.menue = menue; else delete e.menue;
+    for (const [feld, pruefe] of [['menue', menueFeld], ['haupt', hauptFeld]]) {
+      const wert = pruefe(e[feld]);
+      if (wert) e[feld] = wert; else delete e[feld];
+    }
   }
   behalte(stand, 'einkauf', istEinkauf);
   const vorher = stand.timer.length;

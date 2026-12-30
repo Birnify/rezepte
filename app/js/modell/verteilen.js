@@ -2,12 +2,10 @@
 // Der Stand des Blatts ist flüchtig: { ids (Reihenfolge wie im Plan), tage { rezept: datum }, aktiv (Rezept-ID), zeit }.
 import { tagDatum, tagKurz, kurz, portionenText, tageAbHeute, wochentag, alsDatum } from '../helfer.js';
 import { STANDARD_ZEIT } from './stand.js';
-import { rezept, baustein, erledigt, portionen, passendeZahl } from './rezepte.js';
-import { planListe, setzeTermin, setzeTag, tagVon, terminFuer, terminText, zahlFuerTermin } from './plan.js';
+import { rezept, baustein, erledigt } from './rezepte.js';
+import { planListe, setzeTermin, setzeTag, tagVon, terminFuer, terminText, zahlAmTisch } from './plan.js';
 import { wartet } from './lebenslauf.js';
 import { mitRuecknahme } from './ruecknahme.js';
-import { portionenSperre } from './portionen.js';
-import { zaehltMit } from './menue.js';
 import { terminProbe, tagesWahl } from './tagesrechnung.js';
 import { tagArtOhne } from './tagesplan.js';
 
@@ -76,8 +74,8 @@ export function ziehTage(ohne, anzahl = 14) {
 }
 
 /** Die Meldung nach dem Ablegen im Plan: „Risotto: Termin Do 31.12. · 6 Portionen", dahinter die erste Warnung, die der Termin auslöst. */
-export const ziehText = (r, datum, { umgelegt = [], zahl = null } = {}, warnung = null) =>
-  [`${kurz(r)}: ${terminText(datum, umgelegt, zahl)}`, warnung?.text].filter(Boolean).join(' · ');
+export const ziehText = (r, datum, { umgelegt = [], zahl = null, mengen = '' } = {}, warnung = null) =>
+  [`${kurz(r)}: ${terminText(datum, umgelegt, zahl)}`, mengen, warnung?.text].filter(Boolean).join(' · ');
 
 /**
  * Ein Gericht im Plan wurde auf einen Tag gezogen: Es bekommt diesen Termin zu seiner bisherigen Uhrzeit (sonst der üblichen). Liegt es
@@ -133,9 +131,7 @@ function tischgenossen({ ids, tage, zeit }, rid) {
 
 /** Für wie viele das Gericht an seinem Tag gekocht würde: Wer zu einem Termin im Plan dazukommt, übernimmt dessen Zahl (wie `setzeTermin`). */
 function zahlAm({ ids, tage, zeit }, rid) {
-  const r = rezept(rid);
-  const n = zahlFuerTermin(ids.filter((x) => tage[x] === tage[rid]), tage[rid], uhr(zeit));
-  return n != null && zaehltMit(r) && !portionenSperre(r) ? passendeZahl(r, n) : portionen(r);
+  return zahlAmTisch(rid, ids.filter((x) => tage[x] === tage[rid]), tage[rid], uhr(zeit));
 }
 
 /** Die Unterzeile eines Gerichts: „noch kein Tag" oder „Sa 2.1. · 4 Portionen · zusammen mit Risotto und 1 weiteres". */

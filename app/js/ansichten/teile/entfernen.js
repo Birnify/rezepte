@@ -31,5 +31,5 @@ export function entfernen(rid) {
   gelesen = lesung();
   const name = kurz(rezept(rid));
   stapel.push({ ...weg, name });
-  anbieten([`${name} aus dem Plan genommen`, weg.timer && `${weg.timer} Timer beendet`].filter(Boolean).join(' · '));
+  anbieten([`${name} aus dem Plan genommen`, weg.timer && `${weg.timer} Timer beendet`, weg.mengen].filter(Boolean).join(' · '));
 }

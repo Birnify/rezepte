@@ -10,10 +10,10 @@ import { gegenText, rundeUhr, richtwert } from './kochen.js';
 import { neueTeile, teileJetzt, ofenJetzt, kochstelle, schrittMinuten, folgeDauer, vorausberechnung, gartNoch, ruhewort, gaengePlan, mitMenue, MINDESTPUFFER } from './kochfolge.js';
 import { aktiverVorgang, gleicherTermin } from './lebenslauf.js';
 import { vorgang } from './vorgang.js';
-import { servierzeiten, istGangKey, fuerSich, mitGaengen, ordnungAus } from './menue.js';
+import { servierzeiten, istGangKey, fuerSich, mitGaengen, legungAus } from './menue.js';
 import { AUS } from './ofen.js';
 import { offener } from './kochteil.js';
-import { planListe, probeEintrag, menues, terminFuer, tagVon, vorschlagTag, moeglicheTage } from './plan.js';
+import { planListe, probeEintrag, probeWahl, inPlanfolge, menues, terminFuer, tagVon, vorschlagTag, moeglicheTage } from './plan.js';
 import { STANDARD_ZEIT } from './stand.js';
 import { posten, postenAmTag, zuTun, arbeitDer, zuFrueh } from './tagesplan.js';
 
@@ -162,8 +162,8 @@ export function esstagPlan(r, alle, { ohneOfen = false } = {}) {
   if (!liste.length) return null;
   const essen = um(e.datum, minutenVon(e.zeit));
   const teile = teileAusPosten(liste, neueTeile);
-  const ordnung = ordnungAus([...new Set(amTermin.map((p) => p.e))], e);
-  return { liste, teile, essen, plan: gaengePlan({ datum: e.datum, zeit: e.zeit, gerichte: [...new Set(amTermin.map((p) => p.r))], ordnung, ohneOfen }, teile, essen) };
+  const legung = legungAus([...new Set(amTermin.map((p) => p.e))], e);
+  return { liste, teile, essen, plan: gaengePlan({ datum: e.datum, zeit: e.zeit, gerichte: [...new Set(amTermin.map((p) => p.r))], ...legung, ohneOfen }, teile, essen) };
 }
 
 /**
@@ -406,21 +406,24 @@ export function anfangText(beginn, jetzt) {
 /**
  * Wie der Plan mit diesem Termin aussähe, ohne ihn zu setzen: { tage, warnungen }. `tage`: worauf sich die Vorbereitung verteilt (ohne den
  * Esstag), `anfang`: „Anfangen um“ am Esstag (`anfangenUm`), `warnungen`: [{ text, grund }], was dadurch neu oder deutlich später zu spät kommt; ein anderes Gericht wird dabei genannt.
+ * `gleich`: im Blatt gewählt, ob mehrere Hauptspeisen gleichzeitig kommen (null: nicht gewählt).
  */
-export function terminProbe(ids, datum, zeit, jetzt = Date.now()) {
+export function terminProbe(ids, datum, zeit, jetzt = Date.now(), gleich = null) {
   if (!ids.length) return { tage: [], anfang: null, warnungen: [] };
-  const neu = ids.map((rid) => probeEintrag(rid, datum, zeit, ids));
-  const andere = posten(planListe().filter((e) => !ids.includes(e.rezept)));
-  const eigene = posten(neu);
+  const bisher = planListe().filter((e) => !ids.includes(e.rezept));
+  const dann = probeWahl(inPlanfolge([...bisher, ...ids.map((rid) => probeEintrag(rid, datum, zeit, ids))]), { datum, zeit }, gleich);
+  const neu = dann.filter((e) => ids.includes(e.rezept));
+  const [andere, alle] = [posten(bisher), posten(dann)];
+  const eigene = alle.filter((p) => neu.includes(p.e));
   const tage = [...new Set(eigene.filter((p) => zuTun(p) || p.wartet).map((p) => (p.tag < heute() ? heute() : p.tag)))].sort();
   const warnungen = tage.flatMap((tag) => {
     const vorher = tagesRechnung(andere, tag, jetzt)?.warnungen ?? [];
-    const schon = (w) => vorher.some((v) => v.art === w.art && v.e === w.e && (w.verspaetet ?? 0) < (v.verspaetet ?? 0) + DEUTLICH);
-    return (tagesRechnung([...andere, ...eigene], tag, jetzt, (e) => ids.length > 1 || !neu.includes(e))?.warnungen ?? []).filter((w) => !schon(w));
+    const schon = (w) => vorher.some((v) => v.art === w.art && v.e.rezept === w.e.rezept && (w.verspaetet ?? 0) < (v.verspaetet ?? 0) + DEUTLICH);
+    return (tagesRechnung(alle, tag, jetzt, (e) => ids.length > 1 || !neu.includes(e))?.warnungen ?? []).filter((w) => !schon(w));
   }).sort((a, b) => neu.includes(b.e) - neu.includes(a.e));
   return {
     tage: tage.filter((tag) => tag !== datum),
-    anfang: anfangenUm(rezept(ids[0]), [...andere, ...eigene]),
+    anfang: anfangenUm(rezept(ids[0]), alle),
     warnungen: warnungen.map(({ art, e, text, grund, beginn }) => {
       const anfang = art === 'essen' && neu.includes(e) && datum === heute() && beginn < jetzt ? anfangText(beginn, jetzt) : null;
       return { text, grund: [anfang, grund].filter(Boolean).join(' ') || null };

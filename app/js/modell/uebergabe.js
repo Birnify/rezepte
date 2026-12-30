@@ -19,7 +19,7 @@ import { hatBegonnen } from './lebenslauf.js';
 import { geordneterEinkauf, PLAN_LISTE } from './gedeckt.js';
 import { pruefeStand, quittiereAbgelaufene, tauscheAus } from './sicherung.js';
 import { GRENZEN } from './pruefung.js';
-import { ordnungAus, ordnungFuer } from './menue.js';
+import { ordnungAus, ordnungFuer, wahlAus } from './menue.js';
 
 /** Zählt hoch, wenn sich der Aufbau des Pakets so ändert, dass diese Fassung es nicht mehr läse. */
 const FASSUNG = 1;
@@ -117,7 +117,7 @@ const mitSchritt = (feld, zahl) => ({
   hin: (x, u) => [schritt.hin(x[feld], u), x[zahl]],
   her: ([a, b], u) => ohneLeere({ [feld]: schritt.her(a, u), [zahl]: b })
 });
-const PLAN = { rezept: { name: 'r' }, datum: { name: 'd' }, zeit: { name: 'z' }, tage: { name: 't' }, ab: { name: 'a' }, einkauf: { name: 'e' }, menue: { name: 'm' } };
+const PLAN = { rezept: { name: 'r' }, datum: { name: 'd' }, zeit: { name: 'z' }, tage: { name: 't' }, ab: { name: 'a' }, einkauf: { name: 'e' }, menue: { name: 'm' }, haupt: { name: 'h' } };
 const TIMER = { id: { name: 'i' }, vorgang: { name: 'v' }, ende: { name: 'e', ...zeit }, dauer: { name: 'd' }, still: { name: 's' } };
 const VORGANG = {
   anlass: { name: 'a' }, gerichte: { name: 'g' }, teile: { name: 't' }, fertig: { name: 'f', ...schritte }, bekannt: { name: 'b', ...schritte },
@@ -139,15 +139,17 @@ const langNach = (felder, u = {}) => (objekt) => Object.fromEntries(Object.entri
 
 // ---------- Plan-Eintrag ----------
 
-/** Ein Gang, der für einen anderen Termin gelegt war, gilt nicht mehr und bleibt zurück. */
+/** Ein Gang und eine Wahl, die für einen anderen Termin galten, bleiben zurück. */
 function planKurz(e) {
-  const { menue, ...rest } = e;
+  const { menue, haupt, ...rest } = e;
   const gilt = !!ordnungAus([e], e);
-  return kurzNach(PLAN)({ ...rest, tage: leer(e.tage) ? undefined : e.tage, menue: gilt ? [menue.gang, menue.abstand ?? 0] : undefined });
+  const gleich = wahlAus([e], e);
+  return kurzNach(PLAN)({ ...rest, tage: leer(e.tage) ? undefined : e.tage, menue: gilt ? [menue.gang, menue.abstand ?? 0] : undefined, haupt: gleich == null ? undefined : Number(gleich) });
 }
 function planLang(kurz) {
-  const { menue, ...e } = { tage: {}, ...langNach(PLAN)(kurz) };
-  return Array.isArray(menue) ? { ...e, menue: { gang: menue[0], abstand: menue[1] || null, an: ordnungFuer(e.datum, e.zeit) } } : e;
+  const { menue, haupt, ...e } = { tage: {}, ...langNach(PLAN)(kurz) };
+  const an = ordnungFuer(e.datum, e.zeit);
+  return { ...e, ...(Array.isArray(menue) && { menue: { gang: menue[0], abstand: menue[1] || null, an } }), ...([0, 1].includes(haupt) && { haupt: { gleich: !!haupt, an } }) };
 }
 
 // ---------- Kochvorgang und Bereitstellen ----------

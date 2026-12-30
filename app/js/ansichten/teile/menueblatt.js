@@ -7,7 +7,7 @@ import { sicher } from '../../kern/einstieg.js';
 import { lies } from '../../adressen.js';
 import { esc, kurz, tagDatum } from '../../helfer.js';
 import { rezept } from '../../modell/rezepte.js';
-import { entwurf, geaendert, gehtMit, ziele, lege, stelleAbstand, allesZusammen, vorschlag, istVorschlag, folgen, uebernimm, nochmal, ABSTAND_VON, ABSTAND_BIS } from '../../modell/menueplan.js';
+import { entwurf, geaendert, gehtMit, ziele, lege, stelleAbstand, allesZusammen, hauptAndersherum, vorschlag, umordnungen, folgen, uebernimm, nochmal, ABSTAND_VON, ABSTAND_BIS } from '../../modell/menueplan.js';
 import { foto, bogen, blattlage, pfeil, warnFlaechen } from '../../ui/bausteine.js';
 import { aktionsSymbol, kreuz, pfeilLinks, haken, liste, warnung } from '../../ui/icons.js';
 import { vergissRollstand } from '../../ui/rollstand.js';
@@ -75,10 +75,13 @@ export function ansage(vorher, hinweise) {
 /** Die Warnzeile über dem Hauptknopf, solange der Block mit den Hinweisen nicht im Bild ist (`zeigeWarnung`). */
 const warnzeile = `<button type="button" id="menuewarnung" class="menuewarnung" data-aktion="menueHinweise" hidden>${warnung}<b>${AUFGEHEN}</b>${aktionsSymbol('runter', true)}</button>`;
 
-/** „Alles zusammen" und „Vorschlag wiederherstellen", nur wenn sie etwas ändern. */
+const UMORDNEN = {
+  gleichzeitig: ['menueHaupt', 'Hauptgerichte gleichzeitig'], nacheinander: ['menueHaupt', 'Hauptgerichte nacheinander'],
+  zusammen: ['menueZusammen', 'Alles zusammen'], vorschlag: ['menueVorschlag', 'Vorschlag wiederherstellen']
+};
+/** Was alles auf einmal ändert, nur Knöpfe, die etwas ändern. */
 function nebenHtml(e) {
-  return [allesZusammen(e) !== e && ['menueZusammen', 'Alles zusammen'], !istVorschlag(e) && ['menueVorschlag', 'Vorschlag wiederherstellen']].filter(Boolean)
-    .map(([aktion, text]) => `<button type="button" class="umriss" data-aktion="${aktion}">${text}</button>`).join('');
+  return umordnungen(e).map(({ art }) => UMORDNEN[art]).map(([aktion, text]) => `<button type="button" class="umriss" data-aktion="${aktion}">${text}</button>`).join('');
 }
 /** Im wieder geöffneten Blatt: Was dasteht, ist noch nicht übernommen; so kommt man zum Stand des Plans. */
 const wiederdaZeile = `<div class="wiederda"><span>Noch nicht übernommen</span><button type="button" class="umriss" data-aktion="menueVerwerfen">Verwerfen</button></div>`;
@@ -225,7 +228,7 @@ function uebernehmen(e) {
   const ergebnis = uebernimm(e);
   if (ergebnis) {
     schliesseBlatt();
-    mitRueckgaengig('Menü geändert', ergebnis.rueckgaengig);
+    mitRueckgaengig(['Menü geändert', ergebnis.mengen].filter(Boolean).join(' · '), ergebnis.rueckgaengig);
     return;
   }
   // Noch einmal öffnen legt keinen zweiten Verlaufseintrag an. Nur die Planseite zeigt das Blatt.
@@ -292,6 +295,7 @@ export const menueAktionen = {
     return false;
   },
   menueVerwerfen: () => ordne((e) => entwurf(e) ?? e),
+  menueHaupt: () => ordne(hauptAndersherum),
   menueZusammen: () => ordne(allesZusammen),
   menueVorschlag: () => ordne(vorschlag),
   menueFertig: () => {

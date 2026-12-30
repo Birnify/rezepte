@@ -98,10 +98,12 @@ const terminText = (x) => {
 };
 /** Der selbst gelegte Gang am Plan-Eintrag (menueplan.js). Ein falscher kostet nur sich selbst: Dann gilt wieder der Vorschlag. */
 export const menueFeld = objekt({ gang: ganz(1, GRENZEN.plan), abstand: oderNull(ganz(...GRENZEN.abstand)), an: terminText }, ['gang', 'an']);
+/** Ob mehrere Hauptspeisen gleichzeitig kommen, so gewählt (`wahlAus`, menue.js). Ein falsches kostet nur sich selbst: Dann gilt die Vorauswahl. */
+export const hauptFeld = objekt({ gleich: janein, an: terminText }, ['gleich', 'an']);
 
 /** Ein falsches Datum darf nicht still zu „ohne Termin" werden: Dann ist der Eintrag und mit ihm der Plan nicht zu brauchen. */
 const PLANFELDER = {
-  rezept: name, datum: oderNull(tag), zeit: oderNull(uhrzeit), ab: oderNull(tag), einkauf: janein, tage: oderNull(jeName(oderNull(tag))), menue: menueFeld
+  rezept: name, datum: oderNull(tag), zeit: oderNull(uhrzeit), ab: oderNull(tag), einkauf: janein, tage: oderNull(jeName(oderNull(tag))), menue: menueFeld, haupt: hauptFeld
 };
 const planEintrag = (e) => {
   const da = objekt(PLANFELDER, ['rezept'])(e);

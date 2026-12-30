@@ -12,7 +12,7 @@
 import { z, speichern } from './stand.js';
 import { rezept, erledigt } from './rezepte.js';
 import { teilKey, schrittKey, schrittKeys, ausKey, vorgaengeVon, vorgang, gerichteIn, alsMenue, istBegonnen, setzeTeile } from './vorgang.js';
-import { istGangKey } from './menue.js';
+import { gaengeVon, hatGang, hauptGleich, istGangKey, legungAus, ordnungAus, ordnungFuer, wahlAus } from './menue.js';
 import { timerOrt, istLose, istPausenTimer, amEnde, wartetAufErledigt } from './timer.js';
 
 const STUNDE = 3600000;
@@ -81,6 +81,18 @@ function nimmAuf(nach, von) {
 
 export const gleicherTermin = (a, b) => a.datum === b.datum && a.zeit === b.zeit;
 
+/**
+ * Wird an diesem Termin gekocht, bleibt die Folge der Hauptspeisen, wie sie ist: Was bis dahin nur die Vorauswahl war, steht ab jetzt als Wahl im
+ * Plan. So ordnet ein Dessert, das später dazukommt, nichts mehr um. `gleich`: was ohne Wahl gilt (null: die Vorauswahl). Speichert nicht.
+ */
+export function halteHaupt(termin, gleich = null) {
+  const seine = z.plan.filter((e) => gleicherTermin(e, termin) && rezept(e.rezept) && hatGang(rezept(e.rezept)));
+  const { ordnung = null, gleich: gewaehlt = null } = legungAus(seine, termin);
+  const gilt = hauptGleich(gaengeVon(seine.map((e) => rezept(e.rezept)), ordnung, gewaehlt ?? gleich));
+  if (gilt == null) return;
+  for (const e of seine) e.haupt = { gleich: gewaehlt ?? gilt, an: ordnungFuer(termin.datum, termin.zeit) };
+}
+
 /** Vorgänge aus der Zeit vor den bekannten Schritten bekommen sie jetzt: Ein Menü hat keine Tabelle dafür. */
 function werdeMenue(id, menue) {
   const { r, bausteine } = vorgang(id);
@@ -102,6 +114,7 @@ export function menueVorgang(menue, r = null, jetzt = Date.now()) {
   const [erster, ...weitere] = ids;
   weitere.forEach((id) => nimmAuf(erster, id));
   werdeMenue(erster, menue);
+  halteHaupt(menue);
   return erster;
 }
 
@@ -189,7 +202,7 @@ const laengstBemerkt = (t, jetzt) => !!t.still && jetzt - t.ende >= LIEGEN_GEBLI
  * Fassungen auf „ein Vorgang je Gericht" und „wartender Teil" bringen. Liefert, ob sich etwas geändert hat.
  */
 export function ordneKochstand(jetzt = Date.now()) {
-  const bild = () => JSON.stringify([z.kochen, z.timer, z.auslaufend]);
+  const bild = () => JSON.stringify([z.kochen, z.timer, z.auslaufend, z.plan]);
   const vorher = bild();
   for (const id of Object.keys(z.kochen)) {
     if (!verfallen(id, jetzt)) continue;
@@ -197,6 +210,8 @@ export function ordneKochstand(jetzt = Date.now()) {
     z.timer = z.timer.filter((t) => !eigene.includes(t));
     delete z.kochen[id];
   }
+  // Ein Menü ohne Wahl ist mit einer Fassung begonnen, in der Hauptspeisen immer nacheinander kamen: Dabei bleibt es.
+  for (const { anlass } of Object.values(z.kochen)) if (anlass.art === 'menue' && wahlAus(z.plan, anlass) == null && !ordnungAus(z.plan, anlass)) halteHaupt(anlass, false);
   z.timer = z.timer.filter((t) => !verfaelltLose(t, jetzt) && !laengstBemerkt(t, jetzt));
   for (const rid of new Set(Object.values(z.kochen).flatMap(gerichteIn))) {
     const r = rezept(rid);
