@@ -1,6 +1,6 @@
 // Mehrere Hauptspeisen an einem Termin (konzept-menueplan.md, „Gleichzeitig oder nacheinander"): Vorauswahl, Wahl, Portionen, Termin-Blatt, Menü-Blatt,
 // laufendes Kochen, Rückgängig, Sicherung und Übergabe.
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { mitIds } from './umgebung.mjs';
 import { baueVerlauf } from './verlauf.mjs';
@@ -44,6 +44,8 @@ const kunst = (id, kategorie, titel = id.toUpperCase()) => ({ id, kategorie, tit
 const TAG = heute();
 const MORGEN = tagPlus(TAG, 1);
 const ZEIT = '19:00';
+// Feste Uhr: Nach 19 Uhr schlägt das Termin-Blatt den nächsten Tag vor, und die Tests hingen an der Tageszeit.
+mock.timers.enable({ apis: ['Date'], now: uhr(12) });
 const TERMIN = { datum: TAG, zeit: ZEIT };
 function neu(...rezepte) {
   if (blatt.offenesBlatt()) { blatt.schliesseBlatt(); blatt.verlaufGeaendert(); }
