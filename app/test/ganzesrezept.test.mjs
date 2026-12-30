@@ -111,10 +111,8 @@ test('Geräte: auch die ohne Teil und die der Teile, die gekauft werden', () => 
   assert.deepEqual(g.geraete(topf), ['Schnellkochtopf (8 l)'], 'die Größe wächst mit');
 });
 
-test('der Bildnachweis steht nicht unter den Notizen', () => {
-  assert.deepEqual(g.notizenVon({ notizen: ['Reste halten.', 'Bild: https://beispiel.test/a.jpg (CC BY 4.0)'] }), { notizen: ['Reste halten.'], nachweise: ['Bild: https://beispiel.test/a.jpg (CC BY 4.0)'] });
-  for (const x of daten.rezepte) assert.ok(!g.notizenVon(x).notizen.some((n) => n.includes('http')), x.id);
-  assert.deepEqual(g.notizenVon({}), { notizen: [], nachweise: [] });
+test('kein Rezept trägt einen Bildnachweis oder Link in den Notizen', () => {
+  for (const x of daten.rezepte) assert.ok(!(x.notizen ?? []).some((n) => /https?:|^Bild:/i.test(n)), x.id);
 });
 
 test('Adresse: „ganz" zeigt das ganze Rezept; ein fehlendes Rezept führt zur Übersicht', () => {

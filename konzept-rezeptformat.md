@@ -73,7 +73,7 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 | `zeiten` in Minuten: Pflicht ist nur `arbeit` = Summe der Baustein-Arbeit. `amTag` (Start bis Essen, wenn alles Vorziehbare fertig ist) und `gesamt` (alles an einem Tag mit Mindest-Ruhezeiten) errechnet der Bau aus den Schritten; neue Rezepte lassen sie weg | `{ "arbeit": 60 }` | `gesamt` von Hand geschätzt |
 | `merkmale` ≤ 3; `vorbereitbar` genau dann, wenn ein Baustein `tage ≥ 1` hat | Raviolo: vorbereitbar | „vegetarisch" trotz Kälberlab im Parmesan |
 | `geraete`: nur was man holen muss oder fehlen kann, ≤ 8 | Nudelmaschine, Siphon | Herd, Messer |
-| `notizen` ≤ 5 Zeilen à 140 Zeichen (Bildnachweis ausgenommen), nichts, was die App selbst weiß | Ersatz, Allergiehinweis | „Schritte 1–7 gehen am Vortag." |
+| `notizen` ≤ 5 Zeilen à 140 Zeichen, nichts, was die App selbst weiß | Ersatz, Allergiehinweis | „Schritte 1–7 gehen am Vortag." |
 
 ## 6. Optionale Zusatzfelder
 

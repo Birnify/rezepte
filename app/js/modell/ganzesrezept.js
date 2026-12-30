@@ -71,10 +71,3 @@ export function nebenbei(r, b, s) {
   // Liegt der andere Teil an einem früheren Tag, sagt die Seite nichts: Wie lange dieser Teil hält, weiß nur sein eigener Vorlauf.
   return frueher > 0 ? null : `währenddessen läuft: ${anderer.name}`;
 }
-
-/** Die Notizen des Rezepts ohne den Bildnachweis („Bild: https://… (CC BY 4.0)"), der klein darunter steht: { notizen, nachweise }. */
-export function notizenVon(r) {
-  const istNachweis = (n) => /^Bild:\s*https?:\/\//i.test(n);
-  const alle = r.notizen ?? [];
-  return { notizen: alle.filter((n) => !istNachweis(n)), nachweise: alle.filter(istNachweis) };
-}

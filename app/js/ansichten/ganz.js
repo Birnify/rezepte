@@ -2,7 +2,7 @@
 // Ein zweiter Kochmodus ist es nicht: keine Haken, keine Timer, kein Fortschritt.
 import { esc, fett, kurz, anzahl, grossAnfang, portionenText } from '../helfer.js';
 import { rezept, baustein, faktor, erledigt, portionen } from '../modell/rezepte.js';
-import { ablauf, geraete, nebenbei, notizenVon, schrittZahl } from '../modell/ganzesrezept.js';
+import { ablauf, geraete, nebenbei, schrittZahl } from '../modell/ganzesrezept.js';
 import { topfHinweis } from '../modell/topf.js';
 import { lagerZeile } from '../modell/schrittangaben.js';
 import { zutatAngabe } from '../modell/beugung.js';
@@ -87,10 +87,8 @@ const teile = (r, tage) => (r.bausteine.length > 1
   : `<section class="stapel"><h2>Zutaten und Schritte</h2>${inhalt(r, r.bausteine[0])}</section>`);
 
 function notizen(r) {
-  const { notizen: liste, nachweise } = notizenVon(r);
-  if (!liste.length && !nachweise.length) return '';
-  const karte = liste.length ? `<h2>Notizen</h2><div class="karte">${liste.map((n) => `<p class="zeile notiz">${esc(n)}</p>`).join('')}</div>` : '';
-  return `<section class="stapel">${karte}${nachweise.map((n) => `<p class="lager nachweis">${esc(n)}</p>`).join('')}</section>`;
+  if (!r.notizen?.length) return '';
+  return `<section class="stapel"><h2>Notizen</h2><div class="karte">${r.notizen.map((n) => `<p class="zeile notiz">${esc(n)}</p>`).join('')}</div></section>`;
 }
 
 /** Rollt zum Teil und setzt den Fokus auf seine Überschrift. Kein Verweis: Die Adresse gehört dem Router. */

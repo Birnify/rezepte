@@ -236,7 +236,6 @@ body:has(.meldungskarte) .teil { scroll-margin-top: calc(80px + var(--oben)); }
 .ganzseite .aufklappen { min-height: 52px; }
 .ganzseite .aufklappen:focus-visible { outline-offset: -4px; }
 .lager { padding: 0 4px; font-size: 14px; color: var(--neben); }
-.nachweis { overflow-wrap: anywhere; }
 .ganzseite .ganz { display: inline-block; max-width: 100%; white-space: normal; }
 @media (max-width: 299px) { .ganzseite .schritt strong { white-space: normal; } .ganzseite :is(.zeile-text, h2) { overflow-wrap: anywhere; } }
 

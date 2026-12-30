@@ -431,7 +431,7 @@ Lesen und Ändern als Funktionen im passenden Modell.
   Die Reihenfolge im Dokument ist die Lesereihenfolge (Überschrift, links, rechts), auch wenn `app.css` sie anders platziert: Nach dem Seitenwechsel hat die h1 den Fokus.
 - **Übersicht:** `ui/kartenhoehe.js` hält jede Rezeptkarte bei 100 px (Untertitel eine Zeile, zur Not keine), `ui/kapselreihe.js` lässt die Kapselreihe rechts auslaufen, solange dort noch Kapseln kommen, und rollt eine Kapsel mit Tastaturfokus ins Bild.
 - **Ganzes Rezept** (`ansichten/ganz.js`, `#/rezept/<rezept>/ganz`; Konzept `konzept-ganzes-rezept.md`): nur zum Lesen, keine Haken und Timer. Ablauf, längstes
-  Ruhen, „währenddessen", Geräte und Bildnachweis kommen aus `modell/ganzesrezept.js`. Der Sprung zum Teil ist eine Aktion, kein Anker. `ui/haftend.js` merkt,
+  Ruhen, „währenddessen" und Geräte kommen aus `modell/ganzesrezept.js`. Der Sprung zum Teil ist eine Aktion, kein Anker. `ui/haftend.js` merkt,
   welcher Teilkopf haftet. Das Schrittfeld `dabei` ergänzt die Marke „Hände frei" um das, was man zwischendurch tut (`freiMarke`). `teile/schrittzeile.js` ist die eine Schrittzeile für diese Seite und die Teilseite. „ganz" ist als Kennung eines Teils gesperrt.
 - **Teilfarben:** Ob Schwarz oder Weiß darauf steht, entscheidet `schriftAuf` (`helfer.js`) nach dem Kontrast; `werkzeug/format7.mjs` prüft mit derselben Funktion.
 - `modell/schrittzutaten.js`: Zutaten eines Schritts aus dem Satz, Mengen im Satz umrechnen. `modell/rangfolge.js`: was bei vollem Bildschirm weicht (`data-weg`: Ablage, `data-eng`: Kopf, Abstände, Knöpfe). Beide rein und getestet.
