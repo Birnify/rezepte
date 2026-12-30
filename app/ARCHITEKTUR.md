@@ -297,8 +297,13 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - Wo außerhalb der Karte eine Stelle genannt wird („Weiterkochen", „Wieder zu …"), kommt sie aus `stelleText`, nie aus der Zahl der erledigten Schritte.
 - Ändert sich `kennung`, sperrt `teile/tippsperre.js` Knöpfe 1 s lang, damit kein Doppeltipp die nächste Karte trifft (`tippsperre` am Kochmodus,
   `aria-disabled`). Nach „Rest lesen" gilt die Sperre nur für „Weiter" und Knöpfe mit `data-erst-lesen` (`neueSperre` in `modell/gesehen.js`).
-- **„Rückgängig"** (`zuruecknehmen`) nimmt „Timer beenden" und „5 Min. länger" zurück, bis zum nächsten Kartenwechsel. Stand und Timer davor liegen
+- **„Rückgängig"** (`zuruecknehmen`) nimmt „Timer beenden", „5 Min. länger" und „Schon fertig" zurück, bis zum nächsten Kartenwechsel. Stand und Timer davor liegen
   in `ruecknahme` am Vorgang; den Wortlaut im Wechselblock liefert `ruecknahmeText`. Fassungen vor Stufe 5 lesen das Feld, `ruecknahme.test.mjs` prüft es.
+- **Früher fertig** (`schonFertig`): Jede laufende Wartezeit lässt sich vorzeitig als vorbei melden („Ofen ist heiß · weiter", „Wasser kocht · weiter",
+  sonst „Schon fertig · weiter"; Wortlaut in `fertigWort`). Der Warteschritt bleibt getan, und der Teil geht sofort weiter, auch wenn gerade ein anderer
+  dran ist; nur was gesperrt ist (Ofen belegt, zweite Wartezeit, `braucht`), wird nicht vorgezogen (`kannWeiter`). Der Timer bleibt abgelaufen, stumm und
+  mit `frueh` stehen, damit „5 Min. länger" geht; gemeldet wird er nicht mehr. „Timer abbrechen" (`timerBeenden` an einer Wartezeit) ist dagegen der
+  Fehlstart: Der Schritt ist wieder offen. Orte: Karte des Warteschritts, Pause (bei genau einer Wartezeit), Blatt „Läuft gerade" (`fertigEinzeln`).
 - **Fokus** (`teile/kochfokus.js`): Jeder Kartenwechsel führt ihn auf die Karte, die „Schritt n von m" heißt; verschwindet ein Knopf, auf den Nachbarn.
   Eine Ansicht liefert dafür `fokus(vorher)` neben `html`.
 - Laufende Zeiten: `[data-rest=Timer-Id]` und `[data-bis=Zeitpunkt]` schreibt `teile/timer.js` alle 500 ms fort.

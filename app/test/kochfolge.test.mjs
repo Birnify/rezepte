@@ -265,15 +265,15 @@ test('Timer beenden: Warteschritt wieder offen; Rückgängig bringt die ursprün
   k.weiter(0);
   assert.deepEqual(f.zeigeTimer('beenden/a/s01', k.id, um(1)), { vorgang: k.id });
   assert.equal(k.karte(1), 'a1');
-  assert.equal(k.bild(1).neben[0].text, 'Timer beenden · läuft noch 44:00');
-  assert.equal(k.bild(1).neben[0].bis, um(45));
+  assert.deepEqual(k.bild(1).neben.map((x) => x.text), ['Schon fertig · weiter', 'Timer abbrechen · noch 44:00']);
+  assert.equal(k.bild(1).neben[1].bis, um(45));
   assert.deepEqual(k.bild(1).haupt, { art: 'wieder', text: 'Wieder zu Schritt 2', kurz: 'Zu Schritt 2', dunkel: false });
   const vorher = structuredClone(z.kochen[k.id]);
   k.tu('timerBeenden', 1, k.key('a1'));
   assert.equal(z.timer.length, 0);
   assert.equal(arten(k.bild(1)), '', '„Rückgängig" steht im Wechselblock, daneben kein „Diesen jetzt machen"');
   const { titel, grund, rueckgaengig } = k.bild(1).karte.wechsel;
-  assert.deepEqual([titel, grund, rueckgaengig], ['Timer A beendet', 'Er lief noch 44:00.', 'Rückgängig: Timer A beendet']);
+  assert.deepEqual([titel, grund, rueckgaengig], ['Timer A abgebrochen', 'Er lief noch 44:00.', 'Rückgängig: Timer A abgebrochen']);
   assert.equal(k.bild(1).nummer, 1);
   assert.equal(k.bild(1).haupt.text, 'Wieder zu Schritt 2', 'die angesehene Karte behält ihre Nummer');
   k.tu('zuruecknehmen', 3);
@@ -291,13 +291,119 @@ test('Timer beenden: Warteschritt wieder offen; Rückgängig bringt die ursprün
   assert.equal(k.bild(4).haupt.art, 'starten');
 });
 
+test('Schon fertig: Der Teil geht sofort weiter, auch wenn gerade ein anderer dran ist; Rückgängig holt den Timer zurück', () => {
+  const k = kunst('frueher', { a: [warte(45), hand], b: [hand, hand] });
+  k.weiter(0);
+  assert.equal(k.karte(8), 'b1');
+  const vorher = structuredClone(z.kochen[k.id]);
+  k.tu('ansehen', 8, k.key('a1'));
+  assert.equal(k.tu('schonFertig', 8, k.key('a1')), true);
+  const { karte, haupt, neben, leisten, kapseln } = k.bild(8);
+  assert.equal(karte.schritt.text, 'a2');
+  assert.deepEqual([karte.wechsel.titel, karte.wechsel.grund, karte.wechsel.rueckgaengig], ['Wieder A', 'Schon fertig. Der Timer lief noch 37:00.', 'Rückgängig: Timer A läuft weiter']);
+  assert.deepEqual([haupt.art, neben.map((x) => x.art), leisten, kapseln], ['weiter', ['laenger'], [], []]);
+  assert.equal(t.laeutet(um(9)), false, 'es läutet nicht');
+  k.tu('zuruecknehmen', 9);
+  assert.equal(t.findeTimer('frueher/a/s01').ende, um(45));
+  assert.equal(t.findeTimer('frueher/a/s01').frueh, undefined);
+  assert.equal(z.kochen[k.id].jetzt, vorher.jetzt);
+  k.tu('schonFertig', 10, k.key('a1'));
+  assert.equal(k.karte(10), 'a2');
+  k.tu('laenger', 11);
+  assert.deepEqual([k.karte(11), t.findeTimer('frueher/a/s01').ende, t.findeTimer('frueher/a/s01').frueh], ['b1', um(16), undefined], '„5 Min. länger" geht danach auch');
+  k.tu('schonFertig', 12, k.key('a1'));
+  assert.equal(k.weiter(12), 'b1');
+  assert.equal(z.timer.length, 0, 'mit dem nächsten Schritt ist der Timer weg');
+});
+
+test('Schon fertig in der Pause: ein Tipp; mit zwei Wartezeiten steht der Knopf nur auf ihren Karten', () => {
+  const ofen = { text: 'Ofen auf 180 °C vorheizen.', fertig: 'der Ofen die Temperatur erreicht hat', geraet: { name: 'ofen', grad: 180, art: 'O/U' } };
+  const k = kunst('heiss', { a: [warte(15, ofen), hand] });
+  k.weiter(0);
+  assert.equal(k.karte(8), 'pause');
+  assert.deepEqual(k.bild(8).neben, [{ art: 'schonFertig', text: 'Ofen ist heiß · weiter', key: k.key(ofen.text) }]);
+  assert.equal(k.bild(8).haupt.art, 'schonWeiter', 'vorausschauen geht weiter');
+  k.tu('schonFertig', 8, k.key(ofen.text));
+  assert.equal(k.karte(8), 'a2');
+  assert.equal(k.bild(8).karte.wechsel.grund, 'Ofen ist heiß. Der Timer lief noch 7:00.');
+  const zwei = kunst('zweiwarten', { a: [warte(20), hand], b: [warte(10, { fertig: 'das Wasser sprudelnd kocht' }), hand] });
+  zwei.weiter(0);
+  assert.equal(zwei.weiter(0), 'pause');
+  assert.deepEqual(zwei.bild(1).neben, []);
+  zwei.tu('ansehen', 1, zwei.key('b1'));
+  assert.equal(zwei.bild(1).neben[0].text, 'Wasser kocht · weiter');
+});
+
+test('Schon fertig: Was in die Wartezeit gelegt ist, bleibt dran; Gesperrtes wird nicht vorgezogen', () => {
+  const k = kunst('gelegt', { a: [warte(15), { waehrend: 0 }, { waehrend: 0 }, hand], b: [hand] });
+  assert.equal(k.weiter(0), 'a2');
+  k.tu('ansehen', 1, k.key('a1'));
+  k.tu('schonFertig', 1, k.key('a1'));
+  assert.deepEqual([k.karte(1), k.bild(1).leisten], ['a2', []]);
+  assert.equal(k.weiter(2), 'a3');
+  assert.deepEqual(k.bild(2).leisten, [], 'auch danach steht nichts Rotes da');
+  assert.equal(k.weiter(3), 'a4');
+  const g = kunst('gesperrt', { a: [warte(30), hand], b: [hand, hand] }, { a: ['b'] });
+  g.tu('jetztMachen', 0, g.key('a1'));
+  g.weiter(0);
+  assert.equal(g.karte(1), 'b1');
+  g.tu('schonFertig', 1, g.key('a1'));
+  assert.equal(g.karte(1), 'b1', 'a2 braucht b');
+  assert.deepEqual([g.bild(1).karte.wechsel.titel, g.bild(1).karte.wechsel.grund], ['A', 'Schon fertig. Kommt gleich dran. Der Timer lief noch 29:00.']);
+  assert.deepEqual([g.bild(1).ablauf.wartet, t.timerListe(), t.abgelaufeneIds(um(2))], [[], [], []], 'nirgends „abgelaufen"');
+  assert.equal(g.weiter(2), 'b2');
+  assert.equal(g.weiter(3), 'a2');
+});
+
+test('Schon fertig am Ende eines Teils: Es wird nachgesehen; an einem Dabeibleib-Timer und nach dem Ablauf gibt es das nicht', () => {
+  const k = kunst('ende', { a: [warte(30)], b: [hand, dabei(5), hand] });
+  k.weiter(0);
+  k.tu('schonFertig', 4, k.key('a1'));
+  assert.equal(k.bild(4).karte.nachsehen, true);
+  assert.equal(k.weiter(4), 'b1');
+  assert.equal(z.timer.length, 0);
+  k.weiter(4);
+  k.tu('starteSchrittTimer', 4, k.key('b2'));
+  assert.equal(k.tu('schonFertig', 5, k.key('b2')), false);
+  assert.equal(k.bild(5).neben[0].text, 'Timer beenden · läuft noch 4:00');
+  const um_ = kunst('um', { a: [warte(3), hand] });
+  um_.weiter(0);
+  assert.equal(um_.tu('schonFertig', 3, um_.key('a1')), false);
+});
+
+test('Schon fertig geht in jedem Rezept an jeder Wartezeit und führt zu ihrem Teil oder lässt die Karte stehen', () => {
+  let gezaehlt = 0;
+  for (const r of alleRezepte) {
+    daten.rezepte = [r];
+    z.kochen = {}; z.timer = []; delete z.ofen;
+    let jetzt = START;
+    for (let n = 0; n < 500; n++) {
+      const b = f.kochBild(r, r.bausteine, jetzt);
+      if (b.haupt.art === 'fertig') break;
+      const laeuft = z.timer.find((x) => !t.abgelaufen(x, jetzt) && x.id !== b.karte?.key);
+      if (laeuft && f.kochBild(r, r.bausteine, jetzt).folge.some((e) => e.key === laeuft.id && e.schritt.frei)) {
+        const rest = b.rest.minuten;
+        assert.equal(f.schonFertig(r, r.bausteine, laeuft.id, jetzt), true, laeuft.id);
+        const nach = f.kochBild(r, r.bausteine, jetzt);
+        const teil = laeuft.id.slice(0, laeuft.id.lastIndexOf('/'));
+        assert.ok(nach.karte?.schritt.teil === teil || nach.karte?.key === b.karte?.key || !b.karte, laeuft.id);
+        assert.ok(nach.rest.minuten <= rest + 10, `${laeuft.id}: ${rest} → ${nach.rest.minuten}`);
+        gezaehlt++;
+      } else if (!f.weiter(r, r.bausteine, jetzt)) jetzt = b.pause.weiterUm;
+      else jetzt += MIN;
+    }
+    assert.equal(f.kochBild(r, r.bausteine, jetzt).haupt.art, 'fertig', r.id);
+  }
+  assert.ok(gezaehlt > 200, String(gezaehlt));
+});
+
 test('Timer beenden aus der Pause: Der Warteschritt ist die aktuelle Karte', () => {
   const k = kunst('ausPause', { a: [warte(10), hand] });
   k.weiter(0);
   k.tu('ansehen', 1, k.key('a1'));
   k.tu('timerBeenden', 1, k.key('a1'));
   assert.equal(k.bild(1).haupt.art, 'starten');
-  assert.equal(k.bild(1).karte.wechsel.rueckgaengig, 'Rückgängig: Timer A beendet');
+  assert.equal(k.bild(1).karte.wechsel.rueckgaengig, 'Rückgängig: Timer A abgebrochen');
   k.tu('zuruecknehmen', 2);
   assert.equal(k.bild(2).haupt.text, 'Wieder zur Pause');
 });
@@ -687,13 +793,14 @@ test('Beliebige Handlungen in beliebiger Folge: Der Stand bleibt schlüssig, und
     for (let n = 0; n < 60; n++) {
       const key = nummern[zufall(nummern.length)];
       const timer = z.timer[zufall(z.timer.length || 1)];
-      const was = zufall(12);
+      const was = zufall(13);
       if (was < 5) f.weiter(r, bausteine, jetzt);
       else if (was === 5) f.zurueckBlaettern(r, bausteine, jetzt);
       else if (was === 6) f.ansehen(r, bausteine, key, jetzt);
       else if (was === 7) f.jetztMachen(r, bausteine, key, jetzt);
       else if (was === 8) f.laenger(r, bausteine, jetzt);
       else if (was === 9 && timer) f.timerBeenden(r, bausteine, timer.id, jetzt);
+      else if (was === 12 && timer) f.schonFertig(r, bausteine, timer.id, jetzt);
       else if (was === 10) f.zuruecknehmen(r, bausteine, jetzt) || f.schonWeiter(r, bausteine, jetzt) || f.zurAktuellen(r, bausteine, jetzt);
       else if (timer) f.zeigeTimer(timer.id, vorgangFuer(r, bausteine), jetzt);
       jetzt += zufall(12) * MIN;

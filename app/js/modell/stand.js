@@ -4,7 +4,7 @@
 // Format 2 (konzept-verbesserung.md 2.5). Jede Stelle heißt „rezept/teil/schritt"; Schritte tragen feste IDs.
 //   kochen  { Vorgang: { anlass, teile, fertig, jetzt, …, von, begonnen, um } }   Felder: kochfolge.js
 //           anlass: { art: 'gericht', rezept }; vorgesehen, noch nicht erzeugt: { art: 'menue', datum, zeit }
-//   timer   [{ id: 'rezept/teil/schritt', vorgang, ende, dauer (Minuten), still? }]
+//   timer   [{ id: 'rezept/teil/schritt', vorgang, ende, dauer (Minuten), still?, frueh? }]
 //           Gibt es den Vorgang nicht mehr, ist der Timer von einem beendeten Kochen übrig und gehört zu keinem.
 //   ofen    { grad, art, um, gestellt?: { grad, art, teil, um } }   wie heiß der Ofen war, als er zuletzt leer oder umgestellt
 //           wurde, und wer ihn zuletzt wie gestellt hat (ofen.js); alles darf fehlen

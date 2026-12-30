@@ -8,7 +8,8 @@ import { vorgang, vorgangFuer } from './vorgang.js';
 import { timerVon, hatBegonnen, nimmHeraus, wartenderTeil, raeumePortionen } from './lebenslauf.js';
 import { merkeGekocht } from './vonmir.js';
 import { mitRuecknahme } from './ruecknahme.js';
-import { abschlussStand, timerBeenden, mitOfen, LAENGER } from './kochfolge.js';
+import { abschlussStand, timerBeenden, schonFertig, mitOfen, LAENGER } from './kochfolge.js';
+import { fertigWort } from './kochfuss.js';
 import { timerOrt, timerTeil, findeTimer, abgelaufen, stelleStill, verlaengereTimer, beendeTimer } from './timer.js';
 
 const beende = (timer) => { z.timer = z.timer.filter((t) => !timer.includes(t)); };
@@ -113,6 +114,20 @@ export function beendeEinzeln(id, jetzt = Date.now()) {
     speichern();
   });
   return { text: `Timer ${timerTeil(timer).name} beendet`, rueckgaengig };
+}
+
+/** „Ofen ist heiß", „Schon fertig" im Blatt „Läuft gerade": wie auf der Karte des Warteschritts. null, wenn er nicht (mehr) läuft. */
+export function fertigEinzeln(id, jetzt = Date.now()) {
+  const timer = findeTimer(id);
+  const v = timer && vorgang(timer.vorgang);
+  if (!v?.bausteine.includes(timerOrt(timer).b)) return null;
+  const { ergebnis, rueckgaengig } = mitRuecknahme(() => {
+    if (!schonFertig(v.r, v.bausteine, id, jetzt)) return false;
+    delete z.kochen[v.id].ruecknahme;
+    speichern();
+    return true;
+  });
+  return ergebnis ? { text: `${timerTeil(timer).name}: ${fertigWort(timerOrt(timer).schritt)}`, rueckgaengig } : null;
 }
 
 /**

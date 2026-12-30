@@ -101,7 +101,7 @@ const planEintrag = (e) => {
     && (e.tage == null || (istObjekt(e.tage) && Object.values(e.tage).every((x) => x == null || tag(x))));
   return heil ? da : undefined;
 };
-const timerEintrag = objekt({ id: schritt, vorgang: oderNull(name), ende: zeitpunkt, dauer: oderNull(zahl(0, GRENZEN.minuten)), still: janein }, ['id', 'ende']);
+const timerEintrag = objekt({ id: schritt, vorgang: oderNull(name), ende: zeitpunkt, dauer: oderNull(zahl(0, GRENZEN.minuten)), still: janein, frueh: janein }, ['id', 'ende']);
 
 const karte = (x) => (x === 'pause' ? x : schritt(x));
 const VORGANG = {

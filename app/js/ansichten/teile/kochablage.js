@@ -23,13 +23,13 @@ function abgelaufenKarte(t) {
 }
 
 /**
- * Fester Platz für den Timer des Schritts. Der Warteschritt startet mit dem Hauptknopf und endet mit der Nebenaktion,
- * hier steht nur die Zeit. Ist der Timer abgelaufen, steht er oben und der Platz entfällt.
+ * Fester Platz für den Timer des Schritts. Der Warteschritt startet mit dem Hauptknopf und ist mit der Nebenaktion früher fertig,
+ * hier steht die Zeit und „Abbrechen" für den Fehlstart. Ist der Timer abgelaufen, steht er oben und der Platz entfällt.
  */
 function eigenerPlatz({ aktuell, karte: { timer } }) {
   if (!timer) return '';
   if (timer.zustand === 'laeuft') {
-    const beenden = timer.frei ? '' : '<button type="button" class="beenden" data-aktion="timerEnde">Beenden</button>';
+    const beenden = `<button type="button" class="beenden" data-aktion="timerEnde">${timer.frei ? 'Abbrechen' : 'Beenden'}</button>`;
     return `<div class="eigener"><span class="spalte"><span class="ueberzeit">Dieser Schritt</span>${zeit(timer, 'ablagezeit')}</span>${beenden}</div>`;
   }
   if (timer.startbar) return `<button type="button" class="eigener start" data-aktion="timerStart">${uhr}Timer ${timer.dauer} starten</button>`;

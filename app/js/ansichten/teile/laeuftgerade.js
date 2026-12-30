@@ -9,7 +9,7 @@ import { vorgang, gerichtAus } from '../../modell/vorgang.js';
 import { findeTimer, timerOrt } from '../../modell/timer.js';
 import { zeigeTimer } from '../../modell/kochfolge.js';
 import { laeuftGerade, imKochen } from '../../modell/laeuftgerade.js';
-import { verwirf, beendeEinzeln, erledigeWartenden, verlaengereWartenden } from '../../modell/abschluss.js';
+import { verwirf, beendeEinzeln, fertigEinzeln, erledigeWartenden, verlaengereWartenden } from '../../modell/abschluss.js';
 import { bogen, blattlage, punkt, foto, pfeil } from '../../ui/bausteine.js';
 import { kreuz } from '../../ui/icons.js';
 import { hinweis, mitRueckgaengig } from '../../ui/hinweis.js';
@@ -21,7 +21,7 @@ const NAME = 'Läuft gerade';
 const knopf = ({ aktion, key, text, unter, haupt, klasse = '' }) => `<button type="button" class="umriss ${haupt ? 'haupt ' : ''}${klasse}" data-aktion="${aktion}" data-key="${esc(key)}">`
   + `<span>${text}</span>${unter ? ` <span${klasse ? ' class="verwirft"' : ''}>${esc(unter)}</span>` : ''}</button>`;
 
-const AKTION = { laenger: 'laeuftLaenger', erledigt: 'laeuftErledigt', beenden: 'laeuftBeenden', zumTeil: 'laeuftZumTeil' };
+const AKTION = { laenger: 'laeuftLaenger', erledigt: 'laeuftErledigt', beenden: 'laeuftBeenden', abbrechen: 'laeuftBeenden', schonFertig: 'laeuftFertig', zumTeil: 'laeuftZumTeil' };
 
 function aufgeklappt(t) {
   const text = [...t.zeichen.map((x) => `<span>${fett(x)}</span>`), t.gericht && `<span class="leise">${esc(t.gericht)}</span>`, t.wecker && `<span>${weckerSatz(t.wecker)}</span>`].filter(Boolean);
@@ -145,5 +145,6 @@ registriereAktion('laeuftErledigt', (el) => {
   return handle(r.id, () => erledigeWartenden(r, b));
 });
 registriereAktion('laeuftBeenden', (el) => handle(null, () => beendeEinzeln(el.dataset.key)));
+registriereAktion('laeuftFertig', (el) => handle(null, () => fertigEinzeln(el.dataset.key)));
 /** „Verwerfen" hier und beim Bereitstellen (`data-key`: der Vorgang). */
 registriereAktion('verwerfen', (el) => handle(gerichtAus(el.dataset.key), () => verwirf(el.dataset.key)));

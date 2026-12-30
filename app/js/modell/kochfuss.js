@@ -1,9 +1,10 @@
 // Der Fuß der Kochkarte (konzept-verbesserung.md 1.1): welche Kartenaktion dort steht, was die eine Timerzeile am Telefon
 // zeigt und wie „Rückgängig" heißt. Rein; die Angaben kommen aus kochfolge.js.
 import { anzahl } from '../helfer.js';
+import { istVorheizen } from './ofen.js';
 
 /** Höchstens eine Aktion steht im Fuß; was sie verdrängt, steht als Knopf in der Karte. */
-const RANG = ['laenger', 'jetztMachen', 'timerBeenden', 'timerStarten'];
+const RANG = ['laenger', 'schonFertig', 'jetztMachen', 'timerBeenden', 'timerStarten'];
 export const nachRang = (aktionen) => [...aktionen].sort((a, b) => RANG.indexOf(a.art) - RANG.indexOf(b.art));
 /** `neben` nach Rang → { fuss, karte }: die Kartenaktion oder null und die verdrängten. */
 export const kartenAktion = ([fuss = null, ...karte]) => ({ fuss, karte });
@@ -45,13 +46,21 @@ export function laengerText(zustand, minuten) {
   return wort < 0 ? `${zustand} ${dauer}` : `${zustand.slice(0, wort)} ${dauer} ${zustand.slice(wort + 1)}`;
 }
 
+/** Woran man sieht, dass eine Wartezeit früher um ist; so heißt der Knopf dafür. */
+export const fertigWort = (schritt) => (istVorheizen(schritt) && schritt.ofen !== 'kuehlt' ? 'Ofen ist heiß'
+  : /^das Wasser (sprudelnd )?kocht$/.test(schritt.fertig ?? '') ? 'Wasser kocht' : 'Schon fertig');
+
 /**
  * „Rückgängig" im Wechselblock: { titel, grund, rueckgaengig }. `rueckgaengig` ist der Name des Knopfs und sagt, was er
  * zurücknimmt; `rest`: was beim Beenden noch auf der Uhr stand.
  */
-export function ruecknahmeText({ art, name, zustand, minuten, rest }) {
+export function ruecknahmeText({ art, name, zustand, minuten, rest, wort, frei, spaeter }) {
   if (art === 'laenger') {
     return { titel: 'Timer verlängert', grund: `${name}: ${laengerText(zustand, minuten)}.`, rueckgaengig: `Rückgängig: ${name} ${minuten} Min. länger` };
   }
-  return { titel: `Timer ${name} beendet`, grund: rest ? `Er lief noch ${rest}.` : 'Er war abgelaufen.', rueckgaengig: `Rückgängig: Timer ${name} beendet` };
+  if (art === 'frueh') {
+    return { titel: name, grund: `${wort}.${spaeter ? ' Kommt gleich dran.' : ''}${rest ? ` Der Timer lief noch ${rest}.` : ''}`, rueckgaengig: `Rückgängig: Timer ${name} läuft weiter` };
+  }
+  const getan = `Timer ${name} ${frei && rest ? 'abgebrochen' : 'beendet'}`;
+  return { titel: getan, grund: rest ? `Er lief noch ${rest}.` : 'Er war abgelaufen.', rueckgaengig: `Rückgängig: ${getan}` };
 }

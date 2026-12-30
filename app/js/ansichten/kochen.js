@@ -52,10 +52,11 @@ const HAUPT = { starten: folge.weiter, weiter: folge.weiter, wieder: folge.zurAk
 const NEBEN = {
   timerStarten: folge.starteSchrittTimer,
   laenger: folge.laenger,
+  schonFertig: folge.schonFertig,
   timerBeenden: folge.timerBeenden,
   jetztMachen: folge.jetztMachen
 };
-const MIT_SCHRITT = ['timerBeenden', 'timerStarten', 'jetztMachen'];
+const MIT_SCHRITT = ['schonFertig', 'timerBeenden', 'timerStarten', 'jetztMachen'];
 
 function aktionen({ r, bausteine, eltern, bild }) {
   // Ein offenes Blatt schließt sich bei jeder Handlung; seinen Verlaufseintrag zuerst abräumen.
@@ -75,7 +76,9 @@ function aktionen({ r, bausteine, eltern, bild }) {
       const art = ziel.dataset.key;
       merkeTipp(ziel);
       if (art === 'timerStarten') tonFreigeben();
-      const handle = () => (MIT_SCHRITT.includes(art) ? tue(NEBEN[art], bild.karte.key) : tue(NEBEN[art]));
+      // In der Pause nennt die Aktion ihren Schritt, sonst gilt sie der gezeigten Karte.
+      const schritt = () => bild.neben.find((x) => x.art === art)?.key ?? bild.karte.key;
+      const handle = () => (MIT_SCHRITT.includes(art) ? tue(NEBEN[art], schritt()) : tue(NEBEN[art]));
       return erstLesen(art) ? wennGelesen(handle)() : handle();
     }),
     zuruecknehmen: (ziel) => { merkeTipp(ziel); return tue(folge.zuruecknehmen); },

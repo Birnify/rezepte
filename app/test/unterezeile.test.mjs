@@ -135,7 +135,7 @@ test('Blatt: Knöpfe je Timer; „Erledigt" ist nach dem Ablauf die Hauptaktion'
   const nach = laeuftGerade(um(31)).timer[0];
   assert.deepEqual([knoepfe(nach), nach.knoepfe[1].haupt], [['laenger', 'erledigt'], true]);
   koche(zwei, [zwei.bausteine[1]], 1);
-  assert.deepEqual(knoepfe(laeuftGerade(um(1)).timer[1]), ['beenden', 'zumTeil']);
+  assert.deepEqual(knoepfe(laeuftGerade(um(1)).timer[1]), ['schonFertig', 'abbrechen', 'zumTeil']);
 });
 
 test('„Timer beenden": im Kochen ist der Warteschritt wieder offen; Rückgängig bringt beides zurück', () => {
@@ -148,6 +148,19 @@ test('„Timer beenden": im Kochen ist der Warteschritt wieder offen; Rückgäng
   assert.equal(getan.rueckgaengig(), true);
   assert.deepEqual([z.timer.length, z.kochen[id].fertig], [1, vorher.fertig]);
   assert.equal(a.beendeEinzeln('gibts/nicht/s01'), null);
+});
+
+test('„Schon fertig" im Blatt: Der Teil geht weiter; Rückgängig bringt den Timer zurück; nach dem Ablauf gibt es das nicht', () => {
+  neu();
+  const id = koche(eins, [teig], 1);
+  const [vorher] = structuredClone(z.timer);
+  const getan = a.fertigEinzeln('eins/teig/s01', um(1));
+  assert.equal(getan.text, 'TEIG: Schon fertig');
+  assert.deepEqual([z.timer[0].ende, z.timer[0].still, z.kochen[id].ruecknahme], [um(1), true, undefined]);
+  assert.equal(a.fertigEinzeln('eins/teig/s01', um(2)), null);
+  assert.equal(getan.rueckgaengig(), true);
+  assert.deepEqual(z.timer, [vorher]);
+  assert.equal(a.fertigEinzeln('gibts/nicht/s01'), null);
 });
 
 test('„Timer beenden" ohne Vorgang beendet nur den Timer', () => {

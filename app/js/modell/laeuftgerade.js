@@ -7,6 +7,8 @@ import { timerVon, hatBegonnen, wartenderTeil, zuletzt } from './lebenslauf.js';
 import { vorgangsZustand } from './laufend.js';
 import { nachsehZeilen } from './schrittangaben.js';
 import { kochBild, zustandMitGrad, pausenZustand, LAENGER } from './kochfolge.js';
+import { fertigWort } from './kochfuss.js';
+import { istFrei } from './kochteil.js';
 import { timerListe, timerTeil, timerOrt, abgelaufen, istLangerTimer, istPausenTimer } from './timer.js';
 
 /** Führt der Timer in einen Kochvorgang? Sonst gehört er zu einem wartenden Teil oder zu einem, den es nicht mehr gibt. */
@@ -22,6 +24,7 @@ const KNOEPFE = {
   laenger: { text: 'Noch nicht fertig', unter: `${LAENGER} Min. länger` },
   erledigt: { text: 'Erledigt' },
   beenden: { text: 'Timer beenden' },
+  abbrechen: { text: 'Timer abbrechen' },
   zumTeil: { text: 'Zum Teil' }
 };
 const knoepfe = (...arten) => arten.filter(Boolean).map((art) => ({ art, ...KNOEPFE[art] }));
@@ -41,6 +44,10 @@ function timerEintrag(t, jetzt) {
   };
   // Solange die Pause läuft, beendet sie „Jetzt schon weiter“, nicht dieses Blatt: Sonst stellte sie sich gleich wieder.
   if (istPausenTimer(t) && !um) return { ...eintrag, knoepfe: knoepfe('zumTeil') };
+  // Eine laufende Wartezeit im Kochen: früher fertig oder aus Versehen gestartet.
+  if (!um && imKochen(t) && schritt && istFrei(schritt)) {
+    return { ...eintrag, knoepfe: [{ art: 'schonFertig', text: fertigWort(schritt), haupt: true }, ...knoepfe('abbrechen', 'zumTeil')] };
+  }
   if (!wartet) return { ...eintrag, knoepfe: knoepfe('beenden', b && 'zumTeil') };
   const ende = w.fertig ? 'erledigt' : 'beenden';
   return um ? { ...eintrag, knoepfe: knoepfe('laenger', ende).map((k) => (k.art === 'erledigt' ? { ...k, haupt: true } : k)) }
