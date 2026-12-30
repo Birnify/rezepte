@@ -21,6 +21,8 @@ const START = 1e12;
 const MIN = 60000;
 /** Ab so vielen Minuten steht eine Pause unter „Selbst ansehen". */
 const LEERLAUF = 5;
+/** So viele Minuten darf Garendes nach Ablauf seines Timers auf die nächste Karte warten. */
+const ZU_SPAET = 3;
 
 const kurz = (key) => key.split('/').slice(1).join('/');
 const uhr = (um) => {
@@ -43,12 +45,13 @@ function koche({ tempo = 1, frueh = {}, spaet = {}, stoerung = {}, knapp = false
   const pausen = [];
   const beginn = {};
   const beendet = new Set();
+  const um = {};
   let jetzt = START;
   const vorzeitig = (t) => {
     const s = kurz(t.id);
     return frueh[s] && beginn[s] != null && !beendet.has(s) && t.ende > jetzt ? beginn[s] + frueh[s] * MIN : Infinity;
   };
-  const fertig = () => ({ zeilen: [...zeilen, `${uhr(jetzt)}  FERTIG`], folge, pausen, ende: jetzt });
+  const fertig = () => ({ zeilen: [...zeilen, `${uhr(jetzt)}  FERTIG`], folge, pausen, um, ende: jetzt });
   f.beginneFolge(r, teile, jetzt);
   for (let i = 0; i < 1000; i++) {
     const frueher = z.timer.find((t) => vorzeitig(t) <= jetzt);
@@ -83,6 +86,7 @@ function koche({ tempo = 1, frueh = {}, spaet = {}, stoerung = {}, knapp = false
       continue;
     }
     folge.push(s);
+    um[s] = jetzt;
     const wartet = schritt.frei ? ` [${schritt.timer} Min., Hände frei]` : schritt.timer ? ` [${schritt.timer} Min. dabei]` : '';
     zeilen.push(`${uhr(jetzt)}  ${s}${knapp ? '' : ` ${bild.karte.satz.replaceAll('**', '')}`}${wartet}`);
     if (!schritt.frei) jetzt += MIN * f.schrittMinuten(schritt) * tempo;
@@ -112,6 +116,12 @@ zeige('Alles nach Plan', plan);
 // Kein Urteil, nur Stellen zum Nachdenken: Ob es ein Mangel ist, sieht man am Ablauf.
 const pausen = plan.pausen.filter((p) => p.min >= LEERLAUF).map((p) => `${uhr(p.von)} (${p.min} Min.)`);
 const ansehen = pausen.length ? [`Pausen: ${pausen.join(', ')}. Kommt danach etwas, das schon hier ginge (schneiden, vorheizen, Wasser aufkochen)?`] : [];
+for (const { b, s, id: key, danach } of schritte) {
+  const naechster = danach.find((x) => x.waehrend !== key);
+  if (!s.frei || !naechster || !(s.geraet || /\*\*Stufe/.test(s.text)) || /vorheizen|aufkochen/i.test(s.text)) continue;
+  const spaet = Math.round((plan.um[`${b.id}/${naechster.id}`] - plan.um[key]) / MIN - s.timer);
+  if (spaet >= ZU_SPAET) ansehen.push(`${key}: ist nach ${s.timer} Min. fertig, die nächste Karte (${naechster.id}) kommt erst ${spaet} Min. später. Gart es weiter?`);
+}
 const HITZE = /\*\*Stufe|Pfanne|Topf|Grill|Ofen|Backofen/;
 const AUS = /ausschalten|ausgeschaltet|(Platte|Herd|Ofen|Brenner|Gas)[^.]* aus\b|vom (Herd|Feld|Kochfeld)|abdrehen/i;
 for (const b of teile) {
