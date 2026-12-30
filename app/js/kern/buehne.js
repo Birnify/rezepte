@@ -1,7 +1,7 @@
 // Zeichnet Ansicht und Blatt und verteilt Ereignisse auf Aktionen, Wahlen und Eingaben.
 import { finde, nameVon, erfasse, berichtige, ersetze, zurueck } from './router.js';
 import { sicher, loeseAuf } from './einstieg.js';
-import { offenesBlatt, schliesseBlatt, verwerfeBlatt, verlaufGeaendert, schliesseMitEscape } from './blatt.js';
+import { offenesBlatt, verlasseBlatt, verwerfeBlatt, verlaufGeaendert, schliesseMitEscape } from './blatt.js';
 
 const el = (id) => document.getElementById(id);
 const globaleAktionen = new Map();
@@ -214,7 +214,7 @@ export const takten = () => {
 };
 
 // Gelten in jeder Ansicht: Blatt schließen, und Zurück-Knöpfe (Verweise mit der Elternseite als Rückfall).
-registriereAktion('blattZu', () => { schliesseBlatt(); return true; });
+registriereAktion('blattZu', () => { verlasseBlatt(); return true; });
 registriereAktion('herkunft', (ziel, ereignis) => {
   ereignis.preventDefault();
   zurueck(ziel.getAttribute('href'));

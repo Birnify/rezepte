@@ -363,7 +363,7 @@
           "text": "Die Lachsfilets aus dem Kühlschrank nehmen und die Haut noch einmal gründlich trocken tupfen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Jetzt die Teller bei 60 °C im Ofen vorwärmen."
+          "hinweis": "Jetzt die Teller bei 60 °C im Ofen vorwärmen; ist er belegt, mit heißem Wasser."
         },
         {
           "id": "s07",
@@ -433,7 +433,7 @@
           "timer": null,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Herd und Ofen ausschalten."
+          "hinweis": "Herd ausschalten, den Ofen auch, sobald er leer ist."
         }
       ]
     }

@@ -1,7 +1,7 @@
 // Das Blatt „Läuft gerade" (Maße: entwurf-vorschau V-B14 bis V-B16, V-B40) und jeder Weg zu einem Timer oder Kochvorgang. Es
 // liegt über jeder Seite, auch über Bereitstellen und Kochmodus.
 import { registriereAktion, registriereBlatt, nachDemZeichnen, neuZeichnen } from '../../kern/buehne.js';
-import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../../kern/blatt.js';
+import { offenesBlatt, oeffneBlatt, schliesseBlatt, loeseBlattAb } from '../../kern/blatt.js';
 import { gehe, ersetze } from '../../kern/router.js';
 import { adresse, lies, istKochablauf } from '../../adressen.js';
 import { esc, fett } from '../../helfer.js';
@@ -111,12 +111,12 @@ function handle(rid, tun) {
 
 registriereAktion('laeuftGerade', () => oeffneLaeuft());
 // Die Ablaufzeile, auf der Seite und in jedem Blatt. Bei mehreren steht kein Timer dabei.
-registriereAktion('ablaufZiel', (el) => {
+registriereAktion('ablaufZiel', (el) => loeseBlattAb(() => {
   const t = findeTimer(el.dataset.key);
   if (!t || !timerOrt(t).b) return oeffneLaeuft(t?.id);
   if (imKochen(t)) schliesseBlatt(() => springe(t.id)); else springe(t.id);
   return false;
-});
+}));
 registriereAktion('laeuftAuf', (el) => {
   const blatt = offenesBlatt();
   blatt.auf = blatt.auf === el.dataset.key ? null : el.dataset.key;

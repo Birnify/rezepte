@@ -79,7 +79,7 @@ function danachBlock(danach) {
 
 /** Menü, auf der Gang-Karte und in der Pause vor dem Anrichten: wann welcher Gang serviert wird (entwurf-vorschau V-C47, V-C48). */
 const gaengeBlock = (gaenge) => (gaenge.length ? `<div class="schrittteil"><h2>Gänge</h2><div class="schrittzutaten gaenge">${gaenge
-  .map((g) => `<div class="schrittzutat">${g.zeit ? `<b>${g.zeit}</b>` : ''}<span lang="de">${esc(kurz(g.r))}</span>${g.zustand ? `<small>${g.zustand}</small>` : ''}</div>`).join('')}</div></div>` : '');
+  .map((g) => `<div class="schrittzutat">${g.zeit ? `<b>${g.zeit}</b>` : ''}<span lang="de">${esc(g.gerichte.map(kurz).join(', '))}</span>${g.zustand ? `<small>${g.zustand}</small>` : ''}</div>`).join('')}</div></div>` : '');
 
 function pausenBlock(pause, ofen, gaenge) {
   const { anrichten, bereit, gericht } = pause;

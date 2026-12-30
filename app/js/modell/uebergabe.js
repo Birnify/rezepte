@@ -3,10 +3,11 @@
 //
 // Paket (der Teil hinter „#/uebernahme/"): FASSUNG, dann „p" oder „u" und der gepackte Text. Der Text ist JSON mit kurzen Namen:
 //   f Format des Stands   v Zeitpunkt (ms); alle Zeiten im Stand stehen als Abstand dazu
-//   p { Rezept: Portionen }           g Plan: [{ r, d, z, t, a, e }]      e { Rezept: [erledigte Teile] }
+//   p { Rezept: Portionen }           g Plan: [{ r, d, z, t, a, e, m }]      e { Rezept: [erledigte Teile] }
 //   z { Liste: { Teil: zukaufen } }   a { Liste: [[angehakt], [abgehakt]] }   b { Rezept: { Teil: '0-3,5', '': [andere] } }
 //   h { Liste: { Posten: [habe ich, im Wagen, auf der Liste] } }   was vom Einkauf da ist (gedeckt.js), ohne die Nullen am Ende
 //   k { Vorgang: Felder nach VORGANG }  t Timer: [{ i, v, e, d, s }]   o was wegen der Länge fehlt: 'b' und 'a' (a und h)
+// `m` ist der selbst gelegte Gang als [Gang, Abstand oder 0]; der Termin dazu steht schon in `d` und `z`. Ältere Fassungen lassen ihn fallen.
 // Leeres fehlt. Was hier keinen kurzen Namen hat, steht mit „_" davor unter seinem vollen. Der Empfänger nimmt davon, was seine
 // Prüfung (pruefung.js) kennt; alles andere lässt er fallen.
 //
@@ -18,6 +19,7 @@ import { hatBegonnen } from './lebenslauf.js';
 import { geordneterEinkauf, PLAN_LISTE } from './gedeckt.js';
 import { pruefeStand, quittiereAbgelaufene, tauscheAus } from './sicherung.js';
 import { GRENZEN } from './pruefung.js';
+import { ordnungAus, ordnungFuer } from './menue.js';
 
 /** Zählt hoch, wenn sich der Aufbau des Pakets so ändert, dass diese Fassung es nicht mehr läse. */
 const FASSUNG = 1;
@@ -115,7 +117,7 @@ const mitSchritt = (feld, zahl) => ({
   hin: (x, u) => [schritt.hin(x[feld], u), x[zahl]],
   her: ([a, b], u) => ohneLeere({ [feld]: schritt.her(a, u), [zahl]: b })
 });
-const PLAN = { rezept: { name: 'r' }, datum: { name: 'd' }, zeit: { name: 'z' }, tage: { name: 't' }, ab: { name: 'a' }, einkauf: { name: 'e' } };
+const PLAN = { rezept: { name: 'r' }, datum: { name: 'd' }, zeit: { name: 'z' }, tage: { name: 't' }, ab: { name: 'a' }, einkauf: { name: 'e' }, menue: { name: 'm' } };
 const TIMER = { id: { name: 'i' }, vorgang: { name: 'v' }, ende: { name: 'e', ...zeit }, dauer: { name: 'd' }, still: { name: 's' } };
 const VORGANG = {
   anlass: { name: 'a' }, gerichte: { name: 'g' }, teile: { name: 't' }, fertig: { name: 'f', ...schritte }, bekannt: { name: 'b', ...schritte },
@@ -134,6 +136,19 @@ const langNach = (felder, u = {}) => (objekt) => Object.fromEntries(Object.entri
   const [feld, { her = gleich }] = Object.entries(felder).find(([, { name }]) => name === kurz) ?? ['', {}];
   return feld ? [[feld, x === null ? null : her(x, u)]] : [];
 }));
+
+// ---------- Plan-Eintrag ----------
+
+/** Ein Gang, der für einen anderen Termin gelegt war, gilt nicht mehr und bleibt zurück. */
+function planKurz(e) {
+  const { menue, ...rest } = e;
+  const gilt = !!ordnungAus([e], e);
+  return kurzNach(PLAN)({ ...rest, tage: leer(e.tage) ? undefined : e.tage, menue: gilt ? [menue.gang, menue.abstand ?? 0] : undefined });
+}
+function planLang(kurz) {
+  const { menue, ...e } = { tage: {}, ...langNach(PLAN)(kurz) };
+  return Array.isArray(menue) ? { ...e, menue: { gang: menue[0], abstand: menue[1] || null, an: ordnungFuer(e.datum, e.zeit) } } : e;
+}
 
 // ---------- Kochvorgang und Bereitstellen ----------
 
@@ -201,7 +216,7 @@ export function alsPaketText(ohne = [], vom = Date.now()) {
     v: vom,
     ...ohneLeere({
       p: nur('portionen'),
-      g: z.plan.map((e) => kurzNach(PLAN)({ ...e, tage: leer(e.tage) ? undefined : e.tage })),
+      g: z.plan.map(planKurz),
       e: jeEintrag(nur('erledigt'), (teile) => angehakt(teile)),
       z: jeEintrag(einkauf, ({ zukauf }) => zukauf),
       ...(ohne.includes('auswahl') ? {} : haken.auswahl),
@@ -246,7 +261,7 @@ function alsStand(p) {
   }));
   return {
     portionen: p.p ?? {},
-    plan: (p.g ?? []).map((e) => ({ tage: {}, ...langNach(PLAN)(e) })),
+    plan: (p.g ?? []).map(planLang),
     erledigt: jeEintrag(p.e, (teile) => alsHaken(teile)),
     einkauf,
     bereit: jeEintrag(p.b, (haken) => bereitLang(haken, nimm)),

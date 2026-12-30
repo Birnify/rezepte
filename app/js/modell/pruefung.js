@@ -23,7 +23,8 @@ export const GRENZEN = {
   schritte: 500, // Schritte oder Teile in einer Liste eines Vorgangs
   portionen: 1000,
   menge: 1e6, // Gramm oder Milliliter einer Ware
-  minuten: 100 * 24 * 60
+  minuten: 100 * 24 * 60,
+  abstand: [10, 120] // Minuten zwischen zwei Gängen
 };
 const ZEITEN = [Date.UTC(2000, 0), Date.UTC(2100, 0)];
 
@@ -91,9 +92,16 @@ const objekt = (felder, noetig = []) => (x) => {
 
 // ---------- der Stand ----------
 
+const terminText = (x) => {
+  const [datum, zeit, mehr] = typeof x === 'string' ? x.split(' ') : [];
+  return mehr === undefined && tag(datum) && uhrzeit(zeit) ? x : undefined;
+};
+/** Der selbst gelegte Gang am Plan-Eintrag (menueplan.js). Ein falscher kostet nur sich selbst: Dann gilt wieder der Vorschlag. */
+export const menueFeld = objekt({ gang: ganz(1, GRENZEN.plan), abstand: oderNull(ganz(...GRENZEN.abstand)), an: terminText }, ['gang', 'an']);
+
 /** Ein falsches Datum darf nicht still zu „ohne Termin" werden: Dann ist der Eintrag und mit ihm der Plan nicht zu brauchen. */
 const PLANFELDER = {
-  rezept: name, datum: oderNull(tag), zeit: oderNull(uhrzeit), ab: oderNull(tag), einkauf: janein, tage: oderNull(jeName(oderNull(tag)))
+  rezept: name, datum: oderNull(tag), zeit: oderNull(uhrzeit), ab: oderNull(tag), einkauf: janein, tage: oderNull(jeName(oderNull(tag))), menue: menueFeld
 };
 const planEintrag = (e) => {
   const da = objekt(PLANFELDER, ['rezept'])(e);

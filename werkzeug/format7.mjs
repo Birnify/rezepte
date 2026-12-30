@@ -74,6 +74,9 @@ const HINEIN = /blech|(?<!\p{L})(\p{L}*form|rost|schiene)(?!\p{L})|\d\s*°/iu;
 // Der Ofen ist auch aus noch belegt: „im abgeschalteten Ofen", „bei geöffneter Ofentür auskühlen".
 const OFEN_AUS = /ofentür.*(kühlen|ruhen|stehen)|(kühlen|ruhen|stehen).*ofentür|(abgeschaltete|ausgeschaltete)[nm]? (back)?ofen/iu;
 const VORHEIZEN = /vorheiz|vorwärm|aufheiz|ofen\s[^.]*?auf\s[^.]*?(stellen|schalten|heizen)/iu;
+// Nur Geschirr wird warm: Dafür wird kein Ofen freigehalten, heißes Wasser tut es auch. Kommt Essen mit hinein, gilt das nicht.
+const GESCHIRR = String.raw`((große|tiefe|flache|kleine) )*(teller|schalen?|platten?)`;
+const TELLERWAERMEN = new RegExp(String.raw`^(\d+ )?${GESCHIRR}( und ${GESCHIRR})? im (back)?ofen( bei \d+ °C)?( Ober-/Unterhitze| Umluft)? (vor)?wärmen(\.|;[^.]*\.)$`, 'iu');
 
 /** Gasgrill und Pizzaofen stehen draußen und belegen den Backofen nicht: Grillen und Backen zählt dort nicht als Ofen. */
 const kochtDraussen = (rezept) => [rezept, ...rezept.bausteine].flatMap((x) => x.geraete || []).some((g) => /(gas|holzkohle|kugel)-?grill|pizzaofen/i.test(g));
@@ -86,6 +89,7 @@ function ofenSchritte(baustein, draussen) {
     const satz = glatt(s.text);
     const ohneHeraus = satz.replace(/aus dem (back)?ofen/giu, '');
     const kuehltAus = OFEN_AUS.test(satz);
+    if (TELLERWAERMEN.test(satz)) return { s, satz, ofen: false, teller: true };
     let ofen = kuehltAus || OFEN.test(ohneHeraus) || (!draussen && (GRILL.test(ohneHeraus) || GRILLVERB.test(satz)));
     if (ofen || s.geraet) heiss = true;
     if (PFANNE.test(satz)) pfanne = true;
@@ -107,9 +111,10 @@ const temperaturen = (satz) => [...satz.matchAll(/(\d+)(?:\s*[–-]\s*(\d+))?\s*
 function pruefeOfen(rezept, baustein, alle, melde) {
   let vorheizer = null;
   let ohneGemeldet = false;
-  for (const { s, satz, ofen, vorheizen, kuehltAus } of ofenSchritte(baustein, kochtDraussen(rezept))) {
-    if (!ofen) continue;
+  for (const { s, satz, ofen, vorheizen, kuehltAus, teller } of ofenSchritte(baustein, kochtDraussen(rezept))) {
     const m = (regel, feld, text) => melde(regel, s, feld, text);
+    if (teller && s.geraet) m('geraet-form', 'geraet', 'Tellerwärmen belegt den Ofen nicht: weglassen und im Satz den Ersatz nennen („ist der Ofen belegt, mit heißem Wasser")');
+    if (!ofen) continue;
     const g = s.geraet;
     let gut = false;
     if (g === undefined) m('geraet-fehlt', 'geraet', 'der Satz klingt nach Ofen; { "name": "ofen", "grad": …, "art": … } eintragen, sonst null');

@@ -11,7 +11,7 @@ js/routen.js    Adresse → Ansicht und die Liste der Reiter (`bereiche`)
 js/adressen.js  alle Adressen bauen und lesen; nur hier steht '#/'
 js/helfer.js    Text, Datum, Mengen
 js/kern/        zustand (Speicher), einstieg (Abbrüche fangen), meldung (wie lange eine gilt), router (Verlauf), buehne (zeichnen, Ereignisse), blatt – ohne Fachbegriffe
-js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, zukaufwahl, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, verteilen, einkaufsauftrag, menue, endspurt, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, topf, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, scannen, pruefung, fotos
+js/modell/      stand, rezepte, finden, suche (mit oberbegriffe), posten, einkauf, zukaufwahl, gedeckt, laden, bringliste, einkaufsblick, plan, tagesplan, tagesrechnung, verteilen, einkaufsauftrag, menue, menueplan, endspurt, vorgang, lebenslauf, laufend, laeuftgerade, unterezeile, kochen, schrittzutaten, schrittangaben, klammern, beugung, kochteil, ofen, kochfolge, kochfuss, bereit, abschluss, ganzesrezept, topf, ruecknahme, timer, fassung, umwandlung, sicherung, uebergabe, scannen, pruefung, fotos
 js/ui/          HTML-Bausteine und Verhalten im Browser ohne Fachlogik; unterzone setzt die Leisten zusammen
 js/dienste/     Außenwelt: einkaufsdienste (bring, picnic), teilen, ton, wach, geraet, fassung, dauerspeicher, datei, packen, qr, kamera, fotos
 js/ansichten/   je Seite eine Datei: Vorlagen und Aktionen; teile/ für Geteiltes und die Anbindung an die Leisten
@@ -93,7 +93,9 @@ Laufende Zeiten haben kein `aria-live`; `[data-name=Timer-Id]` bekommt im Takt d
   `<a href="Elternseite" data-aktion="herkunft">`: zurück im Verlauf, am Anfang zur Elternseite.
 - `<a data-ersetzen>` / `ersetze()` tauscht die Seite ohne neuen Eintrag, `verlasse()` für erledigte Seiten.
 - Blätter nur über `kern/blatt.js` und `bogen()`: `oeffneBlatt()` legt einen Eintrag mit gleicher Adresse an,
-  Zurück-Wischen schließt; `data-aktion="blattZu"` gilt überall.
+  Zurück-Wischen schließt; `data-aktion="blattZu"` gilt überall. Ein Blatt mit mehreren Ansichten bringt `zurueck()` mit (erst eine Ansicht zurück), eines mit
+  Ungespeichertem `verlassen({ weiter })`; beide gelten für Kreuz, Abdeckung, Escape und Wischen (`verlasseBlatt`). Führt ein Tipp im Blatt woandershin
+  (Ablaufzeile), geht das über `loeseBlattAb`: Dann läuft nur `verlassen`, mit `weiter: true`.
 - Die Bühne merkt je Eintrag die Rollposition, `ui/rollstand.js` die Wischpositionen innerhalb einer Seite.
 
 ## Gespeicherter Stand
@@ -268,6 +270,13 @@ Lesen und Ändern als Funktionen im passenden Modell.
   übernommen und behält Kennung, Karte und Timer (`menueVorgang`, `lebenslauf.js`); deshalb gilt immer `anlass`, nie die Kennung. `vorgang(id).r` ist
   dann ein zusammengesetztes Gericht (`alsGericht`): Schlüssel, Mengen, Haken und Portionen holt man über `gerichtVon(r, b)` (`rezepte.js`), die Gerichte
   eines Vorgangs über `gerichteIn(s)`, nie über `anlass.rezept`. Wer mit einem Vorgang rechnet, nimmt `vorgang(id)` ganz.
+- **Gänge selbst legen** (`modell/menueplan.js`, Konzept `konzept-menueplan.md`): Ohne eigene Angabe sagt die Kategorie den Gang. Sonst steht am Plan-Eintrag
+  `menue: { gang, abstand, an }`; es gilt nur, solange `an` der Termin des Eintrags ist (`ordnungAus`, `menue.js`), und geht als `ordnung` durch `servierzeiten`,
+  `gaengeVon` und `gaengePlan`. Wer Gänge oder Servierzeiten rechnet, muss sie mitgeben, aus den Einträgen, mit denen er rechnet (Proben!). Dazugekommene ohne
+  Angabe ordnen sich nach Kategorie ein; was beim Verlegen bleibt, sagt `mitgenommen` (`plan.js`) für Plan, Probe und Termin-Blatt gleich. Das Blatt rechnet auf
+  einem Entwurf (`entwurf`, `ziele`, `lege`, `stelleAbstand`, `allesZusammen`, `vorschlag`, `folgen`), erst `uebernimm` schreibt; entspricht er dem Vorschlag, bleibt
+  kein Feld zurück. Gesperrt ist alles bis zum letzten Gang, der serviert ist oder dessen Anrichten begonnen hat. `folgen` fragt `plane`, was wie lange steht (`steht`).
+  Gänge heißen „1. Gang“, „2. Gang“; ein einziger hat keinen Namen (`name` leer): Texte brauchen dann ein eigenes Wort („das Essen“).
 - **Endspurt** (`modell/endspurt.js`, rein): Am Esstag sind das Anrichten, jeder Teil mit `haelt` (so viele Minuten darf er fertig stehen) und alles, was darauf
   aufbaut, geplant. `schnitteVon` sagt, wo ein Teil warten darf (vor dem Warmwerden, vor dem Ofen, nach langem Ruhen), `verteilungen` schiebt die Stücke
   rückwärts von der Servierzeit ineinander: Hände und Ofen nur einmal, das Empfindlichste zuletzt. `plane` (`menue.js`) rechnet die besten mit der Kochfolge nach
@@ -336,7 +345,7 @@ Lesen und Ändern als Funktionen im passenden Modell.
 ## Arbeit und Dauer, Warnungen im Plan
 
 - Einzelnes Gericht mit Termin heute: Es kocht nach demselben Plan wie ein Menü mit einem Gang (`fuerSich`, `menue.js`), also mit „Anfangen um" und der Pause „Alles vorbereitet"; ohne Gang-Karte. Ohne Termin gibt es beides nicht.
-- Pause vor dem Anrichten: Solange sie gezeigt wird, steht ein Timer `<rezept>/<teil>/pause` in `z.timer` (`stellePausenTimer`), der zur Anrichtezeit läutet. `ordnePausen` stellt ihn nach jedem Zeichnen nach. Ist noch nichts getan und nichts vorzubereiten, liegt die Anrichtezeit um den Puffer früher (`mitPuffer`), damit „Anfangen um" nicht in eine Pause führt.
+- Pause vor dem Anrichten: Solange sie gezeigt wird, steht ein Timer `<rezept>/<teil>/pause` in `z.timer` (`stellePausenTimer`), der zur Anrichtezeit läutet. `ordnePausen` stellt ihn nach jedem Zeichnen nach, aber nur, wenn `jetzt` am Vorgang „pause“ ist; wer die Gänge umstellt, bestimmt die Karte deshalb mit `bestimmeKarteNeu` neu. Ist noch nichts getan und nichts vorzubereiten, liegt die Anrichtezeit um den Puffer früher (`mitPuffer`), damit „Anfangen um" nicht in eine Pause führt.
 - Ansichten des Menüs: `esstage` (`tagesrechnung.js`) sagt dem Plan je Termin den Vorschlag „Anfangen um" (die Servierzeit steht je Gericht: `servierZeit`); `bereit/menue-<Tag>-<Uhr>` öffnet das Bereitstellen aller Gerichte, Haken und Mengen bleiben je Gericht; `menueMit` und `zahlFuerTermin` (`plan.js`) nennen dem Termin-Blatt das Menü, bevor es gesetzt ist. Im Kochkopf weicht das Gericht zuerst (`gerichtZuerst`, `kochanzeige.js`).
 - „Anfangen um" und Servierzeiten: `anfangenUm` (`tagesrechnung.js`); die Warnung im Menü misst jeden Gang an seiner Servierzeit und nennt denselben Beginn.
 - `modell/tagesrechnung.js` rechnet überall mit `vorausberechnung` der Kochfolge: `teilZeit` (je Teil), `tagesRechnung` (je Tag, mit Warnungen), `rezeptZeiten` (Rezeptkopf).
@@ -358,6 +367,11 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - **Blatt „Auf Tage verteilen“** (`teile/verteilblatt.js`, Art `verteilen`; Inhalt `modell/verteilen.js`): legt die Gerichte ohne Termin von der Planseite aus in einem Zug auf verschiedene Tage.
   Der Stand ist flüchtig am Blatt (`ids`, `tage`, `aktiv`, `zeit`); `verteilBild` liefert Zeilen, Warnungen (je Gericht einzeln mit `terminProbe`) und Texte, `ordneZu` den Tipp auf einen Tag.
   `setzeTermine` ruft je Tag `setzeTermin` in **einem** `mitRuecknahme`: ein „Rückgängig“ für alles. Ein Tipp zeichnet nicht neu (`zeige` ändert nur Marken und Texte), so bleiben Rollstellen und Fokus.
+- **Blatt „Menü“** (`teile/menueblatt.js`, Art `menue`; Rechnung `modell/menueplan.js`): Die Zeile „Menü“ beim Essen (`menueZeilen`, je Uhrzeit mit mindestens zwei Gerichten in Gängen eine) öffnet es. Zwei Ansichten: die Gänge und, mit `umlegen`,
+  wann ein Gericht auf den Tisch kommt. Entwurf und Folgen liegen flüchtig am Blatt. − und + zeichnen nicht neu (`zeigeAbstaende`), alles andere schon. `folgen` rechnet 250 ms nach dem letzten Tipp; `setze` wirft das alte Ergebnis sofort weg.
+  Das Blatt ist immer gleich hoch und der Platz der Folgen wird nicht kleiner, damit kein Knopf unter dem Finger wegrückt. Nach jedem Wechsel nimmt es 500 ms keinen Tipp an (`ruhe`, `data-ruht`).
+  Geschlossen mit Änderung: Meldung „Menü nicht geändert“ mit „Doch übernehmen“, auch wenn der Tipp auf einen läutenden Timer hinausführt (sie geht dann in den Kochmodus mit). Solange sie steht, öffnet
+  dieselbe Zeile den verworfenen Entwurf wieder (`nochmal`), außer der Plan ist inzwischen anders. Die Warnzeile (`zeigeWarnung`) liegt über dem Rollbereich, solange die Hinweise nicht im Bild sind. Angesagt werden nur neue Hinweise (`ansage`).
 - **Gericht auf einen Tag ziehen** (`ui/ziehen.js`, `ziehbar(zeile, { aufnehmen, ablegen, ziele })`): Gerichtszeilen der Planseite, offene Teile der Tageskarte und die Zeilen des Blatts „Auf Tage verteilen“
   lassen sich 300 ms halten und auf einen Tag ziehen; Tippen, Rollen und Wischen bleiben. Das Modul kennt kein Modell: Kapsel und Tagesfeld (`.ziehkapsel`, `.ziehfeld`, am `body`,
   nur während des Ziehens; eigene Klassen, damit `rollstand.js` sie nicht für eine Tagesreihe hält) bekommt es von `aufnehmen()`, das Feld aus `ziehTage` (`modell/verteilen.js`).

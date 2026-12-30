@@ -205,6 +205,17 @@ test('geraet: Form, Grad und Wörter, die nach Ofen klingen', () => {
   assert.deepEqual(regeln(rezept(teil({ schritte: [{ text: 'Auf dem Grill rösten.' }] }), { geraete: ['Gasgrill'] })), []);
 });
 
+test('geraet: Tellerwärmen belegt den Ofen nicht; kommt Essen mit hinein, schon', () => {
+  const warm = { name: 'ofen', grad: 60, art: 'Ober-/Unterhitze' };
+  for (const text of ['Tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen; ist der Ofen belegt, mit heißem Wasser.', 'Große Schale und Teller im Ofen bei **60 °C** wärmen.', '**{2}** tiefe Teller im Backofen bei **60 °C** vorwärmen.']) {
+    assert.deepEqual(schritte({ text }), [], text);
+    assert.deepEqual(schritte({ text, geraet: warm }), ['geraet-form'], text);
+  }
+  for (const text of ['Teller und Fleisch im Ofen bei **60 °C** wärmen.', 'Fleisch im Ofen bei **60 °C** warm halten, Teller dazustellen.', 'Teller im Ofen bei **60 °C** wärmen und das Fleisch dazulegen.', 'Den Backofen mit Auflaufform auf **80 °C** vorwärmen.']) {
+    assert.ok(schritte({ text }).includes('geraet-fehlt'), text);
+  }
+});
+
 test('geraet: Pfanne davor, „je … braten" und der abgeschaltete Ofen', () => {
   const fehlt = (...s) => schritte(...s).includes('geraet-fehlt');
   const pfanne = { text: 'Butter in einer Pfanne erhitzen und den Teig hineingeben.' };

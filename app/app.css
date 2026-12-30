@@ -419,6 +419,48 @@ body:has(.meldungskarte) .teil { scroll-margin-top: calc(80px + var(--oben)); }
 .verteilwarnung .neben, #verteilhinweis { padding: 0 4px; }
 /* Im niedrigen Fenster bliebe unter dem stehenden Kopf kein Platz für die Gerichte */
 @media (max-height: 560px) { .verteilkopf { position: static; } }
+/* Menü: die Zeile beim Essen und das Blatt mit den Gängen (Entwurf M1 bis M6) */
+.tagesgruppe .menuezeile { width: calc(100% - 32px); margin: 4px 16px 8px; padding: 8px 14px; border-radius: 16px; background: var(--flaeche); }
+/* Immer gleich hoch: Sonst rückten − und + unter dem Finger weg, sobald unten ein Hinweis dazukommt */
+.menueblatt { height: min(800px, calc(100dvh - 56px - var(--oben))); }
+.menueblatt .sicherkopf .spalte { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.menueblatt .knopfzeile .klein { flex: none; font-weight: 600; }
+.menueblatt .zeile-text { line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+.begonnen { flex: none; width: min-content; text-align: right; }
+.menuegang { display: flex; flex-direction: column; gap: 6px; }
+.menuegang h3 { display: flex; justify-content: space-between; gap: 12px; padding: 4px 4px 0; font-size: 14px; }
+.gangabstand { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-left: 4px; }
+.gangabstand .neben { flex: 1; }
+.gangabstand b { min-width: 74px; text-align: center; }
+.gangabstand .rund[aria-disabled="true"] { background: #E6E6E6; color: #5C5C5C; }
+#menuefolgen { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+#menuefolgen:focus { outline: 0; } /* bekommt den Fokus nur zum Vorlesen */
+/* Die Warnzeile liegt über dem Rollbereich: Sie schiebt weder ihn noch den Hauptknopf */
+.menueblatt .sicherfuss { position: relative; }
+.menueblatt .sicherinhalt { scroll-padding-bottom: 60px; }
+.menuewarnung { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 100%; min-height: 48px; padding: 6px 16px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 2px 12px rgba(17,17,17,.24); display: flex; align-items: center; gap: 10px; text-align: left; line-height: 1.2; }
+.menuewarnung[hidden] { display: none; }
+.menuewarnung b { flex: 1; min-width: 0; }
+.menuewarnung svg { flex: none; }
+.wiederda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 0 4px; }
+.menueblatt .wiederda .umriss { width: auto; flex: none; min-height: 44px; padding: 0 18px; }
+#menuefolgen > p { padding: 0 4px; }
+#menuefolgen p small { display: block; }
+#menuefolgen .planwarnung { margin: 0; }
+#menueneben:empty:not([style]) { display: none; }
+#menueneben .umriss { white-space: normal; }
+/* Im niedrigen Fenster rollt das ganze Blatt */
+@media (max-height: 499px) { .sicherblatt.menueblatt { display: block; overflow-y: auto; } .menueblatt .sicherinhalt { overflow: visible; } .menuewarnung { display: none; } }
+/* 200 % Zoom: der Name über die ganze Zeile, „Umlegen“ darunter */
+@media (max-width: 299px) {
+  .menueblatt .zeilenbild { display: none; }
+  .menueblatt .gross-zeile, .gangabstand { flex-wrap: wrap; row-gap: 2px; }
+  .menueblatt .gross-zeile .zeile-text, .gangabstand .neben { flex: 1 0 100%; }
+  .gangabstand { justify-content: space-between; column-gap: 4px; }
+  .gangabstand b { min-width: 0; }
+  .begonnen { width: auto; }
+  #menueneben { flex-direction: column; }
+}
 /* Blatt „Was kochst du?“ */
 .kochwahl { display: flex; flex-direction: column; gap: 8px; }
 .kochwahl h3 { padding: 0 4px; font-size: 14px; color: var(--neben); }
@@ -823,6 +865,7 @@ body:has(.kochmodus.seitig) { overflow: visible; }
 .meldungzu svg { width: 18px; height: 18px; }
 /* Der Text braucht Platz für Wörter: Sonst rückt die Aktion in voller Breite darunter */
 @media (max-width: 299px) { .meldungskarte.mitknopf { flex-wrap: wrap; } .mitknopf .meldungsknopf { order: 1; flex: 1 0 calc(100% - 10px); margin-right: 10px; } }
+@media (max-width: 359px) { .meldungskarte.langerknopf { flex-wrap: wrap; } .langerknopf .meldungsknopf { order: 1; flex: 1 0 calc(100% - 10px); margin-right: 10px; } }
 /* Im Kochmodus zwischen Kreuz und Blatt-Knopf (V-A47) */
 body:has(.kochmodus) .meldung { left: 68px; right: 68px; top: calc(4px + var(--oben)); }
 .kochmodus .meldungskarte, body:has(.kochmodus) .meldung .meldungskarte { min-height: 72px; padding: 5px 4px 5px 14px; line-height: 1.2; }

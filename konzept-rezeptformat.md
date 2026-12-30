@@ -83,7 +83,7 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 | Zutat `skalierung`: `"fest"` oder `"ganz"` (ohne: proportional) | keine halben Eier oder Schoten | wirkt auf Zutaten und Einkauf |
 | Schritt `hinweis` ≤ 90 Zeichen | Warnung, „dabei …" oder was aufgehoben wird, ohne den Satz zu verlängern | unter dem Kochsatz |
 | Baustein `arbeit` (Minuten) | Arbeitslast je Tag berechenbar (im Konzept §17 gefordert, im Format bisher ohne Feld) | Plan: „ca. 80 Min. Arbeit" |
-| Baustein `haelt` (ganze Zahl 2–60, Minuten; Pflicht am letzten Baustein, außer bei Backen und Fonds und wenn er Tage vorher gemacht wird) | So lange darf der fertige Baustein stehen, bis er serviert oder weiterverarbeitet wird; fehlt es, gilt keine Grenze | Kochfolge am Esstag, „Anfangen um" |
+| Baustein `haelt` (ganze Zahl 2–240, Minuten; Pflicht am letzten Baustein, außer bei Backen und Fonds und wenn er Tage vorher gemacht wird) | So lange darf der fertige Baustein stehen, bis er serviert oder weiterverarbeitet wird; fehlt es, gilt keine Grenze | Kochfolge am Esstag, „Anfangen um" |
 | Baustein `geraete` (Pflicht bei mehreren Bausteinen, `[]` = braucht nichts) | nur die Geräte der gewählten Bausteine; jedes steht auch am Rezept (`geraete-teil`) | Bereitstellen |
 | Schritt `id` (Pflicht, vergibt `--ids`) | Kochstand, Timer und `waehrend` bleiben richtig, wenn sich das Rezept ändert | unsichtbar |
 | Schritt `fertig` ≤ 90 Zeichen (8.2) | Fertig-Zeichen auf der Karte und nach der Wartezeit | „Fertig, wenn …" |
@@ -188,6 +188,8 @@ Regeln:
 - Auskühlen im abgeschalteten Ofen oder bei geöffneter Ofentür belegt den Ofen weiter: `{ "name": "ofen", "grad": 0, "art": "aus" }`, kein Pflicht-`fertig`. Der Ofen ist dann für jede Temperatur gesperrt, bis der Teil heraus ist. „aus“ gilt nur für solche Schritte.
   - Käsekuchen: „Hitze abschalten und bei leicht geöffneter Ofentür ca. **60 Minuten** langsam auskühlen lassen.“
 - `"geraet": null` heißt: geprüft, kein Ofen. Das ist die Abhilfe, wenn die Prüfung einen Satz falsch für einen Ofen-Schritt hält.
+
+- Reines Tellerwärmen belegt den Ofen nicht: kein `geraet`, dafür der Ersatz im Satz („Tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen; ist der Ofen belegt, mit heißem Wasser.“). Danach heißt es „Ofen ausschalten, sobald er leer ist.“ Kommt Essen mit hinein, gilt das nicht.
 
 Festlegungen, woran die Prüfung einen Ofen-Schritt ohne `geraet` erkennt:
 - am Wort „Ofen“, „Backofen“, „Grill“, „grillen“, „Umluft“ oder „Ober-/Unterhitze“; „aus dem Ofen“ allein zählt nicht;

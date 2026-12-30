@@ -32,7 +32,7 @@ function schliesse() {
 
 function baueKarte({ text, knopf, href, tun }) {
   const karte = document.createElement('div');
-  karte.className = `meldungskarte${knopf ? ' mitknopf' : ''}`;
+  karte.className = `meldungskarte${knopf ? ' mitknopf' : ''}${knopf?.length > 12 ? ' langerknopf' : ''}`;
   element('span', 'meldungstext', karte).textContent = text;
   if (knopf) {
     const k = element(href ? 'a' : 'button', 'meldungsknopf', karte);

@@ -244,7 +244,7 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
 /** `haelt`: so viele Minuten darf der fertige Teil stehen. Gebraucht wird es vor allem am letzten Teil, der serviert wird; Gebäck, Fonds und was Tage vorher fertig sein darf, dürfen ohne. */
 function pruefeHaelt(r, datei, fehler, warnungen) {
   for (const b of r.bausteine) {
-    if (b.haelt !== undefined && !(Number.isInteger(b.haelt) && b.haelt >= 2 && b.haelt <= 60)) fehler.push(`${datei}, Baustein „${b.name || b.id}": „haelt" muss eine ganze Zahl von 2 bis 60 sein (Minuten, die der fertige Teil stehen darf).`);
+    if (b.haelt !== undefined && !(Number.isInteger(b.haelt) && b.haelt >= 2 && b.haelt <= 240)) fehler.push(`${datei}, Baustein „${b.name || b.id}": „haelt" muss eine ganze Zahl von 2 bis 240 sein (Minuten, die der fertige Teil stehen darf).`);
   }
   if (OHNE_HAELT.includes(r.kategorie) || !r.bausteine.every((b) => Array.isArray(b.schritte))) return;
   const letzter = anrichtenVon(r);

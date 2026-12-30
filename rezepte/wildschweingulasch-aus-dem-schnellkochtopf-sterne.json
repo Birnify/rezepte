@@ -548,10 +548,9 @@
         },
         {
           "id": "s14",
-          "text": "Tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen.",
+          "text": "Tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen; ist der Ofen belegt, mit heißem Wasser.",
           "timer": null,
-          "waehrend": "anrichten/s05",
-          "geraet": { "name": "ofen", "grad": 60, "art": "Ober-/Unterhitze" }
+          "waehrend": "anrichten/s05"
         },
         {
           "id": "s15",
@@ -626,7 +625,7 @@
           "timer": null,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Ofen ausschalten."
+          "hinweis": "Ofen ausschalten, sobald er leer ist."
         },
         {
           "id": "s12",

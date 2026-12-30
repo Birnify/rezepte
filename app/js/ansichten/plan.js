@@ -23,6 +23,7 @@ import { ladeGeplanteFotos } from '../dienste/fotos.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
 import { oeffneVerteilen, verteilBlatt, verteilAktionen, verteilEingaben, verteilZiehen } from './teile/verteilblatt.js';
 import { kochAktion, kochWahlBlatt, kochWahlAktionen } from './teile/kochwahlblatt.js';
+import { menueZeilen, menueBlatt, menueAktionen, menueZeichnen } from './teile/menueblatt.js';
 import { entfernen } from './teile/entfernen.js';
 import { sicherungsZeile, uebernehmenZeile, sicherungsBlatt, sicherungsAktionen, zeigeGemerktes } from './teile/sicherungsblatt.js';
 import { haltLinksFrisch, uebergabeAktionen, uebergabeEingaben } from './teile/uebergabe.js';
@@ -86,7 +87,7 @@ function gerichtGruppe(x, { tag, isst, zeit, vorgabe }) {
   return `<div class="gerichtgruppe">${kopf}${teile}</div>`;
 }
 
-/** `dazu`: HTML zwischen Überschrift und Gerichten, beim Essen der Beginn. */
+/** `dazu`: HTML zwischen Überschrift und Gerichten, beim Essen der Beginn und das Menü. */
 const gruppe = (titel, vorab, liste, angaben, dazu = '') => (liste.length
   ? `<section class="tagesgruppe${vorab ? ' vorab' : ''}"><h3><i class="esstag${vorab ? ' vorab' : ''}"></i>${titel}</h3>${dazu}${liste.map((x) => gerichtGruppe(x, { ...angaben, isst: !vorab })).join('')}</section>` : '');
 
@@ -139,6 +140,7 @@ function tagesAbschnitt({ tag, essen, vorab }, alle) {
   const nachGang = [...essen].sort((a, b) => servierZeit(a.e).localeCompare(servierZeit(b.e)));
   const alles = [...essen, ...vorab];
   const anfang = beginn(termine, heutig);
+  const menue = menueZeilen(tag, essen.filter((x) => x.e.datum === tag).map((x) => x.e.zeit));
   const danach = rechnung?.danach ? `<p class="neben gruppenzeile">${danachText(rechnung.danach)}</p>` : '';
   const arbeit = tagesArbeit(rechnung, essen, vorab);
   const leer = alles.length ? '' : `<p class="leer">${heutig ? 'Heute ist nichts zu tun.' : 'Nichts geplant.'}</p>`;
@@ -146,7 +148,7 @@ function tagesAbschnitt({ tag, essen, vorab }, alle) {
   const angaben = { tag, zeit, vorgabe: heutig && alles.length === 1 && nochOffen(alles[0].posten).length > 0 };
   return `<section class="plantag" id="tag-${tag}"><div class="tagestitel"><h2 tabindex="-1">${heutig ? 'Heute' : tagKurz(tag)}</h2><span class="neben">${esc(tagesStand(tag, essen, vorab, zeit))}</span>${arbeit ? `<p class="neben">${arbeit}</p>` : ''}</div>
       <div class="karte tageskarte">${tagesHinweise(tag, rechnung, !!anfang)}${leer}
-      ${gruppe('Essen', false, nachGang, angaben, anfang + (vorab.length ? '' : danach))}${gruppe(essen.length ? 'Vorbereiten für später' : 'Vorbereiten', true, vorab, angaben, danach)}</div></section>`;
+      ${gruppe('Essen', false, nachGang, angaben, anfang + (vorab.length ? '' : danach) + menue)}${gruppe(essen.length ? 'Vorbereiten für später' : 'Vorbereiten', true, vorab, angaben, danach)}</div></section>`;
 }
 
 /** Ein Gericht ohne Termin; der Tipp führt zur Gerichtseite. */
@@ -251,6 +253,7 @@ function nachZeichnen() {
   });
   document.querySelectorAll('.tageskarte .planteil:not(.erledigt)').forEach(macheTeilZiehbar);
   verteilZiehen();
+  menueZeichnen();
 }
 
 export const plan = {
@@ -269,11 +272,12 @@ export const plan = {
         ${seitenInhalt(gliederung, alle)}
       </div>`,
       leiste: { reiter: true, aktionen: kochAktion(wahl) },
-      blatt: terminBlatt() || verteilBlatt() || kochWahlBlatt(wahl) || sicherungsBlatt(),
+      blatt: terminBlatt() || verteilBlatt() || kochWahlBlatt(wahl) || menueBlatt() || sicherungsBlatt(),
       aktionen: {
         ...blattAktionen(),
         ...verteilAktionen,
         ...kochWahlAktionen,
+        ...menueAktionen,
         ...sicherungsAktionen,
         ...uebergabeAktionen,
         tagAnsehen: (el) => { gewaehlterTag = el.dataset.key; springZu = gewaehlterTag; return true; },

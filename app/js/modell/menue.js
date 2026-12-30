@@ -2,7 +2,8 @@
 // welche Gerichte zusammengehören, sagt `menueVon` in plan.js.
 //
 //   Menü      { datum, zeit, gerichte }   mehrere Rezepte mit demselben Termin, in der Reihenfolge des Plans
-//   Gang      { name, gerichte, um }      `um`: die Servierzeit, null ohne Termin
+//   Gang      { name, gerichte, um }      `um`: die Servierzeit, null ohne Termin; `name`: „2. Gang", leer, wenn es nur einen gibt
+//   Ordnung   { Rezept: { gang, abstand } }   selbst gelegte Gänge (`menue` am Plan-Eintrag, siehe `ordnungAus`); ohne sie sagt die Kategorie den Gang
 //   Anrichten der letzte Teil eines Gerichts; alles andere ist Vorbereitung
 //   Schlussstück  was am Anrichten nach seiner letzten langen Wartezeit kommt: à la minute
 import { alsDatum, wochentag } from '../helfer.js';
@@ -13,21 +14,83 @@ export { ZU_FRUEH } from './endspurt.js';
 const MINUTE = 60000;
 /** Ab so vielen Minuten trennt eine Wartezeit das Schlussstück ab. */
 const LANGE = 10;
-/** Minuten nach dem Gang davor. */
-const ABSTAND = { Vorspeise: 30, Hauptspeise: 30, Dessert: 45 };
+/** Minuten nach dem Gang davor, vor einem Gang nur aus Desserts mehr. */
+const ABSTAND = 30;
+const ABSTAND_DESSERT = 45;
 const FOLGE = ['Vorspeise', 'Hauptspeise', 'Dessert'];
-const NAMEN = { Hauptspeise: 'Hauptgang' };
 const DAZU = ['Beilage', 'Soßen'];
+const HAUPT = FOLGE.indexOf('Hauptspeise');
+
+export const istHauptspeise = (r) => r.kategorie === 'Hauptspeise';
+export const istDazu = (r) => DAZU.includes(r.kategorie);
+/** Kommt das Gericht in einem Gang auf den Tisch? Backen und Fonds nicht. */
+export const hatGang = (r) => FOLGE.includes(r.kategorie) || istDazu(r);
+/** Der übliche Abstand vor einem Gang mit diesen Gerichten. */
+export const ueblicherAbstand = (gerichte) => (gerichte.every((r) => r.kategorie === 'Dessert') ? ABSTAND_DESSERT : ABSTAND);
+
+/** Der Termin, für den eine selbst gelegte Ordnung gilt (`menue.an`): „2027-01-02 19:00". */
+export const ordnungFuer = (datum, zeit) => `${datum} ${zeit}`;
+/** Die selbst gelegte Ordnung aus Plan-Einträgen; null, wenn keiner an diesem Termin eine hat. */
+export function ordnungAus(eintraege, { datum, zeit }) {
+  const an = ordnungFuer(datum, zeit);
+  const gelegt = eintraege.filter((e) => e.datum === datum && e.zeit === zeit && e.menue?.an === an);
+  return gelegt.length ? Object.fromEntries(gelegt.map((e) => [e.rezept, { gang: e.menue.gang, abstand: e.menue.abstand ?? null }])) : null;
+}
+
+/** An welche Stelle der üblichen Folge ein Gang mit diesen Gerichten gehört. */
+function rangVon(gerichte) {
+  if (gerichte.some(istHauptspeise) || gerichte.every(istDazu)) return HAUPT;
+  return gerichte.some((r) => r.kategorie === 'Vorspeise') ? 0 : FOLGE.length - 1;
+}
 
 /**
- * Die Gänge dieser Gerichte: [{ name, art, gerichte }]. Beilagen und Soßen gehören zur Hauptspeise, die vor ihnen steht, sonst zur
- * ersten; ohne Hauptspeise sind sie zusammen ein Gang. Backen und Fonds haben keinen.
+ * Gänge nach einer selbst gelegten Ordnung. Wer keine Angabe hat (dazugekommen), geht dorthin, wo ihn seine Kategorie vorschlägt; die
+ * anderen bleiben. Im Gang steht die Hauptspeise vorn, Beilagen und Soßen hinten.
  */
-export function gaengeVon(gerichte) {
+function nachOrdnung(gerichte, ordnung) {
+  const gelegt = gerichte.filter((r) => ordnung[r.id]);
+  const gaenge = [...new Set(gelegt.map((r) => ordnung[r.id].gang))].sort((a, b) => a - b).map((n) => {
+    const seine = gelegt.filter((r) => ordnung[r.id].gang === n);
+    return { gerichte: seine, abstand: seine.map((r) => ordnung[r.id].abstand).find((x) => x != null) ?? null };
+  });
+  const eigenerGang = (r) => {
+    const rang = rangVon([r]);
+    const vor = gaenge.findIndex((g) => rangVon(g.gerichte) > rang);
+    gaenge.splice(vor < 0 ? gaenge.length : vor, 0, { gerichte: [r], abstand: null });
+  };
+  const neu = gerichte.filter((r) => !ordnung[r.id]);
+  neu.filter((r) => !istDazu(r)).forEach(eigenerGang);
+  const haupt = gerichte.filter(istHauptspeise);
+  for (const r of neu.filter(istDazu)) {
+    const zu = haupt.findLast((x) => gerichte.indexOf(x) < gerichte.indexOf(r)) ?? haupt[0];
+    const gang = gaenge.find((g) => (zu ? g.gerichte.includes(zu) : g.gerichte.some(istDazu)));
+    if (gang) gang.gerichte.push(r); else eigenerGang(r);
+  }
+  const vorn = (r) => (istHauptspeise(r) ? 0 : istDazu(r) ? 2 : 1);
+  return gaenge.map((g) => ({
+    art: FOLGE[rangVon(g.gerichte)], abstand: g.abstand,
+    gerichte: g.gerichte.sort((a, b) => vorn(a) - vorn(b) || gerichte.indexOf(a) - gerichte.indexOf(b))
+  }));
+}
+
+/**
+ * Die Gänge dieser Gerichte: [{ name, art, gerichte, abstand, selbst }]; `abstand`: Minuten nach dem Gang davor, `selbst`: Er ist von Hand gestellt.
+ * Ohne `ordnung` sagt sie die Kategorie: Beilagen und Soßen gehören zur Hauptspeise, die vor ihnen steht, sonst zur ersten; ohne Hauptspeise sind sie
+ * zusammen ein Gang. Backen und Fonds haben keinen.
+ */
+export function gaengeVon(gerichte, ordnung = null) {
+  const seine = gerichte.filter(hatGang);
+  const gaenge = ordnung && seine.some((r) => ordnung[r.id]) ? nachOrdnung(seine, ordnung) : nachKategorie(seine);
+  return gaenge.map((g, i) => ({
+    ...g, name: gaenge.length > 1 ? `${i + 1}. Gang` : '', abstand: g.abstand ?? ueblicherAbstand(g.gerichte), selbst: g.abstand != null
+  }));
+}
+
+function nachKategorie(gerichte) {
   const gaenge = [];
   for (const r of gerichte) if (FOLGE.includes(r.kategorie)) gaenge.push({ art: r.kategorie, gerichte: [r] });
   const haupt = gaenge.filter((g) => g.art === 'Hauptspeise');
-  const dazu = gerichte.filter((r) => DAZU.includes(r.kategorie));
+  const dazu = gerichte.filter(istDazu);
   if (!haupt.length && dazu.length) gaenge.push({ art: 'Hauptspeise', gerichte: dazu });
   else {
     for (const r of dazu) {
@@ -35,12 +98,7 @@ export function gaengeVon(gerichte) {
       (davor ?? haupt[0]).gerichte.push(r);
     }
   }
-  const sortiert = FOLGE.flatMap((art) => gaenge.filter((g) => g.art === art));
-  return sortiert.map((g) => {
-    const gleiche = sortiert.filter((x) => x.art === g.art);
-    const name = NAMEN[g.art] ?? g.art;
-    return { ...g, name: gleiche.length > 1 ? `${gleiche.indexOf(g) + 1}. ${name}` : name };
-  });
+  return FOLGE.flatMap((art) => gaenge.filter((g) => g.art === art));
 }
 
 /** Gilt die Portionszahl des Termins für dieses Gericht? Backen rechnet in Stücken oder Blechen, nicht in Gästen. */
@@ -53,11 +111,11 @@ export function zeitpunkt(datum, zeit) {
   return alsDatum(datum).setHours(h, m, 0, 0);
 }
 
-/** Die Gänge mit Servierzeit: Der erste hat die Essenszeit, jeder weitere folgt 30, ein Dessert 45 Minuten nach dem davor. */
-export function servierzeiten({ gerichte, datum, zeit }) {
+/** Die Gänge mit Servierzeit: Der erste hat die Essenszeit, jeder weitere folgt im Abstand (von sich aus 30, ein Dessert 45 Minuten) nach dem davor. */
+export function servierzeiten({ gerichte, datum, zeit, ordnung = null }) {
   let um = zeitpunkt(datum, zeit);
-  return gaengeVon(gerichte).map((g, i) => {
-    if (um != null && i) um += ABSTAND[g.art] * MINUTE;
+  return gaengeVon(gerichte, ordnung).map((g, i) => {
+    if (um != null && i) um += g.abstand * MINUTE;
     return { ...g, um };
   });
 }
@@ -103,17 +161,19 @@ export const istMenueName = (name) => /^menue(-\d|$)/.test(name);
 
 /**
  * Was Kochfolge und Seiten statt eines Rezepts bekommen: die Teile aller Gerichte. Welchem Gericht ein Teil gehört, sagt
- * `gerichtVon` (rezepte.js). Mengen, Haken und Sätze gelten immer für das einzelne Gericht.
+ * `gerichtVon` (rezepte.js). Mengen, Haken und Sätze gelten immer für das einzelne Gericht. `ordnung` geht nur mit, wenn es eine gibt.
  */
-export function alsGericht({ datum, zeit, gerichte }) {
+export function alsGericht({ datum, zeit, gerichte, ordnung = null }) {
   const [{ bild, bildfarbe, portionen }] = gerichte;
   const titel = ['Menü', datum && wochentag(datum), zeit].filter(Boolean).join(' ');
-  return { id: menueName({ datum, zeit }), titel, gerichte, datum, zeit, bild, bildfarbe, portionen, bausteine: gerichte.flatMap((r) => r.bausteine) };
+  return { id: menueName({ datum, zeit }), titel, gerichte, datum, zeit, bild, bildfarbe, portionen, bausteine: gerichte.flatMap((r) => r.bausteine), ...(ordnung && { ordnung }) };
 }
 
 // ---------- Rückwärts planen ----------
 
 export const GANG = 'gang';
+/** Die Gang-Karte des Gangs, in dem dieses Gericht vorn steht. */
+export const gangKey = (rid) => `${GANG}/${rid}/s01`;
 export const istGangKey = (key) => typeof key === 'string' && key.startsWith(`${GANG}/`);
 
 /** Zwischen zwei Gängen: ein Teil mit einem einzigen Schritt, der alle Anrichten des Gangs braucht. Sein Schritt ist die Gang-Karte. */
@@ -149,8 +209,8 @@ const VERSUCHE = 24;
 /**
  * Der Beginn jedes geplanten Teils (`aufgaben`, siehe endspurt.js). `verteilungen` schiebt die Teile ineinander, die Kochfolge rechnet nach,
  * was daraus wird: Kommt ein Gang zu spät, wird er auf früher gelegt und neu verteilt. Es gilt der Versuch mit den wenigsten Mängeln.
- * Liefert { zeiten: Teil → [Beginn je Stück], ab, belegt }; `ab`: wie weit jeder Gang von seiner Servierzeit liegt, `belegt`: welcher
- * Teil ihm den Ofen nimmt.
+ * Liefert { zeiten: Teil → [Beginn je Stück], ab, belegt, letzter, steht }; `ab`: wie weit jeder Gang von seiner Servierzeit liegt, `belegt`: welcher
+ * Teil ihm den Ofen nimmt, `letzter`: sein Anrichten, das zuletzt fertig wird, `steht`: Teil → Minuten, die er fertig steht (nur mit `haelt`).
  */
 function plane(gaenge, aufgaben, rechne, gart) {
   const soll = gaenge.map((g) => g.um);
@@ -167,9 +227,12 @@ function plane(gaenge, aufgaben, rechne, gart) {
       const je = new Map(aufgaben.map((t) => [t.id, eintraege.filter((e) => e.schritt.teil === t.id)]));
       const enden = gaenge.map((g) => endeVon(g.anrichten.flatMap((t) => je.get(t.id))));
       const beginn = (id) => je.get(id).find((e) => !e.uebersprungen).um;
+      versuch.steht = new Map();
       versuch.maengel += aufgaben.reduce((summe, t) => {
         const bis = t.fuer.length ? Math.max(...t.fuer.map(beginn)) : Math.max(enden[t.gang], soll[t.gang]);
-        return summe + standKosten((bis - endeVon(je.get(t.id))) / MINUTE, t.haelt);
+        const steht = (bis - endeVon(je.get(t.id))) / MINUTE;
+        if (t.haelt != null) versuch.steht.set(t.id, steht);
+        return summe + standKosten(steht, t.haelt);
       }, 0);
       versuch.maengel += [...je.values()].reduce((summe, liste) => summe + zuLange(liste, gart, oben), 0) * ZU_LANGE
         + eintraege.filter((e, i) => i && e.schritt.direkt && eintraege[i - 1].schritt.teil !== e.schritt.teil).length * GETRENNT;
@@ -177,6 +240,7 @@ function plane(gaenge, aufgaben, rechne, gart) {
       versuch.spaet = versuch.spaet.map((um, i) => Math.max(um, versuch.ab[i]));
       versuch.maengel += versuch.ab.reduce((summe, um, i) => summe + gangMangel(um / MINUTE, i), 0);
       versuch.belegt = gaenge.map((g) => sperren.find((y) => g.anrichten.some((t) => t.id === y.schritt.teil))?.belegt.teil ?? null);
+      versuch.letzter = gaenge.map((g, i) => g.anrichten.find((t) => endeVon(je.get(t.id)) === enden[i]).id);
     }
     if (!bester || versuch.maengel < bester.maengel - 0.5) bester = versuch;
     return versuch;
@@ -222,14 +286,15 @@ const gemerkt = [];
  * Was die Regeln der Kochfolge vom Menü wissen müssen, für die Teile, die gekocht werden: { teile: Teil → Angaben, servieren, gaenge }.
  * `angaben` je geplantem Teil (siehe kochteil.js): `rang`, `ab`, `ofenplan` und `halte`, je Anrichten auch `nach`. Ohne Termin sind nur die
  * Anrichten dabei. `servieren`: die Gang-Karten als Teile. `gaenge`: die Servierzeiten, dazu `wird`: wann der Gang nach diesem Plan fertig ist
- * (null ohne Termin oder wenn er nicht gekocht wird), und `belegt`: welcher Teil ihm dabei den Ofen nimmt. `frisch`: die unberührten Teile,
+ * (null ohne Termin oder wenn er nicht gekocht wird), `belegt`: welcher Teil ihm dabei den Ofen nimmt, und `letzter`: was zuletzt fertig wird. `steht`: siehe `plane`. `frisch`: die unberührten Teile,
  * `rechne(teile, start, oben)`: die Vorausberechnung, von sich aus mit oberen Werten, `ruht(schritt)`: Schadet es nicht, wenn diese Wartezeit länger dauert? `gart(schritt)`: Verkocht es dann?
  */
 export function menuePlan(menue, frisch, rechne, { ruht, gart }) {
-  const schluessel = [menue.datum, menue.zeit, ...frisch.map((t) => t.id), '', ...menue.gerichte.map((r) => r.id)].join('|');
+  const gelegt = servierzeiten(menue);
+  const schluessel = JSON.stringify([menue.datum, menue.zeit, !!menue.ohneOfen, frisch.map((t) => t.id), menue.gerichte.map((r) => r.id), gelegt.map((g) => [g.gerichte.map((r) => r.id), g.um, g.abstand])]);
   const da = gemerkt.find((x) => x.schluessel === schluessel && x.gerichte.every((r, i) => r === menue.gerichte[i]));
   if (da) return da.plan;
-  const gaenge = servierzeiten(menue).map((g, i) => ({
+  const gaenge = gelegt.map((g, i) => ({
     ...g, rang: g.um ?? i, anrichten: frisch.filter((t) => g.gerichte.some((r) => t.b === anrichtenVon(r)))
   }));
   const gekocht = gaenge.filter((g) => g.anrichten.length);
@@ -238,7 +303,7 @@ export function menuePlan(menue, frisch, rechne, { ruht, gart }) {
   const geplant = gekocht.flatMap((g, i) => (heutig ? geplanteTeile(g, frisch) : g.anrichten).map((t) => {
     const { eintraege } = rechne([t], 0);
     const dauer = endeVon(eintraege);
-    const nach = i && g.anrichten.includes(t) ? { nach: servieren[i - 1].id, schlussAb: schlussAb(eintraege, ABSTAND[g.art]) } : {};
+    const nach = i && g.anrichten.includes(t) ? { nach: servieren[i - 1].id, schlussAb: schlussAb(eintraege, g.abstand) } : {};
     // Womit das Schlussstück beginnt: Auch davor wird auf die Uhr gewartet, nach einer langen Wartezeit und ab dem zweiten Gang.
     const erster = nach.nach || letzteLange(t) ? eintraege.find((e) => !e.uebersprungen && !e.nachsehen && imSchlussstueck({ ...t, ...nach }, e.schritt)) : null;
     const lange = letzteLange(t);
@@ -273,9 +338,9 @@ export function menuePlan(menue, frisch, rechne, { ruht, gart }) {
   const beste = heutig ? plane(gekocht, geplant.map(aufgabe), nurGeplantes, gart) : null;
   const wird = (g) => {
     const i = beste ? gekocht.indexOf(g) : -1;
-    return i < 0 ? { wird: null, belegt: null } : { wird: g.um + beste.ab[i], belegt: beste.belegt[i] };
+    return i < 0 ? { wird: null, belegt: null, letzter: null } : { wird: g.um + beste.ab[i], belegt: beste.belegt[i], letzter: beste.letzter[i] };
   };
-  const plan = { teile: angaben(beste?.zeiten), servieren, gaenge: gaenge.map((g) => ({ ...g, ...wird(g) })) };
+  const plan = { teile: angaben(beste?.zeiten), servieren, gaenge: gaenge.map((g) => ({ ...g, ...wird(g) })), steht: beste?.steht ?? new Map() };
   gemerkt.unshift({ schluessel, gerichte: menue.gerichte, plan });
   gemerkt.length = Math.min(gemerkt.length, 30);
   return plan;

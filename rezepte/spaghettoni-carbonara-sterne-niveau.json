@@ -164,10 +164,9 @@
         },
         {
           "id": "s04",
-          "text": "**{2}** tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen.",
+          "text": "**{2}** tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen; ist der Ofen belegt, mit heißem Wasser.",
           "timer": null,
-          "waehrend": "carbonara/s07",
-          "geraet": { "name": "ofen", "grad": 60, "art": "Ober-/Unterhitze" }
+          "waehrend": "carbonara/s07"
         },
         {
           "id": "s09",
@@ -290,7 +289,7 @@
           "timer": null,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Teller mit Topflappen aus dem Ofen holen, Ofen ausschalten."
+          "hinweis": "Teller mit Topflappen holen. Ofen ausschalten, sobald er leer ist."
         },
         {
           "id": "s25",

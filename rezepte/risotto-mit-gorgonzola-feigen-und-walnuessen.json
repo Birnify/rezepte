@@ -157,7 +157,7 @@
           "text": "Parmesan fein reiben, Gorgonzola in grobe Stücke zupfen, **20 g** kalte Butter würfeln und kalt stellen.",
           "timer": null,
           "waehrend": "risotto/s01",
-          "hinweis": "Tiefe Teller bei 60 °C im Backofen vorwärmen."
+          "hinweis": "Tiefe Teller bei 60 °C im Backofen vorwärmen; ist er belegt, mit heißem Wasser."
         },
         {
           "id": "s05",
@@ -253,7 +253,7 @@
           "timer": null,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Zum Schluss grob pfeffern. Danach alle Platten und den Ofen ausschalten."
+          "hinweis": "Zum Schluss grob pfeffern. Platten ausschalten, den Ofen auch, sobald er leer ist."
         }
       ]
     }

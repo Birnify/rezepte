@@ -550,10 +550,9 @@
         },
         {
           "id": "s10",
-          "text": "Große Schale und Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen.",
+          "text": "Große Schale und Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen; ist der Ofen belegt, mit heißem Wasser.",
           "timer": null,
-          "waehrend": "anrichten/s02",
-          "geraet": { "name": "ofen", "grad": 60, "art": "Ober-/Unterhitze" }
+          "waehrend": "anrichten/s02"
         },
         {
           "id": "s11",
@@ -567,7 +566,7 @@
           "timer": null,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Ofen ausschalten."
+          "hinweis": "Ofen ausschalten, sobald er leer ist."
         },
         {
           "id": "s04",

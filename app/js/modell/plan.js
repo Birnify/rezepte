@@ -3,7 +3,7 @@ import { heute, tagMinus, tagPlus, tageZwischen, tagDatum, wochentag, portionenT
 import { z, speichern, STANDARD_ZEIT } from './stand.js';
 import { rezept, erledigt, portionen, passendeZahl, setzePortionen } from './rezepte.js';
 import { gerichteIn, setzeTeile } from './vorgang.js';
-import { alsGericht, anrichtenVon, servierzeiten, zaehltMit } from './menue.js';
+import { alsGericht, anrichtenVon, gaengeVon, gangKey, hatGang, istGangKey, ordnungAus, ordnungFuer, servierzeiten, zaehltMit } from './menue.js';
 import { gleicherTermin, hatBegonnen, menueVorgang, nurBegonnenes, wartendeTimer, gibPortionenFrei } from './lebenslauf.js';
 import { mitRuecknahme } from './ruecknahme.js';
 import { portionenSperre, gemeinsameZahl } from './portionen.js';
@@ -20,7 +20,7 @@ export const nachDatum = (a, b) => `${a.datum || '9'} ${a.zeit}`.localeCompare(`
 /** Der Eintrag mit dem nächsten Essensdatum ab heute. */
 export const termin = () => planListe().filter((e) => e.datum >= heute()).sort(nachDatum)[0] || null;
 
-const alsMenue = ({ datum, zeit }, gerichte) => { const r = alsGericht({ datum, zeit, gerichte }); return { ...r, gaenge: servierzeiten(r) }; };
+const alsMenue = ({ datum, zeit }, eintraege) => { const r = alsGericht({ datum, zeit, gerichte: eintraege.map((x) => rezept(x.rezept)), ordnung: ordnungAus(eintraege, { datum, zeit }) }); return { ...r, gaenge: servierzeiten(r) }; };
 /**
  * Die Menüs im Plan: Gerichte mit demselben Datum und derselben Uhrzeit, wie `alsGericht` (menue.js) und dazu `gaenge`
  * ([{ name, art, gerichte, um }]), nach Termin. `plan`: Einträge; ein Gericht allein ist kein Menü.
@@ -28,7 +28,7 @@ const alsMenue = ({ datum, zeit }, gerichte) => { const r = alsGericht({ datum, 
 export function menues(plan = planListe()) {
   const datiert = plan.filter((e) => e.datum && rezept(e.rezept));
   return datiert.filter((e, i) => datiert.findIndex((x) => gleicherTermin(x, e)) === i).sort(nachDatum)
-    .map((e) => alsMenue(e, datiert.filter((x) => gleicherTermin(x, e)).map((x) => rezept(x.rezept)))).filter((m) => m.gerichte.length > 1);
+    .map((e) => alsMenue(e, datiert.filter((x) => gleicherTermin(x, e)))).filter((m) => m.gerichte.length > 1);
 }
 /** Das Menü, zu dem das Gericht im Plan gehört, oder null. */
 export function menueVon(r) {
@@ -36,10 +36,33 @@ export function menueVon(r) {
   return (e && menues(planListe().filter((x) => gleicherTermin(x, e)))[0]) || null;
 }
 
+/**
+ * Was aus selbst gelegten Gängen wird, wenn die Gerichte `ids` diesen Termin bekommen: Gericht → sein neues `menue` oder undefined. Wandert ein
+ * ganzes Menü auf einen freien Termin, bleibt seine Ordnung; ein einzelnes Gericht, das umzieht, verliert seinen Gang. Wer schon dort isst, behält ihn.
+ */
+function mitgenommen(ids, datum, zeit) {
+  const liste = planListe().filter((e) => hatGang(rezept(e.rezept))); // Brot am selben Termin zählt nicht zum Menü
+  const eigene = liste.filter((e) => ids.includes(e.rezept));
+  const da = (e) => datum && e.datum === datum && (!zeit || e.zeit === zeit);
+  const ziehen = eigene.filter((e) => !da(e));
+  const frei = datum && !liste.some((e) => da(e) && !ziehen.includes(e));
+  const ganze = ziehen.filter((e, i) => e.datum && ziehen.findIndex((x) => gleicherTermin(x, e)) === i).map((e) => liste.filter((x) => gleicherTermin(x, e)))
+    .filter((alle) => alle.length > 1 && alle.every((e) => ziehen.includes(e)) && ordnungAus(alle, alle[0]));
+  const bleibt = frei && ganze.length === 1 ? ganze[0] : [];
+  return (rid) => {
+    const e = eigene.find((x) => x.rezept === rid);
+    if (!e || da(e)) return e?.menue;
+    return bleibt.includes(e) && ordnungAus([e], e) ? { ...e.menue, an: ordnungFuer(datum, zeit ?? e.zeit) } : undefined;
+  };
+}
+/** Den selbst gelegten Gang setzen oder, ohne `menue`, wieder dem Vorschlag überlassen. */
+export const setzeGang = (e, menue) => { if (menue) e.menue = menue; else delete e.menue; return e; };
+
 /** Das Menü, das mit diesem Termin entstünde, auch ohne ihn zu setzen: die Gerichte `ids` und wer schon dann isst; null, wenn es nur eines wäre. */
 export function menueMit(ids, datum, zeit) {
   const andere = planListe().filter((e) => !ids.includes(e.rezept));
-  const dazu = ids.map((rid) => ({ ...(planListe().find((e) => e.rezept === rid) ?? { rezept: rid }), datum, zeit }));
+  const gangVon = mitgenommen(ids, datum, zeit);
+  const dazu = ids.map((rid) => setzeGang({ ...(planListe().find((e) => e.rezept === rid) ?? { rezept: rid }), datum, zeit }, gangVon(rid)));
   const reihe = planListe().map((e) => e.rezept);
   const alle = [...andere, ...dazu].filter((e) => gleicherTermin(e, { datum, zeit })).sort((a, b) => (reihe.indexOf(a.rezept) + 1 || 1e6) - (reihe.indexOf(b.rezept) + 1 || 1e6));
   return menues(alle)[0] ?? null;
@@ -101,7 +124,7 @@ export const zuSchnell = (abgelegtUm, jetzt = Date.now()) => jetzt - abgelegtUm 
 export function ausDemPlan(rid) {
   const stelle = z.plan.findIndex((e) => e.rezept === rid);
   if (stelle < 0) return null;
-  const { ergebnis, rueckgaengig } = mitRuecknahme(() => {
+  const { ergebnis, rueckgaengig } = mitRuecknahme(() => haltServiert(() => {
     z.plan.splice(stelle, 1);
     leereAuswahl(rid);
     delete z.erledigt[rid];
@@ -112,7 +135,7 @@ export function ausDemPlan(rid) {
     gibPortionenFrei(rid);
     speichern();
     return wartend.length;
-  });
+  }));
   return { timer: ergebnis, rueckgaengig };
 }
 
@@ -147,10 +170,10 @@ function legeTageNeu(e, war) {
   return umgelegt;
 }
 
-/** Wie der Eintrag des Gerichts mit diesem Termin aussähe; der Plan bleibt, wie er ist. */
-export function probeEintrag(rid, datum, zeit) {
+/** Wie der Eintrag des Gerichts mit diesem Termin aussähe; der Plan bleibt, wie er ist. `ids`: alle, die ihn zusammen bekommen. */
+export function probeEintrag(rid, datum, zeit, ids = [rid]) {
   const da = z.plan.find((x) => x.rezept === rid);
-  const e = { ...(da ?? { rezept: rid, datum: null, tage: {} }), datum, zeit };
+  const e = setzeGang({ ...(da ?? { rezept: rid, datum: null, tage: {} }), datum, zeit }, mitgenommen(ids, datum, zeit)(rid));
   if (da?.datum === datum) return e;
   e.ab = heute();
   legeTageNeu(e, da?.datum);
@@ -182,6 +205,24 @@ function ordneMenues(jetzt = Date.now()) {
     } else s.gerichte = [...new Set([...(s.gerichte ?? []), ...alle])].filter((rid) => alle.has(rid)).sort((a, b) => stelleImPlan(a) - stelleImPlan(b));
   }
 }
+/** Die Gänge eines laufenden Menüs mit der Ordnung, die jetzt im Plan steht, je Gang die IDs seiner Gerichte. */
+const gaengeIn = (s) => gaengeVon((s.gerichte ?? []).map(rezept).filter(Boolean), ordnungAus(z.plan, s.anlass)).map((g) => g.gerichte.map((r) => r.id));
+/**
+ * `tun` ändert den Plan. Was in einem laufenden Kochen schon serviert ist, bleibt es, auch wenn sein Gang danach nach einem anderen Gericht heißt:
+ * Sonst erschiene seine Karte noch einmal.
+ */
+function haltServiert(tun) {
+  const vorher = Object.entries(z.kochen).filter(([, s]) => s.anlass.art === 'menue' && s.fertig.some(istGangKey))
+    .map(([id, s]) => [id, gaengeIn(s).filter((ids) => s.fertig.includes(gangKey(ids[0]))).flat()]);
+  const ergebnis = tun();
+  for (const [id, serviert] of vorher) {
+    const s = z.kochen[id];
+    if (s?.anlass.art !== 'menue') continue;
+    const fehlen = gaengeIn(s).filter((ids) => ids.every((rid) => serviert.includes(rid)) && !s.fertig.includes(gangKey(ids[0])));
+    s.fertig.splice(s.fertig.findLastIndex(istGangKey) + 1, 0, ...fehlen.map((ids) => gangKey(ids[0])));
+  }
+  return ergebnis;
+}
 const stelleImPlan = (rid) => { const i = z.plan.findIndex((e) => e.rezept === rid); return i < 0 ? Infinity : i; };
 
 /** Die gemeinsame Zahl der anderen Gerichte dieses Termins; null, wenn es keine gibt oder sie sich unterscheiden. */
@@ -204,12 +245,14 @@ export const zahlFuerTermin = (ids, datum, zeit, zahl = null) => neueZahl(ids, d
 
 /**
  * Essenstermin setzen (datum null: entfernen). Häkchen bleiben. Bei neuem Datum werden die Vorschläge neu berechnet und
- * von Hand gelegte Tage mitgenommen; auf einen anderen Tag gelegt, verlassen nicht begonnene Teile das laufende Kochen. `zahl`:
+ * von Hand gelegte Tage mitgenommen, selbst gelegte Gänge nur mit dem ganzen Menü (`mitgenommen`); auf einen anderen Tag gelegt, verlassen nicht begonnene Teile das laufende Kochen. `zahl`:
  * für wie viele, im Menü für alle Gerichte des Termins (null: bleibt, wie es ist; wer zu einem bestehenden Termin kommt, übernimmt
  * dessen Zahl); wird gerade gekocht, bleiben die Mengen. Liefert { umgelegt, zahl (nur, wenn sie sich geändert hat), rueckgaengig }.
  */
 export function setzeTermin(ids, datum, zeit, zahl = null) {
-  const { ergebnis, rueckgaengig } = mitRuecknahme(() => {
+  const { ergebnis, rueckgaengig } = mitRuecknahme(() => haltServiert(() => {
+    const gangVon = mitgenommen(ids, datum, zeit ?? null);
+    const neueGaenge = new Map(ids.map((rid) => [rid, gangVon(rid)])); // vor der ersten Änderung gefragt
     const { zahl: neu, gerichte: anders } = neueZahl(ids, datum, zeit ?? null, zahl);
     const wandert = nimmKochenMit(ids, datum, zeit ?? null);
     const umgelegt = ids.flatMap((rid) => {
@@ -217,6 +260,7 @@ export function setzeTermin(ids, datum, zeit, zahl = null) {
       const war = e.datum;
       e.datum = datum;
       if (zeit) e.zeit = zeit;
+      setzeGang(e, neueGaenge.get(rid));
       if (war === datum) return [];
       e.ab = heute();
       if (war && datum && !wandert.includes(rid)) nurBegonnenes(rezept(rid));
@@ -227,7 +271,7 @@ export function setzeTermin(ids, datum, zeit, zahl = null) {
     speichern();
     // Bleiben alle an ihrer Grenze stehen, ist das die Zahl.
     return { umgelegt, zahl: anders.length ? Math.max(...anders.map((r) => portionen(r))) : null };
-  });
+  }));
   return { ...ergebnis, rueckgaengig };
 }
 

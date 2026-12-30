@@ -39,7 +39,7 @@ function listeOhneEigenes(vor, nach, heute, name, eintrag = ohneEigenes) {
 /** Ein inzwischen neu gestarteter Timer bleibt, wie er ist. */
 const timerEintrag = (vor, nach, heute) => (vor && !nach ? heute : ohneEigenes(vor, nach, heute));
 
-const termin = (e) => e && { datum: e.datum, zeit: e.zeit, tage: e.tage || {} };
+const termin = (e) => e && { datum: e.datum, zeit: e.zeit, tage: e.tage || {}, menue: e.menue };
 const eintragVon = (stand, rid) => stand.plan.find((e) => e.rezept === rid);
 
 /** Wurde ein Plan-Eintrag, den die Handlung geändert hat, seither noch einmal geändert? Zwei Termine lassen sich nicht mischen. */

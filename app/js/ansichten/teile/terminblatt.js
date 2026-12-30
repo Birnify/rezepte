@@ -87,7 +87,7 @@ function tagesReihe({ datum, an }) {
 
 function gerichtListe(blatt) {
   const gaenge = menueIm(blatt)?.gaenge ?? [];
-  const wann = (r) => { const g = gaenge.find((x) => x.gerichte.includes(r)); return g && `${g.name} ${new Date(g.um).toLocaleTimeString('de-DE', { hour: 'numeric', minute: '2-digit' })}`; };
+  const wann = (r) => { const g = gaenge.find((x) => x.gerichte.includes(r)); return g && `${g.name || 'Essen'} ${new Date(g.um).toLocaleTimeString('de-DE', { hour: 'numeric', minute: '2-digit' })}`; };
   const zeilen = blatt.ids.map(rezept).map((r) => fotoHakenZeile({
     aktion: 'blattGericht', key: r.id, an: blatt.an.has(r.id), r, name: kurz(r), unter: esc((blatt.an.has(r.id) && wann(r)) || portionenText(portionen(r)))
   }));

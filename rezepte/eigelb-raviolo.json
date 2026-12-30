@@ -692,10 +692,9 @@
         },
         {
           "id": "s23",
-          "text": "Tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen.",
+          "text": "Tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen; ist der Ofen belegt, mit heißem Wasser.",
           "timer": null,
-          "waehrend": "raviolo/s11",
-          "geraet": { "name": "ofen", "grad": 60, "art": "Ober-/Unterhitze" }
+          "waehrend": "raviolo/s11"
         },
         {
           "id": "s10",
@@ -776,7 +775,7 @@
           "text": "Püree als Spiegel in die warmen Teller geben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Ofen ausschalten."
+          "hinweis": "Ofen ausschalten, sobald er leer ist."
         },
         {
           "id": "s12",

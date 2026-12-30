@@ -10,7 +10,7 @@ import { gegenText, rundeUhr, richtwert } from './kochen.js';
 import { neueTeile, teileJetzt, ofenJetzt, kochstelle, schrittMinuten, folgeDauer, vorausberechnung, gartNoch, ruhewort, gaengePlan, mitMenue, MINDESTPUFFER } from './kochfolge.js';
 import { aktiverVorgang, gleicherTermin } from './lebenslauf.js';
 import { vorgang } from './vorgang.js';
-import { servierzeiten, istGangKey, fuerSich, mitGaengen } from './menue.js';
+import { servierzeiten, istGangKey, fuerSich, mitGaengen, ordnungAus } from './menue.js';
 import { AUS } from './ofen.js';
 import { offener } from './kochteil.js';
 import { planListe, probeEintrag, menues, terminFuer, tagVon, vorschlagTag, moeglicheTage } from './plan.js';
@@ -151,20 +151,31 @@ function spaetesterBeginn(teile, frueh, spaet, essen, puffer) {
 }
 
 /**
+ * Was am Esstag dieses Gerichts und aller mit demselben Termin offen ist, von vorn geplant: { liste (Posten), teile, essen, plan }; null, wenn nichts offen ist.
+ * Die Ordnung der Gänge kommt aus den Einträgen in `alle`, nicht aus dem Plan: So lässt sie sich ausprobieren. `ohneOfen`: siehe `gaengePlan`.
+ */
+export function esstagPlan(r, alle, { ohneOfen = false } = {}) {
+  const e = alle.find((p) => p.r === r)?.e;
+  if (!e) return null;
+  const amTermin = alle.filter((p) => gleicherTermin(p.e, e));
+  const liste = amTermin.filter((p) => zuTun(p) && (p.tag === e.datum || (e.datum === heute() && p.tag < e.datum)));
+  if (!liste.length) return null;
+  const essen = um(e.datum, minutenVon(e.zeit));
+  const teile = teileAusPosten(liste, neueTeile);
+  const ordnung = ordnungAus([...new Set(amTermin.map((p) => p.e))], e);
+  return { liste, teile, essen, plan: gaengePlan({ datum: e.datum, zeit: e.zeit, gerichte: [...new Set(amTermin.map((p) => p.r))], ordnung, ohneOfen }, teile, essen) };
+}
+
+/**
  * „Anfangen um" für das Gericht oder, wenn es zu einem Menü gehört, für das ganze Menü (konzept-verbesserung.md 6.1):
  * { um, puffer, gaenge }. Dieselbe Zeit nennt die Warnung („Du müsstest um …“). So spät, wie die geplanten Teile es erlauben (`spaetesterBeginn`), minus `puffer` (Minuten), gerechnet mit den oberen
  * Werten und nur mit dem, was am Esstag offen ist. `um` ist wie jede geschätzte Uhrzeit gerundet und kann vorbei sein; `gaenge`:
  * die Servierzeiten, dazu `wird` und `belegt` aus `menuePlan`. null ohne Termin, wenn am Esstag nichts offen ist oder schon gekocht wird.
  */
 export function anfangenUm(r, alle = posten()) {
-  const e = alle.find((p) => p.r === r)?.e;
-  if (!e) return null;
-  const amTermin = alle.filter((p) => gleicherTermin(p.e, e));
-  const liste = amTermin.filter((p) => zuTun(p) && (p.tag === e.datum || (e.datum === heute() && p.tag < e.datum)));
-  if (!liste.length || imGang(liste).length) return null;
-  const essen = um(e.datum, minutenVon(e.zeit));
-  const teile = teileAusPosten(liste, neueTeile);
-  const plan = gaengePlan({ datum: e.datum, zeit: e.zeit, gerichte: [...new Set(amTermin.map((p) => p.r))] }, teile, essen);
+  const am = esstagPlan(r, alle);
+  if (!am || imGang(am.liste).length) return null;
+  const { essen, teile, plan } = am;
   const { teile: anrichten, gaenge } = plan;
   const beginn = Math.min(essen, ...[...anrichten.values()].map((x) => x.ab));
   const vorher = teile.filter((t) => !anrichten.has(t.id));
@@ -189,7 +200,7 @@ function esstagWarnungen(gegessen, { start, ofen, heutig, jetzt, teile: alle, st
       const gang = plan.gaenge.find((g) => g.gerichte[0].id === e.rezept);
       if (gang && gang.wird > gang.um + SPIEL) {
         const wo = gang.belegt && gerichtVon(gang.belegt) !== e.rezept ? `Der Ofen ist vorher belegt (${kurz(rezept(gerichtVon(gang.belegt)))}).` : null;
-        return { art: 'essen', e, text: `${gang.name} so erst ca. ${uhr(rundeUhr(gang.wird))}.`, grund: wo, verspaetet: gang.wird - gang.um, beginn: plan.um };
+        return { art: 'essen', e, text: `${gang.name || 'Essen'} so erst ca. ${uhr(rundeUhr(gang.wird))}.`, grund: wo, verspaetet: gang.wird - gang.um, beginn: plan.um };
       }
       if (plan.gaenge.some((g) => g.gerichte.some((r) => r.id === e.rezept) && g.wird > g.um + SPIEL)) return null;
     }
@@ -347,8 +358,8 @@ export function tagesRechnung(alle, tag, jetzt = Date.now(), mitNamen = null) {
 }
 
 const RUHIG = 60000;
-/** „Vorspeise 19:00 · Gans mit Jus 19:30 · Dessert 20:15"; einen Hauptgang nennt sein Gericht. */
-export const gaengeText = (gaenge) => gaenge.map((g) => `${g.art === 'Hauptspeise' ? kurz(g.gerichte[0]) : g.name} ${uhr(g.um)}`).join(' · ');
+/** „1. Gang 19:00 · 2. Gang 19:30 · 3. Gang 20:15" */
+export const gaengeText = (gaenge) => gaenge.map((g) => `${g.name} ${uhr(g.um)}`).join(' · ');
 /**
  * Der Vorschlag in Worten: { text, unter }. „Anfangen um 16:20", an einem anderen Tag als `tag` „Anfangen Sa 21:35"; ist die Zeit gerade
  * vorbei und trotzdem alles zu schaffen, „Jetzt anfangen". null, wenn der Termin so nicht zu halten ist (`zuSpaet`): Dann sagt es die
@@ -385,7 +396,7 @@ export function esstage(alle, tag, warnungen, jetzt = Date.now()) {
 export const servierZeit = (e) => uhr(servierUm(e, menues(planListe().filter((x) => gleicherTermin(x, e)))[0]));
 
 /** „Du müsstest um 9:20 anfangen, jetzt ist es 10:00."; lag das vor heute, mit dem Tag. */
-function anfangText(beginn, jetzt) {
+export function anfangText(beginn, jetzt) {
   const zeit = rundeUhr(beginn);
   const tag = isoTag(new Date(zeit));
   if (tag === heute()) return `Du müsstest um ${uhr(zeit)} anfangen, jetzt ist es ${uhr(jetzt)}.`;
@@ -398,7 +409,7 @@ function anfangText(beginn, jetzt) {
  */
 export function terminProbe(ids, datum, zeit, jetzt = Date.now()) {
   if (!ids.length) return { tage: [], anfang: null, warnungen: [] };
-  const neu = ids.map((rid) => probeEintrag(rid, datum, zeit));
+  const neu = ids.map((rid) => probeEintrag(rid, datum, zeit, ids));
   const andere = posten(planListe().filter((e) => !ids.includes(e.rezept)));
   const eigene = posten(neu);
   const tage = [...new Set(eigene.filter((p) => zuTun(p) || p.wartet).map((p) => (p.tag < heute() ? heute() : p.tag)))].sort();

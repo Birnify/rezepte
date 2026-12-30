@@ -202,7 +202,7 @@ test('„frei" ohne Fertig-Zeichen: nur wo es etwas zu prüfen gibt', () => {
   }
 });
 
-test('„haelt" ist eine ganze Zahl von 2 bis 60; am letzten Teil darf es nur bei Backen und Fonds fehlen', () => {
+test('„haelt" ist eine ganze Zahl von 2 bis 240; am letzten Teil darf es nur bei Backen und Fonds fehlen', () => {
   const lauf = (haelt, kategorie) => {
     const r = echt();
     if (kategorie) r.kategorie = kategorie;
@@ -213,8 +213,8 @@ test('„haelt" ist eine ganze Zahl von 2 bis 60; am letzten Teil darf es nur be
     pruefeRezept(r, NAME, fehler, warnungen);
     return [fehler, warnungen].map((x) => x.filter((y) => y.includes('„haelt"')).length);
   };
-  for (const gut of [2, 15, 60]) assert.deepEqual(lauf(gut), [0, 0]);
-  for (const falsch of [1, 61, 2.5, '5', null]) assert.deepEqual(lauf(falsch), [1, 0], String(falsch));
+  for (const gut of [2, 15, 240]) assert.deepEqual(lauf(gut), [0, 0]);
+  for (const falsch of [1, 241, 2.5, '5', null]) assert.deepEqual(lauf(falsch), [1, 0], String(falsch));
   assert.deepEqual([lauf(undefined), lauf(undefined, 'Backen'), lauf(undefined, 'Fonds')], [[0, 1], [0, 0], [0, 0]]);
 });
 

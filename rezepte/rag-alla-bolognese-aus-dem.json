@@ -412,10 +412,9 @@
         },
         {
           "id": "s08",
-          "text": "Tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen.",
+          "text": "Tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen; ist der Ofen belegt, mit heißem Wasser.",
           "timer": null,
-          "waehrend": "anrichten/s06",
-          "geraet": { "name": "ofen", "grad": 60, "art": "Ober-/Unterhitze" }
+          "waehrend": "anrichten/s06"
         },
         {
           "id": "s07",
@@ -453,7 +452,7 @@
           "timer": null,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Ofen und Nudelplatte ausschalten."
+          "hinweis": "Nudelplatte ausschalten, den Ofen auch, sobald er leer ist."
         }
       ],
       "geraete": [

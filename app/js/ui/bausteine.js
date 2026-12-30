@@ -130,8 +130,8 @@ export function tagKnopf(iso, an, aktion, inhalt = '', dazu = '') {
   <span class="klein">${wochentag(iso)}</span><b>${alsDatum(iso).getDate()}</b>${inhalt}</button>`;
 }
 
-/** Warnung mit Symbol, der Grund darunter: { text, grund }. */
-const warnFlaeche = ({ text, grund }) => `<div class="planwarnung">${warnung}<div><b>${esc(text)}</b>${grund ? `<span>${esc(grund)}</span>` : ''}</div></div>`;
+/** Warnung mit Symbol, der Grund darunter: { text, grund }; mehrere Gründe als Liste stehen untereinander. */
+const warnFlaeche = ({ text, grund }) => `<div class="planwarnung">${warnung}<div><b>${esc(text)}</b>${[grund].flat().filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('')}</div></div>`;
 
 /** Zwei Warnungen, darunter „und 2 weitere Warnungen"; ein Tipp darauf (`aktion`) klappt sie darunter auf. */
 export function warnFlaechen(warnungen, { offen, aktion, key }) {
