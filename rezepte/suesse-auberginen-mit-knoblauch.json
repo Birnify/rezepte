@@ -124,26 +124,30 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Stücke gebräunt und innen weich sind"
         },
         {
           "id": "s05",
           "text": "Die Auberginen auf einen Teller geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "Auf **Stufe 4** zurückschalten, **0,5 EL** Öl in den Wok geben und Knoblauch, Ingwer und Chilischote kurz anbraten.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "der Knoblauch duftet, aber noch nicht braun ist"
         },
         {
           "id": "s07",
           "text": "Zucker, Sojasauce, Essig und Sherry zugeben und auf **Stufe 5** unter Rühren aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
@@ -151,6 +155,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Auberginen die Sauce aufgenommen haben",
           "hinweis": "Danach den Herd ausschalten."
         }

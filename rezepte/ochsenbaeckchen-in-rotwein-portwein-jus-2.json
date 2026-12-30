@@ -151,6 +151,7 @@
           "timer": 20,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Die Marinade schmeckt dann runder."
         },
         {
@@ -316,13 +317,15 @@
           "timer": 7,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Rundum anbraten. Der Timer gilt je Durchgang."
         },
         {
           "id": "s10",
           "text": "Das Fett bis auf etwa **{2} EL** abgießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s11",
@@ -330,6 +333,7 @@
           "timer": 11,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Kanten dunkel karamellisiert sind"
         },
         {
@@ -338,6 +342,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Mark rostbraun ist und süßlich riecht"
         },
         {
@@ -355,6 +360,7 @@
           "timer": 30,
           "frei": false,
           "waehrend": "schmorfleisch/s03",
+          "direkt": true,
           "hinweis": "Erst wenn eine fast eingekocht ist, die nächste. Das gibt der Jus Tiefe.",
           "fertig": "das Gemüse glänzend überzogen ist"
         },
@@ -362,7 +368,8 @@
           "id": "s14",
           "text": "Bäckchen, Abschnitte, Kräuter und Orangenschale zurück zum Gemüse geben.",
           "timer": null,
-          "waehrend": "schmorfleisch/s03"
+          "waehrend": "schmorfleisch/s03",
+          "direkt": true
         },
         {
           "id": "s15",
@@ -605,6 +612,7 @@
           "text": "Die Jus aus der Form zur restlichen Jus geben, auf **Stufe 7** kurz aufkochen und vom Herd nehmen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Bäckchen im ausgeschalteten Ofen warm halten."
         },
         {
@@ -624,13 +632,15 @@
           "id": "s09",
           "text": "Je ein Bäckchen auf vorgewärmte Teller legen und mit Jus überziehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
           "text": "Mit etwas Fleur de Sel und ein paar Thymianblättchen vollenden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

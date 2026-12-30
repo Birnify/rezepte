@@ -194,7 +194,8 @@
           "id": "s13",
           "text": "**5 Sekunden** kalt abspülen und sofort sehr gründlich trocken tupfen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s14",
@@ -366,7 +367,8 @@
           "id": "s01",
           "text": "Lachs mit der Haut nach unten auf ein Brett legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s02",

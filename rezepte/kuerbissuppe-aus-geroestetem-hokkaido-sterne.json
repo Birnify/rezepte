@@ -167,13 +167,15 @@
           "timer": 5,
           "frei": false,
           "waehrend": "suppe/s04",
+          "direkt": true,
           "hinweis": "Ohne Farbe"
         },
         {
           "id": "s07",
           "text": "Mit Weißwein ablöschen.",
           "timer": null,
-          "waehrend": "suppe/s04"
+          "waehrend": "suppe/s04",
+          "direkt": true
         },
         {
           "id": "s08",
@@ -181,6 +183,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": "suppe/s04",
+          "direkt": true,
           "hinweis": "Danach den Topf vom Herd ziehen",
           "fertig": "der Wein fast verdampft ist"
         },
@@ -190,6 +193,7 @@
           "timer": 4,
           "frei": false,
           "waehrend": "suppe/s04",
+          "direkt": true,
           "hinweis": "In ein Schälchen sieben, dann die Platte ausschalten.",
           "fertig": "der Schaum fällt und die Molke nussbraun riecht"
         },
@@ -321,6 +325,7 @@
           "text": "Die Kerne sofort auf einen Teller geben und leicht salzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Die Pfanne vom Herd nehmen."
         },
         {
@@ -336,6 +341,7 @@
           "text": "Mit **1 Prise** Cayennepfeffer, **1 Prise** Muskat und **3 g** Salz würzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Bei gesalzenem Fond mit weniger beginnen."
         },
         {
@@ -343,6 +349,7 @@
           "text": "**1 TL** Apfelessig einrühren und probieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Beurre noisette jetzt im kleinen Topf auf Stufe 2 schmelzen, falls sie fest ist."
         },
         {
@@ -350,25 +357,29 @@
           "text": "Nach Geschmack bis zu **0,5 TL** Apfelessig tropfenweise zugeben.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Die Süße soll frisch wirken, nicht flach."
         },
         {
           "id": "s07",
           "text": "Herd ausschalten, die Teller ausgießen und abtrocknen, dann die Suppe einfüllen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Restliche Beurre noisette (ca. **{10} g**) in Tropfen aufsetzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
           "text": "Je **1 TL** Kürbiskernöl auftropfen, Kerne in die Mitte streuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

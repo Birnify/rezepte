@@ -132,7 +132,8 @@
           "id": "s09",
           "text": "Schote entfernen, warme Sahne (**60–65 °C**) in dünnem Strahl unter Rühren zum Eigelb gießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
@@ -166,6 +167,7 @@
           "text": "Form auf den Rost stellen, heißes Wasser bis halbe Förmchenhöhe angießen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "geraet": { "name": "ofen", "grad": 130, "art": "Ober-/Unterhitze" }
         },
         {
@@ -275,6 +277,7 @@
           "text": "Förmchen in die Auflaufform stellen und mit Eiswürfeln und wenig Wasser umgeben.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Form aus Metall oder ofenfester Keramik, kein Glas: Es kann springen."
         },
         {
@@ -283,6 +286,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Dunkle Punkte sind gut, schwarz schmeckt bitter",
           "fertig": "der Zucker geschmolzen und bernsteinfarben ist",
           "geraet": { "name": "ofen", "grad": 250, "art": "Grill" }
@@ -293,13 +297,15 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "geraet": null
         },
         {
           "id": "s09",
           "text": "Sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

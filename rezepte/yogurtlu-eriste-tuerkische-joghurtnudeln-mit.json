@@ -159,13 +159,15 @@
           "timer": 4,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Flüssigkeit der Tomaten fast verkocht ist"
         },
         {
           "id": "s07",
           "text": "Mit Salz und Pfeffer würzen und auf **Stufe 1** warm halten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s03",
@@ -195,19 +197,22 @@
           "id": "s10",
           "text": "Die Joghurtnudeln auf Teller geben und das Hackfleisch darauf verteilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Die Paprikabutter über die Nudeln gießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
           "text": "Mit den restlichen Fleischtomaten und Petersilie bestreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

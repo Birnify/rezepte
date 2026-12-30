@@ -131,13 +131,15 @@
           "id": "s03",
           "text": "**35 g** Butter würfeln und kalt stellen, Schalotte sehr fein würfeln, Parmigiano reiben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s02",
           "text": "Sobald der Fond kocht, zugedeckt auf **Stufe 3** heiß halten und eine Kelle bereitlegen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
@@ -150,7 +152,8 @@
           "text": "Schalotte **3 Minuten** glasig schwitzen, ohne Farbe.",
           "timer": 3,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
@@ -158,13 +161,15 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Körner am Rand glasig sind und leise knistern"
         },
         {
           "id": "s07",
           "text": "Mit **60 ml** Weißwein ablöschen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
@@ -172,19 +177,22 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "es nicht mehr nach Alkohol riecht"
         },
         {
           "id": "s09",
           "text": "Auf **Stufe 5** zurückschalten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
           "text": "**3 g** Salz und etwas Fond zugeben, bis der Reis knapp bedeckt ist (ca. **{150} ml**).",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ist der Fond gesalzen, das Salz weglassen."
         },
         {
@@ -192,6 +200,7 @@
           "text": "**15–17 Minuten** leise köcheln, alle **30–60 Sekunden** rühren; wird der Boden sichtbar, ca. **80 ml** Fond zugeben.",
           "timer": 15,
           "waehrend": null,
+          "direkt": true,
           "frei": false,
           "hinweis": "Ab Minute 13 probieren. **500–600 ml** Fond gesamt, zuletzt etwas flüssiger.",
           "fertig": "das Korn außen weich ist und der Kern noch Biss hat"
@@ -201,6 +210,7 @@
           "text": "Vom Herd ziehen und die Platte ausschalten.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Jetzt flache Teller heiß ausspülen. Der Reis gart noch etwa 2 Minuten nach."
         },
         {
@@ -208,32 +218,37 @@
           "text": "**1 Minute** zugedeckt ruhen lassen.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s15",
           "text": "**35 g** eiskalte Butter und Parmigiano zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s16",
           "text": "**1 Minute** kräftig einrühren und die Sauteuse rütteln, bis es cremig glänzt.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s17",
           "text": "Mit Zitronensaft, weißem Pfeffer und bei Bedarf Salz abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s18",
           "text": "Beim Rütteln soll es in einer Welle fließen; ist es zu fest, **1–2 EL** heißen Fond einrühren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Auf dem Teller läuft es langsam breit"
         },
         {
@@ -241,6 +256,7 @@
           "text": "Auf vorgewärmte flache Teller geben und von unten gegen den Teller klopfen, bis es flach verläuft.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Sofort servieren. Auch die Platte unter dem Fond ausschalten."
         }
       ]

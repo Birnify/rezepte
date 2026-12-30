@@ -162,6 +162,7 @@
           "text": "Die Rouladen von allen Seiten scharf anbraten.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Rouladen rundum kräftig braun sind"
         },
         {
@@ -169,6 +170,7 @@
           "text": "Den Herd ausschalten und die Rouladen zum Abkühlen auf einen Teller legen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Bratensatz mit etwas Wasser lösen und für die Sauce kalt stellen."
         },
         {
@@ -264,31 +266,36 @@
           "text": "Tomatenmark zugeben und **1 Minute** mitrösten.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s01",
           "text": "Die Rouladen aus dem Beutel nehmen und den Saft auffangen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s02",
           "text": "Die Rouladen abgedeckt warm halten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s03",
           "text": "Den Saft aus dem Beutel, den Bratensatz und den Rotwein in die Edelstahlpfanne geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
           "text": "Alles ca. **5 Minuten** auf **Stufe 7** einkochen.",
           "timer": 5,
           "waehrend": null,
+          "direkt": true,
           "fertig": "etwa die Hälfte eingekocht ist",
           "frei": false
         },
@@ -297,6 +304,7 @@
           "text": "Die Rinderbrühe zugeben und ca. **10 Minuten** auf **Stufe 7** zu einer Sauce einkochen.",
           "timer": 10,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Sauce deutlich eingekocht ist und kräftig schmeckt",
           "frei": false,
           "hinweis": "Zum Schluss mit Salz und Pfeffer abschmecken."
@@ -306,6 +314,7 @@
           "text": "Die Rouladen zugedeckt **8 Minuten** auf **Stufe 2** in der Sauce erwärmen, einmal wenden.",
           "timer": 8,
           "waehrend": null,
+          "direkt": true,
           "frei": false,
           "fertig": "die Rouladen auch innen heiß sind"
         },
@@ -313,13 +322,15 @@
           "id": "s07",
           "text": "Herd ausschalten, Zahnstocher entfernen und die Rouladen in Scheiben schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Mit der Sauce servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

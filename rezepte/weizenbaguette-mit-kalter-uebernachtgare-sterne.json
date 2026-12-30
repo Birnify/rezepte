@@ -346,6 +346,7 @@
           "text": "Das Backpapier mit den Baguettes zügig auf das heiße Blech ziehen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "geraet": { "name": "ofen", "grad": 250, "art": "Ober-/Unterhitze" }
         },
         {
@@ -353,6 +354,7 @@
           "text": "**80 ml** heißes Wasser in die Form am Boden gießen, Tür sofort schließen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "geraet": { "name": "ofen", "grad": 250, "art": "Ober-/Unterhitze" },
           "hinweis": "Mit Ofenhandschuhen, Gesicht zurück: Der Dampf schießt sofort hoch."
         },

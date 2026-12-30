@@ -282,6 +282,7 @@
           "text": "Knoblauchmus und Pfeffer unterrühren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Kosten und nur bei Bedarf salzen, der Käse ist schon salzig."
         },
         {
@@ -289,6 +290,7 @@
           "text": "Unter Rühren auf **Stufe 5** einmal ganz kurz aufkochen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Sauce einmal aufwallt"
         },
         {
@@ -296,6 +298,7 @@
           "text": "Angerührte Stärke einrühren und auf **Stufe 3** kurz köcheln lassen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Kleine Käsebröckchen dürfen bleiben.",
           "fertig": "die Sauce leicht andickt"
         },
@@ -303,7 +306,8 @@
           "id": "s06",
           "text": "Den Herd ausschalten und die gehackte Petersilie unterrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ],
       "braucht": [
@@ -467,7 +471,8 @@
           "id": "s12",
           "text": "Auflauf mit dem Joghurt anrichten, die braune Butter darüberträufeln und sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

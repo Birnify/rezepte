@@ -392,25 +392,29 @@
           "text": "Mit der Kelle je **80 g** Tomatensauce spiralförmig verstreichen, **2 cm** Rand frei lassen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ab jetzt höchstens 1 Minute bis in den Ofen, sonst klebt der Teig."
         },
         {
           "id": "s07",
           "text": "Je **4 Blätter** Basilikum und je **100 g** Fior di latte verteilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Je **1 EL** Olivenöl kreisförmig darüberträufeln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
           "text": "Die Pizza auf den mit Semola rimacinata bestreuten Schieber ziehen, rund formen, kurz rütteln.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Klebt sie: Rand anheben und Semola darunterblasen.",
           "fertig": "die Pizza frei gleitet"
         },
@@ -418,13 +422,15 @@
           "id": "s10",
           "text": "Flamme klein stellen und die Pizza mit kurzem Ruck auf den Stein schieben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s11",
           "text": "Nach **20–25 Sekunden** mit dem Schieber um ein Drittel drehen, dann alle **15–20 Sekunden**; nach **60–90 Sekunden** herausnehmen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Der Käse soll nicht braun werden.",
           "fertig": "der Rand hoch und dunkel gefleckt und der Boden braun gesprenkelt ist"
         },
@@ -433,6 +439,7 @@
           "text": "Mit je **1** frischen Basilikumblatt belegen und sofort servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Auf Brett oder Teller im Ganzen servieren, erst am Tisch schneiden."
         },
         {

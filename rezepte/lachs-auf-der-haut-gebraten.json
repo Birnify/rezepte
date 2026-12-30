@@ -182,7 +182,8 @@
           "id": "s07",
           "text": "Den Lauch zugedeckt beiseitestellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     },
@@ -278,7 +279,8 @@
           "id": "s04",
           "text": "Die Sauteuse vom Kochfeld ziehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
@@ -292,6 +294,7 @@
           "text": "Kalte Butter in 4–5 Portionen mit dem Schneebesen einrühren, die Sauce bei **50–58 °C** halten.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nächste, wenn die vorige fast weg ist. Zu heiß? Vom Kochfeld ziehen.",
           "fertig": "die Butter eingerührt und die Sauce cremig ist"
         },
@@ -299,13 +302,15 @@
           "id": "s07",
           "text": "Mit Salz, weißem Pfeffer und wenigen Tropfen Zitronensaft abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Die Sauce durch ein feines Sieb in eine Schüssel passieren und in ein warmes Wasserbad stellen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Wasser ca. 55 °C. Sauce höchstens 30 Min. warm halten."
         }
       ]
@@ -369,7 +374,8 @@
           "id": "s08",
           "text": "Den Schnittlauch in feine Röllchen schneiden und in die Beurre blanc rühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s02",
@@ -384,6 +390,7 @@
           "text": "Filets mit der Haut nach unten einlegen, **20 Sekunden** mit der Palette andrücken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Damit sich die Haut nicht wölbt."
         },
         {
@@ -392,6 +399,7 @@
           "timer": 6,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Haut goldbraun und hart ist und die Filets zu zwei Dritteln hell sind"
         },
         {
@@ -399,6 +407,7 @@
           "text": "Filets wenden, Pfanne vom Kochfeld ziehen, **30–60 Sekunden** nachziehen lassen.",
           "timer": 0.5,
           "waehrend": null,
+          "direkt": true,
           "fertig": "der Lachs im Kern 46–48 °C hat",
           "frei": false
         },
@@ -406,19 +415,22 @@
           "id": "s06",
           "text": "Die Filets sofort mit der Haut nach oben herausnehmen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
           "text": "Lauch mittig auf die warmen Teller setzen, Lachs mit der Haut nach oben darauf.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
           "text": "Die Sauce um den Lauch gießen, nicht über die Haut.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Herd und Ofen ausschalten."
         }
       ]

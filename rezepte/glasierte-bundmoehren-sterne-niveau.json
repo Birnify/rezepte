@@ -176,19 +176,22 @@
           "text": "Herd aus und **10 g** kalte Butter einschwenken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Glasur seidig glänzt"
         },
         {
           "id": "s11",
           "text": "Estragon und **0,5 TL** Zitronensaft unterschwenken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Anrichten, mit Fleur de Sel und Möhrengrün vollenden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

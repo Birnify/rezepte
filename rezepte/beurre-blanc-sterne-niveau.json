@@ -128,6 +128,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "nichts mehr blubbert"
         },
         {
@@ -142,6 +143,7 @@
           "text": "Neben dem Herd übrige **80 g** Butter in **4–5** Portionen einschlagen, bei **50–58 °C**.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Schmilzt sie nicht mehr: kurz auf Stufe 2. Rand ölig: vom Herd, kalte Butter dazu.",
           "fertig": "die Sauce cremig und matt ist und den Löffelrücken dünn überzieht"
         },
@@ -150,19 +152,22 @@
           "text": "Mit Salz, weißem Pfeffer und wenig Zitronensaft abschmecken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten. Es sollen keine klaren Fettaugen zu sehen sein."
         },
         {
           "id": "s09",
           "text": "Für eine glatte Sauce durch ein feines Sieb in die warme Schüssel gießen, Schalotten gut ausdrücken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
           "text": "Sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

@@ -173,6 +173,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nicht rühren. Getrocknete Feigen nur 1 Minute.",
           "fertig": "die Schnittflächen leicht gebräunt sind"
         },
@@ -181,6 +182,7 @@
           "text": "**1 TL** Honig über die Feigen träufeln und die Pfanne vom Herd ziehen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Bei getrockneten Feigen den Honig weglassen."
         },
         {
@@ -197,6 +199,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Körner heiß und am Rand glasig sind"
         },
         {
@@ -205,6 +208,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "der Wein fast ganz verkocht ist"
         },
         {
@@ -213,6 +217,7 @@
           "timer": 16,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nachgießen, sobald der Löffel am Boden eine Spur zieht.",
           "fertig": "das Korn noch Biss hat und das Risotto fließt"
         },
@@ -221,13 +226,15 @@
           "text": "Vom Herd ziehen und **1 Minute** zugedeckt ruhen lassen, dabei die Feigen kurz auf **Stufe 4** erwärmen, dann vom Herd.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "**80 g** Gorgonzola, kalte Butter und Parmesan kräftig einrühren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nicht mehr kochen, sonst trennt sich der Käse.",
           "fertig": "das Risotto cremig vom Löffel fließt"
         },
@@ -236,6 +243,7 @@
           "text": "Mit Pfeffer und nur bei Bedarf Salz abschmecken; ist es zu fest, etwas heißen Gemüsefond einrühren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Erst probieren: Gorgonzola und Parmesan salzen kräftig."
         },
         {
@@ -243,6 +251,7 @@
           "text": "Sofort auf die vorgewärmten Teller geben, Feigen, Walnusskerne und **20 g** Gorgonzola darauf verteilen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Zum Schluss grob pfeffern."
         }
       ]

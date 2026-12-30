@@ -270,20 +270,23 @@
           "text": "Zwiebeln **5 Minuten** auf **Stufe 5** glasig schwitzen, ohne Farbe.",
           "timer": 5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Abgetropften Kohl **5 Minuten** auf **Stufe 6** rühren, bis er zusammenfällt.",
           "timer": 5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "Marinade, **100 ml** Fond und Gewürzsäckchen zugeben, auf **Stufe 7** aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
@@ -308,19 +311,22 @@
           "id": "s09",
           "text": "Gewürzsäckchen entfernen. **30 g** Johannisbeergelee einrühren und schmelzen lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
           "text": "Auf **Stufe 2** zurückschalten und **15 g** kalte Butter einschwenken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s11",
           "text": "Herd aus. Mit **1 TL** Essig, Salz und Pfeffer deutlich süß-sauer abschmecken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Fehlt Frische: tropfenweise Essig. Fehlt Rundung: **{1} TL** Gelee dazu"
         }
       ]

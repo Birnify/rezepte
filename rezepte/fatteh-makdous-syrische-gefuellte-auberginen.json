@@ -181,6 +181,7 @@
           "text": "Pinienkerne mit einem Löffel herausheben und auf Küchenpapier legen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Das Fett bleibt in der Pfanne. Pfanne zum Zwiebelhacken vom Herd ziehen."
         },
         {
@@ -189,6 +190,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Zwiebel glasig ist"
         },
         {
@@ -197,6 +199,7 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Hack krümelig und nicht mehr rosa ist"
         },
         {
@@ -204,6 +207,7 @@
           "text": "**Die Hälfte** der Pinienkerne untermischen, kräftig mit Salz und Pfeffer abschmecken und die Pfanne vom Herd ziehen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Rest der Pinienkerne zum Bestreuen aufheben. Hack zudecken."
         }
       ]
@@ -290,7 +294,8 @@
           "id": "s03",
           "text": "Tomaten abgießen, kalt abschrecken, häuten und klein würfeln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
@@ -306,6 +311,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Tomatenmark dunkler ist und leicht am Topfboden ansetzt"
         },
         {
@@ -313,6 +319,7 @@
           "text": "Tomatenwürfel, **1 Prise** Zucker, Salz, Pfeffer und **60 ml** Wasser zugeben und auf **Stufe 6** aufkochen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Sauce am Rand blubbert"
         },
         {
@@ -473,7 +480,8 @@
           "id": "s03",
           "text": "Fladenbrot auf Küchenpapier entfetten und leicht mit Salz bestreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     },
@@ -541,7 +549,8 @@
           "id": "s06",
           "text": "Petersilie fein hacken.",
           "timer": null,
-          "waehrend": "anrichten/s05"
+          "waehrend": "anrichten/s05",
+          "direkt": true
         },
         {
           "id": "s02",
@@ -554,13 +563,15 @@
           "id": "s03",
           "text": "Je eine Aubergine daraufsetzen, längs einschneiden und mit der Hackfüllung füllen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
           "text": "Mit restlichen Pinienkernen und Petersilie bestreuen und mit der heißen Butter übergießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

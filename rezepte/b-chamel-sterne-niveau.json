@@ -157,6 +157,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": "bechamel/s03",
+          "direkt": true,
           "hinweis": "Sie soll weiß bleiben.",
           "fertig": "die Schwitze sandig ist und nach Butterkeks riecht"
         },
@@ -165,6 +166,7 @@
           "text": "Mehlschwitze vom Herd ziehen und abkühlen lassen.",
           "timer": null,
           "waehrend": "bechamel/s03",
+          "direkt": true,
           "hinweis": "Bis die Milch fertig gezogen hat"
         },
         {
@@ -177,7 +179,8 @@
           "id": "s08",
           "text": "Ein Drittel der heißen Milch zur Mehlschwitze gießen und mit dem Schneebesen sofort zu einer glatten Paste rühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
@@ -196,7 +199,8 @@
           "id": "s11",
           "text": "Gespickte Zwiebel wieder einlegen und **1,5 g** Salz zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
@@ -204,6 +208,7 @@
           "timer": 20,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Setzt schnell an: mit dem Teigschaber rühren.",
           "fertig": "nichts mehr nach Mehl schmeckt und ein Strich auf dem Löffel stehen bleibt"
         },
@@ -212,6 +217,7 @@
           "text": "Zwiebel entfernen und die Sauce durch ein feines Sieb in einen sauberen Topf passieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         },
         {
@@ -225,6 +231,7 @@
           "text": "**5 g** Butterflöckchen auf der heißen Oberfläche schmelzen lassen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "So bildet sich keine Haut"
         }
       ]

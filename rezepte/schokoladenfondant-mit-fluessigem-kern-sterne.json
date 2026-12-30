@@ -138,6 +138,7 @@
           "text": "Kuvertüre und **60 g** Butter in der Schüssel darüber schmelzen, glatt rühren und bei **45–50 °C** abnehmen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Die Schüssel darf das Wasser nicht berühren. Danach Platte aus."
         },
         {
@@ -146,19 +147,22 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Masse hell und dickcremig ist und im Band fällt"
         },
         {
           "id": "s07",
           "text": "Schokoladenbutter in zwei Portionen mit dem Teigschaber unterheben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Mehl darübersieben, nur unterheben, bis keine Mehlnester mehr sind.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
@@ -290,19 +294,22 @@
           "text": "Mit der Palette unter das Papier fahren, den Ring mit einem Tuch fassen und umgedreht auf den Teller setzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Der Ring ist heiß."
         },
         {
           "id": "s07",
           "text": "Backpapier abziehen, Ring mit dem Tuch vorsichtig senkrecht abheben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Mit Vanilleeis und Himbeeren sofort servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Achtung: Das Ei im flüssigen Kern ist nicht durchgegart"
         }
       ]

@@ -104,13 +104,15 @@
           "id": "s03",
           "text": "Eigelb mit **15 g** Zucker verrühren und die heiße Sahnemilch unterrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
           "text": "Alles zurück in den Topf geben und auf **Stufe 3** unter Rühren auf **82 °C** bringen, nicht kochen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Topf sofort vom Herd ziehen, Platte ausschalten."
         },
         {
@@ -118,13 +120,15 @@
           "text": "Durch ein Sieb auf die Schokolade gießen und **1 Minute** stehen lassen.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "**0,5 g** Fleur de Sel zugeben und mit dem Stabmixer glatt mixen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
@@ -401,7 +405,8 @@
           "id": "s07",
           "text": "Auf **Stufe 4** gehen, **15 g** Butter und den Sirup zugeben.",
           "timer": null,
-          "waehrend": "anrichten/s05"
+          "waehrend": "anrichten/s05",
+          "direkt": true
         },
         {
           "id": "s08",
@@ -409,6 +414,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": "anrichten/s05",
+          "direkt": true,
           "fertig": "sie glänzt und der Sirup leicht dickt",
           "hinweis": "Danach den Herd ausschalten."
         },
@@ -422,13 +428,15 @@
           "id": "s03",
           "text": "Creme als Nocke auf die Brösel setzen, nicht auf die heiße Frucht.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
           "text": "Filets anlegen, Sirup aus der Pfanne in Punkten aufsetzen, mit Kakaonibs und Fleur de Sel bestreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ],
       "arbeit": 17,

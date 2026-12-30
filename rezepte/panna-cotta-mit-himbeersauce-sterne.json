@@ -169,7 +169,8 @@
           "id": "s09",
           "text": "Gelatine in der noch **60–70 °C** warmen Sahne unter Rühren auflösen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
@@ -183,13 +184,15 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Sahne leicht andickt und das Vanillemark schwebt"
         },
         {
           "id": "s12",
           "text": "In die Förmchen gießen (je ca. **160 g**) und Bläschen abnehmen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
@@ -259,6 +262,7 @@
           "text": "Vom Herd nehmen und mit dem Stabmixer pürieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Die Platte ausschalten."
         },
         {
@@ -318,13 +322,15 @@
           "text": "Die Panna cotta am Rand mit der Fingerkuppe leicht von der Wand drücken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "so kommt Luft darunter"
         },
         {
           "id": "s03",
           "text": "Kalten Teller auflegen, wenden und mit kurzem Ruck lösen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
@@ -336,7 +342,8 @@
           "id": "s05",
           "text": "**60 g** frische Himbeeren anlegen und sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

@@ -116,13 +116,15 @@
           "text": "Zwiebel und Knoblauch darin anschwitzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "beide glasig sind"
         },
         {
           "id": "s03",
           "text": "Mit den pürierten Tomaten ablöschen, Sahne und Oregano zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
@@ -210,6 +212,7 @@
           "text": "Den Topf vom Herd nehmen, den Spinat in einem Sieb kräftig ausdrücken und grob hacken.",
           "timer": null,
           "waehrend": "sauce/s04",
+          "direkt": true,
           "hinweis": "Platte ausschalten. Nasser Spinat macht die Füllung wässrig."
         },
         {
@@ -283,7 +286,8 @@
           "id": "s02",
           "text": "Den Mozzarella gut abtropfen lassen und würfeln.",
           "timer": null,
-          "waehrend": "anrichten/s01"
+          "waehrend": "anrichten/s01",
+          "direkt": true
         },
         {
           "id": "s03",

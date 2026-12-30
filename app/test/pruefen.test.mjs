@@ -22,6 +22,7 @@ const frisch = () => {
 };
 const fehlerVon = (aendere) => {
   const r = echt();
+  for (const s of r.bausteine[0].schritte) delete s.direkt; // die Fälle hier ändern, was davor steht
   aendere(r.bausteine[0].schritte, r);
   const fehler = [];
   pruefeRezept(r, NAME, fehler, []);
@@ -49,6 +50,17 @@ test('waehrend: nur auf einen früheren Schritt mit Hände-frei-Timer, als „te
     assert.match(fehlerVon((s, r) => mitZiel(s, r, falsch)).join(), /früheren Schritt/);
   }
   assert.match(fehlerVon((s, r) => { mitZiel(s, r, (b) => `${b}/${s[0].id}`); s[0].frei = false; }).join(), /ohne Hände-frei-Timer/);
+});
+
+test('direkt: nur nach einem Schritt desselben Teils, zwischen denen keine Wartezeit liegt', () => {
+  assert.deepEqual(fehlerVon((s) => { s[1].direkt = true; }), []);
+  assert.deepEqual(fehlerVon((s) => { s[1].direkt = false; }), []);
+  assert.match(fehlerVon((s) => { s[1].direkt = 'ja'; }).join(), /true oder false/);
+  assert.match(fehlerVon((s) => { s[0].direkt = true; }).join(), /am ersten Schritt/);
+  const warte = { timer: 10, frei: true, hinweis: 'Fertig, wenn weich.' };
+  assert.match(fehlerVon((s) => { Object.assign(s[1], warte, { direkt: true }); }).join(), /freien Händen/);
+  assert.match(fehlerVon((s) => { Object.assign(s[0], warte); s[1].direkt = true; }).join(), /nach einer Wartezeit/);
+  assert.deepEqual(fehlerVon((s, r) => { Object.assign(s[0], warte); Object.assign(s[1], { direkt: true, waehrend: `${r.bausteine[0].id}/${s[0].id}` }); }), []);
 });
 
 test('ein Rezept, das nach dem Einfrieren dazukommt: Seine IDs werden ebenso wenig wiederverwendet', () => {

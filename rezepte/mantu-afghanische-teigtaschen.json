@@ -176,13 +176,15 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Zwiebel glasig ist"
         },
         {
           "id": "s04",
           "text": "**115 g** passierte Tomaten, **0,5 TL** Knoblauchpulver und **0,5 TL** Pfeffer einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
@@ -190,6 +192,7 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Sauce leicht eingedickt ist"
         },
         {
@@ -198,13 +201,15 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Sauce sämig ist"
         },
         {
           "id": "s07",
           "text": "Mit Salz abschmecken und zugedeckt beiseitestellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     },
@@ -401,25 +406,29 @@
           "text": "Die Platte längs halbieren und in Quadrate mit **7 cm** Kantenlänge schneiden.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nur eine Platte schneiden und füllen, sonst trocknet sie aus. Abschnitte sammeln."
         },
         {
           "id": "s04",
           "text": "Je **1 TL** Füllung, leicht gehäuft, mittig auf jedes Quadrat setzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Gegenüberliegende Ecken über der Füllung zusammendrücken, dann das andere Eckenpaar dazunehmen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "Die offenen Kanten fest zusammendrücken, sodass ein geschlossenes Päckchen entsteht.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Klebt der Teig nicht, die Ränder mit Wasser betupfen."
         },
         {
@@ -427,6 +436,7 @@
           "text": "Fertige Mantu auf ein bemehltes Brett setzen und feucht abdecken, übrige Teigstücke und zuletzt die verkneteten Abschnitte ebenso verarbeiten.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ergibt ca. {36} Mantu. Dauert das Falten lange, die fertigen kühl stellen."
         },
         {
@@ -487,13 +497,15 @@
           "id": "s12",
           "text": "Mit warmer Tomatensauce und weiterer Joghurtsauce übergießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
           "text": "Mit frischem Koriander garnieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

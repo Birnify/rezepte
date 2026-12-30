@@ -145,6 +145,7 @@
           "timer": 6,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nur alle 2 Minuten wenden.",
           "fertig": "sie rundum goldbraun sind"
         },
@@ -154,6 +155,7 @@
           "timer": 4,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "der Spargel Farbe hat, aber noch Biss"
         },
         {
@@ -162,6 +164,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Liegen lassen, damit sie braten und nicht dünsten.",
           "fertig": "die Pilze goldbraun sind"
         },
@@ -171,6 +174,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Schalotte glasig ist"
         },
         {
@@ -178,6 +182,7 @@
           "text": "Schupfnudeln zurück in die Pfanne geben, **1,5 EL** Bärlauchbutter zugeben und alles darin schwenken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Butter geschmolzen ist und alles überzieht"
         },
         {
@@ -186,6 +191,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Vorsichtig salzen, vieles ist schon gesalzen.",
           "fertig": "die Tomaten heiß und leicht weich sind"
         },
@@ -193,7 +199,8 @@
           "id": "s10",
           "text": "Pinienkerne unterheben und mit **25 g** gehobeltem Parmesan bestreut servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

@@ -274,6 +274,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Es kann spritzen. Zu viel Fett: bis auf etwa {2} EL abgießen.",
           "fertig": "das Fett austritt und sich die Ränder bräunen und wellen"
         },
@@ -283,6 +284,7 @@
           "timer": 0.5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Fett rot ist und die Paste duftet"
         },
         {
@@ -290,7 +292,8 @@
           "text": "Knoblauch, Ingwer und Sojabohnen **30 Sekunden** mitbraten.",
           "timer": 0.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s16",
@@ -298,6 +301,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Bohnen ganz heiß sind und die Sauce alles glänzend überzieht"
         },
         {
@@ -305,6 +309,7 @@
           "text": "Mit Pfeffer abschmecken und die Erdnüsse darüberstreuen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Erst kosten: Bohnenpaste und Sojabohnen sind salzig. Danach den Herd ausschalten."
         }
       ]

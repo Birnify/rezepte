@@ -294,13 +294,15 @@
           "text": "Kartoffeln **2 Minuten** darin schwenken, bis sie heiß und glänzend sind.",
           "timer": 2,
           "frei": false,
-          "waehrend": "anrichten/s04"
+          "waehrend": "anrichten/s04",
+          "direkt": true
         },
         {
           "id": "s03",
           "text": "Petersilie unterheben, mit Salz würzen und zugedeckt auf **Stufe 1** warm halten.",
           "timer": null,
-          "waehrend": "anrichten/s04"
+          "waehrend": "anrichten/s04",
+          "direkt": true
         },
         {
           "id": "s05",
@@ -315,6 +317,7 @@
           "timer": 1.5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Fett bei 165–175 °C halten: zu heiß Stufe 4, zu kalt Stufe 7."
         },
         {
@@ -322,13 +325,15 @@
           "text": "Wenden und weitere **1,5–2 Minuten** backen, dabei rütteln und Fett darüberlöffeln. Dann auf Küchenpapier legen.",
           "timer": 1.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
           "text": "Wieder **170 °C** abwarten, dann das zweite Schnitzel genauso würzen und panieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nur ein Schnitzel? Weiter bis zum Servieren. Ab {=3}: Fertige bei 80 °C warm halten."
         },
         {
@@ -337,6 +342,7 @@
           "timer": 1.5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Fett bei 165–175 °C halten: zu heiß Stufe 4, zu kalt Stufe 7."
         },
         {
@@ -345,6 +351,7 @@
           "timer": 1.5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Weitere Schnitzel genauso, erst bei 170 °C. Die Zeit dann selbst im Blick halten."
         },
         {
@@ -352,6 +359,7 @@
           "text": "Schnitzel mit Zitronenspalten und Kartoffeln sofort auf den warmen Tellern servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Herd und Ofen aus. Nichts auf die Panade legen, sonst weicht sie auf."
         }
       ]

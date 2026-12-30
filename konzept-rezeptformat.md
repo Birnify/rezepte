@@ -62,6 +62,8 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 
 **Parallel:** `waehrend` nennt einen früheren Schritt mit Timer und `frei: true` als `"baustein/schritt"` (`"jus/s04"`), sonst `null`. Der Satz beginnt nicht mit „(Während …)"; die App setzt das Etikett („solange die Jus gart") und nur, wenn beide in derselben Sitzung offen sind. Der Schritt muss auch allein verständlich sein. Gut: „Ricotta im Passiertuch abtropfen lassen." Schlecht: „Inzwischen die zweite Hälfte ebenso."
 
+**Direkt:** `direkt: true` heißt: Dieser Schritt duldet keine Pause nach dem Schritt davor im selben Baustein (heiße Pfanne, warme Masse, Eischnee, blanchieren und abschrecken, sofort servieren). Die Kochfolge legt dann nichts dazwischen. Nicht am ersten Schritt, nicht an Schritten mit `frei: true` (die folgen ohnehin sofort) und nicht nach einer Wartezeit. `false` heißt: klingt eilig, ist aber geprüft und kann warten. Fehlt das Feld bei „sofort", „zügig", „noch warm", „unterheben", warnt `pruefen.mjs`.
+
 ## 5. Kopfdaten
 
 | Regel | Gut | Schlecht |
@@ -85,6 +87,7 @@ Die App rechnet im Schritttext die fetten Mengen der Zutaten um, sonst nur Zahle
 | Schritt `id` (Pflicht, vergibt `--ids`) | Kochstand, Timer und `waehrend` bleiben richtig, wenn sich das Rezept ändert | unsichtbar |
 | Schritt `fertig` ≤ 90 Zeichen (8.2) | Fertig-Zeichen auf der Karte und nach der Wartezeit | „Fertig, wenn …" |
 | Schritt `dabei` ≤ 40 Zeichen, nur bei `frei: true`; kurzer Text ohne Punkt, der Satz nennt es ebenfalls | Hände frei heißt nicht: gar nichts tun | Teilseite und ganzes Rezept: „Hände frei · 1 Std. 30 Min. · alle 15 Min. rühren" |
+| Schritt `direkt` (nur wo nötig) | Zusammengehöriges bleibt zusammen, auch wenn mehrere Teile nebeneinander laufen | Kochfolge |
 | Schritt `geraet` (8.3) | Ofen wird nicht doppelt belegt | Kochfolge, Ablauf-Blatt |
 | Rezept `ansatz` (8.4) | Unteilbares rechnet in ganzen Ansätzen | Portionsregler |
 | Rezept `portionenBis` (8.4) | Bis hierhin reicht der genannte Schnellkochtopf | darüber nennen Portionsregler, Geräteliste und Bereitstellen die nötige Topfgröße |

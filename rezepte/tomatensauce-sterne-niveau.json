@@ -165,6 +165,7 @@
           "timer": 8,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Keine Farbe nehmen lassen, es soll nicht brutzeln.",
           "fertig": "die Schalotten glasig sind und süß riechen"
         },
@@ -174,25 +175,29 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Mark etwas dunkler ist und leicht ansetzt"
         },
         {
           "id": "s06",
           "text": "Tomaten zugeben, Dosen mit **150 ml** Wasser ausspülen und angießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
           "text": "**4 g** Salz, Zucker, Lorbeerblatt und Thymian zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Unter Rühren auf **Stufe 6** einmal aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
@@ -289,6 +294,7 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Sauce den Löffel deckt und keinen Wasserrand mehr zieht"
         },
         {
@@ -296,6 +302,7 @@
           "text": "Vom Herd nehmen und die kalte Butter einrühren, bis sie glänzt.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         },
         {

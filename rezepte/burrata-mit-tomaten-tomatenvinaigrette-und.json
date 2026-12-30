@@ -96,6 +96,7 @@
           "text": "Basilikum **10 Sekunden** blanchieren und sofort ins Eiswasser geben.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Danach den Herd ausschalten."
         },
         {
@@ -291,7 +292,8 @@
           "id": "s03",
           "text": "Eine Seite mit der Schnittfläche der Knoblauchzehe abreiben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     },

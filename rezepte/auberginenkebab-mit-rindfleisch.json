@@ -268,13 +268,15 @@
           "id": "s04",
           "text": "Mit Salz, Pfeffer und Pul Biber abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Das weiche Fleisch samt Bratensaft zugeben und kurz mitbraten.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Danach beide Platten ausschalten. Für die Sauce neu Wasser aufkochen."
         }
       ]
@@ -346,13 +348,15 @@
           "id": "s02",
           "text": "**70 ml** kochendes Wasser zugießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s03",
           "text": "Mit Salz und Pfeffer abschmecken, aufkochen und den Herd ausschalten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ],
       "braucht": [

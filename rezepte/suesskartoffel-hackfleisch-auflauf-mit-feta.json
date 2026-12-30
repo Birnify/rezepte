@@ -163,6 +163,7 @@
           "text": "Tomatenmark und Oregano unterrühren, mit Salz und Pfeffer würzen und die Pfanne vom Herd ziehen.",
           "timer": null,
           "waehrend": "auflauf/s03",
+          "direkt": true,
           "hinweis": "Nur die Platte unter der Pfanne ausschalten, der Topf kocht weiter."
         },
         {

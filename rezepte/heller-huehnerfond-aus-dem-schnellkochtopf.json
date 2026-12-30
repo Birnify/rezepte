@@ -154,7 +154,8 @@
           "id": "s05",
           "text": "Alles in ein Sieb abgießen und das Blanchierwasser wegschütten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",

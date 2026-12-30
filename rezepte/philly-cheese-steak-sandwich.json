@@ -141,6 +141,7 @@
           "timer": 8,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Gelegentlich umrühren.",
           "fertig": "die Zwiebeln weich und leicht gebräunt sind"
         },
@@ -149,26 +150,30 @@
           "text": "Knoblauch, Salz und Pfeffer zum Gemüse geben und **30 Sekunden** mitbraten.",
           "timer": 0.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Alles auf eine Seite der Pfanne schieben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "Auf **Stufe 7** schalten, Rindersteak auf die freie Fläche geben, salzen, höchstens **2 Minuten** braten, dann alles vermischen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
           "text": "Die Mischung in der Pfanne in Portionen teilen, je Brötchen eine, und mit dem Provolone belegen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Auf Stufe 3 stellen und zudecken: Der Käse schmilzt in 1–2 Minuten.",
           "fertig": "der Käse geschmolzen ist"
         },
@@ -176,7 +181,8 @@
           "id": "s08",
           "text": "Herd ausschalten, je eine Portion auf eine Brötchenunterseite geben und mit der Oberseite bedecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

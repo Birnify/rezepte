@@ -70,6 +70,22 @@ function pruefeVorschau(wurzel, rezepte, warnungen) {
   return gut;
 }
 
+const EILIG = /(?<!\p{L})(sofort|zügig|rasch|unterheben|gleich danach|noch (heiß|warm)\p{L}*)(?!\p{L})/iu;
+
+/** `direkt`: Der Schritt duldet keine Pause nach dem davor; die Kochfolge legt nichts dazwischen. `false` heißt: geprüft, er kann warten. */
+function pruefeDirekt(s, davor, teil, wo, fehler, warnungen) {
+  const in_ = davor?.waehrend?.startsWith?.(`${teil}/`) ? davor.waehrend : null;
+  const nachWartezeit = davor && s.waehrend !== `${teil}/${davor.id}` && (davor.frei === true || (in_ !== null && s.waehrend !== in_));
+  if (s.direkt === undefined) {
+    if (davor && !nachWartezeit && s.frei !== true && EILIG.test(s.text)) warnungen.push(`${wo}: klingt eilig, aber „direkt" fehlt (true: keine Pause nach dem Schritt davor; false: geprüft, er kann warten).`);
+    return;
+  }
+  if (typeof s.direkt !== 'boolean') fehler.push(`${wo}: „direkt" muss true oder false sein.`);
+  else if (s.direkt && !davor) fehler.push(`${wo}: „direkt" am ersten Schritt, davor steht nichts.`);
+  else if (s.direkt && s.frei === true) fehler.push(`${wo}: „direkt" an einem Schritt mit freien Händen; er kommt ohnehin sofort.`);
+  else if (s.direkt && nachWartezeit) fehler.push(`${wo}: „direkt" nach einer Wartezeit; dazwischen kann Zeit liegen.`);
+}
+
 function pruefeName(name, wo, fehler) {
   if (!istText(name)) fehler.push(`${wo}: Zutatenname fehlt.`);
   else if (!/^\p{Lu}/u.test(name)) fehler.push(`${wo}: Zutatenname „${name}" muss groß beginnen.`);
@@ -201,6 +217,7 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
         if (!ziel) fehler.push(`${swo}: „waehrend" muss null sein oder einen früheren Schritt als „teil/schritt" nennen.`);
         else if (!ziel.timer || ziel.frei !== true) fehler.push(`${swo}: „waehrend" nennt ${s.waehrend}, einen Schritt ohne Hände-frei-Timer.`);
       }
+      pruefeDirekt(s, b.schritte[j - 1], b.id, swo, fehler, warnungen);
       fruehere.set(`${b.id}/${s.id}`, s);
     });
     // `arbeit` ist die ganze Zeit, in der man am Teil steht: Weniger als das Dabeibleiben kann es nicht sein.

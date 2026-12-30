@@ -111,7 +111,8 @@
           "id": "s05",
           "text": "**15 g** Tomatenmark kurz mitrösten und mit **500 ml** Wasser aufgießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
@@ -287,14 +288,16 @@
           "id": "s02",
           "text": "Mit Weißwein ablöschen.",
           "timer": null,
-          "waehrend": "weinbasis/s05"
+          "waehrend": "weinbasis/s05",
+          "direkt": true
         },
         {
           "id": "s03",
           "text": "In **8–10 Minuten** auf **Stufe 6–7** auf **ein Drittel** einkochen.",
           "timer": 8,
           "frei": false,
-          "waehrend": "weinbasis/s05"
+          "waehrend": "weinbasis/s05",
+          "direkt": true
         },
         {
           "id": "s04",
@@ -390,13 +393,15 @@
           "text": "Garnelen trocken tupfen und in der Pfanne **60–90 Sekunden** pro Seite braten.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "sie außen rosa und innen gerade nicht mehr glasig sind"
         },
         {
           "id": "s06",
           "text": "Garnelen auf einen Teller geben, abdecken und die Kochstelle der Pfanne ausschalten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s02",
@@ -418,6 +423,7 @@
           "text": "**60 g** kalte Butter stückchenweise einrühren.",
           "timer": null,
           "waehrend": "anrichten/s02",
+          "direkt": true,
           "fertig": "die Sauce glänzt und leicht cremig ist",
           "hinweis": "Bricht die Sauce: {=1} EL kaltes Wasser einrühren."
         },
@@ -438,25 +444,29 @@
           "text": "Nudeln mit etwas Nudelwasser auf **Stufe 2** in der Sauce schwenken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Sauce sämig an den Nudeln haftet"
         },
         {
           "id": "s11",
           "text": "Knoblauch entfernen und die geschmorten Tomaten samt Öl unterheben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Pasta auf den warmen Tellern zu Nestern drehen, Garnelen daraufsetzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
           "text": "Mit Basilikum, Petersilie, restlichem Zitronenabrieb und wenig Olivenöl vollenden.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Sofort servieren"
         }
       ]

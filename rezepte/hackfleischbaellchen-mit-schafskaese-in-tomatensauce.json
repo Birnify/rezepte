@@ -164,6 +164,7 @@
           "text": "Klößchen **6–8 Minuten** rundherum anbraten und in eine Auflaufform setzen.",
           "timer": 6,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Das Bratfett in der Pfanne lassen, darin entsteht die Sauce.",
           "fertig": "die Klößchen rundherum braun sind",
           "frei": false
@@ -271,20 +272,23 @@
           "id": "s02",
           "text": "Das Mehl darüberstäuben und unter Rühren kurz anschwitzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s03",
           "text": "Unter ständigem Rühren Fleischbrühe und passierte Tomaten zugeben.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Wasser nur nach Bedarf, die Sauce soll nicht zu dünn werden."
         },
         {
           "id": "s04",
           "text": "Mit Zucker, Pfeffer und bei Bedarf Salz abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",

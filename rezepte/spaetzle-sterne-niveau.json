@@ -208,13 +208,15 @@
           "id": "s13",
           "text": "Brett schräg über den Topf halten, die Kante knapp über dem Kochwasser.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s14",
           "text": "**3–4 mm** schmale Streifen in den Topf schaben, nach jedem dritten Zug die Klinge eintauchen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Kurze, schnelle Züge; Klinge flach führen"
         },
         {
@@ -223,13 +225,15 @@
           "timer": 0.5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "zusammen etwa 90 Sekunden"
         },
         {
           "id": "s16",
           "text": "Mit der Schaumkelle herausheben und **5 Sekunden** in Eiswasser tauchen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s17",
@@ -255,13 +259,15 @@
           "text": "Spätzle **2 Minuten** schwenken, bis sie heiß sind und glänzen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s21",
           "text": "Mit Salz und nach Wunsch Muskat abschmecken, sofort servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         }
       ]

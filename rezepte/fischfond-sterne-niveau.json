@@ -199,7 +199,8 @@
           "text": "Das Gemüse darin **5 Minuten** ohne Farbe anschwitzen.",
           "timer": 5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
@@ -207,6 +208,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nichts darf bräunen.",
           "fertig": "das Fleisch an den Gräten weiß ist"
         },
@@ -214,39 +216,45 @@
           "id": "s11",
           "text": "Mit **150 ml** Weißwein und **50 ml** Noilly Prat ablöschen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Etwa **3 Minuten** auf **Stufe 7** auf die Hälfte einkochen.",
           "timer": 3,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
           "text": "**1,2 l** kaltes Wasser angießen, die Gräten sollen knapp bedeckt sein.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s14",
           "text": "In etwa **10 Minuten** auf **Stufe 6** langsam bis kurz vor den Siedepunkt bringen.",
           "timer": 10,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s15",
           "text": "Den Schaum sorgfältig abschöpfen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s16",
           "text": "Lorbeerblatt, **5** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s17",
@@ -295,6 +303,7 @@
           "text": "Den Fond im Eiswasserbad rasch abkühlen, dann abgedeckt kalt stellen oder flach einfrieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": false,
           "hinweis": "Kühlschrank höchstens 2 Tage, Tiefkühler 3 Monate."
         }
       ]

@@ -151,7 +151,8 @@
           "id": "s10",
           "text": "Tiefe Teller mit heißem Leitungswasser füllen, damit sie warm sind.",
           "timer": null,
-          "waehrend": "carbonara/s02"
+          "waehrend": "carbonara/s02",
+          "direkt": true
         },
         {
           "id": "s05",
@@ -165,6 +166,7 @@
           "text": "Pfanne kurz abkühlen lassen. Ei-Pecorino-Mischung und **50 ml** Nudelwasser zugeben und zügig rühren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nicht mehr erhitzen, sonst stockt das Ei. Zu fest: schluckweise mehr Nudelwasser.",
           "fertig": "die Sauce cremig ist und an den Spaghetti haftet"
         },
@@ -172,7 +174,8 @@
           "id": "s07",
           "text": "Teller ausleeren und abtrocknen, Spaghetti anrichten und nach Belieben mit Pfeffer bestreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

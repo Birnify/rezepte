@@ -155,7 +155,8 @@
           "id": "s04",
           "text": "Alles in ein Sieb abgießen und das Blanchierwasser wegschütten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
@@ -215,6 +216,7 @@
           "text": "Füllstand prüfen: Liegt er über der Zwei-Drittel-Marke (4 l), etwas Flüssigkeit abnehmen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Bei starkem Schäumen nennt Fissler nur die halbe Füllung."
         },
         {
@@ -222,6 +224,7 @@
           "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Achtung: Topf steht unter Druck"
         },
         {

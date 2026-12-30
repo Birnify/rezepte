@@ -124,6 +124,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Fleisch außen gebräunt und innen noch rosa ist",
           "hinweis": "Höchstens {=250} g auf einmal, sonst zieht es Wasser und wird grau."
         },
@@ -133,6 +134,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Die Marinade muss richtig kochen. Danach den Herd ausschalten."
         }
       ]

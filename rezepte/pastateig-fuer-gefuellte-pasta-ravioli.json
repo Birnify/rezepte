@@ -330,6 +330,7 @@
           "text": "Ohne Falten bis zur letzten Stufe walzen (ca. **0,6–0,7 mm**), eine Bahn, sofort füllen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nicht antrocknen lassen. Reißt der Teig: nur bis zur vorletzten Stufe walzen.",
           "fertig": "die Hand durch den Teig scheint"
         },
@@ -337,13 +338,15 @@
           "id": "s06",
           "text": "Bahn auf die leicht mit Semola rimacinata bestäubte Fläche legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
           "text": "Auf die vordere Hälfte je **10 g** Füllung mit **6,5 cm** Abstand setzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Von Mitte zu Mitte, etwa walnussgroß."
         },
         {
@@ -351,6 +354,7 @@
           "text": "Die freie Hälfte hauchdünn anfeuchten und locker über die Füllung klappen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Mit Pinsel oder Sprühstoß."
         },
         {
@@ -358,6 +362,7 @@
           "text": "Mit den Fingerkanten am Falz, dann dazwischen andrücken, Luft ausstreichen, Rand schließen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Achtung: Luftblasen lassen sie platzen"
         },
         {
@@ -365,6 +370,7 @@
           "text": "Ca. **6 cm** große Ravioli schneiden, Ränder nachdrücken, getrennt auf ein mit Semola rimacinata bestreutes Tuch legen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Mit dem Teigrad."
         },
         {
@@ -395,7 +401,8 @@
           "id": "s17",
           "text": "Salbei in die Butter geben, **20 Sekunden** knusprig werden lassen, Pfanne wegziehen.",
           "timer": null,
-          "waehrend": "ravioli/s14"
+          "waehrend": "ravioli/s14",
+          "direkt": true
         },
         {
           "id": "s15",
@@ -408,13 +415,15 @@
           "id": "s21",
           "text": "**{3} EL** Nudelwasser und **{1} TL** Saft der Bio-Zitrone in die Butter schwenken, Pfanne auf **Stufe 2** stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s18",
           "text": "Ravioli ins leise wallende Wasser gleiten lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s19",
@@ -422,6 +431,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "sie oben schwimmen und der Rand noch leichten Biss hat"
         },
         {
@@ -429,6 +439,7 @@
           "text": "Ravioli mit der Schaumkelle in die Pfanne heben.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Danach die Platte unter dem Wasser ausschalten."
         },
         {
@@ -436,20 +447,23 @@
           "text": "Auf **Stufe 4** **30 Sekunden** vorsichtig schwenken, bis die Ravioli glänzen.",
           "timer": 0.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s24",
           "text": "Mit Salz abschmecken, auf warme Teller legen, übrige Butter und Salbei darüber.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         },
         {
           "id": "s25",
           "text": "Mit Parmigiano, abgeriebener Schale der Bio-Zitrone und weißem Pfeffer vollenden, sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

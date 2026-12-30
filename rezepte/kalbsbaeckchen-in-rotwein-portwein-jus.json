@@ -249,19 +249,22 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Locker belegen. Der Timer gilt je Durchgang."
         },
         {
           "id": "s07",
           "text": "Die Abschnitte mitbraten, dann alles herausnehmen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Das Fett bis auf etwa **{2} EL** abgießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
@@ -269,6 +272,7 @@
           "timer": 10,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Kanten dunkel karamellisiert sind"
         },
         {
@@ -277,6 +281,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Mark rostbraun ist und süßlich riecht"
         },
         {
@@ -294,25 +299,29 @@
           "timer": 15,
           "frei": false,
           "waehrend": "schmorfleisch/s03",
+          "direkt": true,
           "fertig": "das Gemüse glänzend überzogen ist"
         },
         {
           "id": "s12",
           "text": "Bäckchen, Abschnitte, **6 Zweige** Thymian und **1 Zweig** Rosmarin zum Gemüse geben.",
           "timer": null,
-          "waehrend": "schmorfleisch/s03"
+          "waehrend": "schmorfleisch/s03",
+          "direkt": true
         },
         {
           "id": "s13",
           "text": "Mit dem Kalbsfond auffüllen, bis das Fleisch knapp bedeckt ist, sonst Wasser ergänzen.",
           "timer": null,
-          "waehrend": "schmorfleisch/s03"
+          "waehrend": "schmorfleisch/s03",
+          "direkt": true
         },
         {
           "id": "s14",
           "text": "Auf **Stufe 8** aufkochen, Backpapier direkt auf die Oberfläche legen und den Deckel auflegen.",
           "timer": null,
-          "waehrend": "schmorfleisch/s03"
+          "waehrend": "schmorfleisch/s03",
+          "direkt": true
         },
         {
           "id": "s15",
@@ -410,7 +419,8 @@
           "id": "s05",
           "text": "Die Demi-Glace zugeben, falls du sie verwendest.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
@@ -518,19 +528,22 @@
           "text": "Die Jus aus der Form zur restlichen Jus geben, auf **Stufe 7** kurz aufkochen und vom Herd nehmen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Bäckchen im ausgeschalteten Ofen warm halten."
         },
         {
           "id": "s07",
           "text": "**8 ml** Sherryessig zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "**80 g** kalte Butter Würfel für Würfel einschwenken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Danach nicht mehr kochen lassen."
         },
         {
@@ -538,13 +551,15 @@
           "text": "Bäckchen auf vorgewärmte Teller legen und mit Jus überziehen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Große ganz lassen, kleine zu zweit."
         },
         {
           "id": "s10",
           "text": "Mit etwas Fleur de Sel und ein paar Thymianblättchen vollenden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

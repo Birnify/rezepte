@@ -185,7 +185,8 @@
           "id": "s06",
           "text": "Zwiebeln, Karotten, Lauch, Knollensellerie, Fenchel, Champignons und Knoblauch zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
@@ -193,26 +194,30 @@
           "timer": 8,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Das Gemüse darf keine Farbe nehmen"
         },
         {
           "id": "s08",
           "text": "Mit **100 ml** Weißwein ablöschen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
           "text": "In etwa **2 Minuten** fast vollständig einkochen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
           "text": "Tomaten, Steinpilze samt Einweichwasser und restliche **2 l** Wasser zugeben.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Höchstens Zwei-Drittel-Marke (4 l)"
         },
         {
@@ -220,6 +225,7 @@
           "text": "**2** Lorbeerblätter, **8** Pfefferkörner, Thymian und Petersilienstiele zugeben.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Bei starkem Schäumen nennt Fissler nur die halbe Füllung."
         },
         {
@@ -227,6 +233,7 @@
           "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Achtung: Topf steht unter Druck"
         },
         {
@@ -272,6 +279,7 @@
           "text": "Den Fond im Eiswasserbad rasch abkühlen, dann abgedeckt kalt stellen oder flach einfrieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": false,
           "hinweis": "Kühlschrank 3–4 Tage, Tiefkühler 6 Monate."
         }
       ]

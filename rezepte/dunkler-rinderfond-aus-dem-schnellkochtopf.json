@@ -241,19 +241,22 @@
           "text": "Mit **200 ml** Rotwein in zwei Portionen ablöschen, jede fast ganz einkochen (zusammen **6 Minuten**).",
           "timer": 6,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
           "text": "**300 ml** vom Wasser angießen und den Bratensatz mit dem Holzspatel vollständig lösen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s14",
           "text": "Alles in den Schnellkochtopf gießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s15",
@@ -274,25 +277,29 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Gründlich abschäumen: Bei starkem Schäumen nennt Fissler nur die halbe Füllung."
         },
         {
           "id": "s18",
           "text": "Knoblauch, **2** Lorbeerblätter, **8** Pfefferkörner und **3** Pimentkörner zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s19",
           "text": "**4 Zweige** Thymian und **6** Petersilienstiele zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s20",
           "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Achtung: Topf steht unter Druck"
         },
         {

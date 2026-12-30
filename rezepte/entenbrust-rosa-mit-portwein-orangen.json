@@ -142,25 +142,29 @@
           "text": "Brüste wenden und die Fleischseite **1 Minute** auf **Stufe 6** anbraten.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Schnittkanten mit der Zange je **20 Sekunden** an den Boden drücken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
           "text": "Herd aus, Fett bis auf ca. **{=1} EL** abgießen und aufheben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s14",
           "text": "Mit der Haut nach oben auf das Gitter im Ofen legen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "geraet": { "name": "ofen", "grad": 140, "art": "Ober-/Unterhitze" }
         },
         {
@@ -168,6 +172,7 @@
           "text": "Thermometer seitlich in die Mitte der dicksten Stelle stecken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "geraet": { "name": "ofen", "grad": 140, "art": "Ober-/Unterhitze" }
         },
         {
@@ -263,32 +268,37 @@
           "text": "Schalotte darin **3 Minuten** weich schwitzen.",
           "timer": 3,
           "frei": false,
-          "waehrend": "ente/s01"
+          "waehrend": "ente/s01",
+          "direkt": true
         },
         {
           "id": "s03",
           "text": "Thymian und Pfefferkörner zugeben.",
           "timer": null,
-          "waehrend": "ente/s01"
+          "waehrend": "ente/s01",
+          "direkt": true
         },
         {
           "id": "s04",
           "text": "Mit **60 ml** Portwein und **60 ml** Orangensaft ablöschen.",
           "timer": null,
-          "waehrend": "ente/s01"
+          "waehrend": "ente/s01",
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "In **5–6 Minuten** auf ca. **{2} EL** sirupartig auf **Stufe 7** einkochen.",
           "timer": 5,
           "frei": false,
-          "waehrend": "ente/s01"
+          "waehrend": "ente/s01",
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "**300 ml** Kalbsfond angießen.",
           "timer": null,
-          "waehrend": "ente/s01"
+          "waehrend": "ente/s01",
+          "direkt": true
         },
         {
           "id": "s07",
@@ -296,6 +306,7 @@
           "timer": 10,
           "frei": false,
           "waehrend": "ente/s01",
+          "direkt": true,
           "hinweis": "Dabei Schaum abheben"
         }
       ]
@@ -388,13 +399,15 @@
           "timer": 2,
           "frei": false,
           "waehrend": "ente/s17",
+          "direkt": true,
           "hinweis": "Nur der Streifen, ohne Weißes."
         },
         {
           "id": "s04",
           "text": "Jus durch ein feines Sieb in einen kleinen Topf passieren, Schalotten mit einem Löffel ausdrücken.",
           "timer": null,
-          "waehrend": "ente/s17"
+          "waehrend": "ente/s17",
+          "direkt": true
         },
         {
           "id": "s05",
@@ -407,13 +420,15 @@
           "id": "s06",
           "text": "Den ausgetretenen Fleischsaft einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
           "text": "**15 g** eiskalte Butter würfelweise einschwenken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "der Jus glänzt und den Löffel überzieht"
         },
         {
@@ -421,6 +436,7 @@
           "text": "Mit **0,5 TL** Sherryessig und Salz abschmecken, nicht mehr kochen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Danach Herd aus. Zu dick: **1–2 EL** Wasser einrühren."
         },
         {
@@ -428,31 +444,36 @@
           "text": "Brüste, Haut unten, quer zur Faser in **1 cm** Scheiben schneiden.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "So bricht die knusprige Haut nicht"
         },
         {
           "id": "s10",
           "text": "Schnittflächen mit Meersalzflocken und Pfeffer würzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s11",
           "text": "Beilage, z. B. Püree als Nocke, links auf die warmen Teller setzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Je Teller **5–6** Scheiben Ente leicht gefächert, Haut oben, anlegen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
           "text": "Jus als Spiegel daneben gießen, nicht über die Haut.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

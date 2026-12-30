@@ -160,6 +160,7 @@
           "timer": 8,
           "frei": false,
           "waehrend": "gratin/s01",
+          "direkt": true,
           "hinweis": "Am besten mit dem Teigschaber lösen",
           "fertig": "die Scheiben biegsam, aber noch nicht gar sind und die Flüssigkeit leicht sämig ist"
         },
@@ -168,6 +169,7 @@
           "text": "Knoblauch und Thymian herausnehmen und abschmecken.",
           "timer": null,
           "waehrend": "gratin/s01",
+          "direkt": true,
           "hinweis": "Topf vom Herd ziehen, Platte aus. Deutlich gesalzen ist richtig."
         },
         {
@@ -175,6 +177,7 @@
           "text": "Kartoffeln mit der Schaumkelle flach in die Form schichten.",
           "timer": null,
           "waehrend": "gratin/s01",
+          "direkt": true,
           "hinweis": "Oberste Lage dachziegelartig"
         },
         {
@@ -182,6 +185,7 @@
           "text": "Flüssigkeit angießen, bis sie die oberste Lage gerade erreicht.",
           "timer": null,
           "waehrend": "gratin/s01",
+          "direkt": true,
           "hinweis": "Nicht bedecken"
         },
         {
@@ -254,7 +258,8 @@
           "id": "s04",
           "text": "Mit der Palette auf den vorgewärmten Teller setzen, Kruste oben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

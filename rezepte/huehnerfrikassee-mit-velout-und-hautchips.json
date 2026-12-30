@@ -195,7 +195,8 @@
           "id": "s11",
           "text": "Den Schaum gründlich abschöpfen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
@@ -271,6 +272,7 @@
           "text": "Restliche Fettaugen abschöpfen und mit wenig Salz würzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Für morgen: abkühlen lassen, binnen 2 Std. kalt stellen."
         }
       ]
@@ -328,6 +330,7 @@
           "timer": 12,
           "frei": false,
           "waehrend": "huhn/s02",
+          "direkt": true,
           "fertig": "die Brust im Kern 3 Minuten lang 65 °C hat"
         },
         {
@@ -601,26 +604,30 @@
           "id": "s02",
           "text": "Schalotte und Champignonstiele darin farblos anschwitzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s03",
           "text": "Mit **25 g** Mehl bestäuben und **2 Minuten** ohne Farbe mitschwitzen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
           "text": "Mit Weißwein und Martini ablöschen und glatt rühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Nach und nach **{500} ml** heißen Pochierfond einrühren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Fehlt etwas Fond, mit Wasser auffüllen."
         },
         {
@@ -644,19 +651,22 @@
           "text": "Auf **Stufe 5** in etwa **8 Minuten** unter Rühren einkochen, bis die Sauce den Löffelrücken überzieht.",
           "timer": 8,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
           "text": "Die Sauce durch ein feines Sieb in einen zweiten Topf passieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
           "text": "Vom Herd ziehen. Eigelb mit **2 EL** Sahne verquirlen, etwas heiße Sauce einrühren, alles zurück in den Topf.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Achtung: ab jetzt nicht mehr kochen"
         },
         {
@@ -788,13 +798,15 @@
           "text": "Mit Reis anrichten und mit **1 EL** Kerbel oder Petersilie bestreuen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ofen ausschalten."
         },
         {
           "id": "s04",
           "text": "Die Hautchips grob gebrochen obenauf setzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

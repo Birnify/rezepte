@@ -105,6 +105,7 @@
           "text": "Sofort in die kalte Schüssel geben, abdecken und kalt stellen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Geschnitten höchstens 2 Stunden aufheben"
         }
       ]
@@ -299,6 +300,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Brot goldbraun und knusprig ist"
         },
         {
@@ -306,6 +308,7 @@
           "text": "Auf Küchenpapier legen und leicht salzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         }
       ]
@@ -381,56 +384,65 @@
           "id": "s02",
           "text": "Mit **1 g** feinem Salz und **{6–8} Umdrehungen** Pfeffer würzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s03",
           "text": "Mit einem Löffel nur locker unterheben, bis alles verteilt ist.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
           "text": "Abschmecken und in Prisen nachsalzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Bei Bedarf mit Tropfen Zitronensaft oder Tabasco nachwürzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "Ringe auf die kalten Teller setzen und das Tatar einfüllen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
           "text": "Mit dem Löffelrücken nur leicht andrücken und eine Mulde formen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Den Ring gerade nach oben abziehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
           "text": "Je **1** Eigelb in die Mulde setzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Achtung: Eigelb bleibt roh"
         },
         {
           "id": "s10",
           "text": "Mit Fleur de Sel und Pfeffer bestreuen, sofort mit Röstbrot servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

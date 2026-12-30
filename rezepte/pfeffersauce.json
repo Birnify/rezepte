@@ -148,6 +148,7 @@
           "text": "Zwiebel und Knoblauch zugeben und **2 Minuten** glasig anschwitzen.",
           "timer": 2,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Zwiebel und der Knoblauch duften",
           "frei": false
         },
@@ -156,6 +157,7 @@
           "text": "Tomatenmark unterrühren und **1 Minute** anrösten.",
           "timer": 1,
           "waehrend": null,
+          "direkt": true,
           "frei": false,
           "fertig": "es etwas dunkler ist"
         },
@@ -164,6 +166,7 @@
           "text": "Mehl darüberstäuben und **1 Minute** unter Rühren anrösten.",
           "timer": 1,
           "waehrend": null,
+          "direkt": true,
           "frei": false
         },
         {
@@ -171,6 +174,7 @@
           "text": "Mit Rotwein ablöschen, Bratensatz lösen und auf **Stufe 6** **2 Minuten** fast ganz einkochen.",
           "timer": 2,
           "waehrend": null,
+          "direkt": true,
           "frei": false
         },
         {
@@ -178,13 +182,15 @@
           "text": "Rinderfond nach und nach mit dem Schneebesen einrühren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "So klumpt das Mehl nicht."
         },
         {
           "id": "s07",
           "text": "Rosmarin, Thymian, Lorbeerblatt und grüne Pfefferkörner zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
@@ -192,25 +198,29 @@
           "timer": 8,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Sauce sämig ist"
         },
         {
           "id": "s10",
           "text": "Rosmarin, Thymian und Lorbeerblatt entfernen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
           "text": "Mit Salz und Pfeffer abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s11",
           "text": "Pfanne vom Herd nehmen, Fleischsaft der Steaks einrühren und die Sauce zu den Steaks servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         }
       ]

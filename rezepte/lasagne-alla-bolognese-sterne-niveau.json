@@ -120,13 +120,15 @@
           "timer": 3,
           "frei": false,
           "waehrend": "bechamel/s02",
+          "direkt": true,
           "fertig": "die Mehlschwitze feinblasig ist und nach Butterkeks riecht"
         },
         {
           "id": "s05",
           "text": "Die Mehlschwitze vom Kochfeld ziehen.",
           "timer": null,
-          "waehrend": "bechamel/s02"
+          "waehrend": "bechamel/s02",
+          "direkt": true
         },
         {
           "id": "s06",
@@ -152,6 +154,7 @@
           "timer": 20,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Béchamel den Löffelrücken deckt und nicht mehr mehlig schmeckt"
         },
         {
@@ -159,6 +162,7 @@
           "text": "Die Béchamel vom Herd ziehen und mit Muskat abschmecken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ca. {400} ml. Folie direkt auf die Oberfläche legen, sonst bildet sich Haut."
         }
       ]
@@ -318,7 +322,8 @@
           "id": "s02",
           "text": "In **{5} Platten** von 20 × 15 cm schneiden, passend zur Form.",
           "timer": null,
-          "waehrend": "pasta/s04"
+          "waehrend": "pasta/s04",
+          "direkt": true
         },
         {
           "id": "s03",
@@ -338,7 +343,8 @@
           "id": "s06",
           "text": "Nebeneinander auf einem sauberen Küchentuch trocken legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     },
@@ -472,7 +478,8 @@
           "id": "s14",
           "text": "Auf die warmen Teller setzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

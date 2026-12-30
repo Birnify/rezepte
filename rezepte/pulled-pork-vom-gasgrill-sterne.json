@@ -499,6 +499,7 @@
           "text": "Mit Salz abschmecken.",
           "timer": null,
           "waehrend": "grillen/s20",
+          "direkt": true,
           "hinweis": "Vom Herd nehmen, zugedeckt kalt stellen. Süßer: {20} g Honig einrühren."
         }
       ]
@@ -563,6 +564,7 @@
           "text": "Das Paket über der warmen Schale öffnen und den Saft auffangen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ofen ausschalten."
         },
         {
@@ -575,7 +577,8 @@
           "id": "s05",
           "text": "Das Fleisch mit {=zwei} Gabeln in grobe Fasern zupfen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
@@ -599,7 +602,8 @@
           "id": "s09",
           "text": "Die restliche Sauce dazu reichen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

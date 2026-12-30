@@ -149,7 +149,8 @@
           "id": "s06",
           "text": "Pfefferkörner sofort herausnehmen und im Mörser grob zerstoßen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
@@ -180,13 +181,15 @@
           "id": "s10",
           "text": "Ein Drittel vom Guanciale, die knusprigsten Stücke, für die Garnitur auf Küchenpapier legen.",
           "timer": null,
-          "waehrend": "carbonara/s07"
+          "waehrend": "carbonara/s07",
+          "direkt": true
         },
         {
           "id": "s11",
           "text": "Herd ausschalten, die Hälfte der Pfefferkörner ins heiße Fett geben und ziehen lassen.",
           "timer": null,
-          "waehrend": "carbonara/s07"
+          "waehrend": "carbonara/s07",
+          "direkt": true
         },
         {
           "id": "s12",
@@ -234,7 +237,8 @@
           "id": "s18",
           "text": "**{=1} Tasse** Nudelwasser abschöpfen, davon eine kleine Kelle in die Pfanne geben. Topf auf **Stufe 3** stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s19",
@@ -242,6 +246,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Pasta al dente ist und das Fett glänzt"
         },
         {
@@ -249,19 +254,22 @@
           "text": "Pfanne vom Herd nehmen und **30 Sekunden** abkühlen lassen.",
           "timer": 0.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s21",
           "text": "Alles aus der Pfanne in die Schüssel mit der Eiercreme geben und sofort kräftig durchschwenken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s22",
           "text": "Die Schüssel auf den Topf mit dem dampfenden Nudelwasser setzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Sie darf das Wasser nicht berühren."
         },
         {
@@ -270,6 +278,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ab ca. 70 °C stockt das Ei. Zu dick: löffelweise Nudelwasser aus der Tasse zugeben.",
           "fertig": "die Sauce 62–65 °C hat und cremig an der Pasta haftet"
         },
@@ -278,19 +287,22 @@
           "text": "Schüssel sofort vom Topf nehmen, Herd ausschalten. Hohe Nester auf die warmen Teller drehen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Teller mit Topflappen aus dem Ofen holen, Ofen ausschalten."
         },
         {
           "id": "s25",
           "text": "Restliche Sauce darübergeben und die knusprigen Stücke vom Küchenpapier aufsetzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s26",
           "text": "Mit dem übrigen Pecorino und der Prise Pfeffer vollenden, sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

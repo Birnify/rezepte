@@ -313,13 +313,15 @@
           "id": "s04",
           "text": "Tomatenmark kurz auf **Stufe 5** mitrösten.",
           "timer": null,
-          "waehrend": "jus/s01"
+          "waehrend": "jus/s01",
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Mit Rotwein und Portwein in mehreren Schritten ablöschen und auf **Stufe 7** sirupartig einkochen.",
           "timer": null,
-          "waehrend": "jus/s01"
+          "waehrend": "jus/s01",
+          "direkt": true
         },
         {
           "id": "s06",
@@ -332,7 +334,8 @@
           "id": "s11",
           "text": "Lorbeerblatt, Pfefferkörner und Beifuß zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
@@ -576,6 +579,7 @@
           "text": "Die Jus vom Herd ziehen, **40 g** kalte Butterwürfel einschwenken, mit Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nicht mehr kochen lassen."
         },
         {
@@ -583,6 +587,7 @@
           "text": "Brust vom Knochen lösen, schräg tranchieren, mit Keulen und Jus servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ofen ausschalten."
         }
       ]

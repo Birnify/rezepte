@@ -201,34 +201,39 @@
           "id": "s08",
           "text": "Das Butterschmalz hineingeben und verlaufen lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
           "text": "Die Steaks einlegen und **60 Sekunden** braten, ohne sie zu bewegen.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
           "text": "Wenden, wenn sie sich von selbst lösen, und **60 Sekunden** weiterbraten.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s11",
           "text": "Beim Rumpsteak den Fettrand **30 Sekunden** hochkant in die Pfanne drücken.",
           "timer": 0.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Auf **Stufe 4** schalten, Pfanne kurz vom Herd ziehen, Butter, Knoblauch und Thymian zugeben, wieder aufsetzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
@@ -236,6 +241,7 @@
           "timer": 0.75,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Die Butter darf nicht schwarz werden",
           "fertig": "die Butter nussbraun ist"
         }
@@ -298,13 +304,15 @@
           "id": "s04",
           "text": "Die Schnittflächen mit Meersalzflocken und grobem Pfeffer würzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Auf den vorgewärmten Tellern anrichten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

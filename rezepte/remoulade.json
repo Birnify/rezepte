@@ -163,13 +163,15 @@
           "id": "s07",
           "text": "Cornichons, Kapern, Petersilie, Schnittlauch und Estragon unterheben.",
           "timer": null,
-          "waehrend": "remoulade/s05"
+          "waehrend": "remoulade/s05",
+          "direkt": false
         },
         {
           "id": "s08",
           "text": "Das Ei pellen, fein hacken und vorsichtig unterheben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": false
         },
         {
           "id": "s09",

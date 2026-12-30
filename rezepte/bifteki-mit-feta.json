@@ -134,13 +134,15 @@
           "id": "s03",
           "text": "Petersilie und Knoblauch fein hacken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Rinderhackfleisch, Zwiebel, Petersilie, Knoblauch, Oregano, Salz, Pfeffer und Kreuzkümmel in eine Schüssel geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",

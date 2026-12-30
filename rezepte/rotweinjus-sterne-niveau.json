@@ -148,19 +148,22 @@
           "text": "Schalotten und Zucker zugeben und **5–6 Minuten** weich und goldbraun schwitzen.",
           "timer": 5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s03",
           "text": "Pfefferkörner, Thymian und Lorbeerblatt zugeben, **30 Sekunden** mitschwitzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
           "text": "Mit Rotwein und Portwein ablöschen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
@@ -168,6 +171,7 @@
           "timer": 6,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Weiter eingekocht wird es bitter.",
           "fertig": "der Wein sirupartig ist, träge Blasen wirft und die Schalotten glänzen"
         },
@@ -175,7 +179,8 @@
           "id": "s06",
           "text": "Demi-Glace und **80 ml** Wasser zugeben. Oder stattdessen: **400 ml** Kalbsfond. Aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
@@ -183,6 +188,7 @@
           "timer": 6,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Schaum abheben. Mit Fond nach dem Timer noch ca. 9 Minuten weiter einkochen."
         },
         {
@@ -190,6 +196,7 @@
           "text": "Vom Herd ziehen. Nappe-Probe: Löffel eintauchen und mit dem Finger einen Strich über den Rücken ziehen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Läuft der Strich zu, 1–2 Minuten weiter einkochen.",
           "fertig": "der Strich stehen bleibt"
         },
@@ -262,6 +269,7 @@
           "text": "Vom Herd ziehen und **20 g** kalte Butter würfelweise einschwenken, danach unter **80 °C** halten.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten. Nicht mehr kochen, sonst trennt sich die Butter.",
           "fertig": "der Jus spiegelt"
         },

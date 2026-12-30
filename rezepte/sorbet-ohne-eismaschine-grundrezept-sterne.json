@@ -213,6 +213,7 @@
           "text": "Stücke im Thermomix **30–40 Sekunden** auf **Stufe 8** mixen, einmal vom Rand nach unten schaben, **10–20 Sekunden** weitermixen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Spatel nutzen. Zu lange gemixt schmilzt es. Über 8 Portionen: in zwei Durchgängen.",
           "fertig": "es hell und glatt wie Softeis ist, ohne Eisstücke"
         },
@@ -220,7 +221,8 @@
           "id": "s03",
           "text": "Sofort als weiches Sorbet servieren oder in den kalten Behälter füllen, glatt streichen, verschließen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",

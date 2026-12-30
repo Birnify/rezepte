@@ -181,19 +181,22 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Das Mehl soll hell bleiben."
         },
         {
           "id": "s03",
           "text": "**{300} ml** Kochwasser unter ständigem Rühren angießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
           "text": "Die Milch unter Rühren zugießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
@@ -201,6 +204,7 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Weiterrühren, damit nichts ansetzt.",
           "fertig": "sie sämig ist und nicht mehr nach Mehl schmeckt"
         },
@@ -208,25 +212,29 @@
           "id": "s06",
           "text": "Ist die Sauce zu dick, einen Schuss vom restlichen Kochwasser einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
           "text": "Die Sauce mit Senf, Zucker, Essig, Salz und Pfeffer abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Den Blumenkohl in die Sauce geben und dabei {4} Mulden freilassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
           "text": "Die Eier einzeln in eine Tasse aufschlagen und in die Mulden gleiten lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",

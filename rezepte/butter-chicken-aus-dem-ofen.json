@@ -230,13 +230,15 @@
           "text": "Ingwer, Knoblauch, **0,5 TL** Zimt und **0,5 TL** Cayennepfeffer zugeben und kurz rühren, bis es duftet.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nur etwa 30 Sekunden, die Gewürze verbrennen schnell."
         },
         {
           "id": "s03",
           "text": "**500 g** Tomaten und **1 TL** Salz einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
@@ -259,6 +261,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Sauce sämig ist"
         }
       ]
@@ -352,13 +355,15 @@
           "text": "**2 Minuten** auf **Stufe 3** in der Sauce mitköcheln lassen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Nach Wunsch mit gehacktem Koriander bestreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

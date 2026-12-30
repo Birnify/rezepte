@@ -177,13 +177,15 @@
           "id": "s06",
           "text": "Weiter erhitzen, bis der Fleischkuchen schließt und Brühe durchbricht, sofort auf **Stufe 3**.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
           "text": "Mit der Kelle an der Durchbruchstelle ein Loch von ca. **4 cm** öffnen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
@@ -310,7 +312,8 @@
           "id": "s05",
           "text": "Für jeden Pfannkuchen je ca. **55 ml** Teig eingießen und hauchdünn verschwenken.",
           "timer": null,
-          "waehrend": "bruehe/s08"
+          "waehrend": "bruehe/s08",
+          "direkt": true
         },
         {
           "id": "s06",
@@ -318,6 +321,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": "bruehe/s08",
+          "direkt": true,
           "fertig": "beide Seiten hellgolden sind"
         },
         {
@@ -325,6 +329,7 @@
           "text": "Den übrigen Teig in der Pfanne ebenso backen, zusammen **{3}** Pfannkuchen.",
           "timer": null,
           "waehrend": "bruehe/s08",
+          "direkt": true,
           "hinweis": "Einzeln auf Teller legen. Danach die Platte ausschalten."
         },
         {
@@ -406,6 +411,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": "bruehe/s08",
+          "direkt": true,
           "fertig": "das Gemüse noch leichten Biss hat"
         },
         {
@@ -413,6 +419,7 @@
           "text": "In ein Sieb gießen, eiskalt abschrecken und abtropfen lassen.",
           "timer": null,
           "waehrend": "bruehe/s08",
+          "direkt": true,
           "hinweis": "Die Platte ausschalten."
         }
       ]
@@ -478,25 +485,29 @@
           "id": "s02",
           "text": "Mit **10 ml** Sherry und **4 g** Salz abschmecken, dann grammweise nachsalzen: höchstens **6 g** Salz insgesamt.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s03",
           "text": "**{2}** tiefe Teller mit heißem Wasser vorwärmen und abtrocknen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
           "text": "Die Gemüsewürfel im Sieb kurz heiß überbrausen und gleichmäßig auf die Teller verteilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Je eine kleine Handvoll Flädle dazugeben.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Zusammen ca. {1,5} Pfannkuchen"
         },
         {
@@ -504,6 +515,7 @@
           "text": "Je **200 ml** sehr heiße Brühe angießen und mit Schnittlauch bestreuen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Herd ausschalten. Restliche Brühe binnen 2 Std. kalt stellen."
         }
       ]

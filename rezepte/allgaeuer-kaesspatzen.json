@@ -129,7 +129,8 @@
           "id": "s03",
           "text": "Mehl in eine Schüssel sieben. **150 g** Vollei, Mineralwasser und eine gute Prise Salz zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
@@ -177,19 +178,22 @@
           "text": "Schwimmen die Spätzle oben, noch **30 Sekunden** ziehen lassen.",
           "timer": 0.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s11",
           "text": "Mit dem Schaumlöffel abschöpfen und in die warme Auflaufform geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Eine Lage Käse darüberstreuen und pfeffern. Hobeln, abschöpfen und Käse wiederholen, bis kein Teig mehr da ist.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Die Form zwischen den Lagen in den Ofen stellen.",
           "geraet": { "name": "ofen", "grad": 80, "art": "Ober-/Unterhitze" }
         },
@@ -198,6 +202,7 @@
           "text": "Die gebräunten Zwiebeln auf den Kässpatzen verteilen und sofort servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ofen und Herd ausschalten."
         }
       ]

@@ -132,19 +132,22 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Würfel rundum goldbraun und knusprig sind"
         },
         {
           "id": "s05",
           "text": "Die gerösteten Würfel mit den übrigen **150 g** Brötchenwürfeln in eine große Schüssel geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "Restliche **20 g** Butter in derselben Pfanne auf **Stufe 4** schmelzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
@@ -152,6 +155,7 @@
           "timer": 4,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Zwiebeln glasig und weich sind, ohne Farbe"
         },
         {
@@ -159,6 +163,7 @@
           "text": "**170 ml** Milch angießen und auf **Stufe 5** lauwarm werden lassen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Dann vom Herd ziehen und die Platte ausschalten, sonst stocken die Eier.",
           "fertig": "die Milch lauwarm ist, etwa handwarm"
         },
@@ -166,13 +171,15 @@
           "id": "s09",
           "text": "**2** Eier mit **4 g** Salz, Muskat und etwas weißem Pfeffer verquirlen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
           "text": "Zwiebelmilch, Eier und **10 g** Petersilie über die Brotwürfel geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s11",
@@ -247,6 +254,7 @@
           "text": "**30 g** Salz darin lösen, Deckel auflegen und auf **Stufe 3** heiß halten.",
           "timer": null,
           "waehrend": "masse/s12",
+          "direkt": true,
           "hinweis": "Nicht kochen lassen."
         },
         {
@@ -269,6 +277,7 @@
           "text": "Franst er aus, **1–2 EL** Semmelbrösel untermischen; ist er hart, **1–2 EL** Milch.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Dann neuen Probeknödel garen; mit Bröseln vorher 5 Minuten quellen lassen."
         },
         {
@@ -304,6 +313,7 @@
           "text": "Mit der Schaumkelle herausheben, kurz auf einem Tuch abtropfen lassen und sofort servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         }
       ]

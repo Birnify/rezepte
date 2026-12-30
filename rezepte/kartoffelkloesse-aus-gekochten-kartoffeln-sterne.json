@@ -107,7 +107,8 @@
           "id": "s05",
           "text": "Heiß pellen und locker durch die Presse auf ein Blech drücken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
@@ -169,6 +170,7 @@
           "timer": 4,
           "frei": false,
           "waehrend": "masse/s06",
+          "direkt": true,
           "fertig": "die Würfel rundum goldbraun und knusprig sind"
         },
         {
@@ -292,6 +294,7 @@
           "text": "In höchstens **1 Minute** zu glattem, formbarem Teig verkneten.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Länger: zäh und klebrig"
         },
         {
@@ -343,6 +346,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": "kloesse/s11",
+          "direkt": true,
           "fertig": "sie goldbraun sind und die Butter nussig riecht",
           "hinweis": "Sofort in eine Schale füllen, die Platte ausschalten."
         },

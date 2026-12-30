@@ -150,6 +150,7 @@
           "text": "In ein Schälchen füllen und Folie direkt auf die Oberfläche legen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         },
         {

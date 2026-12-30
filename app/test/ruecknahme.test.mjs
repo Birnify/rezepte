@@ -23,7 +23,7 @@ const t = await import('../js/modell/timer.js');
 const { vorgangFuer } = await import('../js/modell/vorgang.js');
 
 const teil = (id, schritte) => ({ id, name: id.toUpperCase(), arbeit: 1, zutaten: [], schritte: mitIds(schritte).map((s, i) => ({ text: `${id}${i + 1}`, waehrend: null, ...s })) });
-const r = { id: 'rueck', titel: 'Rück', portionen: 2, bausteine: [teil('a', [{ timer: 30, frei: true }, {}, {}]), teil('b', [{}, {}, {}])] };
+const r = { id: 'rueck', titel: 'Rück', portionen: 2, bausteine: [teil('a', [{ timer: 30, frei: true, geraet: { name: 'ofen', grad: 180, art: 'Umluft' } }, {}, {}]), teil('b', [{}, {}, {}])] };
 daten.rezepte = [r];
 const bs = r.bausteine;
 const satz = (m) => f.kochBild(r, bs, um(m)).karte?.schritt.text ?? 'pause';

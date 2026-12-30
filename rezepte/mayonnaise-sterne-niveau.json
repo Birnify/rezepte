@@ -135,7 +135,8 @@
           "id": "s06",
           "text": "Den Stabmixer in ca. **15 Sekunden** hochziehen und kippen, bis alles Öl eingearbeitet ist.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
@@ -149,6 +150,7 @@
           "text": "In ein sauberes Schraubglas füllen und sofort kalt stellen.",
           "timer": null,
           "waehrend": null,
+          "direkt": false,
           "hinweis": "Rohes Ei: höchstens 4 °C, binnen 24 Stunden verbrauchen."
         },
         {

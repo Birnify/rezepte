@@ -229,6 +229,7 @@
           "text": "Sofort mit Semola rimacinata auflockern und zu losen Nestern legen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Lasagneplatten bestäubt und einzeln liegen lassen."
         },
         {
@@ -236,6 +237,7 @@
           "text": "Deckel ab, auf **Stufe 9** sprudelnd aufkochen, Pasta einlegen und sofort umrühren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Lasagne: nur wenige Platten auf einmal, 30 Sekunden."
         },
         {
@@ -244,6 +246,7 @@
           "timer": 1.5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "sie Biss hat und innen nicht mehr mehlig weiß ist",
           "hinweis": "Lasagne: nach 30 Sekunden kalt abschrecken und auf ein Tuch legen."
         },
@@ -252,6 +255,7 @@
           "text": "Pasta mit der Zange tropfnass in die heiße Sauce heben.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Lasagne: Herd aus, Platten mit der Sauce schichten; der Rest entfällt."
         },
         {
@@ -260,19 +264,22 @@
           "timer": 0.5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Sauce cremig an der Pasta haftet"
         },
         {
           "id": "s21",
           "text": "Mit Fleischgabel und Kelle zu hohem Nest drehen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s22",
           "text": "Mittig in vorgewärmte tiefe Teller setzen, Sauce darüberlöffeln.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Beide Platten ausschalten."
         }
       ]

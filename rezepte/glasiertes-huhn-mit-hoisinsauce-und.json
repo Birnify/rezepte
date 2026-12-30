@@ -282,6 +282,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Große Mengen in {=zwei} Etappen braten, sonst kocht das Fleisch."
         },
         {
@@ -289,6 +290,7 @@
           "text": "**1,5 TL** Reiswein am Rand eingießen und weitere **30 Sekunden** rühren.",
           "timer": 0.5,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Fleisch rundum hell ist und sich samtig anfühlt",
           "frei": false
         },
@@ -296,13 +298,15 @@
           "id": "s07",
           "text": "Fleisch ins Sieb geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Wok auswischen, wieder auf **Stufe 8** aufheizen und **0,5 EL** Öl erhitzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Öl flimmert"
         },
         {
@@ -310,6 +314,7 @@
           "text": "Auf **Stufe 6** zurückschalten. Knoblauch, Ingwer und weiße Zwiebelteile unter Rühren **30 Sekunden** braten.",
           "timer": 0.5,
           "waehrend": null,
+          "direkt": true,
           "fertig": "der Knoblauch duftet",
           "frei": false
         },
@@ -317,13 +322,15 @@
           "id": "s10",
           "text": "Hoisinsauce mit **1 EL** Wasser einrühren, sofort Fleisch und Cashewkerne dazugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s11",
           "text": "Alles **1–2 Minuten** unter Rühren glasieren.",
           "timer": 1,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Fleisch glasiert, heiß und innen nicht mehr rosa ist",
           "frei": false
         },
@@ -332,6 +339,7 @@
           "text": "Mit den grünen Frühlingszwiebeln bestreuen und sofort mit dem Reis servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Herd ausschalten."
         }
       ]

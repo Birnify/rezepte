@@ -90,6 +90,7 @@
           "text": "Zwiebelwürfel und Langkornreis darin **2 Minuten** unter Rühren andünsten.",
           "timer": 2,
           "waehrend": null,
+          "direkt": true,
           "frei": false,
           "fertig": "die Reiskörner glasig sind"
         },
@@ -98,13 +99,15 @@
           "text": "Currypulver darüberstreuen und **30 Sekunden** unter Rühren mitdünsten.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nicht länger, sonst wird es bitter."
         },
         {
           "id": "s07",
           "text": "Gemüsebrühe zugießen und auf **Stufe 9** aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",

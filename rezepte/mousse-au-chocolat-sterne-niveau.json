@@ -104,7 +104,8 @@
           "id": "s02",
           "text": "**25 g** Sahne abnehmen und bei Raumtemperatur lassen, Rest kalt stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s18",
@@ -123,6 +124,7 @@
           "text": "Kuvertüre darüber unter Rühren auf **45–50 °C** schmelzen, dann die Schüssel vom Topf nehmen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Schüssel berührt das Wasser nicht"
         },
         {
@@ -130,6 +132,7 @@
           "text": "Eigelb, **12 g** Zucker, **10 ml** Wasser und Salz in einer zweiten Metallschüssel verrühren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ca. {1} Eigelb, daher eine kleine Schüssel nehmen. Das wird die Pâte à bombe."
         },
         {
@@ -138,6 +141,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "sie 78 °C hat und dickschaumig ist",
           "hinweis": "Kleine, tiefe Schüssel; zum Messen schräg halten, damit der Fühler eintaucht."
         },
@@ -147,6 +151,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Höchste Geschwindigkeit; bei so wenig Masse nur einen Quirl einsetzen.",
           "fertig": "die Masse hell und dick ist, im Band fällt und ca. 28–30 °C hat"
         },
@@ -155,44 +160,51 @@
           "text": "Kuvertüre prüfen: Sie soll **45 °C** haben, sonst kurz nachwärmen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Danach den Herd ausschalten."
         },
         {
           "id": "s11",
           "text": "Die **25 g** Sahne zügig in die Kuvertüre rühren, bis sie elastisch glänzt.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Pâte à bombe in zwei Portionen mit dem Teigschaber unter die Kuvertüre heben.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Die Masse soll jetzt 35–38 °C haben."
         },
         {
           "id": "s13",
           "text": "Die übrigen **65 g** kalte Sahne einmal kurz durchrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s14",
           "text": "Ein Drittel der Sahne zügig unterheben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s15",
           "text": "Rest von unten nach oben unterheben, bis keine Schlieren mehr sind.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s16",
           "text": "In eine flache Schale füllen, Folie direkt auf die Oberfläche legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s17",

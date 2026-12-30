@@ -122,6 +122,7 @@
           "timer": 12,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Demi-Glace-Weg: entfällt, die Würfel auftauen oder gefroren verwenden.",
           "fertig": "der Fond leicht sirupartig ist"
         },
@@ -129,7 +130,8 @@
           "id": "s11",
           "text": "**40 g** Schalotten sehr fein würfeln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
@@ -142,19 +144,22 @@
           "text": "Schalotten darin **2 Minuten** glasig anschwitzen, ohne Farbe.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
           "text": "Gerösteten Pfeffer zugeben und **30 Sekunden** mitschwitzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Demi-Glace oder den eingekochten Ansatz zugeben und aufkochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
@@ -162,6 +167,7 @@
           "timer": 4,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "ein Fingerstrich auf dem Löffel stehen bleibt"
         },
         {
@@ -169,6 +175,7 @@
           "text": "Vom Kochfeld ziehen und beiseitestellen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         }
       ]
@@ -252,6 +259,7 @@
           "text": "Sobald die Steaks ruhen: Bratfett bis auf einen Film abgießen, Knoblauch und Thymian entfernen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Bratensatz in der Pfanne lassen"
         },
         {
@@ -259,6 +267,7 @@
           "text": "Pfanne vom Feld ziehen, **40 ml** Cognac aus einem Glas zugießen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Achtung: nie direkt aus der Flasche"
         },
         {
@@ -267,6 +276,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "der Bratensatz gelöst ist"
         },
         {
@@ -274,25 +284,29 @@
           "text": "Auf **Stufe 5** die Basis in die Pfanne geben und **1 Minute** aufkochen.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "Grünen Pfeffer und **1 TL** Lake einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
           "text": "Ein Drittel der grünen Körner mit einer Gabel am Pfannenrand zerdrücken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Auf **Stufe 2** die kalte Butter in zwei Portionen einschwenken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Danach nicht mehr kochen.",
           "fertig": "die Sauce glänzt"
         },
@@ -300,13 +314,15 @@
           "id": "s09",
           "text": "Ausgetretenen Fleischsaft der ruhenden Steaks einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
           "text": "Vom Herd nehmen, mit Salz und Sherryessig abschmecken und sofort servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         }
       ]

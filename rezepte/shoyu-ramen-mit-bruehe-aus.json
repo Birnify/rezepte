@@ -177,7 +177,8 @@
           "id": "s10",
           "text": "Deckel schließen und auf **Stufe 9** bis **Ring 2** ankochen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s11",
@@ -296,7 +297,8 @@
           "id": "s02",
           "text": "Sojasauce, braunen Zucker, Kombu und Shiitake zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s03",
@@ -389,13 +391,15 @@
           "timer": 10,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Rolle rundum dunkel glasiert ist"
         },
         {
           "id": "s03",
           "text": "Den Topf mit Rolle und Sud ins Eiswasserbad stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
@@ -417,7 +421,8 @@
           "id": "s06",
           "text": "Die **4** kalten Eier mit einem Löffel einlegen.",
           "timer": null,
-          "waehrend": "chashu/s04"
+          "waehrend": "chashu/s04",
+          "direkt": true
         },
         {
           "id": "s07",
@@ -425,6 +430,7 @@
           "timer": 6.5,
           "frei": false,
           "waehrend": "chashu/s04",
+          "direkt": true,
           "hinweis": "Danach Herd aus."
         },
         {
@@ -451,7 +457,8 @@
           "id": "s11",
           "text": "Luft herausdrücken und verschließen, sofort kalt stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
@@ -531,6 +538,7 @@
           "text": "Das Aromaöl durch ein feines Sieb gießen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Steht es länger als 2 Std.: abgedeckt kalt stellen."
         }
       ]
@@ -632,7 +640,8 @@
           "id": "s06",
           "text": "Die Eier längs halbieren, Frühlingszwiebeln in feine Ringe schneiden, Nori halbieren.",
           "timer": null,
-          "waehrend": "anrichten/s02"
+          "waehrend": "anrichten/s02",
+          "direkt": true
         },
         {
           "id": "s08",
@@ -657,25 +666,29 @@
           "text": "Die Ramen-Nudeln im kochenden Wasser nach Packungsangabe garen, meist **1,5–2 Minuten**.",
           "timer": 1.5,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
           "text": "Die Nudeln in ein Sieb abgießen und kräftig abschütteln.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Nudeln in die Schalen heben, einmal anheben und zu einem Strang falten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
           "text": "Je Schale **3 Scheiben** Chashu und **2** Eihälften auflegen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Chashu an den Rand, Schnittfläche oben"
         },
         {
@@ -683,6 +696,7 @@
           "text": "Je Schale Frühlingszwiebeln in Ringen und ein halbes Blatt Nori auflegen, sofort servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Herd ausschalten."
         }
       ]

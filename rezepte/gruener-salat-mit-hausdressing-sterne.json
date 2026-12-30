@@ -300,13 +300,15 @@
           "id": "s04",
           "text": "Schnittlauch und Fleur de Sel aufstreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Locker und hoch mittig auf kalte Teller setzen, Herzblätter oben, sofort servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nicht andrücken"
         }
       ]

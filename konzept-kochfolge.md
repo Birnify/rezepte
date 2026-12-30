@@ -19,11 +19,13 @@ Jeder Teil ist eine Kette von Schritten. Ein Schritt mit Timer und freien Hände
 1. **Längste Wartezeit zuerst.** Begonnen wird mit dem Teil, dessen restliche Wartezeiten zusammen am längsten sind. So läuft das Lange, während das Kurze entsteht.
 2. **Warten heißt wechseln.** Wartet ein Teil, kommt als Nächstes ein Schritt aus einem anderen Teil. Der wartende Teil geht erst weiter, wenn seine Zeit um ist.
    Ausnahme: Schritte desselben Teils, die das Rezept ausdrücklich in diese Wartezeit legt (`waehrend`: Wasser aufkochen, Ofen vorheizen, während der Teig ruht), kommen zuerst.
-3. **Angefangenes zu Ende.** Die App bleibt bei einem Teil, bis er wartet oder fertig ist.
+3. **Angefangenes zu Ende.** Die App bleibt bei einem Teil, bis er wartet oder fertig ist. Hat etwas Eiliges ihn unterbrochen, geht es danach zu ihm zurück („Weiter mit Meerrettich-Espuma“, „Hier warst du vorhin.“).
 4. **Was fertig wird, geht vor.** Läuft eine Wartezeit ab, ist dieser Teil als Nächstes dran, sobald der laufende Schritt abgeschlossen ist. Der laufende Schritt wird nie von selbst weggeblättert.
+   Sofort gilt das nur für Eiliges: Garendes, aufgehender Teig, ruhendes Fleisch. Was nur zieht, kühlt oder kocht (Wasser), wartet bis zur nächsten Pause des angefangenen Teils, höchstens 10 Minuten; geläutet wird trotzdem (30.12.2026).
 5. **Nichts Gebundenes kurz vor dem Läuten.** Ein Schritt mit Timer, bei dem man dabeibleiben muss, wird nicht begonnen, wenn währenddessen ein anderer Timer abläuft. Dann kommt etwas anderes oder die Pause; die Pause sagt dann, was zurückgestellt ist („Der Lack braucht 15 Min. am Herd und kommt nach dem Jus.“). Für Schritte ohne Timer kennt die App keine Dauer; dort greift die Regel nicht.
 6. **Teile, die andere brauchen, kommen danach.** „Anrichten" braucht alle anderen Teile (Feld `braucht`).
-7. **Ist nichts zu tun, sagt die App das.** Dann erscheint die Pause.
+7. **Zusammengehöriges bleibt zusammen** (30.12.2026). Der Start einer Wartezeit („20 Minuten ziehen lassen“) folgt sofort auf den Schritt davor. Dasselbe gilt für Schritte, die im Rezept `direkt` tragen, weil eine Pause schadet. Dazwischen kommt höchstens ein Handgriff an etwas, das sonst verbrennt.
+8. **Ist nichts zu tun, sagt die App das.** Dann erscheint die Pause.
 
 Die Folge ist kein starrer Zeitplan. Sie wird bei jedem „Weiter" aus dem neu berechnet, was erledigt ist und was noch wartet. Die Gesamtzahl der Schritte bleibt dabei fest; die Pause zählt nicht als Schritt.
 
@@ -109,6 +111,8 @@ Offen bis zur Abnahme: der Entwurf insgesamt.
 Sören, 26.12.2026: Einen Weg „ohne Timer“ oder „ohne Ton“ gibt es nicht; ein stiller Timer wäre erklärungsbedürftig. Am Warteschritt steht nur „45 Min. starten“. Wer den Timer nicht will, beendet ihn über die Kapsel; wer ohne Wartezeit weitermachen will, wählt im Ablauf beim nächsten Schritt des Teils „Diesen jetzt machen“. Der Knopf an der Leiste heißt „Ton aus“, auch am Tablet.
 
 ## Nachträge aus dem Bau (26.12.2026)
+
+- **Früher fertig** (Sören, 30.12.2026): Jede laufende Wartezeit lässt sich als vorbei melden („Ofen ist heiß · weiter“, „Wasser kocht · weiter“, „Schon fertig · weiter“). „Timer beenden“ an einer Wartezeit heißt jetzt „Timer abbrechen“ und macht den Schritt wieder offen.
 
 - **In die Wartezeit gelegt.** Schritte, die das Rezept per `waehrend` in eine laufende Wartezeit legt, kommen in dieser Wartezeit, auch im selben Teil und auch, wenn ihr Teil per `braucht` sonst noch gesperrt ist. Gegen diese eine Wartezeit gilt Regel 5 für sie nicht, gegen alle anderen schon.
 - **Nachsehen.** Endet ein Teil mit einer Wartezeit, kommt deren Karte nach dem Ablauf noch einmal: Rückkehrblock, Fertig-Zeichen, „Noch nicht fertig · 5 Min. länger", rechts „Weiter". Der Zähler lautet „Nachsehen · 18 von 29 erledigt".

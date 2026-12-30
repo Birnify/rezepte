@@ -144,6 +144,7 @@
           "text": "Fischfond und Sahne zugießen und auf **Stufe 6** ca. **8 Minuten** offen einkochen.",
           "timer": 8,
           "waehrend": null,
+          "direkt": true,
           "frei": false,
           "hinweis": "Dabeibleiben, Sahne kocht leicht über.",
           "fertig": "noch gut {200} ml übrig sind"
@@ -152,13 +153,15 @@
           "id": "s05",
           "text": "Auf **Stufe 3** schalten und die Mehlbutter in erbsengroßen Stücken mit dem Schneebesen einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "**5 Minuten** auf **Stufe 3** leise köcheln, dabei öfter rühren.",
           "timer": 5,
           "waehrend": null,
+          "direkt": true,
           "frei": false,
           "fertig": "die Sauce den Löffelrücken überzieht und nicht mehr nach Mehl schmeckt"
         },
@@ -167,6 +170,7 @@
           "text": "Durch ein feines Sieb in den zweiten Topf passieren, die Schalotten gut ausdrücken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Die Schalotten werden nicht mehr gebraucht."
         },
         {
@@ -174,13 +178,15 @@
           "text": "Den zweiten Topf auf **Stufe 2** stellen und die **20 g** kalte Butter in Würfeln nach und nach einrühren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nicht mehr kochen, sonst trennt sich die Sauce. Danach Herd ausschalten."
         },
         {
           "id": "s09",
           "text": "Mit Salz, Pfeffer und wenigen Tropfen Zitronensaft abschmecken und sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

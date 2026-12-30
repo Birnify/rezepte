@@ -110,6 +110,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "schäumt grob, knistert laut (100–105 °C)"
         },
         {
@@ -118,6 +119,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Feiner Schaum steigt auf, die Hitze klettert jetzt schnell.",
           "fertig": "der Bodensatz nussbraun ist, es nussig duftet und das Fett 145–150 °C hat"
         },
@@ -126,6 +128,7 @@
           "text": "Sofort vom Herd nehmen und durch das Sieb mit Passiertuch in die Metallschüssel gießen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Herd aus. Kräftiger: ohne Sieb, Bodensatz mit dem Schneebesen lösen und mitgießen."
         },
         {

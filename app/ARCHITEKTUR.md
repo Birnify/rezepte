@@ -292,6 +292,12 @@ Lesen und Ändern als Funktionen im passenden Modell.
 - Vorausberechnung, Restzeit und Ende rechnen mit den Timern (unterer Wert einer Spanne). `spaetestesEnde` rechnet mit `timerBis` (oberer Wert) und wird
   noch nirgends gezeigt.
 - Regel 5 (nichts beginnen, in das eine Wartezeit hineinliefe) entfällt nur für die Wartezeit, in die das Rezept den Schritt legt (`waehrend`).
+  Folgen Schritte mit `direkt`, zählen deren gebundene Timer mit.
+- **Zusammengehöriges** (Regel 10, `gehoertDazu`): Der Start einer Wartezeit folgt sofort auf den Schritt davor, ebenso ein Schritt mit `direkt: true`.
+  Dazwischen darf nur ein Handgriff an Garendem, dessen Timer abgelaufen ist (`brennt`). `schrittfolge.test.mjs` spielt das für alle Rezepte durch.
+- **Was Abgelaufenes darf** (Regel 4, `eilt`): Garendes, aufgehender Teig, ruhendes Fleisch und „Schon fertig" kommen sofort. Was nur zieht, kühlt oder
+  heißes Wasser ist, wartet, solange ein angefangener Teil weitergehen kann, höchstens `AUFSCHUB`. Im Menü (`rang`) gilt kein Aufschub.
+- **Zurück nach einer Unterbrechung** (Regel 3): `merk.reihe` nennt die Teile in der Reihenfolge des Erledigens (aus `s.fertig`, nichts Neues im Stand).
 - Ein loser Timer (`istLose`) zählt für kein Kochen. Er endet mit „Erledigt", wenn derselbe Schritt neu startet oder, gehört er zu keinem
   wartenden Teil, wenn er quittiert und der Kochmodus verlassen ist (`raeumeQuittierte`).
 - Wo außerhalb der Karte eine Stelle genannt wird („Weiterkochen", „Wieder zu …"), kommt sie aus `stelleText`, nie aus der Zahl der erledigten Schritte.

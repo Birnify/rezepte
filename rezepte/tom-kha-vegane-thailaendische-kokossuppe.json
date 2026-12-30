@@ -146,19 +146,22 @@
           "id": "s05",
           "text": "Kokosmilch, Palmzucker, Fischsauce und Kaffirlimettenblätter zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "Shiitake oder Champignons, Thai-Chilis und Tofu dazugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
           "text": "Die Suppe auf **Stufe 6** erhitzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "sie leise köchelt"
         },
         {
@@ -187,6 +190,7 @@
           "text": "Die Suppe auf Teller verteilen und mit Koriander garnieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Zitronengras, Galgant und Limettenblätter nicht mitessen."
         }
       ]

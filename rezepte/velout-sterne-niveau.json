@@ -121,7 +121,8 @@
           "id": "s03",
           "text": "**12 g** Mehl auf einmal einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
@@ -129,6 +130,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Keine Farbe nehmen lassen.",
           "fertig": "die Schwitze feinblasig schäumt, hell ist und nach Butterkeks duftet"
         },
@@ -137,13 +139,15 @@
           "text": "Topf vom Herd ziehen und **1 Minute** abkühlen lassen.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "Ein Drittel des Hühnerfonds angießen und sofort glatt rühren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "eine dicke, klümpchenfreie Paste entstanden ist"
         },
         {
@@ -162,7 +166,8 @@
           "id": "s09",
           "text": "Sobald die Sauce kocht, auf **Stufe 3** zurückschalten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
@@ -170,6 +175,7 @@
           "timer": 30,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "ca. {250} ml übrig sind und nichts mehr nach Mehl schmeckt"
         },
         {
@@ -177,6 +183,7 @@
           "text": "Nappe-Probe: Löffel eintauchen und mit dem Finger einen Strich über den Rücken ziehen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "der Strich stehen bleibt",
           "hinweis": "Läuft der Strich zu, 5–10 Minuten weiter simmern."
         },
@@ -185,6 +192,7 @@
           "text": "Durch ein feines Sieb in einen sauberen Topf passieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         },
         {
@@ -199,13 +207,15 @@
           "text": "**5 g** Butterflöckchen auf der heißen Oberfläche schmelzen lassen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "So bildet sich keine Haut"
         },
         {
           "id": "s15",
           "text": "Sofort weiterverarbeiten oder im kalten Wasserbad rasch abkühlen und kalt stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

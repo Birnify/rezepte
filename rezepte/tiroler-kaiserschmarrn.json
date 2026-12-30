@@ -117,6 +117,7 @@
           "timer": 4,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Unterseite goldgelb und die Oberfläche fast gestockt ist"
         },
         {
@@ -125,6 +126,7 @@
           "timer": 4,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Zu schwer zum Wenden: vorher vierteln.",
           "fertig": "beide Seiten goldgelb sind und der Teig gestockt ist"
         },
@@ -132,13 +134,15 @@
           "id": "s05",
           "text": "Den Schmarrn mit dem Pfannenwender in Stücke zerteilen und **25 g** Zucker dazugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "Den Deckel noch einmal **1 Minute** auflegen, dann alles verrühren.",
           "timer": 1,
           "waehrend": null,
+          "direkt": true,
           "frei": false,
           "hinweis": "Danach den Herd ausschalten.",
           "fertig": "der Zucker geschmolzen ist"
@@ -147,7 +151,8 @@
           "id": "s07",
           "text": "Zum Servieren mit Puderzucker bestäuben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

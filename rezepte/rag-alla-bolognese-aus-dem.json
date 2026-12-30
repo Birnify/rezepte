@@ -173,13 +173,15 @@
           "timer": 6,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "nicht verbrennen lassen"
         },
         {
           "id": "s03",
           "text": "Mit der Schaumkelle herausnehmen, das Fett im Topf lassen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
@@ -187,6 +189,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Timer je Portion.",
           "fertig": "unten eine braune Kruste entstanden ist"
         },
@@ -194,13 +197,15 @@
           "id": "s05",
           "text": "Zerkrümeln, herausnehmen und die zweite Portion ebenso anbraten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "Zwiebeln, Karotten und Knollensellerie mit **1 Prise** Salz auf **Stufe 5** anschwitzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
@@ -208,6 +213,7 @@
           "timer": 10,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "alles leicht goldgelb und der Sellerie weich ist"
         },
         {
@@ -215,7 +221,8 @@
           "text": "Den Knoblauch zugeben und **1 Minute** mitrühren.",
           "timer": 1,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
@@ -223,6 +230,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Tomatenmark dunkelrot ist und am Boden leicht ansetzt"
         },
         {
@@ -230,6 +238,7 @@
           "text": "Mit **200 ml** Grauburgunder ablöschen und den Bodensatz mit dem Holzspatel gründlich lösen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Achtung: brennt sonst unter Druck an"
         },
         {
@@ -237,44 +246,51 @@
           "text": "In ca. **4 Minuten** fast vollständig einkochen.",
           "timer": 4,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Hackfleisch und Pancetta zurück in den Topf geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
           "text": "**250 ml** Vollmilch und **1 Prise** Muskat zugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s14",
           "text": "Ca. **8 Minuten** auf **Stufe 4** köcheln, bis das Fleisch die Milch fast ganz aufgenommen hat.",
           "timer": 8,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s15",
           "text": "Tomatenfruchtfleisch, Kalbsfond, Demi-Glace, Parmesanrinde und Lorbeer einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s16",
           "text": "Auf **Stufe 6** kurz aufkochen und den Boden noch einmal abkratzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s17",
           "text": "Deckel schließen und auf **Stufe 6** bis **Ring 2** aufheizen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Topf höchstens zu zwei Dritteln füllen. Heißer brennt es an."
         },
         {
@@ -319,6 +335,7 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Für morgen: abkühlen lassen, binnen 2 Std. kalt stellen.",
           "fertig": "die Sauce dick ist und glänzt"
         }
@@ -419,6 +436,7 @@
           "text": "Erst jetzt mit **1 TL** Salz und **0,5 TL** Pfeffer abschmecken.",
           "timer": null,
           "waehrend": "anrichten/s07",
+          "direkt": true,
           "hinweis": "Pancetta, Demi-Glace und Rinde salzen mit"
         },
         {
@@ -432,6 +450,7 @@
           "text": "In die warmen Teller geben, mit frisch geriebenem Parmigiano Reggiano servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ofen ausschalten."
         }
       ],

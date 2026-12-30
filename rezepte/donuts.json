@@ -126,7 +126,8 @@
           "id": "s02",
           "text": "**375 g** Mehl und **7 g** Trockenhefe in der Rührschüssel vermengen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s03",
@@ -248,6 +249,7 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "beide Seiten goldbraun sind",
           "hinweis": "Zwischen den Runden wieder auf 180 °C bringen, sonst saugen sie Fett."
         },
@@ -256,13 +258,15 @@
           "text": "Mit der Schaumkelle herausnehmen und auf Küchenpapier abtropfen lassen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nach der letzten Runde den Herd ausschalten und den Topf vom Feld ziehen."
         },
         {
           "id": "s04",
           "text": "Donuts lauwarm in die Glasur tauchen und mit Zuckerperlen bestreuen oder im Puderzucker wälzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

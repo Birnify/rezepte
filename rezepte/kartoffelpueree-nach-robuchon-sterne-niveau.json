@@ -149,6 +149,7 @@
           "text": "Kartoffeln heiß pellen und sofort durch die Presse in einen breiten Topf drücken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Mit Küchentuch oder Gabel halten"
         },
         {
@@ -157,6 +158,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "kein Dampf mehr aufsteigt und am Boden ein heller Film liegt",
           "hinweis": "Danach den Topf vom Herd ziehen."
         },
@@ -165,25 +167,29 @@
           "text": "**100 ml** Milch in einem kleinen Topf auf **Stufe 5** rührend bis kurz vors Kochen erhitzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Dann beiseitestellen und die Platte ausschalten."
         },
         {
           "id": "s10",
           "text": "Den Püreetopf bei **Stufe 2** wieder auf den Herd stellen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s11",
           "text": "Kalte Butter in **5 Portionen** mit dem Holzlöffel kräftig einarbeiten; die nächste erst, wenn die vorige ganz aufgenommen ist.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Heiße Milch in dünnem Strahl einrühren, bis es cremig fällt.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Je nach Kartoffel {80–100} ml"
         },
         {
@@ -191,6 +197,7 @@
           "text": "Portionsweise mit der Teigkarte durch das feine Sieb in den zweiten Topf streichen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Püreetopf vom Herd ziehen. Nur streichen, nicht rühren."
         },
         {
@@ -199,6 +206,7 @@
           "timer": 1,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Püree seidig glänzt",
           "hinweis": "Wenn nötig länger, bis das Püree richtig heiß ist."
         },
@@ -207,6 +215,7 @@
           "text": "Mit Salz und Muskat abschmecken, sofort auf heiß ausgespülten Tellern servieren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         }
       ]

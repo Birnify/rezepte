@@ -215,13 +215,15 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "die Glasur einen Löffelrücken überzieht"
         },
         {
           "id": "s08",
           "text": "Den Herd ausschalten und die Glasur abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     },
@@ -293,7 +295,8 @@
           "id": "s04",
           "text": "Den Grill ausschalten, die Rippen in Portionsstücke schneiden und servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

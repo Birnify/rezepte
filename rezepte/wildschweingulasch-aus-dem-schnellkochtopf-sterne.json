@@ -175,7 +175,8 @@
           "id": "s02",
           "text": "Sofort aus der Pfanne nehmen und im Mörser fein zerstoßen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s03",
@@ -208,19 +209,22 @@
           "id": "s07",
           "text": "Fleisch in zwei Portionen auf **Stufe 8** rundum kräftig braun anbraten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s08",
           "text": "Herausnehmen, beiseitestellen und den Saft auffangen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
           "text": "**1 EL** Schweineschmalz und die Zwiebeln in dieselbe Pfanne auf **Stufe 5** geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
@@ -228,6 +232,7 @@
           "timer": 20,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Setzen sie an, etwas Wasser zugeben.",
           "fertig": "die Zwiebeln goldbraun sind"
         },
@@ -237,13 +242,15 @@
           "timer": 2,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Mark dunkler wird"
         },
         {
           "id": "s12",
           "text": "Vom Herd nehmen, **2 EL** edelsüßen Paprika und **1 TL** rosenscharfen Paprika einrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s26",
@@ -251,6 +258,7 @@
           "timer": 0.5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ein Drittel sind ca. {70} ml."
         },
         {
@@ -258,6 +266,7 @@
           "text": "Auf **Stufe 6** zurückstellen und fast ganz einkochen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "fertig": "der Wein sirupartig glänzt"
         },
         {
@@ -266,19 +275,22 @@
           "timer": 8,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Bratensatz immer lösen"
         },
         {
           "id": "s15",
           "text": "Mit Wildfond auf **Stufe 6** ablöschen und den Bratensatz vollständig lösen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s16",
           "text": "Alles mit Fleisch und Saft in den Schnellkochtopf geben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s17",
@@ -298,6 +310,7 @@
           "text": "Deckel schließen und auf **Stufe 6** bis **Ring 2** aufheizen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Heißer brennt der Ansatz an."
         },
         {
@@ -407,7 +420,8 @@
           "id": "s03",
           "text": "Schalotten mit **10 g** Butter, Zucker und **{3} EL** Wasser in einen kleinen Topf geben.",
           "timer": null,
-          "waehrend": "gulasch/s19"
+          "waehrend": "gulasch/s19",
+          "direkt": true
         },
         {
           "id": "s04",
@@ -518,7 +532,8 @@
           "id": "s02",
           "text": "Auf **Stufe 2** stellen und **10 g** Edelbitterschokolade in die Sauce rühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
@@ -549,13 +564,15 @@
           "timer": 2,
           "frei": false,
           "waehrend": "anrichten/s05",
+          "direkt": true,
           "fertig": "die Champignons gebräunt sind"
         },
         {
           "id": "s10",
           "text": "Speck und Schalotten zu den Champignons geben, kurz erwärmen, salzen, vom Feld ziehen und zudecken.",
           "timer": null,
-          "waehrend": "anrichten/s05"
+          "waehrend": "anrichten/s05",
+          "direkt": true
         },
         {
           "id": "s06",
@@ -568,7 +585,8 @@
           "id": "s07",
           "text": "Spätzle dazugeben und mit einer Gabel auflockern.",
           "timer": null,
-          "waehrend": "anrichten/s05"
+          "waehrend": "anrichten/s05",
+          "direkt": true
         },
         {
           "id": "s08",
@@ -576,13 +594,15 @@
           "timer": 6,
           "frei": false,
           "waehrend": "anrichten/s05",
+          "direkt": true,
           "fertig": "die Spätzle heiß und stellenweise goldbraun sind"
         },
         {
           "id": "s09",
           "text": "Die Spätzle leicht salzen.",
           "timer": null,
-          "waehrend": "anrichten/s05"
+          "waehrend": "anrichten/s05",
+          "direkt": true
         },
         {
           "id": "s03",
@@ -595,6 +615,7 @@
           "text": "Die Sauce vom Herd ziehen und **20 g** kalte Butter Stück für Stück einschwenken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ab jetzt nicht mehr kochen"
         },
         {
@@ -602,19 +623,22 @@
           "text": "Gulasch in die warmen Teller geben.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Ofen ausschalten."
         },
         {
           "id": "s12",
           "text": "Schalotten, Champignons und Speck darauf verteilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s13",
           "text": "Mit Petersilie bestreuen und die Spätzle daneben anrichten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ],
       "geraete": [

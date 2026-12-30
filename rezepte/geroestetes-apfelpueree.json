@@ -126,6 +126,7 @@
           "text": "Äpfel waschen, halbieren und das Kerngehäuse ausstechen.",
           "timer": null,
           "waehrend": "pueree/s01",
+          "direkt": true,
           "hinweis": "Die Schale bleibt dran"
         },
         {
@@ -172,6 +173,7 @@
           "timer": 0.5,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "fertig": "das Püree glänzt"
         },
         {
@@ -194,6 +196,7 @@
           "text": "Warm servieren oder Folie direkt auf das Püree legen und kalt stellen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Zum Aufheben abkühlen lassen, binnen 2 Stunden kalt stellen"
         }
       ]

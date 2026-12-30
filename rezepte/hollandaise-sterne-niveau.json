@@ -147,7 +147,8 @@
           "id": "s06",
           "text": "Durch ein feines Sieb in eine Metallschüssel gießen, Schalotten gut ausdrücken.",
           "timer": null,
-          "waehrend": "hollandaise/s02"
+          "waehrend": "hollandaise/s02",
+          "direkt": true
         },
         {
           "id": "s03",
@@ -181,7 +182,8 @@
           "id": "s09",
           "text": "Eigelbe mit **1 Prise** Salz zur Reduktion geben und sofort verrühren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
@@ -189,6 +191,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nie über 75 °C, sonst stockt es. Wird der Rand zu heiß: abheben, weiterschlagen",
           "fertig": "die Masse hell, dickschaumig und dreifach ist und ein Band 2–3 Sekunden hält"
         },
@@ -197,6 +200,7 @@
           "text": "Schüssel vom Wasserbad nehmen und auf ein feuchtes Tuch stellen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         },
         {
@@ -204,6 +208,7 @@
           "text": "**50–55 °C** warme Butter unter Schlagen erst tropfenweise, dann im dünnen Strahl einarbeiten.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Unter 50 °C Kännchen kurz ins heiße Wasserbad stellen. Erst nachgießen, wenn aufgenommen.",
           "fertig": "die Sauce dick und glatt wie flüssige Mayonnaise ist"
         },
@@ -212,6 +217,7 @@
           "text": "Mit Zitronensaft und Cayennepfeffer abschmecken, bei Bedarf nachsalzen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Zu fest: **1 TL** warmes Wasser einrühren."
         },
         {
@@ -219,6 +225,7 @@
           "text": "Sofort servieren oder im Wasserbad neben dem Herd warm halten.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Höchstens 45 Minuten bei 55–60 °C. Reste nicht aufheben (Eigelb)."
         }
       ]

@@ -134,7 +134,8 @@
           "id": "s04",
           "text": "Mit Brühe und Weißwein auffüllen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
@@ -170,6 +171,7 @@
           "text": "Champignons, Erbsen mit Möhren und Spargel vorsichtig unterheben und **2 Minuten** auf **Stufe 3** erhitzen.",
           "timer": 2,
           "waehrend": null,
+          "direkt": true,
           "frei": false,
           "hinweis": "Behutsam rühren, der Spargel zerfällt leicht."
         },
@@ -178,6 +180,7 @@
           "text": "Mit **1 TL** Zitronensaft, Salz und Pfeffer abschmecken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Herd ausschalten."
         }
       ]

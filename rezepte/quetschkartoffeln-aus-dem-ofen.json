@@ -139,6 +139,7 @@
           "text": "Aufs Blech legen und stampfen, bis die Schale breit aufplatzt, aber nicht zu flach.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Mindestens so dick wie ein Rösti."
         },
         {

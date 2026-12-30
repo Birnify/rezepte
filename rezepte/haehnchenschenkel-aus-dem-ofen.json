@@ -118,7 +118,8 @@
           "id": "s07",
           "text": "Die Oberseite der Schenkel mit etwas Öl bepinseln.",
           "timer": null,
-          "waehrend": "schenkel/s01"
+          "waehrend": "schenkel/s01",
+          "direkt": true
         },
         {
           "id": "s08",

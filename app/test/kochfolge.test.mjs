@@ -20,6 +20,7 @@ const START = 1_000_000_000;
 const um = (minuten) => START + minuten * MIN;
 const hand = {};
 const warte = (minuten, mehr) => ({ timer: minuten, frei: true, ...mehr });
+const OFEN = { name: 'ofen', grad: 180, art: 'Umluft' };
 const dabei = (minuten, mehr) => ({ timer: minuten, frei: false, ...mehr });
 
 /**
@@ -100,8 +101,8 @@ test('Regel 3: Angefangenes zu Ende, auch nach einer Unterbrechung', () => {
   assert.equal(k.weiter(0), 'a1');
   assert.equal(k.weiter(0), 'b1');
   assert.equal(k.weiter(1), 'b2');
-  assert.equal(k.weiter(11), 'a2');
-  assert.equal(k.weiter(12), 'b3', 'zurück zum angefangenen Teil, nicht zu D');
+  assert.equal(k.weiter(11), 'b3', 'Regel 10: erst die Wartezeit starten');
+  assert.equal(k.weiter(12), 'a2');
 });
 
 test('Regel 4: von zwei abgelaufenen kommt der länger abgelaufene zuerst, die Leiste holt den anderen vor', () => {
@@ -116,6 +117,79 @@ test('Regel 4: von zwei abgelaufenen kommt der länger abgelaufene zuerst, die L
   assert.equal(k.karte(12), 'a2');
   assert.equal(k.weiter(12), 'b2');
   assert.equal(k.weiter(12), 'c1', 'der verdrängte Schritt kommt wieder');
+});
+
+test('Regel 4: Was nicht eilt, wartet auf die nächste Pause, höchstens 10 Minuten; was gart, kommt sofort; danach geht es zurück', () => {
+  const ruht = kunst('ruht', { a: [warte(10, { text: 'Kalt stellen.' }), hand, warte(60)], b: [hand, hand, hand, hand, hand], c: [hand] });
+  assert.equal(ruht.weiter(0), 'b1');
+  assert.equal(ruht.weiter(9), 'b2');
+  assert.equal(ruht.weiter(12), 'b3', 'gekühlt wird weiter');
+  assert.deepEqual(ruht.bild(12).leisten.map((x) => x.tonAus), [true], 'geläutet wird trotzdem');
+  assert.equal(ruht.weiter(20), 'a2', 'nach 10 Minuten');
+  assert.equal(ruht.weiter(21), 'a3');
+  assert.equal(ruht.weiter(21), 'b4', 'zurück zum unterbrochenen Teil, nicht zu C');
+  const gart = kunst('gart', { a: [warte(10, { geraet: OFEN }), hand, warte(60)], b: [hand, hand, hand], c: [hand] });
+  gart.weiter(0);
+  assert.equal(gart.weiter(11), 'a2');
+  gart.weiter(12);
+  assert.equal(gart.weiter(12), 'b2');
+});
+
+test('Regel 10: Was zusammengehört, trennt nichts: der Start einer Wartezeit und Schritte mit „direkt"', () => {
+  const k = kunst('ziehen', { a: [warte(10, { geraet: OFEN }), hand, hand], b: [hand, warte(20)] });
+  k.tu('jetztMachen', 0, k.key('a1'));
+  k.weiter(0);
+  k.tu('jetztMachen', 9, k.key('b1'));
+  assert.equal(k.weiter(12), 'b2', 'erst ziehen lassen');
+  assert.equal(k.weiter(12), 'a2');
+  const d = kunst('direkt', { a: [warte(10), hand], b: [hand, { direkt: true }, dabei(5, { direkt: true }), hand], o: [warte(15, { text: 'Ofen vorheizen.', geraet: OFEN }), hand] });
+  d.tu('jetztMachen', 0, d.key('a1'));
+  d.weiter(0);
+  d.tu('jetztMachen', 1, d.key('b1'));
+  assert.equal(d.weiter(11), 'b2');
+  assert.equal(d.weiter(11), 'b3');
+  assert.equal(d.weiter(20), 'a2');
+  const heiss = kunst('heiss', { a: [warte(10, { geraet: OFEN }), hand, hand], b: [hand, { direkt: true }, { direkt: true }] });
+  heiss.tu('jetztMachen', 0, heiss.key('a1'));
+  heiss.weiter(0);
+  heiss.tu('jetztMachen', 9, heiss.key('b1'));
+  assert.equal(heiss.weiter(11), 'a2', 'ein Handgriff am Ofen darf dazwischen');
+  assert.equal(heiss.weiter(11), 'b2', 'und gleich zurück');
+  const r5 = kunst('kette', { a: [warte(10), hand], b: [hand, dabei(15, { direkt: true })], c: [hand] });
+  r5.weiter(0);
+  assert.equal(r5.karte(0), 'c1', 'Regel 5 rechnet die Kette ganz');
+  const hin = kunst('geholt', { a: [warte(3), hand, hand], b: [hand, { direkt: true }, hand] });
+  hin.weiter(0); hin.weiter(4);
+  assert.equal(hin.karte(4), 'b2');
+  hin.tu('holeVor', 4, 'a');
+  assert.equal(hin.karte(4), 'a2');
+  assert.equal(hin.weiter(5), 'b2', 'wer selbst wechselt, kommt danach zuerst zurück');
+});
+
+test('Regel 10: Garendes bleibt neben einer Kette nicht liegen', () => {
+  const GART = { geraet: OFEN };
+  // Die gekühlte B wartet, bis A versorgt ist, statt eine Kette von 20 Minuten zu beginnen.
+  const vorher = kunst('vorher', { a: [warte(8, GART), dabei(5)], b: [warte(2, { text: 'Kalt stellen.' }), hand, dabei(10, { direkt: true }), dabei(10, { direkt: true })] });
+  vorher.tu('jetztMachen', 0, vorher.key('a1'));
+  vorher.weiter(0);
+  vorher.weiter(0);
+  assert.equal(vorher.karte(3), 'pause');
+  assert.equal(vorher.weiter(8.1), 'a2');
+  // Läuft er doch in die Kette, darf auch ein bindender Schritt nach 5 Minuten dazwischen.
+  const mitten = kunst('mitten', { a: [warte(20, GART), dabei(5)], b: [hand, dabei(10, { direkt: true }), dabei(5, { direkt: true })] });
+  mitten.weiter(0);
+  assert.equal(mitten.weiter(0), 'b2');
+  assert.equal(mitten.weiter(26), 'a2');
+  assert.equal(mitten.weiter(31), 'b3');
+  // Das Garende geht dem länger abgelaufenen Gekühlten vor.
+  const zuerst = kunst('zuerst', { c: [warte(30, { text: 'Kalt stellen.' }), hand], a: [warte(44, GART), hand], b: [hand, { direkt: true }] });
+  zuerst.tu('jetztMachen', 0, 'zuerst/c/s01');
+  zuerst.weiter(0);
+  zuerst.tu('jetztMachen', 0, 'zuerst/a/s01');
+  zuerst.weiter(0);
+  zuerst.tu('jetztMachen', 1, 'zuerst/b/s01');
+  assert.equal(zuerst.weiter(45), 'a2');
+  assert.equal(zuerst.weiter(46), 'b2');
 });
 
 test('Regel 5: nichts Gebundenes kurz vor dem Läuten; die Pause nennt das Zurückgestellte', () => {
@@ -228,7 +302,7 @@ test('waehrend: läuft die Zeit vorher ab, ist schon der gelegte Schritt die Rü
 });
 
 test('„5 Min. länger" stellt den Timer neu, es geht anderswo weiter und läutet wieder', () => {
-  const k = kunst('laenger', { a: [warte(10), hand], b: [hand, hand] });
+  const k = kunst('laenger', { a: [warte(10, { geraet: OFEN }), hand], b: [hand, hand] });
   k.weiter(0);
   assert.equal(k.weiter(10), 'a2');
   k.tu('laenger', 10);

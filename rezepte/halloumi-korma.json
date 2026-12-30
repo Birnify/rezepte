@@ -194,13 +194,15 @@
           "id": "s04",
           "text": "Aus der Pfanne nehmen und beiseitestellen.",
           "timer": null,
-          "waehrend": "korma/s02"
+          "waehrend": "korma/s02",
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Die Zwiebeln in **1 EL** Öl in der Pfanne auf **Stufe 4** dünsten, den Knoblauch zuletzt **1 Minute** mitdünsten.",
           "timer": null,
           "waehrend": "korma/s02",
+          "direkt": true,
           "fertig": "die Zwiebeln glasig sind und der Knoblauch duftet"
         },
         {
@@ -208,15 +210,17 @@
           "text": "Paprika und Zucchini zugeben und **6–8 Minuten** auf **Stufe 6** braten.",
           "timer": 6,
           "waehrend": "korma/s02",
+          "direkt": true,
           "frei": false,
           "fertig": "das Gemüse gar ist, aber noch Biss hat"
         },
         {
           "id": "s14",
-          "text": "Currypulver, Kurkumapulver, Garam Masala, Ras el Hanout und Tikka-Masala-Paste **1 Minute** auf **Stufe 4** mitrösten.",
+          "text": "Currypulver, Kurkumapulver, Garam Masala, Ras el Hanout und Tikka-Masala-Paste **1 Minute** auf **Stufe 4** mitrösten, die Pfanne vom Kochfeld ziehen.",
           "timer": 1,
           "frei": false,
           "waehrend": "korma/s02",
+          "direkt": true,
           "hinweis": "Danach die Pfanne vom Herd ziehen."
         },
         {
@@ -243,6 +247,7 @@
           "text": "Mit Salz, Pfeffer, Cayennepfeffer, Chiliflocken und Zitronensaft abschmecken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Erst wenig Salz: Der Halloumi bringt schon viel mit."
         },
         {
@@ -250,13 +255,15 @@
           "text": "Halloumi und die gebratenen **35 g** Cashewkerne unterheben und **2 Minuten** auf **Stufe 3** erwärmen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s12",
           "text": "Die Pfanne vom Herd ziehen und den Naturjoghurt einrühren.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nicht mehr kochen, sonst gerinnt der Joghurt."
         }
       ]
@@ -379,7 +386,8 @@
           "id": "s04",
           "text": "Mit Koriander und **1 Prise** Garam Masala bestreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }

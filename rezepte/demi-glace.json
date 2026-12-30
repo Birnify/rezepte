@@ -194,13 +194,15 @@
           "text": "Mit **300 ml** Rotwein ablöschen und auf **Stufe 7** in ca. **10 Minuten** fast ganz einkochen.",
           "timer": 10,
           "frei": false,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s09",
           "text": "Kalbsfond, Thymian, Lorbeerblatt und Pfefferkörner zugeben. Nicht salzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s10",
@@ -208,6 +210,7 @@
           "timer": 10,
           "frei": false,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Nie sprudelnd kochen"
         },
         {
@@ -325,19 +328,22 @@
           "text": "Pro Portion **10 ml** Madeira oder Portwein in einem zweiten Topf auf **Stufe 5** auf die Hälfte einkochen.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Das geht sehr schnell, dabeibleiben."
         },
         {
           "id": "s03",
           "text": "Die Reduktion zur Sauce geben und mit wenigen Tropfen Sherryessig abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
           "text": "Pro Portion **5 g** kalte Butter einrühren und erst jetzt mit Salz abschmecken.",
           "timer": null,
           "waehrend": null,
+          "direkt": true,
           "hinweis": "Den Herd ausschalten."
         }
       ]

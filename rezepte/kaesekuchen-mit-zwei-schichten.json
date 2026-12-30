@@ -278,7 +278,8 @@
           "id": "s03",
           "text": "Die abgenommene Quarkmasse unter den Eischnee heben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",

@@ -529,31 +529,36 @@
           "id": "s03",
           "text": "Crunch als Bogen auf eine Tellerseite streuen und **4–5** Bete-Segmente pro Teller daraufsetzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s04",
           "text": "Eingelegte Scheiben abtropfen lassen und mit dem Apfel dazwischen verteilen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s07",
           "text": "Siphon kopfüber **3–5-mal** kräftig schütteln und eine Probe ins Glas spritzen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s05",
           "text": "Espuma mit **1 cm** Abstand an die Innenseite des Bogens setzen und einige Tropfen Dillöl dazugeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s06",
           "text": "Dillspitzen auflegen, **5 g** Meerrettich frisch darüberreiben und **1 Prise** Fleur de Sel auf die Bete streuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ],
       "arbeit": 10,

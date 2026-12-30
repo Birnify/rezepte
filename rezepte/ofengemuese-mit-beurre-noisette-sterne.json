@@ -177,6 +177,7 @@
           "text": "Sofort einlagig auf das heiße Blech geben, es soll zischen.",
           "timer": null,
           "waehrend": null,
+          "direkt": false,
           "hinweis": "Stücke berühren sich nicht",
           "geraet": { "name": "ofen", "grad": 200, "art": "Umluft" }
         },
@@ -246,6 +247,7 @@
           "timer": 3,
           "frei": false,
           "waehrend": "gemuese/s17",
+          "direkt": true,
           "fertig": "die Molke goldbraun ist und die Butter nussig duftet"
         },
         {
@@ -253,6 +255,7 @@
           "text": "Vom Herd nehmen, Essig und Honig einrühren.",
           "timer": null,
           "waehrend": "gemuese/s17",
+          "direkt": true,
           "hinweis": "Achtung: Es spritzt. Danach den Herd ausschalten."
         },
         {
@@ -266,13 +269,15 @@
           "id": "s15",
           "text": "Nussbutter und Petersilie zugeben und alles durchschwenken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         },
         {
           "id": "s16",
           "text": "Mit Fleur de Sel und Pfeffer abschmecken, sofort servieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "direkt": true
         }
       ]
     }
