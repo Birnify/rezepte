@@ -8,6 +8,7 @@ import { planTeil } from './teile/planteil.js';
 import { umbruch, fertigText, anfangFlaeche } from './teile/zeitangabe.js';
 import { posten, tagesListe, zuTun, arbeitDer, tagOderHeute, tagArt, tagArtText, planGliederung, fortschritt, istUeberfaellig } from '../modell/tagesplan.js';
 import { tagesRechnung, esstage, servierZeit } from '../modell/tagesrechnung.js';
+import { kochWahl } from '../modell/kochwahl.js';
 import { foto, punkt, pfeil, tagKnopf, tagZeichen, warnFlaechen, LEERER_PLAN } from '../ui/bausteine.js';
 import { breit } from '../ui/lage.js';
 import { zeilenSymbol } from '../ui/icons.js';
@@ -21,6 +22,7 @@ import { bitteUmDauerspeicher } from '../dienste/dauerspeicher.js';
 import { ladeGeplanteFotos } from '../dienste/fotos.js';
 import { oeffneTermin, terminBlatt, blattAktionen, blattEingaben } from './teile/terminblatt.js';
 import { oeffneVerteilen, verteilBlatt, verteilAktionen, verteilEingaben, verteilZiehen } from './teile/verteilblatt.js';
+import { kochAktion, kochWahlBlatt, kochWahlAktionen } from './teile/kochwahlblatt.js';
 import { entfernen } from './teile/entfernen.js';
 import { sicherungsZeile, uebernehmenZeile, sicherungsBlatt, sicherungsAktionen, zeigeGemerktes } from './teile/sicherungsblatt.js';
 import { haltLinksFrisch, uebergabeAktionen, uebergabeEingaben } from './teile/uebergabe.js';
@@ -186,20 +188,6 @@ function seitenInhalt({ liste, datiert, offen }, alle) {
 }
 
 /**
- * „Kochen" gilt dem nächsten Essen von heute, beim Menü allen Gerichten. Wird schon daran gekocht, steht „Weiterkochen" in der Zeile
- * darüber; was erst danach zum Termin kam, lässt sich hier dazunehmen: Das Bereitstellen legt es in den laufenden Vorgang.
- */
-function kochAktion(essen) {
-  const naechstes = essen.find((x) => x.ziel);
-  if (!naechstes) return [];
-  const { ziel, kocht, dazu } = naechstes;
-  if (!kocht) return [{ text: 'Kochen', symbol: 'kochen', href: adresse.bereit(ziel), haupt: true }];
-  if (!dazu.length) return [];
-  const [text, wohin] = dazu.length > 1 ? [`${dazu.length} Gerichte dazunehmen`, ziel] : [`${kurz(dazu[0])} dazunehmen`, dazu[0].id];
-  return [{ text, symbol: 'kochen', href: adresse.bereit(wohin) }];
-}
-
-/**
  * Ein Gericht der Liste halten und auf einen Tag ziehen (Tagesfeld oder Wochenleiste): Es bekommt diesen Termin zu seiner Uhrzeit.
  * Der gewählte Tag der Seite bleibt.
  */
@@ -274,17 +262,18 @@ export const plan = {
     merkeRollstand();
     const gliederung = planGliederung();
     const alle = posten();
-    const essen = esstage(alle, heute(), tagesRechnung(alle, heute())?.warnungen ?? []);
+    const wahl = kochWahl(alle, esstage(alle, heute(), tagesRechnung(alle, heute())?.warnungen ?? []));
     return {
       html: `<div class="seite planseite${gliederung.liste.length ? '' : ' leerseite'}" data-lage>
         <div class="planskopf"><h1>Plan</h1></div>
         ${seitenInhalt(gliederung, alle)}
       </div>`,
-      leiste: { reiter: true, aktionen: kochAktion(essen) },
-      blatt: terminBlatt() || verteilBlatt() || sicherungsBlatt(),
+      leiste: { reiter: true, aktionen: kochAktion(wahl) },
+      blatt: terminBlatt() || verteilBlatt() || kochWahlBlatt(wahl) || sicherungsBlatt(),
       aktionen: {
         ...blattAktionen(),
         ...verteilAktionen,
+        ...kochWahlAktionen,
         ...sicherungsAktionen,
         ...uebergabeAktionen,
         tagAnsehen: (el) => { gewaehlterTag = el.dataset.key; springZu = gewaehlterTag; return true; },

@@ -419,6 +419,12 @@ body:has(.meldungskarte) .teil { scroll-margin-top: calc(80px + var(--oben)); }
 .verteilwarnung .neben, #verteilhinweis { padding: 0 4px; }
 /* Im niedrigen Fenster bliebe unter dem stehenden Kopf kein Platz für die Gerichte */
 @media (max-height: 560px) { .verteilkopf { position: static; } }
+/* Blatt „Was kochst du?“ */
+.kochwahl { display: flex; flex-direction: column; gap: 8px; }
+.kochwahl h3 { padding: 0 4px; font-size: 14px; color: var(--neben); }
+.kochwahl .zeile { width: 100%; text-align: left; }
+.fotostreifen { display: flex; gap: 1px; overflow: hidden; }
+.fotostreifen > * { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; }
 .griff { align-self: center; width: 36px; height: 5px; border-radius: 3px; background: rgba(17,17,17,.2); }
 .uhrzeit input { min-height: 44px; border: 0; border-radius: 16px; background: var(--flaeche); padding: 0 12px; font-weight: 600; }
 .tagzeile { width: 100%; text-align: left; }

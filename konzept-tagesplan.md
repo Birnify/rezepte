@@ -30,7 +30,9 @@ Ein Tag steht heute an zwei Stellen: oben die Tageskarte des gewählten Tages (m
 - Die Wochenleiste springt zum angetippten Tag. An einem Tag ohne Eintrag erscheint „Nichts geplant".
 - Wischen („Aus dem Plan") und Ziehen des Gerichts nur an der Zeile unter „Essen": Dort steht das Gericht. Unter „Vorbereiten" lassen sich aufgeklappte Teile einzeln ziehen (wie bisher auf der Tageskarte).
 - Überfälliges steht bei Heute, mit „überfällig".
-- „Kochen" unten gilt immer dem heutigen Essen.
+- „Kochen" unten gilt allem, was heute zu kochen ist, dem Essen und den Vorbereitungen (Sören, 30.12.2026; vorher nur dem heutigen Essen). Steht nur ein Gericht an, geht es gleich zum Bereitstellen. Bei mehreren öffnet sich das Blatt „Was kochst du?" mit einer Gruppe je Termin („Essen heute um 19:00", „Vorbereiten für Do., 31.12.") und einer Zeile je Gericht; ein Tipp genügt, es gibt nichts zu bestätigen.
+- Gerichte desselben Termins lassen sich auch in einem Zug kochen: „Alle drei zusammen" steht in ihrer Gruppe zuerst. Verschiedene Termine lassen sich nicht zusammenlegen, aber nebeneinander kochen.
+- Wird schon gekocht, heißt der Knopf „Noch etwas kochen" und ist hell. Im Blatt trägt das Laufende „läuft · weiterkochen" und führt an seine Stelle zurück; was in dasselbe Kochen käme, trägt „dazunehmen".
 - Tablet: links Wochenleiste und „Noch ohne Termin", rechts die Tage.
 
 ## Verworfen

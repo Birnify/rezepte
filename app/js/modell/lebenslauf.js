@@ -90,12 +90,12 @@ function werdeMenue(id, menue) {
 /**
  * Der gemeinsame Vorgang dieses Menüs ({ datum, zeit, gerichte }), null, wenn noch keines seiner Gerichte gestartet ist. Die Vorgänge
  * einzelner Gerichte gehen darin auf, mit Karte, Verlauf und Timern; der zuletzt benutzte behält seine Kennung. Ein liegen
- * gebliebener bleibt für sich, außer er gehört zu `r`. Speichert nicht.
+ * gebliebener bleibt für sich, außer er gehört zu `r` (ein Gericht oder das ganze Menü). Speichert nicht.
  */
 export function menueVorgang(menue, r = null, jetzt = Date.now()) {
   // Der Vorgang eines anderen Menüs, in dem nur Begonnenes eines verlegten Gerichts steckt, bleibt dort.
   const gehoertDazu = (id) => gerichteIn(z.kochen[id]).every((rid) => menue.gerichte.some((x) => x.id === rid)) || gleicherTermin(z.kochen[id].anlass, menue);
-  const ihrer = menue.gerichte.flatMap((x) => { const a = gestarteterVorgang(x); return a ? [{ ...a, eigen: x === r }] : []; })
+  const ihrer = menue.gerichte.flatMap((x) => { const a = gestarteterVorgang(x); return a ? [{ ...a, eigen: x === r || !!r?.gerichte?.includes(x) }] : []; })
     .filter(({ id, eigen }) => eigen || !liegtGeblieben(id, jetzt)).filter(({ id }) => gehoertDazu(id));
   const ids = [...new Set(ihrer.map((x) => x.id))].sort((a, b) => (z.kochen[b].um ?? 0) - (z.kochen[a].um ?? 0));
   if (!ids.length) return null;

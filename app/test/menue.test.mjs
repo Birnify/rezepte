@@ -15,6 +15,7 @@ const leben = await import('../js/modell/lebenslauf.js');
 const f = await import('../js/modell/kochfolge.js');
 const { vertraegt } = await import('../js/modell/ofen.js');
 const { posten } = await import('../js/modell/tagesplan.js');
+const { kochWahl } = await import('../js/modell/kochwahl.js');
 const { anfangenUm, anfangAngabe, esstage, servierZeit, tagesRechnung, terminProbe } = await import('../js/modell/tagesrechnung.js');
 const { timerBis } = await import('../js/modell/schrittangaben.js');
 const { fertigGekocht } = await import('../js/modell/abschluss.js');
@@ -24,6 +25,9 @@ const { menuePortionen } = await import('../js/modell/portionen.js');
 const { geraeteZeilen, setzeGeraet, geraetSchluessel } = await import('../js/modell/bereit.js');
 const { bereinigt } = await import('../js/modell/pruefung.js');
 const { laeutet } = await import('../js/modell/timer.js');
+
+/** Was „Kochen“ im Plan über den ersten Termin sagt: läuft er, und was fehlt dabei? */
+const laufStand = () => { const { gruppen: [g], laeuft } = kochWahl(posten()); return { kocht: laeuft, dazu: (g?.gerichte ?? []).filter((x) => x.dazu).map((x) => x.r.id) }; };
 
 const MIN = 60000;
 const uhr = (h, min = 0) => { const d = new Date(); d.setHours(h, min, 0, 0); return d.getTime(); };
@@ -439,25 +443,25 @@ test('Der Esstag im Plan: ein Eintrag je Termin mit Servierzeiten und Vorschlag;
   const am = (um) => esstage(posten(), heute(), tagesRechnung(posten(), heute(), um).warnungen, um);
   const [x, ...rest] = am(uhr(0, 5));
   assert.equal(rest.length, 0);
-  assert.equal(x.ziel, plan.menues()[0].id);
+  assert.equal(kochWahl(posten()).gruppen[0].zusammen.href, `#/bereit/${plan.menues()[0].id}`);
   assert.equal(x.zeiten, 'Vorspeise 19:00 · Gans mit Jus 19:30 · Dessert 20:15');
   assert.deepEqual(x.anfang, { text: `Anfangen um ${zeit(an.um)}`, unter: `Vorschlag, mit ${an.puffer} Min. Puffer.` });
-  assert.equal(x.kocht, false);
+  assert.equal(kochWahl(posten()).laeuft, false);
   assert.deepEqual(z.plan.map(servierZeit), ['19:00', '19:30', '20:15']);
   assert.equal(am(an.um + 5 * MIN)[0].anfang.text, 'Jetzt anfangen', 'Der Puffer trägt noch');
   assert.equal(am(uhr(18, 45))[0].anfang, null, 'Zu spät sagt es die Warnung');
   const id = k.kocheTeile(plan.menueVon(mit(GANS)), k.menueFaellig(plan.menueVon(mit(GANS))));
-  assert.equal(esstage(posten(), heute(), [])[0].kocht, true, 'ab „Los geht\'s", nicht erst nach dem ersten Schritt');
+  assert.equal(kochWahl(posten()).laeuft, true, 'ab „Los geht\'s", nicht erst nach dem ersten Schritt');
   const { r, bausteine } = v.vorgang(id);
   f.beginneFolge(r, bausteine, uhr(19));
   f.weiter(r, bausteine, uhr(19));
-  assert.equal(esstage(posten(), heute(), [])[0].kocht, true);
+  assert.equal(kochWahl(posten()).laeuft, true);
 });
 
 test('Kommt während des Kochens ein Gericht zum Termin dazu, bietet der Plan es an; „Los geht\'s" legt es in den laufenden Vorgang', () => {
   const [haupt, dessert, vor] = neu(kunst('haupt', 'Hauptspeise', { a: [{}, {}] }), kunst('dessert', 'Dessert'), kunst('vor', 'Vorspeise'));
-  const heutiges = () => esstage(posten(), heute(), [], uhr(12))[0];
-  const namen = () => heutiges().dazu.map((r) => r.id);
+  const heutiges = () => laufStand();
+  const namen = () => heutiges().dazu;
   plan.setzeTermin([haupt.id], heute(), '19:00');
   assert.deepEqual(namen(), [], 'Solange nicht gekocht wird, gibt es „Kochen"');
   const id = k.kocheTeile(haupt, haupt.bausteine);
@@ -483,12 +487,12 @@ test('Kommt während des Kochens ein Gericht zum Termin dazu, bietet der Plan es
 
 test('Nur gestartet, noch kein Schritt getan: Ein dazugekommenes Gericht lässt sich dazunehmen, das erste bleibt im Vorgang', () => {
   const [haupt, dessert] = neu(kunst('haupt', 'Hauptspeise', { a: [{}, {}] }), kunst('dessert', 'Dessert'));
-  const heutiges = () => esstage(posten(), heute(), [], uhr(12))[0];
+  const heutiges = () => laufStand();
   plan.setzeTermin([haupt.id], heute(), '19:00');
   const id = k.kocheTeile(haupt, haupt.bausteine, uhr(12));
   assert.deepEqual([heutiges().kocht, heutiges().dazu], [true, []]);
   plan.setzeTermin([dessert.id], heute(), '19:00');
-  assert.deepEqual([heutiges().kocht, heutiges().dazu.map((r) => r.id)], [true, ['dessert']]);
+  assert.deepEqual([heutiges().kocht, heutiges().dazu], [true, ['dessert']]);
   assert.equal(k.kocheTeile(dessert, dessert.bausteine, uhr(12)), id);
   assert.deepEqual(v.vorgang(id).bausteine.map((b) => b.name).sort(), ['dessert a', 'haupt a']);
   assert.deepEqual(heutiges().dazu, []);
@@ -512,9 +516,9 @@ test('Der Esstag: Zwei Termine stehen nach der Uhrzeit, ein einzelnes Gericht oh
   plan.setzeTermin([spaet.id], heute(), '21:00');
   plan.setzeTermin([frueh.id], heute(), '12:00');
   const tage = esstage(posten(), heute(), [], uhr(8));
-  assert.deepEqual(tage.map((x) => [x.ziel, x.zeiten]), [['frueh', ''], ['spaet', '']]);
+  assert.deepEqual(tage.map((x) => [x.name, x.zeiten]), [['FRUEH', ''], ['SPAET', '']]);
   hakeAb(frueh, 'a', true);
-  assert.deepEqual(esstage(posten(), heute(), [], uhr(8)).map((x) => [x.ziel, x.anfang?.text.startsWith('Anfangen um')]), [[null, undefined], ['spaet', true]]);
+  assert.deepEqual(esstage(posten(), heute(), [], uhr(8)).map((x) => [x.name, x.anfang?.text.startsWith('Anfangen um')]), [['FRUEH', undefined], ['SPAET', true]]);
 });
 
 test('Der Vorschlag in Worten: Liegt der Beginn an einem anderen Tag, steht der Tag dabei', () => {
