@@ -295,7 +295,7 @@
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": 15,
           "frei": true,
-          "waehrend": null,
+          "waehrend": "marinade/s04",
           "fertig": "der Ofen die Temperatur erreicht hat",
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
         },
@@ -347,7 +347,7 @@
           "text": "Die Sauce auf **Stufe 4** erhitzen, das Fleisch aus der Form heben und in die Sauce geben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Die Flüssigkeit in der Form wegschütten.",
+          "hinweis": "Ofen ausschalten. Die Flüssigkeit in der Form wegschütten.",
           "fertig": "die Sauce wieder köchelt"
         },
         {
@@ -363,7 +363,8 @@
           "text": "Nach Wunsch mit gehacktem Koriander bestreuen.",
           "timer": null,
           "waehrend": null,
-          "direkt": true
+          "direkt": true,
+          "hinweis": "Die Platte ausschalten."
         }
       ]
     }

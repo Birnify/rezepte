@@ -124,36 +124,44 @@
           "hinweis": "Das ist die „Krone“"
         },
         {
+          "id": "s15",
+          "text": "Zum Überbrühen reichlich Wasser auf **Stufe 9** aufkochen.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
           "id": "s03",
           "text": "Rückgrat, Flügel und Hals in Stücke hacken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "poekeln/s15"
         },
         {
           "id": "s04",
           "text": "Das lose Bauchfett abziehen und für später aufheben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "poekeln/s15"
         },
         {
           "id": "s13",
           "text": "Rückgrat, Flügel, Hals und Bauchfett abgedeckt kalt stellen.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "poekeln/s15",
           "hinweis": "Kommen morgen in Jus und Confit."
         },
         {
           "id": "s05",
           "text": "Die Brusthaut rautenförmig einritzen, ohne ins Fleisch zu schneiden.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "poekeln/s15"
         },
         {
           "id": "s06",
           "text": "Krone und Keulen auf ein Gitter in der Spüle legen und mit reichlich kochendem Wasser übergießen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Wasser vorher auf Stufe 9 aufkochen. Die Haut wird so knuspriger."
+          "hinweis": "Die Haut wird dadurch knuspriger. Danach die Platte ausschalten."
         },
         {
           "id": "s07",
@@ -283,7 +291,7 @@
           "text": "Ofen auf **220 °C** Ober-/Unterhitze vorheizen.",
           "timer": 15,
           "frei": true,
-          "waehrend": null,
+          "waehrend": "poekeln/s11",
           "fertig": "der Ofen die Temperatur erreicht hat",
           "geraet": { "name": "ofen", "grad": 220, "art": "Ober-/Unterhitze" }
         },
@@ -298,30 +306,33 @@
         },
         {
           "id": "s02",
-          "text": "Das Bauchfett in einem kleinen Topf auf **Stufe 3** langsam auslassen und durch ein Sieb gießen.",
-          "timer": null,
+          "text": "Das Bauchfett in einem kleinen Topf auf **Stufe 3** langsam auslassen, ca. **30 Minuten**.",
+          "timer": 30,
           "waehrend": "jus/s01",
-          "hinweis": "Fett aufheben, es kommt zu den Keulen."
+          "hinweis": "Danach Platte aus. Das Fett kommt später zu den Keulen.",
+          "frei": true,
+          "fertig": "die Grieben goldbraun sind"
         },
         {
           "id": "s03",
-          "text": "Zwiebeln, Karotten und Knollensellerie in etwas Gänsefett im großen Topf auf **Stufe 7** kräftig anrösten.",
+          "text": "Zwiebeln, Karotten und Knollensellerie in etwas Gänseschmalz im großen Topf auf **Stufe 7** kräftig anrösten.",
           "timer": null,
-          "waehrend": "jus/s01"
+          "waehrend": "jus/s02"
         },
         {
           "id": "s04",
           "text": "Tomatenmark kurz auf **Stufe 5** mitrösten.",
           "timer": null,
-          "waehrend": "jus/s01",
+          "waehrend": "jus/s02",
           "direkt": true
         },
         {
           "id": "s05",
           "text": "Mit Rotwein und Portwein in mehreren Schritten ablöschen und auf **Stufe 7** sirupartig einkochen.",
           "timer": null,
-          "waehrend": "jus/s01",
-          "direkt": true
+          "waehrend": "jus/s02",
+          "direkt": true,
+          "hinweis": "Danach den Topf vom Herd ziehen, bis die Knochen aus dem Ofen kommen."
         },
         {
           "id": "s06",
@@ -434,7 +445,7 @@
         },
         {
           "id": "s05",
-          "text": "Ausgelassenes Gänsefett dazugießen (oder mehr Schmalz), bis die Keulen bedeckt sind.",
+          "text": "Ausgelassenes Gänsefett durch ein Sieb dazugießen (oder mehr Schmalz), bis die Keulen bedeckt sind.",
           "timer": null,
           "waehrend": "keulen/s06"
         },

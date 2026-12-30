@@ -300,6 +300,8 @@ Lesen und Ändern als Funktionen im passenden Modell.
   Käme sonst ein Schritt mit Timer, bei dem man dabeibleibt, gehen ein kurzer Handgriff und kochendes Wasser vor (`lange`).
 - **Vorheizen in einer Wartezeit** (Regel 9, `zuFrueh`): Legt `waehrend` das Vorheizen in die Wartezeit eines **anderen** Teils, beginnt es erst dort. So wird
   Gebackenes nicht lange vor dem Rest fertig (Rote Bete: Bete in der Kühlzeit des Siphons). Geht sonst nichts, gilt das nicht.
+- **Rechtzeitig vorheizen** (`heiztAb`): Wartet das, was nach dem Vorheizen kommt, auf dieselbe Wartezeit, beginnt das Vorheizen bei deren Ende minus
+  Vorheizdauer. `heizPause` erkennt die Pause bis dahin, `stellePause` stellt ihr den Pausen-Timer.
 - **Zurück nach einer Unterbrechung** (Regel 3): `merk.reihe` nennt die Teile in der Reihenfolge des Erledigens (aus `s.fertig`, nichts Neues im Stand).
 - Ein loser Timer (`istLose`) zählt für kein Kochen. Er endet mit „Erledigt", wenn derselbe Schritt neu startet oder, gehört er zu keinem
   wartenden Teil, wenn er quittiert und der Kochmodus verlassen ist (`raeumeQuittierte`).

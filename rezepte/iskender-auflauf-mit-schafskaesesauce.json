@@ -198,125 +198,8 @@
       ]
     },
     {
-      "id": "kaesesauce",
-      "name": "Schafskäsesauce",
-      "kuerzel": "Sc",
-      "farbe": "#C05500",
-      "bild": null,
-      "vorab": {
-        "tage": 0,
-        "text": "am Tag",
-        "lagerung": null,
-        "hinweis": null
-      },
-      "merkmale": [],
-      "zukaufen": null,
-      "arbeit": 15,
-      "geraete": [],
-      "zutaten": [
-        {
-          "menge": 100,
-          "einheit": "ml",
-          "name": "Milch"
-        },
-        {
-          "menge": 0.5,
-          "einheit": "TL",
-          "name": "Speisestärke",
-          "vorrat": true
-        },
-        {
-          "menge": 100,
-          "einheit": "g",
-          "name": "Schafskäse",
-          "vorbereitung": "zerkrümelt"
-        },
-        {
-          "menge": 1,
-          "einheit": "Zehe",
-          "name": "Knoblauch",
-          "vorbereitung": "mit etwas Salz zu Mus verrieben"
-        },
-        {
-          "menge": null,
-          "einheit": null,
-          "name": "Salz",
-          "vorrat": true
-        },
-        {
-          "menge": null,
-          "einheit": null,
-          "name": "Pfeffer",
-          "vorrat": true,
-          "vorbereitung": "schwarz, frisch gemahlen"
-        },
-        {
-          "menge": null,
-          "einheit": null,
-          "name": "Petersilie, glatt",
-          "vorbereitung": "gehackt, nach Belieben"
-        }
-      ],
-      "schritte": [
-        {
-          "id": "s07",
-          "text": "**1 Zehe** Knoblauch mit etwas Salz zu Mus verreiben und die Petersilie für die Sauce hacken.",
-          "timer": null,
-          "waehrend": "fleisch/s04"
-        },
-        {
-          "id": "s01",
-          "text": "**2 EL** von der Milch abnehmen und mit der Speisestärke glatt rühren.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s02",
-          "text": "Schafskäse in der restlichen Milch auf **Stufe 3** schmelzen.",
-          "timer": null,
-          "waehrend": null,
-          "fertig": "der Käse weitgehend geschmolzen ist"
-        },
-        {
-          "id": "s03",
-          "text": "Knoblauchmus und Pfeffer unterrühren.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true,
-          "hinweis": "Kosten und nur bei Bedarf salzen, der Käse ist schon salzig."
-        },
-        {
-          "id": "s04",
-          "text": "Unter Rühren auf **Stufe 5** einmal ganz kurz aufkochen.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true,
-          "fertig": "die Sauce einmal aufwallt"
-        },
-        {
-          "id": "s05",
-          "text": "Angerührte Stärke einrühren und auf **Stufe 3** kurz köcheln lassen.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true,
-          "hinweis": "Kleine Käsebröckchen dürfen bleiben.",
-          "fertig": "die Sauce leicht andickt"
-        },
-        {
-          "id": "s06",
-          "text": "Den Herd ausschalten und die gehackte Petersilie unterrühren.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true
-        }
-      ],
-      "braucht": [
-        "fleisch"
-      ]
-    },
-    {
       "id": "anrichten",
-      "name": "Backen und Anrichten",
+      "name": "Käsesauce, Backen und Anrichten",
       "kuerzel": "Ba",
       "farbe": "#111111",
       "bild": null,
@@ -328,11 +211,10 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 20,
+      "arbeit": 35,
       "braucht": [
         "fleisch",
-        "tomatensauce",
-        "kaesesauce"
+        "tomatensauce"
       ],
       "geraete": [
         "Edelstahlpfanne",
@@ -381,9 +263,45 @@
           "einheit": null,
           "name": "Salz",
           "vorrat": true
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Milch"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Speisestärke",
+          "vorrat": true
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Schafskäse",
+          "vorbereitung": "zerkrümelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "mit etwas Salz zu Mus verrieben"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
         }
       ],
       "schritte": [
+        {
+          "id": "s13",
+          "text": "**1 Zehe** Knoblauch mit etwas Salz zu Mus verreiben und die Petersilie für die Sauce hacken.",
+          "timer": null,
+          "waehrend": "fleisch/s04"
+        },
         {
           "id": "s01",
           "text": "Den Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
@@ -393,6 +311,51 @@
           "fertig": "der Ofen die Temperatur erreicht hat",
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" },
           "hinweis": "Den Joghurt jetzt aus dem Kühlschrank nehmen."
+        },
+        {
+          "id": "s14",
+          "text": "**2 EL** von der Milch abnehmen und mit der Speisestärke glatt rühren.",
+          "timer": null,
+          "waehrend": "anrichten/s01"
+        },
+        {
+          "id": "s15",
+          "text": "Schafskäse in der restlichen Milch auf **Stufe 3** schmelzen.",
+          "timer": null,
+          "waehrend": "anrichten/s01",
+          "fertig": "der Käse weitgehend geschmolzen ist"
+        },
+        {
+          "id": "s16",
+          "text": "Knoblauchmus und Pfeffer unterrühren.",
+          "timer": null,
+          "waehrend": "anrichten/s01",
+          "direkt": true,
+          "hinweis": "Kosten und nur bei Bedarf salzen, der Käse ist schon salzig."
+        },
+        {
+          "id": "s17",
+          "text": "Unter Rühren auf **Stufe 5** einmal ganz kurz aufkochen.",
+          "timer": null,
+          "waehrend": "anrichten/s01",
+          "direkt": true,
+          "fertig": "die Sauce einmal aufwallt"
+        },
+        {
+          "id": "s18",
+          "text": "Angerührte Stärke einrühren und auf **Stufe 3** kurz köcheln lassen.",
+          "timer": null,
+          "waehrend": "anrichten/s01",
+          "direkt": true,
+          "hinweis": "Kleine Käsebröckchen dürfen bleiben.",
+          "fertig": "die Sauce leicht andickt"
+        },
+        {
+          "id": "s19",
+          "text": "Den Herd ausschalten und die gehackte Petersilie unterrühren.",
+          "timer": null,
+          "waehrend": "anrichten/s01",
+          "direkt": true
         },
         {
           "id": "s02",

@@ -485,13 +485,15 @@
           "text": "Die Tomatensauce zugedeckt auf **Stufe 2** erwärmen, die Joghurtsauce aus dem Kühlschrank nehmen.",
           "timer": null,
           "waehrend": "anrichten/s09",
-          "fertig": "die Tomatensauce heiß ist"
+          "fertig": "die Tomatensauce heiß ist",
+          "hinweis": "Sobald sie heiß ist: Platte aus, Deckel drauf lassen."
         },
         {
           "id": "s11",
           "text": "Einen großen Teller dünn mit Joghurtsauce bestreichen, Mantu darauflegen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Vorher die Platte unter dem Dämpftopf ausschalten."
         },
         {
           "id": "s12",

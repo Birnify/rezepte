@@ -101,8 +101,10 @@
         {
           "id": "s01",
           "text": "Kartoffeln mit Schale knapp mit Wasser bedecken, kräftig mit Salz würzen und auf **Stufe 9** aufkochen.",
-          "timer": null,
-          "waehrend": null
+          "timer": 8,
+          "waehrend": null,
+          "frei": true,
+          "fertig": "das Wasser sprudelnd kocht"
         },
         {
           "id": "s02",

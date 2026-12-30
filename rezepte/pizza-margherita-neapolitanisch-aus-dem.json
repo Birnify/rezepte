@@ -454,7 +454,8 @@
           "id": "s14",
           "text": "Die übrigen Pizzen genauso formen, belegen und backen, den Stein jedes Mal nachheizen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Nach der letzten Pizza das Gas am Ofen abdrehen."
         }
       ]
     }

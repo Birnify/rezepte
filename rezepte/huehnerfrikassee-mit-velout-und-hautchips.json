@@ -291,7 +291,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 30,
+      "arbeit": 20,
       "braucht": [
         "fond"
       ],
@@ -309,29 +309,27 @@
         },
         {
           "id": "s02",
-          "text": "Das Keulenfleisch einlegen und **30 Minuten** ziehen lassen.",
-          "timer": 30,
+          "text": "Das Keulenfleisch einlegen und **15 Minuten** ziehen lassen.",
+          "timer": 15,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Fond auf 80–85 °C halten, Thermometer nutzen. Nach 10 Min. kommt die Brust dazu.",
-          "fertig": "das Keulenfleisch zart ist und im Kern 80 °C hat"
+          "hinweis": "Fond auf 80–85 °C halten, Thermometer nutzen. Nach 15 Min. kommt die Brust dazu."
         },
         {
           "id": "s03",
-          "text": "Nach **10 Minuten** je Hähnchen eine Brust dazugeben.",
-          "timer": 10,
-          "frei": false,
-          "waehrend": "huhn/s02",
+          "text": "Jetzt je Hähnchen eine Brust dazugeben.",
+          "timer": null,
+          "waehrend": null,
           "hinweis": "Bis 2 Portionen die zweite Brust einfrieren, sonst beide mitgaren."
         },
         {
           "id": "s07",
-          "text": "Die Brust **12–15 Minuten** bis **65 °C** Kern pochieren, dann herausnehmen.",
-          "timer": 12,
-          "frei": false,
-          "waehrend": "huhn/s02",
-          "direkt": true,
-          "fertig": "die Brust im Kern 3 Minuten lang 65 °C hat"
+          "text": "**15 Minuten** pochieren, bis die Brust **65 °C** Kern hat, dann Brust und Keulenfleisch herausnehmen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "die Brust 3 Minuten lang 65 °C und das Keulenfleisch 80 °C im Kern hat",
+          "dabei": "Fond auf 80–85 °C halten"
         },
         {
           "id": "s04",
@@ -508,7 +506,7 @@
     },
     {
       "id": "sauce",
-      "name": "Velouté",
+      "name": "Velouté und Reis",
       "kuerzel": "Ve",
       "farbe": "#6B4FA3",
       "bild": null,
@@ -520,7 +518,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 45,
+      "arbeit": 53,
       "braucht": [
         "fond",
         "huhn",
@@ -591,6 +589,11 @@
           "name": "Pfeffer",
           "vorrat": true,
           "vorbereitung": "schwarz, sehr fein; optional"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Basmatireis"
         }
       ],
       "schritte": [
@@ -628,7 +631,7 @@
           "timer": null,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Fehlt etwas Fond, mit Wasser auffüllen."
+          "hinweis": "Fehlt etwas Fond, mit Wasser auffüllen. Dann die Platte unter dem Fondtopf aus."
         },
         {
           "id": "s06",
@@ -640,10 +643,26 @@
           "waehrend": null
         },
         {
+          "id": "s16",
+          "text": "Das Fleisch in mundgerechte Stücke schneiden.",
+          "timer": null,
+          "waehrend": "sauce/s06",
+          "hinweis": "Danach wieder abdecken."
+        },
+        {
+          "id": "s17",
+          "text": "Basmatireis waschen, nach Packung aufkochen, etwa **20 Minuten** auf **Stufe 2** garen und zugedeckt vom Herd ziehen.",
+          "timer": 20,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "die Körner gar sind und kein Wasser mehr steht",
+          "hinweis": "Beim Timer-Ende sofort vom Herd, sonst brennt er an."
+        },
+        {
           "id": "s07",
           "text": "**140 ml** Sahne zugeben.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "sauce/s17",
           "hinweis": "Den Rest, {2} EL, für das Eigelb aufheben."
         },
         {
@@ -651,21 +670,21 @@
           "text": "Auf **Stufe 5** in etwa **8 Minuten** unter Rühren einkochen, bis die Sauce den Löffelrücken überzieht.",
           "timer": 8,
           "frei": false,
-          "waehrend": null,
+          "waehrend": "sauce/s17",
           "direkt": true
         },
         {
           "id": "s09",
           "text": "Die Sauce durch ein feines Sieb in einen zweiten Topf passieren.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "sauce/s17",
           "direkt": true
         },
         {
           "id": "s10",
           "text": "Vom Herd ziehen. Eigelb mit **2 EL** Sahne verquirlen, etwas heiße Sauce einrühren, alles zurück in den Topf.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "sauce/s17",
           "direkt": true,
           "hinweis": "Achtung: ab jetzt nicht mehr kochen"
         },
@@ -673,70 +692,32 @@
           "id": "s11",
           "text": "**20 g** kalte Butterwürfel einschwenken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "sauce/s17"
         },
         {
           "id": "s12",
           "text": "Mit **1 TL** Zitronensaft und nach und nach höchstens **1 TL** Salz abschmecken.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "sauce/s17",
           "hinweis": "Wirkt sie flach: ein kleiner Schuss Martini. Pfeffer nur sehr sparsam."
         },
         {
           "id": "s15",
           "text": "Für eine schaumige Sauce kurz mit dem Stabmixer aufschäumen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "sauce/s17"
+        },
+        {
+          "id": "s18",
+          "text": "Den Reis zugedeckt neben dem Feld mindestens **5 Minuten** ruhen lassen, dann auflockern.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bis zum Anrichten zugedeckt lassen."
         }
       ],
       "geraete": [
         "feines Sieb",
         "Stabmixer"
-      ]
-    },
-    {
-      "id": "reis",
-      "name": "Basmatireis",
-      "kuerzel": "Ba",
-      "farbe": "#C05500",
-      "bild": null,
-      "vorab": {
-        "tage": 0,
-        "text": "am Tag",
-        "lagerung": null,
-        "hinweis": null
-      },
-      "merkmale": [],
-      "zukaufen": null,
-      "arbeit": 5,
-      "braucht": [
-        "sauce"
-      ],
-      "geraete": [],
-      "zutaten": [
-        {
-          "menge": 150,
-          "einheit": "g",
-          "name": "Basmatireis"
-        }
-      ],
-      "schritte": [
-        {
-          "id": "s01",
-          "text": "Basmatireis waschen, nach Packung aufkochen, etwa **20 Minuten** auf **Stufe 2** garen und zugedeckt vom Herd ziehen.",
-          "timer": 20,
-          "frei": true,
-          "waehrend": "sauce/s06",
-          "fertig": "die Körner gar sind und kein Wasser mehr steht",
-          "hinweis": "Beim Timer-Ende sofort vom Herd, sonst brennt er an."
-        },
-        {
-          "id": "s02",
-          "text": "Den Reis zugedeckt neben dem Feld mindestens **5 Minuten** ruhen lassen, dann auflockern.",
-          "timer": null,
-          "waehrend": "sauce/s06",
-          "hinweis": "Vor dem Anrichten bei Bedarf kurz auf Stufe 2 erwärmen."
-        }
       ]
     },
     {
@@ -753,11 +734,10 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 10,
+      "arbeit": 8,
       "braucht": [
         "fond",
         "huhn",
-        "reis",
         "hautchips",
         "garnitur",
         "sauce"
@@ -780,12 +760,6 @@
           "geraet": { "name": "ofen", "grad": 60, "art": "Ober-/Unterhitze" }
         },
         {
-          "id": "s01",
-          "text": "Das Fleisch in mundgerechte Stücke schneiden.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s02",
           "text": "Fleisch mit Pilzen und Schalotten **3–5 Minuten** auf **Stufe 2** in der Sauce erwärmen.",
           "timer": 3,
@@ -799,7 +773,7 @@
           "timer": null,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Ofen ausschalten."
+          "hinweis": "Ofen und alle Platten ausschalten."
         },
         {
           "id": "s04",

@@ -115,7 +115,7 @@
           "timer": 25,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Der scharfe Alkohol verkocht.",
+          "hinweis": "Der scharfe Alkohol verkocht. Danach den Topf vom Herd ziehen.",
           "dabei": "ab und zu nachsehen"
         }
       ]
@@ -359,7 +359,8 @@
           "id": "s18",
           "text": "Bäckchen vorsichtig herausheben und nebeneinander in eine Auflaufform legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": null,
+          "hinweis": "Den Ofen ausschalten."
         },
         {
           "id": "s19",
@@ -444,7 +445,7 @@
           "frei": true,
           "dabei": "dabei abschöpfen",
           "waehrend": null,
-          "hinweis": "Erst dann abschmecken.",
+          "hinweis": "Danach den Topf vom Herd ziehen. Erst jetzt abschmecken.",
           "fertig": "die Jus den Löffelrücken überzieht (auf ca. ein Viertel eingekocht)"
         }
       ]
@@ -506,7 +507,7 @@
           "text": "Den Ofen auf **160 °C** Ober-/Unterhitze vorheizen.",
           "timer": 15,
           "frei": true,
-          "waehrend": null,
+          "waehrend": "jus/s06",
           "fertig": "der Ofen die Temperatur erreicht hat",
           "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
         },
@@ -526,7 +527,7 @@
           "id": "s04",
           "text": "Die Bäckchen in der Form mit etwa **einem Drittel** der Jus übergießen.",
           "timer": null,
-          "waehrend": "anrichten/s03"
+          "waehrend": null
         },
         {
           "id": "s05",

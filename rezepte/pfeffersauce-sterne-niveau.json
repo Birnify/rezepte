@@ -118,20 +118,13 @@
         },
         {
           "id": "s04",
-          "text": "Fond-Weg: **300 ml** Kalbsfond im kleinen Topf in **12–15 Minuten** auf **Stufe 7** auf **{100} ml** einkochen.",
+          "text": "Fond-Weg: **300 ml** Kalbsfond auf **Stufe 7** in **12–15 Min.** auf **{100} ml** einkochen, dabei **40 g** Schalotten fein würfeln.",
           "timer": 12,
           "frei": false,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Demi-Glace-Weg: entfällt, die Würfel auftauen oder gefroren verwenden.",
+          "hinweis": "Demi-Glace-Weg: Würfel auftauen, Schalotten schneiden.",
           "fertig": "der Fond leicht sirupartig ist"
-        },
-        {
-          "id": "s11",
-          "text": "**40 g** Schalotten sehr fein würfeln.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true
         },
         {
           "id": "s05",

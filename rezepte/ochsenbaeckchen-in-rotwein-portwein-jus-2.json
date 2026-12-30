@@ -414,7 +414,7 @@
           "timer": 60,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Bräter erst 10 Min. stehen lassen. Lauwarm, binnen 2 Std., in den Kühlschrank."
+          "hinweis": "Ofen aus. Bräter erst 10 Min. stehen lassen. Lauwarm, binnen 2 Std., kalt stellen."
         },
         {
           "id": "s21",
@@ -497,7 +497,7 @@
           "frei": true,
           "dabei": "laufend abschöpfen",
           "waehrend": null,
-          "hinweis": "Erst dann abschmecken.",
+          "hinweis": "Danach den Topf vom Herd ziehen. Erst jetzt abschmecken.",
           "fertig": "die Jus den Löffelrücken überzieht (auf ca. ein Viertel eingekocht)"
         }
       ]
@@ -559,7 +559,7 @@
           "text": "Ofen auf **160 °C** Ober-/Unterhitze vorheizen.",
           "timer": 15,
           "frei": true,
-          "waehrend": null,
+          "waehrend": "jus/s06",
           "fertig": "der Ofen die Temperatur erreicht hat",
           "geraet": { "name": "ofen", "grad": 160, "art": "Ober-/Unterhitze" }
         },
@@ -586,7 +586,7 @@
           "id": "s04",
           "text": "Die Bäckchen in der Form mit etwa **einem Drittel** der Jus übergießen.",
           "timer": null,
-          "waehrend": "anrichten/s11"
+          "waehrend": null
         },
         {
           "id": "s12",

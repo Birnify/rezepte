@@ -212,8 +212,8 @@
         },
         {
           "id": "s15",
-          "text": "**200 g** Spaghettoni ins sprudelnde Salzwasser geben, **2 Minuten** kürzer als auf der Packung kochen.",
-          "timer": 9,
+          "text": "**200 g** Spaghettoni ins sprudelnde Salzwasser geben und zunächst **4 Minuten** kürzer als auf der Packung kochen.",
+          "timer": 7,
           "frei": true,
           "waehrend": null,
           "hinweis": "Vorher Stufe 9, dann Stufe 7. Timer gilt für 11 Min. laut Packung.",
@@ -221,11 +221,12 @@
         },
         {
           "id": "s16",
-          "text": "**{2–3} EL** heißes Nudelwasser nach und nach in die Eiercreme rühren.",
-          "timer": null,
-          "waehrend": "carbonara/s15",
+          "text": "**{2–3} EL** Nudelwasser in die Eiercreme rühren. Die Spaghettoni kochen noch **2 Minuten** weiter.",
+          "timer": 2,
+          "waehrend": null,
           "fertig": "die Creme glänzt und wie dicke Sahne fließt",
-          "hinweis": "Erst in den letzten 2 Minuten, dann hat das Wasser genug Stärke."
+          "hinweis": "Erst jetzt hat das Wasser genug Stärke.",
+          "frei": false
         },
         {
           "id": "s17",

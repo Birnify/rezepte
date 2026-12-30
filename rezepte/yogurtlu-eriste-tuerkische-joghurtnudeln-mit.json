@@ -122,7 +122,7 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Kalter Joghurt kühlt die Nudeln später zu stark aus.",
+          "hinweis": "Kocht es zu früh: Stufe 3. Kalter Joghurt würde die Nudeln später abkühlen.",
           "fertig": "das Wasser sprudelnd kocht"
         },
         {
@@ -130,7 +130,7 @@
           "text": "Die Fleischtomaten überbrühen, enthäuten, entkernen und würfeln.",
           "timer": null,
           "waehrend": "eriste/s01",
-          "hinweis": "Haut kreuzweise einritzen, kurz mit kochendem Wasser überbrühen, kalt abschrecken."
+          "hinweis": "Wasser im Wasserkocher kochen. Haut kreuzweise einritzen, überbrühen, abschrecken."
         },
         {
           "id": "s14",
@@ -149,7 +149,7 @@
           "text": "**1 EL** Öl in der Pfanne auf **Stufe 7** erhitzen, **250 g** Rinderhackfleisch mit der Zwiebel **7 Minuten** braten.",
           "timer": 7,
           "frei": false,
-          "waehrend": null,
+          "waehrend": "eriste/s01",
           "hinweis": "Erst 3 Minuten liegen lassen, dann krümelig braten.",
           "fertig": "das Hackfleisch gebräunt und nirgends mehr rosa ist"
         },
@@ -158,7 +158,7 @@
           "text": "Auf **Stufe 5** schalten, die Hälfte der Fleischtomaten zugeben und **4 Minuten** mitbraten.",
           "timer": 4,
           "frei": false,
-          "waehrend": null,
+          "waehrend": "eriste/s01",
           "direkt": true,
           "fertig": "die Flüssigkeit der Tomaten fast verkocht ist"
         },
@@ -166,7 +166,7 @@
           "id": "s07",
           "text": "Mit Salz und Pfeffer würzen und auf **Stufe 1** warm halten.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "eriste/s01",
           "direkt": true
         },
         {
@@ -191,14 +191,15 @@
           "text": "Nudeln abgießen, kurz ausdampfen lassen und den Knoblauchjoghurt untermischen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Wird es zu fest, etwas Nudelwasser unterrühren."
+          "hinweis": "Platte unter dem Topf aus. Wird es zu fest, etwas Nudelwasser unterrühren."
         },
         {
           "id": "s10",
           "text": "Die Joghurtnudeln auf Teller geben und das Hackfleisch darauf verteilen.",
           "timer": null,
           "waehrend": null,
-          "direkt": true
+          "direkt": true,
+          "hinweis": "Danach die Platte unter der Pfanne ausschalten."
         },
         {
           "id": "s12",

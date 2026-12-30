@@ -256,7 +256,8 @@
           "text": "Alles in den Schnellkochtopf gießen.",
           "timer": null,
           "waehrend": null,
-          "direkt": true
+          "direkt": true,
+          "hinweis": "Danach die Platte unter dem Bräter ausschalten."
         },
         {
           "id": "s15",

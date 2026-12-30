@@ -336,7 +336,7 @@
           "frei": false,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Für morgen: abkühlen lassen, binnen 2 Std. kalt stellen.",
+          "hinweis": "Herd aus. Für morgen: abkühlen lassen, binnen 2 Std. kalt stellen.",
           "fertig": "die Sauce dick ist und glänzt"
         }
       ]
@@ -429,7 +429,8 @@
           "id": "s02",
           "text": "Ragù vom Herd nehmen und **30 g** kalte Butter in Stücken unterrühren.",
           "timer": null,
-          "waehrend": "anrichten/s07"
+          "waehrend": "anrichten/s07",
+          "hinweis": "Die Platte unter der Sauce ausschalten."
         },
         {
           "id": "s03",
@@ -451,7 +452,7 @@
           "timer": null,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Ofen ausschalten."
+          "hinweis": "Ofen und Nudelplatte ausschalten."
         }
       ],
       "geraete": [

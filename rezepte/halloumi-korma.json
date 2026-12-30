@@ -26,7 +26,7 @@
   "bausteine": [
     {
       "id": "korma",
-      "name": "Korma",
+      "name": "Korma und Reis",
       "kuerzel": "Ko",
       "farbe": "#A87900",
       "bild": null,
@@ -38,7 +38,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 30,
+      "arbeit": 35,
       "geraete": [
         "beschichtete Pfanne",
         "Stabmixer"
@@ -154,6 +154,18 @@
           "menge": 2,
           "einheit": "Zehen",
           "name": "Knoblauch"
+        },
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Basmatireis",
+          "vorbereitung": "oder Gewürzreis"
+        },
+        {
+          "menge": 350,
+          "einheit": "ml",
+          "name": "Wasser",
+          "vorrat": true
         }
       ],
       "schritte": [
@@ -206,10 +218,19 @@
           "fertig": "die Zwiebeln glasig sind und der Knoblauch duftet"
         },
         {
+          "id": "s17",
+          "text": "**250 ml** Wasser mit Salz im Topf auf **Stufe 9** aufkochen.",
+          "timer": 5,
+          "waehrend": "korma/s02",
+          "frei": true,
+          "fertig": "das Wasser sprudelnd kocht",
+          "hinweis": "Für gelben Reis etwas Curry oder Kurkuma ins Wasser geben."
+        },
+        {
           "id": "s06",
           "text": "Paprika und Zucchini zugeben und **6–8 Minuten** auf **Stufe 6** braten.",
           "timer": 6,
-          "waehrend": "korma/s02",
+          "waehrend": "korma/s17",
           "direkt": true,
           "frei": false,
           "fertig": "das Gemüse gar ist, aber noch Biss hat"
@@ -219,34 +240,43 @@
           "text": "Currypulver, Kurkumapulver, Garam Masala, Ras el Hanout und Tikka-Masala-Paste **1 Minute** auf **Stufe 4** mitrösten, die Pfanne vom Kochfeld ziehen.",
           "timer": 1,
           "frei": false,
-          "waehrend": "korma/s02",
+          "waehrend": "korma/s17",
           "direkt": true,
           "hinweis": "Danach die Pfanne vom Herd ziehen."
+        },
+        {
+          "id": "s18",
+          "text": "Den Basmatireis einrühren und zugedeckt ca. **12 Minuten** auf **Stufe 2** garen.",
+          "timer": 12,
+          "frei": true,
+          "fertig": "die Körner gar sind und kein Wasser mehr steht",
+          "hinweis": "Danach Herd aus, zugedeckt stehen lassen.",
+          "waehrend": null
         },
         {
           "id": "s07",
           "text": "Die eingeweichten **65 g** Cashewkerne abgießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "korma/s18"
         },
         {
           "id": "s08",
-          "text": "**65 g** Cashewkerne mit Ingwer, Kokosmilch und {100} ml Wasser mit dem Stabmixer fein pürieren.",
+          "text": "**65 g** Cashewkerne mit Ingwer, Kokosmilch und **100 ml** Wasser mit dem Stabmixer fein pürieren.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "korma/s18"
         },
         {
           "id": "s09",
           "text": "Die Pfanne wieder aufsetzen, Cashew-Kokosmilch zugeben und **5 Minuten** auf **Stufe 3** unter Rühren köcheln.",
           "timer": 5,
-          "waehrend": null,
+          "waehrend": "korma/s18",
           "frei": false
         },
         {
           "id": "s10",
           "text": "Mit Salz, Pfeffer, Cayennepfeffer, Chiliflocken und Zitronensaft abschmecken.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "korma/s18",
           "direkt": true,
           "hinweis": "Erst wenig Salz: Der Halloumi bringt schon viel mit."
         },
@@ -255,84 +285,16 @@
           "text": "Halloumi und die gebratenen **35 g** Cashewkerne unterheben und **2 Minuten** auf **Stufe 3** erwärmen.",
           "timer": 2,
           "frei": false,
-          "waehrend": null,
+          "waehrend": "korma/s18",
           "direkt": true
         },
         {
           "id": "s12",
           "text": "Die Pfanne vom Herd ziehen und den Naturjoghurt einrühren.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "korma/s18",
           "direkt": true,
-          "hinweis": "Nicht mehr kochen, sonst gerinnt der Joghurt."
-        }
-      ]
-    },
-    {
-      "id": "reis",
-      "name": "Basmatireis",
-      "kuerzel": "Ba",
-      "farbe": "#1F4E9C",
-      "bild": null,
-      "vorab": {
-        "tage": 0,
-        "text": "am Tag",
-        "lagerung": null,
-        "hinweis": null
-      },
-      "merkmale": [],
-      "zukaufen": null,
-      "arbeit": 5,
-      "geraete": [],
-      "zutaten": [
-        {
-          "menge": 125,
-          "einheit": "g",
-          "name": "Basmatireis",
-          "vorbereitung": "oder Gewürzreis"
-        },
-        {
-          "menge": null,
-          "einheit": null,
-          "name": "Currypulver",
-          "vorbereitung": "nach Wunsch"
-        },
-        {
-          "menge": null,
-          "einheit": null,
-          "name": "Kurkumapulver",
-          "vorbereitung": "nach Wunsch"
-        },
-        {
-          "menge": 250,
-          "einheit": "ml",
-          "name": "Wasser",
-          "vorrat": true
-        },
-        {
-          "menge": null,
-          "einheit": null,
-          "name": "Salz",
-          "vorrat": true
-        }
-      ],
-      "schritte": [
-        {
-          "id": "s02",
-          "text": "**250 ml** Wasser mit Salz im Topf auf **Stufe 9** aufkochen, nach Wunsch mit Currypulver und Kurkumapulver.",
-          "timer": 5,
-          "waehrend": "korma/s02",
-          "frei": true,
-          "fertig": "das Wasser sprudelnd kocht"
-        },
-        {
-          "id": "s01",
-          "text": "Den Basmatireis einrühren und zugedeckt ca. **12 Minuten** auf **Stufe 2** garen.",
-          "timer": 12,
-          "frei": true,
-          "waehrend": "korma/s02",
-          "fertig": "die Körner gar sind und kein Wasser mehr steht",
-          "hinweis": "Danach Herd aus, zugedeckt stehen lassen."
+          "hinweis": "Platte ausschalten. Nicht mehr kochen, sonst gerinnt der Joghurt."
         }
       ]
     },
@@ -352,7 +314,6 @@
       "zukaufen": null,
       "arbeit": 5,
       "braucht": [
-        "reis",
         "korma"
       ],
       "geraete": [],

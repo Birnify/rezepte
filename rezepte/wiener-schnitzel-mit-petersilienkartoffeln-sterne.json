@@ -334,7 +334,7 @@
           "timer": null,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Nur ein Schnitzel? Weiter bis zum Servieren. Ab {=3}: Fertige bei 80 °C warm halten."
+          "hinweis": "Nur eins? Weiter zum Servieren. Sonst: fertige offen im 80-°C-Ofen aufs Gitter."
         },
         {
           "id": "s14",

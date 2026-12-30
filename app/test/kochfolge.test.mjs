@@ -204,6 +204,39 @@ test('Regel 9: In eine Wartezeit gelegtes Vorheizen kommt erst dort, und die Fol
   assert.equal(allein.karte(0), heizen.text);
 });
 
+test('Regel 9: Der Ofen ist heiß, wenn die Wartezeit endet, nicht eine Stunde vorher und nicht erst danach', () => {
+  const OFEN200 = { name: 'ofen', grad: 200, art: 'Umluft' };
+  const heizen = { text: 'Ofen auf **200 °C** Umluft vorheizen.', timer: 15, frei: true, geraet: OFEN200 };
+  const backen = { text: '30 Minuten backen.', timer: 30, frei: true, geraet: OFEN200 };
+  z.kochen = {}; delete z.ofen;
+  const k = kunst('rechtzeitig', { a: [hand, warte(60)], o: [{ ...heizen, waehrend: 1 }, backen, hand] }, { o: ['a'] });
+  k.weiter(0);
+  assert.equal(k.weiter(1), 'pause');
+  const { pause } = k.bild(1);
+  assert.equal(pause.weiterUm, um(46), 'um 46 vorheizen, um 61 ist beides so weit');
+  assert.equal(pause.dann.schritt.text, heizen.text);
+  assert.equal(pause.uhrBis, um(46));
+  assert.ok(pause.laeuft[0].mitZeit, 'die Wartezeit steht mit eigener Restzeit da');
+  f.ordnePausen(um(1));
+  assert.equal(z.timer.find((t) => t.id.endsWith('/pause')).ende, um(46), 'dann läutet es');
+  assert.equal(t.timerTeil(z.timer.find((x) => x.id.endsWith('/pause'))).name, 'Ofen vorheizen');
+  assert.equal(k.bild(47).pause.satz, 'Jetzt den Ofen vorheizen.');
+  assert.equal(k.weiter(47), heizen.text);
+  assert.equal(k.weiter(47), 'pause');
+  k.weiter(62.1);
+  assert.equal(k.weiter(62.2), backen.text);
+  // Früher fertig: gleich vorheizen.
+  const frueh = kunst('rechtzeitig2', { a: [hand, warte(60)], o: [{ ...heizen, waehrend: 1 }, backen, hand] }, { o: ['a'] });
+  frueh.weiter(0); frueh.weiter(1);
+  frueh.tu('schonFertig', 20, frueh.key('a2'));
+  if (frueh.karte(20) === 'a2') frueh.weiter(20);
+  assert.equal(frueh.karte(20), heizen.text);
+  // Ohne Abhängigkeit liegt es in der Wartezeit, weil dort Zeit ist: gleich.
+  const gleich = kunst('gleich', { a: [hand, warte(60)], o: [{ ...heizen, waehrend: 1 }, backen, hand] });
+  gleich.weiter(0);
+  assert.equal(gleich.weiter(1), heizen.text);
+});
+
 test('Regel 4: Kochendes Wasser geht vor, wenn sonst etwas käme, bei dem man dabeibleiben muss', () => {
   const wasser = { text: 'Wasser aufkochen.', timer: 5, frei: true, fertig: 'das Wasser kocht' };
   const lang = kunst('wasserlang', { a: [wasser, hand, hand], b: [hand, dabei(8), hand] });

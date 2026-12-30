@@ -383,46 +383,16 @@
           "waehrend": null
         },
         {
-          "id": "s04",
-          "text": "Edelstahlpfanne auf **Stufe 8** sehr heiß werden lassen, etwas Olivenöl zugeben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s05",
-          "text": "Garnelen trocken tupfen und in der Pfanne **60–90 Sekunden** pro Seite braten.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true,
-          "fertig": "sie außen rosa und innen gerade nicht mehr glasig sind"
-        },
-        {
-          "id": "s06",
-          "text": "Garnelen auf einen Teller geben, abdecken und die Kochstelle der Pfanne ausschalten.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true
-        },
-        {
-          "id": "s02",
-          "text": "**200 g** Spaghetti darin ca. **7 Minuten** garen, **3 Minuten** kürzer als auf der Packung.",
-          "timer": 7,
-          "waehrend": null,
-          "frei": true,
-          "fertig": "sie noch deutlich Biss haben",
-          "hinweis": "Läutet der Timer: sofort Nudelwasser abschöpfen und abgießen."
-        },
-        {
           "id": "s07",
           "text": "Weißweinbasis in ihrer Pfanne auf **Stufe 5** erhitzen und vom Herd nehmen.",
           "timer": null,
-          "waehrend": "anrichten/s02"
+          "waehrend": null
         },
         {
           "id": "s08",
           "text": "**60 g** kalte Butter stückchenweise einrühren.",
           "timer": null,
-          "waehrend": "anrichten/s02",
+          "waehrend": null,
           "direkt": true,
           "fertig": "die Sauce glänzt und leicht cremig ist",
           "hinweis": "Bricht die Sauce: {=1} EL kaltes Wasser einrühren."
@@ -431,7 +401,37 @@
           "id": "s09",
           "text": "Sauce mit Zitronensaft, Salz und Pfeffer abschmecken.",
           "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s02",
+          "text": "**200 g** Spaghetti im Nudelwasser ca. **7 Minuten** garen, **3 Minuten** kürzer als auf der Packung.",
+          "timer": 7,
+          "waehrend": null,
+          "frei": true,
+          "fertig": "sie noch deutlich Biss haben",
+          "hinweis": "Läutet der Timer: sofort Nudelwasser abschöpfen und abgießen."
+        },
+        {
+          "id": "s04",
+          "text": "Edelstahlpfanne auf **Stufe 8** sehr heiß werden lassen, etwas Olivenöl zugeben.",
+          "timer": null,
           "waehrend": "anrichten/s02"
+        },
+        {
+          "id": "s05",
+          "text": "Garnelen trocken tupfen und in der Pfanne **60–90 Sekunden** pro Seite braten.",
+          "timer": null,
+          "waehrend": "anrichten/s02",
+          "direkt": true,
+          "fertig": "sie außen rosa und innen gerade nicht mehr glasig sind"
+        },
+        {
+          "id": "s06",
+          "text": "Garnelen auf einen Teller geben, abdecken und die Kochstelle der Pfanne ausschalten.",
+          "timer": null,
+          "waehrend": "anrichten/s02",
+          "direkt": true
         },
         {
           "id": "s03",

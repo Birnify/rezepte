@@ -229,10 +229,18 @@
       ],
       "schritte": [
         {
+          "id": "s03",
+          "text": "Kartoffeln waschen und mit Schale in Wasser mit Salz auf **Stufe 9** aufkochen.",
+          "timer": 8,
+          "waehrend": null,
+          "frei": true,
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
           "id": "s01",
           "text": "Grünkohl auf **Stufe 5** unter Rühren ca. **10 Minuten** erhitzen, dann die Kasseler-Koteletts zugeben.",
           "timer": 10,
-          "waehrend": null,
+          "waehrend": "anrichten/s03",
           "frei": false,
           "fertig": "der Kohl und die Würste durch und durch heiß sind"
         },
@@ -244,14 +252,6 @@
           "waehrend": null,
           "hinweis": "So bleibt es saftig, und nichts brennt an.",
           "fertig": "das Kasseler im Kern 65 °C hat"
-        },
-        {
-          "id": "s03",
-          "text": "Kartoffeln waschen und mit Schale in Wasser mit Salz auf **Stufe 9** aufkochen.",
-          "timer": 8,
-          "waehrend": "anrichten/s02",
-          "frei": true,
-          "fertig": "das Wasser sprudelnd kocht"
         },
         {
           "id": "s08",

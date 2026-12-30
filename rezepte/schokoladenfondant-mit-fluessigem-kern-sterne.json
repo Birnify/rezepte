@@ -253,7 +253,7 @@
           "text": "Ofen mit Blech in der Mitte auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": 20,
           "frei": true,
-          "waehrend": null,
+          "waehrend": "fondants/s11",
           "hinweis": "mindestens 20 Minuten, auch das Blech muss heiß sein",
           "fertig": "der Ofen die Temperatur erreicht hat",
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }

@@ -506,7 +506,8 @@
           "timer": 5,
           "frei": false,
           "waehrend": "schmorfleisch/s15",
-          "fertig": "die Zwiebeln goldbraun glasiert sind"
+          "fertig": "die Zwiebeln goldbraun glasiert sind",
+          "hinweis": "Danach den Topf vom Herd ziehen."
         }
       ],
       "geraete": [
@@ -651,14 +652,15 @@
           "text": "**15 g** Butter und den Speck kurz durchschwenken, erst jetzt salzen.",
           "timer": null,
           "waehrend": "anrichten/s02",
-          "direkt": true
+          "direkt": true,
+          "hinweis": "Danach die Pfanne vom Herd ziehen."
         },
         {
           "id": "s03",
           "text": "Je Portion **3–4** Stücke Fleisch mit der Beilage in die warmen Teller setzen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Ofen ausschalten."
+          "hinweis": "Ofen und Platte ausschalten."
         },
         {
           "id": "s04",

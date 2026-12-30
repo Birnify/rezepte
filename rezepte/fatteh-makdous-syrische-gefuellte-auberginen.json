@@ -172,7 +172,7 @@
           "id": "s01",
           "text": "**12 g** Pinienkerne in **1 TL** Ghee und **1 TL** Olivenöl in einer zweiten Pfanne auf **Stufe 4** unter Rühren rösten.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "auberginen/s03",
           "hinweis": "Dabeibleiben, sie verbrennen schnell. Dauert 2–3 Minuten.",
           "fertig": "die Pinienkerne goldbraun sind"
         },
@@ -557,7 +557,7 @@
           "text": "Röstbrot auf **{2}** Teller verteilen, Tomatensauce und Joghurt-Tahin-Sauce darübergeben.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Erst jetzt anrichten und sofort essen, das Brot weicht schnell durch."
+          "hinweis": "Alle Platten aus. Sofort anrichten und essen, das Brot weicht schnell durch."
         },
         {
           "id": "s03",

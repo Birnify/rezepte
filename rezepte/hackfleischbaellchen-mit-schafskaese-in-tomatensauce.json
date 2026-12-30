@@ -172,10 +172,10 @@
       ]
     },
     {
-      "id": "sauce",
-      "name": "Tomatensauce",
-      "kuerzel": "To",
-      "farbe": "#A87900",
+      "id": "anrichten",
+      "name": "Sauce, Schmoren und Anrichten",
+      "kuerzel": "Sa",
+      "farbe": "#111111",
       "bild": null,
       "vorab": {
         "tage": 0,
@@ -185,14 +185,26 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 15,
+      "arbeit": 20,
       "braucht": [
         "baellchen"
       ],
       "geraete": [
+        "Auflaufform",
         "Edelstahlpfanne"
       ],
       "zutaten": [
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Schafskäse",
+          "vorbereitung": "zerbröckelt"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Sahne"
+        },
         {
           "menge": 0.5,
           "einheit": null,
@@ -256,101 +268,63 @@
       ],
       "schritte": [
         {
-          "id": "s07",
+          "id": "s06",
           "text": "**0,5** Zwiebel fein würfeln und **0,5 Zehe** Knoblauch für die Sauce zerdrücken.",
           "timer": null,
           "waehrend": "baellchen/s02"
         },
         {
-          "id": "s01",
-          "text": "Zwiebel und Knoblauch im Bratfett auf **Stufe 5** anbraten.",
-          "timer": null,
-          "waehrend": null,
-          "fertig": "die Zwiebel glasig ist"
-        },
-        {
-          "id": "s02",
-          "text": "Das Mehl darüberstäuben und unter Rühren kurz anschwitzen.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true
-        },
-        {
-          "id": "s03",
-          "text": "Unter ständigem Rühren Fleischbrühe und passierte Tomaten zugeben.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true,
-          "hinweis": "Wasser nur nach Bedarf, die Sauce soll nicht zu dünn werden."
-        },
-        {
-          "id": "s04",
-          "text": "Mit Zucker, Pfeffer und bei Bedarf Salz abschmecken.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true
-        },
-        {
-          "id": "s05",
-          "text": "**5 Minuten** auf **Stufe 3** köcheln lassen.",
-          "timer": 5,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "die Sauce sämig ist und nicht mehr mehlig schmeckt",
-          "dabei": "ab und zu rühren"
-        },
-        {
-          "id": "s06",
-          "text": "Das Basilikum unterrühren und den Herd ausschalten.",
-          "timer": null,
-          "waehrend": null
-        }
-      ]
-    },
-    {
-      "id": "anrichten",
-      "name": "Schmoren und Anrichten",
-      "kuerzel": "Sa",
-      "farbe": "#111111",
-      "bild": null,
-      "vorab": {
-        "tage": 0,
-        "text": "am Tag",
-        "lagerung": null,
-        "hinweis": null
-      },
-      "merkmale": [],
-      "zukaufen": null,
-      "arbeit": 5,
-      "braucht": [
-        "baellchen",
-        "sauce"
-      ],
-      "geraete": [
-        "Auflaufform"
-      ],
-      "zutaten": [
-        {
-          "menge": 25,
-          "einheit": "g",
-          "name": "Schafskäse",
-          "vorbereitung": "zerbröckelt"
-        },
-        {
-          "menge": 50,
-          "einheit": "ml",
-          "name": "Sahne"
-        }
-      ],
-      "schritte": [
-        {
           "id": "s05",
           "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
           "timer": 15,
           "frei": true,
-          "waehrend": "sauce/s05",
+          "waehrend": null,
           "fertig": "der Ofen die Temperatur erreicht hat",
           "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
+        },
+        {
+          "id": "s07",
+          "text": "Zwiebel und Knoblauch im Bratfett auf **Stufe 5** anbraten.",
+          "timer": null,
+          "waehrend": "anrichten/s05",
+          "fertig": "die Zwiebel glasig ist"
+        },
+        {
+          "id": "s08",
+          "text": "Das Mehl darüberstäuben und unter Rühren kurz anschwitzen.",
+          "timer": null,
+          "waehrend": "anrichten/s05",
+          "direkt": true
+        },
+        {
+          "id": "s09",
+          "text": "Unter ständigem Rühren Fleischbrühe und passierte Tomaten zugeben.",
+          "timer": null,
+          "waehrend": "anrichten/s05",
+          "direkt": true,
+          "hinweis": "Wasser nur nach Bedarf, die Sauce soll nicht zu dünn werden."
+        },
+        {
+          "id": "s10",
+          "text": "Mit Zucker, Pfeffer und bei Bedarf Salz abschmecken.",
+          "timer": null,
+          "waehrend": "anrichten/s05",
+          "direkt": true
+        },
+        {
+          "id": "s11",
+          "text": "**5 Minuten** auf **Stufe 3** köcheln lassen.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": "anrichten/s05",
+          "fertig": "die Sauce sämig ist und nicht mehr mehlig schmeckt",
+          "dabei": "ab und zu rühren"
+        },
+        {
+          "id": "s12",
+          "text": "Das Basilikum unterrühren und den Herd ausschalten.",
+          "timer": null,
+          "waehrend": "anrichten/s05"
         },
         {
           "id": "s01",

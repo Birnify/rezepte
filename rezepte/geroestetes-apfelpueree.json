@@ -119,7 +119,7 @@
           "frei": false,
           "waehrend": "pueree/s01",
           "fertig": "sie still wird, bernsteinfarben ist und nussig duftet",
-          "hinweis": "Sofort in eine große Schüssel gießen, sonst bräunt sie nach."
+          "hinweis": "Platte aus, sofort in eine große Schüssel gießen, sonst bräunt sie nach."
         },
         {
           "id": "s03",
@@ -189,7 +189,8 @@
           "timer": 3,
           "frei": false,
           "waehrend": null,
-          "fertig": "ein Löffelstrich am Topfboden kurz stehen bleibt"
+          "fertig": "ein Löffelstrich am Topfboden kurz stehen bleibt",
+          "hinweis": "Danach die Platte ausschalten."
         },
         {
           "id": "s11",

@@ -106,7 +106,7 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Deckel auflegen, sonst bildet sich eine Haut."
+          "hinweis": "Platte aus. Deckel auflegen, sonst bildet sich eine Haut."
         },
         {
           "id": "s03",
@@ -163,7 +163,7 @@
           "timer": null,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Ca. {400} ml. Folie direkt auf die Oberfläche legen, sonst bildet sich Haut."
+          "hinweis": "Platte aus. Ca. {400} ml. Folie direkt auflegen, sonst bildet sich Haut."
         }
       ]
     },
@@ -205,7 +205,7 @@
           "timer": 5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Ist es sehr fest, **2–3 EL** Wasser einrühren."
+          "hinweis": "Ist es sehr fest, **2–3 EL** Wasser einrühren. Danach Platte aus."
         }
       ]
     },

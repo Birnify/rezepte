@@ -539,15 +539,15 @@
       "arbeit": 5
     },
     {
-      "id": "raviolo",
-      "name": "Ravioli und Anrichten",
-      "farbe": "#111111",
+      "id": "formen",
+      "name": "Ravioli formen",
+      "farbe": "#7A5230",
       "bild": "bilder/bausteine/eigelb-raviolo/raviolo.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
         "lagerung": null,
-        "hinweis": "alles frisch, ca. 1 Std."
+        "hinweis": "höchstens 2 Std. vor dem Essen"
       },
       "merkmale": [],
       "zukaufen": null,
@@ -556,10 +556,7 @@
         "feines Sieb",
         "Nudelmaschine",
         "Spritzbeutel",
-        "Ausstecher (10–11 cm)",
-        "großer Topf",
-        "breite Pfanne",
-        "Schaumlöffel"
+        "Ausstecher (10–11 cm)"
       ],
       "zutaten": [
         {
@@ -571,7 +568,67 @@
           "menge": 2,
           "einheit": null,
           "name": "Eigelb, sehr frisch"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**4 g** getrocknete Steinpilze in der Gewürzmühle sehr fein mahlen und sieben.",
+          "timer": null,
+          "waehrend": null
         },
+        {
+          "id": "s02",
+          "text": "Teig ca. **1 mm** dünn ausrollen und je Portion **2** Quadrate à **13 cm** schneiden, abdecken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s03",
+          "text": "Auf jedes zweite Quadrat einen Ring Füllung spritzen, innen ca. **4 cm** frei.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s04",
+          "text": "Je **1** sehr frisches Eigelb hineingleiten lassen, Rand befeuchten, Deckel auflegen, Luft vorsichtig herausdrücken und rund ausstechen (**10–11 cm**).",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Eigelb bleibt flüssig: nicht für Schwangere, kleine Kinder, Immungeschwächte."
+        },
+        {
+          "id": "s06",
+          "text": "Auf bemehltem Tuch kalt stellen, höchstens **2 Stunden**, sonst weicht der Teig durch.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true
+        }
+      ],
+      "arbeit": 18,
+      "braucht": [
+        "nudelteig",
+        "fuellung"
+      ]
+    },
+    {
+      "id": "raviolo",
+      "name": "Garen und Anrichten",
+      "farbe": "#111111",
+      "bild": "bilder/bausteine/eigelb-raviolo/raviolo.jpg",
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": "alles frisch, ca. 35 Min."
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "großer Topf",
+        "breite Pfanne",
+        "Schaumlöffel"
+      ],
+      "zutaten": [
         {
           "menge": 2,
           "einheit": "g",
@@ -625,45 +682,6 @@
         }
       ],
       "schritte": [
-        {
-          "id": "s01",
-          "text": "**4 g** getrocknete Steinpilze in der Gewürzmühle sehr fein mahlen und sieben.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s02",
-          "text": "Teig ca. **1 mm** dünn ausrollen und je Portion **2** Quadrate à **13 cm** schneiden, abdecken.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s03",
-          "text": "Auf jedes zweite Quadrat einen Ring Füllung spritzen, innen ca. **4 cm** frei.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s04",
-          "text": "Je **1** sehr frisches Eigelb hineingleiten lassen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Eigelb bleibt flüssig: nicht für Schwangere, kleine Kinder, Immungeschwächte."
-        },
-        {
-          "id": "s05",
-          "text": "Rand befeuchten, Deckel auflegen, Luft vorsichtig herausdrücken und rund ausstechen (**10–11 cm**).",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true
-        },
-        {
-          "id": "s06",
-          "text": "Auf bemehltem Tuch kalt stellen, höchstens **2 Stunden**, sonst weicht der Teig durch.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true
-        },
         {
           "id": "s11",
           "text": "Im größten Topf reichlich Wasser mit **10 g** Salz je Liter auf **Stufe 9** aufkochen.",
@@ -787,14 +805,14 @@
           "text": "Den marinierten Sellerie als kleines Nest auf die Pilze setzen und die Jus rund um das Püree gießen.",
           "timer": null,
           "waehrend": null,
-          "direkt": true
+          "direkt": true,
+          "hinweis": "Jus vorher kurz auf Stufe 2 erwärmen, nicht kochen. Danach alle Platten aus."
         }
       ],
-      "arbeit": 45,
+      "arbeit": 30,
       "braucht": [
         "jus",
-        "nudelteig",
-        "fuellung",
+        "formen",
         "pueree",
         "sellerie",
         "pilze"

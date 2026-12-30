@@ -348,27 +348,11 @@
       ],
       "schritte": [
         {
-          "id": "s04",
-          "text": "Roggenbrot mit der Butter dünn bestreichen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Zuerst die flachen Teller in den Kühlschrank stellen."
-        },
-        {
-          "id": "s05",
-          "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 5** knusprig rösten.",
-          "timer": 2,
-          "frei": false,
-          "waehrend": null,
-          "hinweis": "Danach den Herd ausschalten.",
-          "fertig": "das Brot goldbraun und knusprig ist"
-        },
-        {
           "id": "s01",
           "text": "Lachs mit der Haut nach unten auf ein Brett legen.",
           "timer": null,
           "waehrend": null,
-          "direkt": true
+          "hinweis": "Zuerst die flachen Teller in den Kühlschrank stellen."
         },
         {
           "id": "s02",
@@ -401,6 +385,21 @@
           "text": "Sauce als Nocke oder Tupfen daneben setzen.",
           "timer": null,
           "waehrend": null
+        },
+        {
+          "id": "s04",
+          "text": "Roggenbrot mit der Butter dünn bestreichen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s05",
+          "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 5** knusprig rösten.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Danach den Herd ausschalten.",
+          "fertig": "das Brot goldbraun und knusprig ist"
         },
         {
           "id": "s09",

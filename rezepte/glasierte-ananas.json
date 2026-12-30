@@ -303,40 +303,6 @@
       "arbeit": 8
     },
     {
-      "id": "ananas",
-      "name": "Geschnittene Ananas",
-      "kuerzel": "Ga",
-      "farbe": "#A87900",
-      "bild": null,
-      "vorab": {
-        "tage": 0,
-        "text": "am Tag",
-        "lagerung": null,
-        "hinweis": null
-      },
-      "merkmale": [],
-      "zukaufen": null,
-      "geraete": [],
-      "zutaten": [
-        {
-          "menge": 300,
-          "einheit": "g",
-          "name": "Ananas, vollreif",
-          "vorbereitung": "nur Fruchtfleisch, 1 kleine Ananas ergibt ca. 600 g"
-        }
-      ],
-      "schritte": [
-        {
-          "id": "s01",
-          "text": "Ananas schälen, ohne Strunk in **{4}** gleichmäßige Riegel (ca. **2,5 cm** dick) schneiden und trocken tupfen.",
-          "timer": null,
-          "waehrend": null,
-          "hinweis": "Falls nicht gleich gebraten wird: abgedeckt kalt stellen."
-        }
-      ],
-      "arbeit": 3
-    },
-    {
       "id": "anrichten",
       "name": "Anrichten",
       "kuerzel": "An",
@@ -375,9 +341,21 @@
           "einheit": "g",
           "name": "Butter",
           "vorrat": true
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Ananas, vollreif",
+          "vorbereitung": "nur Fruchtfleisch, 1 kleine Ananas ergibt ca. 600 g"
         }
       ],
       "schritte": [
+        {
+          "id": "s09",
+          "text": "Ananas schälen, ohne Strunk in **{4}** gleichmäßige Riegel (ca. **2,5 cm** dick) schneiden und trocken tupfen.",
+          "timer": null,
+          "waehrend": null
+        },
         {
           "id": "s05",
           "text": "Creme aus dem Kühlschrank nehmen und **10 Minuten** stehen lassen.",
@@ -439,12 +417,11 @@
           "direkt": true
         }
       ],
-      "arbeit": 17,
+      "arbeit": 20,
       "braucht": [
         "creme",
         "sirup",
-        "broesel",
-        "ananas"
+        "broesel"
       ]
     }
   ]

@@ -149,7 +149,7 @@
           "text": "Den Ofen auf **100 °C** Ober-/Unterhitze vorheizen.",
           "timer": 15,
           "frei": true,
-          "waehrend": null,
+          "waehrend": "salzen/s04",
           "fertig": "der Ofen die Temperatur erreicht hat",
           "geraet": { "name": "ofen", "grad": 100, "art": "Ober-/Unterhitze" }
         },

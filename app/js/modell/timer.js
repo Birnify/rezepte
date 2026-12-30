@@ -22,6 +22,8 @@ export function timerOrt(t) {
 export function timerTeil(t) {
   const { r, b } = timerOrt(t);
   const { rid, bid } = ausKey(t.id);
+  // Es läutet zum Vorheizen: Unter dem Namen des Teils klänge es, als wäre er schon fertig.
+  if (b && t.heizen) return { ...b, name: 'Ofen vorheizen' };
   return b || { id: bid, name: r ? kurz(r) : lesbar(rid) || 'Timer' };
 }
 
@@ -46,7 +48,7 @@ export function starteTimer(schritt, vorgang, jetzt = Date.now()) {
 
 export const pausenKey = (teil) => `${teil}/pause`;
 export const istPausenTimer = (t) => t.id.endsWith('/pause');
-/** Die Pause dieses Vorgangs läutet um `ende`; null: Er wartet auf kein Anrichten mehr. Liefert, ob sich etwas geändert hat; speichert nicht. */
+/** Die Pause dieses Vorgangs läutet um `ende`, zum Anrichten oder (`heizen`) zum Vorheizen; null: Er wartet auf beides nicht mehr. Liefert, ob sich etwas geändert hat; speichert nicht. */
 export function stellePausenTimer(vorgang, ziel, jetzt) {
   const da = z.timer.filter((t) => istPausenTimer(t) && t.vorgang === vorgang);
   const passt = ziel && da.length === 1 && da[0].id === pausenKey(ziel.teil) && da[0].ende === ziel.ende;
@@ -55,7 +57,7 @@ export function stellePausenTimer(vorgang, ziel, jetzt) {
   if (passt || (!da.length && !neu)) return false;
   z.timer = z.timer.filter((t) => !da.includes(t) && !(neu && t.id === pausenKey(ziel.teil)));
   if (neu) {
-    z.timer.push({ id: pausenKey(ziel.teil), vorgang, ende: ziel.ende, dauer: Math.ceil((ziel.ende - jetzt) / 60000) });
+    z.timer.push({ id: pausenKey(ziel.teil), vorgang, ende: ziel.ende, dauer: Math.ceil((ziel.ende - jetzt) / 60000), ...(ziel.heizen && { heizen: true }) });
     z.laeuten = { endlos: true };
   }
   return true;

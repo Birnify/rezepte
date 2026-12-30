@@ -310,35 +310,27 @@
         },
         {
           "id": "s05",
-          "text": "Für jeden Pfannkuchen je ca. **55 ml** Teig eingießen und hauchdünn verschwenken.",
-          "timer": null,
-          "waehrend": "bruehe/s08",
-          "direkt": true
-        },
-        {
-          "id": "s06",
-          "text": "Je Seite **60–90 Sekunden** hellgolden backen.",
+          "text": "Je ca. **55 ml** Teig dünn verschwenken und je Seite **60–90 Sekunden** hellgolden backen, zusammen **{3}** Pfannkuchen.",
           "timer": 1,
+          "waehrend": "bruehe/s08",
+          "direkt": true,
           "frei": false,
-          "waehrend": "bruehe/s08",
-          "direkt": true,
-          "fertig": "beide Seiten hellgolden sind"
-        },
-        {
-          "id": "s07",
-          "text": "Den übrigen Teig in der Pfanne ebenso backen, zusammen **{3}** Pfannkuchen.",
-          "timer": null,
-          "waehrend": "bruehe/s08",
-          "direkt": true,
-          "hinweis": "Einzeln auf Teller legen. Danach die Platte ausschalten."
+          "fertig": "beide Seiten hellgolden sind",
+          "hinweis": "Der Timer gilt je Seite. Einzeln auf Teller legen, danach die Platte ausschalten."
         },
         {
           "id": "s08",
-          "text": "Ca. **10 Minuten** auskühlen lassen, eng aufrollen und in **2 mm** feine Streifen schneiden.",
+          "text": "Die Pfannkuchen ca. **10 Minuten** auskühlen lassen.",
           "timer": 10,
           "frei": true,
           "waehrend": "bruehe/s08",
           "fertig": "sie kalt sind und nicht mehr kleben"
+        },
+        {
+          "id": "s09",
+          "text": "Die Pfannkuchen eng aufrollen und in **2 mm** feine Streifen schneiden.",
+          "timer": null,
+          "waehrend": "bruehe/s08"
         }
       ]
     },

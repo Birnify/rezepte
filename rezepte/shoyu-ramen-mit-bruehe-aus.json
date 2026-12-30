@@ -313,7 +313,7 @@
           "text": "Die Tare vom Herd durch ein feines Sieb gießen und die Shiitake ausdrücken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Ergibt ca. {150} ml. Abkühlen lassen und kalt stellen."
+          "hinweis": "Platte aus. Ergibt ca. {150} ml. Abkühlen lassen und kalt stellen."
         }
       ]
     },
@@ -399,7 +399,8 @@
           "text": "Den Topf mit Rolle und Sud ins Eiswasserbad stellen.",
           "timer": null,
           "waehrend": null,
-          "direkt": true
+          "direkt": true,
+          "hinweis": "Die Platte ausschalten."
         },
         {
           "id": "s04",
@@ -539,7 +540,7 @@
           "timer": null,
           "waehrend": null,
           "direkt": true,
-          "hinweis": "Steht es länger als 2 Std.: abgedeckt kalt stellen."
+          "hinweis": "Platte aus. Steht es länger als 2 Std.: abgedeckt kalt stellen."
         }
       ]
     },
@@ -641,7 +642,8 @@
           "text": "Die Eier längs halbieren, Frühlingszwiebeln in feine Ringe schneiden, Nori halbieren.",
           "timer": null,
           "waehrend": "anrichten/s02",
-          "direkt": true
+          "direkt": true,
+          "hinweis": "Zuerst die Pfannenplatte ausschalten."
         },
         {
           "id": "s08",

@@ -599,7 +599,7 @@
         },
         {
           "id": "s09",
-          "text": "Die Spätzle leicht salzen.",
+          "text": "Die Spätzle leicht salzen, die Pfanne vom Feld ziehen und zudecken.",
           "timer": null,
           "waehrend": "anrichten/s05",
           "direkt": true
