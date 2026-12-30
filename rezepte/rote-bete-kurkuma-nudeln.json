@@ -106,7 +106,7 @@
         {
           "menge": 250,
           "einheit": "g",
-          "name": "Dinkelspaghetti",
+          "name": "Dinkelbandnudeln",
           "vorbereitung": "ohne Ei"
         },
         {
@@ -212,8 +212,8 @@
         },
         {
           "id": "s09",
-          "text": "**250 g** Dinkelspaghetti nach Packungsangabe al dente kochen, ca. **9 Minuten**.",
-          "timer": 9,
+          "text": "**250 g** Dinkelbandnudeln nach Packungsangabe al dente kochen, ca. **8 Minuten**.",
+          "timer": 8,
           "frei": true,
           "waehrend": "rote-bete-nudeln/s08",
           "hinweis": "Auf Stufe 9 hinein, dann Stufe 7. Anfangs umrühren. Dinkel wird schnell weich.",
@@ -228,11 +228,11 @@
         },
         {
           "id": "s11",
-          "text": "Mandelmus in die Sauce rühren. Spaghetti mit der Pastazange tropfnass hineinheben und auf **Stufe 2** schwenken.",
+          "text": "Mandelmus in die Sauce rühren. Bandnudeln mit der Pastazange tropfnass hineinheben und auf **Stufe 2** schwenken.",
           "timer": null,
           "waehrend": null,
           "hinweis": "Zu fest: schluckweise mehr Nudelwasser zugeben. Danach beide Felder ausschalten.",
-          "fertig": "die Sauce cremig an den Spaghetti haftet"
+          "fertig": "die Sauce cremig an den Nudeln haftet"
         },
         {
           "id": "s12",
