@@ -166,6 +166,58 @@ test('Regel 10: Was zusammengehört, trennt nichts: der Start einer Wartezeit un
   assert.equal(hin.weiter(5), 'b2', 'wer selbst wechselt, kommt danach zuerst zurück');
 });
 
+test('„Schon fertig" reißt nichts auseinander: Der Start der Wartezeit bleibt stehen, das Fertige kommt gleich danach', () => {
+  const k = kunst('fruehmitten', { a: [warte(60), hand, hand], b: [hand, warte(20), hand] });
+  k.weiter(0);
+  assert.equal(k.weiter(1), 'b2');
+  assert.ok(k.tu('schonFertig', 2, k.key('a1')));
+  assert.equal(k.karte(2), 'b2');
+  assert.match(JSON.stringify(k.bild(2).karte.wechsel), /Kommt gleich dran/);
+  assert.equal(k.weiter(2), 'a2');
+});
+
+test('„Diesen jetzt machen" sagt, was es überspringt, und lässt sich zurücknehmen', () => {
+  const k = kunst('sprung', { a: [hand, hand, hand], b: [hand, hand, hand] });
+  k.tu('ansehen', 0, k.key('b3'));
+  assert.ok(k.tu('jetztMachen', 0, k.key('b3')));
+  assert.equal(k.karte(0), 'b3');
+  const { wechsel } = k.bild(0).karte;
+  assert.equal(wechsel.grund, '2 Schritte davor übersprungen.');
+  assert.ok(wechsel.rueckgaengig);
+  assert.ok(k.tu('zuruecknehmen', 0));
+  assert.equal(k.bild(0).karte.key, k.key('b3'), 'wieder nur angesehen');
+  assert.ok(k.tu('zurAktuellen', 0));
+  assert.equal(k.karte(0), 'a1');
+  k.tu('jetztMachen', 0, k.key('b1'));
+  assert.ok(!k.bild(0).karte.wechsel?.rueckgaengig, 'nichts übersprungen, nichts zurückzunehmen');
+});
+
+test('Regel 9: In eine Wartezeit gelegtes Vorheizen kommt erst dort, und die Folge bleibt nie stehen', () => {
+  const heizen = { text: 'Ofen auf **180 °C** Umluft vorheizen.', timer: 10, frei: true, geraet: { name: 'ofen', grad: 180, art: 'Umluft' } };
+  const backen = { text: '30 Minuten backen.', timer: 30, frei: true, geraet: { name: 'ofen', grad: 180, art: 'Umluft' } };
+  const k = kunst('spaetheizen', { a: [hand, hand, warte(120)], b: [{ ...heizen, waehrend: 2 }, backen, hand] });
+  assert.equal(k.karte(0), 'a1');
+  k.weiter(0); k.weiter(1);
+  k.weiter(2);
+  assert.equal(k.karte(2), heizen.text, 'die Wartezeit läuft, jetzt wird vorgeheizt');
+  const allein = kunst('spaetheizen2', { b: [heizen, backen, hand] });
+  assert.equal(allein.karte(0), heizen.text);
+});
+
+test('Regel 4: Kochendes Wasser geht vor, wenn sonst etwas käme, bei dem man dabeibleiben muss', () => {
+  const wasser = { text: 'Wasser aufkochen.', timer: 5, frei: true, fertig: 'das Wasser kocht' };
+  const lang = kunst('wasserlang', { a: [wasser, hand, hand], b: [hand, dabei(8), hand] });
+  lang.weiter(0);
+  assert.equal(lang.karte(0), 'b1');
+  assert.equal(lang.weiter(6), 'a2');
+  const kurz = kunst('wasserkurz', { a: [wasser, hand, hand], b: [hand, hand, hand] });
+  kurz.weiter(0);
+  assert.equal(kurz.weiter(6), 'b2');
+  const sieben = kunst('sieben', { a: [warte(5), hand, warte(30)], b: [hand, dabei(8), hand] });
+  sieben.weiter(0);
+  assert.equal(sieben.weiter(6), 'a2', 'der kurze Handgriff geht dem langen Rösten vor');
+});
+
 test('Regel 10: Garendes bleibt neben einer Kette nicht liegen', () => {
   const GART = { geraet: OFEN };
   // Die gekühlte B wartet, bis A versorgt ist, statt eine Kette von 20 Minuten zu beginnen.

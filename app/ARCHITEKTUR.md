@@ -297,17 +297,20 @@ Lesen und Ändern als Funktionen im passenden Modell.
   Dazwischen darf nur ein Handgriff an Garendem, dessen Timer abgelaufen ist (`brennt`). `schrittfolge.test.mjs` spielt das für alle Rezepte durch.
 - **Was Abgelaufenes darf** (Regel 4, `eilt`): Garendes, aufgehender Teig, ruhendes Fleisch und „Schon fertig" kommen sofort. Was nur zieht, kühlt oder
   heißes Wasser ist, wartet, solange ein angefangener Teil weitergehen kann, höchstens `AUFSCHUB`. Im Menü (`rang`) gilt kein Aufschub.
+  Käme sonst ein Schritt mit Timer, bei dem man dabeibleibt, gehen ein kurzer Handgriff und kochendes Wasser vor (`lange`).
+- **Vorheizen in einer Wartezeit** (Regel 9, `zuFrueh`): Legt `waehrend` das Vorheizen in die Wartezeit eines **anderen** Teils, beginnt es erst dort. So wird
+  Gebackenes nicht lange vor dem Rest fertig (Rote Bete: Bete in der Kühlzeit des Siphons). Geht sonst nichts, gilt das nicht.
 - **Zurück nach einer Unterbrechung** (Regel 3): `merk.reihe` nennt die Teile in der Reihenfolge des Erledigens (aus `s.fertig`, nichts Neues im Stand).
 - Ein loser Timer (`istLose`) zählt für kein Kochen. Er endet mit „Erledigt", wenn derselbe Schritt neu startet oder, gehört er zu keinem
   wartenden Teil, wenn er quittiert und der Kochmodus verlassen ist (`raeumeQuittierte`).
 - Wo außerhalb der Karte eine Stelle genannt wird („Weiterkochen", „Wieder zu …"), kommt sie aus `stelleText`, nie aus der Zahl der erledigten Schritte.
 - Ändert sich `kennung`, sperrt `teile/tippsperre.js` Knöpfe 1 s lang, damit kein Doppeltipp die nächste Karte trifft (`tippsperre` am Kochmodus,
   `aria-disabled`). Nach „Rest lesen" gilt die Sperre nur für „Weiter" und Knöpfe mit `data-erst-lesen` (`neueSperre` in `modell/gesehen.js`).
-- **„Rückgängig"** (`zuruecknehmen`) nimmt „Timer beenden", „5 Min. länger" und „Schon fertig" zurück, bis zum nächsten Kartenwechsel. Stand und Timer davor liegen
+- **„Rückgängig"** (`zuruecknehmen`) nimmt „Timer beenden", „5 Min. länger", „Schon fertig" und einen Sprung mit „Diesen jetzt machen" (die Karte nennt die übersprungenen Schritte) zurück, bis zum nächsten Kartenwechsel. Stand und Timer davor liegen
   in `ruecknahme` am Vorgang; den Wortlaut im Wechselblock liefert `ruecknahmeText`. Fassungen vor Stufe 5 lesen das Feld, `ruecknahme.test.mjs` prüft es.
 - **Früher fertig** (`schonFertig`): Jede laufende Wartezeit lässt sich vorzeitig als vorbei melden („Ofen ist heiß · weiter", „Wasser kocht · weiter",
   sonst „Schon fertig · weiter"; Wortlaut in `fertigWort`). Der Warteschritt bleibt getan, und der Teil geht sofort weiter, auch wenn gerade ein anderer
-  dran ist; nur was gesperrt ist (Ofen belegt, zweite Wartezeit, `braucht`), wird nicht vorgezogen (`kannWeiter`). Der Timer bleibt abgelaufen, stumm und
+  dran ist; nur was gesperrt ist (Ofen belegt, zweite Wartezeit, `braucht`), wird nicht vorgezogen (`kannWeiter`), und eine Karte, die nach Regel 10 zum eben Getanen gehört, bleibt stehen. Der Timer bleibt abgelaufen, stumm und
   mit `frueh` stehen, damit „5 Min. länger" geht; gemeldet wird er nicht mehr. „Timer abbrechen" (`timerBeenden` an einer Wartezeit) ist dagegen der
   Fehlstart: Der Schritt ist wieder offen. Orte: Karte des Warteschritts, Pause (bei genau einer Wartezeit), Blatt „Läuft gerade" (`fertigEinzeln`).
 - **Fokus** (`teile/kochfokus.js`): Jeder Kartenwechsel führt ihn auf die Karte, die „Schritt n von m" heißt; verschwindet ein Knopf, auf den Nachbarn.

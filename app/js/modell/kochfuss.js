@@ -54,12 +54,15 @@ export const fertigWort = (schritt) => (istVorheizen(schritt) && schritt.ofen !=
  * „Rückgängig" im Wechselblock: { titel, grund, rueckgaengig }. `rueckgaengig` ist der Name des Knopfs und sagt, was er
  * zurücknimmt; `rest`: was beim Beenden noch auf der Uhr stand.
  */
-export function ruecknahmeText({ art, name, zustand, minuten, rest, wort, frei, spaeter }) {
+export function ruecknahmeText({ art, anzahl: n, name, zustand, minuten, rest, wort, frei, spaeter }) {
   if (art === 'laenger') {
     return { titel: 'Timer verlängert', grund: `${name}: ${laengerText(zustand, minuten)}.`, rueckgaengig: `Rückgängig: ${name} ${minuten} Min. länger` };
   }
   if (art === 'frueh') {
     return { titel: name, grund: `${wort}.${spaeter ? ' Kommt gleich dran.' : ''}${rest ? ` Der Timer lief noch ${rest}.` : ''}`, rueckgaengig: `Rückgängig: Timer ${name} läuft weiter` };
+  }
+  if (art === 'sprung') {
+    return { titel: name, grund: `${anzahl(n, 'Schritt', 'Schritte')} davor übersprungen.`, rueckgaengig: 'Rückgängig: nichts überspringen' };
   }
   const getan = `Timer ${name} ${frei && rest ? 'abgebrochen' : 'beendet'}`;
   return { titel: getan, grund: rest ? `Er lief noch ${rest}.` : 'Er war abgelaufen.', rueckgaengig: `Rückgängig: ${getan}` };

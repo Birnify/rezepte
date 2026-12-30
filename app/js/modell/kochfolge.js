@@ -20,7 +20,8 @@
 //   platz         { key, stelle } die Stelle der angesehenen Karte in der Folge, damit ihre Nummer nicht springt
 //   nurTimer      aus Fassungen vor Stufe 6: nur angelegt, um einen Timer nach „Fertig" zu zeigen. Der Start räumt es weg
 //   ruecknahme    { art?, key, stand, timer } für „Rückgängig", bis zum nächsten Kartenwechsel: der Stand und der Timer vor
-//                 „Timer beenden", (art 'laenger') vor „5 Min. länger" oder (art 'frueh') vor „Schon fertig"; `key`: der Schritt des Timers. Ältere
+//                 „Timer beenden", (art 'laenger') vor „5 Min. länger" oder (art 'frueh') vor „Schon fertig"; `key`: der Schritt des Timers.
+//                 (art 'sprung') vor „Diesen jetzt machen" über `anzahl` offene Schritte, ohne `timer`. Ältere
 //                 Fassungen lesen es und zeigen nach „5 Min. länger" kein „Rückgängig"
 //   merke         der Vorgang, von dem ein Sprung zu einem Timer hierher geführt hat
 //   von           die Adresse, von der aus das Kochen begonnen wurde
@@ -178,17 +179,28 @@ const AUFSCHUB = 10 * MINUTE;
 /**
  * Regel 4: Holt das Abgelaufene seinen Teil sofort vor? Was gart, aufgeht oder als Fleisch ruht, verdirbt; heißes Wasser und ein heißer
  * Ofen nicht. Kommt nach dem Vorheizen gleich das Garen, ist es nur ein Handgriff, und der Ofen steht nicht leer. Im Menü zählt die Uhr.
+ * `lange`: Sonst käme jetzt etwas mit Timer, bei dem man dabeibleiben muss. Dann geht ein kurzer Handgriff vor (sieben, weiter
+ * kühlen: Die nächste Wartezeit läuft nebenher), und kein Wasser kocht minutenlang vor sich hin.
  */
-function eilt(t, schritt, jetzt) {
+function eilt(t, schritt, jetzt, lange) {
   if (t.rang != null || (t.offenBis != null && t.offenBis <= jetzt)) return true;
   return [...t.warten].filter(([, ende]) => ende <= jetzt).some(([key, ende]) => {
     const w = mitKey(t.schritte, key);
     if (jetzt - ende >= AUFSCHUB || t.frueh?.has(key)) return true;
     if (istVorheizen(w)) return istFrei(schritt);
+    if (lange && !istGebunden(schritt)) return true;
+    if (fertigWort(w) === 'Wasser kocht') return lange;
     const zustand = zustandText(w);
-    return zustand === 'geht auf' || (zustand === 'ruht' && !/teig|masse/i.test(w.text)) || (gartNoch(w) && fertigWort(w) !== 'Wasser kocht');
+    return zustand === 'geht auf' || (zustand === 'ruht' && !/teig|masse/i.test(w.text)) || gartNoch(w);
   });
 }
+
+/**
+ * Regel 9, Ausnahme: Legt das Rezept das Vorheizen in die Wartezeit eines anderen Teils, kommt es erst dort, auch wenn der Ofen schon
+ * frei wäre: Was gebacken wird, wäre sonst lange vor dem Rest fertig.
+ */
+const zuFrueh = ({ t, schritt }, teile) => offener(t) && t.offenBis == null && istVorheizen(schritt)
+  && gelegtIn(schritt, teile).some((key) => teile.some((x) => x !== t && mitKey(x.schritte, key) && !x.erledigt.has(key)));
 
 /** Was genau jetzt dran ist: { schritt, zurueckgestellt }; `schritt` null, wenn nichts geht. */
 function jetztDran(teile, { letzter, unterbrochen, reihe = [], ofen }, jetzt) {
@@ -204,7 +216,10 @@ function jetztDran(teile, { letzter, unterbrochen, reihe = [], ofen }, jetzt) {
   const imOfenplan = ({ t, schritt }) => (schritt.geraet ? vorbehalten(t, schritt, teile, jetzt) : []);
   const ohneOfen = alle.map((x) => ({ ...x, weg: darf(x) ? [] : [...imWeg(x.schritt, belegt), ...imOfenplan(x)] })).filter((x) => x.weg.length);
   const zurueckgestellt = ohneOfen.sort((a, b) => restWarten(b.t) - restWarten(a.t)).map(({ schritt, weg }) => ({ schritt, belegt: weg[0] }));
-  const bereit = alle.filter((x) => !ohneOfen.some(({ t }) => t === x.t));
+  const erlaubt = alle.filter((x) => !ohneOfen.some(({ t }) => t === x.t));
+  // Geht sonst nichts und läuft nichts, bleibt die Folge nicht stehen.
+  const rechtzeitig = erlaubt.filter((x) => !zuFrueh(x, teile));
+  const bereit = rechtzeitig.length || warten.length || spaeter ? rechtzeitig : erlaubt;
   const seit = ({ t }) => Math.min(...[...t.warten.values(), t.offenBis ?? Infinity].filter((ende) => ende <= jetzt));
   const dazu = bereit.filter((x) => gehoertDazu(x, letzter));
   const zusammen = dazu.find(({ t }) => t.id === letzter) ?? dazu[0];
@@ -215,12 +230,14 @@ function jetztDran(teile, { letzter, unterbrochen, reihe = [], ofen }, jetzt) {
 
   const stoert = new Map(bereit.map(({ t, schritt }) => [schritt, stoerung(t, schritt, teile, warten)]));
   // Regel 4: Abgelaufenes geht vor, Garendes zuerst, dann das am längsten abgelaufene. Was nicht eilt, wartet auf die nächste Pause eines angefangenen Teils.
-  const mittendrin = bereit.some((x) => x.t.erledigt.size && offener(x.t) && seit(x) === Infinity && !stoert.get(x.schritt));
+  const offen = bereit.filter((x) => x.t.erledigt.size && offener(x.t) && seit(x) === Infinity && !stoert.get(x.schritt));
+  const mittendrin = offen.length > 0;
+  const lange = offen.every((x) => istGebunden(x.schritt));
   // Beginnt mit ihm eine Kette, in die ein anderer Timer hineinliefe, wartet es auch darauf: Aus der Kette kommt man nicht heraus.
   const kette = ({ t, schritt }) => t.rang == null && stoert.get(schritt) && direktDanach(t, schritt).length > 0 && ![...t.warten.keys()].some((key) => gartNoch(mitKey(t.schritte, key)));
   const abgelaufen = bereit.filter((x) => seit(x) < Infinity);
   for (const x of abgelaufen.filter(kette)) zurueckgestellt.push({ schritt: x.schritt, nach: stoert.get(x.schritt).b });
-  const [zurueck] = abgelaufen.filter((x) => !kette(x) && (!mittendrin || eilt(x.t, x.schritt, jetzt)))
+  const [zurueck] = abgelaufen.filter((x) => !kette(x) && (!mittendrin || eilt(x.t, x.schritt, jetzt, lange)))
     .sort((a, b) => gartWeiter(b.t, jetzt) - gartWeiter(a.t, jetzt) || seit(a) - seit(b));
   if (zurueck) return { schritt: zurueck.schritt, zurueckgestellt };
 
@@ -826,10 +843,14 @@ function zieheVor(k, karte) {
   wechsleZu(k, karte);
 }
 
-/** „Diesen jetzt machen" bei einem künftigen Schritt. */
+/** „Diesen jetzt machen" bei einem künftigen Schritt. Was davor im selben Teil offen ist, wird übersprungen; das sagt die Karte und lässt es zurücknehmen. */
 export const jetztMachen = (r, bausteine, key, jetzt = Date.now()) => handle(r, bausteine, jetzt, (k) => {
-  if (key === k.s.jetzt || k.s.fertig.includes(key) || !mitKey(k.schritte, key)) return false;
+  const schritt = mitKey(k.schritte, key);
+  if (!schritt || key === k.s.jetzt || k.s.fertig.includes(key)) return false;
+  const anzahl = teilVon(k.teile, schritt).schritte.filter((x) => x.nr < schritt.nr && !k.s.fertig.includes(x.key)).length;
+  const stand = abschrift(k.s);
   zieheVor(k, key);
+  if (anzahl) k.s.ruecknahme = { art: 'sprung', key, anzahl, stand };
   return true;
 });
 
@@ -932,7 +953,10 @@ export const schonFertig = (r, bausteine, key, jetzt = Date.now()) => handle(r, 
   const t = teilVon(k.teile, schritt);
   const weiterMit = wieWeiter(t, k.teile);
   // Ist der Teil schon dran, bleibt seine Karte: ein Schritt, den das Rezept in diese Wartezeit legt, oder ein vorgezogener.
-  if (mitKey(schritte, s.jetzt)?.teil !== t.id && kannWeiter(k, t, weiterMit)) zieheVor(k, weiterMit.schritt.key);
+  // Es bleibt auch eine Karte, die mit dem eben Getanen zusammengehört (Regel 10): Der fertige Teil kommt gleich danach.
+  const karte = mitKey(schritte, s.jetzt);
+  const mitten = karte && gehoertDazu({ t: teilVon(k.teile, karte), schritt: karte }, s.vorher);
+  if (karte?.teil !== t.id && !mitten && kannWeiter(k, t, weiterMit)) zieheVor(k, weiterMit.schritt.key);
   else if (s.jetzt === PAUSE) geheWeiter(k);
   else {
     vergiss(s, 'ansicht', 'platz');
@@ -942,11 +966,12 @@ export const schonFertig = (r, bausteine, key, jetzt = Date.now()) => handle(r, 
   return true;
 });
 
-/** „Rückgängig" nach „Timer beenden", nach „5 Min. länger" und nach „Schon fertig". */
+/** „Rückgängig" nach „Timer beenden", „5 Min. länger", „Schon fertig" und nach einem Sprung über offene Schritte. */
 export const zuruecknehmen = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine, jetzt, (k) => {
   const { ruecknahme } = k.s;
   if (!ruecknahme) return false;
-  if (['laenger', 'frueh'].includes(ruecknahme.art)) stelleTimerHer(ruecknahme.timer); else setzeTimerZurueck(ruecknahme.timer);
+  if (['laenger', 'frueh'].includes(ruecknahme.art)) stelleTimerHer(ruecknahme.timer);
+  else if (ruecknahme.art !== 'sprung') setzeTimerZurueck(ruecknahme.timer); // ein Sprung hat keinen Timer angefasst
   k.s = ruecknahme.stand;
   return true;
 });
@@ -1133,16 +1158,16 @@ function wechselBlock({ schritte, teile, s }, rueck) {
 
 /** Der Block mit „Rückgängig", null ohne: { b, titel, grund, rueckgaengig }. Nach „5 Min. länger" und „Schon fertig" gehört er zur neuen Karte. */
 function ruecknahmeBlock({ schritte, s }, wechsel) {
-  const { art, key, timer } = s.ruecknahme || {};
+  const { art, key, timer, anzahl } = s.ruecknahme || {};
   const schritt = mitKey(schritte, key);
   if (!schritt) return null;
   const gezeigte = mitKey(schritte, gezeigt(s));
   const spaeter = art === 'frueh' && gezeigte?.teil !== schritt.teil; // Er braucht erst noch etwas anderes; die Karte ist die eines anderen Teils.
   const text = ruecknahmeText({
-    art, name: schritt.b.name, zustand: zustandText(schritt), minuten: LAENGER,
+    art, anzahl, name: schritt.b.name, zustand: zustandText(schritt), minuten: LAENGER,
     rest: timer && timer.ende > s.um ? ablageZeit(timer, s.um) : null, wort: fertigWort(schritt), frei: istFrei(schritt), spaeter
   });
-  const karte = art === 'laenger' || (art === 'frueh' && !spaeter) ? gezeigte : null;
+  const karte = ['laenger', 'sprung'].includes(art) || (art === 'frueh' && !spaeter) ? gezeigte : null;
   return { art: 'ruecknahme', b: (karte || schritt).b, ...text, ...(karte && { titel: wechsel?.titel ?? `Weiter mit ${karte.b.name}` }) };
 }
 

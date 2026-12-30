@@ -37,92 +37,6 @@
   "status": "aktiv",
   "bausteine": [
     {
-      "id": "salzbete",
-      "name": "Bete in Salzkruste",
-      "kuerzel": "Bs",
-      "farbe": "#1F4E9C",
-      "bild": null,
-      "vorab": {
-        "tage": 1,
-        "text": "am Vortag",
-        "lagerung": "Kühlschrank",
-        "hinweis": "abkühlen lassen, binnen 2 Std. abgedeckt kalt stellen"
-      },
-      "merkmale": [],
-      "zukaufen": null,
-      "geraete": [
-        "Auflaufform",
-        "Kerntemperaturthermometer"
-      ],
-      "zutaten": [
-        {
-          "menge": 300,
-          "einheit": "g",
-          "name": "Rote Bete, klein",
-          "vorbereitung": "mit Schale, ca. 150 g je Stück"
-        },
-        {
-          "menge": 800,
-          "einheit": "g",
-          "name": "Meersalz, grob"
-        },
-        {
-          "menge": 2,
-          "einheit": null,
-          "name": "Eiweiß",
-          "vorrat": true
-        }
-      ],
-      "schritte": [
-        {
-          "id": "s01",
-          "text": "Ofen auf **180 °C** Ober-/Unterhitze vorheizen.",
-          "timer": 15,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "der Ofen die Temperatur erreicht hat",
-          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
-        },
-        {
-          "id": "s02",
-          "text": "Rote Bete waschen und trocknen, nicht schälen.",
-          "timer": null,
-          "waehrend": "salzbete/s01"
-        },
-        {
-          "id": "s03",
-          "text": "**800 g** Meersalz mit **2 Eiweiß** mischen und die Knollen in der Auflaufform vollständig darin einpacken.",
-          "timer": null,
-          "waehrend": "salzbete/s01"
-        },
-        {
-          "id": "s04",
-          "text": "**75 Minuten** backen.",
-          "timer": 75,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "der Kern 92–95 °C hat (Fühler durch die Kruste)",
-          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
-        },
-        {
-          "id": "s05",
-          "text": "Kruste aufklopfen und die Bete **10 Minuten** abkühlen lassen.",
-          "timer": 10,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "man die Bete gut anfassen kann und sich die Schale löst",
-          "hinweis": "Zuerst den Ofen ausschalten. Vorsicht, Kruste und Form sind sehr heiß."
-        },
-        {
-          "id": "s06",
-          "text": "Kruste abbürsten, Bete schälen und jede Knolle in **{=4–5}** dicke Spalten schneiden.",
-          "timer": null,
-          "waehrend": null
-        }
-      ],
-      "arbeit": 10
-    },
-    {
       "id": "espuma",
       "name": "Meerrettich-Espuma",
       "kuerzel": "Me",
@@ -191,13 +105,13 @@
           "id": "s01",
           "text": "**15 g** Meerrettich fein reiben.",
           "timer": null,
-          "waehrend": "salzbete/s04"
+          "waehrend": null
         },
         {
           "id": "s02",
           "text": "Sahne und Milch auf **Stufe 3** auf ca. **60 °C** erwärmen, vom Herd nehmen und den Meerrettich einrühren.",
           "timer": null,
-          "waehrend": "salzbete/s04",
+          "waehrend": null,
           "fertig": "die Sahne ca. 60 °C hat",
           "hinweis": "Danach die Platte ausschalten."
         },
@@ -206,14 +120,14 @@
           "text": "Zugedeckt **20 Minuten** ziehen lassen.",
           "timer": 20,
           "frei": true,
-          "waehrend": "salzbete/s04"
+          "waehrend": null
         },
         {
           "id": "s04",
           "text": "Durch ein feines Sieb drücken und die Schüssel im Eiswasserbad ca. **30 Minuten** kalt stellen.",
           "timer": 30,
           "frei": true,
-          "waehrend": "salzbete/s04",
+          "waehrend": null,
           "fertig": "die Sahne durch und durch kalt ist"
         },
         {
@@ -240,6 +154,92 @@
         }
       ],
       "arbeit": 15
+    },
+    {
+      "id": "salzbete",
+      "name": "Bete in Salzkruste",
+      "kuerzel": "Bs",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "abkühlen lassen, binnen 2 Std. abgedeckt kalt stellen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "geraete": [
+        "Auflaufform",
+        "Kerntemperaturthermometer"
+      ],
+      "zutaten": [
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Rote Bete, klein",
+          "vorbereitung": "mit Schale, ca. 150 g je Stück"
+        },
+        {
+          "menge": 800,
+          "einheit": "g",
+          "name": "Meersalz, grob"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Eiweiß",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "Ofen auf **180 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": "espuma/s07",
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
+        },
+        {
+          "id": "s02",
+          "text": "Rote Bete waschen und trocknen, nicht schälen.",
+          "timer": null,
+          "waehrend": "salzbete/s01"
+        },
+        {
+          "id": "s03",
+          "text": "**800 g** Meersalz mit **2 Eiweiß** mischen und die Knollen in der Auflaufform vollständig darin einpacken.",
+          "timer": null,
+          "waehrend": "salzbete/s01"
+        },
+        {
+          "id": "s04",
+          "text": "**75 Minuten** backen.",
+          "timer": 75,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Kern 92–95 °C hat (Fühler durch die Kruste)",
+          "geraet": { "name": "ofen", "grad": 180, "art": "Ober-/Unterhitze" }
+        },
+        {
+          "id": "s05",
+          "text": "Kruste aufklopfen und die Bete **10 Minuten** abkühlen lassen.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "man die Bete gut anfassen kann und sich die Schale löst",
+          "hinweis": "Zuerst den Ofen ausschalten. Vorsicht, Kruste und Form sind sehr heiß."
+        },
+        {
+          "id": "s06",
+          "text": "Kruste abbürsten, Bete schälen und jede Knolle in **{=4–5}** dicke Spalten schneiden.",
+          "timer": null,
+          "waehrend": null
+        }
+      ],
+      "arbeit": 10
     },
     {
       "id": "eingelegt",
@@ -291,13 +291,13 @@
           "id": "s01",
           "text": "Gelbe Bete schälen, hauchdünn schneiden und rund ausstechen.",
           "timer": null,
-          "waehrend": "salzbete/s04"
+          "waehrend": "espuma/s03"
         },
         {
           "id": "s02",
           "text": "Apfelessig, **60 ml** Wasser, Zucker und **2 g** Salz auf **Stufe 6** aufkochen, heiß über die Bete gießen.",
           "timer": null,
-          "waehrend": "salzbete/s04",
+          "waehrend": "espuma/s03",
           "hinweis": "Danach die Platte ausschalten."
         },
         {
@@ -305,7 +305,7 @@
           "text": "**60 Minuten** ziehen lassen.",
           "timer": 60,
           "frei": true,
-          "waehrend": "salzbete/s04",
+          "waehrend": "espuma/s03",
           "fertig": "die Scheiben biegsam sind, süß-sauer schmecken und noch Biss haben"
         }
       ],
@@ -348,7 +348,7 @@
           "text": "**{=1} l** Wasser im Topf auf **Stufe 9** aufkochen und eine Schüssel mit Eiswasser richten.",
           "timer": 5,
           "frei": true,
-          "waehrend": "salzbete/s04",
+          "waehrend": "espuma/s04",
           "fertig": "das Wasser kocht"
         },
         {
@@ -362,7 +362,7 @@
           "id": "s02",
           "text": "Den restlichen Dill **10 Sekunden** blanchieren, in Eiswasser abschrecken und sehr gut ausdrücken.",
           "timer": null,
-          "waehrend": "salzbete/s04",
+          "waehrend": "espuma/s04",
           "hinweis": "Danach die Platte ausschalten."
         },
         {
@@ -370,7 +370,7 @@
           "text": "Den Dill mit dem Öl **2 Minuten** im Hochleistungsmixer mixen.",
           "timer": 2,
           "frei": false,
-          "waehrend": "salzbete/s04",
+          "waehrend": "espuma/s04",
           "hinweis": "Greifen die Messer nicht: im hohen Becher 3 Minuten mit dem Stabmixer mixen."
         },
         {
@@ -378,7 +378,7 @@
           "text": "Öl in ein Sieb mit Passiertuch über eine Schüssel gießen und **30 Minuten** ablaufen lassen, nicht drücken.",
           "timer": 30,
           "frei": true,
-          "waehrend": "salzbete/s04",
+          "waehrend": "espuma/s04",
           "fertig": "kaum noch Öl aus dem Tuch nachtropft"
         }
       ],
