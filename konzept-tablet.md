@@ -85,7 +85,7 @@ Kleiner als 20 px ist nichts. Nach ISO 9241-303 sind 34 px aus 100 cm das Minimu
 
 1. **Timer**, ganz oben und nie wegrollbar.
    - **Abgelaufen** steht zuoberst: dunkle Fläche, oben Name in 28 px und rechts das Wort „abgelaufen", darunter die Zeit seit Ablauf („+1:12") in 44 px und rechts „Ton aus" (72 px), dazu der Ton wie heute. So passt die Karte auch in die schmale Ablage (400 px) und bei langen Zeiten. Die Fläche neben „Ton aus" springt zum Schritt. Das Wort „Fertig" bleibt dem Knopf am Ende vorbehalten.
-   - **Der Timer dieses Schritts** hat darunter einen festen Platz von 88 px Höhe. Erst steht dort „Timer n Min. starten". Nach dem Tipp wird daraus an derselben Stelle und in derselben Höhe die Zeile „Dieser Schritt" mit Restzeit in 44 px und dem Knopf „Beenden" (mit „Rückgängig"). Nichts rutscht unter den Finger.
+   - **Der Timer dieses Schritts** hat darunter einen festen Platz von 88 px Höhe. Erst steht dort „Timer n Min. starten". Nach dem Tipp wird daraus an derselben Stelle und in derselben Höhe die Zeile „Dieser Schritt" mit Restzeit in 44 px und dem Knopf „Beenden" (mit „Rückgängig"). Nichts rutscht unter den Finger. Am Warteschritt steht dort „Timer n Min. · startet mit dem Knopf unten“ und auf der Karte „Ohne Timer weiter“; verdrängt „Noch nicht fertig“ diesen Knopf, rückt er hierher (30.12.2026). Jeder Timer der Ablage lässt sich nach links wegwischen, auch im Blatt „Alle Timer“ und in der Pause.
    - **Die übrigen Timer** stehen darunter, nach Restzeit sortiert, der kürzeste zuerst. Jede Zeile: Foto mit Farbring, voller Name des Teils (zweizeilig, nie abgeschnitten), Restzeit in 44 px; darunter der Satz des zugehörigen Schritts in einer Zeile. Dort steht auch die Temperatur („Sellerie bei 180 °C Umluft backen"), ohne neues Datenfeld. Timer eines anderen Gerichts nennen dort das Gericht.
    - **Eingeklappt:** Wird es eng, bleibt von den übrigen Timern eine Zeile: der dringendste mit Name und Zeit, dahinter „+n ›". Die ganze Zeile ist ein Ziel: Ein Tipp öffnet ein Blatt mit allen Timern (Zeit in 44 px); zu einem Schritt springt man erst aus dem Blatt. Es beginnt unter den abgelaufenen Timern, verdeckt sie nie und schließt sich beim Blättern, über ✕ und sofort, wenn ein Timer abläuft.
    - Ein Tipp auf eine ausgeklappte Timerzeile springt zum Schritt.
@@ -176,3 +176,5 @@ Vor dem Bau kommt der Entwurf in Claude Design, zuerst nur Schritt 1.
 2. **„Danach":** wird gezeigt, klein und grau.
 3. **Reiter am Tablet:** unten wie am Telefon.
 4. **Umfang:** zuerst Kochen und Bereitstellen, die übrigen Seiten später.
+
+**Kopfzeile (30.12.2026).** Ein langes Wort im Namen des Teils („Schokoladencreme“) bricht nie ohne Trennstelle: Quer rücken Restzeit und Ende dann in eine eigene Zeile.

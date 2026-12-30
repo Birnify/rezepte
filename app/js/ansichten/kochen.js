@@ -1,6 +1,6 @@
 // Kochmodus: ein Schritt je Bildschirm. Was zu zeigen ist, sagt `kochBild`; jede Handlung ist eine Funktion der Kochfolge.
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../kern/blatt.js';
-import { neuZeichnen } from '../kern/buehne.js';
+import { neuZeichnen, sobaldGezeichnetWird } from '../kern/buehne.js';
 import { ersetze, zurueck, verlasse, nameVon } from '../kern/router.js';
 import { adresse } from '../adressen.js';
 import { kurz } from '../helfer.js';
@@ -11,13 +11,12 @@ import { vorgang } from '../modell/vorgang.js';
 import * as folge from '../modell/kochfolge.js';
 import { erstLesen } from '../modell/gesehen.js';
 import { stelleStill, stelleAlleStill, raeumeQuittierte } from '../modell/timer.js';
-import { fertigGekocht, nimmTimerWeg } from '../modell/abschluss.js';
+import { fertigGekocht } from '../modell/abschluss.js';
 import { tonZeile } from '../modell/unterezeile.js';
 import { tonFreigeben, tonGesperrt } from '../dienste/ton.js';
 import { herkunftName } from '../ui/leisten.js';
 import { lage, beiLagewechsel } from '../ui/lage.js';
 import { mitRueckgaengig } from '../ui/hinweis.js';
-import { wischbar } from '../ui/wischen.js';
 import { merkeRollstand, stelleRollstandHer, vergissRollstand } from '../ui/rollstand.js';
 import * as timer from './teile/timer.js';
 import { schliessen, zumStart, elternSeite } from './teile/schliessen.js';
@@ -46,11 +45,13 @@ function fertig(r, bausteine, eltern, von) {
   if (von) verlasse(zielNachFertig(r, bausteine, von, r.gerichte ? eltern : gericht())); else zurueck(eltern);
 }
 
-/** Die Handlung hinter dem rechten Knopf, nach `haupt.art`; „Fertig" verlässt den Kochmodus. */
-const HAUPT = { starten: folge.weiter, weiter: folge.weiter, wieder: folge.zurAktuellen, schonWeiter: folge.schonWeiter };
+/** Die Handlung hinter dem rechten Knopf, nach `haupt.art`; „Fertig" und „Für heute beenden" verlassen den Kochmodus. */
+const HAUPT = { starten: folge.weiter, weiter: folge.weiter, wieder: folge.zurAktuellen, schonWeiter: folge.schonWeiter, schonFertig: folge.schonFertig };
 /** Die Kartenaktionen, nach `art`. */
 const NEBEN = {
   timerStarten: folge.starteSchrittTimer,
+  ohneTimer: folge.ohneTimer,
+  schonWeiter: folge.schonWeiter,
   laenger: folge.laenger,
   schonFertig: folge.schonFertig,
   timerBeenden: folge.timerBeenden,
@@ -68,7 +69,7 @@ function aktionen({ r, bausteine, eltern, bild }) {
     restLesen: wennFrei(() => { rolleWeiter(); return false; }),
     kochHaupt: wennFrei(wennGelesen(() => {
       tonFreigeben();
-      if (bild.haupt.art !== 'fertig') return tue(HAUPT[bild.haupt.art]);
+      if (bild.haupt.art !== 'fertig') return tue(HAUPT[bild.haupt.art], ...(bild.haupt.key ? [bild.haupt.key] : []));
       schliesseBlatt(() => fertig(r, bausteine, eltern, bild.von));
       return false;
     })),
@@ -78,6 +79,7 @@ function aktionen({ r, bausteine, eltern, bild }) {
       if (art === 'timerStarten') tonFreigeben();
       // In der Pause nennt die Aktion ihren Schritt, sonst gilt sie der gezeigten Karte.
       const schritt = () => bild.neben.find((x) => x.art === art)?.key ?? bild.karte.key;
+      if (art === 'fertig') return wennGelesen(() => { schliesseBlatt(() => fertig(r, bausteine, eltern, bild.von)); return false; })();
       const handle = () => (MIT_SCHRITT.includes(art) ? tue(NEBEN[art], schritt()) : tue(NEBEN[art]));
       return erstLesen(art) ? wennGelesen(handle)() : handle();
     }),
@@ -123,11 +125,6 @@ function nachZeichnen(r, bausteine, bild) {
   beobachteKarte();
   zeigeTippsperre();
   document.fonts?.ready.then(passeSchriftAn);
-  document.querySelectorAll('[data-timerweg]').forEach((huelle) => wischbar(huelle, () => {
-    const getan = nimmTimerWeg(huelle.dataset.timerweg);
-    if (getan) mitRueckgaengig(getan.text, getan.rueckgaengig);
-    neuZeichnen();
-  }));
   balkenZiehen(bild.folge, {
     aktuell: () => stelle(bild),
     text: ({ schritt }) => schrittText(r, schritt),
@@ -150,7 +147,7 @@ beiLagewechsel(() => {
   neuZeichnen();
 });
 // Läuft ein Timer ab, darf am Tablet kein Blatt über der Ablage liegen; ein modales trägt die Ablaufzeile selbst.
-timer.beiAblauf(() => { if (document.querySelector('.ablageblatt')) schliesseBlatt(); });
+timer.beiAblauf(() => sobaldGezeichnetWird(() => { if (document.querySelector('.ablageblatt')) schliesseBlatt(); }));
 
 // Die Ton-Zeile kommt und geht mit dem Ton, aber erst, wenn der Tipp durch ist: Er träfe sonst, was unter ihm nachrückt.
 timer.beiTon(() => setTimeout(() => {

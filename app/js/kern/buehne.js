@@ -159,24 +159,30 @@ function male() {
 }
 
 /**
- * Solange etwas am Finger hängt (ui/ziehen.js), wird nicht neu gezeichnet: Die Zeile unter dem Finger bliebe sonst nicht dieselbe.
- * `haltZeichnenAn()` schiebt jedes Zeichnen und den Takt auf, `lassZeichnen()` holt es einmal nach.
+ * Solange etwas am Finger hängt (ui/ziehen.js, ui/wischen.js), wird nicht neu gezeichnet: Die Zeile unter dem Finger bliebe sonst nicht
+ * dieselbe. `haltZeichnenAn(wer)` schiebt jedes Zeichnen und den Takt auf, `lassZeichnen(wer)` holt es einmal nach, sobald niemand mehr
+ * anhält; `sobaldGezeichnetWird` tut etwas gleich oder, solange angehalten ist, unmittelbar davor.
  */
-let angehalten = false;
+const halter = new Set();
+let danach = [];
 let aufgeschoben = null; // 'ganz' oder 'takt'
-export const haltZeichnenAn = () => { angehalten = true; };
-export function lassZeichnen() {
-  if (!angehalten) return;
-  angehalten = false;
+export const haltZeichnenAn = (wer) => { halter.add(wer); };
+export const wartetZeichnen = () => aufgeschoben != null || danach.length > 0;
+export function sobaldGezeichnetWird(tun) { if (halter.size) danach.push(tun); else tun(); }
+export function lassZeichnen(wer) {
+  if (!halter.delete(wer) || halter.size) return;
   const was = aufgeschoben;
   aufgeschoben = null;
+  const jetzt = danach;
+  danach = [];
+  jetzt.forEach((tun) => tun());
   if (was === 'ganz') zeichne();
   else if (was === 'takt') takten();
 }
 
 /** Auch Betreten und Verlassen speichern: War ein anderes Fenster schneller, dasselbe noch einmal mit dem neuen Stand. */
 function zeichne() {
-  if (angehalten) { aufgeschoben = 'ganz'; return; }
+  if (halter.size) { aufgeschoben = 'ganz'; return; }
   const vorher = [gezeigt, ansicht];
   try {
     male();
@@ -208,7 +214,7 @@ function zeichneBlatt() {
  * Eingabe weg). Ein Blatt für alle Seiten zeichnet sich selbst neu.
  */
 export const takten = () => {
-  if (angehalten) { aufgeschoben ??= 'takt'; return; }
+  if (halter.size) { aufgeschoben ??= 'takt'; return; }
   if (!ansicht?.vollbild && globalesBlatt()) zeichneBlatt();
   else if (ansicht?.takt && (ansicht.vollbild || !offenesBlatt())) zeichne();
 };

@@ -4,7 +4,7 @@ import { anzahl } from '../helfer.js';
 import { istVorheizen } from './ofen.js';
 
 /** Höchstens eine Aktion steht im Fuß; was sie verdrängt, steht als Knopf in der Karte. */
-const RANG = ['laenger', 'schonFertig', 'jetztMachen', 'timerBeenden', 'timerStarten'];
+const RANG = ['laenger', 'schonFertig', 'schonWeiter', 'jetztMachen', 'timerBeenden', 'ohneTimer', 'timerStarten'];
 export const nachRang = (aktionen) => [...aktionen].sort((a, b) => RANG.indexOf(a.art) - RANG.indexOf(b.art));
 /** `neben` nach Rang → { fuss, karte }: die Kartenaktion oder null und die verdrängten. */
 export const kartenAktion = ([fuss = null, ...karte]) => ({ fuss, karte });
@@ -46,20 +46,33 @@ export function laengerText(zustand, minuten) {
   return wort < 0 ? `${zustand} ${dauer}` : `${zustand.slice(0, wort)} ${dauer} ${zustand.slice(wort + 1)}`;
 }
 
+/** Es geht weiter, ehe die gedachte Wartezeit ohne Timer um ist: „Vielleicht noch im Kühlschrank.", „Kühlt vielleicht noch ab." */
+export function nochText(schritt, zustand) {
+  if (fertigWort(schritt) === 'Ofen ist heiß') return 'Der Ofen heizt vielleicht noch.';
+  if (fertigWort(schritt) === 'Wasser kocht') return 'Das Wasser kocht vielleicht noch nicht.';
+  if (zustand === 'wartet') return 'Vielleicht noch nicht so weit.';
+  if (/^(im|unter) /.test(zustand)) return `Vielleicht noch ${zustand}.`;
+  const [tut, ...rest] = zustand.split(' ');
+  return `${tut[0].toLocaleUpperCase('de')}${tut.slice(1)} vielleicht noch${rest.length ? ` ${rest.join(' ')}` : ''}.`;
+}
+
 /** Woran man sieht, dass eine Wartezeit früher um ist; so heißt der Knopf dafür. */
 export const fertigWort = (schritt) => (istVorheizen(schritt) && schritt.ofen !== 'kuehlt' ? 'Ofen ist heiß'
   : /^das Wasser (sprudelnd )?kocht$/.test(schritt.fertig ?? '') ? 'Wasser kocht' : 'Schon fertig');
 
 /**
  * „Rückgängig" im Wechselblock: { titel, grund, rueckgaengig }. `rueckgaengig` ist der Name des Knopfs und sagt, was er
- * zurücknimmt; `rest`: was beim Beenden noch auf der Uhr stand, `ab`: die Uhrzeit, auf die der Teil im Menü wartet.
+ * zurücknimmt; `rest`: was beim Beenden noch auf der Uhr stand (bei der Art 'ohne' auf der des Timers davor), `ohne`: Die Wartezeit lief ohne Timer, `ab`: die Uhrzeit, auf die der Teil im Menü wartet.
  */
-export function ruecknahmeText({ art, anzahl: n, name, zustand, minuten, rest, wort, frei, spaeter, ab }) {
+export function ruecknahmeText({ art, anzahl: n, name, zustand, minuten, rest, wort, frei, spaeter, ab, ohne }) {
+  if (art === 'ohne') {
+    return { titel: name, grund: `${name}: ${zustand}, ohne Timer.${rest ? ` Der Timer davor lief noch ${rest}.` : ''}`, rueckgaengig: `Rückgängig: ${name} ohne Timer` };
+  }
   if (art === 'laenger') {
-    return { titel: 'Timer verlängert', grund: `${name}: ${laengerText(zustand, minuten)}.`, rueckgaengig: `Rückgängig: ${name} ${minuten} Min. länger` };
+    return { titel: ohne ? 'Timer gestartet' : 'Timer verlängert', grund: `${name}: ${laengerText(zustand, minuten)}.`, rueckgaengig: `Rückgängig: ${name} ${minuten} Min. länger` };
   }
   if (art === 'frueh') {
-    return { titel: name, grund: `${wort}.${ab ? ` Weiter ab ${ab}.` : spaeter ? ' Kommt noch dran.' : ''}${rest ? ` Der Timer lief noch ${rest}.` : ''}`, rueckgaengig: `Rückgängig: Timer ${name} läuft weiter` };
+    return { titel: name, grund: `${wort}.${ab ? ` Weiter ab ${ab}.` : spaeter ? ' Kommt noch dran.' : ''}${rest ? ` Der Timer lief noch ${rest}.` : ''}`, rueckgaengig: ohne ? `Rückgängig: ${name} braucht noch` : `Rückgängig: Timer ${name} läuft weiter` };
   }
   if (art === 'sprung') {
     return { titel: name, grund: `${anzahl(n, 'Schritt', 'Schritte')} davor übersprungen.`, rueckgaengig: 'Rückgängig: nichts überspringen' };

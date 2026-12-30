@@ -9,7 +9,7 @@ import { nachsehZeilen } from './schrittangaben.js';
 import { kochBild, zustandMitGrad, pausenZustand, LAENGER } from './kochfolge.js';
 import { fertigWort } from './kochfuss.js';
 import { istFrei } from './kochteil.js';
-import { timerListe, timerTeil, timerOrt, abgelaufen, istLangerTimer, istPausenTimer } from './timer.js';
+import { timerListe, timerTeil, timerOrt, abgelaufen, istLangerTimer, istPausenTimer, zaehleTimer } from './timer.js';
 
 /** Führt der Timer in einen Kochvorgang? Sonst gehört er zu einem wartenden Teil oder zu einem, den es nicht mehr gibt. */
 export function imKochen(t) {
@@ -54,7 +54,7 @@ function timerEintrag(t, jetzt) {
     : { ...eintrag, knoepfe: knoepfe(ende, 'zumTeil') };
 }
 
-const verwerfenText = (id) => { const n = timerVon(id).length; return n ? `beendet ${n} Timer` : 'kein Timer'; };
+const verwerfenText = (id) => { const n = zaehleTimer(timerVon(id)); return n ? `beendet ${n} Timer` : 'kein Timer'; };
 
 /** `weiter`: Lässt er sich weiterkochen? */
 function vorgangsEintrag(id, liegt, jetzt) {

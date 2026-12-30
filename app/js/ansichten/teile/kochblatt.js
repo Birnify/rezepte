@@ -34,7 +34,7 @@ function ablaufListe(bild) {
   const schritte = (liste) => anzahl(liste.length, 'Schritt', 'Schritte');
   return jetztGruppe(bild)
     + gruppe('Wartet', '', wartet.map((e) => ablaufZeile(e, {
-      text: `${e.timer.zustand}${e.timer.abgelaufen ? ' · abgelaufen' : ''}`, rechts: zeit(e.timer, 'ablaufzeit')
+      text: `${e.timer.zustand}${e.timer.ohneUm ? ' · dürfte um sein' : e.timer.ohne ? ' · ohne Timer' : e.timer.abgelaufen ? ' · abgelaufen' : ''}`, rechts: e.timer.ohne ? '' : zeit(e.timer, 'ablaufzeit')
     })))
     + gruppe('Kommt noch', schritte(kommt), kommt.map((e) => ablaufZeile(e)))
     + gruppe('Erledigt', schritte(erledigt), erledigt.map((e) => ablaufZeile(e)), 'getan');

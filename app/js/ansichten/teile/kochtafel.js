@@ -32,11 +32,14 @@ function pausenFlaeche(pause) {
     + `<div class="pausenteil">${ofenZiel(ofen?.ziel)}${dann ? farbBlock(dann.b, dann.titel, dann.satz.replaceAll('**', '')) : ''}${spaeter}</div></div>`;
 }
 
+/** So lange Wörter („Schokoladencreme") passen quer nicht neben Restzeit und Ende. */
+const LANGES_WORT = /[^\s-]{14}/;
+
 function kopf(bild, ziel) {
   const { karte, zaehler, rest } = bild;
   const { noch, fertig, lang } = restAngabe(rest);
-  // Langes Ende oder langer Zähler („Nachsehen · 18 von 29 erledigt"): Wird es eng, steht die Restzeit darunter.
-  return `<div class="tafelkopf${lang ? ' lang' : ''}${karte?.nachsehen ? ' weit' : ''}">
+  // Ein langes Wort im Namen, langes Ende oder langer Zähler („Nachsehen · 18 von 29 erledigt"): Wird es eng, steht die Restzeit darunter.
+  return `<div class="tafelkopf${lang ? ' lang' : ''}${karte?.nachsehen || LANGES_WORT.test(karte?.b.name) ? ' weit' : ''}">
       <button type="button" class="rund" data-aktion="kochZu" aria-label="Schließen, zurück: ${esc(ziel)}">${kreuz}</button>
       ${kopfZeichen(bild)}
       <div class="spalte tafelname"><h1 id="kochname" lang="de">${karte ? esc(karte.b.name) : 'Pause'}</h1>${kopfGericht(bild)}<span id="kochzahl">${zaehler}</span></div>

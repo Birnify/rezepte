@@ -187,10 +187,10 @@ export function gegenText(um, jetzt = Date.now()) {
   return `${tagWort(rund, jetzt, '')} gegen ${uhrzeit(rund)}`.trim();
 }
 
-/** Ein wartender Teil (`wartenderTeil`) in Worten: { text: „wartet · fertig gegen 18:40", um }; `um`: abgelaufen. */
+/** Ein wartender Teil (`wartenderTeil`) in Worten: { text: „wartet · fertig gegen 18:40", um }; `um`: abgelaufen. Ohne Timer läuft nichts ab: Dann ist nachzusehen. */
 export function wartetAngabe({ timer, fertig }, jetzt = Date.now()) {
-  if (abgelaufen(timer, jetzt)) return { text: 'abgelaufen', um: true };
-  return { text: `${fertig ? 'wartet · fertig' : 'Timer läuft bis'} ${gegenText(timer.ende, jetzt)}`, um: false };
+  if (abgelaufen(timer, jetzt)) return timer.ohne ? { text: 'wartet · nachsehen, ob fertig', um: false } : { text: 'abgelaufen', um: true };
+  return { text: `${fertig || timer.ohne ? 'wartet · fertig' : 'Timer läuft bis'} ${gegenText(timer.ende, jetzt)}`, um: false };
 }
 
 /** Warum ein Teil nicht vorgewählt ist (`wartetAuf` aus bereit.js): „wartet auf Pökeln · fertig gegen 18:40". */

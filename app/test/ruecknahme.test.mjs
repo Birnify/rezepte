@@ -86,3 +86,25 @@ test('die veröffentlichte Fassung liest den Stand und schreibt ihn weiter', asy
     assert.ok(danach.kochen[id].fertig.includes('rueck/b/s02'));
   } finally { rmSync(ordner, { recursive: true, force: true }); }
 });
+
+test('Wurde in einem Vorgang, den die Handlung geändert hat, an derselben Stelle weitergekocht, geht es nicht mehr, und nichts ändert sich', async () => {
+  const { z } = await import('../js/modell/stand.js');
+  const { mitRuecknahme } = await import('../js/modell/ruecknahme.js');
+  for (const weiter of [false, true]) {
+    Object.assign(z, { plan: [], kochen: { a: { anlass: { rezept: 'a' }, teile: ['a/t'], fertig: ['a/t/s01'] } }, timer: [{ id: 'a/t/s01', vorgang: 'a', ende: 5 }] });
+    const { rueckgaengig } = mitRuecknahme(() => { z.kochen.a.fertig = []; z.timer = []; });
+    if (weiter) z.kochen.a.fertig = ['a/t/s02'];
+    assert.equal(rueckgaengig(), !weiter);
+    assert.deepEqual([z.kochen.a.fertig, z.timer.length], weiter ? [['a/t/s02'], 0] : [['a/t/s01'], 1]);
+  }
+});
+
+test('Haken gesetzt, dann alle Haken des Gerichts geleert (neu eingeplant): „Rückgängig" meldet, dass es nicht mehr geht', async () => {
+  const { z } = await import('../js/modell/stand.js');
+  const { mitRuecknahme } = await import('../js/modell/ruecknahme.js');
+  Object.assign(z, { plan: [], kochen: {}, timer: [], erledigt: { a: { t: true } } });
+  const { rueckgaengig } = mitRuecknahme(() => { z.erledigt.a.t = false; });
+  delete z.erledigt.a;
+  assert.equal(rueckgaengig(), false);
+  assert.deepEqual(z.erledigt, {});
+});

@@ -139,7 +139,7 @@ test('Abkühlen: nach einem viel heißeren Ofen wird die Vorheiz-Karte zur Abkü
   assert.equal(z.timer[0].dauer, 15);
   assert.equal(k.weiter(131), 'b2');
   assert.deepEqual(k.bild(131).karte.hinweise, ['**Fertig, wenn** es braun ist.'], 'das Vorheizen ist abgehakt');
-  assert.deepEqual(k.bild(131).neben.map((x) => x.art), ['laenger']);
+  assert.deepEqual(k.bild(131).neben.map((x) => x.art), ['laenger', 'ohneTimer']);
   assert.match(k.bild(131).folge.find((e) => e.key === 'kalt/b/s01').satz, /Tür offen lassen/, 'auch erledigt heißt sie noch so');
 
   const spaet = kunst('spaet', teile);

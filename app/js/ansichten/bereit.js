@@ -72,7 +72,7 @@ function teilZeile(r, teil, wann) {
   const { b, wartet, laeuft } = teil;
   if (!wartet) return teilHakenZeile({ aktion: 'teil', key: alsKey(r, b.id), an: istGewaehlt(r, teil), b, unter: unterzeile(r, teil, wann), fest: !!laeuft });
   return warteZeile({
-    aktion: 'wartetAuf', key: alsKey(r, b.id), b, unter: wartetUnter(r, b), zeit: abgelaufen(wartet.timer) ? wartet.timer.id : null,
+    aktion: 'wartetAuf', key: alsKey(r, b.id), b, unter: wartetUnter(r, b), zeit: abgelaufen(wartet.timer) && !wartet.timer.ohne ? wartet.timer.id : null,
     offen: istOffen(r, teil), inhalt: nachsehen(r, teil)
   });
 }

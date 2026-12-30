@@ -111,7 +111,9 @@ const planEintrag = (e) => {
     && (e.tage == null || (istObjekt(e.tage) && Object.values(e.tage).every((x) => x == null || tag(x))));
   return heil ? da : undefined;
 };
-const timerEintrag = objekt({ id: schritt, vorgang: oderNull(name), ende: zeitpunkt, dauer: oderNull(zahl(0, GRENZEN.minuten)), still: janein, frueh: janein }, ['id', 'ende']);
+const timerEintrag = objekt({ id: schritt, vorgang: oderNull(name), ende: zeitpunkt, dauer: oderNull(zahl(0, GRENZEN.minuten)), still: janein, frueh: janein, ohne: janein }, ['id', 'ende']);
+const timerListe = (x) => liste(timerEintrag)(x)?.map(timerEintrag);
+const ofenStand = objekt({ grad: ganz(0, 1000), art: name, um: zeitpunkt, gestellt: objekt({ grad: ganz(0, 1000), art: name, teil: name, um: zeitpunkt }) });
 
 const karte = (x) => (x === 'pause' ? x : schritt(x));
 const VORGANG = {
@@ -124,8 +126,10 @@ const VORGANG = {
 };
 const NOETIG = ['anlass', 'teile', 'fertig'];
 const vorgangsStand = objekt(VORGANG, NOETIG);
+const anderes = objekt({ id: name, stand: vorgangsStand, timer: timerListe, fertig: liste(schritt) }, ['id', 'stand', 'timer', 'fertig']);
+const anderesKochen = (x) => liste(anderes)(x)?.map(anderes);
 const vorgang = objekt({
-  ...VORGANG, ruecknahme: objekt({ art: name, key: schritt, stand: vorgangsStand, timer: oderNull(timerEintrag) }, ['key', 'stand'])
+  ...VORGANG, ruecknahme: objekt({ art: name, key: schritt, stand: vorgangsStand, timer: oderNull(timerEintrag), weitere: timerListe, ofen: ofenStand, andere: anderesKochen, anzahl: ganz(0, GRENZEN.schritte) }, ['key', 'stand'])
 }, NOETIG);
 
 const angabe = (pruefe) => objekt({ wert: oderNull(pruefe), um: zeitpunkt }, ['wert', 'um']);

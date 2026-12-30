@@ -245,7 +245,7 @@ function springe() {
 function nachZeichnen() {
   stelleRollstandHer();
   haltLinksFrisch();
-  document.querySelectorAll('.wisch').forEach((huelle) => {
+  document.querySelectorAll('.wisch[data-wisch]').forEach((huelle) => {
     wischbar(huelle, () => {
       entfernen(huelle.dataset.wisch);
       neuZeichnen();

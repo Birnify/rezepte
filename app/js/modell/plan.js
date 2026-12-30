@@ -1,5 +1,6 @@
 // Der Plan: welche Gerichte, wann gegessen und an welchem Tag welcher Baustein gemacht wird.
 import { heute, tagMinus, tagPlus, tageZwischen, tagDatum, wochentag, portionenText, summeText } from '../helfer.js';
+import { zaehleTimer } from './timer.js';
 import { z, speichern, STANDARD_ZEIT } from './stand.js';
 import { rezept, erledigt, portionen, passendeZahl, setzePortionen } from './rezepte.js';
 import { gerichteIn, setzeTeile } from './vorgang.js';
@@ -185,7 +186,7 @@ export function ausDemPlan(rid, { gekocht = false } = {}) {
     ordneMenues();
     gibPortionenFrei(rid);
     speichern();
-    return wartend.length;
+    return zaehleTimer(wartend);
   })));
   return { timer: ergebnis.ergebnis, mengen: mengenSatz(ergebnis.geaendert), rueckgaengig };
 }

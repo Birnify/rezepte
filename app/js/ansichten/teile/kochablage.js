@@ -6,7 +6,9 @@ import { zutatAngabe } from '../../modell/beugung.js';
 import { punkt, zutatZeile, pfeil } from '../../ui/bausteine.js';
 import { kreuz, uhr } from '../../ui/icons.js';
 import { zeit, ofenFlaeche, schrittTitel, pausenDann } from './kochteile.js';
-import { tonzeile, wegwischbar } from './fusstimer.js';
+import { tonzeile } from './fusstimer.js';
+import { wegwischbar } from './timerwisch.js';
+import { erstLesen } from '../../modell/gesehen.js';
 
 /** Läutend rot mit eigenem „Ton aus", danach weiß mit rotem Rand, bis der Teil dran war (entwurf-vorschau/V-A35, V-A43). */
 function abgelaufenKarte(t) {
@@ -16,37 +18,42 @@ function abgelaufenKarte(t) {
     return wegwischbar(t.id, `<button type="button" class="abgelaufen still wisch-zeile" ${sprung}>${punkt(t.b, 40)}<span class="spalte"><b lang="de">${name}</b><span class="abgelaufenwort">abgelaufen</span></span>`
       + `${zeit(t, 'ablagezeit abgelaufenwort')}</button>`);
   }
-  return `<div class="abgelaufen" role="group" aria-label="Timer abgelaufen"><button type="button" class="sprungflaeche" ${sprung}></button>
+  return wegwischbar(t.id, `<div class="abgelaufen wisch-zeile" role="group" aria-label="Timer abgelaufen"><button type="button" class="sprungflaeche" ${sprung}></button>
       <span class="abgelaufenkopf">${punkt(t.b, 40)}<span class="abgelaufentext"><b lang="de">${name}</b><span>abgelaufen</span></span></span>
       <span class="abgelaufenfuss">${zeit(t, 'ablagezeit')}<button type="button" class="aus" data-aktion="tonAus" data-key="${esc(t.id)}" aria-label="Ton aus, ${name}">Ton aus</button></span>
-      ${t.zustand ? `<span class="timersatz">${esc(t.zustand)}</span>` : ''}</div>`;
+      ${t.zustand ? `<span class="timersatz">${esc(t.zustand)}</span>` : ''}</div>`);
 }
+
+/** Verdrängt „Noch nicht fertig" die Nebenaktion unter der Karte, steht „Ohne Timer weiter" hier. */
+const ohneTimerKnopf = ({ neben }) => (neben.findIndex((x) => x.art === 'ohneTimer') > 0
+  ? `<button type="button" class="eigener start" data-aktion="kochNeben" data-key="ohneTimer"${erstLesen('ohneTimer') ? ' data-erst-lesen' : ''}>Ohne Timer weiter</button>` : '');
 
 /**
  * Fester Platz für den Timer des Schritts. Der Warteschritt startet mit dem Hauptknopf und ist mit der Nebenaktion früher fertig,
  * hier steht die Zeit und „Abbrechen" für den Fehlstart. Ist der Timer abgelaufen, steht er oben und der Platz entfällt.
  */
-function eigenerPlatz({ aktuell, karte: { timer } }) {
+function eigenerPlatz(bild) {
+  const { aktuell, karte: { timer } } = bild;
   if (!timer) return '';
   if (timer.zustand === 'laeuft') {
     const beenden = `<button type="button" class="beenden" data-aktion="timerEnde">${timer.frei ? 'Abbrechen' : 'Beenden'}</button>`;
-    return `<div class="eigener"><span class="spalte"><span class="ueberzeit">Dieser Schritt</span>${zeit(timer, 'ablagezeit')}</span>${beenden}</div>`;
+    return wegwischbar(timer.id, `<div class="eigener wisch-zeile"><span class="spalte"><span class="ueberzeit">Dieser Schritt</span>${zeit(timer, 'ablagezeit')}</span>${beenden}</div>`);
   }
-  if (timer.startbar) return `<button type="button" class="eigener start" data-aktion="timerStart">${uhr}Timer ${timer.dauer} starten</button>`;
+  if (timer.startbar) return `<button type="button" class="eigener start" data-aktion="timerStart">${uhr}${timer.frei ? '' : 'Timer '}${timer.dauer} starten</button>`;
   return timer.frei && timer.zustand === 'offen' && aktuell
-    ? `<div class="timerankuendigung"><b>Timer ${timer.dauer}</b><span>startet mit dem Knopf unten</span></div>` : '';
+    ? `<div class="timerankuendigung"><b>Timer ${timer.dauer}</b><span>startet mit dem Knopf unten</span></div>${ohneTimerKnopf(bild)}` : '';
 }
 
-const laufZeile = (t) => `<button type="button" class="laufzeile" data-aktion="timerSprung" data-key="${esc(t.id)}">
+const laufZeile = (t) => wegwischbar(t.id, `<button type="button" class="laufzeile wisch-zeile" data-aktion="timerSprung" data-key="${esc(t.id)}">
       <span class="laufkopf">${punkt(t.b, 40)}<span class="laufname" lang="de">${esc(t.name)}</span>${zeit(t, 'ablagezeit')}</span>
-      <span class="timersatz">${esc(t.zustand)}</span></button>`;
+      <span class="timersatz">${esc(t.zustand)}</span></button>`);
 
 /** Der dringendste mit Name und Zeit; die ganze Zeile öffnet das Blatt mit allen. */
 function eingeklappt(kapseln) {
   const [t] = kapseln;
   const mehr = kapseln.length > 1 ? `<span class="mehr">+${kapseln.length - 1}</span>` : '';
-  return `<button type="button" class="eingeklappt" data-aktion="timerBlatt">${punkt(t.b, 32)}`
-    + `<span class="laufname" lang="de">${esc(t.name)}</span>${zeit(t, 'ablagezeit')}${mehr}${pfeil}</button>`;
+  return wegwischbar(t.id, `<button type="button" class="eingeklappt wisch-zeile" data-aktion="timerBlatt">${punkt(t.b, 32)}`
+    + `<span class="laufname" lang="de">${esc(t.name)}</span>${zeit(t, 'ablagezeit')}${mehr}${pfeil}</button>`, 'zuklappbar');
 }
 
 function timerBlock(bild) {

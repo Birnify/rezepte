@@ -5,6 +5,8 @@
 // Eine Ausnahme heißt „rezept/teil/pause": Er läutet, wenn die Pause vor dem Anrichten dieses Teils um ist, und gehört zu keinem Schritt.
 // Stellen und beenden darf ihn nur die Kochfolge (`ordnePausen`).
 // `frueh`: Er ist nicht abgelaufen, sondern die Wartezeit war früher um („Schon fertig").
+// `ohne`: „Ohne Timer weiter": Die Wartezeit zählt still mit, damit die Kochfolge mit ihr plant. Sie läutet nie, steht in keiner Uhr und hält den
+// Bildschirm nicht an. Dazu steht immer `still`: Eine ältere Fassung, die `ohne` nicht kennt, zeigt höchstens eine Uhr.
 // `still`: Es wird nicht mehr geläutet („Ton aus", oder die Karte des Teils ist erschienen).
 import { kurz, anzahl, lesbar } from '../helfer.js';
 import { z, speichern } from './stand.js';
@@ -33,16 +35,18 @@ const schonGesagt = (t) => !!t.frueh && !istLose(t);
  * Alle Timer, von denen etwas zu sagen ist. Auch die eines Gerichts, das diese Fassung nicht kennt (übernommen von einem Gerät mit neuerer): Sie läuten,
  * stehen in jeder Zeile und enden nur von Hand. Lernt die App das Rezept kennen, sind sie wie alle anderen.
  */
-export const timerListe = () => z.timer.filter((t) => !schonGesagt(t));
+export const timerListe = () => z.timer.filter((t) => !t.ohne && !schonGesagt(t));
 export const findeTimer = (id) => z.timer.find((t) => t.id === id);
-export const hatTimer = () => z.timer.length > 0;
+export const hatTimer = () => z.timer.some((t) => !t.ohne);
+/** So viele davon sind richtige Timer: Nur die nennt eine Meldung „beendet". */
+export const zaehleTimer = (timer) => timer.filter((t) => !t.ohne).length;
 
-/** `schritt` aus `kochSchritte`, `vorgang`: seine Kennung. Ein übrig gebliebener Timer desselben Schritts endet. */
-export function starteTimer(schritt, vorgang, jetzt = Date.now()) {
+/** `schritt` aus `kochSchritte`, `vorgang`: seine Kennung. Ein übrig gebliebener Timer desselben Schritts endet. `ohne`: Die Wartezeit zählt nur still mit. */
+export function starteTimer(schritt, vorgang, jetzt = Date.now(), ohne = false) {
   const ende = jetzt + Math.round(schritt.timer * 60) * 1000;
   z.timer = z.timer.filter((t) => t.id !== schritt.key);
-  z.timer.push({ id: schritt.key, vorgang, ende, dauer: schritt.timer });
-  z.laeuten = { endlos: true };
+  z.timer.push({ id: schritt.key, vorgang, ende, dauer: schritt.timer, ...(ohne && { ohne: true, still: true }) });
+  if (!ohne) z.laeuten = { endlos: true };
   speichern();
 }
 
@@ -131,6 +135,7 @@ export function verlaengereTimer(id, minuten, jetzt = Date.now()) {
   t.dauer = minuten;
   delete t.still;
   delete t.frueh;
+  delete t.ohne;
   speichern();
 }
 
@@ -184,7 +189,7 @@ export const abgelaufeneIds = (jetzt = Date.now()) => timerListe().filter((t) =>
 
 const istLaut = (t, jetzt) => !t.still && abgelaufen(t, jetzt);
 /** Läuft oder läutet ein Timer? Gilt auch, bevor die Rezepte geladen sind. */
-export const timerAktiv = (jetzt = Date.now()) => z.timer.some((t) => !abgelaufen(t, jetzt) || istLaut(t, jetzt));
+export const timerAktiv = (jetzt = Date.now()) => z.timer.some((t) => !t.ohne && (!abgelaufen(t, jetzt) || istLaut(t, jetzt)));
 
 /** Geläutet wird ohne Zeitgrenze. */
 export const laeutet = (jetzt = Date.now()) => timerListe().some((t) => istLaut(t, jetzt));

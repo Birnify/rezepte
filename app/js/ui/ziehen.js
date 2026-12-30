@@ -79,7 +79,7 @@ function nimmAuf() {
   const bild = zeile.isConnected ? opts.aufnehmen() : null; // { foto, name, tage, eigen, satz }
   if (!bild) { verwirf(); return; }
   Object.assign(zug, { aktiv: true, x0: zug.x, y0: zug.y, eigen: bild.eigen ?? null, gesperrt: new Set(bild.tage.filter((t) => t.gesperrt).map((t) => t.iso)), weit: false, ziel: null, zelle: null });
-  haltZeichnenAn();
+  haltZeichnenAn('ziehen');
   // Erst jetzt: Vorher gehört die Berührung dem Tipp, dem Rollen und dem Wischen.
   try { zeile.setPointerCapture(zug.id); } catch { /* der Zeiger ist schon fort */ }
   zeile.classList.add('gezogen');
@@ -113,14 +113,14 @@ function brichAb(liegtAuf, gleiten = true) {
   if (!zug.aktiv) { verwirf(); return; }
   if (liegtAuf) rest = { zeile: zug.zeile, id: zug.id };
   raeume(gleiten);
-  lassZeichnen();
+  lassZeichnen('ziehen');
 }
 
 /** Was das Ablegen neu zeichnen will, wartet, bis hier aufgeräumt ist: ein Zeichnen für beides. */
 function legeAb() {
   const { opts, ziel } = zug;
   raeume(false);
-  try { sicher(() => opts.ablegen(ziel)); } finally { lassZeichnen(); }
+  try { sicher(() => opts.ablegen(ziel)); } finally { lassZeichnen('ziehen'); }
 }
 
 /** Dem Loslassen folgt ein Klick auf die Zeile, auch ohne Bewegung: Er darf weder das Rezept öffnen noch etwas auswählen. */

@@ -182,16 +182,19 @@ test('Es läutet nur, was auch eine Zeile mit „Ton aus" hat: für jeden Timer,
   }
 });
 
-test('Wegwischen: Nur ein abgelaufener, stummer Timer geht; Karte und erledigte Schritte bleiben, „Rückgängig" holt ihn zurück', () => {
+test('Wegwischen: Jeder Timer geht, auch ein laufender und ein läutender (timerweg.test.mjs); Karte und erledigte Schritte bleiben, „Rückgängig" holt ihn zurück', () => {
   neu();
   const id = koche(eins, [teig, teller], 1);
   const key = 'eins/teig/s01';
-  assert.equal(a.nimmTimerWeg(key, um(1)), null);
-  assert.equal(a.nimmTimerWeg(key, um(50)), null, 'er läutet noch');
+  for (const minute of [1, 50]) {
+    const { rueckgaengig } = a.nimmTimerWeg(key, um(minute));
+    assert.equal(z.timer.length, 0);
+    assert.equal(rueckgaengig(), true);
+  }
   t.stelleStill(key);
   const { jetzt: karte, fertig } = structuredClone(z.kochen[id]);
   const getan = a.nimmTimerWeg(key, um(50));
-  assert.deepEqual([getan.text, z.timer, z.kochen[id].jetzt, z.kochen[id].fertig], ['Timer TEIG entfernt', [], karte, fertig]);
+  assert.deepEqual([getan.text, z.timer, z.kochen[id].jetzt, z.kochen[id].fertig], ['TEIG gilt als fertig', [], karte, fertig]);
   assert.equal(f.kochBild(eins, v.vorgang(id).bausteine, um(50)).leisten.length, 0);
   assert.equal(getan.rueckgaengig(), true);
   assert.deepEqual([z.timer.length, z.timer[0].still, z.kochen[id].fertig], [1, true, fertig]);

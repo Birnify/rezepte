@@ -2,7 +2,7 @@
 // Flüchtig: Nach einem Neuladen wird neu gelesen; im gespeicherten Stand steht davon nichts.
 
 /** Diese Kartenaktionen beginnen etwas oder verlassen die Karte. „Ton aus", „Timer beenden" und „Zurück" gehen immer. */
-const ERST_LESEN = ['jetztMachen', 'laenger', 'timerStarten'];
+const ERST_LESEN = ['fertig', 'jetztMachen', 'laenger', 'ohneTimer', 'schonWeiter', 'timerStarten'];
 export const erstLesen = (art) => ERST_LESEN.includes(art);
 
 const ohneUhr = (text) => text.replace(/\d+(:\d\d)+/g, '');

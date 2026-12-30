@@ -12,6 +12,9 @@ export function wartetUnter(r, b) {
   return timerUnter(esc(text), um);
 }
 
+/** Zählt seine Wartezeit nur still mit („Ohne Timer weiter")? */
+export const ohneTimer = (r, b) => !!wartenderTeil(r, b)?.timer.ohne;
+
 /** Abhaken. Läuft für den Teil noch ein Timer, endet er, und das wird gesagt. */
 export function hakeTeilAb(r, bid, an) {
   const { text, rueckgaengig } = setzeHaken(r, bid, an);

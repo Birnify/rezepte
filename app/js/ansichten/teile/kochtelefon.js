@@ -59,7 +59,7 @@ const LESEZEILE = `<span class="erst-lesen">${aktionsSymbol('runter', true)}erst
 function aktionsKnopf({ art, text, bis }, inKarte) {
   const lesen = erstLesen(art);
   return `<button type="button" class="breitknopf${inKarte ? ' karten' : ''}" data-aktion="kochNeben" data-key="${art}"${lesen ? ' data-erst-lesen' : ''}>`
-    + `<span>${inKarte ? uhr : ''}<span>${mitUhr(esc(text), bis)}</span></span>${lesen ? LESEZEILE : ''}</button>`;
+    + `<span>${inKarte && art !== 'ohneTimer' ? uhr : ''}<span>${mitUhr(esc(text), bis)}</span></span>${lesen ? LESEZEILE : ''}</button>`;
 }
 
 const schrittInhalt = (r, { karte, gericht }, verdraengt) => `${wechselBlock(karte, gericht)}<div class="satzteil"><p id="satz" lang="de">${fett(karte.satz)}</p>`

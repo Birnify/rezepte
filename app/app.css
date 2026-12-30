@@ -599,7 +599,7 @@ body:has(.kochmodus) .unterzone { display: none; }
 .kochkopf > .rund:last-child { grid-area: blatt; }
 .kochkopf > .rund:first-child { grid-area: kreuz; }
 .kochkopf > :is(.punkt, .pausenpunkt) { --g: 56px; grid-area: foto; align-self: center; width: var(--g); height: var(--g); margin: 8px 16px 0 12px; }
-.kochkopf h1 { grid-area: name; padding: 14px 10px 0 0; font-size: 20px; line-height: 1.2; }
+.kochkopf h1 { grid-area: name; -webkit-hyphens: auto; hyphens: auto; padding: 14px 10px 0 0; font-size: 20px; line-height: 1.2; }
 .kochzahl { grid-area: zahl; justify-self: start; min-height: 48px; margin-top: -6px; padding: 0; display: flex; align-items: center; gap: 8px; color: var(--neben); white-space: nowrap; }
 .kochzahl .pfeil { display: flex; }
 #kochzahl > :nth-child(2) { display: none; }
@@ -696,7 +696,10 @@ body:has(.kochmodus) .unterzone { display: none; }
 .farbblock span { font-size: 17px; line-height: 1.3; color: var(--neben); }
 .kochmodus:not([data-stufe="0"]) :is(.kochkarte-innen > .farbblock:first-child:not(.mitknopf) span, .schritttitel) { display: none; }
 /* In der Pause: der Satz dessen, was läuft. Er ist eine Anweisung, deshalb schwarz und so groß wie ein Hinweis */
-.laeuftblock { margin-top: 12px; }
+:is(.laeuftblock:not(.wisch-zeile), .blockwisch) { margin-top: 12px; }
+/* Wegwischbar: Unter dem Block scheint die Fläche nicht durch */
+.blockwisch { flex: none; border: 0; }
+.blockwisch > .laeuftblock { background: var(--grund); }
 .laeuftblock span { font-size: 20px; color: var(--schrift); }
 .laeuftblock .einzeilig { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Laufen mehrere, steht die Restzeit neben dem Namen; die Zeile führt zur Karte des Schritts */
@@ -706,7 +709,7 @@ body:has(.kochmodus) .unterzone { display: none; }
 /* „Rückgängig" nach „5 Min. länger" und „Timer beenden": neben dem Grund, der sagt, was es zurücknimmt */
 .farbblock.mitknopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; }
 .farbblock.mitknopf b { grid-column: 1 / -1; }
-.farbblock.mitknopf span { line-height: 1.25; }
+.farbblock.mitknopf span { line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
 .rueckgaengig { min-height: 48px; padding: 0 16px 0 12px; border-radius: 24px; background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(17,17,17,.45); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .rueckgaengig svg { flex: none; }
 .pausenteil { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
@@ -729,7 +732,7 @@ body:has(.kochmodus) .unterzone { display: none; }
   #satz { line-height: 1.15; }
   .restzeit { padding-inline: 16px; }
   .hinweisblock { margin-top: 8px; padding-top: 8px; gap: 6px; line-height: 1.25; }
-  .laeuftblock { margin-top: 8px; }
+  :is(.laeuftblock:not(.wisch-zeile), .blockwisch) { margin-top: 8px; }
   .laeuftblock span { line-height: 1.25; }
   .mengenfluss { padding-top: 6px; }
   &:not(.seitig) .weckergrund { display: none; }
@@ -762,6 +765,7 @@ body:has(.kochmodus) .unterzone { display: none; }
 .tippsperre :is(.schrittknopf:not(:disabled), .breitknopf, .tonaus > span, .tafelknopf:not(:disabled), .aus, .eigener.start, .beenden) { opacity: .4; }
 .lesesperre :is([data-aktion="kochHaupt"]:not(:disabled), .breitknopf[data-erst-lesen]) { opacity: .4; }
 .ungelesen .breitknopf[data-erst-lesen] { opacity: 1; }
+.ungelesen .eigener[data-erst-lesen] { background: #E6E6E6; box-shadow: none; color: var(--neben); }
 [aria-disabled="true"] { cursor: default; }
 
 /* Die eine Timerzeile, 64 px hoch: laufend hell, läutend rot, nach „Ton aus" mit rotem Rand (Maße: V-A32) */
@@ -789,9 +793,13 @@ body:has(.kochmodus) .unterzone { display: none; }
 .tonaus:focus-visible { outline: 0; }
 .tonaus:focus-visible > span { outline: 2px solid var(--abgelaufen); outline-offset: -6px; }
 .fusstimer .quittiert { flex: 1; min-width: 0; padding: 0 16px 0 24px; box-shadow: inset 0 0 0 2px var(--abgelaufen); display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: baseline; gap: 2px 6px; }
-/* Abgelaufenen Timer wegwischen: die Hülle hat die Form der Zeile */
-.fusstimer .timerwisch { flex: 1; min-width: 0; border-radius: 32px; }
-.timerwisch .quittiert { width: 100%; height: 100%; }
+/* Timer wegwischen: die Hülle hat die Form der Zeile */
+.fusstimer .timerwisch, .timerplatz > .timerwisch { flex: 1; min-width: 0; border-radius: 32px; }
+.fusstimer .timerwisch.schmal { flex: none; }
+.timerwisch > :is(.quittiert, .laufkapsel) { width: 100%; height: 100%; }
+.timerwisch + .timerwisch { border-top: 0; }
+/* Rot auf Rot: Eine weiße Kante trennt den läutenden Timer von der Fläche */
+.timerwisch.offen > :is(.laeutzeile, .abgelaufen:not(.still)) { box-shadow: 0 0 0 3px #FFFFFF; }
 .quittiertname { grid-column: 1 / -1; line-height: 1.2; }
 .quittiert :is(.fusswort, .fusszeit) { color: var(--abgelaufen); }
 .quittiert > .fussunten { grid-column: 1 / -1; }
@@ -812,8 +820,8 @@ body:has(.kochmodus) .unterzone { display: none; }
 }
 @media (max-width: 359px) {
   .restzeit .weglassbar { display: none; }
-  .laufkapsel:not(:only-child) .punkt { display: none; }
-  .laufkapsel:not(:only-child, .mehr) { padding-left: 20px; }
+  .timerwisch:not(:only-child) > .laufkapsel .punkt { display: none; }
+  .timerwisch:not(:only-child) > .laufkapsel { padding-left: 20px; }
   .fusstimer .quittiert.daneben { padding: 0 8px 0 18px; }
   .fusstimer .quittiert.mehrere.daneben { padding-right: 16px; }
   .quittiert:not(.mehrere).daneben { grid-template-columns: minmax(0, auto) minmax(max-content, 1fr); }
@@ -920,7 +928,7 @@ body:has(.kochtafel) .unterzone { display: none; }
 .tafelkopf .rund svg { width: 17px; height: 17px; }
 /* −4 px: Der Abstand zur Zeit darf knapper sein, ehe der Name umbricht */
 .tafelname { flex: 1; min-width: 0; margin-right: -4px; color: var(--neben); }
-.tafelname h1 { font-size: 28px; line-height: 1.15; color: var(--schrift); overflow-wrap: break-word; }
+.tafelname h1 { font-size: 28px; line-height: 1.15; color: var(--schrift); -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
 .tafelzeit { flex: none; align-items: flex-end; font-size: 20px; color: var(--neben); }
 .tafelzeit b { font-size: 24px; line-height: 1.2; color: var(--schrift); white-space: nowrap; }
 .tafelname span { white-space: nowrap; }
@@ -941,10 +949,10 @@ body:has(.kochtafel) .unterzone { display: none; }
 .kochtafel .farbblock { padding-left: 16px; border-left-width: 6px; }
 .kochtafel .farbblock b { font-size: 28px; }
 .kochtafel .farbblock span { font-size: 24px; }
-.kochtafel .laeuftblock { margin-top: 24px; }
+.kochtafel :is(.laeuftblock:not(.wisch-zeile), .blockwisch) { margin-top: 24px; }
 .kochtafel .laeuftkopf { min-height: 56px; }
 .kochtafel .laeuftkopf .ablagezeit { margin-left: auto; font-size: 44px; line-height: 1; }
-.kochtafel:is([data-eng="1"], [data-eng="2"], [data-eng="3"]) .laeuftblock { margin-top: 12px; }
+.kochtafel:is([data-eng="1"], [data-eng="2"], [data-eng="3"]) :is(.laeuftblock:not(.wisch-zeile), .blockwisch) { margin-top: 12px; }
 .kochtafel .farbblock.mitknopf { column-gap: 16px; }
 .kochtafel .farbblock.mitknopf b { grid-column: 1; }
 .kochtafel .rueckgaengig { grid-column: 2; grid-row: 1 / span 2; min-height: 56px; padding: 0 22px 0 18px; border-radius: 28px; box-shadow: inset 0 0 0 1.5px var(--strich); gap: 8px; }
@@ -1022,7 +1030,7 @@ body:has(.kochtafel) .ofenflaeche svg { width: 28px; height: 28px; }
 .hoch .abgelaufenfuss { gap: 0 14px; }
 .hoch .abgelaufen .timersatz { display: none; }
 .abgelaufen.still { min-height: 88px; padding: 10px 16px; align-items: center; background: #FFFFFF; box-shadow: inset 0 0 0 2px var(--abgelaufen); color: var(--schrift); gap: 12px; line-height: 1.15; }
-.abgelaufene .timerwisch { border: 0; border-radius: var(--radius); }
+:is(.ablage, .ablageblatt) .timerwisch { border: 0; border-radius: var(--radius); }
 .abgelaufen.still .spalte { flex: 1; min-width: 0; gap: 2px; overflow-wrap: break-word; }
 .kochtafel .std, .ablageblatt .std { font-size: 28px; }
 
@@ -1037,7 +1045,8 @@ body:has(.kochtafel) .ofenflaeche svg { width: 28px; height: 28px; }
 
 .uebrige { border-radius: var(--radius); background: #FFFFFF; overflow: hidden; }
 .laufzeile { width: 100%; min-width: 0; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 4px; }
-.laufzeile + .laufzeile { border-top: 1px solid var(--linie); }
+:is(.quer .uebrige, .blattliste) .timerwisch { border-radius: 0; }
+:is(.quer .uebrige, .blattliste) .timerwisch + .timerwisch { border-top: 1px solid var(--linie); }
 /* Passt ein Wort des Namens nicht neben die Zeit („17:59:00"), rückt sie in die Zeile darunter */
 .laufkopf { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .laufkopf .ablagezeit { margin-left: auto; }
@@ -1045,9 +1054,10 @@ body:has(.kochtafel) .ofenflaeche svg { width: 28px; height: 28px; }
 .laufname { flex: 1; font-size: 24px; }
 .laufkopf .laufname { min-width: min-content; }
 .hoch .uebrige { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border-radius: 0; background: none; overflow: visible; }
-.hoch .uebrige .laufzeile { border: 0; border-radius: var(--radius); background: #FFFFFF; }
-.hoch .uebrige .laufzeile:only-child { grid-column: 1 / -1; }
-.eingeklappt { display: none; width: 100%; min-height: 68px; padding: 0 10px 0 12px; border-radius: var(--radius); background: #FFFFFF; align-items: center; gap: 10px; }
+.hoch .uebrige .laufzeile { height: 100%; border-radius: var(--radius); }
+.hoch .uebrige .timerwisch:only-child { grid-column: 1 / -1; }
+.timerwisch.zuklappbar { display: none; }
+.eingeklappt { display: flex; width: 100%; min-height: 68px; padding: 0 10px 0 12px; border-radius: var(--radius); background: #FFFFFF; align-items: center; gap: 10px; }
 .eingeklappt .laufname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .eingeklappt .mehr { flex: none; color: var(--neben); }
 
@@ -1084,7 +1094,7 @@ body:has(.kochtafel) .ofenflaeche svg { width: 28px; height: 28px; }
 .kochtafel:is([data-weg="2"], [data-weg="3"], [data-weg="4"]) .timersatz { display: none; }
 .quer:is([data-weg="3"], [data-weg="4"]) .aus { height: 56px; }
 .kochtafel:is([data-weg="3"], [data-weg="4"]) .uebrige { display: none; }
-.kochtafel:is([data-weg="3"], [data-weg="4"]) .eingeklappt { display: flex; }
+.kochtafel:is([data-weg="3"], [data-weg="4"]) .timerwisch.zuklappbar { display: block; }
 .quer[data-weg="4"] .abgelaufen:not(.still) { gap: 2px; padding: 8px 10px 8px 16px; }
 .kochtafel[data-weg="4"] .schrittzutat { min-height: 52px; padding: 9px 16px; }
 /* Notfall: Die Timer bleiben stehen, nur die Zutaten rollen */

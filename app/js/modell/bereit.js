@@ -139,7 +139,7 @@ export function teileZurWahl(r, { bausteine, ausgesucht }) {
   const wartetAuf = (b) => r.bausteine.filter((x) => b.braucht?.includes(x.id) && selbst.includes(x) && !erledigt(r, x))
     .map((x) => ({ b: x, ...(wartende.get(x) || nurTimer(x)) })).find((x) => x.timer) || null;
   return r.bausteine.filter((b) => selbst.includes(b) || bausteine.includes(b) || wartende.get(b)).map((b) => {
-    const laeuft = begonnen.has(teilKey(r, b)) ? { timer: eigene.find((x) => timerOrt(x).b === b) || null } : null;
+    const laeuft = begonnen.has(teilKey(r, b)) ? { timer: eigene.find((x) => !x.ohne && timerOrt(x).b === b) || null } : null;
     const fertig = erledigt(r, b);
     const tag = t && !fertig ? tagVon(t, b) : null;
     return { b, vorgewaehlt: vorgewaehlt.includes(b), erledigt: fertig, tag: tag > heute() ? tag : null, laeuft, wartet: wartende.get(b) || null, wartetAuf: fertig || laeuft ? null : wartetAuf(b) };

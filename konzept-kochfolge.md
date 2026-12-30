@@ -39,7 +39,7 @@ Die Espuma hat die längsten Wartezeiten (20 Min. ziehen, 120 Min. kalt stellen)
 
 **Wechselzeile.** Wechselt die App den Teil, steht über dem Satz ein Block mit Strich in der Farbe des Teils: halbfett „Jetzt Nudelteig“, darunter grau der Grund („Der Sellerie ist im Ofen.“). Bei der Rückkehr: „Wieder Selleriepüree“ und „Der Timer ist abgelaufen.“
 
-**Warteschritt.** Der Hauptknopf heißt „45 Min. starten“ und trägt eine Uhr, damit er nicht wie „Weiter“ aussieht. Ein Tipp startet den Timer und zeigt den nächsten Schritt. Zurück und Hauptknopf bleiben gleich breit. Nach jedem Kartenwechsel und immer, wenn über den Knöpfen etwas erscheint oder verschwindet, nehmen die Knöpfe eine Sekunde lang keinen Tipp an.
+**Warteschritt.** Der Hauptknopf heißt „45 Min. starten“ und trägt eine Uhr, damit er nicht wie „Weiter“ aussieht. Ein Tipp startet den Timer und zeigt den nächsten Schritt. Zurück und Hauptknopf bleiben gleich breit. Nach jedem Kartenwechsel und immer, wenn über den Knöpfen etwas erscheint oder verschwindet, nehmen die Knöpfe eine Sekunde lang keinen Tipp an. Darüber steht hell „Ohne Timer weiter“ (seit 30.12.2026, siehe Nachtrag am Ende).
 
 - **Timer loswerden:** Ein Tipp auf die Timer-Kapsel zeigt die Karte des Warteschritts. Dort steht hell „Timer beenden · läuft noch 44:10“ am Platz der Nebenaktion; der rechte Knopf heißt „Wieder zu Schritt n“.
 - **Nach „Timer beenden“** ist der Warteschritt wieder offen; der Teil gilt nicht als gegart und nie als „abgelaufen“. An derselben Stelle steht bis zum nächsten Kartenwechsel „Rückgängig“; es stellt den Timer mit seiner ursprünglichen Endzeit wieder her, ein Fehltipp kostet also keine Zeit. Danach zeigt die Karte wieder „45 Min. starten“, und die Folge führt den Warteschritt als nächsten Schritt dieses Teils. Wer früher fertig ist, beendet nichts, sondern tippt im Ablauf beim nächsten Schritt des Teils auf „Diesen jetzt machen“.
@@ -110,6 +110,8 @@ Offen bis zur Abnahme: der Entwurf insgesamt.
 
 Sören, 26.12.2026: Einen Weg „ohne Timer“ oder „ohne Ton“ gibt es nicht; ein stiller Timer wäre erklärungsbedürftig. Am Warteschritt steht nur „45 Min. starten“. Wer den Timer nicht will, beendet ihn über die Kapsel; wer ohne Wartezeit weitermachen will, wählt im Ablauf beim nächsten Schritt des Teils „Diesen jetzt machen“. Der Knopf an der Leiste heißt „Ton aus“, auch am Tablet.
 
+**Überholt am 30.12.2026** (Sören): Den Weg ohne Timer gibt es jetzt an jedem Warteschritt; siehe den Nachtrag am Ende.
+
 ## Nachträge aus dem Bau (26.12.2026)
 
 - **Früher fertig** (Sören, 30.12.2026): Jede laufende Wartezeit lässt sich als vorbei melden („Ofen ist heiß · weiter“, „Wasser kocht · weiter“, „Schon fertig · weiter“). „Timer beenden“ an einer Wartezeit heißt jetzt „Timer abbrechen“ und macht den Schritt wieder offen.
@@ -137,3 +139,11 @@ Früher plante die App jedes Anrichten für sich. Beim Durchspielen von 31 Menü
 - Vortage und Kochen ohne Termin bleiben unverändert.
 
 Grenzen: ein Paar Hände, ein Ofen; Herdplatten werden nicht gezählt.
+
+## Nachtrag 30.12.2026: Timer wegwischen, ohne Timer weiter
+
+Sören, 30.12.2026: Jeder Timer soll sich oben einfach löschen lassen („ich wäre jetzt fertig damit“), und überall, wo ein Timer startet, soll es auch ohne gehen.
+
+- **Wegwischen.** Jeder Timer im Kochmodus, ob laufend, läutend oder stumm abgelaufen, lässt sich nach links wegwischen; Fläche rot, „Entfernen“, Meldung mit „Rückgängig“. Es heißt „Damit bin ich fertig“: Die Wartezeit gilt als um, der Schritt bleibt erledigt, der Teil kommt nach der normalen Reihenfolge dran. Die gezeigte Karte wechselt nicht; nur in der Pause geht es weiter, wenn dadurch etwas zu tun ist. „Timer abbrechen“ macht den Schritt dagegen wieder offen. Die Meldung sagt, was jetzt gilt („Schokoladencreme gilt als fertig“, „Ofen gilt als heiß“); wo man dabeibleibt, „Timer … entfernt“. Die nächste Karte des Teils nennt das Fertig-Zeichen noch einmal, wenn sie keinen eigenen Hinweis und kein eigenes Fertig-Zeichen hat und beides zusammen höchstens 120 Zeichen lang ist.
+- **Ohne Timer weiter.** Heller Knopf an jedem Warteschritt. Nichts läutet, es gibt keine Uhr, der Bildschirm bleibt nicht an. Still zählt die App die Wartezeit mit und plant wie sonst auch: Ist sie um, ist der Teil wieder dran, ohne Meldung und ohne „abgelaufen“. Auf der nächsten Karte steht „Rückgängig“; auf der Karte des Schritts lässt sich der Timer noch starten, er zählt ab dann.
+- **Pause ohne Uhr.** Ruht alles Übrige ohne Timer, steht dort „Schokoladencreme · im Kühlschrank · ohne Timer“ mit dem Fertig-Zeichen und rechts „Schon fertig · weiter“ (ruhen mehrere, „Jetzt schon weiter“). Liegt alles Offene sicher, im Kühlschrank oder Tiefkühler oder als ruhender oder gehender Teig, mindestens 60 Minuten, steht darüber hell „Für heute beenden“; der Teil bleibt im Plan offen und lässt sich weiterkochen. Gart, kocht, backt oder heizt noch etwas oder läuft ein richtiger Timer, gibt es das nicht. Ist die gedachte Zeit um, steht dort „Die Wartezeit dürfte um sein“.

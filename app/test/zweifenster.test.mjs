@@ -334,9 +334,9 @@ test('Wischen und Balken laufen durch denselben Einstieg', async () => {
   const huelle = Object.assign(new Teil(), { offsetWidth: 300, setPointerCapture() {}, querySelector: () => zeile });
   const { wischbar } = await b.m('ui/wischen.js');
   wischbar(huelle, () => b.plan.ausDemPlan('eins'));
-  huelle.horcher.pointerdown({ isPrimary: true, button: 0, clientX: 300, clientY: 0 });
+  huelle.horcher.pointerdown({ isPrimary: true, button: 0, clientX: 300, clientY: 0, pointerId: 1 });
   huelle.horcher.pointermove({ clientX: 100, clientY: 0, pointerId: 1 });
-  huelle.horcher.pointerup({ clientX: 100, clientY: 0 });
+  huelle.horcher.pointerup({ clientX: 100, clientY: 0, pointerId: 1 });
   assert.deepEqual([gespeichert().plan.length, b.gemeldet], [2, 1]);
 
   a.plan.setzeTermin(['zwei'], '2099-05-05', '18:00');

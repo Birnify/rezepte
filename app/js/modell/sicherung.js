@@ -9,7 +9,7 @@ import { ausText, Veraltet, Gesperrt } from '../kern/zustand.js';
 import { isoTag, kurz, lesbar } from '../helfer.js';
 import { z, speichern, ersetze, FORM } from './stand.js';
 import { daten, rezept } from './rezepte.js';
-import { abgelaufen } from './timer.js';
+import { abgelaufen, zaehleTimer } from './timer.js';
 import { teilKey, ausKey, gerichteIn, gerichtZu } from './vorgang.js';
 import { istGangKey } from './menue.js';
 import { ordneKochstand, bleibtBeimOrdnen } from './lebenslauf.js';
@@ -43,7 +43,11 @@ export const letzteSicherung = () => (Number.isFinite(z.sicherung.um) ? z.sicher
 export function quittiereAbgelaufene(stand, jetzt) {
   const still = (t) => (t && t.ende <= jetzt ? { ...t, still: true } : t);
   stand.timer = stand.timer.map(still);
-  for (const s of Object.values(stand.kochen)) if (s.ruecknahme?.timer) s.ruecknahme.timer = still(s.ruecknahme.timer);
+  for (const { ruecknahme } of Object.values(stand.kochen)) {
+    if (ruecknahme?.timer) ruecknahme.timer = still(ruecknahme.timer);
+    if (ruecknahme?.weitere) ruecknahme.weitere = ruecknahme.weitere.map(still);
+    for (const x of ruecknahme?.andere ?? []) x.timer = x.timer.map(still);
+  }
   stand.laeuten = { endlos: true };
 }
 
@@ -110,8 +114,8 @@ export function standUebersicht(stand = z, jetzt = Date.now()) {
       const r = gerichtZu(s);
       return { name: r ? kurz(r) : lesbar(gerichteIn(s)[0]) || 'Gericht', stelle: stelleIn(s, r), liegt };
     }),
-    timer: timer.length,
-    abgelaufen: timer.filter((t) => abgelaufen(t, jetzt)).length
+    timer: zaehleTimer(timer),
+    abgelaufen: zaehleTimer(timer.filter((t) => abgelaufen(t, jetzt)))
   };
 }
 

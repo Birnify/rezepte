@@ -234,7 +234,7 @@ an `app/` ist nichts nachzuziehen.
 **Neue Aktion:** in der Ansicht (oder `ansichten/teile/`) Knopf bzw. Eintrag in `leiste.aktionen` und in `aktionen`;
 für alle Seiten `registriereAktion` aus `kern/buehne.js`. Ändert sie Daten: Funktion im Modell mit Test.
 Meldung mit Rückgängig: `mitRueckgaengig(text, zuruecknehmen)` aus `ui/hinweis.js`. Den Rückweg liefert im Modell
-`mitRuecknahme(tun)` (`modell/ruecknahme.js`): Er nimmt nur zurück, was die Handlung selbst geändert hat; später Gesetztes bleibt.
+`mitRuecknahme(tun)` (`modell/ruecknahme.js`): Er nimmt nur zurück, was die Handlung selbst geändert hat; später Gesetztes bleibt. Ganz oder gar nicht: Blättern und Schritte an anderen Teilen hindern nie; ist der betroffene Teil weitergekocht oder der Ofen neu gestellt, liefert `rueckgaengig()` false und ändert nichts. `app/test/rueckgaengig.test.mjs` prüft das im Zufallslauf über alle Nutzer.
 Geht beides nicht zusammen (neuer Termin, neu begonnenes Kochen), ändert er nichts, liefert `false`, und die Meldung sagt es.
 
 **Neuer Einkaufsdienst:** `js/dienste/name.js` (`{ id, name, symbol, art, hinweis?, haupt?, uebergeben }`), Eintrag in
@@ -333,6 +333,9 @@ Lesen und Ändern als Funktionen im passenden Modell.
   dran ist; nur was gesperrt ist (Ofen belegt, zweite Wartezeit, `braucht`), wird nicht vorgezogen (`kannWeiter`), und eine Karte, die nach Regel 10 zum eben Getanen gehört, bleibt stehen. Der Timer bleibt abgelaufen, stumm und
   mit `frueh` stehen, damit „5 Min. länger" geht; gemeldet wird er nicht mehr. „Timer abbrechen" (`timerBeenden` an einer Wartezeit) ist dagegen der
   Fehlstart: Der Schritt ist wieder offen. Orte: Karte des Warteschritts, Pause (bei genau einer Wartezeit), Blatt „Läuft gerade" (`fertigEinzeln`).
+- **Ohne Timer weiter** (`ohneTimer`): Die Wartezeit steht als gewöhnlicher Eintrag mit `ohne: true` (und `still: true` für ältere Fassungen) in `z.timer`,
+  damit die Folge mit ihr plant. Für Anzeige, Läuten, Bildschirm und Zählungen gibt es sie nicht: `timerListe`, `hatTimer`, `zaehleTimer`, `sollWachBleiben`
+  (`timer.js`) lassen sie aus. Wer `z.timer` selbst liest, muss das ebenso entscheiden. `app/test/ohneueberall.test.mjs` spielt alle Rezepte so durch. „Für heute beenden" (`pause.aufhoeren`) gibt es nur, wenn `liegtSicher` für jede Wartezeit gilt und nichts mehr heiß ist (`nochHeiss`); im Zweifel nicht. „Rückgängig" auf der Karte holt auch zurück, was die Handlung über den Ofen in anderen Kochvorgängen geöffnet hat (`ruecknahme.andere`), außer dort wurde seither etwas getan. Während eines Wischs wird nicht gezeichnet (`haltZeichnenAn` in `kern/buehne.js`).
 - **Fokus** (`teile/kochfokus.js`): Jeder Kartenwechsel führt ihn auf die Karte, die „Schritt n von m" heißt; verschwindet ein Knopf, auf den Nachbarn.
   Eine Ansicht liefert dafür `fokus(vorher)` neben `html`.
 - Laufende Zeiten: `[data-rest=Timer-Id]` und `[data-bis=Zeitpunkt]` schreibt `teile/timer.js` alle 500 ms fort.
@@ -389,8 +392,8 @@ Lesen und Ändern als Funktionen im passenden Modell.
 
 ## Kochkarte am Telefon
 
-- Abgelaufener, stummer Timer: Hülle `wegwischbar` (`teile/fusstimer.js`, auch in der Ablage am Tablet), Geste `ui/wischen.js`, Handlung `nimmTimerWeg` (`modell/abschluss.js`). Anders als
-  „Timer beenden" öffnet sie keinen Warteschritt wieder: Die Wartezeit gilt als vorbei, die Karte bleibt. Laufende und läutende Timer lassen sich nicht wegwischen.
+- Timer wegwischen, ob laufend, läutend oder stumm: Hülle `wegwischbar` (`teile/timerwisch.js`; Fuß, Ablage, Pause, Blätter), Geste `ui/wischen.js`, an einer Stelle gebunden in `teile/laeuftgerade.js`, Handlung `nimmTimerWeg` (`modell/abschluss.js`). Anders als
+  „Timer beenden" öffnet sie keinen Warteschritt wieder: Die Wartezeit gilt als vorbei, die Karte bleibt. „Rückgängig" stellt Timer und Vorgang genau her; wurde der Teil seither weitergekocht, geht es nicht mehr.
 - `teile/kochtelefon.js` baut Kopf, Balken, Restzeit, Karte (`#kochkarte`) und Fuß einmal, mit Mengen als Zeilen **und** als Fließzeile. Was zu sehen ist,
   entscheidet `app.css` nach `data-stufe` an `.kochmodus`: 1 Wechselblock einzeilig, 2 Kopf in einer Zeile, 3 Fließzeile, 4 Satz 30 px, 5 engere Abstände.
   Die Reihenfolge steht in `waehleTelefon` (`modell/rangfolge.js`), gemessen wird in `teile/kochanzeige.js`.

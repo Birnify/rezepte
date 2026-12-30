@@ -9,10 +9,12 @@ import { vorgang, gerichtAus } from '../../modell/vorgang.js';
 import { findeTimer, timerOrt } from '../../modell/timer.js';
 import { zeigeTimer } from '../../modell/kochfolge.js';
 import { laeuftGerade, imKochen } from '../../modell/laeuftgerade.js';
-import { verwirf, beendeEinzeln, fertigEinzeln, erledigeWartenden, verlaengereWartenden } from '../../modell/abschluss.js';
+import { nimmTimerWeg, verwirf, beendeEinzeln, fertigEinzeln, erledigeWartenden, verlaengereWartenden } from '../../modell/abschluss.js';
 import { bogen, blattlage, punkt, foto, pfeil } from '../../ui/bausteine.js';
 import { kreuz } from '../../ui/icons.js';
 import { hinweis, mitRueckgaengig } from '../../ui/hinweis.js';
+import { wischbar } from '../../ui/wischen.js';
+import { wegwischbar } from './timerwisch.js';
 import { tonhinweis, weckerSatz } from './tonhinweis.js';
 
 const NAME = 'Läuft gerade';
@@ -29,9 +31,9 @@ function aufgeklappt(t) {
       <div class="warteknoepfe">${t.knoepfe.map((k) => knopf({ ...k, aktion: AKTION[k.art], key: t.id })).join('')}</div></div>`;
 }
 
-const timerZeile = (t, offen) => `<div class="wartezeile"><button type="button" class="zeile gross-zeile aufklappen laufend" data-aktion="laeuftAuf" data-key="${esc(t.id)}" aria-expanded="${offen}">
+const timerZeile = (t, offen) => `<div class="wartezeile">${wegwischbar(t.id, `<button type="button" class="zeile gross-zeile aufklappen laufend wisch-zeile" data-aktion="laeuftAuf" data-key="${esc(t.id)}" aria-expanded="${offen}">
       ${punkt(t.b)}<span class="zeile-text"><b class="kurz">${esc(t.name)}</b><span class="kurz ${t.um ? 'abgelaufenwort' : 'leise'}">${esc(t.zustand)}</span></span>
-      <b class="zonenzeit${t.um ? ' abgelaufenwort' : ''}" data-rest="${esc(t.id)}"></b>${pfeil}</button>${offen ? aufgeklappt(t) : ''}</div>`;
+      <b class="zonenzeit${t.um ? ' abgelaufenwort' : ''}" data-rest="${esc(t.id)}"></b>${pfeil}</button>`)}${offen ? aufgeklappt(t) : ''}</div>`;
 
 const vorgangsZeile = (v) => `<div class="vorgangszeile"><div class="vorgangskopf">${foto(v.r, 'zeilenbild', 'width="48" height="48"')}
       <span class="zeile-text"><b class="kurz">${esc(v.titel)}</b><small${v.weiter ? ' class="kurz"' : ''}>${esc(v.stelle)}</small></span></div>
@@ -108,6 +110,24 @@ function handle(rid, tun) {
   schliesseBlatt(() => { los(); neuZeichnen(); });
   return false;
 }
+
+/** Einen Timer wegwischen, im Kochmodus und in jedem Blatt. */
+function wischeWeg(id) {
+  const t = findeTimer(id);
+  const weg = () => nimmTimerWeg(id);
+  // „Alle Timer" am Tablet: Mit dem letzten schließt sich das Blatt.
+  if (offenesBlatt()?.art === 'timer' && document.querySelectorAll('.ablageblatt [data-timerweg]').length < 2) {
+    schliesseBlatt(() => { handle(null, weg); neuZeichnen(); });
+  } else if (handle(t && !imKochen(t) ? timerOrt(t).r?.id ?? null : null, weg)) neuZeichnen();
+}
+const gebunden = new WeakSet(); // unter einem Blatt bleibt die Seite stehen
+nachDemZeichnen(() => {
+  for (const huelle of document.querySelectorAll('[data-timerweg]')) {
+    if (gebunden.has(huelle)) continue;
+    gebunden.add(huelle);
+    wischbar(huelle, () => wischeWeg(huelle.dataset.timerweg));
+  }
+});
 
 registriereAktion('laeuftGerade', () => oeffneLaeuft());
 // Die Ablaufzeile, auf der Seite und in jedem Blatt. Bei mehreren steht kein Timer dabei.

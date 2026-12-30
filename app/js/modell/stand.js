@@ -8,7 +8,7 @@
 //           davor) null: der übliche; gilt nur für den Termin `an` („JJJJ-MM-TT HH:MM"). Fehlt es, sagt die Kategorie den Gang (menue.js)
 //           haupt?: { gleich, an }   gewählt, ob mehrere Hauptspeisen gleichzeitig kommen (true) oder nacheinander; steht an jedem Gericht des
 //           Termins `an`, damit die Wahl bleibt, wer auch geht. Fehlt es, gilt die Vorauswahl. Ältere Fassungen lassen es stehen
-//   timer   [{ id: 'rezept/teil/schritt', vorgang, ende, dauer (Minuten), still?, frueh? }]
+//   timer   [{ id: 'rezept/teil/schritt', vorgang, ende, dauer (Minuten), still?, frueh?, ohne? }]
 //           Gibt es den Vorgang nicht mehr, ist der Timer von einem beendeten Kochen übrig und gehört zu keinem.
 //   ofen    { grad, art, um, gestellt?: { grad, art, teil, um } }   wie heiß der Ofen war, als er zuletzt leer oder umgestellt
 //           wurde, und wer ihn zuletzt wie gestellt hat (ofen.js); alles darf fehlen
@@ -68,8 +68,9 @@ const VORGANG = {
   verlauf: textliste, vorher: text, unterbrochen: text, erschienen: textliste, platz: wennDa(hat({ key: istText, stelle: zahl })),
   merke: text, von: text, bekannt: textliste, ofen: wennDa(istObjekt), begonnen: zahl, um: zahl
 };
+const istAnderes = hat({ id: istText, stand: hat(VORGANG), timer: (x) => Array.isArray(x) && x.every(istTimer), fertig: istTextliste });
 /** Ist das ein Kochvorgang (Format 2), mit dem Kochfolge und Seiten arbeiten können? */
-export const istVorgang = hat({ ...VORGANG, ruecknahme: wennDa(hat({ key: istText, stand: hat(VORGANG), timer: wennDa(istTimer) })) });
+export const istVorgang = hat({ ...VORGANG, ruecknahme: wennDa(hat({ key: istText, stand: hat(VORGANG), timer: wennDa(istTimer), weitere: wennDa((x) => Array.isArray(x) && x.every(istTimer)), ofen: wennDa(istObjekt), andere: wennDa((x) => Array.isArray(x) && x.every(istAnderes)) })) });
 const istFormat2 = (stand) => stand.format >= 2;
 /** In Format 2 heißt ein Timer „rezept/teil/schritt"; „huhn:7" hat eine alte Fassung hineingeschrieben. */
 const passtTimer = (stand) => (t) => istTimer(t) && (!istFormat2(stand) || t.id.split('/').length === 3);

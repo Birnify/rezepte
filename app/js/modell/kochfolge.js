@@ -21,6 +21,7 @@
 //   nurTimer      aus Fassungen vor Stufe 6: nur angelegt, um einen Timer nach „Fertig" zu zeigen. Der Start räumt es weg
 //   ruecknahme    { art?, key, stand, timer } für „Rückgängig", bis zum nächsten Kartenwechsel: der Stand und der Timer vor
 //                 „Timer beenden", (art 'laenger') vor „5 Min. länger" oder (art 'frueh') vor „Schon fertig"; `key`: der Schritt des Timers.
+//                 (art 'ohne') vor „Ohne Timer weiter", dazu `weitere` (Timer, die damit endeten oder verstummten) und `ofen` (`z.ofen` davor).
 //                 (art 'sprung') vor „Diesen jetzt machen" über `anzahl` offene Schritte, ohne `timer`. Ältere
 //                 Fassungen lesen es und zeigen nach „5 Min. länger" kein „Rückgängig"
 //   merke         der Vorgang, von dem ein Sprung zu einem Timer hierher geführt hat
@@ -49,7 +50,7 @@ import {
   belegungen, belegungVon, belegtBis, alsFremde, heissBis, imWeg, haeltSelbst, gestelltVon, neuZuHeizen, istVorheizen, vertraegt, passeAn, angepasst, verlassen,
   belegtWarnung, belegtGrund, ofenEinstellung
 } from './ofen.js';
-import { nachRang, timerZeile, ruecknahmeText, fertigWort } from './kochfuss.js';
+import { nachRang, timerZeile, ruecknahmeText, fertigWort, nochText } from './kochfuss.js';
 
 const MINUTE = 60000;
 const PAUSE = 'pause';
@@ -149,7 +150,7 @@ function gesperrt(t, schritt, teile, warten) {
   return t.braucht.some((id) => teile.some((x) => x.id === id && x !== t && !teilFertig(x) && !wartet(x)));
 }
 
-const laufende = (teile, jetzt) => teile.flatMap((t) => [...t.warten].map(([key, ende]) => ({ key, ende, teil: t.id, b: t.b })))
+const laufende = (teile, jetzt) => teile.flatMap((t) => [...t.warten].map(([key, ende]) => ({ key, ende, teil: t.id, b: t.b, ohne: !!t.ohne?.has(key) })))
   .filter((w) => w.ende > jetzt).sort((a, b) => a.ende - b.ende);
 
 /**
@@ -161,7 +162,8 @@ function stoerung(t, s, teile, warten) {
   const gebunden = [s, ...direktDanach(t, s)].reduce((summe, x) => summe + (istGebunden(x) ? x.timer : 0), 0);
   if (!gebunden) return null;
   const gelegt = gelegtIn(s, teile);
-  return warten.find((w) => !gelegt.includes(w.key) && w.ende < warten.jetzt + gebunden * MINUTE) || null;
+  // Eine Wartezeit ohne Timer hält nichts auf: Die Pause davor hätte kein sichtbares Ende.
+  return warten.find((w) => !w.ohne && !gelegt.includes(w.key) && w.ende < warten.jetzt + gebunden * MINUTE) || null;
 }
 
 /** Die Schritte, die mit diesem zusammen getan werden müssen: alle mit `direkt`, die unmittelbar folgen. */
@@ -444,6 +446,7 @@ function teileAus(id, r, bausteine, schritte, fertig, jetzt, menue = null) {
     };
     t.warten = new Map(eigene.filter((s) => istFrei(s) && t.erledigt.has(s.key) && ende(s) != null).map((s) => [s.key, ende(s)]));
     t.frueh = new Set([...t.warten.keys()].filter((key) => eigenerTimer(id, key).frueh));
+    t.ohne = new Set([...t.warten.keys()].filter((key) => eigenerTimer(id, key).ohne));
     t.offenBis = ende(offener(t));
     t.oben = new Map(eigene.map((s) => [s.key, spaetestens(s)]).filter(([, bis]) => bis));
     return t;
@@ -542,14 +545,14 @@ function fremdeBelegungen(id, jetzt) {
   });
   const wartend = z.timer.filter(istLose).map((t) => ({ t, ...timerOrt(t) })).filter(({ r, b, schritt }) => schritt?.geraet && !erledigt(r, b)).map(({ t, r, b, schritt }) => ({
     teil: teilKey(r, b), b, grad: schritt.geraet.grad, art: schritt.geraet.art, heizt: false, key: t.id, ende: t.ende, rest: 0,
-    gericht: kurz(r), r, vorgang: null, stelle: abgelaufen(t, jetzt) ? 'abgelaufen' : 'wartet'
+    gericht: kurz(r), r, vorgang: null, stelle: t.ohne ? 'ohne Timer' : abgelaufen(t, jetzt) ? 'abgelaufen' : 'wartet'
   }));
   return [...kochen, ...wartend].map((x) => alsFremde(x, x.um, jetzt, z.ofen?.gestellt)).filter(Boolean);
 }
 
-/** Wo ein anderer Teil den Ofen umgestellt hat, ist das Vorheizen wieder offen, in jedem Kochvorgang. Liefert, ob sich etwas geändert hat. */
+/** Wo ein anderer Teil den Ofen umgestellt hat, ist das Vorheizen wieder offen, in jedem Kochvorgang. Liefert, was sich geändert hat: [{ id, stand, timer, fertig }] mit dem Stand davor, den beendeten Timern und dem, was danach noch getan ist. */
 function oeffneVorheizen(gestellt, jetzt) {
-  let geaendert = false;
+  const geaendert = [];
   for (const [id, s] of Object.entries(z.kochen)) {
     const v = vorgang(id);
     if (!v || (s.begonnen ?? 0) > gestellt.um) continue;
@@ -558,9 +561,10 @@ function oeffneVorheizen(gestellt, jetzt) {
       // Danach selbst vorgeheizt (ein Stand von einem anderen Gerät): gilt.
       .filter((x) => { const t = eigenerTimer(id, x.key); return !(t && t.ende - (t.dauer ?? 0) * MINUTE > gestellt.um); });
     if (!wieder.length) continue;
-    geaendert = true;
+    const [stand, beendet] = [abschrift(s), z.timer.filter((t) => gehoertZu(t, id) && mitKey(wieder, t.id))];
     s.fertig = s.fertig.filter((key) => !mitKey(wieder, key));
-    z.timer = z.timer.filter((t) => !(gehoertZu(t, id) && mitKey(wieder, t.id)));
+    geaendert.push({ id, stand, timer: beendet, fertig: [...s.fertig] });
+    z.timer = z.timer.filter((t) => !beendet.includes(t));
     vergiss(s, 'ansicht', 'platz', 'ausPause', 'ruecknahme');
     if (s.jetzt === PAUSE || wieder.some((x) => s.jetzt?.startsWith(`${x.teil}/`))) {
       delete s.jetzt;
@@ -573,9 +577,9 @@ function oeffneVorheizen(gestellt, jetzt) {
 /**
  * Jede Handlung, die am Ofen etwas ändern kann. Merkt sich in `z.ofen`, wie heiß er war, wenn sie ihn leert ({ grad, art, um }),
  * und wie er steht, wenn sie ihn stellt (`gestellt`). `getan`: die eben erledigten Schritte, der zuletzt gemachte hinten; fehlt
- * es (Haken, „Erledigt", Verwerfen), ist unbekannt, wann der Ofen leer war.
+ * es (Haken, „Erledigt", Verwerfen), ist unbekannt, wann der Ofen leer war. `danach(wieder)` bekommt, was `oeffneVorheizen` geändert hat.
  */
-export function mitOfen(tun, jetzt, getan = null) {
+export function mitOfen(tun, jetzt, getan = null, danach = null) {
   const vorher = fremdeBelegungen(null, jetzt);
   const ergebnis = tun();
   const schritte = getan?.() ?? [];
@@ -585,8 +589,9 @@ export function mitOfen(tun, jetzt, getan = null) {
   if (weg || gestellt !== bisher) {
     z.ofen = { ...(weg ? { grad: weg.grad, art: weg.art, um: getan ? jetzt : heissBis(weg, jetzt) } : ofen), ...(gestellt && { gestellt }) };
   }
-  const wieder = !!gestellt && oeffneVorheizen(gestellt, jetzt);
-  if (weg || gestellt !== bisher || wieder) speichern();
+  const wieder = gestellt ? oeffneVorheizen(gestellt, jetzt) : [];
+  danach?.(wieder);
+  if (weg || gestellt !== bisher || wieder.length) speichern();
   return ergebnis;
 }
 
@@ -594,7 +599,8 @@ export function mitOfen(tun, jetzt, getan = null) {
 function istOffeneKarte(teile, schritt) {
   if (!schritt) return false;
   const t = teilVon(teile, schritt);
-  return !t.erledigt.has(schritt.key) || (!offener(t) && (t.warten.has(schritt.key) || schritt === t.schritte.at(-1)));
+  // Eine Wartezeit am Ende des Teils bleibt auch dann seine Karte, wenn ihr Timer weggewischt ist.
+  return !t.erledigt.has(schritt.key) || (!offener(t) && (istFrei(schritt) || schritt === t.schritte.at(-1)));
 }
 
 /** Die Karte, mit der es weitergeht: ein Schritt oder 'pause'. Ist alles erledigt, die letzte. */
@@ -679,11 +685,39 @@ function handle(r, bausteine, jetzt, tun, { ansehen: nurAnsehen = false, beginnt
     z.kochen[k.id] = k.s;
     return true;
   };
+  const [ofen, alte] = [structuredClone(z.ofen ?? {}), k.s.ruecknahme];
+  let neue = null;
+  const handeln = () => {
+    const geht = los();
+    if (geht && k.s.ruecknahme !== alte) neue = k.s.ruecknahme;
+    return geht;
+  };
+  const danach = (wieder) => { if (neue) k.s.ruecknahme = mitFremdem(neue, k.id, wieder, ofen); };
   const eben = beginnt ? () => k.schritte.filter((x) => x.key === beginnt) : neu;
-  if (!(nurAnsehen && !beginnt ? los() : mitOfen(los, jetzt, eben))) return false;
+  if (!(nurAnsehen && !beginnt ? los() : mitOfen(handeln, jetzt, eben, danach))) return false;
   stellePause(k.id, jetzt);
   speichern();
   return true;
+}
+
+/**
+ * „Rückgängig" nimmt auch zurück, was die Handlung am Ofen anderswo ausgelöst hat: `ofen` davor, `andere` die Kochvorgänge, deren Vorheizen
+ * sie wieder geöffnet hat ([{ id, stand, timer, fertig }], siehe `oeffneVorheizen`), `weitere` auch die so beendeten eigenen Timer.
+ */
+function mitFremdem(ruecknahme, id, wieder, ofen) {
+  const eigene = wieder.filter((x) => x.id === id).flatMap((x) => x.timer).filter((t) => t.id !== ruecknahme.timer?.id);
+  const andere = wieder.filter((x) => x.id !== id);
+  const gestellt = JSON.stringify(ofen) !== JSON.stringify(z.ofen ?? {});
+  return { ...ruecknahme, ...(eigene.length && { weitere: [...(ruecknahme.weitere ?? []), ...eigene] }), ...(andere.length && { andere }), ...(gestellt && { ofen }) };
+}
+
+/** Ein anderes Kochen wieder so hinstellen, wie es vor der zurückgenommenen Handlung war (`um`); wurde dort seither etwas getan, bleibt es, wie es ist. */
+function stelleHer({ id, stand, timer, fertig }, um) {
+  const s = z.kochen[id];
+  const gleich = s && s.um === stand.um && JSON.stringify(s.fertig) === JSON.stringify(fertig);
+  if (!gleich || z.timer.some((t) => t.vorgang === id && !istPausenTimer(t) && t.ende - (t.dauer ?? 0) * MINUTE > um)) return;
+  z.kochen[id] = { ...stand, ...(s.bekannt && { bekannt: s.bekannt }) };
+  timer.forEach(setzeTimerZurueck);
 }
 
 /** Wartet der Vorgang in der Pause auf ein Anrichten, läutet sie zu dessen Zeit wie jeder Timer; sonst gibt es diesen Timer nicht. */
@@ -694,7 +728,7 @@ function stellePause(id, jetzt) {
     const n = k.s.jetzt === PAUSE && naechsterSchritt(k.teile, merkVon(k.s, k.ofen), jetzt);
     const pause = n && anrichtenPause(k, n);
     const heizen = n && heizPause(k, n);
-    if (pause || heizen) ziel = { teil: (n.schritt || n.dann).teil, ende: pause?.ab ?? heizen, heizen: !pause };
+    if ((pause || heizen) && !ohneUhr(k, n)) ziel = { teil: (n.schritt || n.dann).teil, ende: pause?.ab ?? heizen, heizen: !pause };
   }
   return stellePausenTimer(id, ziel, jetzt);
 }
@@ -751,8 +785,8 @@ function geheWeiter(k) {
   wechsleZu(k, naechsteKarte(k.teile, { ...s, vorher: letzter }, jetzt, k.ofen));
 }
 
-/** Den Schritt, die früheren desselben Teils und deren Wartezeit erledigen; ein Warteschritt startet seinen Timer. */
-function schliesseAb({ id, r, teile, s, jetzt, timer: timerVon }, schritt) {
+/** Den Schritt, die früheren desselben Teils und deren Wartezeit erledigen; ein Warteschritt startet seinen Timer, mit `ohne` zählt er nur still mit. */
+function schliesseAb({ id, r, teile, s, jetzt, timer: timerVon }, schritt, { ohne = false } = {}) {
   const t = teilVon(teile, schritt);
   const timer = (x) => timerVon(x.key);
   const beende = (x) => { if (timer(x)) beendeTimer(timer(x).id); };
@@ -766,7 +800,7 @@ function schliesseAb({ id, r, teile, s, jetzt, timer: timerVon }, schritt) {
     }
     s.fertig.push(...t.schritte.filter((x) => x.nr <= schritt.nr && !t.erledigt.has(x.key)).map((x) => x.key));
     if (schritt.ofen) s.ofen = { ...s.ofen, [schritt.key]: schritt.ofen };
-    if (istFrei(schritt) && !timer(schritt)) starteTimer(schritt, id, jetzt);
+    if (istFrei(schritt) && !timer(schritt)) starteTimer(schritt, id, jetzt, ohne);
     // Abgelaufene Timer von Schritten, die es im geänderten Rezept nicht mehr gibt.
     for (const x of timerDesTeils(r, t.b, id)) if (!timerOrt(x).schritt && abgelaufen(x, jetzt)) beendeTimer(x.id);
   }
@@ -797,7 +831,7 @@ export const weiter = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine,
   if (schritt) {
     if (istLetzte(teile, schritt)) return false; // dafür gibt es `fertigGekocht`
     const stand = abschrift(s);
-    const liefen = z.timer.filter((t) => t.vorgang === k.id && t.ende - jetzt >= MINUTE).map((t) => ({ ...t }));
+    const liefen = z.timer.filter((t) => t.vorgang === k.id && !t.ohne && t.ende - jetzt >= MINUTE).map((t) => ({ ...t }));
     schliesseAb(k, schritt);
     geheWeiter(k);
     // Wer weitergeht, beendet frühere Timer dieses Teils. Lief einer noch, sagt es die nächste Karte: Kein laufender Timer verschwindet stumm.
@@ -808,6 +842,25 @@ export const weiter = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine,
     if (!dran) return false;
     wechsleZu(k, dran.key);
   }
+  delete s.merke;
+  return true;
+});
+
+/**
+ * „Ohne Timer weiter": Der Warteschritt ist getan, der Teil ruht. Seine Wartezeit zählt still mit (`ohne` am Timer): Geplant wird wie sonst,
+ * aber es läutet nichts, und keine Uhr läuft. `zuruecknehmen` stellt alles wieder her, was damit endete.
+ */
+export const ohneTimer = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine, jetzt, (k) => {
+  const { s } = k;
+  const schritt = s.ansicht ? null : mitKey(k.schritte, s.jetzt);
+  if (!schritt || !istFrei(schritt) || s.fertig.includes(schritt.key) || k.timer(schritt.key)) return false;
+  const stand = abschrift(s);
+  const vorher = structuredClone(z.timer);
+  schliesseAb(k, schritt, { ohne: true });
+  geheWeiter(k);
+  const weitere = vorher.filter((t) => JSON.stringify(t) !== JSON.stringify(findeTimer(t.id)));
+  const [lief = null] = weitere.filter((t) => t.vorgang === k.id && !t.ohne && !findeTimer(t.id) && t.ende - jetzt >= MINUTE).sort((a, b) => b.ende - a.ende);
+  s.ruecknahme = { art: 'ohne', key: schritt.key, stand, timer: lief, weitere };
   delete s.merke;
   return true;
 });
@@ -935,10 +988,11 @@ export const laenger = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine
   return true;
 });
 
-/** Den Timer eines Schritts starten, bei dem man dabeibleibt. */
+/** Den Timer eines Schritts starten, bei dem man dabeibleibt, oder einer Wartezeit, die bis jetzt ohne lief: Er zählt ab jetzt. */
 export const starteSchrittTimer = (r, bausteine, key, jetzt = Date.now()) => handle(r, bausteine, jetzt, ({ id, s, schritte, timer }) => {
   const schritt = mitKey(schritte, key);
-  if (!schritt || !istGebunden(schritt) || timer(key)) return false;
+  const da = timer(key);
+  if (!schritt || (istFrei(schritt) ? !da?.ohne || abgelaufen(da, jetzt) : da)) return false;
   starteTimer(schritt, id, jetzt);
   // Der eben beendete Timer läuft wieder; ein verlängerter lässt sich weiter zurücknehmen.
   if (s.ruecknahme?.key === key) delete s.ruecknahme;
@@ -1010,12 +1064,34 @@ export const schonFertig = (r, bausteine, key, jetzt = Date.now()) => handle(r, 
   return true;
 });
 
-/** „Rückgängig" nach „Timer beenden", „5 Min. länger", „Schon fertig" und nach einem Sprung über offene Schritte. */
-export const zuruecknehmen = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine, jetzt, (k) => {
+/** „Rückgängig" nach „Timer beenden", „5 Min. länger", „Schon fertig", „Ohne Timer weiter" und nach einem Sprung über offene Schritte. */
+export function zuruecknehmen(r, bausteine, jetzt = Date.now()) {
+  const s = z.kochen[vorgangFuer(r, bausteine)];
+  const { ofen, andere = [] } = s?.ruecknahme ?? {};
+  const um = s?.um;
+  // Hat seither ein anderes Kochen den Ofen gestellt, gilt das.
+  const unveraendert = Math.max(z.ofen?.um ?? 0, z.ofen?.gestellt?.um ?? 0) <= (s?.um ?? 0);
+  // Schon vorher: Sonst öffnete die zurückgenommene Einstellung gleich wieder, was hier zurückkommt.
+  const heutiger = z.ofen;
+  if (ofen && unveraendert) z.ofen = structuredClone(ofen);
+  if (!nimmZurueck(r, bausteine, jetzt)) {
+    z.ofen = heutiger;
+    return false;
+  }
+  if (ofen && unveraendert) {
+    z.ofen = structuredClone(ofen);
+    andere.forEach((x) => stelleHer(x, um));
+    ordnePausen(jetzt);
+    speichern();
+  }
+  return true;
+}
+const nimmZurueck = (r, bausteine, jetzt) => handle(r, bausteine, jetzt, (k) => {
   const { ruecknahme } = k.s;
   if (!ruecknahme) return false;
   if (['laenger', 'frueh'].includes(ruecknahme.art)) stelleTimerHer(ruecknahme.timer);
-  else if (ruecknahme.art !== 'sprung') setzeTimerZurueck(ruecknahme.timer); // ein Sprung hat keinen Timer angefasst
+  else if (!['ohne', 'sprung'].includes(ruecknahme.art)) setzeTimerZurueck(ruecknahme.timer); // ein Sprung hat keinen Timer angefasst
+  ruecknahme.weitere?.forEach(stelleTimerHer);
   k.s = ruecknahme.stand;
   // Eine Wartezeit, die das Zurückgenommene erst gestartet hat, läuft nicht weiter.
   for (const t of z.timer.filter((x) => x.vorgang === k.id)) {
@@ -1024,6 +1100,36 @@ export const zuruecknehmen = (r, bausteine, jetzt = Date.now()) => handle(r, bau
   }
   return true;
 });
+
+/**
+ * Einen Timer dieses Kochens wegwischen: „Damit bin ich fertig." Er ist weg, der Schritt bleibt, wie er ist, und der Teil wartet nicht mehr.
+ * Die gezeigte Karte bleibt stehen; nur die Pause endet, wenn dadurch etwas zu tun ist. Zurück geht es über die Meldung (`nimmTimerWeg`).
+ */
+export function entferneTimer(id, timer, jetzt = Date.now()) {
+  const { r, bausteine } = vorgang(id);
+  const laeuft = !abgelaufen(timer, jetzt);
+  const tun = () => {
+    const k = liesVorgang(id, jetzt);
+    const { s } = k;
+    const inPause = s.jetzt === PAUSE;
+    // Auf das Anrichten wartet nach dem Wegwischen niemand mehr: wie „Jetzt schon weiter".
+    const dann = inPause && istPausenTimer(timer) ? naechsterSchritt(k.teile, merkVon(s, k.ofen), jetzt).dann : null;
+    beendeTimer(timer.id);
+    if (s.ruecknahme?.key === timer.id) delete s.ruecknahme;
+    if (inPause) {
+      k.teile = teileAus(id, r, bausteine, k.schritte, s.fertig, jetzt, k.menue);
+      const dran = naechsterSchritt(k.teile, merkVon(s, k.ofen), jetzt).schritt ?? dann;
+      if (dran && s.ansicht) s.jetzt = dran.key;
+      else if (dran) wechsleZu(k, dran.key);
+      if (dran && dran === dann) s.ausPause = true;
+    }
+    s.um = jetzt;
+    z.kochen[id] = s;
+  };
+  mitOfen(tun, jetzt, laeuft ? () => [] : null);
+  stellePause(id, jetzt);
+  speichern();
+}
 
 /** Laufendes ansehen, Abgelaufenes vorholen; einen Schritt, den es nicht mehr gibt, vertritt die aktuelle Karte. */
 function zeigeEigenen(timer, { b, schritt }, id, jetzt) {
@@ -1066,7 +1172,8 @@ export function zeigeTimer(id, offen, jetzt = Date.now()) {
 
 /**
  * Was „Fertig" auf der jetzigen Karte bedeutet: { fertig, wartend }. `fertig`: Teile, deren Schritte getan sind; `wartend`:
- * [{ b, timer }] mit den Kennungen der Timer, auf die der Teil an seinem Ende noch wartet; `zuletzt`: der Schritt, der damit getan ist.
+ * [{ b, timer }] mit den Kennungen der Timer, auf die der Teil an seinem Ende noch wartet; `offen`: Teile, die später weitergekocht werden (eine
+ * Wartezeit ohne Timer läuft noch); `ruhend`: die davon und von den wartenden, die gerade ohne Timer ruhen; `zuletzt`: der Schritt, der damit getan ist.
  * Ändert nichts.
  */
 export function abschlussStand(r, bausteine, jetzt = Date.now()) {
@@ -1074,10 +1181,13 @@ export function abschlussStand(r, bausteine, jetzt = Date.now()) {
   const teile = kopie(k.teile);
   const schritt = mitKey(k.schritte, k.s.jetzt);
   const letzte = schritt && istLetzte(k.teile, schritt);
+  const ruht = k.s.jetzt === PAUSE && pausenBild(k, vorausVon(k)).aufhoeren;
   if (letzte) fuehreAus(teile, schritt, jetzt);
   return {
     zuletzt: letzte && !k.s.fertig.includes(schritt.key) ? [schritt] : [],
     fertig: bausteine.filter((b) => teile.every((t) => t.b !== b || teilFertig(t))),
+    offen: ruht ? teile.filter((t) => offener(t) && !istGangKey(t.id)).map((t) => t.b) : [],
+    ruhend: teile.filter((t) => t.ohne?.size).map((t) => t.b),
     wartend: teile.filter((t) => !offener(t) && t.warten.size).map((t) => ({ b: t.b, timer: [...t.warten.keys()] }))
   };
 }
@@ -1134,6 +1244,18 @@ export function gartNoch(schritt) {
 
 /** Ruht, zieht oder kühlt es nur? Dann darf es auch länger dauern; was gart oder erst heiß wird, nicht. */
 export const ruhtNur = (schritt) => !gartNoch(schritt) && !/heiz|koch/i.test(schritt.text);
+/** Kürzer ruht nichts, wofür man für heute aufhört (30 Minuten Teigruhe, daneben steht oft schon die rohe Füllung). */
+const RUHT_MINDESTENS = 60;
+const LIEGT = new Set(['im Kühlschrank', 'im Tiefkühler', 'ruht', 'geht auf']);
+/** Darf man bei dieser Wartezeit für heute aufhören? Nur, was kalt liegt, und Teig, der ruht oder geht; im Zweifel nicht. */
+const liegtSicher = (schritt) => ruhtNur(schritt) && !schritt.dabei && schritt.timer >= RUHT_MINDESTENS && LIEGT.has(zustandText(schritt));
+/** Ist sonst noch etwas heiß? Der Ofen, was angefangen auf dem Herd steht, was warm gehalten wird. */
+const nochHeiss = (teile) => teile.some((t) => {
+  if (belegungVon(t, teile)) return true;
+  const zuletzt = t.schritte.findLast((s) => t.erledigt.has(s.key));
+  if (!zuletzt || t.warten.has(zuletzt.key)) return false;
+  return /warm ?(ge)?halt/i.test(zuletzt.text) || (!!offener(t) && !zuletzt.geraet && gartNoch(zuletzt) && !/ausschalten/i.test(zuletzt.text));
+});
 /** Gart es, sodass es nicht beliebig länger dauern darf? Ein heißer Ofen und kochendes Wasser dürfen warten. */
 const verkocht = (schritt) => gartNoch(schritt) && !istVorheizen(schritt) && fertigWort(schritt) !== 'Wasser kocht';
 
@@ -1195,9 +1317,10 @@ const spanne = ({ timer, timerBis }) => {
 
 /** Der Block über dem Satz, wenn die App den Teil gewechselt hat oder zu ihm zurückkehrt. */
 function wechselBlock({ schritte, teile, s }, rueck) {
+  const ruhe = rueck?.timer.ohne && (rueck.abgelaufen ? `Die Wartezeit dürfte um sein${spanne(rueck.warteschritt)}.` : nochText(rueck.warteschritt, zustandText(rueck.warteschritt)));
   const { b, teil } = mitKey(schritte, s.jetzt);
   if (rueck) {
-    return { art: 'rueckkehr', titel: `Wieder ${b.name}`, grund: rueck.timer.frueh ? `${fertigWort(rueck.warteschritt)}.` : rueck.abgelaufen ? `Der Timer ist abgelaufen${spanne(rueck.warteschritt)}.` : 'Der Timer läuft noch.' };
+    return { art: 'rueckkehr', titel: `Wieder ${b.name}`, grund: rueck.timer.frueh ? `${fertigWort(rueck.warteschritt)}.` : ruhe || (rueck.abgelaufen ? `Der Timer ist abgelaufen${spanne(rueck.warteschritt)}.` : 'Der Timer läuft noch.') };
   }
   const vorher = teile.find((t) => t.id === s.vorher);
   if (!vorher || vorher.id === teil) return null;
@@ -1219,37 +1342,38 @@ function ruecknahmeBlock({ schritte, teile, s, jetzt }, wechsel) {
   const spaeter = art === 'frueh' && gezeigte?.teil !== schritt.teil; // Er braucht erst noch etwas anderes oder wartet im Menü auf seine Zeit; die Karte ist die eines anderen Teils.
   const ab = spaeter ? wartetBis(teilVon(teile, schritt), teile) : 0;
   const text = ruecknahmeText({
-    art, anzahl, name: schritt.b.name, zustand: zustandText(schritt), minuten: LAENGER,
-    rest: timer && timer.ende > s.um ? ablageZeit(timer, s.um) : null, wort: fertigWort(schritt), frei: istFrei(schritt), spaeter, ab: ab > jetzt ? uhrzeit(ab) : null
+    art, anzahl, name: schritt.b.name, zustand: art === 'ohne' && istVorheizen(schritt) ? 'Ofen heizt vor' : zustandText(schritt), minuten: LAENGER,
+    ohne: !!timer?.ohne, rest: timer && !timer.ohne && timer.ende > s.um ? ablageZeit(timer, s.um) : null, wort: fertigWort(schritt), frei: istFrei(schritt), spaeter, ab: ab > jetzt ? uhrzeit(ab) : null
   });
-  const karte = ['laenger', 'sprung'].includes(art) || (art === 'frueh' && !spaeter) ? gezeigte : null;
+  const karte = ['laenger', 'sprung', 'ohne'].includes(art) || (art === 'frueh' && !spaeter) ? gezeigte : null;
   return { art: 'ruecknahme', b: (karte || schritt).b, ...text, ...(karte && { titel: wechsel?.titel ?? `Weiter mit ${karte.b.name}` }) };
 }
 
 /** Der Timer der Pause vor dem Anrichten steht unter dem Namen dieses Teils. */
 export const pausenZustand = (um) => (um ? 'kann beginnen' : 'beginnt dann');
 
-/** Ein Timer für Kapsel, Leiste oder Block. `fremd`: gehört nicht zu diesem Kochen. */
+/** Ein Timer für Kapsel, Leiste oder Block. `fremd`: gehört nicht zu diesem Kochen; `ohne`: Er zählt nur still, es gibt keine Uhr. */
 function timerAngabe(t, { id, r }, jetzt) {
   const { r: seins, schritt } = timerOrt(t);
   const b = timerTeil(t);
   const um = abgelaufen(t, jetzt);
   return {
-    id: t.id, b, name: b.name, ende: t.ende, zeit: ablageZeit(t, jetzt), abgelaufen: um, tonAus: um && !t.still,
+    id: t.id, b, name: b.name, ende: t.ende, zeit: t.ohne ? null : ablageZeit(t, jetzt), abgelaufen: um && !t.ohne, tonAus: um && !t.still, ohne: !!t.ohne, ohneUm: um && !!t.ohne,
     fremd: !gehoertZu(t, id), zustand: istPausenTimer(t) ? pausenZustand(um) : !seins ? '' : ![r, ...(r.gerichte ?? [])].some((x) => x.id === seins.id) ? kurz(seins) : schritt ? timerZustand(schritt) : ''
   };
 }
 
-/** Der Timer auf der Karte seines Schritts; null ohne Timer. */
+/** Der Timer auf der Karte seines Schritts; null ohne Timer. Zustand 'ohne': Die Wartezeit läuft, aber keine Uhr. */
 function schrittTimer({ s, jetzt, timer }, schritt) {
   if (!schritt.timer) return null;
   const t = timer(schritt.key);
   return {
     id: schritt.key, frei: istFrei(schritt), minuten: schritt.timer, dauer: timerDauer(schritt.timer),
-    zustand: t ? (abgelaufen(t, jetzt) ? 'abgelaufen' : 'laeuft') : s.fertig.includes(schritt.key) ? 'vorbei' : 'offen',
-    ende: t?.ende ?? null, zeit: t ? ablageZeit(t, jetzt) : null,
+    zustand: t?.ohne ? (abgelaufen(t, jetzt) ? 'vorbei' : 'ohne') : t ? (abgelaufen(t, jetzt) ? 'abgelaufen' : 'laeuft') : s.fertig.includes(schritt.key) ? 'vorbei' : 'offen',
+    ende: t && !t.ohne ? t.ende : null, zeit: t && !t.ohne ? ablageZeit(t, jetzt) : null,
     // Bei Dabeibleib-Timern der Knopf auf der Karte, auch beim Zurückblättern zu jedem getanen Schritt: Der Topf steht vielleicht noch auf dem Herd.
-    startbar: !t && istGebunden(schritt) && (schritt.key === s.jetzt || s.fertig.includes(schritt.key))
+    // Eine Wartezeit ohne Timer lässt sich noch auf einen richtigen umstellen.
+    startbar: t?.ohne ? !abgelaufen(t, jetzt) && istFrei(schritt) : !t && istGebunden(schritt) && (schritt.key === s.jetzt || s.fertig.includes(schritt.key))
   };
 }
 
@@ -1257,19 +1381,26 @@ function schrittTimer({ s, jetzt, timer }, schritt) {
  * Die Kartenaktionen nach Rang (kochfuss.js): [{ art, text, bis?, amSchritt? }]. `amSchritt`: Sie gelten einem Timer, bei dem
  * man dabeibleibt; am Tablet steht er in der Ablage. Nach „Timer beenden" steht statt „Diesen jetzt machen" „Rückgängig" da.
  * An einer laufenden Wartezeit „Schon fertig" und, für den Fehlstart, „Timer abbrechen". `key`: der Schritt, dem sie gilt, wenn es
- * nicht die gezeigte Karte ist: in der Pause, solange nur eine Wartezeit läuft.
+ * nicht die gezeigte Karte ist: in der Pause, solange nur eine Wartezeit läuft. Ruht dort alles sicher, „Für heute beenden". Am offenen Warteschritt „Ohne Timer weiter".
  */
 function nebenAktionen({ s, jetzt }, schritt, timer, rueck, pause) {
   const frueher = (warteschritt, key) => ({ art: 'schonFertig', text: `${fertigWort(warteschritt)} · weiter`, ...(key && { key }) });
-  if (!schritt) return !pause.bereit && pause.laeuft.length === 1 ? [frueher(pause.laeuft[0].schritt, pause.laeuft[0].key)] : [];
+  if (!schritt) {
+    if (pause.bereit) return [];
+    // Beenden steht nie rechts: Dort lag eben noch „4 Std. starten".
+    if (pause.aufhoeren) return [{ art: 'fertig', text: 'Für heute beenden' }];
+    const [w, weitere] = pause.laeuft;
+    return w && !weitere && !(pause.nurNochWarten && w.ohne) ? [frueher(w.schritt, w.key)] : [];
+  }
   const amSchritt = !!timer && !timer.frei;
   return nachRang([
     rueck?.abgelaufen && { art: 'laenger', text: `Noch nicht fertig · ${LAENGER} Min. länger` },
     s.ansicht && !s.fertig.includes(schritt.key) && !s.ruecknahme && { art: 'jetztMachen', text: 'Diesen jetzt machen' },
-    timer?.zustand === 'laeuft' && timer.frei && s.fertig.includes(schritt.key) && frueher(schritt),
+    ['laeuft', 'ohne'].includes(timer?.zustand) && timer.frei && s.fertig.includes(schritt.key) && frueher(schritt),
     timer?.zustand === 'laeuft'
       && { art: 'timerBeenden', text: `Timer ${timer.frei ? 'abbrechen · noch' : 'beenden · läuft noch'} ${uhrText(restSekunden(timer, jetzt))}`, bis: timer.ende, amSchritt },
-    timer?.startbar && { art: 'timerStarten', text: `Timer ${timer.dauer} starten`, amSchritt }
+    timer?.frei && timer.zustand === 'offen' && !s.ansicht && { art: 'ohneTimer', text: 'Ohne Timer weiter' },
+    timer?.startbar && { art: 'timerStarten', text: `${timer.frei ? '' : 'Timer '}${timer.dauer} starten`, amSchritt: true }
   ].filter(Boolean));
 }
 
@@ -1283,7 +1414,10 @@ function hauptKnopf({ s, teile }, schritt, nummerJetzt, pause, timer) {
     return { art: 'wieder', text: `Wieder ${ziel}`, kurz: grossAnfang(ziel), dunkel: false };
   }
   if (pause && !pause.bereit) {
-    return pause.nurNochWarten ? { art: 'fertig', text: 'Fertig', dunkel: false }
+    // Laufen nur noch richtige Timer, geht der Teil im Plan weiter und läutet dort. Was ohne Timer gart, hat das nicht: kein „Fertig".
+    if (pause.nurNochWarten && !pause.aufhoeren && pause.laeuft.every((x) => !x.ohne || liegtSicher(x.schritt))) return { art: 'fertig', text: 'Fertig', dunkel: false };
+    const [w, weitere] = pause.laeuft;
+    return w?.ohne && !weitere && (pause.aufhoeren || pause.nurNochWarten) ? { art: 'schonFertig', key: w.key, text: `${fertigWort(w.schritt)} · weiter`, kurz: fertigWort(w.schritt), dunkel: false }
       : { art: 'schonWeiter', text: 'Jetzt schon weiter', eng: 'Schon weiter', dunkel: false };
   }
   if (timer?.frei && timer.zustand === 'offen') {
@@ -1317,14 +1451,21 @@ function ofenWarnung({ teile, s, jetzt, ofen, timer }, schritt) {
 }
 
 /**
- * Was in der Pause läuft: [{ key, b, satz, dabei, hinweise, timer }] je laufender Wartezeit, die kürzeste zuerst. Im Satz kann stehen, was währenddessen zu tun ist
+ * Was in der Pause läuft: [{ key, b, satz, dabei, hinweise, timer, ohne, titel }] je laufender Wartezeit; `ohne`: ohne Timer und deshalb mit
+ * Fertig-Zeichen, `titel`: was über dem Satz steht; die kürzeste zuerst. Im Satz kann stehen, was währenddessen zu tun ist
  * („alle 15 Minuten rühren"); deshalb steht er immer da, nie nach Wortsuche.
  */
 const laufendesBild = (k) => laufende(k.teile, k.jetzt).map(({ key, b }) => {
   const { r, jetzt } = k;
   const s = mitKey(k.schritte, key);
   // „dabei abschäumen" steht hinter „Nebenbei:"; dort wäre das Wort doppelt.
-  return { key, b, schritt: s, satz: schrittText(r, s), dabei: s.dabei?.replace(/^dabei /, '') ?? null, hinweise: [hinweisZeile(r, b, s), s.lage].filter(Boolean), timer: timerAngabe(k.timer(key), k, jetzt) };
+  const timer = timerAngabe(k.timer(key), k, jetzt);
+  const { ohne } = timer;
+  return {
+    key, b, schritt: s, satz: schrittText(r, s), dabei: s.dabei?.replace(/^dabei /, '') ?? null, timer, ohne,
+    hinweise: [hinweisZeile(r, b, s), s.lage, ohne && fertigZeile(r, b, s)].filter(Boolean),
+    titel: ohne ? [b.name, istVorheizen(s) ? 'Ofen heizt vor' : timer.zustand !== 'wartet' && timer.zustand, 'ohne Timer'].filter(Boolean).join(' · ') : `Läuft gerade: ${b.name}`
+  };
 });
 
 /** „Jetzt läuft nur noch Gans: im Ofen."; sagt der Schritt nicht, was geschieht: „Jetzt wartet nur noch: Fondant-Masse." */
@@ -1355,25 +1496,29 @@ function pausenBild(k, voraus) {
   const wann = n.weiterUm - jetzt > 60 * MINUTE ? `, ${gegenText(n.weiterUm, jetzt)}` : '';
   // Worauf der Ofen eines anderen Kochens warten lässt, ist nur geschätzt: Uhrzeit statt Countdown.
   const heizen = heizPause(k, n);
+  const still = ohneUhr(k, n);
   const geschaetzt = !n.schritt && !heizen && !laufende(teile, jetzt).some((w) => w.ende === n.weiterUm);
   const weiterText = geschaetzt ? gegenText(n.weiterUm, jetzt).replace(/\d+:\d\d/, '**$&**') : `in **${uhrText(Math.ceil((n.weiterUm - jetzt) / 1000))}**${wann}`;
   // „Gerade ist nichts zu tun" stimmt nur, wenn man auch nichts nebenbei tut; mehr als das Erste steht in den Blöcken.
   const nebenbei = wartezeiten.find((x) => x.dabei);
   const tuNebenbei = nebenbei && `Nebenbei: ${nebenbei.dabei}.`;
   const nichts = tuNebenbei ?? 'Gerade ist nichts zu tun.';
-  let satz = `${amOfen.length ? ['Der Ofen ist noch belegt.', tuNebenbei].filter(Boolean).join(' ') : nichts} Weiter ${weiterText}.`;
+  let satz = `${amOfen.length ? ['Der Ofen ist noch belegt.', tuNebenbei].filter(Boolean).join(' ') : nichts}${still ? '' : ` Weiter ${weiterText}.`}`;
   const anrichten = anrichtenPause(k, n);
-  if (n.schritt) satz = anrichten ? (anrichten.selbst ? 'Jetzt anrichten.' : `Jetzt weiter mit ${dann.b.name}.`) : heizen ? 'Jetzt den Ofen vorheizen.' : 'Der Timer ist abgelaufen.';
-  else if (anrichten) satz = `${anrichten.vorbereitet && !nebenbei ? 'Alles vorbereitet.' : nichts} ${anrichten.selbst ? 'Anrichten' : 'Weiter'} ab **${uhrzeit(anrichten.ab)}**.`;
+  if (n.schritt) satz = anrichten ? (anrichten.selbst ? 'Jetzt anrichten.' : `Jetzt weiter mit ${dann.b.name}.`) : heizen ? 'Jetzt den Ofen vorheizen.' : istStill(k, dran) ? `Die Wartezeit dürfte um sein. Jetzt weiter mit ${dann.b.name}.` : 'Der Timer ist abgelaufen.';
+  else if (anrichten && !still) satz = `${anrichten.vorbereitet && !nebenbei ? 'Alles vorbereitet.' : nichts} ${anrichten.selbst ? 'Anrichten' : 'Weiter'} ab **${uhrzeit(anrichten.ab)}**.`;
+  else if (nurNochWarten && !wartezeiten.some((x) => !x.ohne)) satz = nichts;
   else if (nurNochWarten) satz = [tuNebenbei, wartezeiten.length > 1 ? 'Jetzt laufen nur noch Wartezeiten.' : nurNoch(wartezeiten[0])].filter(Boolean).join(' ');
-  const imSatz = !n.schritt && !anrichten && !nurNochWarten && !geschaetzt && !heizen && wartezeiten.length === 1;
+  const imSatz = !still && !n.schritt && !anrichten && !nurNochWarten && !geschaetzt && !heizen && wartezeiten.length === 1;
   const laeuft = timerListe().filter((t) => gehoertZu(t, k.id) && !abgelaufen(t, jetzt)).sort((a, b) => a.ende - b.ende);
   const lang = laeuft.find(istLangerTimer);
   const laeutet = laeuft.find((t) => istPausenTimer(t) && !istLangerTimer(t));
   return {
     offenLassen: laeuft.some((t) => !istLangerTimer(t)), wecker: lang ? { ende: lang.ende } : null, laeutetUm: laeutet ? uhrzeit(laeutet.ende) : null,
-    wechsel: ruecknahmeBlock(k), bereit: !!n.schritt, weiterUm: n.weiterUm, uhrBis: n.schritt || geschaetzt ? null : n.weiterUm,
-    b: dann?.b ?? wartezeiten[0]?.b ?? schritt.b, gericht: r.gerichte && dann ? kurz(gerichtVon(r, dann.b)) : null, nurNochWarten, satz, laeuft: wartezeiten.map((x) => ({ ...x, mitZeit: !imSatz })), anrichten, dann, ofen: n.schritt ? null : ofenGrund(amOfen, jetzt),
+    wechsel: ruecknahmeBlock(k), bereit: !!n.schritt, weiterUm: n.weiterUm, uhrBis: n.schritt || geschaetzt || still ? null : n.weiterUm,
+    b: dann?.b ?? wartezeiten[0]?.b ?? schritt.b, gericht: r.gerichte && dann ? kurz(gerichtVon(r, dann.b)) : null, nurNochWarten, satz, laeuft: wartezeiten.map((x) => ({ ...x, mitZeit: !imSatz && !x.ohne })),
+    // Alles Offene liegt sicher und ohne Timer, und sonst ist nichts an: Für heute darf Schluss sein.
+    aufhoeren: !n.schritt && !laeuft.length && !amOfen.length && wartezeiten.length > 0 && wartezeiten.every((x) => x.ohne && liegtSicher(x.schritt)) && !nochHeiss(teile), anrichten, dann, ofen: n.schritt ? null : ofenGrund(amOfen, jetzt),
     zurueckgestellt: n.zurueckgestellt.filter((x) => x.nach).map(({ schritt: x, nach }) => ({
       b: x.b, schritt: x, nach, text: `${x.b.name} (${timerDauer(x.timer)}, dabeibleiben) erst nach ${nach.name}.`
     }))
@@ -1383,6 +1528,19 @@ function pausenBild(k, voraus) {
 const uhrzeit = (um) => new Date(um).toLocaleTimeString('de-DE', { hour: 'numeric', minute: '2-digit' });
 /** „der 1. Gang"; gibt es nur einen, „das Essen". */
 const derGang = ({ name }) => (name ? `der ${name}` : 'das Essen');
+/** Hängt das Ende dieser Pause an einer Wartezeit ohne Timer? Dann hat sie keine Uhr und läutet nicht. */
+function ohneUhr(k, n) {
+  if (n.schritt || n.weiterUm == null) return false;
+  const [gelegt] = heizPause(k, n) ? gelegtIn(n.dann, k.teile) : [];
+  const enden = laufende(k.teile, k.jetzt).filter((w) => (gelegt ? w.key === gelegt : w.ende === n.weiterUm));
+  return enden.length > 0 && enden.every((w) => w.ohne);
+}
+/** Ging es hier nach einer Wartezeit ohne Timer weiter? Dann ist nichts „abgelaufen". */
+function istStill({ teile, jetzt }, schritt) {
+  const t = teilVon(teile, schritt);
+  const um = [...t.warten].filter(([, ende]) => ende <= jetzt);
+  return um.length > 0 && um.every(([key]) => t.ohne.has(key));
+}
 /** Die Pause wartet darauf, dass es Zeit zum Vorheizen wird: ab wann; 0, wenn sie auf etwas anderes wartet. */
 function heizPause({ teile }, n) {
   const schritt = n.schritt || n.dann;
@@ -1415,6 +1573,7 @@ function anrichtenPause({ teile, menue, jetzt }, n) {
 function weckerFuer({ s, jetzt, timer }, schritt) {
   if (!istFrei(schritt)) return null;
   const t = timer(schritt.key);
+  if (t?.ohne) return null;
   if (t) return !abgelaufen(t, jetzt) && istLangerTimer(t) ? { ende: t.ende } : null;
   return !s.fertig.includes(schritt.key) && istLangeDauer(schritt.timer) ? { minuten: schritt.timer } : null;
 }
@@ -1429,6 +1588,15 @@ function wirdGelagert({ teile, jetzt }, teil, voraus) {
   return !teile.some((t) => t.braucht.includes(teil) && beginn(t) - jetzt <= LAGER_AB);
 }
 
+/** Die Wartezeit direkt vor diesem Schritt, wenn ihr Timer weggewischt ist: Ihr Fertig-Zeichen steht dann noch einmal da, wo der Schritt selbst nichts zu sagen hat und Platz ist. */
+function weggewischt({ s, teile, timer }, schritt, nachsehen) {
+  if (s.ansicht || nachsehen || schritt.hinweis || schritt.fertig) return null;
+  const { schritte, erledigt } = teilVon(teile, schritt);
+  const davor = schritte[schritte.indexOf(schritt) - 1];
+  const passt = davor?.fertig && schritt.text.length + davor.fertig.length <= 120; // mehr passt nicht auf jede volle Karte (Maßprobe über alle Rezepte)
+  return passt && istFrei(davor) && erledigt.has(davor.key) && !timer(davor.key) && !istVorheizen(davor) ? davor : null;
+}
+
 /**
  * Alles, was man vor dem Handeln wissen muss, in fester Reihenfolge: das Fertig-Zeichen der abgelaufenen Wartezeit, die
  * Warnung, das eigene Fertig-Zeichen, am Ende des Teils die Lagerzeile. Endet er mit einer Wartezeit, kommt sie beim Nachsehen.
@@ -1441,7 +1609,7 @@ function hinweiseVon(k, schritt, rueck, nachsehen, voraus) {
   const { b } = schritt;
   const lager = schritt.key === teilVon(k.teile, schritt).schritte.at(-1).key && (nachsehen || !istFrei(schritt)) && wirdGelagert(k, schritt.teil, voraus) && lagerZeile(b);
   const gilt = rueck && !k.timer(schritt.key) && !(schritt.fertig && istVorheizen(rueck.warteschritt));
-  const gewartet = gilt ? vorherZeile(r, b, rueck.warteschritt) : null;
+  const gewartet = gilt ? vorherZeile(r, b, rueck.warteschritt) : vorherZeile(r, b, weggewischt(k, schritt, nachsehen));
   const eigene = nachsehen ? nachsehZeilen(r, b, schritt, false)
     : [gewartet, hinweisZeile(r, b, schritt), topfZeile(gerichtVon(r, b), b, schritt), schritt.lage, !gewartet && fertigZeile(r, b, schritt)];
   return [...eigene, lager].filter(Boolean);
@@ -1471,15 +1639,18 @@ function gangName({ gerichte }) {
  * Menü: die Karte zwischen zwei Gängen, gebaut wie die eines Schritts. `danach` nennt die Gerichte des nächsten Gangs, wann er laut
  * Vorausberechnung fertig ist und wann er serviert wird: { gerichte, um, text }, „2. Gang um 19:30", kommt er später, „2. Gang gegen 19:45".
  */
-function gangBild({ s, menue, jetzt }, schritt, voraus) {
+function gangBild(k, schritt, voraus) {
+  const { s, menue, jetzt } = k;
   const gang = naechsterGang(menue, schritt.teil);
   const teile = gang.anrichten.map((t) => t.id);
   const ende = Math.max(...voraus.eintraege.filter((e) => teile.includes(e.schritt.teil)).flatMap((e) => [e.bis ?? 0, e.wartetBis ?? 0]), jetzt);
   const wann = gang.um == null ? `fertig ${gegenText(ende, jetzt)}` : `${gang.name} ${ende > gang.um + 10 * MINUTE ? gegenText(ende, jetzt) : `um ${uhrzeit(gang.um)}`}`;
   const danach = { gerichte: gang.gerichte, um: ende, text: wann };
+  const wechsel = { art: 'gang', b: gang.anrichten[0].b, titel: `Danach ${gangName(gang)}`, grund: danach.text };
+  const zurueck = s.ansicht ? null : ruecknahmeBlock(k, wechsel);
   return {
     schritt, b: schritt.b, key: schritt.key, nachsehen: false, satz: schritt.text, warnung: null, hinweise: [], zutaten: [], danach,
-    wechsel: s.ansicht ? null : { art: 'gang', b: gang.anrichten[0].b, titel: `Danach ${gangName(gang)}`, grund: danach.text }, timer: null, wecker: null
+    wechsel: s.ansicht ? null : zurueck ? { ...zurueck, grund: `${danach.text}. ${zurueck.grund}` } : wechsel, timer: null, wecker: null
   };
 }
 
@@ -1539,9 +1710,11 @@ function ofenZeile({ teile, jetzt, ofen }, voraus) {
   return {
     titel: passen ? `Ofen: ${ofenEinstellung(erste)}` : 'Ofen: doppelt belegt',
     zeilen: belegt.map((x) => {
-      const laeuft = x.ende > jetzt ? findeTimer(x.key) : null;
-      const frueh = !laeuft && !!findeTimer(x.key)?.frueh;
-      const was = [!passen && ofenEinstellung(x), x.heizt && (frueh ? 'heiß' : 'heizt vor'), !laeuft && !frueh && x.key && 'abgelaufen'].filter(Boolean).join(' · ');
+      const t = x.key && findeTimer(x.key);
+      const ohne = !!t?.ohne;
+      const laeuft = x.ende > jetzt && !ohne ? t : null;
+      const frueh = !laeuft && (!!t?.frueh || (ohne && x.ende <= jetzt));
+      const was = [!passen && ofenEinstellung(x), x.heizt && (frueh ? 'heiß' : 'heizt vor'), ohne && x.ende > jetzt ? 'ohne Timer' : !laeuft && !frueh && x.key && 'abgelaufen'].filter(Boolean).join(' · ');
       return { name: x.gericht ? `${x.gericht}: ${x.b.name}` : x.b.name, was, timer: laeuft && { id: laeuft.id, zeit: ablageZeit(laeuft, jetzt) } };
     }),
     geteilt: passen && belegt.length > 1 ? `${belegt.length === 2 ? 'Zwei' : belegt.length} Teile teilen sich den Ofen.` : null,
@@ -1618,10 +1791,10 @@ export function kochBild(r, bausteine, jetzt = Date.now()) {
     haupt, neben, zurueck: zurPause(k) || letzteStelle(s) >= 0, leisten, kapseln, timerZeile: timerZeile(leisten, kapseln),
     rest: restVon(voraus, jetzt), danach: danachBild(k, voraus), folge, ablauf: ablaufBlatt(k, folge, voraus),
     von: s.von ?? null, merke: vorgang(s.merke) ? s.merke : null,
-    // Ändert sich dieser Text, ohne dass etwas geschah, ist eine Frist am Ofen verstrichen.
-    ofenlage: [karte?.warnung, karte?.schritt.ofen, pause?.bereit].join('|'),
+    // Ändert sich dieser Text, ohne dass etwas geschah, ist eine Frist am Ofen oder eine Wartezeit ohne Timer verstrichen.
+    ofenlage: [karte?.warnung, karte?.schritt.ofen, karte?.timer?.zustand === 'vorbei', karte?.wechsel?.grund, pause?.bereit, pause?.laeuft.map((x) => x.key)].join('|'),
     // Ändert sich dieser Text, nehmen die Knöpfe eine Sekunde lang keinen Tipp an.
-    kennung: [gezeigt(s), karte?.timer?.zustand, haupt.art, neben.map((x) => x.art), leisten.map((t) => t.id + t.tonAus), kapseln.map((t) => t.id)].join('|')
+    kennung: [gezeigt(s), karte?.timer?.zustand, haupt.art, neben.map((x) => x.art), pause?.laeuft.map((x) => x.key), leisten.map((t) => t.id + t.tonAus), kapseln.map((t) => t.id)].join('|')
   };
 }
 

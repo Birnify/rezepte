@@ -3,14 +3,15 @@ import { esc, tagDatum } from '../../helfer.js';
 import { adresse } from '../../adressen.js';
 import { punkt, hakenKnopf } from '../../ui/bausteine.js';
 import { uhr } from '../../ui/icons.js';
-import { wartetUnter } from './teilstand.js';
+import { wartetUnter, ohneTimer } from './teilstand.js';
 import { teilArbeit } from './zeitangabe.js';
 
 /**
- * Rechts der Haken; ein wartender Teil hat dort die Uhr: Sie führt zum Nachsehen beim Bereitstellen, wo „Erledigt" steht.
+ * Rechts der Haken; ein wartender Teil hat dort die Uhr: Sie führt zum Nachsehen beim Bereitstellen, wo „Erledigt" steht. Läuft er ohne
+ * Timer, gibt es keine Uhr, und er lässt sich gleich hier abhaken.
  * `aktion`, `key`: siehe `hakenKnopf`.
  */
-export const teilHaken = (r, b, { fertig, wartet, aktion, key }) => (wartet
+export const teilHaken = (r, b, { fertig, wartet, aktion, key }) => (wartet && !ohneTimer(r, b)
   ? `<a class="haken-knopf" href="${esc(adresse.bereit(r.id))}" aria-label="${esc(b.name)}: nachsehen">${uhr}</a>`
   : hakenKnopf({ aktion, key, an: fertig, label: `${b.name} erledigt` }));
 

@@ -3,6 +3,7 @@ import { isoTag, tagKurz } from '../helfer.js';
 import { erledigt } from './rezepte.js';
 import { vorgang } from './vorgang.js';
 import { aktiverVorgang, hatBegonnen, liegtGeblieben, timerVon, zuletzt } from './lebenslauf.js';
+import { zaehleTimer } from './timer.js';
 import { kochBild, wartetAlles } from './kochfolge.js';
 
 /**
@@ -27,7 +28,7 @@ export function laufAngabe(r, jetzt = Date.now()) {
   const { id } = aktiv;
   const liegt = vorgangsZustand(id, jetzt) === 'liegt';
   const teil = (bild.karte ?? bild.pause).b;
-  const n = timerVon(id).length;
+  const n = zaehleTimer(timerVon(id));
   return {
     id, bausteine: aktiv.bausteine,
     titel: `${liegt ? 'Liegen geblieben' : 'Läuft'}: ${teil.name}`,
