@@ -53,7 +53,7 @@ const hinweisBlock = (hinweise, wecker, warnung) => (hinweise.length || wecker |
 const LESEZEILE = `<span class="erst-lesen">${aktionsSymbol('runter', true)}erst Rest lesen</span>`;
 
 /**
- * Eine Kartenaktion („Noch nicht fertig · 5 Min. länger", „Timer beenden …", „Timer 8 Min."): im Fuß über Zurück und Weiter,
+ * Eine Kartenaktion („Noch nicht fertig · 5 Min. länger", „Timer beenden …", „Timer 8 Min. starten"): im Fuß über Zurück und Weiter,
  * `inKarte` unter den Mengen, wenn dort schon eine wichtigere steht.
  */
 function aktionsKnopf({ art, text, bis }, inKarte) {

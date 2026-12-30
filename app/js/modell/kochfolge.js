@@ -796,8 +796,13 @@ export const weiter = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine,
   const schritt = mitKey(k.schritte, s.jetzt);
   if (schritt) {
     if (istLetzte(teile, schritt)) return false; // dafür gibt es `fertigGekocht`
+    const stand = abschrift(s);
+    const liefen = z.timer.filter((t) => t.vorgang === k.id && t.ende - jetzt >= MINUTE).map((t) => ({ ...t }));
     schliesseAb(k, schritt);
     geheWeiter(k);
+    // Wer weitergeht, beendet frühere Timer dieses Teils. Lief einer noch, sagt es die nächste Karte: Kein laufender Timer verschwindet stumm.
+    const [weg] = liefen.filter((t) => !findeTimer(t.id)).sort((a, b) => b.ende - a.ende);
+    if (weg) s.ruecknahme = { key: weg.id, stand, timer: weg };
   } else {
     const { schritt: dran } = naechsterSchritt(teile, merkVon(s, ofen), jetzt);
     if (!dran) return false;
@@ -1012,6 +1017,11 @@ export const zuruecknehmen = (r, bausteine, jetzt = Date.now()) => handle(r, bau
   if (['laenger', 'frueh'].includes(ruecknahme.art)) stelleTimerHer(ruecknahme.timer);
   else if (ruecknahme.art !== 'sprung') setzeTimerZurueck(ruecknahme.timer); // ein Sprung hat keinen Timer angefasst
   k.s = ruecknahme.stand;
+  // Eine Wartezeit, die das Zurückgenommene erst gestartet hat, läuft nicht weiter.
+  for (const t of z.timer.filter((x) => x.vorgang === k.id)) {
+    const schritt = mitKey(k.schritte, t.id);
+    if (schritt && istFrei(schritt) && !k.s.fertig.includes(t.id)) beendeTimer(t.id);
+  }
   return true;
 });
 
@@ -1231,16 +1241,15 @@ function timerAngabe(t, { id, r }, jetzt) {
 }
 
 /** Der Timer auf der Karte seines Schritts; null ohne Timer. */
-function schrittTimer({ schritte, s, jetzt, timer }, schritt) {
+function schrittTimer({ s, jetzt, timer }, schritt) {
   if (!schritt.timer) return null;
   const t = timer(schritt.key);
-  const zuletzt = s.fertig.findLast((key) => mitKey(schritte, key).teil === schritt.teil);
   return {
     id: schritt.key, frei: istFrei(schritt), minuten: schritt.timer, dauer: timerDauer(schritt.timer),
     zustand: t ? (abgelaufen(t, jetzt) ? 'abgelaufen' : 'laeuft') : s.fertig.includes(schritt.key) ? 'vorbei' : 'offen',
     ende: t?.ende ?? null, zeit: t ? ablageZeit(t, jetzt) : null,
-    // Bei Dabeibleib-Timern der Knopf auf der Karte, auch noch, wenn man eben erst weitergeblättert hat.
-    startbar: !t && istGebunden(schritt) && (schritt.key === s.jetzt || schritt.key === zuletzt)
+    // Bei Dabeibleib-Timern der Knopf auf der Karte, auch beim Zurückblättern zu jedem getanen Schritt: Der Topf steht vielleicht noch auf dem Herd.
+    startbar: !t && istGebunden(schritt) && (schritt.key === s.jetzt || s.fertig.includes(schritt.key))
   };
 }
 
@@ -1260,7 +1269,7 @@ function nebenAktionen({ s, jetzt }, schritt, timer, rueck, pause) {
     timer?.zustand === 'laeuft' && timer.frei && s.fertig.includes(schritt.key) && frueher(schritt),
     timer?.zustand === 'laeuft'
       && { art: 'timerBeenden', text: `Timer ${timer.frei ? 'abbrechen · noch' : 'beenden · läuft noch'} ${uhrText(restSekunden(timer, jetzt))}`, bis: timer.ende, amSchritt },
-    timer?.startbar && { art: 'timerStarten', text: `Timer ${timer.dauer}`, amSchritt }
+    timer?.startbar && { art: 'timerStarten', text: `Timer ${timer.dauer} starten`, amSchritt }
   ].filter(Boolean));
 }
 

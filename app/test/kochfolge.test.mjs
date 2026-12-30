@@ -585,7 +585,7 @@ test('Zwei Kartenaktionen: „5 Min. länger" geht dem Timer des Schritts vor', 
   k.weiter(0);
   k.weiter(10);
   assert.equal(arten(k.bild(10)), 'laenger,timerStarten');
-  assert.equal(k.bild(10).neben[1].text, 'Timer 3 Min.');
+  assert.equal(k.bild(10).neben[1].text, 'Timer 3 Min. starten');
   k.tu('starteSchrittTimer', 10, k.key('a2'));
   assert.equal(arten(k.bild(11)), 'laenger,timerBeenden');
   assert.equal(k.bild(11).neben[1].text, 'Timer beenden · läuft noch 2:00');
