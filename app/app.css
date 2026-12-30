@@ -1292,6 +1292,11 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
 
 /* Teilen: über dem Rezeptfoto rechts, auf der Seite eines Teils rechts in der Kopfzeile */
 .schwebt.rechts { left: auto; right: 16px; }
+/* Zurück wandert beim Rollen mit. Ohne `left` steht es waagerecht dort, wo es im Dokument stünde, auch in der zentrierten Tabletseite.
+   Nicht auf „Ganzes Rezept": Dort haften oben die Teilköpfe. */
+.schwebt:not(.rechts) { position: fixed; z-index: 2; left: auto; margin-left: 16px; }
+.kopfzeile:not(:has(+ .ganzseite)) { min-height: calc(60px + var(--oben)); }
+.kopfzeile:not(:has(+ .ganzseite)) > .zurueck { position: fixed; z-index: 2; top: calc(16px + var(--oben)); max-width: min(100vw - 92px, 388px); background: #ECECE9; box-shadow: 0 2px 12px rgba(17,17,17,.12); }
 .kopfzeile .teilenknopf { margin-left: auto; }
 
 /* Sichern und übertragen (Maße aus entwurf-vorschau/V-B21, B22, B24, B36, B45) */
@@ -1453,6 +1458,9 @@ body:has(.bereitseite) .aktion.haupt { height: 64px; border-radius: 32px; }
   .zweispalter:is(.rezeptseite, .gerichtseite) { grid-template-rows: auto 1fr; row-gap: 12px; padding: calc(32px + var(--oben)) 32px 0; }
   .spaltenteil .kopf { height: 300px; border-radius: var(--radius); }
   .spaltenteil .schwebt { top: 16px; }
+  .spaltenteil .schwebt:not(.rechts) { top: calc(48px + var(--oben)); }
+  .kopfzeile:has(+ :is(.teilseite, .einkaufseite)) > .zurueck { top: calc(32px + var(--oben)); }
+  .kopfzeile:has(+ :is(.teilseite, .einkaufseite)) { min-height: calc(76px + var(--oben)); }
   .spaltenteil .zeiten { gap: 8px 24px; }
   .spaltenteil .zeiten > div:not(.markenzeile) { flex: none; }
   .ganzseite .teilkopf { margin: 0; padding: 8px 4px; }
