@@ -17,9 +17,7 @@
   "notizen": [
     "Milde, cremige Sauce, in der die Rote Bete kaum herauszuschmecken ist.",
     "Die Sauce färbt stark: Kleidung schützen, Flecken gleich auswaschen.",
-    "Glutenfrei wird es mit glutenfreien Nudeln und Tamari; Dinkel enthält Gluten.",
-    "Ersatz: anderer Pflanzendrink, Sonnenblumenkernmus statt Mandelmus, Honig statt Ahornsirup (dann nicht vegan).",
-    "Wer es frischer mag, gibt am Ende etwas Zitronensaft an die Sauce."
+    "Ersatz: anderer Pflanzendrink, Sonnenblumenkernmus statt Mandelmus, Honig statt Ahornsirup (dann nicht vegan)."
   ],
   "geraete": [
     "Küchenreibe",
@@ -92,8 +90,7 @@
         {
           "menge": 1,
           "einheit": "EL",
-          "name": "Sojasauce, japanisch",
-          "vorbereitung": "oder Tamari"
+          "name": "Sojasauce, japanisch"
         },
         {
           "menge": 0.5,
@@ -141,6 +138,11 @@
           "einheit": null,
           "name": "Pfeffer",
           "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zitronensaft"
         }
       ],
       "schritte": [
@@ -234,7 +236,7 @@
         },
         {
           "id": "s12",
-          "text": "Mit Salz und Pfeffer abschmecken, auf Tellern anrichten und mit den Sonnenblumenkernen bestreuen.",
+          "text": "Mit **1 TL** Zitronensaft, Salz und Pfeffer abschmecken, auf Tellern anrichten und mit den Sonnenblumenkernen bestreuen.",
           "timer": null,
           "waehrend": null,
           "direkt": true,
