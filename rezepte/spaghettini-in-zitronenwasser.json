@@ -16,8 +16,8 @@
   "quelle": "Peppe Guida, Nonna Rosa / Villa Rosa, Vico Equense",
   "notizen": [
     "Die Nudeln garen im Zitronenwasser wie ein Risotto. Ihre Stärke bindet Käse und Öl, ganz ohne Butter und Sahne.",
-    "Provolone del Monaco gibt es im italienischen Feinkosthandel oder online. Ersatz: milder Provolone oder Caciocavallo, kein piccante.",
-    "Weichen Ersatzkäse vor dem Reiben 15 Minuten anfrieren.",
+    "Alternative zum Provolone del Monaco: 65 g milder Provolone (dolce) oder Caciocavallo, kein piccante.",
+    "Mehr Würze mit Käse aus dem Supermarkt: 50 g milder Provolone und 15 g Parmigiano Reggiano, beides fein gerieben.",
     "Keine Zitronenblätter? Das Pulver weglassen, eine Bio-Zitrone mehr kaufen und am Ende etwas Schale fein darüberreiben.",
     "Ab 4 Portionen in zwei Pfannen garen."
   ],
@@ -59,14 +59,7 @@
           "menge": 20,
           "einheit": "g",
           "name": "Zitronenblätter, unbehandelt",
-          "vorbereitung": "frisch, zum Verzehr geeignet, nicht vom Zierbäumchen"
-        },
-        {
-          "menge": 1,
-          "einheit": null,
-          "name": "Bio-Zitrone",
-          "vorbereitung": "nur etwas Schale, erst beim Anrichten frisch gerieben",
-          "statt": "Zitronenblätter, unbehandelt"
+          "vorbereitung": "essbar, nicht vom Zierbäumchen; ersatzweise frische Bio-Zitronenschale"
         }
       ],
       "schritte": [
@@ -204,7 +197,7 @@
           "menge": 65,
           "einheit": "g",
           "name": "Provolone del Monaco",
-          "vorbereitung": "möglichst jung (ca. 6 Monate gereift), ohne Rinde"
+          "vorbereitung": "möglichst jung, ohne Rinde; ersatzweise milder Provolone (dolce)"
         },
         {
           "menge": 2.5,
@@ -251,7 +244,7 @@
           "menge": 65,
           "einheit": "g",
           "name": "Provolone",
-          "vorbereitung": "mild, nicht piccante",
+          "vorbereitung": "nur statt Provolone del Monaco: mild (dolce), nicht piccante",
           "statt": "Provolone del Monaco"
         }
       ],
@@ -261,7 +254,7 @@
           "text": "**65 g** Provolone del Monaco kalt fein reiben und locker ausgebreitet Zimmertemperatur annehmen lassen.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Nicht zusammendrücken. Kalt schmilzt er später ungleich."
+          "hinweis": "Ersatz: milder Provolone, vorher 15 Minuten anfrieren. Geriebenes nicht zusammendrücken."
         },
         {
           "id": "s02",
