@@ -14,6 +14,7 @@ import { zeitenReihe } from './teile/zeitangabe.js';
 import { portionenRegler } from './teile/portionswahl.js';
 import { vonMirAbschnitt, vonMirAktionen, vonMirEingaben, vonMirWahlen, vonMirFokus, sichereEntwurf } from './teile/vonmir.js';
 import { terminBlatt, blattEingaben } from './teile/terminblatt.js';
+import { fotoKnopf, fotoBlatt, fotoAktionen, mitteFoto } from './teile/fotoblatt.js';
 
 let zutatenOffen = false;
 let offenFuer = null;
@@ -86,7 +87,7 @@ function kopf(r) {
   return `<div class="kopftext"><h1>${esc(kurz(r))}</h1><p class="neben">${esc(r.untertitel)}</p>${merkmale}</div>`;
 }
 
-const titelbild = (r) => `<div class="kopfbild">${titelfoto(r, 'kopf')}${zurueckKnopf(adresse.rezepte(), 'glas schwebt')}${teilenKnopf('Rezept', 'glas schwebt rechts')}</div>`;
+const titelbild = (r) => `<div class="kopfbild">${fotoKnopf(r, titelfoto(r, 'kopf'))}${zurueckKnopf(adresse.rezepte(), 'glas schwebt')}${teilenKnopf('Rezept', 'glas schwebt rechts')}</div>`;
 
 const teile = (r) => `${vorabGruppen(r)}
         <div class="karte">${r.bausteine.map((b) => bausteinZeile(r, b)).join('')}</div>
@@ -124,16 +125,17 @@ export const rezeptSeite = {
     return {
       html: breit() ? zweiSpalten(r) : eineSpalte(r),
       leiste: { reiter: true, aktionen: rezeptAktionsreihe(r) },
-      blatt: terminBlatt(),
+      blatt: fotoBlatt(r) || terminBlatt(),
       aktionen: {
         ...rezeptAktionen(r),
         ...vonMirAktionen(r),
+        ...fotoAktionen,
         portion: (el) => { stellePortionen(r, Number(el.dataset.key)); return true; },
         alleZutaten: () => { zutatenOffen = !zutatenOffen; return true; }
       },
       wahlen: vonMirWahlen(r),
       fokus: vonMirFokus,
-      danach: stelleRollstandHer
+      danach: () => { stelleRollstandHer(); mitteFoto(); }
     };
   },
   eingaben: { ...blattEingaben, ...vonMirEingaben }
