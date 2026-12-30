@@ -14,7 +14,7 @@ import { zeitenReihe } from './teile/zeitangabe.js';
 import { portionenRegler } from './teile/portionswahl.js';
 import { vonMirAbschnitt, vonMirAktionen, vonMirEingaben, vonMirWahlen, vonMirFokus, sichereEntwurf } from './teile/vonmir.js';
 import { terminBlatt, blattEingaben } from './teile/terminblatt.js';
-import { fotoKnopf, fotoBlatt, fotoAktionen, mitteFoto } from './teile/fotoblatt.js';
+import { fotoKnopf, fotoBlatt, fotoAktionen, richteFoto } from './teile/fotoblatt.js';
 
 let zutatenOffen = false;
 let offenFuer = null;
@@ -135,7 +135,7 @@ export const rezeptSeite = {
       },
       wahlen: vonMirWahlen(r),
       fokus: vonMirFokus,
-      danach: () => { stelleRollstandHer(); mitteFoto(); }
+      danach: () => { stelleRollstandHer(); richteFoto(); }
     };
   },
   eingaben: { ...blattEingaben, ...vonMirEingaben }
