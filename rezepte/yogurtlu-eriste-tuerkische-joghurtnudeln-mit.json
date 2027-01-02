@@ -12,10 +12,12 @@
   "bild": "bilder/yogurtlu-eriste-tuerkische-joghurtnudeln-mit.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/279982666451/Yogurtlu-Eriste-Turkish-Pasta.html",
   "notizen": [
+    "Tomaten: Romatomaten (Flaschentomaten) haben festes Fleisch und wenig Kerne. Im Winter schmecken kleine Datteltomaten am besten, die brauchen kein Häuten.",
+    "Tomaten nicht im Kühlschrank lagern, Kälte macht sie mehlig. Weiche oder leichte nicht kaufen.",
     "Erişte sind kurze türkische Eiernudeln (türkischer Laden). Ersatz: Eliche, Fusilli oder kurze Bandnudeln.",
     "Statt Rinderhack geht Lammhack, gleiche Menge.",
     "Typisch in der Butter: 0,5 TL Pul Biber und 1 TL getrocknete Minze, vom Herd genommen einrühren.",
-    "Obenauf passen Sumak und gehackte Walnüsse. Im Winter statt Fleischtomaten Rispentomaten nehmen."
+    "Obenauf passen Sumak und gehackte Walnüsse."
   ],
   "geraete": [
     "großer Topf",
@@ -56,12 +58,14 @@
           "menge": null,
           "einheit": null,
           "name": "Salz",
-          "vorrat": true
+          "vorrat": true,
+          "vorbereitung": "zum Würzen"
         },
         {
-          "menge": 2,
+          "menge": 4,
           "einheit": null,
-          "name": "Fleischtomaten"
+          "name": "Romatomaten",
+          "vorbereitung": "reif und fest, ca. 400 g"
         },
         {
           "menge": 0.5,
@@ -114,49 +118,80 @@
           "menge": 4,
           "einheit": "Zweige",
           "name": "Petersilie, glatt"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true,
+          "vorbereitung": "für das Nudelwasser"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Datteltomaten",
+          "vorbereitung": "nur statt Romatomaten, von Oktober bis Mai die bessere Wahl",
+          "statt": "Romatomaten"
         }
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "Einen großen Topf Wasser mit Salz auf **Stufe 9** aufkochen, den Joghurt aus dem Kühlschrank nehmen.",
-          "timer": 10,
+          "id": "s15",
+          "text": "**{=1} l** Wasser im Wasserkocher aufkochen.",
+          "timer": 4,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Kocht es zu früh: Stufe 3. Kalter Joghurt würde die Nudeln später abkühlen.",
-          "fertig": "das Wasser sprudelnd kocht"
-        },
-        {
-          "id": "s02",
-          "text": "Die Fleischtomaten überbrühen, enthäuten, entkernen und würfeln.",
-          "timer": null,
-          "waehrend": "eriste/s01",
-          "hinweis": "Wasser im Wasserkocher kochen. Haut kreuzweise einritzen, überbrühen, abschrecken."
-        },
-        {
-          "id": "s14",
-          "text": "Zwiebel fein würfeln, **2 Zehen** Knoblauch pressen, Petersilie hacken.",
-          "timer": null,
-          "waehrend": "eriste/s01"
+          "hinweis": "Zum Überbrühen der Tomaten. Bei Datteltomaten nicht nötig, dann gleich weiter.",
+          "fertig": "das Wasser kocht"
         },
         {
           "id": "s08",
-          "text": "**250 g** Joghurt mit dem Knoblauch und etwas Salz glatt rühren.",
+          "text": "**2 Zehen** Knoblauch pressen und mit **250 g** Joghurt und etwas Salz glatt rühren.",
           "timer": null,
-          "waehrend": "eriste/s01"
+          "waehrend": "eriste/s15",
+          "hinweis": "Zugedeckt stehen lassen: Der Knoblauch zieht durch, der Joghurt ist später nicht so kalt."
+        },
+        {
+          "id": "s14",
+          "text": "Zwiebel fein würfeln.",
+          "timer": null,
+          "waehrend": "eriste/s15"
+        },
+        {
+          "id": "s16",
+          "text": "Einen großen Topf mit **{2,5} l** Wasser und **25 g** Salz füllen, Deckel auflegen. Noch nicht einschalten.",
+          "timer": null,
+          "waehrend": "eriste/s15",
+          "hinweis": "Er kommt erst auf die Platte, wenn das Hackfleisch gebraten ist."
+        },
+        {
+          "id": "s02",
+          "text": "Die Romatomaten mit dem kochenden Wasser überbrühen, enthäuten, entkernen und würfeln.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Kreuzweise einritzen, 30 Sekunden überbrühen, abschrecken. Datteltomaten nur vierteln."
         },
         {
           "id": "s05",
           "text": "**1 EL** Öl in der Pfanne auf **Stufe 7** erhitzen, **250 g** Rinderhackfleisch mit der Zwiebel **7 Minuten** braten.",
           "timer": 7,
           "frei": false,
-          "waehrend": "eriste/s01",
+          "waehrend": null,
           "hinweis": "Erst 3 Minuten liegen lassen, dann krümelig braten.",
           "fertig": "das Hackfleisch gebräunt und nirgends mehr rosa ist"
         },
         {
+          "id": "s01",
+          "text": "Den Topf mit dem Salzwasser zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Mit Boost geht es schneller. Die Pfanne bleibt an, gleich kommen die Tomaten dazu.",
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
           "id": "s06",
-          "text": "Auf **Stufe 5** schalten, die Hälfte der Fleischtomaten zugeben und **4 Minuten** mitbraten.",
+          "text": "Die Pfanne auf **Stufe 5** schalten, die Hälfte der Romatomaten zugeben und **4 Minuten** mitbraten.",
           "timer": 4,
           "frei": false,
           "waehrend": "eriste/s01",
@@ -176,8 +211,14 @@
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Anfangs umrühren. Vor dem Abgießen eine Tasse Nudelwasser abnehmen.",
+          "hinweis": "Deckel ab, Stufe 6. Anfangs umrühren. Vor dem Abgießen eine Tasse Nudelwasser abnehmen.",
           "fertig": "die Nudeln al dente sind"
+        },
+        {
+          "id": "s17",
+          "text": "Petersilie hacken.",
+          "timer": null,
+          "waehrend": "eriste/s03"
         },
         {
           "id": "s11",
@@ -207,11 +248,12 @@
           "text": "Die Paprikabutter über die Nudeln gießen.",
           "timer": null,
           "waehrend": null,
-          "direkt": true
+          "direkt": true,
+          "hinweis": "Ist sie abgekühlt, vorher kurz auf Stufe 3 erwärmen."
         },
         {
           "id": "s13",
-          "text": "Mit den restlichen Fleischtomaten und Petersilie bestreuen.",
+          "text": "Mit den restlichen Romatomaten und Petersilie bestreuen.",
           "timer": null,
           "waehrend": null,
           "direkt": true
