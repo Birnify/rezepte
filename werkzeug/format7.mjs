@@ -44,6 +44,7 @@ export const REGELN = {
   kuerzel: 'Teil ohne Foto hat ein eigenes Kürzel aus zwei Zeichen',
   farbkontrast: 'Teilfarbe 3:1 zu Karte und Seitengrund, Schrift darauf 4,5:1',
   zeiten: '„zeiten" und „arbeit" passen zu den Teilen und ihren Schritten',
+  'wasser-timer': 'der Timer zum Aufkochen passt zur Wassermenge (Warnung); ohne Menge ein Hinweis (wasser.mjs)',
   einheiten: 'gleicher Zutatenname, gleiche Einheit in allen Rezepten',
   umrechnung: `${UMRECHNUNG} ist richtig gebaut`,
 };

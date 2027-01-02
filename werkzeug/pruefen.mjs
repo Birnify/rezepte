@@ -13,6 +13,7 @@ import { ohneKlammern } from './klammern.mjs';
 import { setzeKuerzel, setzeFarben } from './teilangaben.mjs';
 import { pruefeMerkmale } from './merkmale.mjs';
 import { pruefeFormat7, ohneTopfgrenze, topfOhneLiter, zaehlung, zeile, istHinweis, UMRECHNUNG } from './format7.mjs';
+import { pruefeWasser } from './wasser.mjs';
 import { pruefeWaren, ABTEILUNGEN, VERSCHIEDEN, ALTE_NAMEN } from './waren.mjs';
 
 const { rezeptZeiten } = await import('../app/js/modell/tagesrechnung.js');
@@ -347,6 +348,9 @@ export function pruefeAlles(wurzel = WURZEL, nur = null) {
   // Die Waren lassen sich nur über alle Rezepte vergleichen.
   if (!nur && umrechnung) ergebnis.warnungen.push(...pruefeWaren(ergebnis.rezepte, { ...ergebnis, umrechnung }));
   meldungen.push(...ergebnis.rezepte.flatMap(zeitHinweise));
+  const wasser = pruefeWasser(ergebnis.rezepte);
+  ergebnis.warnungen.push(...wasser.warnungen.map(zeile));
+  meldungen.push(...wasser.hinweise);
   return {
     ...ergebnis, umrechnung, meldungen, fehler: meldungen.filter((m) => !istHinweis(m)).map(zeile), hinweise: meldungen.filter(istHinweis).map(zeile)
   };
