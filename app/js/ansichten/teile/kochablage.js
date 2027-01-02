@@ -5,7 +5,7 @@ import { faktor } from '../../modell/rezepte.js';
 import { zutatAngabe } from '../../modell/beugung.js';
 import { punkt, zutatZeile, pfeil } from '../../ui/bausteine.js';
 import { kreuz, uhr } from '../../ui/icons.js';
-import { zeit, ofenFlaeche, schrittTitel, pausenDann } from './kochteile.js';
+import { zeit, ofenFlaeche, schrittTitel, pausenDann, sachPunkt, zweckText } from './kochteile.js';
 import { tonzeile } from './fusstimer.js';
 import { wegwischbar } from './timerwisch.js';
 import { erstLesen } from '../../modell/gesehen.js';
@@ -66,7 +66,7 @@ function timerBlock(bild) {
   return teile && `<div class="timerblock">${teile}</div>`;
 }
 
-const zutatenZeilen = (zutaten) => zutaten.map((x) => `<div class="schrittzutat">${x.text ? `<b>${esc(x.text)}</b>` : ''}<span lang="de">${esc(x.name)}</span></div>`).join('');
+const zutatenZeilen = (zutaten) => zutaten.map((x) => `<div class="schrittzutat">${x.text ? `<b>${esc(x.text)}</b>` : ''}<span lang="de">${esc(x.name)}${zweckText(x)}</span></div>`).join('');
 
 function schrittBlock(r, { b, zutaten }) {
   const n = b.zutaten.length;
@@ -80,7 +80,7 @@ function schrittBlock(r, { b, zutaten }) {
 
 function danachBlock(danach) {
   if (!danach) return '';
-  const wechsel = danach.wechselZu ? `<span class="danachwechsel">${punkt(danach.b, 32)}<span class="spalte"><b lang="de">${danach.gericht ? '' : 'Wechsel zu '}${esc(danach.wechselZu)}</b>${danach.gericht ? `<small lang="de">${esc(danach.gericht)}</small>` : ''}</span></span>` : '';
+  const wechsel = danach.wechselZu ? `<span class="danachwechsel">${sachPunkt(danach.sache, danach.b, 32)}<span class="spalte"><b lang="de">${danach.gericht ? '' : 'Wechsel zu '}${esc(danach.wechselZu)}</b>${danach.gericht ? `<small lang="de">${esc(danach.gericht)}</small>` : ''}</span></span>` : '';
   return `<div class="danach"><h2>Danach</h2>${wechsel}<p lang="de">${esc(danach.satz)}</p></div>`;
 }
 
@@ -91,7 +91,7 @@ const gaengeBlock = (gaenge) => (gaenge.length ? `<div class="schrittteil"><h2>G
 function pausenBlock(pause, ofen, gaenge) {
   const { anrichten, bereit, gericht } = pause;
   const dann = pausenDann(pause);
-  const spaeter = !dann && pause.dann ? danachBlock({ b: pause.dann.b, wechselZu: pause.dann.b.name, satz: pause.dann.satz.replaceAll('**', ''), gericht }) : '';
+  const spaeter = !dann && pause.dann ? danachBlock({ b: pause.dann.b, sache: pause.dann.sache, wechselZu: (pause.dann.sache ?? pause.dann.b).name, satz: pause.dann.satz.replaceAll('**', ''), gericht }) : '';
   const bereitlegen = dann?.zutaten.length
     ? `<div class="schrittteil"><h2>Dafür bereitlegen</h2><div class="schrittzutaten">${zutatenZeilen(dann.zutaten)}</div></div>` : '';
   return (anrichten && !bereit ? gaengeBlock(gaenge) : '') + bereitlegen + ofenFlaeche(ofen) + spaeter;

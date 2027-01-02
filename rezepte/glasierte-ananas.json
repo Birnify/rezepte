@@ -30,6 +30,23 @@
   "bewertung": null,
   "gekocht": [],
   "status": "aktiv",
+  "sachen": [
+    {
+      "id": "ananas",
+      "name": "Ananas",
+      "bild": "bilder/bausteine/glasierte-ananas/ananas.jpg"
+    },
+    {
+      "id": "creme",
+      "name": "Creme",
+      "bild": "bilder/bausteine/glasierte-ananas/creme.jpg"
+    },
+    {
+      "id": "blutorange",
+      "name": "Blutorange",
+      "bild": "bilder/bausteine/glasierte-ananas/blutorange.jpg"
+    }
+  ],
   "bausteine": [
     {
       "id": "creme",
@@ -351,28 +368,32 @@
       ],
       "schritte": [
         {
-          "id": "s09",
-          "text": "Ananas schälen, ohne Strunk in **{4}** gleichmäßige Riegel (ca. **2,5 cm** dick) schneiden und trocken tupfen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
           "id": "s05",
-          "text": "Creme aus dem Kühlschrank nehmen und **10 Minuten** stehen lassen.",
+          "text": "Creme und Sirup aus dem Kühlschrank nehmen, die Creme **10 Minuten** stehen lassen.",
+          "sache": "creme",
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "So lässt sie sich glatt zur Nocke formen"
+          "hinweis": "So lässt sie sich glatt zur Nocke formen."
         },
         {
           "id": "s01",
           "text": "Die Blutorange filetieren.",
+          "sache": "blutorange",
+          "timer": null,
+          "waehrend": "anrichten/s05"
+        },
+        {
+          "id": "s09",
+          "text": "Ananas schälen, ohne Strunk in **{4}** gleichmäßige Riegel (ca. **2,5 cm** dick) schneiden und trocken tupfen.",
+          "sache": "ananas",
           "timer": null,
           "waehrend": "anrichten/s05"
         },
         {
           "id": "s06",
           "text": "Ananas mit Abstand ohne Fett auf **Stufe 6** goldbraun braten, je Seite ca. **2 Minuten**, insgesamt **8 Minuten**.",
+          "sache": "ananas",
           "timer": 8,
           "frei": false,
           "waehrend": "anrichten/s05",
@@ -381,7 +402,8 @@
         },
         {
           "id": "s07",
-          "text": "Auf **Stufe 4** gehen, **15 g** Butter und den Sirup zugeben.",
+          "text": "Die Ananaspfanne auf **Stufe 4** stellen, **15 g** Butter und den Sirup zugeben.",
+          "sache": "ananas",
           "timer": null,
           "waehrend": "anrichten/s05",
           "direkt": true
@@ -389,29 +411,33 @@
         {
           "id": "s08",
           "text": "Ananas **3–4 Minuten** ständig mit dem Sirup übergießen.",
+          "sache": "ananas",
           "timer": 3,
           "frei": false,
           "waehrend": "anrichten/s05",
           "direkt": true,
-          "fertig": "sie glänzt und der Sirup leicht dickt",
-          "hinweis": "Danach den Herd ausschalten."
+          "hinweis": "Danach den Herd ausschalten.",
+          "fertig": "sie glänzt und der Sirup leicht dickt"
         },
         {
           "id": "s02",
-          "text": "Brösel links der Mitte aufstreuen und **2** Ananasriegel pro Teller leicht versetzt daranlegen.",
+          "text": "Brösel links der Mitte auf die Teller streuen und **2** Ananasriegel pro Teller leicht versetzt an die Brösel legen.",
+          "sache": "anrichten",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s03",
           "text": "Creme als Nocke auf die Brösel setzen, nicht auf die heiße Frucht.",
+          "sache": "anrichten",
           "timer": null,
           "waehrend": null,
           "direkt": true
         },
         {
           "id": "s04",
-          "text": "Filets anlegen, Sirup aus der Pfanne in Punkten aufsetzen, mit Kakaonibs und Fleur de Sel bestreuen.",
+          "text": "Blutorangenfilets anlegen, Sirup aus der Pfanne in Punkten aufsetzen, mit Kakaonibs und Fleur de Sel bestreuen.",
+          "sache": "anrichten",
           "timer": null,
           "waehrend": null,
           "direkt": true

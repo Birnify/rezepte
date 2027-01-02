@@ -34,6 +34,27 @@
   "bewertung": null,
   "gekocht": [],
   "status": "aktiv",
+  "sachen": [
+    {
+      "id": "apfel",
+      "name": "Apfel",
+      "bild": "bilder/bausteine/rote-bete-salzkruste/apfel.jpg"
+    },
+    {
+      "id": "bete",
+      "name": "Bete",
+      "bild": "bilder/bausteine/rote-bete-salzkruste/bete.jpg"
+    },
+    {
+      "id": "espuma",
+      "name": "Espuma",
+      "bild": "bilder/bausteine/rote-bete-salzkruste/espuma.jpg"
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten"
+    }
+  ],
   "bausteine": [
     {
       "id": "espuma",
@@ -499,7 +520,8 @@
         {
           "menge": 5,
           "einheit": "g",
-          "name": "Meerrettich, frisch"
+          "name": "Meerrettich, frisch",
+          "vorbereitung": "zum Anrichten"
         },
         {
           "menge": 1,
@@ -510,14 +532,24 @@
       ],
       "schritte": [
         {
+          "id": "s08",
+          "text": "Bete, Lack, eingelegte Bete, Dillöl und Dillspitzen bereitstellen. Vorbereitetes steht im Kühlschrank.",
+          "sache": "anrichten",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Der Siphon bleibt kalt, bis er geschüttelt wird."
+        },
+        {
           "id": "s02",
           "text": "Den Apfel fein würfeln.",
+          "sache": "apfel",
           "timer": null,
           "waehrend": null
         },
         {
           "id": "s01",
           "text": "Bete mit dem Lack in einer breiten Pfanne zugedeckt **6 Minuten** auf **Stufe 3** glasieren, einmal wenden.",
+          "sache": "bete",
           "timer": 6,
           "frei": false,
           "waehrend": null,
@@ -525,29 +557,33 @@
           "fertig": "die Bete lauwarm ist und glänzt"
         },
         {
+          "id": "s07",
+          "text": "Siphon aus dem Kühlschrank nehmen, kopfüber **3–5-mal** kräftig schütteln und eine Probe Espuma ins Glas spritzen.",
+          "sache": "espuma",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true
+        },
+        {
           "id": "s03",
-          "text": "Crunch als Bogen auf eine Tellerseite streuen und **4–5** Bete-Segmente pro Teller daraufsetzen.",
+          "text": "Crunch als Bogen auf eine Tellerseite streuen und **4–5** Bete-Segmente pro Teller auf den Crunch setzen.",
+          "sache": "anrichten",
           "timer": null,
           "waehrend": null,
           "direkt": true
         },
         {
           "id": "s04",
-          "text": "Eingelegte Scheiben abtropfen lassen und mit dem Apfel dazwischen verteilen.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true
-        },
-        {
-          "id": "s07",
-          "text": "Siphon kopfüber **3–5-mal** kräftig schütteln und eine Probe ins Glas spritzen.",
+          "text": "Eingelegte Betescheiben abtropfen lassen und mit dem Apfel zwischen den Bete-Segmenten verteilen.",
+          "sache": "anrichten",
           "timer": null,
           "waehrend": null,
           "direkt": true
         },
         {
           "id": "s05",
-          "text": "Espuma mit **1 cm** Abstand an die Innenseite des Bogens setzen und einige Tropfen Dillöl dazugeben.",
+          "text": "Siphon noch einmal schütteln, Espuma mit **1 cm** Abstand innen an den Crunch-Bogen setzen und einige Tropfen Dillöl dazugeben.",
+          "sache": "anrichten",
           "timer": null,
           "waehrend": null,
           "direkt": true
@@ -555,6 +591,7 @@
         {
           "id": "s06",
           "text": "Dillspitzen auflegen, **5 g** Meerrettich frisch darüberreiben und **1 Prise** Fleur de Sel auf die Bete streuen.",
+          "sache": "anrichten",
           "timer": null,
           "waehrend": null,
           "direkt": true

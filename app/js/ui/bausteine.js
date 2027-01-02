@@ -41,6 +41,7 @@ export function ersetzeFehlendesFoto(ereignis) {
   if (img.tagName !== 'IMG') return;
   fehlend.set(img.getAttribute('src'), Date.now());
   if (img.dataset.buchstabe) img.outerHTML = ersatz(img.className, img.getAttribute('style'), img.dataset.buchstabe);
+  else if (img.className === 'bandfoto') img.remove(); // der Kopf steht dann ohne Bild
   else if ('ersatz' in img.dataset) img.outerHTML = `<span class="${img.className} ohne-bild" aria-hidden="true"></span>`;
 }
 
@@ -57,6 +58,24 @@ export const foto = (r, klasse, zusatz = '') => {
 
 /** Das große Foto oben auf der Rezeptseite; es lädt vor allen anderen. */
 export const titelfoto = (r, klasse) => bildplatz(r, klasse, r.bild, 'fetchpriority="high"');
+
+/** Das große Foto hinter dem Kopf der Kochkarte, reine Zierde. Lädt es nicht, fällt es weg. `x`: { bild, bildfarbe }. */
+export const bandfoto = (x) => (x.bild && !fehlt(x.bild)
+  ? `<img class="bandfoto" style="${grundfarbe(x)}" fetchpriority="high" decoding="${geladen.has(x.bild) ? 'sync' : 'async'}" src="${esc(x.bild)}" alt="" aria-hidden="true">` : '');
+
+const vorgeladen = new Map(); // die Bilder selbst, sonst gibt der Browser sie wieder her
+/** Große Fotos laden und bereithalten, die gleich gebraucht werden. */
+export function ladeFotosVor(adressen) {
+  for (const adresse of adressen) {
+    if (vorgeladen.has(adresse) || fehlt(adresse)) continue;
+    const img = new Image();
+    img.onload = () => geladen.add(adresse);
+    img.onerror = () => vorgeladen.delete(adresse);
+    img.src = adresse;
+    vorgeladen.set(adresse, img);
+    if (vorgeladen.size > 6) vorgeladen.delete(vorgeladen.keys().next().value);
+  }
+}
 
 export const pfeil = `<span class="pfeil">${pfeilRechts}</span>`;
 

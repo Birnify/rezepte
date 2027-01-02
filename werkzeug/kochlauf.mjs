@@ -8,6 +8,7 @@ globalThis.localStorage ??= { getItem: (k) => speicher.get(k) ?? null, setItem: 
 globalThis.document ??= { addEventListener() {}, querySelector: () => null, getElementById: () => null };
 const { z } = await import('../app/js/modell/stand.js');
 const f = await import('../app/js/modell/kochfolge.js');
+const { schrittSache } = await import('../app/js/modell/sache.js');
 
 export const START = 1e12;
 export const MIN = 60000;
@@ -16,6 +17,9 @@ export const uhr = (um) => {
   const min = Math.round((um - START) / MIN);
   return `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`;
 };
+
+/** „[Jus] " vor dem Satz, wenn die Sache nicht einfach der Teil ist, sonst ''. */
+const sacheText = (r, schritt) => { const { eigen, name } = schrittSache(r, schritt.b, schritt); return eigen ? `[${name}] ` : ''; };
 
 /**
  * Einmal kochen. `tempo`: so lange brauchen Handgriffe gegenüber der Schätzung; `frueh`: Warteschritt → nach so vielen Minuten schon fertig;
@@ -77,8 +81,9 @@ export function koche(r, { tempo = 1, frueh = {}, spaet = {}, stoerung = {}, kna
     folge.push(s);
     um[s] = jetzt;
     if (bis?.every((k) => k in um)) return fertig();
-    const wartet = schritt.frei ? ` [${schritt.timer} Min., Hände frei]` : schritt.timer ? ` [${schritt.timer} Min. dabei]` : '';
-    zeilen.push(`${uhr(jetzt)}  ${s}${knapp ? '' : ` ${bild.karte.satz.replaceAll('**', '')}`}${wartet}`);
+    const name = schritt.timername ? `, Timer „${schritt.timername}"` : '';
+    const wartet = schritt.frei ? ` [${schritt.timer} Min., Hände frei${name}]` : schritt.timer ? ` [${schritt.timer} Min. dabei${name}]` : '';
+    zeilen.push(`${uhr(jetzt)}  ${s}${knapp ? '' : ` ${sacheText(r, schritt)}${bild.karte.satz.replaceAll('**', '')}`}${wartet}`);
     if (!schritt.frei) jetzt += MIN * f.schrittMinuten(schritt) * tempo;
     if (bild.haupt.art === 'fertig') return fertig();
     jetzt += (stoerung[s] ?? 0) * MIN;

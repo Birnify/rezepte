@@ -1,13 +1,12 @@
 // Der Fortschrittsbalken im Kochmodus: am Griff ziehen, um einen anderen Schritt anzusehen.
 import { sicher } from '../../kern/einstieg.js';
 import { fett } from '../../helfer.js';
-import { punkt } from '../../ui/bausteine.js';
 import { schrittAmGriff } from '../../modell/rangfolge.js';
-import { balkenAnteil } from './kochteile.js';
+import { balkenAnteil, sachPunkt } from './kochteile.js';
 import { passeSchriftAn } from './kochanzeige.js';
 
 /** Balken, Zähler, Foto, Name und Satz auf den Schritt `ziel` stellen, ohne neu zu zeichnen. */
-function zeigeSchritt(balken, folge, ziel, text, gericht) {
+function zeigeSchritt(balken, folge, ziel, { text, gericht, sache }) {
   // Hinweis, Wechselblock, Timerknopf, Restzeit und Ablage gehören zum alten Schritt.
   balken.closest('.kochmodus, .kochtafel').classList.add('schrittvorschau');
   balken.firstElementChild.style.setProperty('--p', balkenAnteil(ziel + 1, folge.length));
@@ -17,11 +16,19 @@ function zeigeSchritt(balken, folge, ziel, text, gericht) {
   (lang || zahl).textContent = `Schritt ${kurz}`;
   if (knapp) knapp.textContent = kurz;
   const name = document.getElementById('kochname');
-  const { b } = folge[ziel];
-  if (name.textContent !== b.name) name.closest('.kochkopf, .tafelkopf').querySelector('.punkt, .pausenpunkt').outerHTML = punkt(b, 56);
-  name.textContent = b.name;
-  const seins = document.querySelector('.kopfgericht');
-  if (seins) seins.textContent = gericht(folge[ziel]);
+  const kopf = name.closest('.kochkopf, .tafelkopf');
+  const seine = sache(folge[ziel]);
+  if (name.textContent !== seine.name) kopf.querySelector('.punkt, .pausenpunkt').outerHTML = sachPunkt(seine, folge[ziel].b, 56);
+  name.textContent = seine.name;
+  const band = kopf.querySelector('.bandfoto');
+  if (band && !seine.bild) band.remove();
+  else if (band && band.getAttribute('src') !== seine.bild) {
+    band.style.setProperty('--foto', seine.bildfarbe ?? '');
+    band.src = seine.bild;
+  }
+  const seins = gericht(folge[ziel]);
+  for (const el of kopf.querySelectorAll('.kopfgericht, .bandgericht')) el.textContent = seins;
+  kopf.querySelector('.bandgericht')?.toggleAttribute('hidden', seins === seine.name);
   document.getElementById('satz').innerHTML = fett(text(folge[ziel]));
   passeSchriftAn();
 }
@@ -38,9 +45,9 @@ function griff(balken) {
  * auf die Schiene oder ein Wischer mit dem Tuch verstellt nichts.
  * Bricht das System die Berührung ab, bleibt man stehen (`beiAbbruch` zeichnet die Seite wieder her).
  * `folge`: die Schritte in der Reihenfolge des Balkens; `text(eintrag)` liefert den Satz mit umgerechneten Mengen, `gericht(eintrag)` im
- * Menü den Namen seines Gerichts.
+ * Menü den Namen seines Gerichts, `sache(eintrag)`, worum es geht (modell/sache.js).
  */
-export function balkenZiehen(folge, { aktuell, text, gericht, beiSprung, beiAbbruch }) {
+export function balkenZiehen(folge, { aktuell, beiSprung, beiAbbruch, ...angaben }) {
   const balken = document.getElementById('fortschritt');
   if (!balken) return;
   const n = folge.length;
@@ -68,7 +75,7 @@ export function balkenZiehen(folge, { aktuell, text, gericht, beiSprung, beiAbbr
     const neu = schrittAmGriff(aktuell(), (e.clientX - start) / weg, n);
     if (neu === ziel) return;
     ziel = neu;
-    zeigeSchritt(balken, folge, ziel, text, gericht);
+    zeigeSchritt(balken, folge, ziel, angaben);
   });
   balken.addEventListener('pointerup', springe);
   balken.addEventListener('pointercancel', () => {

@@ -12,6 +12,7 @@ import { kurz, anzahl, lesbar } from '../helfer.js';
 import { z, speichern } from './stand.js';
 import { rezept, baustein, gerichtVon } from './rezepte.js';
 import { ausKey } from './vorgang.js';
+import { timerName } from './sache.js';
 
 /** Wohin ein Timer gehört: { r, b, schritt }; was es im Rezept nicht mehr gibt, ist undefined. */
 export function timerOrt(t) {
@@ -20,13 +21,17 @@ export function timerOrt(t) {
   const b = baustein(r, bid);
   return { r, b, schritt: b?.schritte.find((s) => s.id === sid) };
 }
-/** Der Teil für die Anzeige; gibt es ihn nicht mehr, steht dort das Gericht, kennt diese Fassung auch das nicht, seine Kennung lesbar. */
+/**
+ * Der Teil für die Anzeige. Sein `name` ist der des Timers (`timerName`: „Nudelwasser", „Jus"), nicht unbedingt der des Teils; den liefert `timerOrt`.
+ * Gibt es den Teil nicht mehr, steht dort das Gericht, kennt diese Fassung auch das nicht, seine Kennung lesbar.
+ */
 export function timerTeil(t) {
-  const { r, b } = timerOrt(t);
+  const { r, b, schritt } = timerOrt(t);
   const { rid, bid } = ausKey(t.id);
   // Es läutet zum Vorheizen: Unter dem Namen des Teils klänge es, als wäre er schon fertig.
   if (b && t.heizen) return { ...b, name: 'Ofen vorheizen' };
-  return b || { id: bid, name: r ? kurz(r) : lesbar(rid) || 'Timer' };
+  if (b) return { ...b, name: timerName(r, b, schritt) };
+  return { id: bid, name: r ? kurz(r) : lesbar(rid) || 'Timer' };
 }
 
 /** „Schon fertig" getippt, und das Kochen läuft noch: Der Timer bleibt nur für „5 Min. länger" da. Niemand muss mehr von ihm hören. */

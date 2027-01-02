@@ -65,7 +65,7 @@ function pruefeVorschau(wurzel, rezepte, warnungen) {
   if (existsSync(datei)) {
     try { farben = JSON.parse(readFileSync(datei, 'utf8')); } catch (e) { warnungen.push(`${FARBEN}: kein gültiges JSON (${e.message}).`); }
   }
-  const bilder = new Set(rezepte.flatMap((r) => [r, ...(r?.bausteine ?? [])]).map((x) => x?.bild).filter(istText));
+  const bilder = new Set(rezepte.flatMap((r) => [r, ...(r?.bausteine ?? []), ...(Array.isArray(r?.sachen) ? r.sachen : [])]).map((x) => x?.bild).filter(istText));
   const gut = {};
   for (const bild of bilder) {
     const farbe = farben[bild];
@@ -74,6 +74,9 @@ function pruefeVorschau(wurzel, rezepte, warnungen) {
   }
   return gut;
 }
+
+/** Der Zweck einer Zutat, wie ihn die Kochkarte zeigt: „für die Pilze", höchstens 24 Zeichen. */
+const ZWECK = /^(?=.{1,24}$)(für|zum|zur) /;
 
 const EILIG = /(?<!\p{L})(sofort|zügig|rasch|unterheben|gleich danach|noch (heiß|warm)\p{L}*)(?!\p{L})/iu;
 
@@ -96,6 +99,51 @@ function pruefeWartet(s, davor, wo, fehler) {
   if (s.wartet === undefined) return;
   if (!(Number.isInteger(s.wartet) && s.wartet >= 2 && s.wartet <= 60)) fehler.push(`${wo}: „wartet" muss eine ganze Zahl von 2 bis 60 sein (Minuten, die der Teil davor stehen darf).`);
   else if (!davor || s.direkt || s.waehrend) fehler.push(`${wo}: „wartet" geht nicht am ersten Schritt, nicht mit „direkt" und nicht in einer Wartezeit.`);
+}
+
+const istKurzerName = (w) => istText(w) && w === w.trim() && w.length >= 2 && w.length <= 24;
+
+/** `sachen` am Rezept: [{ id, name, bild? }]. Die ID eines Teils ist erlaubt, sie gibt ihm im Kochmodus einen kurzen Namen (app/js/modell/sache.js). */
+function pruefeSachen(sachen, datei, fehler) {
+  if (sachen === undefined) return;
+  if (!Array.isArray(sachen)) return void fehler.push(`${datei}: „sachen" muss eine Liste aus { id, name, bild? } sein.`);
+  const ids = new Set();
+  sachen.forEach((x, i) => {
+    const wo = `${datei}, Sache „${x?.id ?? i + 1}"`;
+    if (!istObjekt(x)) return fehler.push(`${wo}: ist kein Objekt.`);
+    if (!istText(x.id) || !ID_MUSTER.test(x.id)) fehler.push(`${wo}: id fehlt oder enthält unerlaubte Zeichen.`);
+    else if (x.id === 'ganz') fehler.push(`${wo}: id „ganz" ist vergeben.`);
+    else if (ids.has(x.id)) fehler.push(`${wo}: id kommt in „sachen" doppelt vor.`);
+    ids.add(x.id);
+    if (!istKurzerName(x.name)) fehler.push(`${wo}: „name" braucht 2 bis 24 Zeichen.`);
+    if (x.bild !== undefined) pruefeBild(x.bild, wo, fehler);
+    const fremd = Object.keys(x).filter((k) => !['id', 'name', 'bild'].includes(k));
+    if (fremd.length) fehler.push(`${wo}: kennt nur id, name und bild, nicht „${fremd.join('", „')}".`);
+  });
+}
+
+/** `sache` und `timername` am Schritt; `bekannt`: die IDs der Teile und der Einträge in `sachen`. */
+function pruefeSache(s, bekannt, wo, fehler) {
+  if (s.sache !== undefined && !bekannt.has(s.sache)) fehler.push(`${wo}: „sache" nennt „${s.sache}", weder einen Teil noch einen Eintrag in „sachen".`);
+  if (s.timername === undefined) return;
+  if (!s.timer) fehler.push(`${wo}: „timername" steht nur an Schritten mit Timer.`);
+  if (!istKurzerName(s.timername)) fehler.push(`${wo}: „timername" braucht 2 bis 24 Zeichen.`);
+}
+
+/** In einem Teil, der Sachen nennt: Fehlt an einem Schritt die Angabe, heißt er still wie der Teil; gleiche Ware braucht ihren Zweck. */
+function pruefeSammelteil(b, wo, warnungen) {
+  const sachen = new Set(b.schritte.map((s) => s?.sache).filter((x) => x !== undefined));
+  if (!sachen.size) return;
+  const ohne = b.schritte.filter((s) => istObjekt(s) && s.sache === undefined);
+  if (ohne.length) warnungen.push(`${wo}: „sache" fehlt an ${ohne.map((s) => s.id ?? '?').join(', ')}; in einem Teil haben alle Schritte die Angabe oder keiner.`);
+  const waren = new Map();
+  for (const z of Array.isArray(b.zutaten) ? b.zutaten : []) {
+    const ware = istText(z?.name) ? z.name.split(',')[0].trim() : null;
+    if (ware) waren.set(ware, [...(waren.get(ware) ?? []), z]);
+  }
+  for (const [ware, alle] of waren) {
+    if (alle.length > 1 && !alle.every((z) => ZWECK.test(z.vorbereitung))) warnungen.push(`${wo}: „${ware}" kommt ${alle.length}-mal vor; jede braucht ihren Zweck in „vorbereitung" (beginnt mit „für", „zum" oder „zur", höchstens 24 Zeichen).`);
+  }
 }
 
 function pruefeName(name, wo, fehler) {
@@ -165,6 +213,8 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
 
   if (!Array.isArray(r.bausteine) || r.bausteine.length === 0) return f('„bausteine" muss eine nicht leere Liste sein.');
 
+  pruefeSachen(r.sachen, datei, fehler);
+  const sachen = new Set([...r.bausteine, ...(Array.isArray(r.sachen) ? r.sachen : [])].map((x) => x?.id).filter(istText));
   const bausteinIds = new Set();
   const fruehere = new Map(); // „teil/schritt" → der Schritt, für `waehrend`
   let index = 0;
@@ -231,8 +281,10 @@ export function pruefeRezept(r, datei, fehler, warnungen) {
       }
       pruefeDirekt(s, b.schritte[j - 1], b.id, swo, fehler, warnungen);
       pruefeWartet(s, b.schritte[j - 1], swo, fehler);
+      pruefeSache(s, sachen, swo, fehler);
       fruehere.set(`${b.id}/${s.id}`, s);
     });
+    pruefeSammelteil(b, wo, warnungen);
     // `arbeit` ist die ganze Zeit, in der man am Teil steht: Weniger als das Dabeibleiben kann es nicht sein.
     const dabei = b.schritte.every(istObjekt) ? dabeiVon(b) : 0;
     if (istZahl(b.arbeit) && b.arbeit < dabei) warnungen.push(`${wo}: „arbeit" ${b.arbeit} Min., allein die Timer mit Dabeibleiben ergeben ${dabei}.`);

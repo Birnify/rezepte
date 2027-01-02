@@ -34,6 +34,7 @@ import { timerDauer, timerKurz, kurz, grossAnfang, zahl, isoTag } from '../helfe
 import { z, speichern } from './stand.js';
 import { arbeitVon, dabeiVon, faktor, erledigt, gerichtVon, rezept } from './rezepte.js';
 import { topfZeile } from './topf.js';
+import { schrittSache, gleicheSache, timerName } from './sache.js';
 import { teilKey, vorgang, vorgangFuer, neueKennung, leererVorgang } from './vorgang.js';
 import { menuePlan, mitGaengen, naechsterGang, imSchlussstueck, istGangKey, fuerSich, legungAus } from './menue.js';
 import { kochSchritte, schrittText, gerundeteRestzeit, gegenText, rundeUhr } from './kochen.js';
@@ -1315,26 +1316,41 @@ const spanne = ({ timer, timerBis }) => {
   return ` (${von}–${bis} ${stunden ? 'Std.' : 'Min.'})`;
 };
 
-/** Der Block über dem Satz, wenn die App den Teil gewechselt hat oder zu ihm zurückkehrt. */
-function wechselBlock({ schritte, teile, s }, rueck) {
+const sacheName = (r, schritt) => schrittSache(r, schritt.b, schritt).name;
+
+/**
+ * Der Block über dem Satz, wenn die App den Teil oder in ihm die Sache gewechselt hat oder zu ihr zurückkehrt. Die vorige Sache ist die des zuletzt
+ * erledigten Schritts dieses Teils: `verlauf` ordnet sich beim bloßen Zurückblättern um.
+ */
+function wechselBlock({ r, schritte, teile, s }, rueck) {
   const ruhe = rueck?.timer.ohne && (rueck.abgelaufen ? `Die Wartezeit dürfte um sein${spanne(rueck.warteschritt)}.` : nochText(rueck.warteschritt, zustandText(rueck.warteschritt)));
-  const { b, teil } = mitKey(schritte, s.jetzt);
+  const schritt = mitKey(schritte, s.jetzt);
+  const { teil } = schritt;
+  const name = sacheName(r, schritt);
+  const warSchon = s.fertig.some((key) => gleicheSache(r, mitKey(schritte, key), schritt));
   if (rueck) {
-    return { art: 'rueckkehr', titel: `Wieder ${b.name}`, grund: rueck.timer.frueh ? `${fertigWort(rueck.warteschritt)}.` : ruhe || (rueck.abgelaufen ? `Der Timer ist abgelaufen${spanne(rueck.warteschritt)}.` : 'Der Timer läuft noch.') };
+    // Nach der Wartezeit kann im selben Teil etwas Neues beginnen.
+    const neu = !warSchon && teile.find((t) => t.id === teil).erledigt.size;
+    return { art: 'rueckkehr', titel: `${neu ? 'Jetzt' : 'Wieder'} ${name}`, grund: rueck.timer.frueh ? `${fertigWort(rueck.warteschritt)}.` : ruhe || (rueck.abgelaufen ? `Der Timer ist abgelaufen${spanne(rueck.warteschritt)}.` : 'Der Timer läuft noch.') };
   }
   const vorher = teile.find((t) => t.id === s.vorher);
-  if (!vorher || vorher.id === teil) return null;
-  const wort = teile.find((t) => t.id === teil).erledigt.size ? 'Weiter mit' : 'Jetzt';
+  if (!vorher) return null;
+  const davor = mitKey(schritte, s.fertig.findLast((key) => mitKey(schritte, key).teil === vorher.id));
+  const neueSache = !davor || !gleicheSache(r, davor, schritt);
+  if (vorher.id === teil && (!davor || !neueSache)) return null;
+  const wort = warSchon ? 'Weiter mit' : 'Jetzt';
   const wartend = [...vorher.warten.keys()].at(-1);
   let grund = null;
-  if (wartend != null) grund = `${vorher.b.name}: ${zustandText(mitKey(schritte, wartend))}.`;
-  else if (!offener(vorher)) grund = istGangKey(vorher.id) ? `${vorher.b.name}: serviert.` : `${vorher.b.name}: erledigt.`;
-  else if (wort === 'Weiter mit') grund = 'Hier warst du vorhin.';
-  return { art: 'wechsel', titel: `${wort} ${b.name}`, grund };
+  const wartet = wartend != null && mitKey(schritte, wartend);
+  // Was über die Sache zu sagen wäre, zu der es gerade geht, ist kein Grund für den Wechsel.
+  if (wartet) grund = gleicheSache(r, wartet, schritt) ? null : `${timerName(r, wartet.b, wartet)}: ${zustandText(wartet)}.`;
+  else if (!offener(vorher)) grund = neueSache ? `${davor ? sacheName(r, davor) : vorher.b.name}: ${istGangKey(vorher.id) ? 'serviert' : 'erledigt'}.` : null;
+  else if (wort === 'Weiter mit' && neueSache) grund = 'Hier warst du vorhin.';
+  return { art: 'wechsel', titel: `${wort} ${name}`, grund };
 }
 
 /** Der Block mit „Rückgängig", null ohne: { b, titel, grund, rueckgaengig }. Nach „5 Min. länger" und „Schon fertig" gehört er zur neuen Karte. */
-function ruecknahmeBlock({ schritte, teile, s, jetzt }, wechsel) {
+function ruecknahmeBlock({ r, schritte, teile, s, jetzt }, wechsel) {
   const { art, key, timer, anzahl } = s.ruecknahme || {};
   const schritt = mitKey(schritte, key);
   if (!schritt) return null;
@@ -1342,11 +1358,11 @@ function ruecknahmeBlock({ schritte, teile, s, jetzt }, wechsel) {
   const spaeter = art === 'frueh' && gezeigte?.teil !== schritt.teil; // Er braucht erst noch etwas anderes oder wartet im Menü auf seine Zeit; die Karte ist die eines anderen Teils.
   const ab = spaeter ? wartetBis(teilVon(teile, schritt), teile) : 0;
   const text = ruecknahmeText({
-    art, anzahl, name: schritt.b.name, zustand: art === 'ohne' && istVorheizen(schritt) ? 'Ofen heizt vor' : zustandText(schritt), minuten: LAENGER,
+    art, anzahl, name: art === 'sprung' ? sacheName(r, schritt) : timerName(r, schritt.b, schritt), zustand: art === 'ohne' && istVorheizen(schritt) ? 'Ofen heizt vor' : zustandText(schritt), minuten: LAENGER,
     ohne: !!timer?.ohne, rest: timer && !timer.ohne && timer.ende > s.um ? ablageZeit(timer, s.um) : null, wort: fertigWort(schritt), frei: istFrei(schritt), spaeter, ab: ab > jetzt ? uhrzeit(ab) : null
   });
   const karte = ['laenger', 'sprung', 'ohne'].includes(art) || (art === 'frueh' && !spaeter) ? gezeigte : null;
-  return { art: 'ruecknahme', b: (karte || schritt).b, ...text, ...(karte && { titel: wechsel?.titel ?? `Weiter mit ${karte.b.name}` }) };
+  return { art: 'ruecknahme', b: (karte || schritt).b, ...text, ...(karte && { titel: wechsel?.titel ?? `Weiter mit ${sacheName(r, karte)}` }) };
 }
 
 /** Der Timer der Pause vor dem Anrichten steht unter dem Namen dieses Teils. */
@@ -1464,12 +1480,12 @@ const laufendesBild = (k) => laufende(k.teile, k.jetzt).map(({ key, b }) => {
   return {
     key, b, schritt: s, satz: schrittText(r, s), dabei: s.dabei?.replace(/^dabei /, '') ?? null, timer, ohne,
     hinweise: [hinweisZeile(r, b, s), s.lage, ohne && fertigZeile(r, b, s)].filter(Boolean),
-    titel: ohne ? [b.name, istVorheizen(s) ? 'Ofen heizt vor' : timer.zustand !== 'wartet' && timer.zustand, 'ohne Timer'].filter(Boolean).join(' · ') : `Läuft gerade: ${b.name}`
+    titel: ohne ? [timer.name, istVorheizen(s) ? 'Ofen heizt vor' : timer.zustand !== 'wartet' && timer.zustand, 'ohne Timer'].filter(Boolean).join(' · ') : `Läuft gerade: ${timer.name}`
   };
 });
 
 /** „Jetzt läuft nur noch Gans: im Ofen."; sagt der Schritt nicht, was geschieht: „Jetzt wartet nur noch: Fondant-Masse." */
-const nurNoch = ({ b, timer: { zustand } }) => (zustand && zustand !== 'wartet' ? `Jetzt läuft nur noch ${b.name}: ${zustand}.` : `Jetzt wartet nur noch: ${b.name}.`);
+const nurNoch = ({ timer: { name, zustand } }) => (zustand && zustand !== 'wartet' ? `Jetzt läuft nur noch ${name}: ${zustand}.` : `Jetzt wartet nur noch: ${name}.`);
 
 /**
  * Die Pause. Ist kein Schritt mehr offen (`nurNochWarten`), kommt nichts Neues, und `dann` ist null, solange es läuft. `laeuft` nennt jede
@@ -1485,8 +1501,9 @@ function pausenBild(k, voraus) {
   const nurNochWarten = teile.every((t) => !offener(t));
   const amOfen = n.zurueckgestellt.filter((x) => x.belegt);
   // Der gesperrte Schritt steht schon im Grund.
+  const dannName = sacheName(r, schritt);
   const dann = (nurNochWarten || amOfen.some((x) => x.schritt.key === dran.key)) && !n.schritt ? null : {
-    titel: `Dann ${schritt.b.name}`, b: schritt.b, schritt, nachsehen,
+    titel: `Dann ${dannName}`, b: schritt.b, schritt, nachsehen,
     // Der Schritt selbst ist längst getan; sein Satz läse sich wie eine neue Aufgabe.
     satz: nachsehen ? nachsehZeilen(r, schritt.b, schritt, false)[0] || 'Kurz nachsehen.' : schrittText(r, schritt),
     zutaten: nachsehen ? [] : bereitzulegen(schritt, zutatenVon(r, schritt))
@@ -1505,7 +1522,7 @@ function pausenBild(k, voraus) {
   const nichts = tuNebenbei ?? 'Gerade ist nichts zu tun.';
   let satz = `${amOfen.length ? ['Der Ofen ist noch belegt.', tuNebenbei].filter(Boolean).join(' ') : nichts}${still ? '' : ` Weiter ${weiterText}.`}`;
   const anrichten = anrichtenPause(k, n);
-  if (n.schritt) satz = anrichten ? (anrichten.selbst ? 'Jetzt anrichten.' : `Jetzt weiter mit ${dann.b.name}.`) : heizen ? 'Jetzt den Ofen vorheizen.' : istStill(k, dran) ? `Die Wartezeit dürfte um sein. Jetzt weiter mit ${dann.b.name}.` : 'Der Timer ist abgelaufen.';
+  if (n.schritt) satz = anrichten ? (anrichten.selbst ? 'Jetzt anrichten.' : `Jetzt weiter mit ${dannName}.`) : heizen ? 'Jetzt den Ofen vorheizen.' : istStill(k, dran) ? `Die Wartezeit dürfte um sein. Jetzt weiter mit ${dannName}.` : 'Der Timer ist abgelaufen.';
   else if (anrichten && !still) satz = `${anrichten.vorbereitet && !nebenbei ? 'Alles vorbereitet.' : nichts} ${anrichten.selbst ? 'Anrichten' : 'Weiter'} ab **${uhrzeit(anrichten.ab)}**.`;
   else if (nurNochWarten && !wartezeiten.some((x) => !x.ohne)) satz = nichts;
   else if (nurNochWarten) satz = [tuNebenbei, wartezeiten.length > 1 ? 'Jetzt laufen nur noch Wartezeiten.' : nurNoch(wartezeiten[0])].filter(Boolean).join(' ');
@@ -1552,7 +1569,7 @@ function heizPause({ teile }, n) {
  * Die Pause wartet darauf, dass ein geplanter Teil beginnt oder weitergeht (`ab`, `halte`): { ab, selbst, vorbereitet, gang, um, hinweis };
  * `selbst`: Es ist das Anrichten, `vorbereitet`: Sonst ist nichts mehr offen, `um`: wann der Gang serviert wird. null, wenn sie auf etwas anderes wartet.
  */
-function anrichtenPause({ teile, menue, jetzt }, n) {
+function anrichtenPause({ r, teile, menue, jetzt }, n) {
   const schritt = n.schritt || n.dann;
   const t = schritt && teilVon(teile, schritt);
   const ab = t && offener(t) ? wartetBis(t, teile) : 0;
@@ -1562,7 +1579,7 @@ function anrichtenPause({ teile, menue, jetzt }, n) {
   const gang = menue.gaenge.find((g) => g.rang === t.rang);
   return {
     ab, selbst: gang.anrichten.some((x) => x.id === t.id), vorbereitet: teile.every((x) => x.rang != null || !offener(x)), gang: gang.name, um: gang.um,
-    hinweis: `Dann geht es mit ${t.b.name} weiter, damit ${derGang(gang)} um ${uhrzeit(gang.um)} steht.`
+    hinweis: `Dann geht es mit ${sacheName(r, schritt)} weiter, damit ${derGang(gang)} um ${uhrzeit(gang.um)} steht.`
   };
 }
 
@@ -1620,7 +1637,7 @@ function schrittBild(k, schritt, rueck, voraus) {
   const nachsehen = !s.ansicht && teilVon(teile, schritt).erledigt.has(schritt.key);
   const wechsel = s.ansicht ? null : wechselBlock(k, rueck);
   return {
-    schritt, b: schritt.b, key: schritt.key, nachsehen,
+    schritt, b: schritt.b, sache: schrittSache(r, schritt.b, schritt), key: schritt.key, nachsehen,
     satz: schrittText(r, schritt), warnung: ofenWarnung(k, schritt),
     hinweise: hinweiseVon(k, schritt, rueck, nachsehen, voraus),
     zutaten: zutatenVon(r, schritt),
@@ -1640,7 +1657,7 @@ function gangName({ gerichte }) {
  * Vorausberechnung fertig ist und wann er serviert wird: { gerichte, um, text }, „2. Gang um 19:30", kommt er später, „2. Gang gegen 19:45".
  */
 function gangBild(k, schritt, voraus) {
-  const { s, menue, jetzt } = k;
+  const { r, s, menue, jetzt } = k;
   const gang = naechsterGang(menue, schritt.teil);
   const teile = gang.anrichten.map((t) => t.id);
   const ende = Math.max(...voraus.eintraege.filter((e) => teile.includes(e.schritt.teil)).flatMap((e) => [e.bis ?? 0, e.wartetBis ?? 0]), jetzt);
@@ -1649,7 +1666,7 @@ function gangBild(k, schritt, voraus) {
   const wechsel = { art: 'gang', b: gang.anrichten[0].b, titel: `Danach ${gangName(gang)}`, grund: danach.text };
   const zurueck = s.ansicht ? null : ruecknahmeBlock(k, wechsel);
   return {
-    schritt, b: schritt.b, key: schritt.key, nachsehen: false, satz: schritt.text, warnung: null, hinweise: [], zutaten: [], danach,
+    schritt, b: schritt.b, sache: schrittSache(r, schritt.b, schritt), key: schritt.key, nachsehen: false, satz: schritt.text, warnung: null, hinweise: [], zutaten: [], danach,
     wechsel: s.ansicht ? null : zurueck ? { ...zurueck, grund: `${danach.text}. ${zurueck.grund}` } : wechsel, timer: null, wecker: null
   };
 }
@@ -1744,8 +1761,9 @@ function danachBild({ r, schritte, s }, voraus) {
   const e = voraus.eintraege.filter((x) => !x.uebersprungen)[1];
   if (!e) return null;
   const { b, teil } = e.schritt;
-  const wechsel = teil !== mitKey(schritte, s.jetzt).teil;
-  return { b, schritt: e.schritt, satz: nackt(r, e.schritt), wechselZu: wechsel ? b.name : null, gericht: r.gerichte && wechsel && !e.schritt.gang ? kurz(gerichtVon(r, b)) : null, nachPause: e.nachPause, nachsehen: e.nachsehen };
+  const jetzt = mitKey(schritte, s.jetzt);
+  const wechsel = teil !== jetzt.teil || !gleicheSache(r, e.schritt, jetzt);
+  return { b, schritt: e.schritt, satz: nackt(r, e.schritt), wechselZu: wechsel ? sacheName(r, e.schritt) : null, gericht: r.gerichte && wechsel && !e.schritt.gang ? kurz(gerichtVon(r, b)) : null, nachPause: e.nachPause, nachsehen: e.nachsehen };
 }
 
 const vorausVon = ({ schritte, teile, s, jetzt, ofen }) => vorausberechnung(teile, mitKey(schritte, s.jetzt), merkVon(s, ofen), jetzt);

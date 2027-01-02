@@ -40,6 +40,47 @@ test('Teile: „ganz" ist als Kennung vergeben (Adresse des ganzen Rezepts)', ()
   assert.match(fehlerVon((s, r) => { r.bausteine.at(-1).id = 'ganz'; }).join(), /„ganz" ist vergeben/);
 });
 
+test('sachen: eine Liste aus { id, name, bild? } mit eindeutigen IDs; die ID eines Teils ist erlaubt, „ganz" nicht', () => {
+  const mit = (sachen) => fehlerVon((s, r) => { for (const b of r.bausteine) for (const x of b.schritte) delete x.sache; r.sachen = sachen; }).join();
+  const teil = echt().bausteine[0].id;
+  for (const gut of [undefined, [], [{ id: teil, name: 'Jus' }, { id: 'nudel-wasser', name: 'Nudelwasser', bild: 'bilder/eigelb-raviolo.jpg' }], [{ id: 'a', name: 'x'.repeat(24) }]]) assert.equal(mit(gut), '');
+  for (const falsch of [null, {}, 'Jus']) assert.match(mit(falsch), /„sachen" muss eine Liste/);
+  assert.match(mit([null]), /kein Objekt/);
+  for (const id of [undefined, 'Jus', 'a b', 7]) assert.match(mit([{ id, name: 'Jus' }]), /id fehlt oder enthält/);
+  assert.match(mit([{ id: 'ganz', name: 'Ganz' }]), /„ganz" ist vergeben/);
+  assert.match(mit([{ id: 'a', name: 'Eins' }, { id: 'a', name: 'Zwei' }]), /doppelt/);
+  for (const name of [undefined, '', 'J', 'x'.repeat(25), ' Jus']) assert.match(mit([{ id: 'a', name }]), /„name" braucht 2 bis 24 Zeichen/);
+  assert.match(mit([{ id: 'a', name: 'Jus', bild: 'bilder/gibts-nicht.jpg' }]), /Bilddatei .* fehlt/);
+  assert.match(mit([{ id: 'a', name: 'Jus', farbe: '#111111' }]), /nicht „farbe"/);
+});
+
+test('sache am Schritt nennt einen Teil oder einen Eintrag in „sachen", timername steht nur am Timer', () => {
+  assert.deepEqual(fehlerVon((s, r) => { s[0].sache = r.bausteine[1].id; s[1].sache = r.sachen.at(-1).id; }), []);
+  for (const sache of ['gibtsnicht', null, 7, '']) assert.match(fehlerVon((s) => { s[0].sache = sache; }).join(), /weder einen Teil noch einen Eintrag/);
+  const mitTimer = (s) => s.find((x) => x.timer);
+  assert.deepEqual(fehlerVon((s) => { mitTimer(s).timername = 'Nudelwasser'; }), []);
+  assert.match(fehlerVon((s) => { s.find((x) => !x.timer).timername = 'Nudelwasser'; }).join(), /nur an Schritten mit Timer/);
+  for (const timername of ['N', 'x'.repeat(25), 7, null]) assert.match(fehlerVon((s) => { mitTimer(s).timername = timername; }).join(), /„timername" braucht 2 bis 24/);
+});
+
+test('Sammelteil: Ein Schritt ohne „sache" und gleiche Ware ohne Zweck sind Warnungen, aber nur wo der Teil Sachen nennt', () => {
+  const warnt = (aendere) => {
+    const r = echt();
+    aendere(r.bausteine.at(-1), r);
+    const warnungen = [];
+    pruefeRezept(r, NAME, [], warnungen);
+    return warnungen.join();
+  };
+  const ohneSachen = (b) => { for (const s of b.schritte) delete s.sache; };
+  assert.equal(warnt(() => {}), '');
+  assert.match(warnt((b) => { delete b.schritte[2].sache; }), /„sache" fehlt an s\d+; in einem Teil haben alle Schritte die Angabe oder keiner/);
+  assert.equal(warnt(ohneSachen), '');
+  assert.match(warnt((b) => { ohneSachen(b); b.schritte[0].sache = 'jus'; }), /„sache" fehlt an /, 'alle oder keiner, auch bei nur einer Sache');
+  const butter = (b) => b.zutaten.find((z) => z.name.startsWith('Butter'));
+  for (const text of [undefined, 'in Würfeln', `für ${'x'.repeat(21)}`]) assert.match(warnt((b) => { butter(b).vorbereitung = text; }), /„Butter" kommt 3-mal vor; jede braucht ihren Zweck/);
+  assert.equal(warnt((b) => { ohneSachen(b); delete butter(b).vorbereitung; }), '');
+});
+
 test('waehrend: nur auf einen früheren Schritt mit Hände-frei-Timer, als „teil/schritt"', () => {
   const mitZiel = (schritte, r, waehrend) => {
     Object.assign(schritte[0], { timer: 10, frei: true, hinweis: 'Fertig, wenn weich.' });

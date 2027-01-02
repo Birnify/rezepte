@@ -114,7 +114,7 @@ const mitFarbe = (x) => (ergebnis.bildfarben[x.bild] ? { ...x, bildfarbe: ergebn
 const mitSpanne = (s) => { const bis = timerBis(s); return bis ? { ...s, timerBis: bis } : s; };
 writeFileSync(join(dist, 'daten.json'), JSON.stringify({
   stand: new Date().toISOString(),
-  rezepte: aktive.map((r) => ({ ...mitFarbe(r), zeiten: rezeptZeiten(r), bausteine: r.bausteine.map((b) => ({ ...mitFarbe(b), schritte: b.schritte.map(mitSpanne) })) })),
+  rezepte: aktive.map((r) => ({ ...mitFarbe(r), zeiten: rezeptZeiten(r), ...(r.sachen && { sachen: r.sachen.map(mitFarbe) }), bausteine: r.bausteine.map((b) => ({ ...mitFarbe(b), schritte: b.schritte.map(mitSpanne) })) })),
   vorrat: ergebnis.vorrat,
   schrittnummern: ergebnis.schrittnummern,
   umrechnung: ergebnis.umrechnung,

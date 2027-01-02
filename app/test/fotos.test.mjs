@@ -37,6 +37,9 @@ test('vorgeladen werden die Fotos der geplanten Gerichte samt Teilen, groß und 
   assert.deepEqual(geplanteFotos(), {
     klein: ['bilder/klein/a.jpg?aabbcc', 'bilder/klein/jus.jpg?aabbcc'], gross: ['bilder/a.jpg', 'bilder/jus.jpg']
   });
+  a.sachen = [{ id: 'x', name: 'Ananas', bild: 'bilder/ananas.jpg', bildfarbe: '#aabbcc' }, { id: 'y', name: 'Teller' }];
+  assert.deepEqual(geplanteFotos().gross, ['bilder/a.jpg', 'bilder/jus.jpg', 'bilder/ananas.jpg'], 'auch das Foto einer Sache, für das Fotoband ohne Netz');
+  delete a.sachen;
   ausDemPlan('a');
   inDenPlan('b');
   assert.deepEqual(geplanteFotos(), { klein: ['bilder/b.jpg'], gross: [] });

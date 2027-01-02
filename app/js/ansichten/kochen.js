@@ -6,6 +6,7 @@ import { adresse } from '../adressen.js';
 import { kurz } from '../helfer.js';
 import { rezept, gerichtVon } from '../modell/rezepte.js';
 import { kochAuswahl, oeffneVorgang, schrittText, zurGemerktenStelle, zielNachFertig } from '../modell/kochen.js';
+import { schrittSache } from '../modell/sache.js';
 import { planEintrag } from '../modell/plan.js';
 import { vorgang } from '../modell/vorgang.js';
 import * as folge from '../modell/kochfolge.js';
@@ -23,7 +24,8 @@ import { schliessen, zumStart, elternSeite } from './teile/schliessen.js';
 import { passeSchriftAn } from './teile/kochanzeige.js';
 import { balkenZiehen } from './teile/kochbalken.js';
 import { merkeKarte, vergissKarte, wennGelesen, beobachteKarte, rolleWeiter } from './teile/lesestand.js';
-import { stelle, zeigeRest } from './teile/kochteile.js';
+import { stelle, zeigeRest, mitSachen } from './teile/kochteile.js';
+import { ladeNaechste } from './teile/fotoband.js';
 import { kochTelefon } from './teile/kochtelefon.js';
 import { kochTafel } from './teile/kochtafel.js';
 import { ablageBlatt } from './teile/kochablage.js';
@@ -124,11 +126,13 @@ function nachZeichnen(r, bausteine, bild) {
   passeSchriftAn();
   beobachteKarte();
   zeigeTippsperre();
+  ladeNaechste(r, bild, stelle(bild));
   document.fonts?.ready.then(passeSchriftAn);
   balkenZiehen(bild.folge, {
     aktuell: () => stelle(bild),
     text: ({ schritt }) => schrittText(r, schritt),
     gericht: ({ b }) => kurz(gerichtVon(r, b)),
+    sache: ({ b, schritt }) => schrittSache(r, b, schritt),
     beiSprung: (i) => {
       schliesseBlatt();
       folge.ansehen(r, bausteine, bild.folge[i].key);
@@ -178,7 +182,8 @@ export const kochen = {
     const v = vorgang(id);
     const r = v ? v.r : rezept(rid);
     const { bausteine } = v || kochAuswahl(r, liste);
-    const bild = folge.kochBild(r, bausteine);
+    const roh = folge.kochBild(r, bausteine);
+    const bild = roh && mitSachen(r, roh);
     offen = v && bild && { r, bausteine };
     ofenlage = bild?.ofenlage;
     // Nichts zu kochen: Was sich vorkochen lässt, wählt man beim Bereitstellen.

@@ -312,11 +312,12 @@ function findeZutaten(satz, zutaten, faktor, verbraucht) {
   return funde;
 }
 
+const ZWECK = /^(für|zum|zur) /;
 /**
  * Die Zutaten des Bausteins, die der Satz nennt, in Satzreihenfolge: [{ name, menge, einheit, text }].
  * `schritt` ist ein Schritt des Bausteins oder sein Text; nur beim Schritt zählt mit, was frühere verbraucht haben. Bei
  * Teilmengen und Bereichen ist `menge` null. Passt ein Wort auf mehrere Zutaten und bleibt offen, welche gemeint ist,
- * steht ihr gemeinsamer Name da; haben sie keinen, fehlt es.
+ * steht ihr gemeinsamer Name da; haben sie keinen, fehlt es. `zweck` nur, wo das Rezept einen nennt: „für die Pilze", „zum Braten".
  */
 export function zutatenImSchritt(schritt, baustein, faktor = 1) {
   const text = (typeof schritt === 'string' ? schritt : schritt?.text) || '';
@@ -331,7 +332,7 @@ export function zutatenImSchritt(schritt, baustein, faktor = 1) {
   const funde = findeZutaten(text, zutaten, faktor, (z) => istVerbraucht(z, stelle, fundeVon));
   // Steht keine Zahl da („Rest", „die Hälfte"), richtet sich der Name nach der Menge der Liste.
   return [...funde].map(([z, { menge: m, einheit, text: t, zaehlt }]) => ({
-    name: beugeName(z.name, zaehlt ?? zutatMenge(z, faktor), zaehlt == null ? z.einheit : einheit), menge: m, einheit, text: t
+    name: beugeName(z.name, zaehlt ?? zutatMenge(z, faktor), zaehlt == null ? z.einheit : einheit), menge: m, einheit, text: t, ...(ZWECK.test(z.vorbereitung) && { zweck: z.vorbereitung })
   }));
 }
 

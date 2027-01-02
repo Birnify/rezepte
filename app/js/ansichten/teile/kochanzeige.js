@@ -1,6 +1,7 @@
 // Passt den gezeichneten Kochmodus an den Platz an: messen, was die Rangfolge (modell/rangfolge.js) weichen lässt.
-import { waehleRang, waehleQuer, waehleTelefon, mussEinpassen, ENGSTUFEN } from '../../modell/rangfolge.js';
+import { waehleRang, waehleQuer, waehleTelefon, mussEinpassen, ENGSTUFEN, SATZSTUFEN } from '../../modell/rangfolge.js';
 import { istNiedrig } from '../../ui/lage.js';
+import { setzeBand, BAND_TELEFON, BAND_TABLET } from './fotoband.js';
 import { zeigeLesestand } from './lesestand.js';
 
 /** Kein Wort und keine Menge ragt seitlich hinaus, und alles passt in die Höhe. */
@@ -48,11 +49,20 @@ function passeTelefonAn(koch, satz) {
   const rolle = karte.scrollTop;
   const seitenrolle = window.scrollY;
   koch.classList.remove('seitig');
-  const wahl = waehleTelefon(gerichtZuerst(koch, (stufe) => {
+  // Zuerst weicht das Foto im Kopf: Das Band steht nur, wenn die volle Fassung der Karte daneben passt.
+  const mitBand = !istNiedrig() && setzeBand(koch, BAND_TELEFON, () => {
+    koch.dataset.stufe = 0;
+    koch.classList.remove('ohnegericht');
+    brichLangesFett(satz);
+    return passtSatz(karte, satz);
+  });
+  // Was ohne Foto gilt, gilt auch mit: Bleibt beim einzeiligen Wechselblock noch Platz, kommt es dazu.
+  const wahl = mitBand ? { stufe: 0, passt: true, seite: false } : waehleTelefon(gerichtZuerst(koch, (stufe) => {
     koch.dataset.stufe = stufe;
     brichLangesFett(satz);
     return passtSatz(karte, satz);
   }), istNiedrig(), () => karte.clientHeight);
+  if (wahl.passt && wahl.stufe === 1) setzeBand(koch, BAND_TELEFON, () => passtSatz(karte, satz));
   koch.classList.toggle('seitig', wahl.seite);
   if (wahl.seite) koch.style.setProperty('--fest', `${koch.querySelector('.timerplatz')?.offsetHeight ?? 0}px`);
   karte.scrollTop = rolle;
@@ -159,21 +169,33 @@ function passeTafelAn(tafel, flaeche, satz) {
     return wahl.passt;
   };
   const mitGericht = (passt) => (vorschau ? passt : gerichtZuerst(tafel, passt));
+  const passtQuer = (w) => {
+    satz.style.fontSize = `${w.satz}px`;
+    tafel.dataset.eng = w.eng;
+    if (!vorschau) stelleAktion(tafel, ablage, w.rechts);
+    return passtSatz(flaeche, satz);
+  };
+  // Zuerst weicht das Foto im Kopf, dann erst etwas anderes oder die Größe des Satzes.
+  const mitBand = !vorschau && setzeBand(tafel, BAND_TABLET, () => {
+    tafel.classList.remove('ohnegericht');
+    if (!quer) setze({ satz: SATZSTUFEN[0], weg: 0, zutaten });
+    return passtQuer({ satz: SATZSTUFEN[0], eng: 0, rechts: false });
+  });
+  // Was ohne Foto gilt, gilt auch mit: Lässt es noch Platz, kommt das Foto dazu.
+  const fotoDazu = () => { if (!vorschau && tafel.dataset.eng === '0') setzeBand(tafel, BAND_TABLET, () => passtSatz(flaeche, satz)); };
   if (quer) {
-    const wahl = waehleQuer(mitGericht((w) => {
-      satz.style.fontSize = `${w.satz}px`;
-      tafel.dataset.eng = w.eng;
-      if (!vorschau) stelleAktion(tafel, ablage, w.rechts);
-      return passtSatz(flaeche, satz);
-    }), stufen, !!tafel.querySelector('.verschiebbar'));
-    if (!wahl.passt) flaeche.classList.add('rollt');
+    if (!mitBand) {
+      if (waehleQuer(mitGericht(passtQuer), stufen, !!tafel.querySelector('.verschiebbar')).passt) fotoDazu();
+      else flaeche.classList.add('rollt');
+    }
     if (!waehle({ saetze: [null], zutaten }, () => ablage.scrollHeight <= ablage.clientHeight + 1)) {
       ablage.classList.add('rollt');
       ablage.querySelectorAll('.schrittteil').forEach(zeigeRollende);
     }
-  } else {
+  } else if (!mitBand) {
     const passt = mitGericht(() => passtSatz(flaeche, satz));
-    if (!stufen.some((eng) => { tafel.dataset.eng = eng; return waehle({ zutaten }, passt); })) flaeche.classList.add('rollt');
+    if (stufen.some((eng) => { tafel.dataset.eng = eng; return waehle({ zutaten }, passt); })) fotoDazu();
+    else flaeche.classList.add('rollt');
   }
   legeBlatt(tafel, ablage);
 }

@@ -3,6 +3,7 @@ import { esc, fett, dauer, kurz, portionenText } from '../../helfer.js';
 import { faktor, portionen, andereZahl } from '../../modell/rezepte.js';
 import { vorgang } from '../../modell/vorgang.js';
 import { stelleText } from '../../modell/kochfolge.js';
+import { schrittSache } from '../../modell/sache.js';
 import { punkt, foto, pfeil } from '../../ui/bausteine.js';
 import { zeitHtml } from '../../ui/zeit.js';
 import { wegwischbar } from './timerwisch.js';
@@ -83,8 +84,18 @@ const knapperBlock = (x, klasse) => laeuftBlock(x, `${laeuftKopf(x, klasse)}<spa
 export const laeuftBloecke = ({ laeuft }, klasse, knapp = false) => laeuft.map((x, i) => (knapp && i ? knapperBlock(x, klasse)
   : laeuftBlock(x, `${laeuftKopf(x, klasse)}<span lang="de">${gradFest(fett([x.satz, ...x.hinweise].join(' ')))}</span>`))).join('');
 
-/** Links im Kopf: das Foto des Teils, sonst wofür die Karte steht. */
-export const kopfZeichen = ({ art, karte }) => (art === 'schritt' ? punkt(karte.b, 56) : `<span class="pausenpunkt">${art === 'gang' ? glocke : uhr}</span>`);
+/** Foto mit Farbring für eine Sache; ist sie einfach der Teil, der des Teils. */
+export const sachPunkt = (sache, b, groesse) => punkt(sache?.eigen ? sache : b, groesse);
+/** Trägt an der nächsten Karte und am Teil nach der Pause ein, worum es dort geht. `r`: was gekocht wird, im Menü das ganze. */
+export function mitSachen(r, bild) {
+  const dazu = (x) => x && { ...x, sache: schrittSache(r, x.b, x.schritt) };
+  return { ...bild, danach: dazu(bild.danach), pause: bild.pause && { ...bild.pause, dann: dazu(bild.pause.dann) } };
+}
+/** Im Kopf ohne Fotoband: das Foto der Sache, sonst wofür die Karte steht. */
+export const kopfZeichen = ({ art, karte }) => (art === 'schritt' ? sachPunkt(karte.sache, karte.b, 56) : `<span class="pausenpunkt">${art === 'gang' ? glocke : uhr}</span>`);
+/** Hinter dem Namen der Zutat, wofür sie ist: „· für die Pilze"; Längeres stört mehr, als es hilft. */
+const ZWECK_LAENGE = 24;
+export const zweckText = ({ zweck }) => (zweck && zweck.length <= ZWECK_LAENGE ? ` <span class="zweck">${esc(zweck)}</span>` : '');
 /** Im Menü unter dem Teil: aus welchem Gericht er kommt. */
 export const kopfGericht = ({ gericht }) => (gericht ? `<span class="kopfgericht" lang="de">${esc(gericht)}</span>` : '');
 
@@ -96,12 +107,12 @@ export const pausenHinweise = ({ ofen, anrichten, bereit, laeutetUm, offenLassen
 export const pausenDann = ({ dann, anrichten, bereit }) => (anrichten && !bereit ? null : dann);
 
 /** Wechsel oder Rückkehr; nach „5 Min. länger" und „Timer beenden" steht darin „Rückgängig". `b`: der Teil der Karte; `gericht`: im Menü sein Gericht. */
-export function wechselBlock({ wechsel, b }, gericht = null) {
+export function wechselBlock({ wechsel, b, sache }, gericht = null) {
   if (!wechsel) return '';
   if (!wechsel.rueckgaengig) {
     const block = farbBlock(wechsel.b ?? b, wechsel.titel, wechsel.grund);
     // Weicht im Kopf das Gericht, nennt es dieser Block (app.css).
-    return gericht ? block.replace('</b>', `</b><b class="mitgericht" aria-hidden="true" lang="de">${esc(b.name)} · ${esc(gericht)}</b>`).replace('farbblock"', 'farbblock menueblock"') : block;
+    return gericht ? block.replace('</b>', `</b><b class="mitgericht" aria-hidden="true" lang="de">${esc((sache ?? b).name)} · ${esc(gericht)}</b>`).replace('farbblock"', 'farbblock menueblock"') : block;
   }
   const teil = wechsel.b || b;
   return `<div class="farbblock mitknopf" style="--farbe:${esc(teil.farbe || '#6E7480')}"><b lang="de">${esc(wechsel.titel)}</b><span lang="de">${esc(wechsel.grund)}</span>`

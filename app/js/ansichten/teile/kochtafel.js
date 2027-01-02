@@ -4,6 +4,7 @@ import { kreuz, aktionsSymbol, liste as listeSymbol } from '../../ui/icons.js';
 import {
   fortschritt, kopfZeichen, kopfGericht, laeuftBloecke, pausenHinweise, pausenDann, restAngabe, rueckText, umgerechnetZeile, gradFest, wechselBlock, farbBlock, mitUhr, kochKnoepfe, warnZeile, ofenZiel
 } from './kochteile.js';
+import { bandFoto, bandGericht } from './fotoband.js';
 import { kochAblage } from './kochablage.js';
 import { erstLesen } from '../../modell/gesehen.js';
 import { OFFEN_LASSEN, weckerSatz } from './tonhinweis.js';
@@ -35,14 +36,14 @@ function pausenFlaeche(pause) {
 /** So lange Wörter („Schokoladencreme") passen quer nicht neben Restzeit und Ende. */
 const LANGES_WORT = /[^\s-]{14}/;
 
-function kopf(bild, ziel) {
+function kopf(r, bild, ziel) {
   const { karte, zaehler, rest } = bild;
   const { noch, fertig, lang } = restAngabe(rest);
   // Ein langes Wort im Namen, langes Ende oder langer Zähler („Nachsehen · 18 von 29 erledigt"): Wird es eng, steht die Restzeit darunter.
-  return `<div class="tafelkopf${lang ? ' lang' : ''}${karte?.nachsehen || LANGES_WORT.test(karte?.b.name) ? ' weit' : ''}">
+  return `<div class="tafelkopf${lang ? ' lang' : ''}${karte?.nachsehen || LANGES_WORT.test(karte?.sache.name) ? ' weit' : ''}">${bandFoto(bild)}
       <button type="button" class="rund" data-aktion="kochZu" aria-label="Schließen, zurück: ${esc(ziel)}">${kreuz}</button>
       ${kopfZeichen(bild)}
-      <div class="spalte tafelname"><h1 id="kochname" lang="de">${karte ? esc(karte.b.name) : 'Pause'}</h1>${kopfGericht(bild)}<span id="kochzahl">${zaehler}</span></div>
+      <div class="spalte tafelname"><h1 id="kochname" lang="de">${karte ? esc(karte.sache.name) : 'Pause'}</h1>${kopfGericht(bild)}<span class="bandzeile">${bandGericht(r, bild)}<span id="kochzahl">${zaehler}</span></span></div>
       <div class="spalte tafelzeit"><b id="restfertig">${fertig}</b><span id="restnoch">${noch}</span></div>
       <button type="button" class="rund" data-aktion="folgeBlatt" data-key="ablauf" aria-label="Ablauf">${listeSymbol}</button></div>`;
 }
@@ -75,6 +76,6 @@ export function kochTafel(r, bild, { ziel, quer }) {
   const name = [bild.zaehler, karte?.wechsel?.titel].filter(Boolean).join('. ');
   const inhalt = karte ? wechselBlock(karte) + satzFlaeche(karte, name, umgerechnetZeile(r, 'umgerechnet')) : pausenFlaeche(bild.pause);
   const ablage = kochAblage(r, bild);
-  return `<div class="kochtafel ${quer ? 'quer' : 'hoch'}"><div class="kochkarte">${kopf(bild, ziel)}
+  return `<div class="kochtafel ${quer ? 'quer' : 'hoch'}"><div class="kochkarte">${kopf(r, bild, ziel)}
       ${fortschritt(bild)}${inhalt}${quer ? '' : ablage}${knoepfe(r, bild)}</div>${quer ? ablage : ''}</div>`;
 }
