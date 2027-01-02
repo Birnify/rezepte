@@ -148,12 +148,6 @@
           "vorrat": true
         },
         {
-          "menge": 2,
-          "einheit": null,
-          "name": "Gewürznelken",
-          "skalierung": "ganz"
-        },
-        {
           "menge": 1,
           "einheit": "Prise",
           "name": "Muskat",
@@ -272,7 +266,7 @@
         },
         {
           "id": "s13",
-          "text": "Tomaten, Rinderfond, Lorbeer, Gewürznelken, Bäckchen und Hack in den Bräter geben und aufkochen.",
+          "text": "Tomaten, Rinderfond, Lorbeer, Bäckchen und Hack in den Bräter geben und aufkochen.",
           "timer": null,
           "waehrend": "ragu/s09",
           "direkt": true,
@@ -303,7 +297,7 @@
         },
         {
           "id": "s16",
-          "text": "Lorbeer und Gewürznelken entfernen, Bäckchen zurück in den Bräter geben.",
+          "text": "Lorbeer entfernen, Bäckchen zurück in den Bräter geben.",
           "timer": null,
           "waehrend": null,
           "direkt": true

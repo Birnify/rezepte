@@ -15,8 +15,7 @@
     "Cremige Soße aus Seidentofu und Erdnussbutter, würziges Hack, Chiliöl und kühle Gurke.",
     "Lauwarm gedacht: heiße Nudeln, ungekochte Soße.",
     "Vorgegarte Udon (2 × 200 g) gibt es im Asia- oder Kühlregal; nicht die getrockneten nehmen.",
-    "Allergene: Erdnüsse, Soja, Sesam, Gluten und Weichtiere (Austernsauce).",
-    "Wer es säuerlicher mag: 1 TL Reisessig in die Soße mixen."
+    "Allergene: Erdnüsse, Soja, Sesam, Gluten und Weichtiere (Austernsauce)."
   ],
   "geraete": [
     "Stabmixer",
@@ -120,6 +119,29 @@
           "menge": 1.5,
           "einheit": "EL",
           "name": "Chiliöl"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Reisessig"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Sesamöl",
+          "vorbereitung": "geröstet"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Frühlingszwiebeln",
+          "skalierung": "ganz"
         }
       ],
       "schritte": [
@@ -133,17 +155,17 @@
         },
         {
           "id": "s02",
-          "text": "Die Tofu-Soße mit Salz kräftig abschmecken und bei Zimmertemperatur stehen lassen.",
+          "text": "**1 TL** Reisessig, **1 TL** Sesamöl und **1 Prise** Zucker einrühren, mit Salz kräftig abschmecken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Sie würzt die Nudeln mit, darf also deutlich schmecken."
+          "hinweis": "Sie würzt die Nudeln mit. Bei Zimmertemperatur stehen lassen."
         },
         {
           "id": "s03",
-          "text": "Salatgurke in feine Stifte schneiden, Ingwer schälen und mit dem Knoblauch fein hacken.",
+          "text": "Salatgurke in feine Stifte, **1** Frühlingszwiebel in feine Ringe schneiden. Ingwer schälen, mit dem Knoblauch fein hacken.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Gurke und Knoblauch-Ingwer getrennt legen."
+          "hinweis": "Gurke, Frühlingszwiebel und Knoblauch-Ingwer getrennt legen."
         },
         {
           "id": "s04",
@@ -254,7 +276,7 @@
         },
         {
           "id": "s16",
-          "text": "Hack auf eine Seite legen, Gurke auf die andere und Sesam darüberstreuen.",
+          "text": "Hack auf eine Seite legen, Gurke auf die andere, Frühlingszwiebel und Sesam darüberstreuen.",
           "timer": null,
           "waehrend": null,
           "direkt": true,
