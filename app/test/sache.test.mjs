@@ -76,9 +76,11 @@ test('Wechselt im selben Teil die Sache, sagt es der Block, und „Danach" künd
   const jus = { art: 'wechsel', titel: 'Jetzt Jus', grund: null };
   assert.deepEqual(k.bild().karte.wechsel, jus);
   k.tu('zurueckBlaettern');
-  assert.equal(k.bild().karte.wechsel, null, 'eine angesehene Karte hat keinen');
+  assert.equal(k.bild().karte.wechsel, null, 'der wieder geöffnete Schritt hat keinen');
   k.tu('zurueckBlaettern');
+  assert.equal(k.bild().karte.wechsel, null, 'eine angesehene Karte hat keinen');
   k.tu('zurAktuellen');
+  k.tu('weiter');
   assert.deepEqual(k.bild().karte.wechsel, jus, 'Zurückblättern ändert ihn nicht');
   k.tu('weiter');
   assert.deepEqual(k.bild().karte.wechsel, { art: 'wechsel', titel: 'Weiter mit Pilze', grund: 'Hier warst du vorhin.' });

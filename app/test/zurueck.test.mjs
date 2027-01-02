@@ -49,3 +49,32 @@ test('Nach einem Sprung über den Balken geht „Zurück" von der angesehenen Ka
   zurueck();
   assert.equal(nummer(), 5);
 });
+
+test('„Zurück" gleich nach „Weiter" öffnet den Schritt wieder; weiteres „Zurück" blättert nur', () => {
+  beginne(5);
+  const vor = f.kochBild(r, bs, um);
+  f.weiter(r, bs, um += 30000);
+  assert.equal(nummer(), 6);
+  zurueck();
+  const nach = f.kochBild(r, bs, um);
+  assert.equal(nach.karte.key, vor.karte.key);
+  assert.equal(nach.haupt.art, 'weiter', 'der Schritt ist wieder offen');
+  assert.equal(nach.erledigt, vor.erledigt);
+  zurueck();
+  assert.equal(nummer(), 4);
+  assert.equal(f.kochBild(r, bs, um).haupt.art, 'wieder', 'ältere Schritte bleiben erledigt');
+  f.zurAktuellen(r, bs, um += 5000);
+  f.weiter(r, bs, um += 30000);
+  assert.equal(nummer(), 6, '„Weiter" führt wieder zur selben Karte');
+});
+
+test('Hat „Weiter" eine Wartezeit gestartet, bleibt sie gestartet', () => {
+  beginne(6);
+  assert.equal(f.kochBild(r, bs, um).haupt.art, 'starten');
+  f.weiter(r, bs, um += 30000);
+  const timer = z.timer.length;
+  zurueck();
+  assert.equal(nummer(), 6);
+  assert.equal(f.kochBild(r, bs, um).haupt.art, 'wieder');
+  assert.equal(z.timer.length, timer);
+});

@@ -42,7 +42,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 12,
+      "arbeit": 17,
       "geraete": [
         "Edelstahlpfanne mit Deckel",
         "Küchenpapier"
@@ -82,11 +82,11 @@
         },
         {
           "id": "s04",
-          "text": "Auberginen in **3 EL** Olivenöl in einer Pfanne mit Deckel **5 Minuten** auf **Stufe 6** rundum anbraten.",
-          "timer": 5,
+          "text": "**3 EL** Olivenöl in einer Pfanne mit Deckel **2 Minuten** auf **Stufe 7** erhitzen, Auberginen darin **8 Minuten** rundum anbraten.",
+          "timer": 8,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Kein Öl nachgießen, sie geben es später wieder ab.",
+          "hinweis": "Alle 2 Min. drehen. Kein Öl nachgießen.",
           "fertig": "sie rundum hellbraun sind"
         },
         {
@@ -115,7 +115,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 15,
+      "arbeit": 17,
       "geraete": [
         "zweite Edelstahlpfanne mit Deckel",
         "Küchenpapier"
@@ -170,10 +170,10 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**12 g** Pinienkerne in **1 TL** Ghee und **1 TL** Olivenöl in einer zweiten Pfanne auf **Stufe 4** unter Rühren rösten.",
+          "text": "**1 TL** Ghee und **1 TL** Olivenöl in einer zweiten Pfanne **1 Minute** auf **Stufe 5** erhitzen, **12 g** Pinienkerne rösten.",
           "timer": null,
           "waehrend": "auberginen/s03",
-          "hinweis": "Dabeibleiben, sie verbrennen schnell. Dauert 2–3 Minuten.",
+          "hinweis": "Ständig rühren, sie verbrennen schnell. Etwa 3 Minuten.",
           "fertig": "die Pinienkerne goldbraun sind"
         },
         {
@@ -186,8 +186,8 @@
         },
         {
           "id": "s03",
-          "text": "Zwiebel fein hacken und in derselben Pfanne ca. **3 Minuten** auf **Stufe 5** glasig braten.",
-          "timer": 3,
+          "text": "Zwiebel fein hacken und in derselben Pfanne ca. **4 Minuten** auf **Stufe 5** glasig braten.",
+          "timer": 4,
           "frei": false,
           "waehrend": null,
           "direkt": true,
@@ -226,7 +226,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 13,
+      "arbeit": 15,
       "geraete": [
         "Topf mit Deckel"
       ],
@@ -299,8 +299,8 @@
         },
         {
           "id": "s04",
-          "text": "Zwiebel in feine Streifen schneiden und in **1 EL** Olivenöl im Topf **4 Minuten** auf **Stufe 5** anschwitzen.",
-          "timer": 4,
+          "text": "Zwiebel in feine Streifen schneiden und in **1 EL** Olivenöl im Topf **6 Minuten** auf **Stufe 5** anschwitzen.",
+          "timer": 6,
           "frei": false,
           "waehrend": null,
           "fertig": "die Zwiebel weich und glasig ist"
@@ -430,7 +430,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 8,
+      "arbeit": 11,
       "geraete": [
         "dritte Pfanne",
         "Küchenpapier"
@@ -469,8 +469,8 @@
         },
         {
           "id": "s02",
-          "text": "Fladenbrot in **2 EL** Olivenöl und **1 EL** Ghee **4–6 Minuten** auf **Stufe 5** kross rösten.",
-          "timer": 4,
+          "text": "**2 EL** Olivenöl und **1 EL** Ghee **2 Minuten** auf **Stufe 5** erhitzen, Fladenbrot darin **5 Minuten** kross rösten.",
+          "timer": 5,
           "frei": false,
           "waehrend": null,
           "hinweis": "Ständig wenden, es bräunt am Ende schnell.",
@@ -531,8 +531,8 @@
       "schritte": [
         {
           "id": "s05",
-          "text": "Auberginen, Hackfüllung und Tomatensauce zugedeckt **8 Minuten** auf **Stufe 3** erwärmen, zum Hack **{2} EL** Wasser geben.",
-          "timer": 8,
+          "text": "Auberginen, Hackfüllung und Tomatensauce zugedeckt **10 Minuten** auf **Stufe 4** erwärmen, zum Hack **{2} EL** Wasser geben.",
+          "timer": 10,
           "frei": true,
           "dabei": "Hack einmal umrühren",
           "waehrend": null,

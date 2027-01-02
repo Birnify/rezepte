@@ -612,10 +612,11 @@ test('Zurück geht immer einen Schritt zurück, auch nach „Wieder zu Schritt n
   const zurueck = () => { k.tu('zurueckBlaettern', 0); return k.karte(0); };
   assert.deepEqual([zurueck(), zurueck()], ['a3', 'a2']);
   k.tu('zurAktuellen', 0);
-  assert.equal(k.karte(0), 'a4');
-  assert.deepEqual([zurueck(), zurueck(), zurueck()], ['a3', 'a2', 'a1']);
+  assert.equal(k.karte(0), 'a3', 'das erste Zurück gleich nach „Weiter" hat a3 wieder geöffnet');
+  assert.deepEqual([zurueck(), zurueck()], ['a2', 'a1']);
   assert.equal(k.bild(0).zurueck, false);
-  k.tu('ansehen', 0, k.key('a4'));
+  k.tu('zurAktuellen', 0);
+  k.weiter(0);
   k.tu('ansehen', 0, k.key('a5'));
   assert.equal(zurueck(), 'a4');
   assert.equal(k.bild(0).aktuell, true);

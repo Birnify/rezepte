@@ -838,6 +838,7 @@ export const weiter = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine,
     // Wer weitergeht, beendet frühere Timer dieses Teils. Lief einer noch, sagt es die nächste Karte: Kein laufender Timer verschwindet stumm.
     const [weg] = liefen.filter((t) => !findeTimer(t.id)).sort((a, b) => b.ende - a.ende);
     if (weg) s.ruecknahme = { key: weg.id, stand, timer: weg };
+    eben = { vorgang: k.id, von: schritt.key, nach: s.jetzt };
   } else {
     const { schritt: dran } = naechsterSchritt(teile, merkVon(s, ofen), jetzt);
     if (!dran) return false;
@@ -906,6 +907,30 @@ function vorigeKarte(k) {
   return ab < 0 ? null : s.verlauf[ab];
 }
 
+/**
+ * Das letzte „Weiter": { vorgang, von, nach }. Nur im Speicher: Es gilt für den Tipp gleich danach.
+ */
+let eben = null;
+
+/**
+ * „Zurück" gleich nach „Weiter" öffnet den Schritt wieder: Wer nur lesen wollte, was kommt, hat nichts abgehakt (Sören, 02.01.2027).
+ * Nicht, wenn das „Weiter" eine Wartezeit gestartet oder einen Timer beendet hat oder an der neuen Karte schon ein Timer läuft.
+ */
+function oeffneWieder(k, karte) {
+  const { s, schritte } = k;
+  const schritt = mitKey(schritte, karte);
+  const geht = eben && eben.vorgang === k.id && eben.von === karte && eben.nach === s.jetzt && !s.ansicht && !s.ruecknahme
+    && s.fertig.at(-1) === karte && schritt && !schritt.gang && !istFrei(schritt) && !eigenerTimer(k.id, s.jetzt);
+  eben = null;
+  if (!geht) return false;
+  s.fertig = s.fertig.filter((x) => x !== karte);
+  if (s.ofen?.[karte]) delete s.ofen[karte];
+  s.verlauf = s.verlauf.filter((x) => x !== karte);
+  s.jetzt = karte;
+  vergiss(s, 'platz', 'ausPause');
+  return true;
+}
+
 /** „Zurück": einen Schritt zurück, nach „Jetzt schon weiter" wieder in die Pause. */
 export const zurueckBlaettern = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine, jetzt, (k) => {
   const { s } = k;
@@ -916,6 +941,7 @@ export const zurueckBlaettern = (r, bausteine, jetzt = Date.now()) => handle(r, 
   }
   const karte = vorigeKarte(k);
   if (karte == null) return false;
+  if (oeffneWieder(k, karte)) return true;
   delete s.ruecknahme;
   if (karte === s.jetzt) {
     vergiss(s, 'ansicht', 'platz');
