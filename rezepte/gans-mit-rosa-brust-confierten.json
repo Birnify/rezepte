@@ -123,18 +123,18 @@
           "hinweis": "Das ist die „Krone“"
         },
         {
-          "id": "s15",
-          "text": "Zum Überbrühen reichlich Wasser auf **Stufe 9** aufkochen.",
-          "timer": 10,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "das Wasser sprudelnd kocht"
-        },
-        {
           "id": "s03",
           "text": "Rückgrat, Flügel und Hals in Stücke hacken.",
           "timer": null,
-          "waehrend": "poekeln/s15"
+          "waehrend": null
+        },
+        {
+          "id": "s15",
+          "text": "Zum Überbrühen **{3} l** Wasser zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 7,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht"
         },
         {
           "id": "s04",

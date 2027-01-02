@@ -120,8 +120,8 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "In einem kleinen Topf Wasser auf **Stufe 9** aufkochen.",
-          "timer": 5,
+          "text": "In einem kleinen Topf **{0,5} l** Wasser zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 2,
           "waehrend": null,
           "frei": true,
           "fertig": "das Wasser sprudelnd kocht"
@@ -131,6 +131,7 @@
           "text": "Das Ei mit einem Löffel hineinlegen und **10 Minuten** auf **Stufe 6** hart kochen.",
           "timer": 10,
           "waehrend": null,
+          "hinweis": "Ohne Deckel kochen.",
           "frei": true,
           "fertig": "die Zeit um ist; dann ist das Eigelb fest"
         },

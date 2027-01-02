@@ -128,8 +128,8 @@
       "schritte": [
         {
           "id": "s03",
-          "text": "Reichlich Wasser mit Salz auf **Stufe 9** aufkochen.",
-          "timer": 8,
+          "text": "**{2} l** Wasser mit Salz zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 5,
           "frei": true,
           "waehrend": null,
           "fertig": "das Wasser sprudelnd kocht"
@@ -141,7 +141,7 @@
           "frei": false,
           "waehrend": null,
           "fertig": "die Bohnen fast gar, aber noch bissfest sind",
-          "hinweis": "Danach den Herd ausschalten."
+          "hinweis": "Ohne Deckel kochen. Danach den Herd ausschalten."
         },
         {
           "id": "s02",

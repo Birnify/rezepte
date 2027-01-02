@@ -118,8 +118,8 @@
         },
         {
           "id": "s02",
-          "text": "Salzwasser in einem Topf auf **Stufe 9** aufkochen, ca. **10 Minuten**.",
-          "timer": 10,
+          "text": "**{1} l** Salzwasser im Topf zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 3,
           "waehrend": null,
           "frei": true,
           "fertig": "das Wasser sprudelnd kocht"
@@ -131,26 +131,20 @@
           "waehrend": "auflauf/s02"
         },
         {
-          "id": "s04",
-          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
-          "timer": null,
-          "waehrend": "auflauf/s02",
-          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" }
-        },
-        {
-          "id": "s05",
-          "text": "Hackfleisch in **1 EL** Öl in der Edelstahlpfanne auf **Stufe 7** braten.",
-          "timer": null,
-          "waehrend": "auflauf/s02",
-          "fertig": "es krümelig und gebräunt ist"
-        },
-        {
           "id": "s03",
           "text": "Süßkartoffeln ins kochende Salzwasser geben und **8 Minuten** auf **Stufe 5** knapp gar kochen.",
           "timer": 8,
           "frei": true,
           "waehrend": null,
+          "hinweis": "Offen kochen. Läutet der Timer, gleich abgießen.",
           "fertig": "ein Messer mit leichtem Widerstand hineingleitet"
+        },
+        {
+          "id": "s05",
+          "text": "Hackfleisch in **1 EL** Öl in der Edelstahlpfanne auf **Stufe 7** braten.",
+          "timer": null,
+          "waehrend": "auflauf/s03",
+          "fertig": "es krümelig und gebräunt ist"
         },
         {
           "id": "s06",
@@ -168,35 +162,44 @@
           "hinweis": "Nur die Platte unter der Pfanne ausschalten, der Topf kocht weiter."
         },
         {
+          "id": "s04",
+          "text": "Backofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "waehrend": null,
+          "geraet": { "name": "ofen", "grad": 200, "art": "Ober-/Unterhitze" },
+          "frei": true,
+          "fertig": "der Ofen die Temperatur erreicht hat"
+        },
+        {
           "id": "s08",
           "text": "Süßkartoffeln abgießen und kurz ausdampfen lassen.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "auflauf/s04",
           "hinweis": "Topfplatte ausschalten."
         },
         {
           "id": "s09",
           "text": "Die Hälfte der Scheiben in eine Auflaufform legen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "auflauf/s04"
         },
         {
           "id": "s10",
           "text": "Je die Hälfte Hackfleisch und Feta darübergeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "auflauf/s04"
         },
         {
           "id": "s11",
           "text": "Restliche Süßkartoffeln, restliches Hackfleisch und restlichen Feta darüberschichten.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "auflauf/s04"
         },
         {
           "id": "s12",
           "text": "Sahne mit Salz und Pfeffer würzen, darübergießen und Mozzarella darüberstreuen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "auflauf/s04"
         },
         {
           "id": "s13",

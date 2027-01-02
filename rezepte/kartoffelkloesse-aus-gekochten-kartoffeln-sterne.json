@@ -262,40 +262,41 @@
       ],
       "schritte": [
         {
+          "id": "s01",
+          "text": "Kalte Kartoffelmasse wiegen, es sollen ca. **{430} g** sein.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Stärke: 20 % der Masse"
+        },
+        {
           "id": "s04",
-          "text": "**3 l** Wasser mit **30 g** Salz auf **Stufe 9** aufkochen.",
-          "timer": 15,
+          "text": "**3 l** Wasser mit **30 g** Salz zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 7,
           "frei": true,
           "waehrend": null,
           "fertig": "das Wasser sprudelnd kocht"
         },
         {
-          "id": "s01",
-          "text": "Kalte Kartoffelmasse wiegen, es sollen ca. **{430} g** sein.",
+          "id": "s02",
+          "text": "Die Masse mit ca. **85 g** Stärke, Eigelb, **5 g** Salz und Muskat mischen.",
+          "timer": null,
+          "waehrend": "kloesse/s04"
+        },
+        {
+          "id": "s03",
+          "text": "In höchstens **1 Minute** zu glattem, formbarem Teig verkneten.",
           "timer": null,
           "waehrend": "kloesse/s04",
-          "hinweis": "Stärke: 20 % der Masse"
+          "direkt": true,
+          "hinweis": "Länger: zäh und klebrig"
         },
         {
           "id": "s05",
           "text": "Auf **Stufe 4** zurückschalten, das Wasser soll nur sieden.",
           "timer": null,
           "waehrend": null,
-          "fertig": "das Wasser ca. 90 °C hat und nur einzelne Bläschen aufsteigen"
-        },
-        {
-          "id": "s02",
-          "text": "Die Masse mit ca. **85 g** Stärke, Eigelb, **5 g** Salz und Muskat mischen.",
-          "timer": null,
-          "waehrend": null
-        },
-        {
-          "id": "s03",
-          "text": "In höchstens **1 Minute** zu glattem, formbarem Teig verkneten.",
-          "timer": null,
-          "waehrend": null,
-          "direkt": true,
-          "hinweis": "Länger: zäh und klebrig"
+          "fertig": "das Wasser ca. 90 °C hat und nur einzelne Bläschen aufsteigen",
+          "hinweis": "Den Deckel abnehmen."
         },
         {
           "id": "s06",

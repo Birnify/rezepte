@@ -382,8 +382,8 @@
         },
         {
           "id": "s14",
-          "text": "**3 l** Wasser auf **Stufe 9** aufkochen und **30 g** Salz lösen.",
-          "timer": 15,
+          "text": "**3 l** Wasser zugedeckt auf **Stufe 9** aufkochen und **30 g** Salz lösen.",
+          "timer": 7,
           "frei": true,
           "waehrend": null,
           "fertig": "das Wasser sprudelnd kocht",
@@ -409,7 +409,7 @@
           "text": "Auf **Stufe 5** zurückschalten, das Wasser wallt nur leise.",
           "timer": null,
           "waehrend": null,
-          "hinweis": "Sprudelt es, eine Stufe herunter"
+          "hinweis": "Deckel ab. Sprudelt es, eine Stufe herunter."
         },
         {
           "id": "s21",

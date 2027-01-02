@@ -603,31 +603,31 @@
           "waehrend": null
         },
         {
-          "id": "s02",
-          "text": "Einen großen Topf Wasser ohne Salz auf **Stufe 9** aufkochen, ca. **12 Minuten**.",
-          "timer": 12,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "das Wasser sprudelnd kocht"
-        },
-        {
           "id": "s03",
           "text": "Je Portion eine Schale mit heißem Wasser aus dem Wasserkocher füllen und so vorwärmen.",
           "timer": null,
-          "waehrend": "anrichten/s02"
+          "waehrend": null
         },
         {
           "id": "s15",
           "text": "Die ganzen Eier in eine Schüssel mit heißem, nicht kochendem Wasser legen.",
           "timer": null,
-          "waehrend": "anrichten/s02",
+          "waehrend": null,
           "hinweis": "Sie sollen nur ihre Kälte verlieren, etwa 5 Minuten."
         },
         {
           "id": "s04",
           "text": "Das Küchengarn von der Rolle entfernen und je Portion **3 Scheiben** von **5 mm** abschneiden.",
           "timer": null,
-          "waehrend": "anrichten/s02"
+          "waehrend": null
+        },
+        {
+          "id": "s02",
+          "text": "**{4} l** Wasser ohne Salz im großen Topf zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht"
         },
         {
           "id": "s05",
@@ -649,13 +649,13 @@
           "id": "s08",
           "text": "Die vorgewärmten Schalen ausgießen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s02"
         },
         {
           "id": "s09",
           "text": "Je Schale **35 ml** Tare (2,5 EL) und **1 EL** Aromaöl hineingeben.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s02"
         },
         {
           "id": "s11",

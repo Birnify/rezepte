@@ -304,19 +304,19 @@
           "hinweis": "Mindestens 30 Min., höchstens 2 Std."
         },
         {
+          "id": "s01",
+          "text": "Den Pastateig mit wenig Mehl und der Nudelmaschine bis zur vorletzten Stufe ausrollen (ca. **1 mm**).",
+          "timer": null,
+          "waehrend": null
+        },
+        {
           "id": "s04",
-          "text": "**3 l** Wasser mit **30 g** Salz auf **Stufe 9** aufkochen.",
-          "timer": 15,
+          "text": "**3 l** Wasser mit **30 g** Salz zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 7,
           "frei": true,
           "waehrend": null,
           "fertig": "das Wasser sprudelnd kocht",
           "hinweis": "Daneben eine Schüssel mit kaltem Leitungswasser bereitstellen."
-        },
-        {
-          "id": "s01",
-          "text": "Den Pastateig mit wenig Mehl und der Nudelmaschine bis zur vorletzten Stufe ausrollen (ca. **1 mm**).",
-          "timer": null,
-          "waehrend": "pasta/s04"
         },
         {
           "id": "s02",
@@ -337,7 +337,7 @@
           "timer": 0.5,
           "frei": false,
           "waehrend": null,
-          "hinweis": "Nach der letzten Platte den Herd ausschalten."
+          "hinweis": "Deckel ab. Nach der letzten Platte den Herd ausschalten."
         },
         {
           "id": "s06",

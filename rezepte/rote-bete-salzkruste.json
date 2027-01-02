@@ -344,8 +344,8 @@
       "schritte": [
         {
           "id": "s05",
-          "text": "**{=1} l** Wasser im Topf auf **Stufe 9** aufkochen und eine Schüssel mit Eiswasser richten.",
-          "timer": 5,
+          "text": "**{=1} l** Wasser im Topf zugedeckt auf **Stufe 9** aufkochen und eine Schüssel mit Eiswasser richten.",
+          "timer": 3,
           "frei": true,
           "waehrend": "espuma/s04",
           "fertig": "das Wasser kocht"

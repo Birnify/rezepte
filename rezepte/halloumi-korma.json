@@ -219,19 +219,10 @@
           "fertig": "die Zwiebeln glasig sind und der Knoblauch duftet"
         },
         {
-          "id": "s17",
-          "text": "**250 ml** Wasser mit Salz im Topf auf **Stufe 9** aufkochen.",
-          "timer": 5,
-          "waehrend": "korma/s02",
-          "frei": true,
-          "fertig": "das Wasser sprudelnd kocht",
-          "hinweis": "Für gelben Reis etwas Curry oder Kurkuma ins Wasser geben."
-        },
-        {
           "id": "s06",
           "text": "Paprika und Zucchini zugeben und **6–8 Minuten** auf **Stufe 6** braten.",
           "timer": 6,
-          "waehrend": "korma/s17",
+          "waehrend": "korma/s02",
           "direkt": true,
           "frei": false,
           "fertig": "das Gemüse gar ist, aber noch Biss hat"
@@ -241,9 +232,24 @@
           "text": "Currypulver, Kurkumapulver, Garam Masala, Ras el Hanout und Tikka-Masala-Paste **1 Minute** auf **Stufe 4** mitrösten, die Pfanne vom Kochfeld ziehen.",
           "timer": 1,
           "frei": false,
-          "waehrend": "korma/s17",
+          "waehrend": "korma/s02",
           "direkt": true,
           "hinweis": "Danach die Pfanne vom Herd ziehen."
+        },
+        {
+          "id": "s17",
+          "text": "**250 ml** Wasser mit Salz im Topf zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 2,
+          "waehrend": "korma/s02",
+          "frei": true,
+          "fertig": "das Wasser sprudelnd kocht",
+          "hinweis": "Für gelben Reis etwas Curry oder Kurkuma ins Wasser geben."
+        },
+        {
+          "id": "s07",
+          "text": "Die eingeweichten **65 g** Cashewkerne abgießen.",
+          "timer": null,
+          "waehrend": "korma/s17"
         },
         {
           "id": "s18",
@@ -253,12 +259,6 @@
           "fertig": "die Körner gar sind und kein Wasser mehr steht",
           "hinweis": "Danach Herd aus, zugedeckt stehen lassen.",
           "waehrend": null
-        },
-        {
-          "id": "s07",
-          "text": "Die eingeweichten **65 g** Cashewkerne abgießen.",
-          "timer": null,
-          "waehrend": "korma/s18"
         },
         {
           "id": "s08",

@@ -68,14 +68,16 @@ test('Gans: Krone vorbereiten liegt im Weichwerden des Schmalzes, der Grill in d
   assert.deepEqual(folge(GANS, ['anrichten']).namen, [ofen, ...rest].map((s) => `anrichten/${s.id}`));
 });
 
-test('Raviolo: Teller, Püree, Jus und zuletzt die Pilze liegen in der Wartezeit des Wassers', () => {
-  const wasser = schritt(RAVIOLO, 'raviolo', 'reichlich Wasser');
-  assert.ok(wasser.timer === 15 && wasser.frei);
-  const drin = teil(RAVIOLO, 'raviolo').schritte.filter((s) => s.waehrend === `raviolo/${wasser.id}`);
-  assert.deepEqual(drin.map((s) => /^(Tiefe Teller|Püree|Speisestärke|Die Jus vom Herd|Mit dem Balsamico|Kräuterseitlinge|Die Pilze wenden|\*\*25 g\*\* Butter)/.exec(s.text)?.[1]),
-    ['Tiefe Teller', 'Püree', 'Speisestärke', 'Die Jus vom Herd', 'Mit dem Balsamico', 'Kräuterseitlinge', 'Die Pilze wenden', '**25 g** Butter']);
+test('Raviolo: Das Wasser kommt erst auf, wenn die Pilze braten, und kocht zum Sieden-Schritt', () => {
+  const wasser = schritt(RAVIOLO, 'raviolo', 'größten Topf');
+  assert.ok(wasser.timer === 7 && wasser.frei);
   const { namen } = folge(RAVIOLO);
   const ab = namen.indexOf(`raviolo/${wasser.id}`);
+  // Teller, Püree und Jus sind fertig, die Pilze liegen schon in der Pfanne: Sonst kocht das Wasser minutenlang leer.
+  const davor = ['Tiefe Teller', 'Püree auf', 'Speisestärke', 'Die Jus vom Herd', 'Mit dem Balsamico', 'Kräuterseitlinge'].map((text) => schritt(RAVIOLO, 'raviolo', text));
+  assert.deepEqual(namen.slice(ab - davor.length, ab), davor.map((s) => `raviolo/${s.id}`));
+  const drin = teil(RAVIOLO, 'raviolo').schritte.filter((s) => s.waehrend === `raviolo/${wasser.id}`);
+  assert.deepEqual(drin.map((s) => /^(Die Pilze wenden|\*\*25 g\*\* Butter)/.exec(s.text)?.[1]), ['Die Pilze wenden', '**25 g** Butter']);
   // Die Butter schäumt, bevor die Ravioli ins Wasser gehen: Danach gart das Eigelb nach.
   const erwartet = [...drin, ...['nur sieden', 'in einer breiten Pfanne', 'Steinpilzpulver', 'als Spiegel', 'nacheinander einlegen', 'überglänzen']
     .map((text) => schritt(RAVIOLO, 'raviolo', text))];

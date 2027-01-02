@@ -153,26 +153,17 @@
           "direkt": true
         },
         {
-          "id": "s07",
-          "text": "**2 l** Wasser mit **15 g** grobem Salz auf **Stufe 9** aufkochen.",
-          "timer": 10,
-          "frei": true,
-          "waehrend": null,
-          "hinweis": "Zugedeckt. Kocht es zu früh: auf Stufe 3 warten lassen.",
-          "fertig": "das Wasser sprudelnd kocht"
-        },
-        {
           "id": "s04",
           "text": "**{2}** tiefe Teller im Backofen bei **60 °C** Ober-/Unterhitze vorwärmen; ist der Ofen belegt, mit heißem Wasser.",
           "timer": null,
-          "waehrend": "carbonara/s07"
+          "waehrend": null
         },
         {
           "id": "s09",
           "text": "Guanciale in die kalte Edelstahlpfanne geben und ca. **12 Minuten** auf **Stufe 4** auslassen, gelegentlich wenden.",
           "timer": 12,
           "frei": false,
-          "waehrend": "carbonara/s07",
+          "waehrend": null,
           "fertig": "der Guanciale goldbraun und außen knusprig ist",
           "hinweis": "Die Pfeffer-Pfanne geht, vorher abkühlen lassen."
         },
@@ -180,15 +171,24 @@
           "id": "s10",
           "text": "Ein Drittel vom Guanciale, die knusprigsten Stücke, für die Garnitur auf Küchenpapier legen.",
           "timer": null,
-          "waehrend": "carbonara/s07",
+          "waehrend": null,
           "direkt": true
         },
         {
           "id": "s11",
           "text": "Herd ausschalten, die Hälfte der Pfefferkörner ins heiße Fett geben und ziehen lassen.",
           "timer": null,
-          "waehrend": "carbonara/s07",
+          "waehrend": null,
           "direkt": true
+        },
+        {
+          "id": "s07",
+          "text": "**2 l** Wasser mit **15 g** grobem Salz zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Kocht es zu früh: auf Stufe 3 warten lassen.",
+          "fertig": "das Wasser sprudelnd kocht"
         },
         {
           "id": "s12",
@@ -215,7 +215,7 @@
           "timer": 7,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Vorher Stufe 9, dann Stufe 7. Timer gilt für 11 Min. laut Packung.",
+          "hinweis": "Deckel ab. Vorher Stufe 9, dann Stufe 7. Timer gilt für 11 Min. laut Packung.",
           "dabei": "anfangs umrühren"
         },
         {

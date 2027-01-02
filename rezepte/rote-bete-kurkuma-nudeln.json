@@ -147,25 +147,16 @@
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "**2,5 l** Wasser mit **20 g** Salz zugedeckt auf **Stufe 9** aufkochen.",
-          "timer": 12,
-          "frei": true,
-          "waehrend": null,
-          "hinweis": "Kocht es, bevor die Sauce köchelt: zugedeckt auf Stufe 5 zurückschalten.",
-          "fertig": "das Wasser sprudelnd kocht"
-        },
-        {
           "id": "s02",
           "text": "**50 g** rote Zwiebeln schälen und fein würfeln.",
           "timer": null,
-          "waehrend": "rote-bete-nudeln/s01"
+          "waehrend": null
         },
         {
           "id": "s03",
           "text": "**100 g** Rote Bete schälen und fein reiben.",
           "timer": null,
-          "waehrend": "rote-bete-nudeln/s01",
+          "waehrend": null,
           "hinweis": "Färbt stark: Handschuhe tragen, kein Holzbrett nehmen."
         },
         {
@@ -173,16 +164,25 @@
           "text": "**15 g** Sonnenblumenkerne in einem Topf ohne Fett **3 Minuten** auf **Stufe 5** rösten, herausnehmen.",
           "timer": 3,
           "frei": false,
-          "waehrend": "rote-bete-nudeln/s01",
-          "hinweis": "Oft rühren. Den Topf gleich für die Sauce weiterbenutzen.",
+          "waehrend": null,
+          "hinweis": "Oft rühren. Topf vom Feld ziehen, er wird gleich für die Sauce gebraucht.",
           "fertig": "die Kerne goldbraun sind und duften"
         },
         {
+          "id": "s01",
+          "text": "Im großen Topf **2,5 l** Wasser mit **20 g** Salz zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 7,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Kocht es, bevor die Sauce köchelt: zugedeckt auf Stufe 5 zurückschalten.",
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
           "id": "s05",
-          "text": "**0,5 EL** Olivenöl im Topf erhitzen, die Zwiebeln darin **3 Minuten** auf **Stufe 5** andünsten.",
+          "text": "**0,5 EL** Olivenöl im Topf vom Rösten erhitzen, die Zwiebeln darin **3 Minuten** auf **Stufe 5** andünsten.",
           "timer": 3,
           "frei": false,
-          "waehrend": null,
+          "waehrend": "rote-bete-nudeln/s01",
           "fertig": "die Zwiebeln glasig sind, ohne Farbe"
         },
         {
@@ -190,14 +190,14 @@
           "text": "Die Rote Bete zugeben und **1 Minute** unter Rühren mitbraten.",
           "timer": 1,
           "frei": false,
-          "waehrend": null,
+          "waehrend": "rote-bete-nudeln/s01",
           "direkt": true
         },
         {
           "id": "s07",
           "text": "**100 ml** Mandeldrink, **1 EL** Sojasauce, **0,5 TL** Gemüsebrühepulver und **1 TL** Kurkumapulver einrühren und aufkochen.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "rote-bete-nudeln/s01",
           "direkt": true,
           "hinweis": "Dabei rühren, der Mandeldrink setzt leicht an. Kurkuma färbt."
         },
@@ -216,7 +216,7 @@
           "timer": 8,
           "frei": true,
           "waehrend": "rote-bete-nudeln/s08",
-          "hinweis": "Auf Stufe 9 hinein, dann Stufe 7. Anfangs umrühren. Dinkel wird schnell weich.",
+          "hinweis": "Deckel ab. Auf Stufe 9 hinein, dann Stufe 7. Anfangs umrühren. Dinkel wird schnell weich.",
           "fertig": "sie weich sind, innen aber noch leichten Biss haben"
         },
         {

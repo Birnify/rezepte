@@ -396,8 +396,8 @@
       "schritte": [
         {
           "id": "s06",
-          "text": "Reichlich Wasser für die Tagliatelle mit **10 g** Salz je Liter auf **Stufe 9** aufkochen.",
-          "timer": 15,
+          "text": "**{5} l** Wasser für die Tagliatelle mit **10 g** Salz je Liter zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 12,
           "frei": true,
           "waehrend": null,
           "fertig": "das Wasser sprudelnd kocht"
@@ -420,7 +420,7 @@
           "text": "Tagliatelle ins Wasser geben und **1 Minute** kürzer kochen, als die Packung angibt.",
           "timer": 8,
           "waehrend": null,
-          "hinweis": "Timer gilt für 9 Min. laut Packung. Sie garen in der Sauce nach.",
+          "hinweis": "Deckel ab. Timer gilt für 9 Min. laut Packung. Sie garen in der Sauce nach.",
           "frei": true,
           "dabei": "anfangs umrühren"
         },

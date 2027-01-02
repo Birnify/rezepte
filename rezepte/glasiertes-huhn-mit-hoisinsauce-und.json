@@ -163,8 +163,8 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**250 ml** Wasser mit Salz im Topf auf **Stufe 9** aufkochen.",
-          "timer": 5,
+          "text": "**250 ml** Wasser mit Salz im Topf zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 2,
           "waehrend": "marinade/s04",
           "frei": true,
           "fertig": "das Wasser sprudelnd kocht"
@@ -197,7 +197,8 @@
       "arbeit": 15,
       "haelt": 2,
       "braucht": [
-        "marinade"
+        "marinade",
+        "reis"
       ],
       "geraete": [
         "Wok oder große Pfanne",
@@ -256,19 +257,19 @@
           "id": "s01",
           "text": "Frühlingszwiebeln schräg in Ringe schneiden, weiße und grüne Teile trennen.",
           "timer": null,
-          "waehrend": "marinade/s04"
+          "waehrend": "reis/s01"
         },
         {
           "id": "s02",
           "text": "Knoblauch und Ingwer schälen und fein hacken.",
           "timer": null,
-          "waehrend": "marinade/s04"
+          "waehrend": "reis/s02"
         },
         {
           "id": "s03",
           "text": "Ein feines Sieb über eine Schüssel hängen.",
           "timer": null,
-          "waehrend": "marinade/s04"
+          "waehrend": "reis/s02"
         },
         {
           "id": "s04",

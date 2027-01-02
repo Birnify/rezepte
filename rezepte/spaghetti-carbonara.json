@@ -105,18 +105,18 @@
       ],
       "schritte": [
         {
-          "id": "s01",
-          "text": "**2 l** Wasser mit **15 g** Salz auf **Stufe 9** aufkochen.",
-          "timer": 10,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "das Wasser sprudelnd kocht"
-        },
-        {
           "id": "s08",
           "text": "Schwarte vom Guanciale schneiden. **100 g** Guanciale in **1 cm** breite Streifen schneiden.",
           "timer": null,
-          "waehrend": "carbonara/s01"
+          "waehrend": null
+        },
+        {
+          "id": "s01",
+          "text": "**2 l** Wasser mit **15 g** Salz zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht"
         },
         {
           "id": "s09",
@@ -137,7 +137,7 @@
           "timer": 9,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Auf Stufe 7, anfangs umrühren. Nicht abgießen: Nudelwasser wird gebraucht.",
+          "hinweis": "Deckel ab, Stufe 7, anfangs umrühren. Nicht abgießen: Nudelwasser wird gebraucht.",
           "fertig": "sie weich sind, innen aber noch leichten Biss haben"
         },
         {

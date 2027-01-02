@@ -270,25 +270,16 @@
       ],
       "schritte": [
         {
-          "id": "s05",
-          "text": "Einen großen Topf Wasser auf **Stufe 9** aufkochen, ca. **12 Minuten**.",
-          "timer": 12,
-          "frei": true,
-          "waehrend": null,
-          "fertig": "das Wasser sprudelnd kocht",
-          "hinweis": "Für die Spaghetti. Danach zugedeckt auf Stufe 3 heiß halten."
-        },
-        {
           "id": "s01",
           "text": "Schalotte fein würfeln und in einer großen Pfanne in **1 EL** Olivenöl auf **Stufe 4–5** glasig dünsten.",
           "timer": null,
-          "waehrend": "weinbasis/s05"
+          "waehrend": null
         },
         {
           "id": "s02",
           "text": "Mit Weißwein ablöschen.",
           "timer": null,
-          "waehrend": "weinbasis/s05",
+          "waehrend": null,
           "direkt": true
         },
         {
@@ -296,7 +287,7 @@
           "text": "In **8–10 Minuten** auf **Stufe 6–7** auf **ein Drittel** einkochen.",
           "timer": 8,
           "frei": false,
-          "waehrend": "weinbasis/s05",
+          "waehrend": null,
           "direkt": true
         },
         {
@@ -379,21 +370,23 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Das Nudelwasser auf **Stufe 9** wieder aufkochen und kräftig mit Salz würzen.",
-          "timer": null,
-          "waehrend": null
+          "text": "Den großen Topf mit **{2} l** Wasser kräftig salzen und zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht"
         },
         {
           "id": "s07",
           "text": "Weißweinbasis in ihrer Pfanne auf **Stufe 5** erhitzen und vom Herd nehmen.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s08",
           "text": "**60 g** kalte Butter stückchenweise einrühren.",
           "timer": null,
-          "waehrend": null,
+          "waehrend": "anrichten/s01",
           "direkt": true,
           "fertig": "die Sauce glänzt und leicht cremig ist",
           "hinweis": "Bricht die Sauce: {=1} EL kaltes Wasser einrühren."
@@ -402,7 +395,7 @@
           "id": "s09",
           "text": "Sauce mit Zitronensaft, Salz und Pfeffer abschmecken.",
           "timer": null,
-          "waehrend": null
+          "waehrend": "anrichten/s01"
         },
         {
           "id": "s02",
@@ -411,7 +404,7 @@
           "waehrend": null,
           "frei": true,
           "fertig": "sie noch deutlich Biss haben",
-          "hinweis": "Läutet der Timer: sofort Nudelwasser abschöpfen und abgießen."
+          "hinweis": "Deckel ab, Stufe 7. Läutet der Timer: sofort Nudelwasser abschöpfen und abgießen."
         },
         {
           "id": "s04",
