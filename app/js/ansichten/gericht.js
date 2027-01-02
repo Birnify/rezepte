@@ -2,12 +2,14 @@
 import { offenesBlatt, oeffneBlatt, schliesseBlatt } from '../kern/blatt.js';
 import { verlasse } from '../kern/router.js';
 import { adresse } from '../adressen.js';
-import { esc, tagDatum, heute, portionenText, kurz } from '../helfer.js';
-import { rezept, baustein, erledigt, portionen } from '../modell/rezepte.js';
+import { esc, tagDatum, heute, anzahl, kurz } from '../helfer.js';
+import { rezept, baustein, erledigt } from '../modell/rezepte.js';
+import { portionenWahl, stellePortionen } from '../modell/portionen.js';
+import { schrittZahl } from '../modell/ganzesrezept.js';
 import { terminFuer, tagVon, setzeTag, planEintrag } from '../modell/plan.js';
 import { wartet } from '../modell/lebenslauf.js';
 import { teileNachTag, fortschritt } from '../modell/tagesplan.js';
-import { foto, titelfoto, pfeil } from '../ui/bausteine.js';
+import { titelfoto, pfeil } from '../ui/bausteine.js';
 import { breit } from '../ui/lage.js';
 import { aktionsSymbol, zeilenSymbol } from '../ui/icons.js';
 import { zurueckZeile, zurueckKnopf } from '../ui/leisten.js';
@@ -18,15 +20,13 @@ import { entfernen } from './teile/entfernen.js';
 import { hakeTeilAb } from './teile/teilstand.js';
 import { planTeil } from './teile/planteil.js';
 import { zutatenKarte } from './teile/allezutaten.js';
+import { portionenRegler } from './teile/portionswahl.js';
 
-/** `bild`: Foto oder Symbol vorn. */
-function kopfKarte(r, t, bild) {
-  const wann = t ? `${tagDatum(t.datum)} · ${esc(t.zeit)}` : 'ohne Termin';
-  return `<a class="karte zeile gross-zeile" href="${esc(adresse.rezept(r.id))}">
-          ${bild}
-          <span class="zeile-text"><b>Rezept ansehen</b><small>${wann} · <span class="ganz">${portionenText(portionen(r))}</span></small></span>
-          ${pfeil}</a>`;
-}
+/** Portionen stellen und das ganze Rezept lesen, ohne Umweg über die Rezeptseite (Sören, 02.01.2027). */
+const rezeptKarte = (r) => `<div class="karte portionenkarte">${portionenRegler(portionenWahl(r, { mitTermin: true }), 'portion')}`
+  + `<a class="zeile" href="${esc(adresse.ganz(r.id))}"><b class="zeile-text">Ganzes Rezept</b><small>${anzahl(schrittZahl(r), 'Schritt', 'Schritte')}</small>${pfeil}</a></div>`;
+
+const wannText = (t) => (t ? `Essen ${tagDatum(t.datum)} um ${esc(t.zeit)}` : 'ohne Termin');
 
 function tagWahlKnopf(t, b) {
   const tag = tagDatum(tagVon(t, b));
@@ -62,18 +62,19 @@ const teile = (r, t) => `${t ? '' : '<p class="neben">Mit einem Termin verteilt 
 const eineSpalte = (r, t) => `${zurueckZeile(adresse.plan())}
       <div class="seite eng" data-lage>
         <h1>${esc(kurz(r))}</h1>
-        ${kopfKarte(r, t, foto(r, 'zeilenbild', 'width="48" height="48"'))}
+        <p class="neben">${wannText(t)}</p>
+        ${rezeptKarte(r)}
         ${teile(r, t)}
       </div>`;
 
 /** Am Tablet: Foto und Zutaten links, die Teile mit ihren Tagen rechts (V-D25, V-D32). Der Kopf steht rechts oben (app.css), im Dokument zuerst. */
 function zweiSpalten(r, t) {
   const { fertig, von } = fortschritt(r);
-  const wann = t ? `Essen ${tagDatum(t.datum)} um ${esc(t.zeit)}` : 'ohne Termin';
+  const wann = wannText(t);
   return `<div class="zweispalter gerichtseite" data-lage>
       <div class="kopftext"><h1>${esc(kurz(r))}</h1><p class="neben">${wann} · ${fertig} von ${von} Teilen erledigt</p></div>
       <div class="spaltenteil"><div class="kopfbild">${titelfoto(r, 'kopf')}${zurueckKnopf(adresse.plan(), 'glas schwebt')}</div>
-        ${kopfKarte(r, t, zeilenSymbol('rezepte'))}
+        ${rezeptKarte(r)}
         ${zutatenKarte(r)}</div>
       <div class="spaltenteil">
         ${teile(r, t)}
@@ -86,6 +87,7 @@ const herausnehmen = (r) => () => { schliesseBlatt(() => { entfernen(r.id); verl
 const aktionen = (r) => ({
   ...blattAktionen({ herausnehmen: herausnehmen(r) }),
   ausDemPlanNehmen: () => { entfernen(r.id); verlasse(adresse.plan()); },
+  portion: (el) => { stellePortionen(r, Number(el.dataset.key)); return true; },
   terminOeffnen: () => { oeffneTermin([r.id], false, heute()); return true; },
   tagOeffnen: (el) => { oeffneBlatt({ art: 'tag', baustein: el.dataset.key }); vergissRollstand('bogen'); return true; },
   tagWahl: (el) => {
