@@ -274,7 +274,7 @@
           "vorbereitung": "frisch gemahlen"
         },
         {
-          "menge": 60,
+          "menge": 30,
           "einheit": "ml",
           "name": "Wasser",
           "vorrat": true
@@ -316,7 +316,7 @@
         },
         {
           "id": "s06",
-          "text": "Tomatenwürfel, **1 Prise** Zucker, Salz, Pfeffer und **60 ml** Wasser zugeben und auf **Stufe 6** aufkochen.",
+          "text": "Tomatenwürfel, **1 Prise** Zucker, Salz, Pfeffer und **30 ml** Wasser zugeben und auf **Stufe 6** aufkochen.",
           "timer": null,
           "waehrend": null,
           "direkt": true,
@@ -324,13 +324,13 @@
         },
         {
           "id": "s07",
-          "text": "Zugedeckt **10–15 Minuten** auf **Stufe 3** köcheln, gelegentlich umrühren.",
+          "text": "Ohne Deckel **10–15 Minuten** auf **Stufe 3** einköcheln, gelegentlich umrühren.",
           "timer": 10,
           "frei": true,
           "dabei": "gelegentlich umrühren",
           "waehrend": null,
-          "hinweis": "Zu flüssig? Zuletzt ohne Deckel köcheln. Danach Herd aus, Deckel drauf.",
-          "fertig": "die Tomaten zerfallen sind und die Sauce leicht eingedickt ist"
+          "hinweis": "Setzt sie an, einen Schluck Wasser zugeben. Danach Herd aus, Deckel drauf.",
+          "fertig": "die Tomaten zerfallen sind und die Sauce dick vom Löffel fällt"
         }
       ]
     },
