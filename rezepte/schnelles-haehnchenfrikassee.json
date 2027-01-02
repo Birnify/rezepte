@@ -7,7 +7,7 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 20,
+    "arbeit": 22,
     "gesamt": 25,
     "amTag": 25
   },
@@ -36,7 +36,7 @@
         "lagerung": null,
         "hinweis": null
       },
-      "arbeit": 20,
+      "arbeit": 22,
       "haelt": 30,
       "merkmale": [],
       "zukaufen": null,
@@ -125,8 +125,8 @@
         },
         {
           "id": "s03",
-          "text": "Das Fleisch im Topf **2–3 Minuten** auf **Stufe 5** rundum anbraten.",
-          "timer": 2,
+          "text": "Das Fleisch im Topf **4–5 Minuten** auf **Stufe 5** rundum anbraten.",
+          "timer": 4,
           "waehrend": null,
           "frei": false,
           "fertig": "das Fleisch außen überall hell ist"

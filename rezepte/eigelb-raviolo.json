@@ -11,7 +11,7 @@
   "portionen": 2,
   "portionenBis": 4,
   "zeiten": {
-    "arbeit": 180,
+    "arbeit": 184,
     "gesamt": 240,
     "amTag": 80
   },
@@ -179,7 +179,7 @@
         },
         {
           "id": "s02",
-          "text": "Das Gemüse mit **30 ml** Öl im Bräter auf **Stufe 8** in zwei Portionen **30 Minuten** kräftig dunkelbraun rösten.",
+          "text": "**30 ml** Öl im Bräter **2 Minuten** auf **Stufe 8** erhitzen, Gemüse darin in zwei Portionen **30 Minuten** kräftig dunkelbraun rösten.",
           "timer": 30,
           "frei": false,
           "waehrend": null,
@@ -253,7 +253,7 @@
           "hinweis": "Gegen Ende Stufe 5, sonst brennt sie an. Für später: binnen 2 Std. kalt stellen."
         }
       ],
-      "arbeit": 85
+      "arbeit": 87
     },
     {
       "id": "nudelteig",
@@ -738,7 +738,7 @@
         },
         {
           "id": "s19",
-          "text": "Kräuterseitlinge in **15 ml** Öl mit Abstand **4 Minuten** auf **Stufe 7** goldbraun braten, bei Bedarf in {=zwei} Pfannen.",
+          "text": "**15 ml** Öl **2 Minuten** auf **Stufe 7** erhitzen, Kräuterseitlinge mit Abstand darin **4 Minuten** goldbraun braten, bei Bedarf in {=zwei} Pfannen.",
           "sache": "pilze",
           "timer": 4,
           "frei": false,
@@ -878,7 +878,7 @@
           "hinweis": "Danach alle Platten ausschalten, den Ofen auch, sobald er leer ist."
         }
       ],
-      "arbeit": 30,
+      "arbeit": 32,
       "haelt": 2,
       "braucht": [
         "jus",

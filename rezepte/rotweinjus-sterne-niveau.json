@@ -10,7 +10,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 45,
+    "arbeit": 48,
     "gesamt": 65,
     "amTag": 10
   },
@@ -50,7 +50,7 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 35,
+      "arbeit": 38,
       "geraete": [
         "Sauteuse",
         "feines Sieb",
@@ -144,8 +144,8 @@
         },
         {
           "id": "s02",
-          "text": "Schalotten und Zucker zugeben und **5–6 Minuten** weich und goldbraun schwitzen.",
-          "timer": 5,
+          "text": "Schalotten und Zucker zugeben und **8–10 Minuten** weich und goldbraun schwitzen.",
+          "timer": 8,
           "frei": false,
           "waehrend": null,
           "direkt": true

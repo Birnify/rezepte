@@ -9,7 +9,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 40,
+    "arbeit": 43,
     "gesamt": 615,
     "amTag": 40
   },
@@ -40,7 +40,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 15,
+      "arbeit": 18,
       "geraete": [
         "Bräter"
       ],
@@ -132,8 +132,8 @@
         },
         {
           "id": "s03",
-          "text": "Den gefrorenen Grünkohl zufügen und unter Rühren ca. **5 Minuten** auftauen lassen.",
-          "timer": 5,
+          "text": "Den gefrorenen Grünkohl zufügen und unter Rühren ca. **8–10 Minuten** auftauen lassen.",
+          "timer": 8,
           "waehrend": null,
           "direkt": true,
           "frei": false,

@@ -7,7 +7,7 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 40,
+    "arbeit": 42,
     "gesamt": 65,
     "amTag": 65
   },
@@ -44,7 +44,7 @@
         "lagerung": null,
         "hinweis": null
       },
-      "arbeit": 40,
+      "arbeit": 42,
       "haelt": 2,
       "merkmale": [],
       "zukaufen": null,
@@ -139,8 +139,8 @@
         },
         {
           "id": "s05",
-          "text": "Pfefferkörner trocken in der Pfanne **1:30 Minuten** auf **Stufe 5** rösten.",
-          "timer": 1.5,
+          "text": "Pfefferkörner trocken in der Pfanne **3–4 Minuten** auf **Stufe 5** rösten.",
+          "timer": 3,
           "frei": false,
           "waehrend": null,
           "fertig": "die Körner duften"

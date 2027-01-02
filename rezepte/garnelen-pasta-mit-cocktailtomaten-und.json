@@ -7,7 +7,7 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 85,
+    "arbeit": 87,
     "gesamt": 120,
     "amTag": 120
   },
@@ -43,7 +43,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 40,
+      "arbeit": 42,
       "geraete": [
         "feines Sieb"
       ],
@@ -102,7 +102,7 @@
         },
         {
           "id": "s04",
-          "text": "Köpfe und Schalen in einem Topf in **2 EL** Olivenöl **5 Minuten** auf **Stufe 8** rösten.",
+          "text": "**2 EL** Olivenöl im Topf **2 Minuten** auf **Stufe 8** erhitzen, Köpfe und Schalen darin **5 Minuten** rösten.",
           "timer": 5,
           "frei": false,
           "waehrend": null

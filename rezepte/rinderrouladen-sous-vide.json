@@ -7,7 +7,7 @@
   "merkmale": ["vorbereitbar"],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 65,
+    "arbeit": 67,
     "gesamt": 790,
     "amTag": 790
   },
@@ -202,7 +202,7 @@
         "lagerung": null,
         "hinweis": null
       },
-      "arbeit": 27,
+      "arbeit": 29,
       "haelt": 5,
       "braucht": [
         "rouladen"
@@ -256,8 +256,8 @@
         },
         {
           "id": "s10",
-          "text": "Karotten und Knollensellerie in **1 EL** Öl in der Edelstahlpfanne auf **Stufe 6** ca. **6 Minuten** rösten.",
-          "timer": 6,
+          "text": "Karotten und Knollensellerie in **1 EL** Öl in der Edelstahlpfanne auf **Stufe 6** ca. **8 Minuten** rösten.",
+          "timer": 8,
           "frei": false,
           "waehrend": null,
           "fertig": "das Gemüse gebräunt ist",

@@ -10,7 +10,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 58,
+    "arbeit": 61,
     "gesamt": 280,
     "amTag": 30
   },
@@ -392,9 +392,9 @@
         },
         {
           "id": "s06",
-          "text": "Ananas mit Abstand ohne Fett auf **Stufe 6** goldbraun braten, je Seite ca. **2 Minuten**, insgesamt **8 Minuten**.",
+          "text": "Ananas mit Abstand ohne Fett auf **Stufe 6** goldbraun braten, je Seite ca. **2 Minuten**, mit Aufheizen **11 Minuten**.",
           "sache": "ananas",
-          "timer": 8,
+          "timer": 11,
           "frei": false,
           "waehrend": "anrichten/s05",
           "hinweis": "Große beschichtete Pfanne, nicht leer vorheizen.",
@@ -443,7 +443,7 @@
           "direkt": true
         }
       ],
-      "arbeit": 20,
+      "arbeit": 23,
       "haelt": 5,
       "braucht": [
         "creme",

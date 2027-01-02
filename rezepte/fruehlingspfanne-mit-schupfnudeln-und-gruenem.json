@@ -9,7 +9,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 35
+    "arbeit": 37
   },
   "bild": "bilder/fruehlingspfanne-mit-schupfnudeln-und-gruenem.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/4030571620506729/Fruehlingspfanne-mit-Schupfnudeln-und-gruenem-Spargel.html",
@@ -39,7 +39,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 35,
+      "arbeit": 37,
       "haelt": 5,
       "zutaten": [
         {
@@ -133,8 +133,8 @@
         },
         {
           "id": "s01",
-          "text": "**15 g** Pinienkerne in der großen Pfanne ohne Fett **3 Minuten** auf **Stufe 5** unter Rühren rösten, in eine Schale geben.",
-          "timer": 3,
+          "text": "**15 g** Pinienkerne in der großen Pfanne ohne Fett **5 Minuten** auf **Stufe 5** unter Rühren rösten, in eine Schale geben.",
+          "timer": 5,
           "frei": false,
           "waehrend": null,
           "hinweis": "Dabeibleiben, sie verbrennen schnell. Die Pfanne wird gleich weiterbenutzt.",

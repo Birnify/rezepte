@@ -9,7 +9,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 45
+    "arbeit": 49
   },
   "bild": "bilder/risotto-mit-gorgonzola-feigen-und-walnuessen.jpg",
   "quelle": "Claude",
@@ -45,7 +45,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 45,
+      "arbeit": 49,
       "haelt": 2,
       "zutaten": [
         {
@@ -161,8 +161,8 @@
         },
         {
           "id": "s05",
-          "text": "Walnusskerne in der Pfanne ohne Fett **3–4 Minuten** auf **Stufe 5** rösten, dann herausnehmen.",
-          "timer": 3,
+          "text": "Walnusskerne in der Pfanne ohne Fett **5–6 Minuten** auf **Stufe 5** rösten, dann herausnehmen.",
+          "timer": 5,
           "frei": false,
           "waehrend": null,
           "hinweis": "Oft schwenken, sie verbrennen schnell.",
@@ -188,8 +188,8 @@
         },
         {
           "id": "s07",
-          "text": "Schalotten in **15 g** Butter im breiten Topf **3 Minuten** auf **Stufe 4** ohne Farbe anschwitzen.",
-          "timer": 3,
+          "text": "Schalotten in **15 g** Butter im breiten Topf **5 Minuten** auf **Stufe 4** ohne Farbe anschwitzen.",
+          "timer": 5,
           "frei": false,
           "waehrend": null,
           "fertig": "sie glasig sind"

@@ -9,7 +9,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 50,
+    "arbeit": 54,
     "gesamt": 2600,
     "amTag": 15
   },
@@ -311,7 +311,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 15,
+      "arbeit": 19,
       "haelt": 10,
       "braucht": [
         "beizlachs",
@@ -394,8 +394,8 @@
         },
         {
           "id": "s05",
-          "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 5** knusprig rösten.",
-          "timer": 2,
+          "text": "Pfanne **2 Minuten** auf **Stufe 5** erhitzen, Brot je Seite **2 Minuten** knusprig rösten.",
+          "timer": 6,
           "frei": false,
           "waehrend": null,
           "hinweis": "Danach den Herd ausschalten.",

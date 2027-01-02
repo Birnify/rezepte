@@ -7,7 +7,7 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 25,
+    "arbeit": 27,
     "gesamt": 35,
     "amTag": 35
   },
@@ -39,7 +39,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 25,
+      "arbeit": 27,
       "haelt": 3,
       "geraete": [
         "Edelstahlpfanne"
@@ -138,8 +138,8 @@
         },
         {
           "id": "s02",
-          "text": "Zwiebeln, Champignons, Paprika ca. **8 Minuten** braten und leicht bräunen lassen.",
-          "timer": 8,
+          "text": "Zwiebeln, Champignons, Paprika auf **Stufe 6** ca. **10 Minuten** braten und leicht bräunen lassen.",
+          "timer": 10,
           "frei": false,
           "waehrend": null,
           "direkt": true,

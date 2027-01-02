@@ -7,7 +7,7 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 94
+    "arbeit": 96
   },
   "bild": "bilder/mantu-afghanische-teigtaschen.jpg",
   "quelle": "",
@@ -111,7 +111,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 12,
+      "arbeit": 14,
       "geraete": [
         "kleiner Topf"
       ],
@@ -172,8 +172,8 @@
         },
         {
           "id": "s03",
-          "text": "Die Zwiebelwürfel **2 Minuten** darin anbraten.",
-          "timer": 2,
+          "text": "Die Zwiebelwürfel **4 Minuten** darin anbraten.",
+          "timer": 4,
           "frei": false,
           "waehrend": null,
           "direkt": true,

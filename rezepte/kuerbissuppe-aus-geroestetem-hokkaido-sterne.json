@@ -11,7 +11,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 38,
+    "arbeit": 40,
     "gesamt": 75,
     "amTag": 15
   },
@@ -270,7 +270,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 8,
+      "arbeit": 10,
       "haelt": 5,
       "braucht": [
         "suppe"
@@ -314,8 +314,8 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "Kürbiskerne ohne Fett **3–4 Minuten** auf **Stufe 5** rösten.",
-          "timer": 3,
+          "text": "Kürbiskerne ohne Fett **5–6 Minuten** auf **Stufe 5** rösten.",
+          "timer": 5,
           "frei": false,
           "waehrend": null,
           "fertig": "sie sich aufblähen und knacken"

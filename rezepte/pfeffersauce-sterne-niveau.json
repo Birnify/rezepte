@@ -9,7 +9,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 35,
+    "arbeit": 39,
     "gesamt": 60,
     "amTag": 10
   },
@@ -47,7 +47,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 25,
+      "arbeit": 29,
       "geraete": [
         "Mörser",
         "feines Sieb",
@@ -108,8 +108,8 @@
         },
         {
           "id": "s03",
-          "text": "Pfefferkörner in der trockenen Sauteuse **1 Minute** auf **Stufe 5** rösten.",
-          "timer": 1,
+          "text": "Pfefferkörner in der trockenen Sauteuse **3 Minuten** auf **Stufe 5** rösten.",
+          "timer": 3,
           "frei": false,
           "waehrend": null,
           "hinweis": "Danach auf einen kleinen Teller geben.",
@@ -133,8 +133,8 @@
         },
         {
           "id": "s06",
-          "text": "Schalotten darin **2 Minuten** glasig anschwitzen, ohne Farbe.",
-          "timer": 2,
+          "text": "Schalotten darin **4 Minuten** glasig anschwitzen, ohne Farbe.",
+          "timer": 4,
           "frei": false,
           "waehrend": null,
           "direkt": true

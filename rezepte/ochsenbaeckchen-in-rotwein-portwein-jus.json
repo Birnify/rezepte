@@ -9,7 +9,7 @@
   ],
   "portionen": 12,
   "zeiten": {
-    "arbeit": 170,
+    "arbeit": 175,
     "gesamt": 420,
     "amTag": 420
   },
@@ -135,7 +135,7 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 110,
+      "arbeit": 115,
       "braucht": [
         "reduktion"
       ],
@@ -272,8 +272,8 @@
         },
         {
           "id": "s09",
-          "text": "Gemüse und Knoblauch ca. **11 Minuten** auf **Stufe 7** kräftig rösten.",
-          "timer": 11,
+          "text": "Gemüse und Knoblauch ca. **16 Minuten** auf **Stufe 7** kräftig rösten.",
+          "timer": 16,
           "frei": false,
           "waehrend": null,
           "direkt": true,

@@ -10,7 +10,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 22
+    "arbeit": 26
   },
   "bild": "bilder/rote-bete-kurkuma-nudeln.jpg",
   "quelle": "Kochbuch, Kapitel „Besser als Lieferservice“, S. 120",
@@ -40,7 +40,7 @@
         "lagerung": null,
         "hinweis": null
       },
-      "arbeit": 22,
+      "arbeit": 26,
       "haelt": 5,
       "merkmale": [],
       "zukaufen": null,
@@ -161,8 +161,8 @@
         },
         {
           "id": "s04",
-          "text": "**15 g** Sonnenblumenkerne in einem Topf ohne Fett **3 Minuten** auf **Stufe 5** rösten, herausnehmen.",
-          "timer": 3,
+          "text": "**15 g** Sonnenblumenkerne in einem Topf ohne Fett **5–6 Minuten** auf **Stufe 5** rösten, herausnehmen.",
+          "timer": 5,
           "frei": false,
           "waehrend": null,
           "hinweis": "Oft rühren. Topf vom Feld ziehen, er wird gleich für die Sauce gebraucht.",
@@ -179,8 +179,8 @@
         },
         {
           "id": "s05",
-          "text": "**0,5 EL** Olivenöl im Topf vom Rösten erhitzen, die Zwiebeln darin **3 Minuten** auf **Stufe 5** andünsten.",
-          "timer": 3,
+          "text": "**0,5 EL** Olivenöl im Topf vom Rösten erhitzen, die Zwiebeln darin **5 Minuten** auf **Stufe 5** andünsten.",
+          "timer": 5,
           "frei": false,
           "waehrend": "rote-bete-nudeln/s01",
           "fertig": "die Zwiebeln glasig sind, ohne Farbe"

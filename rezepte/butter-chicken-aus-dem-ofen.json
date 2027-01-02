@@ -9,7 +9,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 45
+    "arbeit": 47
   },
   "bild": "bilder/butter-chicken-aus-dem-ofen.jpg",
   "quelle": "https://www.chefkoch.de/rezepte/2766911428603391/Indisches-Butter-Chicken-aus-dem-Ofen.html",
@@ -148,7 +148,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 20,
+      "arbeit": 22,
       "geraete": [
         "Topf mit Deckel",
         "Reibe"
@@ -219,8 +219,8 @@
         },
         {
           "id": "s02",
-          "text": "Zwiebel in **2 EL** Butter im Topf **5 Minuten** auf **Stufe 4** anschwitzen.",
-          "timer": 5,
+          "text": "Zwiebel in **2 EL** Butter im Topf **7 Minuten** auf **Stufe 4** anschwitzen.",
+          "timer": 7,
           "frei": false,
           "waehrend": null,
           "fertig": "die Zwiebel glasig ist, aber nicht braun"

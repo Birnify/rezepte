@@ -11,7 +11,7 @@
   "portionen": 2,
   "portionenBis": 6,
   "zeiten": {
-    "arbeit": 115,
+    "arbeit": 117,
     "gesamt": 210,
     "amTag": 65
   },
@@ -54,7 +54,7 @@
         "einfrierbar"
       ],
       "zukaufen": null,
-      "arbeit": 75,
+      "arbeit": 77,
       "geraete": [
         "Schnellkochtopf (6 l)",
         "Bräter oder Eisenpfanne",
@@ -164,8 +164,8 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**5** Wacholderbeeren, **2** Pimentkörner und **0,5 TL** Pfefferkörner in einer Pfanne **2 Minuten** auf **Stufe 5** trocken rösten.",
-          "timer": 2,
+          "text": "**5** Wacholderbeeren, **2** Pimentkörner und **0,5 TL** Pfefferkörner in einer Pfanne **4 Minuten** auf **Stufe 5** trocken rösten.",
+          "timer": 4,
           "frei": false,
           "waehrend": null,
           "fertig": "die Gewürze duften"
@@ -537,11 +537,11 @@
         },
         {
           "id": "s05",
-          "text": "Das Fleisch **10 Minuten** auf **Stufe 2** in der Sauce erwärmen.",
+          "text": "Das Fleisch **10 Minuten** auf **Stufe 4** in der Sauce erwärmen.",
           "timer": 10,
           "frei": true,
           "waehrend": null,
-          "hinweis": "Nicht kochen. Frisch gekocht reichen 5 Minuten.",
+          "hinweis": "Leise, nicht sprudelnd. Frisch gekocht reichen 5 Minuten.",
           "fertig": "das Fleisch bis in die Mitte heiß ist",
           "dabei": "ab und zu wenden"
         },

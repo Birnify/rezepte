@@ -10,7 +10,7 @@
   ],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 44,
+    "arbeit": 48,
     "gesamt": 60,
     "amTag": 60
   },
@@ -246,7 +246,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 6,
+      "arbeit": 10,
       "haelt": 15,
       "braucht": [
         "tomaten"
@@ -282,8 +282,8 @@
         },
         {
           "id": "s02",
-          "text": "In der Pfanne je Seite **2 Minuten** auf **Stufe 6** goldbraun rösten.",
-          "timer": 2,
+          "text": "Pfanne **2 Minuten** auf **Stufe 6** vorheizen, dann je Seite **2 Minuten** goldbraun rösten.",
+          "timer": 6,
           "frei": false,
           "waehrend": null,
           "hinweis": "Danach den Herd ausschalten.",

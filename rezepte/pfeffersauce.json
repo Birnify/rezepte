@@ -7,7 +7,7 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 25,
+    "arbeit": 27,
     "gesamt": 35,
     "amTag": 35
   },
@@ -40,7 +40,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 25,
+      "arbeit": 27,
       "haelt": 20,
       "geraete": [
         "Steakpfanne",
@@ -146,8 +146,8 @@
         },
         {
           "id": "s02",
-          "text": "Zwiebel und Knoblauch zugeben und **2 Minuten** glasig anschwitzen.",
-          "timer": 2,
+          "text": "Zwiebel und Knoblauch zugeben und **4 Minuten** glasig anschwitzen.",
+          "timer": 4,
           "waehrend": null,
           "direkt": true,
           "fertig": "die Zwiebel und der Knoblauch duften",

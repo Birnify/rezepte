@@ -631,7 +631,7 @@
         },
         {
           "id": "s05",
-          "text": "Scheiben in insgesamt **2 TL** Öl auf **Stufe 6** von beiden Seiten **30–40 Sekunden** anrösten.",
+          "text": "**2 TL** Öl **2 Minuten** auf **Stufe 6** erhitzen, die Scheiben darin von beiden Seiten **30–40 Sekunden** anrösten.",
           "timer": 0.5,
           "frei": false,
           "waehrend": "anrichten/s02",

@@ -7,7 +7,7 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 39
+    "arbeit": 41
   },
   "bild": "bilder/rindercarpaccio-mit-rucola-und-parmesan.jpg",
   "quelle": "Claude",
@@ -127,7 +127,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 17,
+      "arbeit": 19,
       "haelt": 3,
       "braucht": [
         "fleisch"
@@ -182,8 +182,8 @@
       "schritte": [
         {
           "id": "s01",
-          "text": "**10 g** Pinienkerne trocken auf **Stufe 5** ca. **3 Minuten** rösten, dann auf einen Teller schütten.",
-          "timer": 3,
+          "text": "**10 g** Pinienkerne trocken auf **Stufe 5** ca. **5 Minuten** rösten, dann auf einen Teller schütten.",
+          "timer": 5,
           "frei": false,
           "waehrend": "fleisch/s04",
           "hinweis": "Schwenken, sie verbrennen schnell. Platte danach aus.",

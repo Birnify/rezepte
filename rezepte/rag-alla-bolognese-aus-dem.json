@@ -404,7 +404,7 @@
         },
         {
           "id": "s01",
-          "text": "Ragù auf **Stufe 3** langsam heiß werden lassen, ab und zu rühren.",
+          "text": "Ragù auf **Stufe 4** langsam heiß werden lassen, ab und zu rühren.",
           "timer": null,
           "waehrend": "anrichten/s06",
           "fertig": "es durch und durch dampft und leise blubbert"

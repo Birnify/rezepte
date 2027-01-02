@@ -7,7 +7,7 @@
   "merkmale": [],
   "portionen": 2,
   "zeiten": {
-    "arbeit": 25
+    "arbeit": 26
   },
   "bild": "bilder/udon-mit-rinderhack-und-tofu-erdnuss-sosse.jpg",
   "quelle": "Claude",
@@ -39,7 +39,7 @@
       },
       "merkmale": [],
       "zukaufen": null,
-      "arbeit": 25,
+      "arbeit": 26,
       "haelt": 5,
       "geraete": [
         "Stabmixer",
@@ -169,8 +169,8 @@
         },
         {
           "id": "s04",
-          "text": "**1 EL** Sesam in der trockenen Edelstahlpfanne auf **Stufe 5** rösten, dann herausnehmen.",
-          "timer": 2,
+          "text": "**1 EL** Sesam in der trockenen Edelstahlpfanne **3–4 Minuten** auf **Stufe 5** rösten, dann herausnehmen.",
+          "timer": 3,
           "frei": false,
           "waehrend": null,
           "hinweis": "Dabeibleiben, er verbrennt schnell.",
