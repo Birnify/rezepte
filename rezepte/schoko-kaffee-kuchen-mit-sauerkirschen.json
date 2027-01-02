@@ -1,0 +1,537 @@
+{
+  "id": "schoko-kaffee-kuchen-mit-sauerkirschen",
+  "titel": "Schoko-Kaffee-Kuchen mit Ganache und Sauerkirschen",
+  "kurztitel": "Schoko-Kaffee-Kuchen",
+  "untertitel": "saftiger Schokoladenkuchen mit Ganache und Kirschkompott",
+  "kategorie": "Backen",
+  "merkmale": [
+    "vegetarisch",
+    "vorbereitbar"
+  ],
+  "portionen": 12,
+  "ansatz": 12,
+  "zeiten": {
+    "arbeit": 60
+  },
+  "bild": "bilder/schoko-kaffee-kuchen-mit-sauerkirschen.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt 1 Springform (22 cm), 12 Stücke",
+    "Fertiger Kuchen: abgedeckt im Kühlschrank 2 Tage; 30 Minuten vor dem Essen herausnehmen."
+  ],
+  "geraete": [
+    "Springform 22 cm",
+    "Backpapier",
+    "Handrührgerät",
+    "kleiner Topf",
+    "große Schüssel",
+    "Schüssel",
+    "zweite Schüssel",
+    "feines Sieb",
+    "Teigschaber",
+    "Holzstäbchen",
+    "Kuchengitter",
+    "Teller",
+    "Sieb",
+    "flache Schüssel",
+    "zweiter kleiner Topf",
+    "Schälchen",
+    "Kuchenplatte"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "kuchen",
+      "name": "Schokokuchen",
+      "kuerzel": "Sk",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Zimmertemperatur",
+        "hinweis": "ganz ausgekühlt, abgedeckt unter einer Haube"
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 30,
+      "geraete": [
+        "Springform 22 cm",
+        "Backpapier",
+        "Handrührgerät",
+        "kleiner Topf",
+        "große Schüssel",
+        "Schüssel",
+        "feines Sieb",
+        "Teigschaber",
+        "Holzstäbchen",
+        "Kuchengitter",
+        "Teller"
+      ],
+      "zutaten": [
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Kaffee",
+          "vorbereitung": "kräftig gebrüht, wird abgekühlt verwendet",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Butter",
+          "vorbereitung": "zum Fetten der Form",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Zartbitterschokolade",
+          "vorbereitung": "gehackt"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Vollei",
+          "vorbereitung": "1 Ei Größe M wiegt ca. 50 g",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Vanilleextrakt"
+        },
+        {
+          "menge": 180,
+          "einheit": "g",
+          "name": "Mehl",
+          "vorrat": true
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Backkakao"
+        },
+        {
+          "menge": 4,
+          "einheit": "g",
+          "name": "Backpulver"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Saure Sahne"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**100 ml** Kaffee kräftig aufbrühen und in einer weiten Tasse ca. **20 Minuten** abkühlen lassen.",
+          "timer": 20,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Eier und saure Sahne jetzt aus dem Kühlschrank nehmen.",
+          "fertig": "der Kaffee höchstens noch lauwarm ist"
+        },
+        {
+          "id": "s02",
+          "text": "Die Springform am Boden mit Backpapier auslegen und den Rand mit Butter fetten.",
+          "timer": null,
+          "waehrend": "kuchen/s01"
+        },
+        {
+          "id": "s03",
+          "text": "**150 g** Zartbitterschokolade hacken, mit **150 g** Butter im kleinen Topf auf **Stufe 2** glatt rühren.",
+          "timer": null,
+          "waehrend": "kuchen/s01",
+          "hinweis": "Vom Kochfeld ziehen, sobald alles geschmolzen ist, und die Platte ausschalten.",
+          "fertig": "keine Stücke mehr zu sehen sind"
+        },
+        {
+          "id": "s04",
+          "text": "Die Schokoladenbutter ca. **15 Minuten** auf lauwarm abkühlen lassen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": "kuchen/s01",
+          "fertig": "sie nur noch 30–35 °C hat, am Finger kaum warm"
+        },
+        {
+          "id": "s05",
+          "text": "**180 g** Mehl, **40 g** Backkakao und **4 g** Backpulver in eine Schüssel sieben.",
+          "timer": null,
+          "waehrend": "kuchen/s04"
+        },
+        {
+          "id": "s06",
+          "text": "Ofen auf **170 °C** Ober-/Unterhitze vorheizen, Rost in die Mitte.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": {
+            "name": "ofen",
+            "grad": 170,
+            "art": "Ober-/Unterhitze"
+          }
+        },
+        {
+          "id": "s07",
+          "text": "**150 g** Vollei, **150 g** Zucker, **3 g** Salz, **1 TL** Vanilleextrakt **3–4 Minuten** cremig schlagen.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": "kuchen/s06",
+          "fertig": "die Masse hell und dicklich ist",
+          "hinweis": "Vollei: {3} Eier Größe M."
+        },
+        {
+          "id": "s08",
+          "text": "Schokoladenbutter, **150 g** saure Sahne und **100 ml** Kaffee kurz unter die Eiermasse rühren.",
+          "timer": null,
+          "waehrend": "kuchen/s06",
+          "hinweis": "Schokobutter und Kaffee höchstens lauwarm, sonst stockt das Ei.",
+          "direkt": true
+        },
+        {
+          "id": "s09",
+          "text": "Die Mehlmischung mit dem Teigschaber nur kurz unterheben.",
+          "timer": null,
+          "waehrend": "kuchen/s06",
+          "direkt": true,
+          "hinweis": "Aufhören, sobald kein Mehl mehr zu sehen ist, sonst wird der Kuchen zäh."
+        },
+        {
+          "id": "s10",
+          "text": "Den Teig in die Form füllen und glatt streichen.",
+          "timer": null,
+          "waehrend": "kuchen/s06",
+          "direkt": true
+        },
+        {
+          "id": "s11",
+          "text": "Den Kuchen in der Mitte des Ofens **35 Minuten** bei **170 °C** backen.",
+          "timer": 35,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "die Oberfläche fest ist; durchgebacken ist er erst nach der Probe",
+          "geraet": {
+            "name": "ofen",
+            "grad": 170,
+            "art": "Ober-/Unterhitze"
+          },
+          "hinweis": "Noch nicht herausnehmen, gleich folgt die Stäbchenprobe."
+        },
+        {
+          "id": "s12",
+          "text": "Stäbchenprobe: Klebt noch Teig, weitere **5–10 Minuten** bei **170 °C** backen.",
+          "timer": 5,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Passt die Probe, sofort heraus. Sonst alle 2 Min. prüfen. Dann Ofen ausschalten.",
+          "fertig": "am Stäbchen nur noch feuchte Krümel hängen",
+          "geraet": {
+            "name": "ofen",
+            "grad": 170,
+            "art": "Ober-/Unterhitze"
+          }
+        },
+        {
+          "id": "s13",
+          "text": "Den Kuchen **15 Minuten** in der Form auf dem Kuchengitter abkühlen lassen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null
+        },
+        {
+          "id": "s14",
+          "text": "Rand lösen, aufs Gitter stürzen, Boden und Papier abnehmen, mit einem Teller zurückdrehen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Vorher mit einem Messer am Rand entlangfahren. Vorsichtig, er ist noch weich."
+        },
+        {
+          "id": "s15",
+          "text": "Den Kuchen auf dem Gitter **30 Minuten** auskühlen lassen.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": null
+        },
+        {
+          "id": "s16",
+          "text": "Den Kuchen noch ca. **60 Minuten** vollständig auskühlen lassen.",
+          "timer": 60,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Erst ganz kalt bekommt er Ganache, sonst läuft sie weg.",
+          "fertig": "er sich auch am Boden nicht mehr warm anfühlt"
+        }
+      ]
+    },
+    {
+      "id": "kirschen",
+      "name": "Sauerkirschen",
+      "kuerzel": "Sa",
+      "farbe": "#A87900",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "abkühlen lassen, binnen 2 Std. kalt stellen"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "geraete": [
+        "Sieb",
+        "zweite Schüssel",
+        "flache Schüssel",
+        "zweiter kleiner Topf",
+        "Schälchen"
+      ],
+      "zutaten": [
+        {
+          "menge": 350,
+          "einheit": "g",
+          "name": "Sauerkirschen, Glas",
+          "vorbereitung": "abgetropft gewogen, Saft auffangen"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Speisestärke",
+          "vorrat": true
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Zucker",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Kirschwasser",
+          "vorbereitung": "nach Belieben, ein kleiner Schuss"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Rum",
+          "vorbereitung": "nach Belieben, ein kleiner Schuss",
+          "statt": "Kirschwasser"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**350 g** Sauerkirschen in einem Sieb über einer zweiten Schüssel abtropfen lassen, den Saft auffangen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s02",
+          "text": "**{100} ml** Saft abmessen und **10 g** Speisestärke mit **{2} EL** davon glatt rühren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Nur mit kaltem Saft anrühren, sonst klumpt die Stärke."
+        },
+        {
+          "id": "s03",
+          "text": "Den übrigen abgemessenen Saft mit **15 g** Zucker im zweiten kleinen Topf auf **Stufe 6** unter Rühren aufkochen.",
+          "timer": null,
+          "waehrend": null,
+          "fertig": "er sprudelnd kocht"
+        },
+        {
+          "id": "s04",
+          "text": "Die Stärke einrühren und unter Rühren **1 Minute** kochen.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "fertig": "der Saft dick ist und wieder klar glänzt"
+        },
+        {
+          "id": "s05",
+          "text": "Vom Kochfeld ziehen, Kirschen unterheben und nach Belieben mit Kirschwasser oder Rum abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Platte ausschalten. Alkohol verkocht nicht: für Kinder weglassen."
+        },
+        {
+          "id": "s06",
+          "text": "In eine flache Schüssel füllen und ca. **60 Minuten** kalt stellen.",
+          "timer": 60,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "die Kirschen kalt sind und die Sauce fest an ihnen haftet"
+        }
+      ]
+    },
+    {
+      "id": "ganache",
+      "name": "Ganache",
+      "kuerzel": "Ga",
+      "farbe": "#C05500",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "braucht": [
+        "kuchen"
+      ],
+      "geraete": [
+        "kleiner Topf",
+        "Schüssel"
+      ],
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Zartbitterschokolade",
+          "vorbereitung": "fein gehackt"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Sahne"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorbereitung": "zimmerwarm",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**150 g** Zartbitterschokolade fein hacken und in eine Schüssel geben.",
+          "timer": null,
+          "waehrend": "kuchen/s16",
+          "hinweis": "Die Butter für später jetzt aus dem Kühlschrank nehmen."
+        },
+        {
+          "id": "s02",
+          "text": "**100 g** Sahne im kleinen Topf auf **Stufe 6** unter Rühren erhitzen.",
+          "timer": null,
+          "waehrend": "kuchen/s16",
+          "hinweis": "Dabeibleiben, sie kocht schnell über.",
+          "fertig": "sie dampft und am Rand kleine Blasen wirft, kurz vor dem Kochen"
+        },
+        {
+          "id": "s03",
+          "text": "Die Sahne über die Schokolade gießen und **1 Minute** stehen lassen.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": "kuchen/s16",
+          "direkt": true,
+          "hinweis": "Platte ausschalten."
+        },
+        {
+          "id": "s04",
+          "text": "Von der Mitte aus glatt rühren, dann **15 g** Butter einrühren.",
+          "timer": null,
+          "waehrend": "kuchen/s16",
+          "direkt": true,
+          "fertig": "die Ganache gleichmäßig glänzt"
+        },
+        {
+          "id": "s05",
+          "text": "Die Ganache ca. **45 Minuten** bei Zimmertemperatur andicken lassen.",
+          "timer": 45,
+          "frei": true,
+          "waehrend": "kuchen/s16",
+          "dabei": "ab und zu kurz durchrühren",
+          "hinweis": "Nicht in den Kühlschrank, dort wird sie außen hart.",
+          "fertig": "sie streichfähig wie weiche Butter ist"
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Belegen und Anrichten",
+      "kuerzel": "Ba",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 10,
+      "braucht": [
+        "kuchen",
+        "kirschen",
+        "ganache"
+      ],
+      "geraete": [
+        "Kuchenplatte"
+      ],
+      "zutaten": [],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "Kuchen mit der flachen Unterseite nach oben auf eine Platte setzen, Ganache aufstreichen, am Rand etwas höher.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Der kleine Wall hält die Kirschen oben. Ist die Ganache zu fest, kurz rühren."
+        },
+        {
+          "id": "s02",
+          "text": "Den Kuchen ca. **20 Minuten** kalt stellen, bis die Ganache anzieht.",
+          "timer": 20,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "die Ganache an der Oberfläche matt ist und kaum nachgibt"
+        },
+        {
+          "id": "s03",
+          "text": "Die Kirschen in die Mitte setzen und bis knapp vor den Rand verteilen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s04",
+          "text": "Den Kuchen in **{12} Stücke** schneiden und servieren.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Messer vor jedem Schnitt in heißes Wasser tauchen und abwischen."
+        }
+      ]
+    }
+  ]
+}

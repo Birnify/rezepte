@@ -1,0 +1,266 @@
+{
+  "id": "udon-mit-rinderhack-und-tofu-erdnuss-sosse",
+  "titel": "Udon mit Rinderhack und Tofu-Erdnuss-Soße",
+  "kurztitel": "Udon mit Rinderhack",
+  "untertitel": "mit cremiger Seidentofu-Soße, Chiliöl, Gurke und Sesam",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 25
+  },
+  "bild": "bilder/udon-mit-rinderhack-und-tofu-erdnuss-sosse.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Cremige Soße aus Seidentofu und Erdnussbutter, würziges Hack, Chiliöl und kühle Gurke.",
+    "Lauwarm gedacht: heiße Nudeln, ungekochte Soße.",
+    "Vorgegarte Udon (2 × 200 g) gibt es im Asia- oder Kühlregal; nicht die getrockneten nehmen.",
+    "Allergene: Erdnüsse, Soja, Sesam, Gluten und Weichtiere (Austernsauce).",
+    "Wer es säuerlicher mag: 1 TL Reisessig in die Soße mixen."
+  ],
+  "geraete": [
+    "Stabmixer",
+    "Edelstahlpfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "udon",
+      "name": "Udon mit Rinderhack",
+      "kuerzel": "Ud",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "haelt": 5,
+      "geraete": [
+        "Stabmixer",
+        "Edelstahlpfanne"
+      ],
+      "zutaten": [
+        {
+          "menge": 325,
+          "einheit": "g",
+          "name": "Seidentofu"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Erdnussbutter"
+        },
+        {
+          "menge": 2.5,
+          "einheit": "EL",
+          "name": "Sojasauce"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Salatgurke"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Ingwer"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sesam, hell"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "zum Braten"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Rinderhackfleisch"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Mirin"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Austernsauce"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Udon-Nudeln, vorgegart",
+          "vorbereitung": "vakuumiert"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "EL",
+          "name": "Chiliöl"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**325 g** Seidentofu mit **1 EL** Erdnussbutter und **1 EL** Sojasauce im hohen Becher glatt mixen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Tofuwasser vorher abgießen. Die Soße wird nicht erhitzt.",
+          "fertig": "die Soße glatt und cremig ist"
+        },
+        {
+          "id": "s02",
+          "text": "Die Tofu-Soße mit Salz kräftig abschmecken und bei Zimmertemperatur stehen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Sie würzt die Nudeln mit, darf also deutlich schmecken."
+        },
+        {
+          "id": "s03",
+          "text": "Salatgurke in feine Stifte schneiden, Ingwer schälen und mit dem Knoblauch fein hacken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Gurke und Knoblauch-Ingwer getrennt legen."
+        },
+        {
+          "id": "s04",
+          "text": "**1 EL** Sesam in der trockenen Edelstahlpfanne auf **Stufe 5** rösten, dann herausnehmen.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Dabeibleiben, er verbrennt schnell.",
+          "fertig": "der Sesam goldgelb ist und duftet"
+        },
+        {
+          "id": "s05",
+          "text": "**0,5 EL** Öl in der Pfanne auf **Stufe 8** erhitzen.",
+          "timer": null,
+          "waehrend": null,
+          "fertig": "das Öl flimmert"
+        },
+        {
+          "id": "s06",
+          "text": "**150 g** Rinderhackfleisch flach andrücken und **3 Minuten** unberührt braten.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Nicht rühren, sonst bildet sich keine Kruste. Danach Hände waschen.",
+          "fertig": "die Unterseite kräftig braun ist"
+        },
+        {
+          "id": "s07",
+          "text": "Das Hack zerkrümeln, **2 Minuten** fertig braten und in eine Schüssel geben.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "fertig": "nichts mehr rosa ist (70 °C)"
+        },
+        {
+          "id": "s08",
+          "text": "**0,5 EL** Öl auf **Stufe 8** erhitzen, **150 g** Rinderhackfleisch andrücken, **3 Minuten** unberührt braten.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Nicht rühren. Danach Hände waschen.",
+          "fertig": "die Unterseite kräftig braun ist"
+        },
+        {
+          "id": "s09",
+          "text": "Das Hack zerkrümeln, **2 Minuten** fertig braten und das erste Hack zurück in die Pfanne geben.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "fertig": "nichts mehr rosa ist (70 °C)",
+          "hinweis": "Danach die Pfanne kurz vom Kochfeld ziehen."
+        },
+        {
+          "id": "s10",
+          "text": "**{1,5} l** Wasser im Topf mit Deckel auf **Stufe 9** aufkochen, ca. **4 Minuten**.",
+          "timer": 4,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Ohne Salz. Die Udon sind schon gegart und gesalzen.",
+          "fertig": "das Wasser sprudelnd kocht"
+        },
+        {
+          "id": "s11",
+          "text": "Das Hack mit **2 EL** Mirin ablöschen und den Bratsatz vom Pfannenboden lösen.",
+          "timer": null,
+          "waehrend": "udon/s10",
+          "hinweis": "Dafür die Pfanne wieder auf **Stufe 6** stellen.",
+          "fertig": "der Bratsatz gelöst ist"
+        },
+        {
+          "id": "s12",
+          "text": "Knoblauch, Ingwer, **1,5 EL** Sojasauce und **1 EL** Austernsauce zugeben, **2–3 Minuten** braten.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": "udon/s10",
+          "direkt": true,
+          "hinweis": "Dann vom Kochfeld ziehen, abdecken und die Pfannenplatte ausschalten.",
+          "fertig": "die Würze glänzt und am Hack haftet"
+        },
+        {
+          "id": "s13",
+          "text": "**400 g** Udon-Nudeln ins kochende Wasser geben, lockern und **1–2 Minuten** garen.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Vorher die Schalen mit Kochwasser füllen. Nudeln nicht mit Gewalt trennen.",
+          "fertig": "die Nudeln locker und durch und durch heiß sind"
+        },
+        {
+          "id": "s14",
+          "text": "Schalen ausleeren, Udon abgießen, gut abtropfen lassen und sofort auf {2} Schalen verteilen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Herd ausschalten."
+        },
+        {
+          "id": "s15",
+          "text": "Die Tofu-Soße über die Udon gießen und **1,5 EL** Chiliöl darüberträufeln.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Nicht verrühren, die Soße soll marmoriert aussehen."
+        },
+        {
+          "id": "s16",
+          "text": "Hack auf eine Seite legen, Gurke auf die andere und Sesam darüberstreuen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Sofort servieren und erst am Tisch verrühren."
+        }
+      ]
+    }
+  ]
+}

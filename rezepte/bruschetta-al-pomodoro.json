@@ -1,0 +1,263 @@
+{
+  "id": "bruschetta-al-pomodoro",
+  "titel": "Bruschetta al Pomodoro",
+  "kurztitel": "Bruschetta",
+  "untertitel": "mit Tomaten, Basilikum und Knoblauch-Röstbrot",
+  "kategorie": "Vorspeise",
+  "merkmale": [
+    "vegetarisch",
+    "vegan"
+  ],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 17
+  },
+  "bild": "bilder/bruschetta-al-pomodoro.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Lebt von reifen Tomaten und gutem Olivenöl; Brot vom Vortag wird knusprig, ohne sich vollzusaugen.",
+    "Statt Ciabatta geht Landbrot, statt Cherrytomaten gehen Datteltomaten.",
+    "Im Ofen statt in der Pfanne: 200 °C Ober-/Unterhitze vorheizen, auf dem Blech je Seite 3–4 Minuten.",
+    "Eine Grillpfanne gibt zusätzlich Röststreifen.",
+    "Nur frisches Brot da? Die Scheiben vor dem Bepinseln 10 Minuten offen liegen lassen."
+  ],
+  "geraete": [
+    "Sieb",
+    "Backpinsel",
+    "große Pfanne"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "tomaten",
+      "name": "Tomaten",
+      "kuerzel": "To",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 8,
+      "haelt": 60,
+      "geraete": [
+        "Sieb"
+      ],
+      "zutaten": [
+        {
+          "menge": 170,
+          "einheit": "g",
+          "name": "Cherrytomaten",
+          "vorbereitung": "reif, oder Datteltomaten"
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "sehr fein gehackt"
+        },
+        {
+          "menge": 7,
+          "einheit": "g",
+          "name": "Basilikum",
+          "vorbereitung": "Blätter"
+        },
+        {
+          "menge": 20,
+          "einheit": "ml",
+          "name": "Olivenöl",
+          "vorbereitung": "bestes",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Balsamico"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**170 g** Cherrytomaten waschen, vierteln und mit **2 g** Salz mischen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s02",
+          "text": "Im Sieb über einer Schüssel **10 Minuten** abtropfen lassen.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "unten in der Schüssel Saft steht und die Tomaten nur noch feucht glänzen"
+        },
+        {
+          "id": "s03",
+          "text": "**0,5 Zehe** Knoblauch schälen und sehr fein hacken. Basilikum waschen und trocken tupfen.",
+          "timer": null,
+          "waehrend": "tomaten/s02"
+        },
+        {
+          "id": "s04",
+          "text": "Tomaten in einer zweiten Schüssel mit Knoblauch, **20 ml** Olivenöl, **1 TL** Balsamico und **7 g** gezupftem Basilikum mischen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Den abgetropften Saft nicht dazugeben, er weicht das Brot auf."
+        },
+        {
+          "id": "s05",
+          "text": "Mit Salz und Pfeffer abschmecken und bei Raumtemperatur ziehen lassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Höchstens 1 Stunde, nicht in den Kühlschrank."
+        }
+      ]
+    },
+    {
+      "id": "roestbrot",
+      "name": "Rösten und Anrichten",
+      "kuerzel": "Rö",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 9,
+      "haelt": 3,
+      "braucht": [
+        "tomaten"
+      ],
+      "geraete": [
+        "Backpinsel",
+        "große Pfanne"
+      ],
+      "zutaten": [
+        {
+          "menge": 130,
+          "einheit": "g",
+          "name": "Ciabatta",
+          "vorbereitung": "vom Vortag, oder Landbrot"
+        },
+        {
+          "menge": 20,
+          "einheit": "ml",
+          "name": "Olivenöl",
+          "vorbereitung": "zum Bepinseln und Beträufeln",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "vorbereitung": "zum Einreiben",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Fleur de Sel",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**130 g** Ciabatta schräg in **1,5 cm** dicke Scheiben schneiden.",
+          "timer": null,
+          "waehrend": "tomaten/s02"
+        },
+        {
+          "id": "s02",
+          "text": "Eine große Pfanne **3 Minuten** auf **Stufe 6** vorheizen.",
+          "timer": 3,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "ein Wassertropfen darin sofort zischt"
+        },
+        {
+          "id": "s03",
+          "text": "Die Scheiben beidseitig dünn mit **15 ml** Olivenöl bepinseln.",
+          "timer": null,
+          "waehrend": "roestbrot/s02"
+        },
+        {
+          "id": "s04",
+          "text": "**1 Zehe** Knoblauch schälen und quer halbieren.",
+          "timer": null,
+          "waehrend": "roestbrot/s02"
+        },
+        {
+          "id": "s05",
+          "text": "Brotscheiben nebeneinander in die Pfanne legen und **2–3 Minuten** rösten.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Unterseite goldbraun und knusprig ist",
+          "hinweis": "Passt nicht alles in die Pfanne, in zwei Durchgängen rösten."
+        },
+        {
+          "id": "s06",
+          "text": "Wenden und weitere **2 Minuten** rösten.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Scheiben gleich auf ein Brett legen. Nach dem letzten Brot den Herd ausschalten.",
+          "fertig": "beide Seiten goldbraun sind, die Mitte noch leicht nachgibt"
+        },
+        {
+          "id": "s07",
+          "text": "Die heißen Scheiben sofort auf einer Seite mit den Knoblauch-Schnittflächen einreiben.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true
+        },
+        {
+          "id": "s08",
+          "text": "Auf **{2}** Teller legen und die Tomaten mit einem Löffel darauf verteilen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Erst jetzt belegen. Flüssigkeit unten in der Schüssel zurücklassen."
+        },
+        {
+          "id": "s09",
+          "text": "Mit **5 ml** Olivenöl beträufeln, mit Fleur de Sel und Pfeffer bestreuen, sofort servieren.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true
+        }
+      ]
+    }
+  ]
+}

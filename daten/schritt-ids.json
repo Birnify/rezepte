@@ -115,5 +115,12 @@
   "remoulade": {"remoulade":10},
   "weissweinsauce": {"sauce":9},
   "rote-bete-kurkuma-nudeln": {"rote-bete-nudeln":12},
-  "spaghettini-in-zitronenwasser": {"blattpulver":4,"zitronenwasser":3,"spaghettini":8}
+  "spaghettini-in-zitronenwasser": {"blattpulver":4,"zitronenwasser":3,"spaghettini":8},
+  "udon-mit-rinderhack-und-tofu-erdnuss-sosse": {"udon":16},
+  "bruschetta-al-pomodoro": {"tomaten":5,"roestbrot":9},
+  "gambas-in-brandysauce": {"gambas":15},
+  "rindercarpaccio-mit-rucola-und-parmesan": {"fleisch":8,"anrichten":7},
+  "jakobsmuscheln-mit-apfel-zitronen-buttersauce": {"jakobsmuscheln":18},
+  "schoko-kaffee-kuchen-mit-sauerkirschen": {"kuchen":16,"kirschen":6,"ganache":5,"anrichten":4},
+  "lasagne-mit-rinderbaeckchen-ragu": {"ragu":18,"pasta":9,"bechamel":6,"anrichten":12}
 }

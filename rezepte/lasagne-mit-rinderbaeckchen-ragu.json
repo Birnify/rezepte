@@ -1,0 +1,740 @@
+{
+  "id": "lasagne-mit-rinderbaeckchen-ragu",
+  "titel": "Lasagne al forno mit Rinderbäckchen-Ragù (über zwei Tage)",
+  "kurztitel": "Bäckchen-Lasagne",
+  "untertitel": "mit geschmortem Ragù, dünner Eierpasta, Béchamel und Parmesan",
+  "kategorie": "Hauptspeise",
+  "merkmale": [
+    "vorbereitbar",
+    "einfrierbar"
+  ],
+  "portionen": 6,
+  "ansatz": 6,
+  "zeiten": {
+    "arbeit": 205
+  },
+  "bild": "bilder/lasagne-mit-rinderbaeckchen-ragu.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Ergibt 1 Form (ca. 20 × 30 cm, mind. 6 cm hoch), 6 Portionen.",
+    "Geschmorte, gezupfte Bäckchen im Ragù, dazu hauchdünne Eierpasta.",
+    "Ragù wirklich am Vortag kochen: An einem Tag liegen Platten und Béchamel zu lange.",
+    "Rinderbäckchen beim Metzger vorbestellen und parieren lassen.",
+    "Im Schnellkochtopf: Ragù 45 Min. auf Ring 2 mit 100 ml weniger Fond; Hack, Gemüse und Wein vorher im Bräter anbraten.",
+    "Geschichtet 1 Tag kühlbar (dann 10–15 Min. länger backen) oder roh einfrieren und im Kühlschrank auftauen.",
+    "Reste abgedeckt 20 Min. bei 160 °C Ober-/Unterhitze erwärmen.",
+    "Dazu grüner Salat."
+  ],
+  "geraete": [
+    "Bräter",
+    "Nudelmaschine",
+    "großer Topf",
+    "Frischhaltefolie",
+    "Schneebesen",
+    "Auflaufform",
+    "Palette",
+    "Kerntemperaturthermometer",
+    "Schaumlöffel",
+    "Reibe"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "ragu",
+      "name": "Ragù",
+      "kuerzel": "Ra",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 1,
+        "text": "am Vortag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "flach abkühlen lassen, binnen 2 Std. kalt stellen"
+      },
+      "merkmale": [
+        "einfrierbar"
+      ],
+      "zukaufen": null,
+      "arbeit": 85,
+      "geraete": [
+        "Bräter"
+      ],
+      "zutaten": [
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Rinderbäckchen",
+          "vorbereitung": "pariert, in ca. 5 cm großen Stücken"
+        },
+        {
+          "menge": 3,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Rinderhackfleisch"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Schweinehackfleisch"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Pancetta",
+          "vorbereitung": "in feinen Würfeln"
+        },
+        {
+          "menge": 160,
+          "einheit": "g",
+          "name": "Zwiebeln",
+          "vorbereitung": "1 Zwiebel wiegt ca. 80 g, sehr fein gewürfelt"
+        },
+        {
+          "menge": 160,
+          "einheit": "g",
+          "name": "Karotten",
+          "vorbereitung": "1 Karotte wiegt ca. 80 g, sehr fein gewürfelt"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Staudensellerie",
+          "vorbereitung": "1 Stange wiegt ca. 50 g, sehr fein gewürfelt"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Rotwein, trocken"
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Milch",
+          "vorbereitung": "Vollmilch, 3,5 % Fett"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Tomaten, passiert"
+        },
+        {
+          "menge": 300,
+          "einheit": "ml",
+          "name": "Rinderfond, dunkel"
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Lorbeerblatt",
+          "skalierung": "fest",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": null,
+          "name": "Gewürznelken",
+          "skalierung": "ganz"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorbereitung": "frisch gerieben",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "schwarz, frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**160 g** Zwiebeln, **160 g** Karotten und **100 g** Staudensellerie sehr fein würfeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s02",
+          "text": "**300 g** Rinderbäckchen in ca. **5 cm** Stücke schneiden, trocken tupfen und salzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s03",
+          "text": "**3 EL** Olivenöl im Bräter auf **Stufe 8** erhitzen und die Bäckchen **6 Minuten** rundum braun anbraten.",
+          "timer": 6,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Nicht zu eng legen, erst wenden, wenn sie sich vom Boden lösen.",
+          "fertig": "alle Seiten dunkelbraun sind"
+        },
+        {
+          "id": "s04",
+          "text": "Die Bäckchen herausnehmen und auf einem Teller beiseitestellen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true
+        },
+        {
+          "id": "s05",
+          "text": "**150 g** Rinderhackfleisch und **150 g** Schweinehackfleisch flach drücken, **4 Minuten** auf **Stufe 8** nicht bewegen.",
+          "timer": 4,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "fertig": "unten eine braune Kruste entstanden ist"
+        },
+        {
+          "id": "s06",
+          "text": "Hackfleisch zerkrümeln, rundum bräunen und herausnehmen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Das Fett im Bräter lassen."
+        },
+        {
+          "id": "s07",
+          "text": "**100 g** Pancetta auf **Stufe 5** ca. **6 Minuten** auslassen.",
+          "timer": 6,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "fertig": "die Würfel goldbraun sind und Fett ausgetreten ist"
+        },
+        {
+          "id": "s08",
+          "text": "Zwiebeln, Karotten und Staudensellerie **10 Minuten** unter Rühren auf **Stufe 5** anschwitzen.",
+          "timer": 10,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "fertig": "das Gemüse weich und goldgelb ist"
+        },
+        {
+          "id": "s09",
+          "text": "Den Ofen auf **150 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": {
+            "name": "ofen",
+            "grad": 150,
+            "art": "Ober-/Unterhitze"
+          }
+        },
+        {
+          "id": "s10",
+          "text": "**2 EL** Tomatenmark **2 Minuten** unter Rühren rösten.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": "ragu/s09",
+          "fertig": "es dunkelrot ist und am Boden leicht ansetzt"
+        },
+        {
+          "id": "s11",
+          "text": "Mit **200 ml** Rotwein ablöschen, Bodensatz lösen und **4 Minuten** auf **Stufe 6** fast ganz einkochen.",
+          "timer": 4,
+          "frei": false,
+          "waehrend": "ragu/s09",
+          "direkt": true
+        },
+        {
+          "id": "s12",
+          "text": "**150 ml** Milch und **1 Prise** Muskat zugeben, auf **Stufe 4** **5 Minuten** köcheln.",
+          "timer": 5,
+          "frei": false,
+          "waehrend": "ragu/s09",
+          "direkt": true,
+          "fertig": "die Milch fast ganz aufgenommen ist"
+        },
+        {
+          "id": "s13",
+          "text": "Tomaten, Rinderfond, Lorbeer, Gewürznelken, Bäckchen und Hack in den Bräter geben und aufkochen.",
+          "timer": null,
+          "waehrend": "ragu/s09",
+          "direkt": true,
+          "hinweis": "Auf Stufe 6. Das Fleisch soll fast bedeckt sein."
+        },
+        {
+          "id": "s14",
+          "text": "Zugedeckt **3 Stunden** bei **150 °C** Ober-/Unterhitze schmoren.",
+          "timer": 180,
+          "frei": true,
+          "waehrend": null,
+          "dabei": "nach 90 Minuten einmal umrühren",
+          "fertig": "ein Stück Bäckchen sich mit dem Löffel zerdrücken lässt",
+          "hinweis": "Noch fest? Weitere 20–30 Minuten.",
+          "geraet": {
+            "name": "ofen",
+            "grad": 150,
+            "art": "Ober-/Unterhitze"
+          }
+        },
+        {
+          "id": "s15",
+          "text": "Den Bräter herausnehmen, Bäckchen herausheben und mit {=zwei} Gabeln grob zerzupfen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Ofen ausschalten. Bräter und Griffe sind sehr heiß.",
+          "geraet": null
+        },
+        {
+          "id": "s16",
+          "text": "Lorbeer und Gewürznelken entfernen, Bäckchen zurück in den Bräter geben.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true
+        },
+        {
+          "id": "s17",
+          "text": "Offen auf **Stufe 4** ca. **10 Minuten** dick einkochen, öfter rühren.",
+          "timer": 10,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "fertig": "eine Spur am Boden kurz frei bleibt"
+        },
+        {
+          "id": "s18",
+          "text": "Mit Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Herd aus. In flache Dosen füllen, abdampfen lassen, binnen 2 Std. kalt stellen."
+        }
+      ]
+    },
+    {
+      "id": "pasta",
+      "name": "Pastaplatten",
+      "kuerzel": "Pa",
+      "farbe": "#A87900",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": {
+        "name": "Lasagneplatten, frisch",
+        "menge": 500,
+        "einheit": "g"
+      },
+      "arbeit": 55,
+      "haelt": 30,
+      "geraete": [
+        "Nudelmaschine",
+        "großer Topf",
+        "Frischhaltefolie",
+        "Schaumlöffel"
+      ],
+      "zutaten": [
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Mehl Tipo 00",
+          "vorrat": true
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Semola rimacinata",
+          "vorbereitung": "Hartweizengrieß"
+        },
+        {
+          "menge": 155,
+          "einheit": "g",
+          "name": "Vollei",
+          "vorbereitung": "1 Ei Größe M wiegt ca. 50 g, zimmerwarm",
+          "vorrat": true
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Eigelb",
+          "vorbereitung": "1 Eigelb Größe M wiegt ca. 18 g",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Mehl",
+          "vorbereitung": "zum Ausrollen",
+          "vorrat": true
+        },
+        {
+          "menge": 3,
+          "einheit": "l",
+          "name": "Wasser",
+          "vorbereitung": "Kochwasser",
+          "vorrat": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Salz",
+          "vorbereitung": "für das Kochwasser",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**300 g** Mehl Tipo 00 und **40 g** Semola rimacinata häufen und eine Mulde drücken.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s02",
+          "text": "**155 g** Vollei und **40 g** Eigelb in die Mulde geben und von innen nach außen zu dickem Brei rühren.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s03",
+          "text": "Den Mehlrand unterarbeiten und den Teig **10 Minuten** kneten, bis er glatt und seidig ist.",
+          "timer": 10,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "eine Delle langsam zurückfedert",
+          "hinweis": "Bröselt er nach 3 Min. noch: Hände anfeuchten."
+        },
+        {
+          "id": "s04",
+          "text": "Den Teig luftdicht in Folie **30 Minuten** bei Raumtemperatur ruhen lassen.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Höchstens 2 Std."
+        },
+        {
+          "id": "s05",
+          "text": "Teig in {=4} Stücke teilen, {=zwei} davon bis zur vorletzten Stufe ausrollen (ca. **1 mm**).",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Breiteste Stufe: mehrmals falten und durchlassen, dann enger. Rest eingewickelt lassen."
+        },
+        {
+          "id": "s06",
+          "text": "Die übrigen {=zwei} Teigstücke ausrollen und alle Bahnen in **{12} Platten** von 20 × 15 cm schneiden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Bahnbreite = 15 cm: alle 20 cm abschneiden. Nicht stapeln."
+        },
+        {
+          "id": "s07",
+          "text": "**3 l** Wasser mit **30 g** Salz zugedeckt auf **Stufe 9** aufkochen.",
+          "timer": 7,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "das Wasser sprudelnd kocht",
+          "hinweis": "Im großen Topf. Eine Schüssel mit sehr kaltem Wasser bereitstellen."
+        },
+        {
+          "id": "s08",
+          "text": "Platten zu {=dritt} **30–45 Sekunden** sprudelnd kochen, dann in sehr kaltem Wasser abschrecken.",
+          "timer": 0.5,
+          "frei": false,
+          "waehrend": null,
+          "hinweis": "Deckel ab, Stufe 9. Nach der letzten Portion den Herd ausschalten."
+        },
+        {
+          "id": "s09",
+          "text": "Platten nebeneinander auf Küchentüchern trocken legen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Mit einem leicht feuchten Tuch abdecken, sonst werden die Ränder hart."
+        }
+      ],
+      "braucht": [
+        "ragu"
+      ]
+    },
+    {
+      "id": "bechamel",
+      "name": "Béchamel",
+      "kuerzel": "Bé",
+      "farbe": "#C05500",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 35,
+      "haelt": 60,
+      "geraete": [
+        "Schneebesen",
+        "Frischhaltefolie"
+      ],
+      "zutaten": [
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 850,
+          "einheit": "ml",
+          "name": "Milch",
+          "vorbereitung": "Vollmilch, 3,5 % Fett"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Muskat",
+          "vorbereitung": "frisch gerieben",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorbereitung": "weiß, frisch gemahlen",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**60 g** Butter in einem Topf auf **Stufe 4** schmelzen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s02",
+          "text": "**60 g** Mehl Type 405 einrühren und **3 Minuten** unter Rühren hell anschwitzen.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "fertig": "die Schwitze feinblasig ist und nach Butterkeks riecht"
+        },
+        {
+          "id": "s03",
+          "text": "Topf vom Kochfeld ziehen, **850 ml** Milch nach und nach mit dem Schneebesen glatt einrühren.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true
+        },
+        {
+          "id": "s04",
+          "text": "Unter Rühren auf **Stufe 5** aufkochen und **5 g** Salz zugeben.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true
+        },
+        {
+          "id": "s05",
+          "text": "**15 Minuten** auf **Stufe 2** leise simmern, alle 2–3 Minuten Boden und Ecken rühren.",
+          "timer": 15,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "fertig": "die Sauce den Löffelrücken deckt und nicht mehr mehlig schmeckt"
+        },
+        {
+          "id": "s06",
+          "text": "Mit **1 Prise** Muskat und Pfeffer abschmecken, Folie direkt auflegen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Herd aus. Die Folie verhindert die Haut."
+        }
+      ],
+      "braucht": [
+        "ragu"
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Backen und Anrichten",
+      "kuerzel": "Ba",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 30,
+      "haelt": 20,
+      "braucht": [
+        "ragu",
+        "pasta",
+        "bechamel"
+      ],
+      "geraete": [
+        "Auflaufform",
+        "Palette",
+        "Kerntemperaturthermometer",
+        "Reibe"
+      ],
+      "zutaten": [
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Butter",
+          "vorbereitung": "für Form und Flöckchen",
+          "vorrat": true
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Parmigiano Reggiano",
+          "vorbereitung": "mindestens 24 Monate gereift"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "Ragù aus den Dosen in den Bräter geben, zugedeckt **10 Minuten** auf **Stufe 5** erhitzen.",
+          "timer": 10,
+          "frei": true,
+          "waehrend": "pasta/s07",
+          "dabei": "nach 3 und 6 Min. umrühren",
+          "fertig": "es am Rand blubbert und durch und durch heiß ist",
+          "hinweis": "Sehr fest? {3–4} EL Wasser einrühren. Danach Platte aus, Deckel drauflassen."
+        },
+        {
+          "id": "s02",
+          "text": "**150 g** Parmigiano Reggiano fein reiben.",
+          "timer": null,
+          "waehrend": "anrichten/s01"
+        },
+        {
+          "id": "s03",
+          "text": "Je Form die Auflaufform (20 × 30 cm) mit **15 g** Butter ausstreichen.",
+          "timer": null,
+          "waehrend": "anrichten/s01"
+        },
+        {
+          "id": "s04",
+          "text": "Den Ofen auf **200 °C** Ober-/Unterhitze vorheizen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "der Ofen die Temperatur erreicht hat",
+          "geraet": {
+            "name": "ofen",
+            "grad": 200,
+            "art": "Ober-/Unterhitze"
+          }
+        },
+        {
+          "id": "s05",
+          "text": "Je Form {=3} EL Béchamel dünn auf dem Boden verstreichen.",
+          "timer": null,
+          "waehrend": "anrichten/s04",
+          "hinweis": "Béchamel vorher glatt rühren; ist sie zu fest, mit einem Schuss Milch."
+        },
+        {
+          "id": "s06",
+          "text": "Je Form {=fünf} Schichten aus {=2} Platten, ca. **{=250} g** Ragù, **{=100} ml** Béchamel und **18 g** Parmesan.",
+          "timer": null,
+          "waehrend": "anrichten/s04",
+          "hinweis": "Je Form Ragù in {=5} Teile teilen, dünn verstreichen. Béchamel klecksen, Platten überlappen."
+        },
+        {
+          "id": "s07",
+          "text": "Je Form mit {=2} Pastaplatten abschließen, übrige Béchamel bis in die Ecken darauf verstreichen.",
+          "timer": null,
+          "waehrend": "anrichten/s04",
+          "direkt": true,
+          "hinweis": "Bei {=2} Formen den Rest halbieren. Keine Pasta darf unbedeckt bleiben."
+        },
+        {
+          "id": "s08",
+          "text": "Je Form mit dem übrigen Parmesan (ca. **{=60} g**) bestreuen, **25 g** Butter in Flöckchen daraufsetzen.",
+          "timer": null,
+          "waehrend": "anrichten/s04",
+          "direkt": true
+        },
+        {
+          "id": "s09",
+          "text": "**35–40 Minuten** bei **200 °C** Ober-/Unterhitze auf mittlerer Schiene backen.",
+          "timer": 35,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "die Mitte 75 °C hat, der Rand blubbert und die Oberfläche goldbraun ist",
+          "hinweis": "Fühler in die Mitte. Wird sie früh dunkel, Alufolie locker auflegen.",
+          "geraet": {
+            "name": "ofen",
+            "grad": 200,
+            "art": "Ober-/Unterhitze"
+          }
+        },
+        {
+          "id": "s10",
+          "text": "Die Lasagne **15 Minuten** bei Raumtemperatur ruhen lassen.",
+          "timer": 15,
+          "frei": true,
+          "waehrend": null,
+          "hinweis": "Ofen ausschalten. So bleiben die Schichten stehen.",
+          "geraet": null
+        },
+        {
+          "id": "s11",
+          "text": "Teller im noch warmen Ofen vorwärmen; ist er belegt, mit heißem Wasser.",
+          "timer": null,
+          "waehrend": "anrichten/s10",
+          "direkt": false,
+          "geraet": null,
+          "hinweis": "Der Ofen bleibt ausgeschaltet."
+        },
+        {
+          "id": "s12",
+          "text": "Je Form in {=6} Stücke schneiden, mit der Palette herausheben, auf vorgewärmte Teller setzen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": false
+        }
+      ]
+    }
+  ]
+}

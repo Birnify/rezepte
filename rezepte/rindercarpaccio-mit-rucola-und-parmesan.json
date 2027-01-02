@@ -1,0 +1,237 @@
+{
+  "id": "rindercarpaccio-mit-rucola-und-parmesan",
+  "titel": "Rindercarpaccio mit Rucola, Parmesan und Zitrone",
+  "kurztitel": "Rindercarpaccio",
+  "untertitel": "hauchdünnes rohes Filet mit gerösteten Pinienkernen",
+  "kategorie": "Vorspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 39
+  },
+  "bild": "bilder/rindercarpaccio-mit-rucola-und-parmesan.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "An der Theke ein Stück aus der Filetmitte „für Carpaccio“ verlangen und am selben Tag verarbeiten.",
+    "Rohes Fleisch ist nichts für Schwangere, kleine Kinder, Alte und Kranke.",
+    "Kleine Stücke sind schwer zu schneiden. Ein größeres geht leichter, den Rest am selben Tag braten.",
+    "Wer mag: ein paar Kapern oder Tropfen alter Balsamico dazu."
+  ],
+  "geraete": [
+    "Frischhaltefolie",
+    "Sparschäler",
+    "Microplane"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "fleisch",
+      "name": "Fleisch",
+      "kuerzel": "Fl",
+      "farbe": "#1F4E9C",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": "Kühlschrank",
+        "hinweis": "Folie direkt auf dem Fleisch, höchstens 4 Stunden"
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 22,
+      "haelt": 240,
+      "geraete": [
+        "Frischhaltefolie"
+      ],
+      "zutaten": [
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Rinderfilet",
+          "vorbereitung": "am Stück, oder mageres Roastbeef"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**{2}** flache Teller in den Kühlschrank stellen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s02",
+          "text": "**100 g** Rinderfilet trocken tupfen und Sehnen, Silberhaut und Fett entfernen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Wird roh gegessen: Brett, Messer und Hände sauber, Fleisch erst jetzt aus der Kühlung."
+        },
+        {
+          "id": "s03",
+          "text": "Das Filet straff in Frischhaltefolie zu einer gleichmäßigen Rolle wickeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s04",
+          "text": "Das Filet **30–45 Minuten** in den Tiefkühler legen.",
+          "timer": 30,
+          "frei": true,
+          "waehrend": null,
+          "fertig": "es außen fest ist, aber nicht durchgefroren"
+        },
+        {
+          "id": "s05",
+          "text": "Brett und Messer heiß abwaschen, Messer abziehen. **{4}** Folienstücke in Tellergröße abreißen.",
+          "timer": null,
+          "waehrend": "fleisch/s04"
+        },
+        {
+          "id": "s06",
+          "text": "Die Folie abziehen und das Filet quer zur Faser in höchstens **2 mm** dünne Scheiben schneiden.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Durchgefroren? Erst 10 Minuten antauen. In langen Zügen ziehen, nicht sägen."
+        },
+        {
+          "id": "s07",
+          "text": "Scheiben mit Abstand zwischen Frischhaltefolie legen und sanft hauchdünn klopfen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Je Teller ein Bogen unten, einer oben. Mit kleinem Topfboden von der Mitte nach außen.",
+          "fertig": "die Scheiben fast durchsichtig sind, ohne zu reißen"
+        },
+        {
+          "id": "s08",
+          "text": "Obere Folie abziehen, Fleisch auf die kalten Teller stürzen, übrige Folie darauf lassen, kalt stellen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Höchstens 4 Stunden, sonst wird es grau und verliert Saft."
+        }
+      ]
+    },
+    {
+      "id": "anrichten",
+      "name": "Anrichten",
+      "kuerzel": "An",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 17,
+      "haelt": 3,
+      "braucht": [
+        "fleisch"
+      ],
+      "geraete": [
+        "Sparschäler",
+        "Microplane"
+      ],
+      "zutaten": [
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Pinienkerne"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Rucola"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Bio-Zitrone",
+          "vorbereitung": "Abrieb und Saft"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Parmigiano Reggiano",
+          "vorbereitung": "am Stück"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Fleur de Sel",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "schwarz, frisch gemahlen"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**10 g** Pinienkerne trocken auf **Stufe 5** ca. **3 Minuten** rösten, dann auf einen Teller schütten.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": "fleisch/s04",
+          "hinweis": "Schwenken, sie verbrennen schnell. Platte danach aus.",
+          "fertig": "die Kerne goldbraun sind und nussig duften"
+        },
+        {
+          "id": "s02",
+          "text": "**25 g** Rucola waschen, gut trocken schleudern, grobe Stiele abzupfen und kalt stellen.",
+          "timer": null,
+          "waehrend": "fleisch/s04"
+        },
+        {
+          "id": "s03",
+          "text": "Die Bio-Zitrone heiß waschen, die Schale fein abreiben und **{2} TL** Saft auspressen.",
+          "timer": null,
+          "waehrend": "fleisch/s04",
+          "hinweis": "Abrieb zugedeckt beiseitestellen."
+        },
+        {
+          "id": "s04",
+          "text": "**20 g** Parmigiano Reggiano mit dem Sparschäler in dünne Späne hobeln.",
+          "timer": null,
+          "waehrend": "fleisch/s04",
+          "hinweis": "Zugedeckt beiseitestellen, sonst trocknen sie."
+        },
+        {
+          "id": "s05",
+          "text": "Teller holen, Folie abziehen, Fleisch mit **{2} TL** Zitronensaft und **1,5 EL** Olivenöl beträufeln.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": false,
+          "hinweis": "Erst kurz vor dem Essen: Die Säure färbt das Fleisch grau."
+        },
+        {
+          "id": "s06",
+          "text": "Das Fleisch mit Fleur de Sel und Pfeffer würzen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true
+        },
+        {
+          "id": "s07",
+          "text": "Rucola, Parmesan, Pinienkerne und Zitronenabrieb darauf verteilen, sofort servieren.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "id": "jakobsmuscheln-mit-apfel-zitronen-buttersauce",
+  "titel": "Jakobsmuscheln mit Apfel-Zitronen-Buttersauce",
+  "kurztitel": "Jakobsmuscheln",
+  "untertitel": "goldbraun gebraten auf Buttersauce mit säuerlichem Apfel",
+  "kategorie": "Vorspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 25
+  },
+  "bild": "bilder/jakobsmuscheln-mit-apfel-zitronen-buttersauce.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Süße Muscheln mit krosser Seite auf montierter Butter, frisch durch Apfel und Zitrone.",
+    "Allergene: Weichtiere, Milch. Muscheln am Kauftag verarbeiten.",
+    "Tiefgekühlte Muscheln über Nacht auf Küchenpapier im Kühlschrank auftauen.",
+    "Alkoholfrei: naturtrüber Apfelsaft statt Wein, keinen Zucker; nach Geschmack mehr Zitronensaft."
+  ],
+  "geraete": [
+    "kleiner Topf",
+    "Edelstahlpfanne",
+    "Microplane",
+    "Schüssel"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "jakobsmuscheln",
+      "name": "Jakobsmuscheln",
+      "kuerzel": "Jm",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "haelt": 2,
+      "zutaten": [
+        {
+          "menge": 6,
+          "einheit": null,
+          "name": "Jakobsmuscheln",
+          "vorbereitung": "ausgelöst, ohne Corail, je ca. 30 g; frisch oder TK ohne Wasserzusatz"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Butter, kalt, gewürfelt",
+          "vorrat": true,
+          "vorbereitung": "für die Sauce"
+        },
+        {
+          "menge": 0.5,
+          "einheit": null,
+          "name": "Bio-Zitrone",
+          "vorbereitung": "Abrieb und Saft"
+        },
+        {
+          "menge": 1,
+          "einheit": null,
+          "name": "Schalotten",
+          "vorbereitung": "1 Stück wiegt ca. 30 g, sehr fein gewürfelt"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Apfel, säuerlich",
+          "vorbereitung": "Granny Smith oder Boskop, gewogen ohne Kerngehäuse"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "zum Dünsten"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Weißwein, trocken"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Apfelsaft",
+          "vorbereitung": "naturtrüb, nur statt Wein",
+          "statt": "Weißwein, trocken"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true,
+          "vorbereitung": "frisch gemahlen"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Zucker",
+          "vorrat": true,
+          "vorbereitung": "nur bei Bedarf"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Öl, neutral",
+          "vorrat": true,
+          "vorbereitung": "z. B. Rapsöl"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true,
+          "vorbereitung": "für die Muscheln"
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "Jakobsmuscheln trocken tupfen und auf Küchenpapier bis zum Braten kalt stellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Seitlich den kleinen, festen Muskel abziehen, er wird zäh."
+        },
+        {
+          "id": "s02",
+          "text": "**80 g** Butter in kleine Würfel schneiden und zurück in den Kühlschrank stellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Auch die Butter für die Muscheln abwiegen und bereitlegen."
+        },
+        {
+          "id": "s03",
+          "text": "Bio-Zitrone heiß waschen, Schale fein abreiben und den Saft auspressen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s04",
+          "text": "Schalotten sehr fein würfeln.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s05",
+          "text": "Apfel in **3 mm** kleine Würfel schneiden und sofort mit **{1} TL** Saft der Bio-Zitrone mischen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": false,
+          "hinweis": "Boskop vorher schälen, Granny Smith darf die Schale behalten."
+        },
+        {
+          "id": "s06",
+          "text": "**10 g** Butter im kleinen Topf auf **Stufe 4** schmelzen, Schalotten **2 Minuten** dünsten.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "fertig": "die Schalotten glasig sind, ohne Farbe"
+        },
+        {
+          "id": "s07",
+          "text": "**100 ml** Weißwein zugießen und ca. **4 Minuten** auf **Stufe 6** bis auf etwa **{2} EL** einkochen.",
+          "timer": 4,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "fertig": "nur noch etwa {2} EL Flüssigkeit im Topf sind",
+          "hinweis": "Alkoholfrei: Apfelsaft statt Wein nehmen und später keinen Zucker zugeben."
+        },
+        {
+          "id": "s08",
+          "text": "Apfel samt Saft zugeben und **2 Minuten** auf **Stufe 4** dünsten.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "fertig": "die Würfel noch deutlich Biss haben"
+        },
+        {
+          "id": "s09",
+          "text": "Topf vom Kochfeld ziehen, **{1} TL** Saft der Bio-Zitrone zugeben, Platte auf **Stufe 2** stellen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true
+        },
+        {
+          "id": "s10",
+          "text": "**80 g** kalte Butter Stück für Stück einschwenken; schmilzt sie nicht mehr, kurz auf die Platte.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Nie kochen. Ölig: vom Herd, {1} TL kaltes Wasser.",
+          "fertig": "die Sauce cremig ist und leicht bindet"
+        },
+        {
+          "id": "s11",
+          "text": "Mit Salz, Pfeffer, Abrieb und Saft der Bio-Zitrone, evtl. **1 Prise** Zucker abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true
+        },
+        {
+          "id": "s12",
+          "text": "Topf zugedeckt in eine Schüssel mit heißem, nicht kochendem Wasser stellen, Teller vorwärmen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Saucenplatte aus. Teller mit heißem Leitungswasser wärmen. Sauce max. 15 Minuten."
+        },
+        {
+          "id": "s13",
+          "text": "Die Edelstahlpfanne ohne Fett **2 Minuten** auf **Stufe 8** erhitzen.",
+          "timer": 2,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Dabei Teller abtrocknen, Muscheln aus dem Kühlschrank holen, trocken tupfen und salzen.",
+          "fertig": "ein Wassertropfen als Perle über den Boden tanzt"
+        },
+        {
+          "id": "s14",
+          "text": "**1 EL** Öl in die Pfanne geben, Jakobsmuscheln sofort mit Abstand im Kreis einlegen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Reihenfolge merken. Zu eng: in Durchgängen, Herd erst nach dem letzten aus."
+        },
+        {
+          "id": "s15",
+          "text": "**1,5–2 Minuten** auf **Stufe 8** braten, ohne die Muscheln zu bewegen.",
+          "timer": 1.5,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "fertig": "die Unterseite goldbraun ist und sich von selbst löst",
+          "hinweis": "Raucht das Öl stark, die Pfanne kurz vom Feld ziehen."
+        },
+        {
+          "id": "s16",
+          "text": "In derselben Reihenfolge wenden und **1 Minute** weiterbraten.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true
+        },
+        {
+          "id": "s17",
+          "text": "Herd ausschalten, **15 g** Butter zugeben, **30 Sekunden** über die Jakobsmuscheln löffeln.",
+          "timer": 0.5,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "In Durchgängen: die Platte erst nach dem letzten ausschalten.",
+          "fertig": "die Muscheln in der Mitte noch glasig sind"
+        },
+        {
+          "id": "s18",
+          "text": "Sauce auf die Teller geben, Muscheln daraufsetzen, pfeffern und sofort servieren.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Muscheln gleich aus der Pfanne nehmen, sie garen sonst nach."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "id": "gambas-in-brandysauce",
+  "titel": "Gambas in Brandysauce",
+  "kurztitel": "Gambas in Brandysauce",
+  "untertitel": "mit Paprika, Knoblauch und Sahne, dazu Baguette",
+  "kategorie": "Hauptspeise",
+  "merkmale": [],
+  "portionen": 2,
+  "zeiten": {
+    "arbeit": 25
+  },
+  "bild": "bilder/gambas-in-brandysauce.jpg",
+  "quelle": "Claude",
+  "notizen": [
+    "Scharf angebratene Garnelen in cremiger Paprika-Sahne-Sauce mit Brandy.",
+    "Zum Servieren im Tontopf: wässern und im Ofen langsam mit anwärmen.",
+    "Statt Baguette passt Reis: 60 g Langkornreis je Portion, nebenher garen.",
+    "Mit Weißwein statt Fond: den Wein vor der Sahne 1 Minute einkochen.",
+    "Kleinere Garnelen nur 45 Sekunden je Seite braten.",
+    "Tiefgekühlte Garnelen über Nacht in einem Sieb im Kühlschrank auftauen.",
+    "Reste am selben Tag essen, Garnelen werden beim Aufwärmen zäh."
+  ],
+  "geraete": [
+    "Edelstahlpfanne",
+    "Deckel"
+  ],
+  "bewertung": null,
+  "gekocht": [],
+  "status": "aktiv",
+  "bausteine": [
+    {
+      "id": "gambas",
+      "name": "Gambas in Brandysauce",
+      "kuerzel": "Ga",
+      "farbe": "#111111",
+      "bild": null,
+      "vorab": {
+        "tage": 0,
+        "text": "am Tag",
+        "lagerung": null,
+        "hinweis": null
+      },
+      "merkmale": [],
+      "zukaufen": null,
+      "arbeit": 25,
+      "haelt": 5,
+      "geraete": [
+        "Edelstahlpfanne",
+        "Deckel"
+      ],
+      "zutaten": [
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Garnelen, roh, geschält",
+          "vorbereitung": "Größe 16/20, Schwanzflosse dran"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Schalotten",
+          "vorbereitung": "1 Schalotte wiegt ca. 30 g"
+        },
+        {
+          "menge": 3,
+          "einheit": "Zehen",
+          "name": "Knoblauch"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Petersilie, glatt"
+        },
+        {
+          "menge": 40,
+          "einheit": "ml",
+          "name": "Brandy"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Fischfond",
+          "vorbereitung": "ungesalzen"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Weißwein, trocken",
+          "vorbereitung": "nur statt Fischfond",
+          "statt": "Fischfond"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Sahne"
+        },
+        {
+          "menge": 8,
+          "einheit": "Scheiben",
+          "name": "Baguette"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "vorrat": true
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Salz",
+          "vorrat": true
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter",
+          "vorrat": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Paprikapulver, edelsüß"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Chiliflocken"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Mehl Type 405",
+          "vorrat": true
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Zitronensaft"
+        },
+        {
+          "menge": null,
+          "einheit": null,
+          "name": "Pfeffer",
+          "vorrat": true
+        }
+      ],
+      "schritte": [
+        {
+          "id": "s01",
+          "text": "**300 g** Garnelen trocken tupfen und den Darm entfernen, die Schwänze dranlassen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Darm: Rücken flach einschneiden, Faden ziehen. Tiefgekühlte erst ganz auftauen."
+        },
+        {
+          "id": "s02",
+          "text": "**30 g** Schalotten und **3 Zehen** Knoblauch fein würfeln, Petersilie hacken.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Erst Hände, Messer und Brett heiß spülen: Die Petersilie bleibt roh."
+        },
+        {
+          "id": "s03",
+          "text": "**40 ml** Brandy in ein Glas abmessen, **50 ml** Fischfond und **100 ml** Sahne bereitstellen.",
+          "timer": null,
+          "waehrend": null,
+          "hinweis": "Auch Paprika, Chili, Mehl und den Pfannendeckel hinstellen: Die Sauce geht schnell."
+        },
+        {
+          "id": "s04",
+          "text": "**8 Scheiben** Baguette schneiden und zugedeckt in einem Tuch bereitlegen.",
+          "timer": null,
+          "waehrend": null
+        },
+        {
+          "id": "s05",
+          "text": "**2 EL** Olivenöl in der Edelstahlpfanne auf **Stufe 8** heiß werden lassen.",
+          "timer": null,
+          "waehrend": null,
+          "fertig": "das Öl dünn läuft und leicht schimmert"
+        },
+        {
+          "id": "s06",
+          "text": "Garnelen nebeneinander **1 Minute** je Seite scharf anbraten und salzen.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Timer gilt je Seite. Nicht überfüllen, lieber 2 Durchgänge: braten, nicht dämpfen.",
+          "fertig": "sie außen rosa und innen noch glasig sind"
+        },
+        {
+          "id": "s07",
+          "text": "Garnelen auf einen sauberen Teller nehmen und die Platte auf **Stufe 4** stellen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Bratensatz nicht auswischen, er kommt in die Sauce."
+        },
+        {
+          "id": "s08",
+          "text": "**15 g** Butter zugeben, Schalotte und Knoblauch **3 Minuten** glasig dünsten.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Knoblauch nicht bräunen, sonst wird er bitter.",
+          "fertig": "die Schalotte glasig ist"
+        },
+        {
+          "id": "s09",
+          "text": "**1 TL** Paprikapulver, **1 Prise** Chiliflocken und **1 TL** Mehl **1 Minute** anschwitzen.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Ständig rühren, Paprikapulver verbrennt schnell.",
+          "fertig": "das Mehl aufgesogen ist und es nach Paprika duftet"
+        },
+        {
+          "id": "s10",
+          "text": "Pfanne vom Feld ziehen und **40 ml** Brandy aus dem Glas zugießen.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Nicht anzünden. Dunstabzug aus. Nie aus der Flasche. Bei Flamme Deckel drauf, nie Wasser."
+        },
+        {
+          "id": "s11",
+          "text": "Pfanne zurück auf **Stufe 6** und den Brandy **1 Minute** unter Rühren einkochen.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Fängt er Feuer: Deckel drauf und vom Feld ziehen. Nie Wasser.",
+          "fertig": "er fast verkocht ist und nicht mehr scharf riecht"
+        },
+        {
+          "id": "s12",
+          "text": "**50 ml** Fischfond und **100 ml** Sahne einrühren, **3–4 Minuten** auf **Stufe 5** einkochen.",
+          "timer": 3,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Bratensatz vom Boden lösen, Klümpchen glatt rühren. Dunstabzug wieder an.",
+          "fertig": "die Sauce cremig ist und den Löffelrücken überzieht"
+        },
+        {
+          "id": "s13",
+          "text": "Platte auf **Stufe 2** stellen, Sauce mit **2 TL** Zitronensaft, Salz und Pfeffer abschmecken.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Dabei {2} tiefe Teller mit heißem Wasser füllen. Zu dick: Wasser löffelweise einrühren."
+        },
+        {
+          "id": "s14",
+          "text": "Garnelen samt Saft in die Sauce geben und **1–2 Minuten** auf **Stufe 2** ziehen lassen.",
+          "timer": 1,
+          "frei": false,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Nicht kochen. Innen noch glasig: 1 Minute länger. Danach Herd ausschalten.",
+          "fertig": "die Garnelen durchweg heiß und innen nicht mehr glasig sind"
+        },
+        {
+          "id": "s15",
+          "text": "Gambas in die warmen Teller geben, mit Petersilie bestreuen, mit Baguette servieren.",
+          "timer": null,
+          "waehrend": null,
+          "direkt": true,
+          "hinweis": "Teller vorher ausgießen und abtrocknen. Sofort essen."
+        }
+      ]
+    }
+  ]
+}
