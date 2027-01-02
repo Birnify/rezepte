@@ -605,7 +605,7 @@ test('„Diesen jetzt machen": frühere Schritte desselben Teils gelten danach a
   assert.equal(k.bild(2).erledigt, 3);
 });
 
-test('Zurück führt zur zuletzt gesehenen Karte, „Wieder zu Schritt n" verliert keine', () => {
+test('Zurück geht immer einen Schritt zurück, auch nach „Wieder zu Schritt n" und nach dem Ansehen', () => {
   const k = kunst('zurueck', { a: [hand, hand, hand, hand, hand] });
   assert.equal(k.bild(0).zurueck, false);
   k.weiter(0); k.weiter(0); k.weiter(0);
@@ -613,7 +613,7 @@ test('Zurück führt zur zuletzt gesehenen Karte, „Wieder zu Schritt n" verlie
   assert.deepEqual([zurueck(), zurueck()], ['a3', 'a2']);
   k.tu('zurAktuellen', 0);
   assert.equal(k.karte(0), 'a4');
-  assert.deepEqual([zurueck(), zurueck(), zurueck()], ['a2', 'a3', 'a1']);
+  assert.deepEqual([zurueck(), zurueck(), zurueck()], ['a3', 'a2', 'a1']);
   assert.equal(k.bild(0).zurueck, false);
   k.tu('ansehen', 0, k.key('a4'));
   k.tu('ansehen', 0, k.key('a5'));

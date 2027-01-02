@@ -890,7 +890,23 @@ function letzteStelle(s) {
   return ab;
 }
 
-/** „Zurück": zur zuletzt gesehenen Karte, nach „Jetzt schon weiter" wieder in die Pause. */
+/**
+ * Die Karte einen Schritt vor der gezeigten, in der Reihenfolge, die auch die Schrittnummern zählt; null am Anfang. „Zurück" geht immer genau
+ * einen Schritt zurück, gleich, was vorher angesehen wurde (Sören, 02.01.2027). Nur wo die gezeigte Karte keine Nummer hat (Pause, Gang-Karte),
+ * gilt die zuletzt gesehene.
+ */
+function vorigeKarte(k) {
+  const { s } = k;
+  const liste = folgeListe(k, vorausVon(k));
+  const stelle = liste.findIndex((e) => e.key === gezeigt(s));
+  if (stelle > 0) return liste[stelle - 1].key;
+  if (stelle === 0) return null;
+  if (gezeigt(s) === PAUSE) return liste.findLast((e) => e.zustand === 'erledigt')?.key ?? null;
+  const ab = letzteStelle(s);
+  return ab < 0 ? null : s.verlauf[ab];
+}
+
+/** „Zurück": einen Schritt zurück, nach „Jetzt schon weiter" wieder in die Pause. */
 export const zurueckBlaettern = (r, bausteine, jetzt = Date.now()) => handle(r, bausteine, jetzt, (k) => {
   const { s } = k;
   if (zurPause(k)) {
@@ -898,14 +914,14 @@ export const zurueckBlaettern = (r, bausteine, jetzt = Date.now()) => handle(r, 
     vergiss(s, 'ausPause', 'ruecknahme');
     return true;
   }
-  const ab = letzteStelle(s);
-  if (ab < 0) return false;
-  const karte = s.verlauf[ab];
+  const karte = vorigeKarte(k);
+  if (karte == null) return false;
   delete s.ruecknahme;
   if (karte === s.jetzt) {
     vergiss(s, 'ansicht', 'platz');
     s.verlauf = s.verlauf.filter((x) => x !== karte);
   } else {
+    const ab = Math.max(0, letzteStelle(s));
     merkePlatz(k, karte);
     s.ansicht = { karte, ab };
   }
@@ -1806,7 +1822,7 @@ export function kochBild(r, bausteine, jetzt = Date.now()) {
     gericht: r.gerichte && art === 'schritt' ? kurz(gerichtVon(r, karte.b)) : null,
     zaehler: nummer ? `Schritt ${nummer} von ${gesamt}` : karte?.nachsehen ? `Nachsehen · ${stand}` : stand,
     zaehlerKurz: nummer ? `${nummer} von ${gesamt}` : karte?.nachsehen ? 'Nachsehen' : `${erledigt} von ${gesamt}`, nummer, gesamt, erledigt,
-    haupt, neben, zurueck: zurPause(k) || letzteStelle(s) >= 0, leisten, kapseln, timerZeile: timerZeile(leisten, kapseln),
+    haupt, neben, zurueck: zurPause(k) || vorigeKarte(k) != null, leisten, kapseln, timerZeile: timerZeile(leisten, kapseln),
     rest: restVon(voraus, jetzt), danach: danachBild(k, voraus), folge, ablauf: ablaufBlatt(k, folge, voraus),
     von: s.von ?? null, merke: vorgang(s.merke) ? s.merke : null,
     // Ändert sich dieser Text, ohne dass etwas geschah, ist eine Frist am Ofen oder eine Wartezeit ohne Timer verstrichen.
