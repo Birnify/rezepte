@@ -40,7 +40,7 @@
       "name": "Kakaoteig",
       "kuerzel": "Ka",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/russischer-zupfkuchen/teig.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -126,7 +126,7 @@
       "name": "Quarkfüllung",
       "kuerzel": "Qu",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/russischer-zupfkuchen/fuellung.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

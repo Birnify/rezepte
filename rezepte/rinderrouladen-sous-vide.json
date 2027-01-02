@@ -29,7 +29,7 @@
       "name": "Rouladen sous-vide",
       "kuerzel": "Rs",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/rinderrouladen-sous-vide/rouladen.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",

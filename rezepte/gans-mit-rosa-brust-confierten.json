@@ -42,7 +42,7 @@
       "name": "Gans pökeln",
       "kuerzel": "Gp",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/gans-mit-rosa-brust-confierten/poekeln.jpg",
       "vorab": {
         "tage": 2,
         "text": "bis 2 Tage vorher",
@@ -207,7 +207,7 @@
       "name": "Gänsejus",
       "kuerzel": "Gä",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/gans-mit-rosa-brust-confierten/jus.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -377,7 +377,7 @@
       "name": "Confierte Keulen",
       "kuerzel": "Ck",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/gans-mit-rosa-brust-confierten/keulen.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",

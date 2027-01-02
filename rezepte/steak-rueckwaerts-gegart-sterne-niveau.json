@@ -36,7 +36,7 @@
       "name": "Steaks salzen",
       "kuerzel": "Ss",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/steak-rueckwaerts-gegart-sterne-niveau/salzen.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -99,7 +99,7 @@
       "name": "Ofen und Pfanne",
       "kuerzel": "Op",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/steak-rueckwaerts-gegart-sterne-niveau/ofen.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

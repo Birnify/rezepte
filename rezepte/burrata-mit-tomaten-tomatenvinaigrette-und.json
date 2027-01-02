@@ -38,7 +38,7 @@
       "name": "Basilikumöl",
       "kuerzel": "Ba",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/burrata-mit-tomaten-tomatenvinaigrette-und/basilikumoel.jpg",
       "vorab": {
         "tage": 3,
         "text": "bis 3 Tage vorher",
@@ -128,7 +128,7 @@
       "name": "Tomaten, Vinaigrette",
       "kuerzel": "Tv",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/burrata-mit-tomaten-tomatenvinaigrette-und/tomaten.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -237,7 +237,7 @@
       "name": "Röstbrot",
       "kuerzel": "Rö",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/burrata-mit-tomaten-tomatenvinaigrette-und/roestbrot.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

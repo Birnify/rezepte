@@ -39,7 +39,7 @@
       "name": "Demi-Glace",
       "kuerzel": "Dg",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/demi-glace/demi.jpg",
       "vorab": {
         "tage": 3,
         "text": "bis 3 Tage vorher",

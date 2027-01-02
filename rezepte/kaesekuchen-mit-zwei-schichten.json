@@ -37,7 +37,7 @@
       "name": "Mürbeteig",
       "kuerzel": "Mü",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/kaesekuchen-mit-zwei-schichten/muerbeteig.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -104,7 +104,7 @@
       "name": "Quarkmasse",
       "kuerzel": "Qu",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/kaesekuchen-mit-zwei-schichten/quarkmasse.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

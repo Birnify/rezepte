@@ -38,7 +38,7 @@
       "name": "Marinierter Rotkohl",
       "kuerzel": "Mr",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/apfelrotkohl-sterne-niveau/marinade.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",

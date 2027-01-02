@@ -38,7 +38,7 @@
       "name": "Pfefferbasis",
       "kuerzel": "Pf",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/pfeffersauce-sterne-niveau/basis.jpg",
       "vorab": {
         "tage": 2,
         "text": "bis 2 Tage vorher",

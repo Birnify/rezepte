@@ -35,7 +35,7 @@
       "name": "Fleisch",
       "kuerzel": "Fl",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/rindertatar-mit-eigelb-und-roestbrot/fleisch.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -115,7 +115,7 @@
       "name": "Würze und Sauce",
       "kuerzel": "Ws",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/rindertatar-mit-eigelb-und-roestbrot/wuerze.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

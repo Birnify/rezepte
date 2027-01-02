@@ -37,7 +37,7 @@
       "name": "Streuselboden",
       "kuerzel": "St",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/quark-apfel-streusel-torte/streusel.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -117,7 +117,7 @@
       "name": "Quarkfüllung",
       "kuerzel": "Qu",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/quark-apfel-streusel-torte/fuellung.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

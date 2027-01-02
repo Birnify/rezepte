@@ -28,7 +28,7 @@
       "name": "Schmorfleisch",
       "kuerzel": "Sc",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/auberginenkebab-mit-rindfleisch/fleisch.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -93,7 +93,7 @@
       "name": "Ofenauberginen",
       "kuerzel": "Of",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/auberginenkebab-mit-rindfleisch/auberginen.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -185,7 +185,7 @@
       "name": "Pfannenfleisch",
       "kuerzel": "Pf",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/auberginenkebab-mit-rindfleisch/pfanne.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -286,7 +286,7 @@
       "name": "Tomatensauce",
       "kuerzel": "To",
       "farbe": "#177E7E",
-      "bild": null,
+      "bild": "bilder/bausteine/auberginenkebab-mit-rindfleisch/sauce.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

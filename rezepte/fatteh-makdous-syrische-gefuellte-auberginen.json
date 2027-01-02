@@ -33,7 +33,7 @@
       "name": "Auberginen",
       "kuerzel": "Au",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/fatteh-makdous-syrische-gefuellte-auberginen/auberginen.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -106,7 +106,7 @@
       "name": "Hackfüllung",
       "kuerzel": "Ha",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/fatteh-makdous-syrische-gefuellte-auberginen/fuellung.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -217,7 +217,7 @@
       "name": "Tomatensauce",
       "kuerzel": "To",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/fatteh-makdous-syrische-gefuellte-auberginen/tomatensauce.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -339,7 +339,7 @@
       "name": "Joghurt-Tahin-Sauce",
       "kuerzel": "Jo",
       "farbe": "#177E7E",
-      "bild": null,
+      "bild": "bilder/bausteine/fatteh-makdous-syrische-gefuellte-auberginen/joghurtdip.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -421,7 +421,7 @@
       "name": "Röstbrot",
       "kuerzel": "Br",
       "farbe": "#6E7480",
-      "bild": null,
+      "bild": "bilder/bausteine/fatteh-makdous-syrische-gefuellte-auberginen/brotchips.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

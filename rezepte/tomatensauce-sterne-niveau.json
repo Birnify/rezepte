@@ -40,7 +40,7 @@
       "name": "Tomatensauce",
       "kuerzel": "To",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/tomatensauce-sterne-niveau/sauce.jpg",
       "vorab": {
         "tage": 5,
         "text": "bis 5 Tage vorher",

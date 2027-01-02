@@ -34,7 +34,7 @@
       "name": "Mariniertes Hähnchen",
       "kuerzel": "Mh",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/butter-chicken-aus-dem-ofen/marinade.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -139,7 +139,7 @@
       "name": "Butter-Sauce",
       "kuerzel": "Bs",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/butter-chicken-aus-dem-ofen/sauce.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -271,7 +271,7 @@
       "name": "Hähnchen aus dem Ofen",
       "kuerzel": "Ho",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/butter-chicken-aus-dem-ofen/ofen.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

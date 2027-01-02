@@ -38,7 +38,7 @@
       "name": "Vanillecreme",
       "kuerzel": "Va",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/cr-me-br-l-e/creme.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",

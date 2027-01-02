@@ -39,7 +39,7 @@
       "name": "Kartoffelmasse",
       "kuerzel": "Ka",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/kartoffelkloesse-aus-gekochten-kartoffeln-sterne/masse.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -125,7 +125,7 @@
       "name": "Brotkern",
       "kuerzel": "Br",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/kartoffelkloesse-aus-gekochten-kartoffeln-sterne/kern.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

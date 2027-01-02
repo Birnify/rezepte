@@ -43,7 +43,7 @@
       "name": "Schmorfleisch und Sud",
       "kuerzel": "Ss",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/wildschweingulasch-aus-dem-schnellkochtopf-sterne/gulasch.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -371,7 +371,7 @@
       "name": "Garnitur",
       "kuerzel": "Ga",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/wildschweingulasch-aus-dem-schnellkochtopf-sterne/garnitur.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

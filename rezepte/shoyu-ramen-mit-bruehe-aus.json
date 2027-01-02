@@ -41,7 +41,7 @@
       "name": "Brühe und Bauchrolle",
       "kuerzel": "Bb",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/shoyu-ramen-mit-bruehe-aus/bruehe.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -238,7 +238,7 @@
       "name": "Tare",
       "kuerzel": "Ta",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/shoyu-ramen-mit-bruehe-aus/tare.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -321,7 +321,7 @@
       "name": "Chashu und Eier",
       "kuerzel": "Ce",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/shoyu-ramen-mit-bruehe-aus/chashu.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -476,7 +476,7 @@
       "name": "Aromaöl",
       "kuerzel": "Ar",
       "farbe": "#177E7E",
-      "bild": null,
+      "bild": "bilder/bausteine/shoyu-ramen-mit-bruehe-aus/aromaoel.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

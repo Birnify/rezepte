@@ -38,7 +38,7 @@
       "name": "Gesalzener Lachs",
       "kuerzel": "Gl",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/lachs-auf-der-haut-gebraten/lachs.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -191,7 +191,7 @@
       "name": "Beurre blanc",
       "kuerzel": "Bb",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/lachs-auf-der-haut-gebraten/beurre-blanc.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

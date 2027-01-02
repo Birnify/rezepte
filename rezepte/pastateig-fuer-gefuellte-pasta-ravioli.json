@@ -43,7 +43,7 @@
       "name": "Ricotta-Füllung",
       "kuerzel": "Rf",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/pastateig-fuer-gefuellte-pasta-ravioli/fuellung.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -133,7 +133,7 @@
       "name": "Pastateig",
       "kuerzel": "Pa",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/pastateig-fuer-gefuellte-pasta-ravioli/teig.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

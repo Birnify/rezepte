@@ -35,7 +35,7 @@
       "name": "Tomaten",
       "kuerzel": "To",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/bruschetta-al-pomodoro/tomaten.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

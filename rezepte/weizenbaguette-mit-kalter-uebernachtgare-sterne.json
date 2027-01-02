@@ -47,7 +47,7 @@
       "name": "Baguetteteig",
       "kuerzel": "Ba",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/weizenbaguette-mit-kalter-uebernachtgare-sterne/teig.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",

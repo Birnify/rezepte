@@ -38,7 +38,7 @@
       "name": "Panna cotta",
       "kuerzel": "Pc",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/panna-cotta-mit-himbeersauce-sterne/panna-cotta.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -209,7 +209,7 @@
       "name": "Himbeersauce",
       "kuerzel": "Hi",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/panna-cotta-mit-himbeersauce-sterne/sauce.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",

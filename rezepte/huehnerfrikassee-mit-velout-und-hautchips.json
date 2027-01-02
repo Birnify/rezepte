@@ -42,7 +42,7 @@
       "name": "Geflügelfond",
       "kuerzel": "Ge",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/huehnerfrikassee-mit-velout-und-hautchips/fond.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -281,7 +281,7 @@
       "name": "Pochiertes Huhn",
       "kuerzel": "Ph",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/huehnerfrikassee-mit-velout-und-hautchips/huhn.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -357,7 +357,7 @@
       "name": "Hautchips",
       "kuerzel": "Ha",
       "farbe": "#177E7E",
-      "bild": null,
+      "bild": "bilder/bausteine/huehnerfrikassee-mit-velout-und-hautchips/hautchips.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -422,7 +422,7 @@
       "name": "Pilze und Schalotten",
       "kuerzel": "Ps",
       "farbe": "#6E7480",
-      "bild": null,
+      "bild": "bilder/bausteine/huehnerfrikassee-mit-velout-und-hautchips/garnitur.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -509,7 +509,7 @@
       "name": "Velouté und Reis",
       "kuerzel": "Ve",
       "farbe": "#6B4FA3",
-      "bild": null,
+      "bild": "bilder/bausteine/huehnerfrikassee-mit-velout-und-hautchips/sauce.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

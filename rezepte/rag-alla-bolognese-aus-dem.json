@@ -37,7 +37,7 @@
       "name": "Ragù",
       "kuerzel": "Ra",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/rag-alla-bolognese-aus-dem/ragu.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",

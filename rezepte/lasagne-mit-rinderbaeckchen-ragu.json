@@ -46,7 +46,7 @@
       "name": "Ragù",
       "kuerzel": "Ra",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/lasagne-mit-rinderbaeckchen-ragu/ragu.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -326,7 +326,7 @@
       "name": "Pastaplatten",
       "kuerzel": "Pa",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/lasagne-mit-rinderbaeckchen-ragu/pasta.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -475,7 +475,7 @@
       "name": "Béchamel",
       "kuerzel": "Bé",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/lasagne-mit-rinderbaeckchen-ragu/bechamel.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

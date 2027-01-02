@@ -39,7 +39,7 @@
       "name": "Sorbetmasse",
       "kuerzel": "So",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/sorbet-ohne-eismaschine-grundrezept-sterne/masse.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",

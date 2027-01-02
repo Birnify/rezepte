@@ -33,7 +33,7 @@
       "name": "Teig",
       "kuerzel": "Te",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/mantu-afghanische-teigtaschen/teig.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -102,7 +102,7 @@
       "name": "Tomatensauce",
       "kuerzel": "To",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/mantu-afghanische-teigtaschen/tomatensauce.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -218,7 +218,7 @@
       "name": "Fleischfüllung",
       "kuerzel": "Fl",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/mantu-afghanische-teigtaschen/fuellung.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -301,7 +301,7 @@
       "name": "Joghurtsauce",
       "kuerzel": "Jo",
       "farbe": "#177E7E",
-      "bild": null,
+      "bild": "bilder/bausteine/mantu-afghanische-teigtaschen/joghurtsauce.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

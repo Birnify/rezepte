@@ -36,7 +36,7 @@
       "name": "Rippen sous-vide",
       "kuerzel": "Rs",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/rinderrippen-sous-vide/rippen.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -121,7 +121,7 @@
       "name": "Glasur",
       "kuerzel": "Gl",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/rinderrippen-sous-vide/glasur.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

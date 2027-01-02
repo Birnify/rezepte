@@ -41,7 +41,7 @@
       "name": "Weinreduktion",
       "kuerzel": "We",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/kalbsbaeckchen-in-rotwein-portwein-jus/reduktion.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -368,7 +368,7 @@
       "name": "Rotwein-Jus",
       "kuerzel": "Rj",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/kalbsbaeckchen-in-rotwein-portwein-jus/jus.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

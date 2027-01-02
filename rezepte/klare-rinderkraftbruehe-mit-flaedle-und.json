@@ -39,7 +39,7 @@
       "name": "Kraftbrühe",
       "kuerzel": "Kr",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/klare-rinderkraftbruehe-mit-flaedle-und/bruehe.jpg",
       "vorab": {
         "tage": 2,
         "text": "bis 2 Tage vorher",
@@ -222,7 +222,7 @@
       "name": "Flädle",
       "kuerzel": "Fl",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/klare-rinderkraftbruehe-mit-flaedle-und/flaedle.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -338,7 +338,7 @@
       "name": "Gemüsewürfel",
       "kuerzel": "Ge",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/klare-rinderkraftbruehe-mit-flaedle-und/gemuese.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

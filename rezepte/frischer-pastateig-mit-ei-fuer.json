@@ -41,7 +41,7 @@
       "name": "Pastateig",
       "kuerzel": "Pa",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/frischer-pastateig-mit-ei-fuer/teig.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",

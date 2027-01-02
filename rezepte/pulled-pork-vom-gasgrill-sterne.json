@@ -44,7 +44,7 @@
       "name": "Fleisch salzen",
       "kuerzel": "Fs",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/pulled-pork-vom-gasgrill-sterne/salzen.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -105,7 +105,7 @@
       "name": "Rub und Senf",
       "kuerzel": "Rs",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/pulled-pork-vom-gasgrill-sterne/rub.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -218,7 +218,7 @@
       "name": "Räuchern und Garen",
       "kuerzel": "Rg",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/pulled-pork-vom-gasgrill-sterne/grillen.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -422,7 +422,7 @@
       "name": "Grillsauce",
       "kuerzel": "Gr",
       "farbe": "#177E7E",
-      "bild": null,
+      "bild": "bilder/bausteine/pulled-pork-vom-gasgrill-sterne/sauce.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

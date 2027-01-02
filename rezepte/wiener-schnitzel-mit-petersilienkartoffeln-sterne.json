@@ -38,7 +38,7 @@
       "name": "Salzkartoffeln",
       "kuerzel": "Sa",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/wiener-schnitzel-mit-petersilienkartoffeln-sterne/kartoffeln.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -111,7 +111,7 @@
       "name": "Schnitzel klopfen",
       "kuerzel": "Sk",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/wiener-schnitzel-mit-petersilienkartoffeln-sterne/vorbereiten.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

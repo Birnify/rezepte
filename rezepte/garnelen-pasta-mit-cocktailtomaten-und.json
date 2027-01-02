@@ -34,7 +34,7 @@
       "name": "Garnelenfond",
       "kuerzel": "Ga",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/garnelen-pasta-mit-cocktailtomaten-und/fond.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -142,7 +142,7 @@
       "name": "Schmortomaten",
       "kuerzel": "Sc",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/garnelen-pasta-mit-cocktailtomaten-und/tomaten.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -231,7 +231,7 @@
       "name": "Weißweinbasis",
       "kuerzel": "We",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/garnelen-pasta-mit-cocktailtomaten-und/weinbasis.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

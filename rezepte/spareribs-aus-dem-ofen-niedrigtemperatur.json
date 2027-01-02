@@ -35,7 +35,7 @@
       "name": "Rippchen würzen",
       "kuerzel": "Rw",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/spareribs-aus-dem-ofen-niedrigtemperatur/rippchen.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -125,7 +125,7 @@
       "name": "Würzsauce",
       "kuerzel": "Wü",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/spareribs-aus-dem-ofen-niedrigtemperatur/sauce.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -202,7 +202,7 @@
       "name": "Garen im Schlauch",
       "kuerzel": "Gs",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/spareribs-aus-dem-ofen-niedrigtemperatur/garen.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

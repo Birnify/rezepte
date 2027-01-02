@@ -39,7 +39,7 @@
       "name": "Jus",
       "kuerzel": "Ju",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/rotweinjus-sterne-niveau/jus.jpg",
       "vorab": {
         "tage": 3,
         "text": "bis 3 Tage vorher",

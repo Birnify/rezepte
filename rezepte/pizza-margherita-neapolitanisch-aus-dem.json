@@ -45,7 +45,7 @@
       "name": "Pizzateig",
       "kuerzel": "Pi",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/pizza-margherita-neapolitanisch-aus-dem/teig.jpg",
       "vorab": {
         "tage": 2,
         "text": "bis 2 Tage vorher",
@@ -230,7 +230,7 @@
       "name": "Tomaten und Mozzarella",
       "kuerzel": "Tm",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/pizza-margherita-neapolitanisch-aus-dem/belag.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

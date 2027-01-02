@@ -29,7 +29,7 @@
       "name": "Mariniertes Huhn",
       "kuerzel": "Mh",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/glasiertes-huhn-mit-hoisinsauce-und/marinade.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -129,7 +129,7 @@
       "name": "Basmatireis",
       "kuerzel": "Ba",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/glasiertes-huhn-mit-hoisinsauce-und/reis.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

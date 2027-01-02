@@ -42,7 +42,7 @@
       "name": "Creme und Biskuits",
       "kuerzel": "Cb",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/tiramisu-sterne-niveau/creme.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",

@@ -37,7 +37,7 @@
       "name": "Hausdressing",
       "kuerzel": "Ha",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/gruener-salat-mit-hausdressing-sterne/dressing.jpg",
       "vorab": {
         "tage": 5,
         "text": "bis 5 Tage vorher",
@@ -167,7 +167,7 @@
       "name": "Blattsalat",
       "kuerzel": "Bl",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/gruener-salat-mit-hausdressing-sterne/salat.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",

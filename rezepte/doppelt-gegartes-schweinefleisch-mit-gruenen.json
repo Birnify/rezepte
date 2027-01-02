@@ -31,7 +31,7 @@
       "name": "Gekochter Schweinebauch",
       "kuerzel": "Mf",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/doppelt-gegartes-schweinefleisch-mit-gruenen/fleisch.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -100,7 +100,7 @@
       "name": "Grüne Bohnen",
       "kuerzel": "Gb",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/doppelt-gegartes-schweinefleisch-mit-gruenen/bohnen.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

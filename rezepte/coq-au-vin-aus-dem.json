@@ -43,7 +43,7 @@
       "name": "Schmorhuhn und Sauce",
       "kuerzel": "Ss",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/coq-au-vin-aus-dem/schmorhuhn.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -417,7 +417,7 @@
       "name": "Glasierte Perlzwiebeln",
       "kuerzel": "Gp",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/coq-au-vin-aus-dem/perlzwiebeln.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -507,7 +507,7 @@
       "name": "Champignons",
       "kuerzel": "Ch",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/coq-au-vin-aus-dem/champignons.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

@@ -41,7 +41,7 @@
       "name": "Marinierte Bäckchen",
       "kuerzel": "Mb",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/ochsenbaeckchen-in-rotwein-portwein-jus-2/marinade.jpg",
       "vorab": {
         "tage": 2,
         "text": "bis 2 Tage vorher",
@@ -203,7 +203,7 @@
       "name": "Geschmorte Bäckchen",
       "kuerzel": "Gb",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/ochsenbaeckchen-in-rotwein-portwein-jus-2/schmorfleisch.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -430,7 +430,7 @@
       "name": "Rotwein-Jus",
       "kuerzel": "Rj",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/ochsenbaeckchen-in-rotwein-portwein-jus-2/jus.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

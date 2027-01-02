@@ -30,7 +30,7 @@
       "name": "Mariniertes Fleisch",
       "kuerzel": "Mf",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/iskender-auflauf-mit-schafskaesesauce/fleisch.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -138,7 +138,7 @@
       "name": "Tomatensauce",
       "kuerzel": "To",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/iskender-auflauf-mit-schafskaesesauce/tomatensauce.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

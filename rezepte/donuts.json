@@ -46,7 +46,7 @@
       "name": "Hefeteig",
       "kuerzel": "He",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/donuts/teig.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

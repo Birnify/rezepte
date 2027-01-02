@@ -225,7 +225,7 @@
       "name": "Senf-Dill-Sauce",
       "kuerzel": "Sd",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/graved-lachs-mit-senf-dill/sauce.jpg",
       "vorab": {
         "tage": 2,
         "text": "bis 2 Tage vorher",

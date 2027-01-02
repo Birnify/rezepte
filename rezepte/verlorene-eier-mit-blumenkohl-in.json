@@ -32,7 +32,7 @@
       "name": "Blumenkohl",
       "kuerzel": "Bl",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/verlorene-eier-mit-blumenkohl-in/blumenkohl.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

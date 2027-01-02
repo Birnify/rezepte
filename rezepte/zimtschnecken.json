@@ -37,7 +37,7 @@
       "name": "Hefeteig",
       "kuerzel": "He",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/zimtschnecken/teig.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -129,7 +129,7 @@
       "name": "Zimtfüllung",
       "kuerzel": "Zi",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/zimtschnecken/fuellung.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

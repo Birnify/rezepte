@@ -47,7 +47,7 @@
       "name": "Schokokuchen",
       "kuerzel": "Sk",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/schoko-kaffee-kuchen-mit-sauerkirschen/kuchen.jpg",
       "vorab": {
         "tage": 1,
         "text": "am Vortag",
@@ -293,7 +293,7 @@
       "name": "Sauerkirschen",
       "kuerzel": "Sa",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/schoko-kaffee-kuchen-mit-sauerkirschen/kirschen.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
@@ -396,7 +396,7 @@
       "name": "Ganache",
       "kuerzel": "Ga",
       "farbe": "#C05500",
-      "bild": null,
+      "bild": "bilder/bausteine/schoko-kaffee-kuchen-mit-sauerkirschen/ganache.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",

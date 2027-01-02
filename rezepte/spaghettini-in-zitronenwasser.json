@@ -40,7 +40,7 @@
       "name": "Zitronenblattpulver",
       "kuerzel": "Zb",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/spaghettini-in-zitronenwasser/blattpulver.jpg",
       "vorab": {
         "tage": 14,
         "text": "bis 14 Tage vorher",
@@ -111,7 +111,7 @@
       "name": "Zitronenwasser",
       "kuerzel": "Zw",
       "farbe": "#A87900",
-      "bild": null,
+      "bild": "bilder/bausteine/spaghettini-in-zitronenwasser/zitronenwasser.jpg",
       "vorab": {
         "tage": 2,
         "text": "bis 2 Tage vorher",

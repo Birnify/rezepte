@@ -31,7 +31,7 @@
       "name": "Fleisch",
       "kuerzel": "Fl",
       "farbe": "#1F4E9C",
-      "bild": null,
+      "bild": "bilder/bausteine/rindercarpaccio-mit-rucola-und-parmesan/fleisch.jpg",
       "vorab": {
         "tage": 0,
         "text": "am Tag",
